@@ -1329,8 +1329,8 @@ jusqu'à la mise en ligne :
    `python3 outils/quotidien-controle.py premiere_annee/langues/<langue>/quotidien/jour-<date>.html` :
    corriger jusqu'à ce que tout soit ✅.
 6. Mise en ligne complète (commit, PR, merge, branche remise sur `main`).
-7. **Anglais seulement** : écrire aussi le **thème du jour** (voir « Thème du jour » dans « Espace flashcards »), après
-   `outils/flashcards.py` pour que les cartes du jour existent ; même mise en ligne.
+7. **Pas de thème du jour dans la routine** (choix du propriétaire, 28 novembre 2026) : le thème d'anglais se fait seulement
+   quand le propriétaire envoie ses phrases (voir « Thème du jour » dans « Espace flashcards »).
 
 Contenu d'un jour (modèle : le jour 30 d'anglais, `premiere_annee/langues/anglais/quotidien/jour-2026-11-23.html`, à relire
 en entier avant d'écrire la grammaire ; pour l'espagnol et l'allemand, le dernier jour de la langue) :
@@ -1520,7 +1520,7 @@ propriétaire, novembre 2026, maquette validée) : `flashcards/theme.html` (`the
 `flashcards/theme-correcteur.js`, données `flashcards/themes/liste.js` (une entrée par thème, **en tête**, avec le même titre,
 les identifiants des cartes employées et le nombre de mots nouveaux) et `flashcards/themes/anglais/<AAAA-MM-JJ>.js` (copier le
 dernier). Carte « Thème du jour » sur l'accueil des flashcards (`carteTheme` de `flashcards.js`). Demande type : « Fais le
-thème du jour d'anglais » (sinon : routine de minuit, après le texte du jour d'anglais).
+thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
 - **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html`, `themes-espace.js`, CSS `.ts-*` de `theme.css` ; maquette validée,
   novembre 2026) : le thème du jour, « Ta progression » (moyenne, thèmes faits, évolution sur les 3 derniers, barres des 12
   derniers thèmes, pointillés = pas fait), « Ce que tu rates le plus » (3 groupes de fautes, par leçon ou par type, recalculés
@@ -1528,15 +1528,18 @@ thème du jour d'anglais » (sinon : routine de minuit, après le texte du jour 
   faisable). Entrées : carte « Le thème du jour » sous « Le texte du jour » dans `premiere_annee/langues/anglais/quotidien/index.html`
   (`#theme-jour`, `.theme-jour` de `quotidien.css`) et pastille « Le thème du jour » (`#cc-theme`) dans l'index d'anglais, toutes
   deux remplies par un petit script qui lit `liste.js` : **rien à mettre à jour à la main** chaque jour.
-- **Sujet libre** : n'importe quel sujet de société, d'économie, d'environnement, de culture, de sciences… pas forcément
-  l'actualité du jour (le propriétaire a cité la déforestation de l'Amazonie) ; ne pas reprendre le sujet des thèmes récents.
-  Titre de presse en français, sur 2 lignes. **Faits vérifiés** (article du site ou recherche web, citée en tête du fichier),
-  rien d'inventé.
-- **5 phrases de 4 points** (total 20), de 20 à 35 mots, style journalistique, logiques et enchaînées. Elles remploient les
-  mots des cartes du paquet d'anglais des 5 derniers jours (`flashcards/donnees/anglais.js`, champ `i` = identifiant ;
-  `cartes` de la phrase, repérés `((…))` dans `fr`, chacune avec un motif `re` qui la retrouve dans la traduction), la
-  grammaire des jours et des leçons de 1re année (present perfect et since, prétérit, hypothèse, génitif, articles, relatives,
-  gérondif…), et **6 à 8 mots nouveaux** (`aides`, repérés `[[…]]`). La page s'adapte à chaque élève : carte déjà vue = souligné
+- **Les phrases viennent du propriétaire** (choix du 28 novembre 2026 : plus de thème tiré des articles du site) : il pioche
+  des phrases dans des journaux et les envoie. **Les garder telles qu'il les donne** (sans les réécrire, sauf faute de frappe
+  évidente, signalée dans la réponse), dans son ordre ; journal et date de chaque phrase cités en tête du fichier quand il
+  les donne. Titre de presse en français, sur 2 lignes, écrit d'après le sujet des phrases. Phrases venant de journaux
+  différents : le titre annonce le thème commun, ou « Revue de presse » s'il n'y en a pas. **Toujours 5 phrases** : s'il en
+  envoie moins, le lui dire avant de faire le thème ; s'il en envoie plus, prendre les 5 premières et le dire. Date du
+  fichier = jour de la mise en ligne. Faits : ceux des phrases, sans rien ajouter.
+- **5 phrases de 4 points** (total 20). On ne réécrit pas les phrases pour y placer des mots : on repère celles des
+  cartes du paquet d'anglais qui y figurent déjà (de préférence des 5 derniers jours ; autant qu'il y en a, aucune si aucune) (`flashcards/donnees/anglais.js`, champ `i` = identifiant ;
+  `cartes` de la phrase, repérés `((…))` dans `fr`, chacune avec un motif `re` qui la retrouve dans la traduction) ; les fautes
+  prévues renvoient à la grammaire des leçons de 1re année (present perfect et since, prétérit, hypothèse, génitif, articles,
+  relatives, gérondif…) ; et **6 à 8 mots nouveaux** (`aides`, repérés `[[…]]`). La page s'adapte à chaque élève : carte déjà vue = souligné
   vert, sans aide ; sinon traduction cachée « Voir en anglais ».
 - **Chaque phrase est découpée en morceaux** (`morceaux` : `fr`, `en`, `pts`, `pourquoi`) : courts, pour qu'une tournure imprévue ne fasse
   perdre qu'un passage. `ok` = **toutes les bonnes tournures** : un passage qui ne correspond à aucune est **compté faux**
