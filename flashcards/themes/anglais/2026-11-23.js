@@ -184,17 +184,30 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-23"] = {
           ],
           fautes: [
             {
-              re: ["in comparison of 5", "contrary to (only )?5"],
+              re: ["in comparison of 5"],
               type: "gallicisme",
               pts: 0.25,
               faux: "in comparison of 5%",
               juste: "compared with 5%",
               test: "According to figures released in July by the Central Statistics Office, data centres accounted for 23% of the electricity consumed in Ireland in 2025, in comparison of 5% in 2015.",
-              pourquoi: "« Contre » sert ici à comparer deux chiffres. L'anglais dit compared with (ou up from quand le chiffre a augmenté). « In comparison of » est un calque, et « contrary to » veut dire « contrairement à ».",
+              pourquoi: "« In comparison of » est un calque : après comparison, la préposition est with (in comparison with). Pour mettre deux chiffres en regard, l'anglais dit le plus souvent compared with, ou up from quand le chiffre a augmenté.",
               regle: "Comparer deux chiffres : <b>compared with / compared to</b>, <b>up from</b> (hausse), <b>down from</b> (baisse).",
               ex: "Unemployment is at 4%, down from 6% last year.",
               exfr: "Le chômage est à 4 %, contre 6 % l'an dernier.",
               carte: { fr: "contre 5 % (comparaison)", en: "compared with 5%, up from 5%" }
+            },
+            {
+              re: ["contrary to (only )?5"],
+              type: "faux-sens",
+              pts: 0.25,
+              faux: "contrary to 5%",
+              juste: "compared with 5%",
+              test: "According to figures released in July by the Central Statistics Office, data centres accounted for 23% of the electricity consumed in Ireland in 2025, contrary to 5% in 2015.",
+              pourquoi: "« Contrary to » veut dire « contrairement à » : il oppose deux affirmations (contrary to popular belief), il ne compare pas deux chiffres. Pour « contre 5 % », l'anglais dit compared with 5% ou up from 5%.",
+              regle: "Comparer deux chiffres : <b>compared with / compared to</b>, <b>up from</b> (hausse), <b>down from</b> (baisse).",
+              ex: "Unemployment is at 4%, down from 6% last year.",
+              exfr: "Le chômage est à 4 %, contre 6 % l'an dernier.",
+              carte: { fr: "contrairement à", en: "contrary to (contre 5 % = compared with 5%)" }
             }
           ]
         }
@@ -600,7 +613,7 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-23"] = {
           ],
           fautes: [
             {
-              re: ["since (a|1) year", "since 12 months", "for (a|1) year"],
+              re: ["since (a|1) year", "since 12 months"],
               type: "grammaire",
               pts: 0.5,
               faux: "had doubled since a year",
@@ -612,6 +625,20 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-23"] = {
               exfr: "Les loyers ont doublé en dix ans.",
               lecon: { n: 15, ancre: "erreurs", titre: "Since et for : erreurs fréquentes" },
               carte: { fr: "en un an (durée)", en: "in a year, over the past year (jamais since a year)" }
+            },
+            {
+              re: ["for (a|1) year"],
+              type: "grammaire",
+              pts: 0.5,
+              faux: "had doubled for a year",
+              juste: "had doubled in a year",
+              test: "On 7 November in Dublin, hundreds of protesters called for a moratorium on new projects, claiming that wholesale electricity prices had doubled for a year.",
+              pourquoi: "For + durée dit combien de temps un état a duré (prices had been high for a year). Ici, on veut dire que le doublement s'est fait au cours d'une année : in a year, over the past year. « Had doubled for a year » ferait croire que les prix étaient restés doublés pendant un an.",
+              regle: "<b>Since</b> + point de départ ; <b>for</b> + durée. En un an, au cours de l'année : <b>in a year, over the past year, within a year</b>.",
+              ex: "Rents have doubled in ten years.",
+              exfr: "Les loyers ont doublé en dix ans.",
+              lecon: { n: 15, ancre: "erreurs", titre: "Since et for : erreurs fréquentes" },
+              carte: { fr: "doubler en un an", en: "double in a year (for a year = pendant un an)" }
             },
             {
               re: ["gross (electricity |power |energy )?prices?", "prices? (of|in) (gross|big)", "big prices?"],
@@ -786,13 +813,26 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-23"] = {
               carte: { fr: "voir dans X une opportunité", en: "see X as an opportunity" }
             },
             {
-              re: ["strategical", "(an?|the) opportunity strategic", "opportunity strategic"],
+              re: ["strategical"],
+              type: "barbarisme",
+              pts: 0.5,
+              faux: "a strategical opportunity",
+              juste: "a strategic opportunity",
+              test: "The government, for its part, is not considering any national moratorium: Enterprise Minister Peter Burke sees these centres as a strategical opportunity for the Irish economy.",
+              pourquoi: "L'adjectif anglais est strategic : strategical n'existe pas. Beaucoup d'adjectifs français en -ique se terminent en -ic en anglais (strategic, economic, democratic).",
+              regle: "Adjectifs en -ique : <b>-ic</b> (strategic, economic, democratic).",
+              ex: "It is a strategic decision for the company.",
+              exfr: "C'est une décision stratégique pour l'entreprise.",
+              carte: { fr: "stratégique", en: "strategic" }
+            },
+            {
+              re: ["(an?|the) opportunity strategic", "opportunity strategic"],
               type: "grammaire",
               pts: 0.5,
-              faux: "strategical / an opportunity strategic",
+              faux: "an opportunity strategic",
               juste: "a strategic opportunity",
               test: "The government, for its part, is not considering any national moratorium: Enterprise Minister Peter Burke sees these centres as an opportunity strategic for the Irish economy.",
-              pourquoi: "L'adjectif anglais est strategic (strategical n'existe pas), et il se place devant le nom, jamais après comme en français.",
+              pourquoi: "En anglais, l'adjectif épithète se place devant le nom, jamais après comme en français : a strategic opportunity.",
               regle: "Adjectif épithète <b>avant le nom</b> : a strategic opportunity, a major project. Adjectif en -ic : strategic, economic, historic.",
               ex: "It is a strategic decision for the company.",
               exfr: "C'est une décision stratégique pour l'entreprise.",

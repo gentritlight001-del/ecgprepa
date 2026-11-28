@@ -124,14 +124,32 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-21"] = {
               carte: { fr: "son plus bas niveau", en: "its lowest level" }
             },
             {
-              re: ["felt (to|at) (its )?(lowest|most low)", "has fell (to|at)", "is fallen (to|at)", "has felt (to|at)"],
-              type: "barbarisme", pts: 0.5, faux: "felt to its lowest level", juste: "fell to its lowest level",
+              re: ["felt (to|at) (its )?(lowest|most low)", "has felt (to|at)"],
+              type: "barbarisme",
+              pts: 0.5,
+              faux: "felt to its lowest level",
+              juste: "fell to its lowest level",
               test: "According to figures released on 16 October by INPE, deforestation in the Brazilian Amazon felt to its lowest level since records began in 1988.",
-              pourquoi: "Deux verbes irréguliers se ressemblent : fall (tomber) fait fell au prétérit et fallen au participe ; feel (ressentir) fait felt. « Felt to its lowest level » veut dire « a ressenti son plus bas niveau ».",
+              pourquoi: "Felt est le prétérit de feel (ressentir), pas de fall (tomber) : « felt to its lowest level » veut dire « a ressenti son plus bas niveau ». Tomber fait fall, fell, fallen.",
               regle: "<b>Fall, fell, fallen</b> : tomber. <b>Feel, felt, felt</b> : ressentir. Au present perfect : has fallen (jamais has fell).",
-              ex: "Prices fell sharply last year and have fallen again this year.", exfr: "Les prix ont fortement baissé l'an dernier et ont encore baissé cette année.",
+              ex: "Prices fell sharply last year and have fallen again this year.",
+              exfr: "Les prix ont fortement baissé l'an dernier et ont encore baissé cette année.",
               lecon: { n: 12, ancre: "table", titre: "Liste des verbes irréguliers" },
               carte: { fr: "tomber (fall)", en: "fall, fell, fallen (feel, felt, felt = ressentir)" }
+            },
+            {
+              re: ["has fell (to|at)", "is fallen (to|at)"],
+              type: "grammaire",
+              pts: 0.5,
+              faux: "has fell / is fallen",
+              juste: "fell",
+              test: "According to figures released on 16 October by INPE, deforestation in the Brazilian Amazon is fallen to its lowest level since records began in 1988.",
+              pourquoi: "Deux formes impossibles en anglais. Un temps composé se forme avec have et le participe passé, qui est fallen (has fell est faux). Et l'anglais n'emploie jamais be pour un temps du passé, même quand le français dit « est tombée » : is fallen est faux. Ici, le fait daté demande simplement le prétérit, fell.",
+              regle: "Temps composés : <b>have + participe passé</b> (has fallen), jamais be. Fait daté : <b>prétérit</b> (fell).",
+              ex: "Prices fell sharply last year and have fallen again this year.",
+              exfr: "Les prix ont fortement baissé l'an dernier et ont encore baissé cette année.",
+              lecon: { n: 14, ancre: "formation", titre: "Le present perfect : formation" },
+              carte: { fr: "est tombée (fait daté)", en: "fell (fall, fell, fallen ; jamais is fallen)" }
             }
           ]
         },

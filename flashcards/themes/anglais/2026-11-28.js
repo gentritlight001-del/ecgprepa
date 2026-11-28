@@ -282,17 +282,30 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-28"] = {
               carte: { fr: "les héritiers", en: "the heirs" }
             },
             {
-              re: ["publisher jewish", "jew publisher"],
+              re: ["publisher jewish"],
               type: "grammaire",
               pts: 0.25,
               faux: "the publisher Jewish Samuel Fischer",
               juste: "the Jewish publisher Samuel Fischer",
               test: "The heirs of the publisher Jewish Samuel Fischer, who had bought it in 1909, disputed its sale in 1936, but a deal was announced the day before the auction.",
-              pourquoi: "L'adjectif épithète se place devant le nom en anglais (a Jewish publisher). Jew est un nom ; employé comme adjectif (a Jew publisher), il est maladroit et peut sembler injurieux : l'adjectif est Jewish.",
+              pourquoi: "L'adjectif épithète se place devant le nom en anglais : a Jewish publisher, jamais a publisher Jewish.",
               regle: "<b>Adjectif + nom</b> (a Jewish publisher). L'adjectif : Jewish ; le nom : a Jew.",
               ex: "A German publisher bought the rights.",
               exfr: "Un éditeur allemand a acheté les droits.",
               lecon: { n: 8, ancre: "adjectif-position", titre: "La place de l'adjectif épithète" },
+              carte: { fr: "un éditeur juif", en: "a Jewish publisher" }
+            },
+            {
+              re: ["jew publisher"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "the Jew publisher",
+              juste: "the Jewish publisher",
+              test: "The heirs of the Jew publisher Samuel Fischer, who had bought it in 1909, disputed its sale in 1936, but a deal was announced the day before the auction.",
+              pourquoi: "Jew est un nom (un Juif) ; employé devant un nom comme un adjectif, il est maladroit et peut sembler injurieux. L'adjectif est Jewish : a Jewish publisher.",
+              regle: "Adjectif : <b>Jewish</b> (a Jewish publisher). Nom : a Jew.",
+              ex: "A German publisher bought the rights.",
+              exfr: "Un éditeur allemand a acheté les droits.",
               carte: { fr: "un éditeur juif", en: "a Jewish publisher" }
             }
           ]
@@ -424,13 +437,26 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-28"] = {
               carte: { fr: "a été annoncé (la veille)", en: "was announced" }
             },
             {
-              re: ["the vigil", "veille", "the evening before"],
+              re: ["the vigil", "veille"],
               type: "faux-sens",
               pts: 0.5,
+              faux: "the vigil of the auction",
+              juste: "the day before the auction",
+              test: "The heirs of the Jewish publisher Samuel Fischer, who had bought it in 1909, disputed its sale in 1936, but a deal was announced the vigil of the auction.",
+              pourquoi: "A vigil est une veillée (de prière, de deuil). La veille, c'est le jour d'avant : the day before, ou on the eve of.",
+              regle: "La veille : <b>the day before</b>, <b>on the eve of</b>. A vigil : une veillée.",
+              ex: "The deal was announced on the eve of the sale.",
+              exfr: "L'accord a été annoncé la veille de la vente.",
+              carte: { fr: "la veille de", en: "the day before, on the eve of" }
+            },
+            {
+              re: ["the evening before"],
+              type: "faux-sens",
+              pts: 0.25,
               faux: "the evening before the auction",
               juste: "the day before the auction",
               test: "The heirs of the Jewish publisher Samuel Fischer, who had bought it in 1909, disputed its sale in 1936, but a deal was announced the evening before the auction.",
-              pourquoi: "La veille, c'est le jour d'avant (le 17 novembre pour une vente le 18) : the day before, ou the eve of. The evening before réduirait l'annonce à la soirée précédente, et a vigil est une veillée (de prière, de deuil).",
+              pourquoi: "La veille, c'est le jour d'avant (le 17 novembre pour une vente le 18) : the day before. The evening before réduirait l'annonce à la soirée précédente.",
               regle: "La veille : <b>the day before</b>, <b>on the eve of</b>. A vigil : une veillée.",
               ex: "The deal was announced on the eve of the sale.",
               exfr: "L'accord a été annoncé la veille de la vente.",
@@ -947,18 +973,31 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-28"] = {
               carte: { fr: "peser sur", en: "to weigh on" }
             },
             {
-              re: ["(did|does) not (weighed|weighted|weighs)", "weighted (on|upon)"],
+              re: ["(did|does) not (weighed|weighted|weighs)"],
               type: "grammaire",
               pts: 0.5,
               faux: "the controversy did not weighed on the bidding",
               juste: "the controversy did not weigh on the bidding",
               test: "Sotheby's chief executive insists that the controversy did not weighed on the bidding, even though a little over a third of the evening's works sold below their estimates.",
-              pourquoi: "Après l'auxiliaire did (ou does), le verbe reste à la base verbale : c'est did qui porte le passé. Did not weighed marque deux fois le temps. Weighted est un autre verbe (pondérer).",
+              pourquoi: "Après l'auxiliaire did (ou does), le verbe reste à la base verbale : c'est did qui porte le passé. Did not weighed marque deux fois le temps.",
               regle: "<b>Did not + base verbale</b> (did not weigh, did not sell).",
               ex: "The news did not affect the price.",
               exfr: "La nouvelle n'a pas eu d'effet sur le prix.",
               lecon: { n: 13, ancre: "formation", titre: "La formation du prétérit" },
               carte: { fr: "n'a pas pesé", en: "did not weigh (base verbale après did)" }
+            },
+            {
+              re: ["weighted (on|upon)"],
+              type: "barbarisme",
+              pts: 0.25,
+              faux: "weighted on the bidding",
+              juste: "weighed on the bidding",
+              test: "Sotheby's chief executive insists that the controversy never weighted on the bidding, even though a little over a third of the evening's works sold below their estimates.",
+              pourquoi: "Le passé de weigh (peser) est weighed. Weighted vient d'un autre verbe, to weight (pondérer, lester).",
+              regle: "Peser : <b>weigh, weighed, weighed</b>. Pondérer : weight, weighted.",
+              ex: "The news did not affect the price.",
+              exfr: "La nouvelle n'a pas eu d'effet sur le prix.",
+              carte: { fr: "peser sur", en: "to weigh on (weighed)" }
             }
           ]
         },
