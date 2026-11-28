@@ -31,7 +31,7 @@ require(fichier);
 const C = require(path.join(racine, 'flashcards/theme-correcteur.js'));
 const cle = Object.keys(window.ECG_THEMES_DONNEES)[0];
 const T = window.ECG_THEMES_DONNEES[cle];
-const out = { cle, titre: T.titre, langue: T.langue, date: T.date, phrases: [], liste: (window.ECG_THEMES || {})[T.langue] || [] };
+const out = { cle, titre: T.titre, langue: T.langue, date: T.date, phrases: [], liste: (window.ECG_THEMES_TOUS || window.ECG_THEMES || {})[T.langue] || [] };
 try { require(path.join(racine, 'flashcards/donnees/' + T.langue + '.js')); } catch (e) {}
 const paquet = (window.ECG_FC_CARTES || {})[T.langue] || [];
 const ids = new Set(paquet.map(c => c.i));
