@@ -533,7 +533,7 @@ page pays ou région :
   chapitre : l'image du héros en HGG, une photo ou un tableau libre de droits (Commons) qui évoque le chapitre en ESH et en philo.
   Maths et langues gardent le repère numéroté (choix du propriétaire).
 - **Chapitres de maths de 1re année : gabarit « fiche de cours »** (demande du propriétaire, novembre 2026 ; faits : chapitres 1 à 18, c'est-à-dire tous,
-  à reprendre un par un, demande type : « go chap N » ; **2e année** (`deuxieme_annee/maths/chapitreN.html`, même gabarit, `fx-meta` « Mathématiques approfondies · 2e année », fil Accueil / 2e année / Mathématiques) : chapitres 1 et 2 faits ; repères historiques sur les mathématiciens en `div.bios > div.bio`, titre `.bio-t`). Style des fiches de l'espace de cours particuliers (fiche 02, la dérivation)
+  à reprendre un par un, demande type : « go chap N » ; **2e année** (`deuxieme_annee/maths/chapitreN.html`, même gabarit, `fx-meta` « Mathématiques approfondies · 2e année », fil Accueil / 2e année / Mathématiques) : chapitres 1 et 2 faits ; **pas de repères historiques sur les mathématiciens**, retirés à la demande du propriétaire : ne pas en remettre). Style des fiches de l'espace de cours particuliers (fiche 02, la dérivation)
   **sans « À toi de jouer » ni exercice**. Feuille commune `cours-maths.css` (classes de `cours-particuliers/fiche.css` : `fx-tete`,
   `fx-ess`, `fx-partie`, `bloc definition|propriete|theoreme|methode|exemple`, `details.bloc.demo.option`, `notes > note.piege|retenir`,
   `formules > formule`, `tab-val` dans `defil`, `pre.code`, plus `h3.fx-sous` pour les sous-parties « 2.1 »), `cours-maths.js` (KaTeX)
