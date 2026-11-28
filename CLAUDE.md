@@ -1536,8 +1536,10 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   envoie moins, le lui dire avant de faire le thème ; s'il en envoie plus, prendre les 5 premières et le dire. Une phrase
   qui contient une citation de plusieurs phrases (« Adieu, pour l'instant. Je reviendrai… », a-t-elle écrit) compte pour une.
   Date du fichier = premier jour libre à partir d'aujourd'hui (un seul thème par date ; un thème daté du lendemain apparaît
-  aux élèves ce jour-là, `x.date <= aujourdhui()`). Champ `source` (« Le Monde (28 novembre 2026) ») : la page dit alors
-  « 5 phrases à traduire en anglais, tirées de … » au lieu de « écrites avec les mots de tes flashcards ». Titre : celui
+  aux élèves ce jour-là, `x.date <= aujourdhui()`). Champ `source` (`{ media, titre, date, url }` : le titre exact de l'article et son
+  adresse, donnés par le propriétaire) : la page dit « 5 phrases à traduire en anglais, tirées de la presse » au lieu de
+  « écrites avec les mots de tes flashcards », et affiche sous l'introduction et sous le titre du corrigé « Source : Le Monde,
+  « titre de l'article » (lien cliquable, nouvel onglet), date » (`ligneSource` de `theme.js`). Titre : celui
   que donne le propriétaire, raccourci s'il dépasse 2 lignes à 1280 px (le dire). Faits : ceux des phrases, sans rien ajouter.
   Modèle : `2026-11-29.js` (Le Monde, Francesca Albanese), produit par un script Python qui écrit le fichier.
 - **5 phrases de 4 points** (total 20). On ne réécrit pas les phrases pour y placer des mots : on repère celles des
