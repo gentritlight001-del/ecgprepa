@@ -4,6 +4,8 @@
    Chargé avec ?v=<minute> (cache de Cloudflare, voir CLAUDE.md). */
 window.ECG_THEMES = {
   anglais: [
+    { date: "2026-11-29", titre: "Refoulée par le Costa Rica, Francesca Albanese part pour le Mexique", phrases: 5,
+      cartes: ["562d1172da", "a4ef1a0032", "55d2d9c3fb", "74035b5398", "09e4650f0f", "b828465044", "56d7708ac8"], aides: 8 },
     { date: "2026-11-28", titre: "Un Van Gogh vendu 190,4 millions de dollars à New York, record pour le peintre", phrases: 5,
       cartes: ["8e02edd52c", "99d9dd5d82", "6826551a9d", "64cb40d8ef", "5409676ccc", "617e19cd01"], aides: 7 },
     { date: "2026-11-27", titre: "Angleterre : 5 258 décès liés à la chaleur, l'été 2026 pulvérise le record", phrases: 5,

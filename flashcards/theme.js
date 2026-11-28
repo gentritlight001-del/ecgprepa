@@ -143,7 +143,7 @@
     document.title = 'ECG Prépa — Thème : ' + sansReperes(T.titre);
     var html = '<header class="th-tete"><div class="sur">' + t('Thème du jour · ' + L.Nom + ' · ' + dateLongue(T.date)) + '</div>' +
       '<h1>' + t(T.titre) + '</h1>' +
-      '<p class="hero-txt">' + t((nb > 1 ? nb + ' phrases' : 'Une phrase') + ' à traduire en ' + L.nom + ', ' + (nb > 1 ? 'écrites' : 'écrite') + ' avec les mots de tes flashcards et la grammaire de tes derniers jours. Compte environ ' + minutes(nb) + ' minutes.') + '</p>' +
+      '<p class="hero-txt">' + t((nb > 1 ? nb + ' phrases' : 'Une phrase') + ' à traduire en ' + L.nom + ', ' + (T.source ? (nb > 1 ? 'tirées' : 'tirée') + ' de ' + T.source : (nb > 1 ? 'écrites' : 'écrite') + ' avec les mots de tes flashcards et la grammaire de tes derniers jours') + '. Compte environ ' + minutes(nb) + ' minutes.') + '</p>' +
       '<div class="th-nb"><span>' + t('Combien de phrases aujourd\'hui ?') + '</span><div class="choix" role="group" aria-label="Nombre de phrases à traduire">' + choix + '</div>' +
       '<span class="th-nb-note">' + t('La note reste sur 20, quel que soit le nombre de phrases.') + '</span></div></header>' +
       '<section class="th-papier" aria-label="Le texte">' +

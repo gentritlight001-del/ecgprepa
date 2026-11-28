@@ -1533,8 +1533,13 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   évidente, signalée dans la réponse), dans son ordre ; journal et date de chaque phrase cités en tête du fichier quand il
   les donne. Titre de presse en français, sur 2 lignes, écrit d'après le sujet des phrases. Phrases venant de journaux
   différents : le titre annonce le thème commun, ou « Revue de presse » s'il n'y en a pas. **Toujours 5 phrases** : s'il en
-  envoie moins, le lui dire avant de faire le thème ; s'il en envoie plus, prendre les 5 premières et le dire. Date du
-  fichier = jour de la mise en ligne. Faits : ceux des phrases, sans rien ajouter.
+  envoie moins, le lui dire avant de faire le thème ; s'il en envoie plus, prendre les 5 premières et le dire. Une phrase
+  qui contient une citation de plusieurs phrases (« Adieu, pour l'instant. Je reviendrai… », a-t-elle écrit) compte pour une.
+  Date du fichier = premier jour libre à partir d'aujourd'hui (un seul thème par date ; un thème daté du lendemain apparaît
+  aux élèves ce jour-là, `x.date <= aujourdhui()`). Champ `source` (« Le Monde (28 novembre 2026) ») : la page dit alors
+  « 5 phrases à traduire en anglais, tirées de … » au lieu de « écrites avec les mots de tes flashcards ». Titre : celui
+  que donne le propriétaire, raccourci s'il dépasse 2 lignes à 1280 px (le dire). Faits : ceux des phrases, sans rien ajouter.
+  Modèle : `2026-11-29.js` (Le Monde, Francesca Albanese), produit par un script Python qui écrit le fichier.
 - **5 phrases de 4 points** (total 20). On ne réécrit pas les phrases pour y placer des mots : on repère celles des
   cartes du paquet d'anglais qui y figurent déjà (de préférence des 5 derniers jours ; autant qu'il y en a, aucune si aucune) (`flashcards/donnees/anglais.js`, champ `i` = identifiant ;
   `cartes` de la phrase, repérés `((…))` dans `fr`, chacune avec un motif `re` qui la retrouve dans la traduction) ; les fautes
