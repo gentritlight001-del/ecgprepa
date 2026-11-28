@@ -1277,6 +1277,128 @@
     };
   }
 
+
+  /* ─── 24. produit scalaire (2e année) : Cauchy-Schwarz, orthogonalité, Gram-Schmidt ─── */
+  function grilleIso(r, xm, ym) { var g = ''; for (var i = -Math.floor(xm); i <= xm; i++) g += trait(r, i, -ym, i, ym, 'qd'); for (var j = -Math.floor(ym); j <= ym; j++) g += trait(r, -xm, j, xm, j, 'qd'); return g; }
+  function etiq(r, v, tex, cls, d, w) {
+    var n = Math.hypot(v[0], v[1]) || 1; d = d || 0.42;
+    return lbl(r.X(v[0] + d * v[0] / n), r.Y(v[1] + d * v[1] / n), tex, { an: 'middle', cls: (cls || '') + ' sm', w: w || 70, h: 36 });
+  }
+  function etiqMil(r, a, b, tex, cls, sg, w) {          /* étiquette au milieu d'un segment, décalée sur le côté */
+    var dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1, m = [(a[0] + b[0]) / 2 - sg * 0.4 * dy / n, (a[1] + b[1]) / 2 + sg * 0.4 * dx / n];
+    return lbl(r.X(m[0]), r.Y(m[1]), tex, { an: 'middle', cls: (cls || '') + ' sm', w: w || 80, h: 36 });
+  }
+  function angleDroit(r, d1, d2, a) {
+    var n1 = Math.hypot(d1[0], d1[1]), n2 = Math.hypot(d2[0], d2[1]), p = [a * d1[0] / n1, a * d1[1] / n1], q = [a * d2[0] / n2, a * d2[1] / n2];
+    return '<path class="ad" d="M' + r.X(p[0]).toFixed(1) + ',' + r.Y(p[1]).toFixed(1) + ' L' + r.X(p[0] + q[0]).toFixed(1) + ',' + r.Y(p[1] + q[1]).toFixed(1) + ' L' + r.X(q[0]).toFixed(1) + ',' + r.Y(q[1]).toFixed(1) + '"/>';
+  }
+  function cauchy(S) {
+    var id = 'cs' + (++uid), a0 = 0.25, u = [3 * Math.cos(a0), 3 * Math.sin(a0)], t = S.t, L = 2.2;
+    var v = [L * Math.cos(a0 + t), L * Math.sin(a0 + t)], ps = u[0] * v[0] + u[1] * v[1], nu = 3, nv = L;
+    var r = repere([20, 10, 620, 410], [-6, 6], [-4, 4]);
+    var g = '<defs>' + mk3(id, 'u', '#334155') + mk3(id, 'v', '#0f766e') + mk3(id, 'f', 'var(--vert)') + mk3(id, 'w', '#c2410c') + clip(r) + '</defs>' + grilleIso(r, 6, 4) + '<g clip-path="url(#' + r.cx + ')">';
+    var infos, note, s_ = [u[0] + v[0], u[1] + v[1]], d_ = [u[0] - v[0], u[1] - v[1]];
+    if (S.m === 'cs') {
+      var k = ps / (nu * nu), p = [k * u[0], k * u[1]];
+      g += trait(r, -9 * u[0] / nu, -9 * u[1] / nu, 9 * u[0] / nu, 9 * u[1] / nu, 'vect-d');
+      g += trait(r, v[0], v[1], p[0], p[1], 'gd');
+      if (Math.abs(k) > 0.02) g += fleche(r, 0, 0, p[0], p[1], 'vec-f', id + 'f');
+      g += fleche(r, 0, 0, u[0], u[1], 'vec-u', id + 'u') + fleche(r, 0, 0, v[0], v[1], 'vec-v', id + 'v') + '</g>';
+      g += etiq(r, u, 'u', '') + etiq(r, v, 'v', 'tgt');
+      var eg = Math.abs(Math.abs(ps) - nu * nv) < 1e-6;
+      infos = [
+        { lab: 'Le produit scalaire', tex: '\\langle u, v\\rangle = ' + nbC(ps), cls: 'b' },
+        { lab: 'Le produit des normes', tex: '\\|u\\|\\,\\|v\\| = 3 \\times 2{,}2 = 6{,}6', cls: '' },
+        { lab: 'Cauchy-Schwarz', tex: eg ? '|\\langle u, v\\rangle| = \\|u\\|\\,\\|v\\|' : '|\\langle u, v\\rangle| \\lt \\|u\\|\\,\\|v\\|', cls: eg ? 'tgt' : 'o' }
+      ];
+      note = 'Le produit scalaire vaut \\(\\|u\\|\\) fois la mesure algébrique de la projection de \\(v\\) sur la droite de \\(u\\) (en couleur). Cette projection ne dépasse jamais \\(\\|v\\|\\) : c\'est l\'inégalité de Cauchy-Schwarz. Il y a égalité seulement quand \\(u\\) et \\(v\\) sont colinéaires.';
+    } else if (S.m === 'tri') {
+      g += fleche(r, 0, 0, u[0], u[1], 'vec-u', id + 'u') + fleche(r, u[0], u[1], s_[0], s_[1], 'vec-v', id + 'v') + fleche(r, 0, 0, s_[0], s_[1], 'vec-f', id + 'f') + '</g>';
+      g += etiqMil(r, [0, 0], u, 'u', '', -1) + etiqMil(r, u, s_, 'v', 'tgt', -1) + etiqMil(r, [0, 0], s_, 'u + v', 'b', 1.5);
+      var ns = Math.hypot(s_[0], s_[1]), eg2 = Math.abs(ns - 5.2) < 1e-6;
+      infos = [
+        { lab: 'Le troisième côté', tex: '\\|u + v\\| = ' + nbC(ns), cls: 'b' },
+        { lab: 'La somme des deux autres', tex: '\\|u\\| + \\|v\\| = 3 + 2{,}2 = 5{,}2', cls: '' },
+        { lab: 'Inégalité triangulaire', tex: eg2 ? '\\|u + v\\| = \\|u\\| + \\|v\\|' : '\\|u + v\\| \\lt \\|u\\| + \\|v\\|', cls: eg2 ? 'tgt' : 'o' }
+      ];
+      note = 'Dans un triangle, un côté est plus court que la somme des deux autres. L\'égalité n\'a lieu que si le triangle est aplati, avec \\(u\\) et \\(v\\) de même sens (\\(v\\) positivement lié à \\(u\\)).';
+    } else {
+      g += '<path class="par-p" d="M' + r.X(0) + ',' + r.Y(0) + ' L' + r.X(u[0]).toFixed(1) + ',' + r.Y(u[1]).toFixed(1) + ' L' + r.X(s_[0]).toFixed(1) + ',' + r.Y(s_[1]).toFixed(1) + ' L' + r.X(v[0]).toFixed(1) + ',' + r.Y(v[1]).toFixed(1) + ' Z"/>';
+      g += fleche(r, 0, 0, u[0], u[1], 'vec-u', id + 'u') + fleche(r, 0, 0, v[0], v[1], 'vec-v', id + 'v') + fleche(r, 0, 0, s_[0], s_[1], 'vec-f', id + 'f') + fleche(r, v[0], v[1], u[0], u[1], 'vec-w', id + 'w') + '</g>';
+      g += etiq(r, u, 'u', '') + etiq(r, v, 'v', 'tgt') + etiq(r, s_, 'u + v', 'b', 0.5, 80) + lbl(r.X(v[0] + 0.25 * (u[0] - v[0]) - 0.5 * (u[1] - v[1]) / Math.hypot(d_[0], d_[1])), r.Y(v[1] + 0.25 * (u[1] - v[1]) + 0.5 * (u[0] - v[0]) / Math.hypot(d_[0], d_[1])), 'u - v', { an: 'middle', cls: 'o sm', w: 80, h: 36 });
+      var A = s_[0] * s_[0] + s_[1] * s_[1] + d_[0] * d_[0] + d_[1] * d_[1], rect = Math.abs(ps) < 1e-6;
+      infos = [
+        { lab: 'Les carrés des diagonales', tex: '\\|u + v\\|^2 + \\|u - v\\|^2 = ' + nbC(A), cls: 'b' },
+        { lab: 'Les carrés des côtés', tex: '2\\big(\\|u\\|^2 + \\|v\\|^2\\big) = 2(9 + 4{,}84) = 27{,}68', cls: '' },
+        rect ? { lab: 'Un rectangle !', tex: '\\|u + v\\|^2 = \\|u\\|^2 + \\|v\\|^2', cls: 'tgt' }
+             : { lab: 'Le produit scalaire', tex: '\\langle u, v\\rangle = ' + nbC(ps), cls: 'o' }
+      ];
+      note = 'L\'identité du parallélogramme est toujours vraie : la somme des carrés des diagonales vaut la somme des carrés des quatre côtés. Amène l\'angle à \\(90^\\circ\\) : les diagonales deviennent égales, \\(\\langle u, v\\rangle = 0\\), et on retrouve Pythagore.';
+    }
+    return { svg: g, infos: infos, note: note };
+  }
+  function orthoprod(S) {
+    var id = 'op' + (++uid), phi = S.p === 'phi', th = S.t, c = Math.cos(th), sn = Math.sin(th);
+    var B = function (a, b) { return a[0] * b[0] + (phi ? 2 : 1) * a[1] * b[1]; };
+    var n0 = Math.sqrt(B([c, sn], [c, sn])), u = [1.5 * c / n0, 1.5 * sn / n0], w = phi ? [-2 * u[1], u[0]] : [-u[1], u[0]];
+    var x = [1.0, 3.0], kD = B(x, u) / B(u, u), xD = [kD * u[0], kD * u[1]], xH = [x[0] - xD[0], x[1] - xD[1]];
+    var r = repere([20, 10, 620, 410], [-6, 6], [-4, 4]);
+    var g = '<defs>' + mk3(id, 'u', '#334155') + mk3(id, 'f', 'var(--vert)') + mk3(id, 'e', 'var(--bleu)') + mk3(id, 'x', '#c2410c') + clip(r) + '</defs>' + grilleIso(r, 6, 4) + '<g clip-path="url(#' + r.cx + ')">';
+    var pts = []; for (var i = 0; i <= 72; i++) { var a = i * Math.PI / 36; pts.push(r.X(1.5 * Math.cos(a)).toFixed(1) + ',' + r.Y(1.5 * Math.sin(a) / (phi ? Math.SQRT2 : 1)).toFixed(1)); }
+    g += '<polyline class="cs-c" points="' + pts.join(' ') + '"/>';
+    var nw = Math.hypot(w[0], w[1]);
+    g += trait(r, -9 * u[0], -9 * u[1], 9 * u[0], 9 * u[1], 'vect-d') + trait(r, -9 * w[0] / nw, -9 * w[1] / nw, 9 * w[0] / nw, 9 * w[1] / nw, 'g-d');
+    if (!phi) g += angleDroit(r, u, w, 0.45);
+    g += trait(r, x[0], x[1], xD[0], xD[1], 'gd') + trait(r, x[0], x[1], xH[0], xH[1], 'gd');
+    if (Math.hypot(xD[0], xD[1]) > 0.05) g += fleche(r, 0, 0, xD[0], xD[1], 'vec-f', id + 'f');
+    if (Math.hypot(xH[0], xH[1]) > 0.05) g += fleche(r, 0, 0, xH[0], xH[1], 'vec-e', id + 'e');
+    g += fleche(r, 0, 0, u[0], u[1], 'vec-u', id + 'u') + fleche(r, 0, 0, x[0], x[1], 'vec-w', id + 'x') + '</g>';
+    g += lbl(r.X(u[0] - 0.4 * u[1] / 1.5), r.Y(u[1] + 0.4 * u[0] / 1.5), 'u', { an: 'middle', cls: 'sm', w: 40, h: 36 }) + etiq(r, x, 'x', 'o') + lbl(r.X(xD[0] + 0.45 * xD[1] / Math.hypot(xD[0], xD[1])), r.Y(xD[1] - 0.45 * xD[0] / Math.hypot(xD[0], xD[1])), 'x_D', { an: 'middle', cls: 'b sm', w: 60, h: 36 }) + etiq(r, xH, 'x_{D^\\perp}', 'tgt', 0.65, 80);
+    var ps = phi ? '\\varphi(a, b) = a_1b_1 + 2a_2b_2' : '\\langle a, b\\rangle = a_1b_1 + a_2b_2';
+    var autre = phi ? (u[0] * w[0] + u[1] * w[1]) : (u[0] * w[0] + 2 * u[1] * w[1]);
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Le produit scalaire', tex: ps, cls: '' },
+        { lab: 'Si \\(u = (a, b)\\), l\'orthogonal de \\(D = \\text{Vect}(u)\\)', tex: 'D^\\perp = \\text{Vect}\\big((' + (phi ? '-2b' : '-b') + ',\\ a)\\big)', cls: 'tgt' },
+        { lab: 'Avec l\'autre produit scalaire', tex: (phi ? '\\langle u, w\\rangle' : '\\varphi(u, w)') + ' = ' + nbC(autre), cls: Math.abs(autre) < 0.005 ? 'b' : 'o' }
+      ],
+      note: phi ? 'Pour \\(\\varphi\\), la « sphère » des vecteurs de norme \\(1{,}5\\) est une ellipse, et \\(D^\\perp\\) n\'est plus la perpendiculaire du dessin : l\'orthogonalité dépend du produit scalaire. On a encore \\(\\mathbb{R}^2 = D \\oplus D^\\perp\\) : \\(x = x_D + x_{D^\\perp}\\).'
+               : 'Pour le produit scalaire usuel, \\(D^\\perp\\) est la droite perpendiculaire à \\(D\\), et tout vecteur \\(x\\) s\'écrit de façon unique \\(x = x_D + x_{D^\\perp}\\) : \\(\\mathbb{R}^2 = D \\oplus D^\\perp\\). Passe à \\(\\varphi\\) pour voir l\'orthogonal changer.'
+    };
+  }
+  function gram(S) {
+    var id = 'gs' + (++uid), u1 = [2.4, 0.9], a = S.a, u2 = [2.6 * Math.cos(a), 2.6 * Math.sin(a)], e = S.e;
+    var n1 = Math.hypot(u1[0], u1[1]), w1 = [u1[0] / n1, u1[1] / n1], c = u2[0] * w1[0] + u2[1] * w1[1], p = [c * w1[0], c * w1[1]];
+    var v2 = [u2[0] - p[0], u2[1] - p[1]], n2 = Math.hypot(v2[0], v2[1]), w2 = n2 > 1e-9 ? [v2[0] / n2, v2[1] / n2] : [0, 0];
+    var r = repere([20, 10, 620, 410], [-4.5, 4.5], [-3, 3]);
+    var g = '<defs>' + mk3(id, 'u', '#334155') + mk3(id, 'v', '#0f766e') + mk3(id, 'f', 'var(--vert)') + mk3(id, 'w', '#c2410c') + clip(r) + '</defs>' + grilleIso(r, 4.5, 3) + '<g clip-path="url(#' + r.cx + ')">';
+    var pts = []; for (var i = 0; i <= 72; i++) { var t = i * Math.PI / 36; pts.push(r.X(Math.cos(t)).toFixed(1) + ',' + r.Y(Math.sin(t)).toFixed(1)); }
+    g += '<polyline class="cs-c" points="' + pts.join(' ') + '"/>';
+    g += trait(r, -9 * w1[0], -9 * w1[1], 9 * w1[0], 9 * w1[1], 'vect-d');
+    g += fleche(r, 0, 0, u1[0], u1[1], 'vec-u' + (e > 1 ? ' fin' : ''), id + 'u') + fleche(r, 0, 0, u2[0], u2[1], 'vec-v' + (e === 1 ? ' fin' : ''), id + 'v');
+    if (e >= 2) {
+      g += trait(r, u2[0], u2[1], p[0], p[1], 'gd');
+      if (Math.abs(c) > 0.03) g += fleche(r, 0, 0, p[0], p[1], 'vec-w', id + 'w');
+      if (n2 > 0.03) g += fleche(r, 0, 0, v2[0], v2[1], e === 3 ? 'vec-v fin' : 'vec-v', id + 'v');
+    }
+    g += fleche(r, 0, 0, w1[0], w1[1], 'vec-f', id + 'f');
+    if (e === 3 && n2 > 1e-6) g += angleDroit(r, w1, w2, 0.3) + fleche(r, 0, 0, w2[0], w2[1], 'vec-f', id + 'f');
+    g += '</g>';
+    g += etiq(r, u1, 'u_1', '') + etiq(r, u2, 'u_2', 'tgt') + lbl(r.X(w1[0] - 0.3 * w1[1]), r.Y(w1[1] + 0.3 * w1[0]), 'w_1', { an: 'middle', cls: 'b sm', w: 50, h: 36 });
+    if (e >= 2 && Math.abs(c) > 0.3) g += etiqMil(r, [0, 0], p, '\\langle u_2, w_1\\rangle w_1', 'o', -1, 130);
+    if (e === 2 && n2 > 0.3) g += etiq(r, v2, 'v_2', 'tgt', 0.4);
+    if (e === 3 && n2 > 1e-6) g += etiq(r, w2, 'w_2', 'b', 0.35, 50);
+    var pc = function (q) { return '(' + nbC(q[0]) + ' ;\\ ' + nbC(q[1]) + ')'; }, infos;
+    if (e === 1) infos = [{ lab: 'La norme de \\(u_1\\)', tex: '\\|u_1\\| = \\sqrt{2{,}4^2 + 0{,}9^2} \\approx ' + nbC(n1), cls: '' }, { lab: 'On norme', tex: 'w_1 = \\dfrac{u_1}{\\|u_1\\|} \\approx ' + pc(w1), cls: 'b' }];
+    else if (e === 2) infos = [{ lab: 'Ce qui dépasse sur \\(w_1\\)', tex: '\\langle u_2, w_1\\rangle \\approx ' + nbC(c), cls: 'o' }, { lab: 'On le retire', tex: 'v_2 = u_2 - \\langle u_2, w_1\\rangle w_1 \\approx ' + pc(v2), cls: 'tgt' }];
+    else infos = [{ lab: 'On norme', tex: 'w_2 = \\dfrac{v_2}{\\|v_2\\|} \\approx ' + pc(w2), cls: 'b' }, { lab: 'Vérification', tex: '\\langle w_1, w_2\\rangle = 0, \\ \\|w_1\\| = \\|w_2\\| = 1', cls: 'tgt' }];
+    var notes = ['Étape 1 : on garde la direction de \\(u_1\\) et on la ramène sur le cercle unité. \\(\\text{Vect}(w_1) = \\text{Vect}(u_1)\\).',
+                 'Étape 2 : on enlève à \\(u_2\\) ce qui « dépasse » sur \\(w_1\\), sa projection (en orange). Ce qui reste, \\(v_2\\), est orthogonal à \\(w_1\\). Il n\'est nul que si \\(u_2\\) est colinéaire à \\(u_1\\) : la famille doit être libre.',
+                 'Étape 3 : on norme \\(v_2\\). La famille \\((w_1, w_2)\\) est orthonormée et engendre le même plan que \\((u_1, u_2)\\). Fais tourner \\(u_2\\) : \\(w_2\\) change de sens, mais reste orthogonal à \\(w_1\\).'];
+    return { svg: g, infos: infos, note: notes[e - 1] };
+  }
+
   /* ─── fabrique ─── */
   var TYPES = {
     secante: {
@@ -1457,6 +1579,30 @@
                 { k: 'n', t: 'range', tex: 'n', min: 1, max: 40, step: 1 }];
       },
       draw: riemann, hauteur: 360
+    },
+    cauchy: {
+      etat: function () { return { m: 'cs', t: 1.0 }; },
+      ctl: function () {
+        return [{ t: 'choix', k: 'm', q: 'Choisis une inégalité', opts: [['cs', '\\text{Cauchy-Schwarz}'], ['tri', '\\text{triangulaire}'], ['par', '\\text{parallélogramme}']] },
+                { k: 't', t: 'range', tex: '\\theta', min: 0, max: 6.28, step: 0.01, aimant: [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 6.28] }];
+      },
+      draw: cauchy, hauteur: 420, largeur: 640
+    },
+    orthoprod: {
+      etat: function () { return { p: 'usuel', t: 0.6 }; },
+      ctl: function () {
+        return [{ t: 'choix', k: 'p', q: 'Choisis le produit scalaire', opts: [['usuel', '\\text{usuel}'], ['phi', '\\varphi : a_1b_1 + 2a_2b_2']] },
+                { k: 't', t: 'range', tex: '\\theta_u', min: 0, max: 3.14, step: 0.01 }];
+      },
+      draw: orthoprod, hauteur: 420, largeur: 640
+    },
+    gram: {
+      etat: function () { return { e: 1, a: 1.35 }; },
+      ctl: function () {
+        return [{ t: 'choix', k: 'e', q: 'Choisis l\'étape', opts: [[1, '1.\\ w_1'], [2, '2.\\ v_2'], [3, '3.\\ w_2']] },
+                { k: 'a', t: 'range', tex: '\\theta_{u_2}', min: 0, max: 6.28, step: 0.01 }];
+      },
+      draw: gram, hauteur: 420, largeur: 640
     },
     somme3: {
       etat: function () { return { m: 'trois', t: 0.9, c: -1 }; },
