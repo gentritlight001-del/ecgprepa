@@ -143,7 +143,7 @@
     document.title = 'ECG Prépa — Thème : ' + sansReperes(T.titre);
     var html = '<header class="th-tete"><div class="sur">' + t('Thème du jour · ' + L.Nom + ' · ' + dateLongue(T.date)) + '</div>' +
       '<h1>' + t(T.titre) + '</h1>' +
-      '<p class="hero-txt">' + t((nb > 1 ? nb + ' phrases' : 'Une phrase') + ' à traduire en ' + L.nom + ', ' + (T.source ? (nb > 1 ? 'tirées' : 'tirée') + ' de ' + T.source : (nb > 1 ? 'écrites' : 'écrite') + ' avec les mots de tes flashcards et la grammaire de tes derniers jours') + '. Compte environ ' + minutes(nb) + ' minutes.') + '</p>' +
+      '<p class="hero-txt">' + t((nb > 1 ? nb + ' phrases' : 'Une phrase') + ' à traduire en ' + L.nom + ', ' + (T.source ? (nb > 1 ? 'tirées' : 'tirée') + ' de la presse' : (nb > 1 ? 'écrites' : 'écrite') + ' avec les mots de tes flashcards et la grammaire de tes derniers jours') + '. Compte environ ' + minutes(nb) + ' minutes.') + '</p>' + ligneSource(T) +
       '<div class="th-nb"><span>' + t('Combien de phrases aujourd\'hui ?') + '</span><div class="choix" role="group" aria-label="Nombre de phrases à traduire">' + choix + '</div>' +
       '<span class="th-nb-note">' + t('La note reste sur 20, quel que soit le nombre de phrases.') + '</span></div></header>' +
       '<section class="th-papier" aria-label="Le texte">' +
@@ -297,7 +297,7 @@
       leg += '<li><span class="pt nb-' + c[0] + '"></span><span class="lg">' + t(c[1]) + '</span><span class="nbf">' + t(pl(nb[c[0]], c[2], c[3])) + '</span><b>−' + note(C.arrondi(x)) + '</b></li>';
     });
 
-    var html = '<header class="th-tete"><div class="sur">' + t('Thème du jour · Corrigé · ' + dateLongue(T.date) + ' · ' + (res.length > 1 ? res.length + ' phrases' : '1 phrase')) + '</div><h1>' + t(T.titre) + '</h1></header>' +
+    var html = '<header class="th-tete"><div class="sur">' + t('Thème du jour · Corrigé · ' + dateLongue(T.date) + ' · ' + (res.length > 1 ? res.length + ' phrases' : '1 phrase')) + '</div><h1>' + t(T.titre) + '</h1>' + ligneSource(T) + '</header>' +
       '<section class="th-note" aria-label="Ta note">' +
         '<div class="th-note-haut"><div class="th-sur20"><b>' + note(n) + '</b><span>/ 20</span></div><p>' + t(phrase) + '</p></div>' +
         '<div class="th-points"><div class="th-barre" role="img" aria-label="' + t(note(n) + ' points gagnés sur 20') + '">' + segs + '</div>' +
@@ -324,6 +324,13 @@
     if (!abs.length) return t('Tous les mots attendus sont dans ta phrase : c’est leur ordre, leur forme ou un mot en trop qui change le sens ou la construction.');
     return t(abs.length > 1 ? 'Absents de ta traduction : ' : 'Absent de ta traduction : ') +
       abs.map(function (w) { return '<b lang="' + L.lang + '">' + esc(w) + '</b>'; }).join(', ') + '.';
+  }
+  /* Source des phrases (thème fait à partir d'un article de presse) : titre de l'article en lien */
+  function ligneSource(T) {
+    var S = T.source;
+    if (!S || !S.url) return '';
+    return '<p class="th-source">' + t('Source : ' + S.media + ', ') + '<a href="' + esc(S.url) + '" target="_blank" rel="noopener">' +
+      t('« ' + S.titre + ' »') + '</a>' + (S.date ? t(', ' + S.date) : '') + '</p>';
   }
   function articlePhrase(p, r, i, R, L) {
     var brut = R.r[i] || '', zones = [], items = [];

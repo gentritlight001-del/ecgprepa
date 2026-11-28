@@ -10,7 +10,12 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-29"] = {
   langue: "anglais",
   date: "2026-11-29",
   titre: "Refoulée par le Costa Rica, Francesca Albanese part pour le Mexique",
-  source: "Le Monde (28 novembre 2026)",
+  source: {
+    media: "Le Monde",
+    titre: "La rapporteuse de l'ONU pour les Palestiniens, Francesca Albanese, part pour le Mexique, après avoir été refoulée par le Costa Rica",
+    date: "28 novembre 2026",
+    url: "https://www.lemonde.fr/international/article/2026/11/28/la-rapporteure-de-l-onu-pour-les-palestiniens-francesca-albanese-part-pour-le-mexique-apres-avoir-ete-refoulee-par-le-costa-rica_6816123_3210.html"
+  },
   phrases: [
     {
       fr: "Mme Albanese ((a pris la parole)) vendredi depuis l'aéroport de San José, où elle était arrivée la veille pour recevoir [[un titre de docteure honoris causa]] à l'Université du Costa Rica, un prestigieux [[établissement public]] dont la cérémonie s'est ((finalement)) déroulée [[par visioconférence]].",
