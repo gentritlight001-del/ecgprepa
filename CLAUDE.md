@@ -1553,6 +1553,7 @@ thème du jour d'anglais » (sinon : routine de minuit, après le texte du jour 
   explicatives), `lecon` quand une leçon traite le point (section vérifiée), `carte` (la carte « À revoir » proposée) et `test`
   (une traduction qui contient la faute). Les fautes passent avant les bonnes tournures : leur motif ne doit **jamais** toucher
   une traduction juste.
+  **Une faute = une seule erreur** (demande du propriétaire, novembre 2026 : le corrigé expliquait « sonde » à un élève qui n'avait écrit que « the NASA's ») : les motifs d'un même `re` sont des variantes de la même erreur, et `pourquoi` vaut pour chacun ; deux erreurs différentes (mot faux et article, possessif et préposition) = deux fautes, chacune avec son `test`. Le corrigé barre les mots mêmes de l'élève (`motsEleve` de `theme.js`), pas `faux`. Toutes les fautes d'un morceau sont cherchées, mais dès qu'une faute est trouvée le reste du morceau n'est plus comparé aux bonnes tournures : prévoir aussi les fautes de temps du morceau (« is now » pour « est devenue »).
 - `proposition`, `autres` (« Aussi juste ») et `tests` (2 traductions justes de plus, tournées autrement) doivent obtenir
   4 / 4 : `python3 outils/theme-controle.py flashcards/themes/anglais/<date>.js` jusqu'à ce que tout soit ✅, puis essayer
   soi-même **au moins six traductions justes par phrase**, tournées autrement (synonymes, ordre, structure, prétérit ou present

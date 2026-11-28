@@ -229,10 +229,17 @@
     if (!l) return '';
     return '<a class="th-lecon" href="' + esc(L.lecons + 'lecon' + l.n + '.html' + (l.ancre ? '#' + l.ancre : '')) + '">' + t('Revoir : Leçon ' + l.n + ' · ' + l.titre) + ' →</a>';
   }
-  function carteFaute(L, f) {
-    var lourd = GRAVES[f.type];
+  /* Les mots mêmes de l'élève qui ont déclenché la faute (sinon la forme fautive prévue) */
+  function motsEleve(brut, passage, f) {
+    var r = passage != null ? C.situer(brut, passage) : null;
+    if (!r) return f.faux;
+    var mots = String(brut || '').split(/\s+/).filter(Boolean).slice(r[0], r[1] + 1).join(' ');
+    return mots.replace(/^[«"“(]+|[,;:.!?»"”)]+$/g, '') || f.faux;
+  }
+  function carteFaute(L, f, brut, passage) {
+    var lourd = GRAVES[f.type], faux = brut == null ? f.faux : motsEleve(brut, passage, f);
     return '<li class="th-faute"><div class="th-f-tete"><span class="th-badge' + (lourd ? ' grave' : '') + '">' + t((TYPES[f.type] || f.type) + ' · −' + note(f.pts)) + '</span>' +
-      '<span class="th-f-corr"><s lang="' + L.lang + '">' + esc(f.faux) + '</s> → <b lang="' + L.lang + '">' + esc(f.juste) + '</b></span></div>' +
+      '<span class="th-f-corr"><s lang="' + L.lang + '">' + esc(faux) + '</s> → <b lang="' + L.lang + '">' + esc(f.juste) + '</b></span></div>' +
       '<p><b>Pourquoi c’est faux.</b> ' + h(f.pourquoi) + '</p>' +
       '<p><b>La règle.</b> ' + h(f.regle) + '</p>' +
       '<p class="th-ex"><b>Exemple.</b> <span lang="' + L.lang + '">' + esc(f.ex) + '</span> <span class="th-exfr">(' + t(f.exfr) + ')</span></p>' +
@@ -327,7 +334,7 @@
     (r.passagesCartes || []).forEach(function (x, k) { if (connue(courant.langue, r.cartes[k])) zones.push({ passage: x, c: 'bien' }); });
     r.morceaux.forEach(function (m, k) {
       var mc = p.morceaux[k];
-      if (m.etat === 'faute') m.fautes.forEach(function (f) { items.push(carteFaute(L, f)); });
+      if (m.etat === 'faute') m.fautes.forEach(function (f, j) { items.push(carteFaute(L, f, brut, m.passages[j])); });
       else if (m.etat === 'inconnu') {
         items.push('<li class="th-faute"><div class="th-f-tete"><span class="th-badge grave">' + t('Faux · −' + note(mc.pts)) + '</span>' +
           '<span class="th-f-corr">' + t('« ' + mc.fr + ' »') + ' → <b lang="' + L.lang + '">' + esc(mc.en) + '</b></span></div>' +

@@ -73,28 +73,31 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-27"] = {
               }
             },
             {
-              re: [
-                "agency (british|britannic)",
-                "britannic"
-              ],
+              re: ["agency (british|britannic)"],
               type: "gallicisme",
               pts: 0.25,
               faux: "the agency British of health security",
               juste: "the British health security agency",
               test: "The agency British of health security puts the number of heat-related deaths in England during the summer of 2026 at 5,258, the highest total since records began in 2016.",
-              pourquoi: "En anglais, l'adjectif épithète se place devant le nom et ne s'accorde pas : the British agency, jamais the agency British. Britannic est réservé à quelques titres anciens (Her Britannic Majesty).",
+              pourquoi: "En anglais, l'adjectif épithète se place devant le nom et ne s'accorde pas : the British agency, jamais the agency British.",
               regle: "<b>Adjectif + nom</b> : a British agency, a public body. L'adjectif reste invariable.",
               ex: "A British company has built the new hospital.",
               exfr: "Une entreprise britannique a construit le nouvel hôpital.",
-              lecon: {
-                n: 8,
-                ancre: "adjectif-position",
-                titre: "La place de l'adjectif épithète"
-              },
-              carte: {
-                fr: "l'agence britannique",
-                en: "the British agency (adjectif devant)"
-              }
+              lecon: { n: 8, ancre: "adjectif-position", titre: "La place de l'adjectif épithète" },
+              carte: { fr: "l'agence britannique", en: "the British agency (adjectif devant)" }
+            },
+            {
+              re: ["britannic"],
+              type: "faux-sens",
+              pts: 0.25,
+              faux: "Britannic",
+              juste: "British",
+              test: "The Britannic health security agency puts the number of heat-related deaths in England during the summer of 2026 at 5,258, the highest total since records began in 2016.",
+              pourquoi: "L'adjectif courant est British. Britannic ne survit que dans quelques titres anciens (Her Britannic Majesty) et sonne archaïque dans la presse.",
+              regle: "Britannique : <b>British</b>.",
+              ex: "A British company has built the new hospital.",
+              exfr: "Une entreprise britannique a construit le nouvel hôpital.",
+              carte: { fr: "britannique", en: "British" }
             }
           ]
         },
@@ -256,28 +259,31 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-27"] = {
               }
             },
             {
-              re: [
-                "(on|at) (the )?summer",
-                "(at|to) england"
-              ],
+              re: ["(on|at) (the )?summer"],
               type: "grammaire",
               pts: 0.25,
-              faux: "at England on the summer of 2026",
-              juste: "in England during the summer of 2026",
-              test: "The UK Health Security Agency puts the number of heat-related deaths at England on the summer of 2026 at 5,258, the highest total since records began in 2016.",
-              pourquoi: "Un pays et une saison sont vus comme des espaces qui contiennent l'événement : in England, in summer (ou during the summer). On s'emploie pour un jour, at pour un point précis.",
-              regle: "<b>In</b> + pays, saison (in England, in summer). <b>On</b> + jour. <b>At</b> + heure, point précis.",
+              faux: "on the summer of 2026",
+              juste: "during the summer of 2026",
+              test: "The UK Health Security Agency puts the number of heat-related deaths in England on the summer of 2026 at 5,258, the highest total since records began in 2016.",
+              pourquoi: "Une saison est une période qui contient l'événement : in summer, in the summer of 2026, ou during the summer. On s'emploie pour un jour, at pour un moment précis.",
+              regle: "<b>In</b> + saison, mois, année (in summer, in 2026). <b>On</b> + jour. <b>At</b> + heure.",
               ex: "Many hospitals overheat in summer.",
               exfr: "Beaucoup d'hôpitaux surchauffent l'été.",
-              lecon: {
-                n: 9,
-                ancre: "temps-detail",
-                titre: "In, on, at : la position dans le temps"
-              },
-              carte: {
-                fr: "en Angleterre, en été",
-                en: "in England, in summer"
-              }
+              lecon: { n: 9, ancre: "temps-detail", titre: "In, on, at : la position dans le temps" },
+              carte: { fr: "en Angleterre, en été", en: "in England, in summer" }
+            },
+            {
+              re: ["(at|to) england"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "at England",
+              juste: "in England",
+              test: "The UK Health Security Agency puts the number of heat-related deaths at England during the summer of 2026 at 5,258, the highest total since records began in 2016.",
+              pourquoi: "Un pays est vu comme un espace qui contient l'événement : in England, in France. At ne s'emploie que pour un lieu précis, un point (at the hospital, at the airport).",
+              regle: "<b>In</b> + pays, ville (in England, in London). <b>At</b> + lieu précis (at the hospital).",
+              ex: "Hospitals in England struggled during the heatwave.",
+              exfr: "Les hôpitaux en Angleterre ont eu du mal pendant la canicule.",
+              carte: { fr: "en Angleterre", en: "in England" }
             }
           ]
         },
@@ -652,28 +658,32 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-27"] = {
           ],
           fautes: [
             {
-              re: [
-                "it is ((above all|mainly|mostly|chiefly|primarily|especially|particularly|in particular|first and foremost|principally|largely|essentially|predominantly) )?the (first 2|2 first)",
-                "(these|those|they|this) (are|is|were) ((above all|mainly|mostly|chiefly|primarily|especially|particularly|in particular|first and foremost|principally|largely|essentially|predominantly) )?the (first 2|2 first)"
-              ],
+              re: ["(these|those|they|this) (are|is|were) ((above all|mainly|mostly|chiefly|primarily|especially|particularly|in particular|first and foremost|principally|largely|essentially|predominantly) )?the (first 2|2 first)"],
               type: "grammaire",
               pts: 0.75,
-              faux: "These are above all the first two heatwaves that killed",
-              juste: "It was above all the first two heatwaves that were the deadliest",
+              faux: "These are above all the first two heatwaves that…",
+              juste: "It was above all the first two heatwaves that…",
               test: "These are above all the first two heatwaves, in late May and late June, that were the deadliest: on their own, they caused more than 3,000 deaths.",
-              pourquoi: "« Ce sont … qui » ne se calque pas par these are : la mise en relief se fait avec it, toujours au singulier (it was the heatwaves that…). Et quand les faits sont passés, it is devient it was.",
+              pourquoi: "« Ce sont … qui » ne se calque pas par these are : la mise en relief se fait avec it, toujours au singulier, même devant un pluriel (it was the heatwaves that…).",
               regle: "Phrase clivée : <b>it is / it was + élément + that</b> (it was the heatwaves that killed). It était au passé si la phrase est au passé.",
               ex: "It was the June heatwave that caused the most deaths.",
               exfr: "C'est la canicule de juin qui a fait le plus de morts.",
-              lecon: {
-                n: 29,
-                ancre: "cleft",
-                titre: "La phrase clivée : it is / was … that"
-              },
-              carte: {
-                fr: "ce sont … qui (passé)",
-                en: "it was … that"
-              }
+              lecon: { n: 29, ancre: "cleft", titre: "La phrase clivée : it is / was … that" },
+              carte: { fr: "ce sont … qui (passé)", en: "it was … that" }
+            },
+            {
+              re: ["it is ((above all|mainly|mostly|chiefly|primarily|especially|particularly|in particular|first and foremost|principally|largely|essentially|predominantly) )?the (first 2|2 first)"],
+              type: "grammaire",
+              pts: 0.5,
+              faux: "It is above all the first two heatwaves that…",
+              juste: "It was above all the first two heatwaves that…",
+              test: "It is above all the first two heatwaves, in late May and late June, that were the deadliest: on their own, they caused more than 3,000 deaths.",
+              pourquoi: "La phrase clivée avec it est la bonne, mais les canicules sont passées : it is devient it was, au même temps que le reste de la phrase.",
+              regle: "Phrase clivée : <b>it is / it was + élément + that</b> (it was the heatwaves that killed). It était au passé si la phrase est au passé.",
+              ex: "It was the June heatwave that caused the most deaths.",
+              exfr: "C'est la canicule de juin qui a fait le plus de morts.",
+              lecon: { n: 29, ancre: "cleft", titre: "La phrase clivée : it is / was … that" },
+              carte: { fr: "ce sont … qui (passé)", en: "it was … that" }
             },
             {
               re: [
@@ -1284,28 +1294,31 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-27"] = {
               }
             },
             {
-              re: [
-                "had (already )?(announce|announces|announcing)",
-                "announced (to|at) (the press )?that"
-              ],
+              re: ["had (already )?(announce|announces|announcing)"],
               type: "grammaire",
               pts: 0.5,
               faux: "the government had announce that",
               juste: "the government had announced that",
               test: "As early as September, the government had announce that more than 32 million pounds would be used to improve cooling and ventilation in hospitals.",
-              pourquoi: "Le past perfect se forme avec had + participe passé : had announced. Et announce se construit directement avec that, sans préposition.",
+              pourquoi: "Le past perfect se forme avec had + participe passé : had announced.",
               regle: "<b>Had + participe passé</b> (had announced). <b>Announce that</b> + proposition.",
               ex: "The minister had announced that hospitals would get more money.",
               exfr: "Le ministre avait annoncé que les hôpitaux recevraient plus d'argent.",
-              lecon: {
-                n: 16,
-                ancre: "formation",
-                titre: "La formation du past perfect"
-              },
-              carte: {
-                fr: "avait annoncé que",
-                en: "had announced that"
-              }
+              lecon: { n: 16, ancre: "formation", titre: "La formation du past perfect" },
+              carte: { fr: "avait annoncé que", en: "had announced that" }
+            },
+            {
+              re: ["announced (to|at) that"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "had announced to that",
+              juste: "the government had announced that",
+              test: "As early as September, the government had announced to that more than 32 million pounds would be used to improve cooling and ventilation in hospitals.",
+              pourquoi: "Announce se construit directement avec that, sans préposition : had announced that. To n'a sa place que devant un destinataire (announced to the press that).",
+              regle: "<b>Announce that</b> + proposition (announce sth to sb).",
+              ex: "The minister had announced that hospitals would get more money.",
+              exfr: "Le ministre avait annoncé que les hôpitaux recevraient plus d'argent.",
+              carte: { fr: "annoncer que", en: "to announce that (sans préposition)" }
             }
           ]
         },

@@ -98,14 +98,40 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
               carte: { fr: "est devenue", en: "became (become, became, become)" }
             },
             {
-              re: ["of the nasa\\b", "the nasa's", "\\b(sonde|sound)\\b"],
+              re: ["\\bis (now )?the first\\b"],
+              type: "grammaire",
+              pts: 0.5,
+              faux: "is now the first object",
+              juste: "became the first",
+              test: "On 18 November, NASA's Voyager 1 probe is now the first human-made object to be one light-day from Earth, that is, about 25.9 billion kilometres away.",
+              pourquoi: "« Est devenue » raconte un changement qui a eu lieu le 18 novembre : l'anglais emploie become au prétérit, became. Le présent is now décrit seulement la situation d'aujourd'hui et ne colle plus avec la date placée en tête de phrase.",
+              regle: "Fait daté : <b>prétérit</b> (became). Become = devenir ; be = être.",
+              ex: "In 2012, Voyager 1 became the first probe to reach interstellar space.",
+              exfr: "En 2012, Voyager 1 est devenue la première sonde à atteindre l'espace interstellaire.",
+              carte: { fr: "est devenue (le 18 novembre)", en: "became (prétérit + date)" }
+            },
+            {
+              re: ["\\b(sonde|sound)\\b"],
               type: "gallicisme",
               pts: 0.25,
-              faux: "the sonde of the NASA",
+              faux: "the sonde Voyager 1",
+              juste: "the Voyager 1 probe",
+              test: "On 18 November, NASA's sonde Voyager 1 became the first human-made object to be one light-day from Earth, that is, about 25.9 billion kilometres away.",
+              pourquoi: "« Sonde » n'existe pas en anglais, et sound veut dire son : un engin envoyé explorer l'espace, c'est a probe, ou a space probe.",
+              regle: "Sonde spatiale : <b>a (space) probe</b>.",
+              ex: "The probe sent back its first images of Jupiter in 1979.",
+              exfr: "La sonde a renvoyé ses premières images de Jupiter en 1979.",
+              carte: { fr: "une sonde spatiale", en: "a (space) probe" }
+            },
+            {
+              re: ["of the nasa\\b", "the nasa's"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "the NASA's probe",
               juste: "NASA's probe / the NASA probe",
-              test: "On 18 November, the sonde Voyager 1 of the NASA became the first human-made object to be one light-day from Earth, that is, about 25.9 billion kilometres away.",
-              pourquoi: "Deux calques. « Sonde » n'existe pas en anglais dans ce sens (et sound veut dire son) : une sonde spatiale, c'est a probe. Et NASA, un sigle qui se lit comme un mot, se passe d'article : NASA's probe, the NASA probe, jamais the NASA's probe.",
-              regle: "Sonde spatiale : <b>a (space) probe</b>. Sigle lu comme un mot : <b>pas d'article</b> (NASA, NATO), génitif NASA's ou nom devant le nom (the NASA probe).",
+              test: "On 18 November, the NASA's Voyager 1 probe became the first human-made object to be one light-day from Earth, that is, about 25.9 billion kilometres away.",
+              pourquoi: "NASA est un sigle qui se lit comme un mot (comme NATO) : il ne prend pas d'article. « De la NASA » se rend par le génitif sans the (NASA's Voyager 1 probe) ou par NASA placé devant le nom (the NASA probe, où the porte sur probe). The NASA's probe met deux déterminants devant le même nom.",
+              regle: "Sigle lu comme un mot : <b>pas d'article</b> (NASA, NATO). Génitif : <b>NASA's probe</b>, sans the.",
               ex: "NASA's new telescope will be launched next year.",
               exfr: "Le nouveau télescope de la NASA sera lancé l'an prochain.",
               carte: { fr: "la sonde de la NASA", en: "NASA's probe, the NASA probe" }
@@ -179,14 +205,42 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
           ],
           fautes: [
             {
-              re: ["milliards?\\b", "billions (of )?(kilometers|kilometres|km)", "25 9 billions"],
+              re: ["milliards?\\b"],
+              type: "barbarisme",
+              pts: 0.5,
+              faux: "25.9 milliard",
+              juste: "25.9 billion",
+              test: "On 18 November, NASA's Voyager 1 probe became the first human-made object to be one light-day from Earth, that is, about 25.9 milliard kilometres away.",
+              pourquoi: "Milliard n'existe pas en anglais : un milliard (mille millions), c'est a billion.",
+              regle: "Un milliard : <b>a billion</b>. Un million : a million.",
+              ex: "The project cost 3 billion dollars.",
+              exfr: "Le projet a coûté 3 milliards de dollars.",
+              lecon: { n: 11, ancre: "grands-nombres", titre: "Les grands nombres : billion" },
+              carte: { fr: "25,9 milliards de kilomètres", en: "25.9 billion kilometres (billion invariable)" }
+            },
+            {
+              re: ["billions (of )?(kilometers|kilometres|km)", "25 9 billions"],
               type: "grammaire",
               pts: 0.5,
-              faux: "25.9 milliards / 25.9 billions kilometres",
+              faux: "25.9 billions kilometres",
               juste: "25.9 billion kilometres",
               test: "On 18 November, NASA's Voyager 1 probe became the first human-made object to be one light-day from Earth, that is, about 25.9 billions kilometres away.",
-              pourquoi: "Milliard n'existe pas en anglais : un milliard, c'est a billion. Après un nombre, billion (comme million, thousand, hundred) reste invariable : 25.9 billion kilometres. Le pluriel billions ne s'emploie que seul, au sens vague (billions of stars).",
+              pourquoi: "Après un nombre, billion (comme million, thousand, hundred) reste invariable : 25.9 billion kilometres. Le pluriel billions ne s'emploie que seul, au sens vague (billions of stars, des milliards d'étoiles).",
               regle: "<b>Nombre + billion / million / thousand</b> sans s (25.9 billion). <b>Billions of</b> au sens vague (des milliards de).",
+              ex: "The project cost 3 billion dollars.",
+              exfr: "Le projet a coûté 3 milliards de dollars.",
+              lecon: { n: 11, ancre: "grands-nombres", titre: "Les grands nombres : billion" },
+              carte: { fr: "25,9 milliards de kilomètres", en: "25.9 billion kilometres (billion invariable)" }
+            },
+            {
+              re: ["billions? of (kilometers|kilometres|km)"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "25.9 billion of kilometres",
+              juste: "25.9 billion kilometres",
+              test: "On 18 November, NASA's Voyager 1 probe became the first human-made object to be one light-day from Earth, that is, about 25.9 billion of kilometres away.",
+              pourquoi: "Après un nombre, billion (comme million, thousand, hundred) se place directement devant le nom, sans of : 25.9 billion kilometres. Le de de « milliards de kilomètres » ne se traduit pas.",
+              regle: "<b>Nombre + billion + nom</b>, sans of (25.9 billion kilometres). <b>Billions of</b> seulement au sens vague (des milliards de).",
               ex: "The project cost 3 billion dollars.",
               exfr: "Le projet a coûté 3 milliards de dollars.",
               lecon: { n: 11, ancre: "grands-nombres", titre: "Les grands nombres : billion" },
@@ -234,20 +288,33 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
           ],
           fautes: [
             {
-              re: ["according (with |at |of )?(the )?nasa", "(following|after|selon) (the )?nasa\\b"],
+              re: ["according (with |at |of )?(the )?nasa"],
               type: "grammaire",
               pts: 0.25,
-              faux: "according the NASA / following NASA",
+              faux: "according NASA",
               juste: "according to NASA",
               test: "According the NASA, a radio signal now takes 24 hours to reach it, so a question sent to the probe only gets an answer two days later.",
-              pourquoi: "According se construit toujours avec to : la préposition fait partie de l'expression. Following veut dire « à la suite de », pas « selon ».",
+              pourquoi: "According se construit toujours avec to : la préposition fait partie de l'expression (according to NASA).",
               regle: "Selon, d'après : <b>according to</b> + source (according to NASA, according to the report).",
               ex: "According to the scientists, the probe is still healthy.",
               exfr: "Selon les scientifiques, la sonde est toujours en bon état.",
               carte: { fr: "selon la NASA", en: "according to NASA" }
             },
             {
-              re: ["(to|by|says|said) the nasa\\b", "^the nasa\\b"],
+              re: ["(following|after|selon) (the )?nasa\\b"],
+              type: "faux-sens",
+              pts: 0.25,
+              faux: "following NASA",
+              juste: "according to NASA",
+              test: "Following NASA, a radio signal now takes 24 hours to reach it, so a question sent to the probe only gets an answer two days later.",
+              pourquoi: "Following veut dire « à la suite de » (following the launch, après le lancement) et after « après » : aucun des deux ne signifie « selon ». Pour citer une source : according to NASA.",
+              regle: "Selon, d'après : <b>according to</b> + source (according to NASA, according to the report).",
+              ex: "According to the scientists, the probe is still healthy.",
+              exfr: "Selon les scientifiques, la sonde est toujours en bon état.",
+              carte: { fr: "selon la NASA", en: "according to NASA" }
+            },
+            {
+              re: ["(to|by|says|said) the nasa\\b", "according (with |at |of )?the nasa\\b", "^the nasa\\b"],
               type: "grammaire",
               pts: 0.25,
               faux: "according to the NASA",
@@ -291,17 +358,30 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
               carte: { fr: "mettre 24 heures à faire qqch", en: "to take 24 hours to do sth" }
             },
             {
-              re: ["reach(es|ing)? (to|at) (it|the probe|the spacecraft|voyager|her|him)\\b", "arrive (to|at) (her|him)\\b", "reach (her|him)\\b"],
+              re: ["reach(es|ing)? (to|at) (it|the probe|the spacecraft|voyager|her|him)\\b"],
               type: "grammaire",
               pts: 0.5,
               faux: "to reach to it",
               juste: "to reach it",
               test: "According to NASA, a radio signal now takes 24 hours to reach to it, so a question sent to the probe only gets an answer two days later.",
-              pourquoi: "« Parvenir à » se traduit par reach, un verbe transitif : il prend directement son complément, sans to ni at. Et la sonde est une chose : it, jamais her (lui ne désigne pas une personne ici).",
+              pourquoi: "« Parvenir à » se traduit par reach, un verbe transitif : il prend directement son complément, sans to ni at (reach it, reach the probe).",
               regle: "<b>Reach + complément direct</b> (reach the probe, reach an agreement). Avec arrive, get : <b>arrive at, get to</b>.",
               ex: "The message reached the team the next day.",
               exfr: "Le message est parvenu à l'équipe le lendemain.",
               carte: { fr: "parvenir à la sonde", en: "to reach the probe (sans préposition)" }
+            },
+            {
+              re: ["(reach(es|ing)?|reach(es|ing)? (to|at)|arrive (to|at)) (her|him)\\b"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "to reach her",
+              juste: "to reach it",
+              test: "According to NASA, a radio signal now takes 24 hours to reach her, so a question sent to the probe only gets an answer two days later.",
+              pourquoi: "La sonde est une chose : l'anglais la reprend par it. Her et him ne désignent que des personnes ; le féminin de « la sonde » ne passe pas en anglais.",
+              regle: "Chose : <b>it</b> (its). Personne : he / she, him / her.",
+              ex: "The signal reached the probe and the probe answered it.",
+              exfr: "Le signal est parvenu à la sonde, et la sonde y a répondu.",
+              carte: { fr: "la sonde (pronom)", en: "it (une chose)" }
             },
             {
               re: ["(for|of) (reaching|to reach|joining) (it|the probe|the spacecraft|voyager)"],
@@ -387,20 +467,31 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
               carte: { fr: "deux jours plus tard", en: "two days later" }
             },
             {
-              re: [
-                "(gets|receives|obtains|has) (her|his) (answer|reply|response)",
-                "(does not|will not) (get|receive|obtain|have) (its |an |a |the |her |his )?(answer|reply|response) (that|than|only|but)\\b"
-              ],
+              re: ["(does not|will not) (get|receive|obtain|have) (its |an |a |the |her |his )?(answer|reply|response) (that|than|only|but)\\b"],
               type: "grammaire",
               pts: 0.5,
               faux: "does not get its answer than two days later",
               juste: "only gets an answer two days later",
               test: "According to NASA, a radio signal now takes 24 hours to reach it, so a question sent to the probe does not get its answer than two days later.",
-              pourquoi: "« Ne … que » ne se traduit pas par une négation suivie de than ou that : la phrase anglaise devient fausse ou négative. Il suffit de only devant le verbe, ou de not … until (pas avant). Et la réponse appartient à une question, une chose : its, jamais her.",
+              pourquoi: "« Ne … que » ne se traduit pas par une négation suivie de than ou that : la phrase anglaise devient fausse ou négative. Il suffit de only devant le verbe, ou de not … until (pas avant).",
               regle: "Ne … que : <b>only</b> (it only gets an answer two days later) ou <b>not … until</b> (it does not get an answer until two days later).",
               ex: "We only heard the news this morning.",
               exfr: "Nous n'avons appris la nouvelle que ce matin.",
               carte: { fr: "ne … que deux jours plus tard", en: "only two days later / not until two days later" }
+            },
+            {
+              re: ["(gets|receives|obtains|has) (her|his) (answer|reply|response)"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "gets her answer",
+              juste: "gets an answer",
+              test: "According to NASA, a radio signal now takes 24 hours to reach it, so a question sent to the probe only gets her answer two days later.",
+              pourquoi: "La réponse revient à la question, une chose : le possessif d'une chose est its, jamais her ni his. Le plus naturel est d'ailleurs l'article : it only gets an answer.",
+              regle: "Possessif d'une chose : <b>its</b>. Personne : his, her.",
+              ex: "The question got its answer two days later.",
+              exfr: "La question a reçu sa réponse deux jours plus tard.",
+              lecon: { n: 3, ancre: "possessifs", titre: "Adjectifs et pronoms possessifs" },
+              carte: { fr: "sa réponse (d'une chose)", en: "its answer" }
             }
           ]
         }
@@ -446,17 +537,30 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
               carte: { fr: "une mission de cinq ans", en: "a five-year mission (adjectif composé invariable)" }
             },
             {
-              re: ["(lanced|lanched|lunched|launching) (in )?1977", "^launching\\b"],
+              re: ["(lanced|lanched|lunched) (in )?1977"],
               type: "barbarisme",
               pts: 0.5,
-              faux: "Lanced in 1977 / Launching in 1977",
+              faux: "Lanced in 1977",
               juste: "Launched in 1977",
               test: "Lanced in 1977 for a five-year mission, it has been operating for 49 years, but its plutonium generators now produce only about 210 watts, compared with 470 at launch.",
-              pourquoi: "« Lancer » une fusée ou une sonde se dit to launch (launched, launched). « Lanced » est un calque qui n'existe pas dans ce sens, et le participe présent launching aurait un sens actif (en lançant).",
+              pourquoi: "« Lanced » est un calque de lancer : to lance veut dire inciser (une plaie), et lunch veut dire déjeuner. Lancer une fusée ou une sonde se dit to launch (launched, launched).",
               regle: "Lancer (une sonde, une campagne) : <b>to launch</b>. Participe passé en tête de phrase pour « lancée en » : <b>launched in</b>.",
               ex: "Launched in 1990, the Hubble telescope is still working.",
               exfr: "Lancé en 1990, le télescope Hubble fonctionne toujours.",
               carte: { fr: "lancée en 1977", en: "launched in 1977" }
+            },
+            {
+              re: ["launching (in )?1977", "^launching\\b"],
+              type: "grammaire",
+              pts: 0.5,
+              faux: "Launching in 1977",
+              juste: "Launched in 1977",
+              test: "Launching in 1977 for a five-year mission, it has been operating for 49 years, but its plutonium generators now produce only about 210 watts, compared with 470 at launch.",
+              pourquoi: "« Lancée en 1977 » a un sens passif : la sonde a été lancée. Le participe présent launching aurait un sens actif (« en lançant ») et ferait de la sonde celle qui lance. En tête de phrase, le participe passé dit le passif : Launched in 1977.",
+              regle: "En tête de phrase : <b>participe passé</b> pour un sens passif (launched in 1977, lancée en 1977) ; V-ing pour un sens actif.",
+              ex: "Launched in 1990, the Hubble telescope is still working.",
+              exfr: "Lancé en 1990, le télescope Hubble fonctionne toujours.",
+              carte: { fr: "lancée en 1977", en: "launched in 1977 (participe passé, sens passif)" }
             }
           ]
         },
@@ -558,17 +662,30 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
           ],
           fautes: [
             {
-              re: ["(at|on|in) (the |its )?(launching|lancement)\\b", "(at|on|in) (the |its )?(departure|depart)\\b"],
+              re: ["(at|on|in) (the |its )?(launching|lancement)\\b"],
               type: "gallicisme",
               pts: 0.25,
-              faux: "at the launching / at the departure",
+              faux: "at the launching",
               juste: "at launch",
               test: "Launched in 1977 for a five-year mission, it has been operating for 49 years, but its plutonium generators now produce only about 210 watts, compared with 470 at the launching.",
-              pourquoi: "« Au lancement » se dit at launch, sans article : launch est ici un nom d'événement. Launching est la forme en -ing du verbe (l'action de lancer), et departure s'emploie pour un train ou un voyageur, pas pour une fusée.",
+              pourquoi: "« Au lancement » se dit at launch, sans article : launch est ici un nom d'événement, comme dans at birth. Launching est la forme en -ing du verbe, l'action de lancer.",
               regle: "Au lancement : <b>at launch</b> (ou when it was launched). Au décollage : <b>at liftoff</b>.",
               ex: "The rocket weighed 600 tonnes at launch.",
               exfr: "La fusée pesait 600 tonnes au lancement.",
               carte: { fr: "au lancement", en: "at launch" }
+            },
+            {
+              re: ["(at|on|in) (the |its )?(departure|depart)\\b"],
+              type: "faux-sens",
+              pts: 0.25,
+              faux: "at the departure",
+              juste: "at launch",
+              test: "Launched in 1977 for a five-year mission, it has been operating for 49 years, but its plutonium generators now produce only about 210 watts, compared with 470 at the departure.",
+              pourquoi: "Departure s'emploie pour le départ d'un train, d'un avion ou d'un voyageur. Pour une fusée ou une sonde, le départ, c'est le lancement : at launch.",
+              regle: "Au lancement : <b>at launch</b> (ou when it was launched). Au décollage : <b>at liftoff</b>.",
+              ex: "The rocket weighed 600 tonnes at launch.",
+              exfr: "La fusée pesait 600 tonnes au lancement.",
+              carte: { fr: "au lancement (d'une sonde)", en: "at launch (departure = départ d'un voyageur)" }
             },
             {
               re: ["(compared|comparing|comparison) (at|than|of|by) (the )?470"],
@@ -736,16 +853,26 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
           ],
           fautes: [
             {
-              re: [
-                "(entered|enter|enters|entering) (in|into) (it|interstellar|the interstellar)",
-                "where (it|the probe|the spacecraft|voyager( 1)?|she) (entered|has entered|went in|got in|was entered|is entered)\\b"
-              ],
+              re: ["(entered|enter|enters|entering) (in|into) (it|interstellar|the interstellar)"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "entered into it",
+              juste: "entered it",
+              test: "In the face of this decline, NASA has switched off its instruments one by one: only two out of ten are still working in interstellar space; it entered into it in 2012.",
+              pourquoi: "« Entrer dans » un lieu se dit to enter, sans préposition : the probe entered interstellar space. Enter into ne s'emploie que pour un accord ou une discussion (enter into talks).",
+              regle: "<b>Enter + complément direct</b> (enter a room, enter interstellar space).",
+              ex: "The firm entered the Asian market last year.",
+              exfr: "L'entreprise est entrée sur le marché asiatique l'an dernier.",
+              carte: { fr: "entrer dans (un lieu)", en: "to enter + complément direct" }
+            },
+            {
+              re: ["where (it|the probe|the spacecraft|voyager( 1)?|she) (entered|has entered|went in|got in|was entered|is entered)\\b"],
               type: "grammaire",
               pts: 0.25,
               faux: "where it entered in 2012",
               juste: "which it entered in 2012",
               test: "In the face of this decline, NASA has switched off its instruments one by one: only two out of ten are still working in interstellar space, where it entered in 2012.",
-              pourquoi: "« Entrer dans » se dit to enter, sans préposition : the probe entered interstellar space. Le verbe a donc besoin d'un complément direct, et le relatif qui le remplace est which (ou that), pas where : which it entered in 2012.",
+              pourquoi: "Enter prend un complément direct (enter a room) : le relatif qui le remplace est donc which (ou that), pas where. Where reprend un lieu avec un verbe qui se construit avec une préposition (the place where it stopped).",
               regle: "<b>Enter + complément direct</b> (enter a room, enter the market). Relatif complément direct : <b>which / that</b>.",
               ex: "The firm entered the Asian market last year.",
               exfr: "L'entreprise est entrée sur le marché asiatique l'an dernier.",
@@ -753,7 +880,7 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
               carte: { fr: "où elle est entrée (l'espace)", en: "which it entered (enter + complément direct)" }
             },
             {
-              re: ["(the )?space interstellar", "\\binterstellaire\\b", "\\binterstellary\\b", "\\binterstellare\\b"],
+              re: ["(the )?space interstellar"],
               type: "grammaire",
               pts: 0.5,
               faux: "in the space interstellar",
@@ -765,6 +892,19 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
               exfr: "Les scientifiques savent encore peu de choses de l'espace lointain.",
               lecon: { n: 8, ancre: "adjectif-position", titre: "La place de l'adjectif épithète" },
               carte: { fr: "l'espace interstellaire", en: "interstellar space" }
+            },
+            {
+              re: ["\\binterstellaire\\b", "\\binterstellary\\b", "\\binterstellare\\b"],
+              type: "barbarisme",
+              pts: 0.25,
+              faux: "interstellaire",
+              juste: "interstellar",
+              test: "In the face of this decline, NASA has switched off its instruments one by one: only two out of ten are still working in interstellaire space, which it entered in 2012.",
+              pourquoi: "L'adjectif anglais est interstellar, sans e final ni y : interstellaire est le mot français.",
+              regle: "Interstellaire : <b>interstellar</b> (stellar, solar, polar).",
+              ex: "Scientists still know little about deep space.",
+              exfr: "Les scientifiques savent encore peu de choses de l'espace lointain.",
+              carte: { fr: "interstellaire", en: "interstellar" }
             }
           ]
         }
@@ -1002,20 +1142,31 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-25"] = {
               carte: { fr: "comme l'espère son équipe", en: "as its team hopes (as + proposition)" }
             },
             {
-              re: [
-                "(as|like) (its|the|his|her|their) (team|engineers|mission team|scientists|managers|team members|controllers|operators|mission managers|staff|experts|project team) (wish|wishes|wished|wait|waits|awaits)\\b",
-                "(his|her) (team|engineers|mission team|scientists|managers|team members|controllers|operators|mission managers|staff|experts|project team)"
-              ],
+              re: ["(as|like) (its|the|his|her|their) (team|engineers|mission team|scientists|managers|team members|controllers|operators|mission managers|staff|experts|project team) (wish|wishes|wished|wait|waits|awaits)\\b"],
               type: "faux-sens",
               pts: 0.25,
               faux: "as its team wishes",
               juste: "as its team hopes",
               test: "NASA aims to keep its instruments running until the probe's 50th anniversary, in the summer of 2027; it remains to be seen whether it will last another three to five years, as its team wishes.",
-              pourquoi: "« Espérer » se dit to hope. « As its team wishes » veut dire « selon le bon vouloir de l'équipe », et to wait (attendre) est un faux ami d'espérer. Et l'équipe est celle de la sonde : its, ni his ni her.",
+              pourquoi: "« Espérer » se dit to hope. To wish veut dire souhaiter, avec une nuance de bon vouloir (« comme le souhaite l'équipe »), et to wait veut dire attendre.",
               regle: "Espérer : <b>to hope</b> (as its team hopes). Souhaiter : to wish. Attendre : to wait.",
               ex: "Scientists hope to hear from the probe again.",
               exfr: "Les scientifiques espèrent avoir à nouveau des nouvelles de la sonde.",
               carte: { fr: "espérer", en: "to hope (wish = souhaiter, wait = attendre)" }
+            },
+            {
+              re: ["(his|her) (team|engineers|mission team|scientists|managers|team members|controllers|operators|mission managers|staff|experts|project team)"],
+              type: "grammaire",
+              pts: 0.25,
+              faux: "as his team hopes",
+              juste: "as its team hopes",
+              test: "NASA aims to keep its instruments running until the probe's 50th anniversary, in the summer of 2027; it remains to be seen whether it will last another three to five years, as his team hopes.",
+              pourquoi: "L'équipe est celle de la sonde, une chose : le possessif est its. His et her renvoient à une personne.",
+              regle: "Possessif d'une chose : <b>its</b>. Personne : his, her.",
+              ex: "The probe and its team have made history.",
+              exfr: "La sonde et son équipe sont entrées dans l'histoire.",
+              lecon: { n: 3, ancre: "possessifs", titre: "Adjectifs et pronoms possessifs" },
+              carte: { fr: "son équipe (de la sonde)", en: "its team" }
             }
           ]
         }

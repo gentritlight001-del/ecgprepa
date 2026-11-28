@@ -130,7 +130,7 @@
   function lexique(phrase) {
     if (phrase._lex) return phrase._lex;
     var lex = {};
-    function ajouter(p) { (normaliserMotif(p).match(/[a-z']+/g) || []).forEach(function (m) { lex[m.replace(/'/g, '')] = 1; lex[m] = 1; }); }
+    function ajouter(p) { (normaliserMotif(p).replace(/\\[a-zA-Z]/g, ' ').match(/[a-z']+/g) || []).forEach(function (m) { lex[m.replace(/'/g, '')] = 1; lex[m] = 1; }); }
     (phrase.morceaux || []).forEach(function (m) {
       (m.ok || []).forEach(ajouter);
       (m.fautes || []).forEach(function (f) { (f.re || []).forEach(ajouter); });
