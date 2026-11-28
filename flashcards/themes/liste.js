@@ -23,3 +23,14 @@ window.ECG_THEMES = {
       cartes: ["440a3bbc91", "b828465044", "3c60232891", "7cf7050d17", "296c401334", "17f96e1334", "756941bfae"], aides: 8 }
   ]
 };
+
+/* Un thème daté d'un jour à venir n'est pas encore publié : ECG_THEMES ne garde que les thèmes du jour et des jours
+   passés (date de l'appareil de l'élève), pour toutes les pages qui lisent ce fichier. La liste complète reste dans
+   ECG_THEMES_TOUS (outils/theme-controle.py). Une adresse theme.html#anglais/<date> ouvre quand même un thème à venir. */
+(function () {
+  var d = new Date(), j = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var tous = window.ECG_THEMES, publies = {};
+  Object.keys(tous).forEach(function (k) { publies[k] = tous[k].filter(function (x) { return x.date <= j; }); });
+  window.ECG_THEMES_TOUS = tous;
+  window.ECG_THEMES = publies;
+})();
