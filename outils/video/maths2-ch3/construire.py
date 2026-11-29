@@ -150,7 +150,7 @@ function rendreMaths(el) {{ renderMathInElement(el, {{ delimiters: [{{ left: '\\
     p.dur = Math.max(4, DEPART + p.voixDur + .9);
     p.voix = DEPART;
     // instant de chaque repère de ligne : le mot dans la voix (mots.json), sinon réparti
-    const mots = ((window.VOIX_MOTS || {{}})[i + 1] || []).map(([w, t]) => [w.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, ''), t]);
+    const mots = ((window.VOIX_MOTS || {{}})[i + 1] || []).map(([w, t]) => [w.toLowerCase().replace(/^(?:[ldjmnst]|qu)['’]/, '').replace(/[^a-zà-ÿ0-9]/g, ''), t]);
     let apres = -1;
     p.cues = p.l.map((w, k) => {{
       const c = w.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, '');

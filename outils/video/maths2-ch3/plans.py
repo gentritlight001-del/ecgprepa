@@ -326,7 +326,7 @@ dict(c=['3/note:piege', '3/note:retenir'], b='',
      v="""Dernier piège : l'espérance de phi de X n'est pas phi de l'espérance. Pour X uniforme sur zéro un, l'espérance de X carré vaut un tiers,
      alors que le carré de l'espérance vaut un quart. À retenir de la partie trois : l'espérance est l'intégrale de x f de x, si elle converge
      absolument, et le transfert calcule l'espérance de phi de X avec la seule densité de X."""),
-dict(c=['partie:1', 'partie:3'], b='Prochaine vidéo : la variance et la loi normale (parties 4 et 5).', z=1,
+dict(c='ouverture:1', b='Prochaine vidéo : la variance et la loi normale (parties 4 et 5).',
      v="""Voilà pour les trois premières parties du chapitre : les densités, les quatre lois usuelles, et l'espérance, avec les cinq exercices de la
      colle neuf. La suite, la variance et la transformation affine d'une loi normale, dans la prochaine vidéo."""),
 ]
