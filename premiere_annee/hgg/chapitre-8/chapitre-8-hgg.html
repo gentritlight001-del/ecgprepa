@@ -1754,24 +1754,6 @@ body .rv-ov .at-ring{width:118px;height:118px;border-radius:50%;flex:none;displa
 body .rv-ov .at-ring div{width:88px;height:88px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
 body .rv-ov .at-ring b{font:600 2rem/1 var(--cit);color:var(--ink)}body .rv-ov .at-ring small{font:600 .7rem var(--bod);color:var(--dm)}
 body .rv-ov .at-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-body .rv-ov .at-sheet{display:none}
-@media print{
- body.hl-fiche-open > .hl-suj.open .rv-top{display:none!important}
- .hl-suj .at-app{display:none!important}
- html,body.hl-fiche-open,.hl-suj,.hl-suj .hl-fiche-scroll,.hl-suj .at-sheet{background:#fff!important}
- .hl-suj .at-sheet{display:block!important;page:corrige;color:#251c22;font:400 10.6pt/1.55 'Newsreader',Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- @page corrige{size:A4;margin:22mm 22mm 24mm}
- body.hl-fiche-open .hl-fiche{display:none!important}
- .at-sheet{font:400 11.5pt/1.65 'Newsreader',Georgia,serif!important;color:#000!important}
- .at-sheet p{margin:0;text-indent:1.2cm;text-align:justify;hyphens:auto;orphans:3;widows:3}
- .at-sheet .sh-cover{text-align:center;margin:0 0 20pt;padding:0 0 14pt;border-bottom:.6pt solid #000}
- .at-sheet .sh-kick{font:600 9pt 'Libre Franklin',sans-serif;letter-spacing:.18em;text-transform:uppercase}
- .at-sheet h1{font:600 20pt/1.25 'Newsreader',serif;margin:8pt 0 0;text-align:center;text-wrap:balance}
- .at-sheet h2{font:700 13pt 'Newsreader',serif;text-transform:uppercase;letter-spacing:.14em;text-align:center;margin:20pt 0 10pt;border:0;padding:0;display:block;color:#000;break-after:avoid}
- .at-sheet h3{font:700 12.5pt/1.35 'Newsreader',serif;margin:20pt 0 8pt;break-after:avoid}
- .at-sheet h4{font:italic 600 11.5pt/1.4 'Newsreader',serif;margin:14pt 0 6pt;break-after:avoid;color:#000;letter-spacing:0}
-}
-}
 
 body .rv-ov .at-app{max-width:980px;margin:0 auto;padding:0 0 90px}
 body .rv-ov .at-main.solo{display:block;padding-top:22px}
@@ -5054,7 +5036,7 @@ nav.sn.sn-archive #ecg-avatar{background:#2f242b;border:1px solid #6d2353;color:
   suj.setAttribute('role', 'dialog'); suj.setAttribute('aria-label', 'Accroches et sujet de dissertation');
   suj.innerHTML =
     rvHead('suj', 'data-sa="close"') +
-    `<div class="hl-fiche-scroll"><div class="at-app" data-role="at"></div><div class="at-sheet" data-role="atsheet"></div></div>`;
+    `<div class="hl-fiche-scroll"><div class="at-app" data-role="at"></div></div>`;
   document.body.appendChild(suj);
   const $s = r => suj.querySelector(`[data-role="${r}"]`);
   const hookById = id => HOOKS.find(h => h.id === id);
@@ -5358,7 +5340,7 @@ nav.sn.sn-archive #ecg-avatar{background:#2f242b;border:1px solid #6d2353;color:
   function atCorrige() {
     const E = ESSAY, I = E.intro, K = ['acc', 'def', 'ctx', 'prob', 'ann'];
     const introRows = [['Accroche', I[0].segs[0].t, 'acc', '#c98a0a'], ['Définition des termes', I[1].segs[0].t, 'def', '#138a6c'], ['Contexte', I[1].segs[1].t, 'ctx', '#2f4a6e'], ['Problématique', I[1].segs[2].t, 'prob', '#6d2353'], ['Annonce du plan', I[2].segs[0].t, 'ann', '#6d2353']];
-    let o = `<div class="at-cor"><div class="at-acts" style="margin:18px 0 6px"><button type="button" class="at-b p" data-at="print">Imprimer / PDF</button><button type="button" class="at-b" data-at="copycorr">Copier le corrigé</button></div>` +
+    let o = `<div class="at-cor"><div class="at-acts" style="margin:18px 0 6px"><button type="button" class="at-b p" data-at="pdf">Télécharger le PDF</button><button type="button" class="at-b" data-at="copycorr">Copier le corrigé</button></div>` +
       `<div class="at-kick" style="margin-top:14px">Corrigé détaillé de A à Z</div><h1 class="at-title">${nz(E.title)}</h1><p class="at-lead">Le sujet traité de bout en bout, avec en marge pourquoi chaque morceau marche.</p>` +
       `<nav class="at-cnav">${['Analyse', 'Problématique', 'Plan', 'Introduction', 'Développement', 'Conclusion'].map((x, i) => `<button type="button" data-esgo="c${i}">${x}</button>`).join('')}</nav>`;
     o += `<section class="at-cs" data-es="c0"><h2><i>1</i>Analyse du sujet</h2>${E.analysis.map(a => `<div class="at-crow"><b>${nz(a.l)}</b><p>${nz(plain(a.t))}</p></div>`).join('')}</section>`;
@@ -5376,18 +5358,62 @@ nav.sn.sn-archive #ecg-avatar{background:#2f242b;border:1px solid #6d2353;color:
     E.parts.forEach((p, a) => { o += '### ' + roman[a] + '. ' + p.t + '\n\n' + AT_PARTS[a].ch + '\n\n'; p.subs.forEach((sb, b) => { o += '**' + letter(b) + '. ' + sb.t + '**\n\n' + AT_SUBS[a * 3 + b].g.join(' ') + '\n\n' + (AT_SUBS[a * 3 + b].t ? AT_SUBS[a * 3 + b].t + '\n\n' : ''); }); if (a < 2) o += '> ' + AT_PARTS[a].cc + '\n\n'; });
     return o;
   }
-  function atSheetHTML() {
-    const E = ESSAY, I = E.intro, T = x => nz(plain(x)), P = x => `<p>${nz(x)}</p>`;
-    let o = `<header class="sh-cover"><div class="sh-kick">Dissertation · HGG</div><h1>${T(E.title).replace(/-/g, '\u2011')}</h1></header>` +
-      `<h2>Introduction</h2>` + P([I[0].segs[0].t, I[1].segs[0].t, I[1].segs[1].t].join(' ')) + P([I[1].segs[2].t, I[2].segs[0].t].join(' ')) +
-      `<h2 class="dv">Développement</h2>`;
+  function atBlocks() {
+    const E = ESSAY, I = E.intro, T = x => plain(x), B = [];
+    B.push(['kick', 'Dissertation · HGG'], ['h1', T(E.title)], ['h2', 'Introduction'], ['p', I[0].segs[0].t], ['p', [I[1].segs[0].t, I[1].segs[1].t].join(' ')], ['p', [I[1].segs[2].t, I[2].segs[0].t].join(' ')], ['h2', 'Développement']);
     E.parts.forEach((p, a) => {
-      o += `<h3>${roman[a]}. ${T(p.t)}</h3>` + P(AT_PARTS[a].ch);
-      p.subs.forEach((sb, b) => { const d = AT_SUBS[a * 3 + b]; o += `<h4>${letter(b)}. ${T(sb.t)}</h4>` + P(d.g.join(' ')) + (d.t ? P(d.t) : ''); });
-      if (a < 2) o += P(AT_PARTS[a].cc);
+      B.push(['h3', roman[a] + '. ' + T(p.t)], ['p', AT_PARTS[a].ch]);
+      p.subs.forEach((sb, b) => { const d = AT_SUBS[a * 3 + b]; B.push(['h4', letter(b) + '. ' + T(sb.t)], ['p', d.g.join(' ')]); if (d.t) B.push(['p', d.t]); });
+      if (a < 2) B.push(['p', AT_PARTS[a].cc]);
     });
-    o += `<h2>Conclusion</h2>` + E.concl.map(c => P(c.t)).join('');
-    return o;
+    B.push(['h2', 'Conclusion']); E.concl.forEach(c => B.push(['p', c.t]));
+    return B;
+  }
+  let atPdfLib = null;
+  function atLoadPdf() {
+    if (window.jspdf) return Promise.resolve();
+    if (atPdfLib) return atPdfLib;
+    return atPdfLib = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = '../../../vendor/jspdf.umd.min.js'; sc.onload = ok; sc.onerror = () => { atPdfLib = null; ko(new Error('jspdf')); }; document.head.appendChild(sc); });
+  }
+  async function atDownloadPdf() {
+    await atLoadPdf();
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    const W = 210, H = 297, M = 22, MB = 24, CW = W - 2 * M, LH = 6.3, IND = 12;
+    const fix = t => t.replace(/[\u202f\u00a0]/g, '\u00a0').replace(/\u2011/g, '-').replace(/\u2192/g, '->');
+    let y = M;
+    const room = h => y + h <= H - MB;
+    const wrap = (txt, first) => {
+      const words = fix(txt).split(' '), lines = []; let cur = '', w = first ? CW - IND : CW;
+      words.forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && doc.getTextWidth(t) > w) { lines.push(cur); cur = wd; w = CW; } else cur = t; });
+      if (cur) lines.push(cur); return lines;
+    };
+    const font = (st, sz) => { doc.setFont('times', st); doc.setFontSize(sz); };
+    const para = txt => {
+      font('normal', 11.5); const lines = wrap(txt, true), n = lines.length;
+      if (!room(Math.min(n, 3) * LH)) { doc.addPage(); y = M; }
+      lines.forEach((ln, k) => {
+        if (!room(LH)) { doc.addPage(); y = M; }
+        const x = k === 0 ? M + IND : M, w = k === 0 ? CW - IND : CW;
+        if (k < n - 1 && ln.indexOf(' ') > 0) doc.text(ln, x, y, { align: 'justify', maxWidth: w }); else doc.text(ln, x, y);
+        y += LH;
+      });
+    };
+    const blocks = atBlocks();
+    blocks.forEach((b, i) => {
+      const k = b[0], t = fix(b[1]);
+      if (k === 'p') { para(b[1]); return; }
+      if (k === 'kick') { font('bold', 8.5); doc.setCharSpace(1.2); doc.text(t.toUpperCase(), W / 2, y, { align: 'center' }); doc.setCharSpace(0); y += 9; return; }
+      if (k === 'h1') { font('bold', 20); const ls = doc.splitTextToSize(t, CW - 20); ls.forEach(l => { doc.text(l, W / 2, y, { align: 'center' }); y += 9; }); y += 1; doc.setLineWidth(0.25); doc.line(M, y, W - M, y); y += 5; return; }
+      const need = k === 'h2' ? 22 : 20;
+      if (!room(need + 3 * LH)) { doc.addPage(); y = M; }
+      if (k === 'h2') { y += 6; font('bold', 13); doc.setCharSpace(1.6); doc.text(t.toUpperCase(), W / 2, y, { align: 'center' }); doc.setCharSpace(0); y += 8; }
+      else if (k === 'h3') { y += 5; font('bold', 12.5); doc.splitTextToSize(t, CW).forEach(l => { doc.text(l, M, y); y += 6; }); y += 1.5; }
+      else { y += 3; font('bolditalic', 11.5); doc.splitTextToSize(t, CW).forEach(l => { doc.text(l, M, y); y += 6; }); y += 0.5; }
+    });
+    const N = doc.getNumberOfPages();
+    for (let p = 1; p <= N; p++) { doc.setPage(p); font('normal', 9); doc.text(String(p), W / 2, H - 12, { align: 'center' }); }
+    doc.setProperties({ title: plain(ESSAY.title) });
+    doc.save('dissertation-puissance-force-militaire-chapitre-8.pdf');
   }
   function renderSuj() {
     const keep = suj.querySelector('.hl-fiche-scroll'), top = keep ? keep.scrollTop : 0, w = $s('at');
@@ -5401,7 +5427,7 @@ nav.sn.sn-archive #ecg-avatar{background:#2f242b;border:1px solid #6d2353;color:
       if (v === 'hl') { if (Array.isArray(AT.hl)) AT.hl = {}; const k = a.dataset.k, arr = atHl(k).slice(); arr[i] = arr[i] ? 0 : 1; AT.hl[k] = arr; atSave(); renderSuj(); }
       else if (v === 'hlall') { if (Array.isArray(AT.hl)) AT.hl = {}; AT.hl[a.dataset.k] = [1, 1, 1, 1, 1].map(() => +a.dataset.v); atSave(); renderSuj(); }
       else if (v === 'copycorr') toast(await copyText(plain(atCorrigeMd())) ? 'Corrigé complet copié' : 'Copie impossible');
-      else if (v === 'print') { $s('atsheet').innerHTML = atSheetHTML(); window.print(); }
+      else if (v === 'pdf') { try { await atDownloadPdf(); toast('PDF téléchargé'); } catch (e) { toast('Téléchargement impossible : vérifie ta connexion'); } }
       return;
     }
     const sa = e.target.closest('[data-sa]'); if (sa && sa.dataset.sa === 'close') closeSuj();
