@@ -12,8 +12,14 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-11-28",
+  "maj": "2026-11-29",
   "parties": [
+   {
+    "id": "2026-11-29",
+    "nom": "Jour 36 · Huawei Found Guilty by a US Jury on 10 of 12 Counts",
+    "n": 30,
+    "date": "2026-11-29"
+   },
    {
     "id": "2026-11-28",
     "nom": "Jour 35 · UK Heat Deaths Hit a Record 5,258 in 2026, Far Above 2022's Previous High",
@@ -225,8 +231,8 @@ window.ECG_FC_CATALOGUE = [
     "date": "2026-10-10"
    }
   ],
-  "n": 871,
-  "v": "a82df0488f"
+  "n": 899,
+  "v": "2215d1f89c"
  },
  {
   "id": "espagnol",
