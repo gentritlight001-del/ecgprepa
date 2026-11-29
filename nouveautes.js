@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Colombie",
+"titre": "Colombie : à Riohacha, De la Espriella inaugure une méga-prison de 1 722 places « à la Bukele »",
+"url": "actualites/es/articles/co-megacarcel-riohacha-de-la-espriella-2026.html",
+"image": "actualites/es/images/co-megacarcel-riohacha-de-la-espriella-2026.webp",
+"date": "2026-11-29T12:55:24+00:00"
+},
+{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
@@ -1722,15 +1731,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/colombie-musee-national-contrarrevolucion-culturelle-2026.html",
 "image": "actualites/es/images/colombie-musee-national-contrarrevolucion-culturelle-2026.webp",
 "date": "2026-10-18T07:51:47+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Venezuela",
-"titre": "Venezuela : la diaspora manifeste dans au moins 17 pays pour exiger un calendrier électoral",
-"url": "actualites/es/articles/venezuela-diaspora-save-the-date-2026.html",
-"image": "actualites/es/images/venezuela-diaspora-save-the-date-2026.webp",
-"date": "2026-10-18T07:44:57+00:00"
 },
 {
 "t": "de",
