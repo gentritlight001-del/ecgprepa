@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "France : récession technique confirmée, S&P abaisse à négative la perspective de la note A+",
+"url": "actualites/fr/articles/france-recession-technique-sp-perspective-negative-2026.html",
+"image": "actualites/fr/images/france-recession-technique-sp-perspective-negative-2026.webp",
+"date": "2026-11-29T13:57:30+00:00"
+},
+{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Costa Rica",
