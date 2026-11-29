@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "Taïwan",
+"titre": "Taïwan : élections locales, le KMT l'emporte de peu (11 contre 10) mais le DPP progresse nettement",
+"url": "actualites/monde/articles/taiwan-elections-locales-dpp-kmt-2026.html",
+"image": "actualites/monde/images/taiwan-elections-locales-dpp-kmt-2026.webp",
+"date": "2026-11-29T13:28:50+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Norvège",
 "titre": "Norvège : la compagnie long-courrier Norse Atlantic Airways fait faillite sous le choc du kérosène",
 "url": "actualites/monde/articles/norvege-norse-atlantic-faillite-2026.html",
@@ -1198,15 +1207,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/monde/articles/chine-star50-bulle-ia-chute-2026.html",
 "image": "actualites/monde/images/chine-star50-bulle-ia-chute-2026.webp",
 "date": "2026-10-29T09:39:41+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Monde",
-"titre": "Climat : l'OMM annonce des records mondiaux de CO₂, de méthane et de protoxyde d'azote en 2025",
-"url": "actualites/monde/articles/omm-gaz-effet-de-serre-records-2025.html",
-"image": "actualites/monde/images/omm-gaz-effet-de-serre-records-2025.webp",
-"date": "2026-10-29T09:31:24+00:00"
 },
 {
 "t": "de",
