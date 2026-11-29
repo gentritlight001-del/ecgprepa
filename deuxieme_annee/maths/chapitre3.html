@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<script src="../../auth.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECG Prépa — Maths Chapitre 3 : Variables aléatoires à densité</title>
+<link href="../../fonts/fonts.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../../cours-maths.css">
+<link href="../../barre-section.css" rel="stylesheet"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Variables aléatoires à densité">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/cours/deuxieme_annee-maths-chapitre3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Variables aléatoires à densité">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/cours/deuxieme_annee-maths-chapitre3.jpg">
+<meta name="description" content="Maths 2e année ECG, chapitre 3 : fonction de densité, fonction de répartition, lois uniforme, exponentielle, gamma et normale, espérance, théorème de transfert, variance et transformation affine d'une loi normale.">
+<link rel="canonical" href="https://ecg-prepa.fr/deuxieme_annee/maths/chapitre3.html">
+</head>
+<body class="fx pal-carmin">
+
+<nav class="sn sn-cours sn-maths">
+  <div><a class="sn-logo" href="../../index.html">ECG Prépa</a></div>
+  <div class="sn-fil"><a href="../../index.html">Accueil</a><span class="sep">/</span><a href="../index.html">2e année</a><span class="sep">/</span><a href="index.html">Mathématiques</a><span class="sep">/</span><b aria-current="page">Chapitre 3</b></div>
+  <div class="nav-right"></div>
+</nav>
+
+<header class="fx-tete">
+  <div class="fx-tete-in">
+    <div class="fx-tete-haut">
+      <div class="fx-titre">
+        <div class="fx-badges"><span class="fx-badge">Chapitre 3</span><span class="fx-meta">Mathématiques approfondies · 2e année</span></div>
+        <h1>Variables aléatoires à densité</h1>
+        <p>Des variables qui prennent toutes les valeurs d'un intervalle&nbsp;: les probabilités deviennent des aires sous une courbe, et les sommes de la première année deviennent des intégrales.</p>
+      </div>
+    </div>
+    <ol class="fx-ess" aria-label="L'essentiel">
+      <li><span>Une <b>densité</b> \(f\) est positive, continue sauf en un nombre fini de points, d'intégrale 1 sur \(\mathbb{R}\). Alors \(\mathbb{P}(X \in I) = \int_I f\), \(F_X(x) = \int_{-\infty}^{x} f\) et \(\mathbb{P}(X = a) = 0\).</span></li>
+      <li><span>Quatre <b>lois usuelles</b>&nbsp;: \(\mathscr{U}([a, b])\), \(\mathscr{E}(\alpha)\), \(\gamma(\nu)\), \(\mathscr{N}(\mu, \sigma^2)\), d'espérances \(\frac{a + b}{2}\), \(\frac{1}{\alpha}\), \(\nu\), \(\mu\) et de variances \(\frac{(b - a)^2}{12}\), \(\frac{1}{\alpha^2}\), \(\nu\), \(\sigma^2\).</span></li>
+      <li><span><b>Espérance</b>&nbsp;: \(\int x f_X(x)\,\mathrm{d}x\) si elle converge absolument&nbsp;; <b>transfert</b>&nbsp;: \(\mathbb{E}(\varphi(X)) = \int \varphi(x) f_X(x)\,\mathrm{d}x\)&nbsp;; \(\mathbb{V}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2\), et \(aX + b\) reste normale si \(X\) l'est.</span></li>
+    </ol>
+  </div>
+</header>
+
+<main class="fx-corps" id="cours">
+
+<!-- ═══ Partie 1 ═══ -->
+<section class="fx-partie" id="part1">
+  <div class="fx-p-tete"><span class="fx-num">1</span><h2>Variable aléatoire à densité, fonction de densité</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+      <p class="fx-intro">Jusqu'ici, les variables aléatoires étudiées étaient discrètes&nbsp;: elles prennent des valeurs isolées, et leur loi se donne par les probabilités \(\mathbb{P}(X = x)\). Une durée, une taille ou une erreur de mesure prennent toutes les valeurs d'un intervalle&nbsp;: chaque valeur a alors une probabilité nulle, et c'est une fonction, la densité, qui porte la loi.</p>
+
+      <h3 class="fx-sous" id="s1-1"><i>1.1</i>Fonction de densité</h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · fonction de densité</div>
+        <div class="bloc-c"><p>Soit \(f : \mathbb{R} \to \mathbb{R}\). On dit que \(f\) est une <b>fonction de densité</b>, ou une <b>densité de probabilité</b>, si elle vérifie les trois conditions suivantes&nbsp;:</p><ul><li>\(f\) est <b>positive</b>&nbsp;;</li><li>\(f\) est <b>continue</b>, sauf éventuellement en un nombre fini de points&nbsp;;</li><li>l'intégrale \(\int_{-\infty}^{+\infty} f\) est <b>convergente et vaut 1</b>.</li></ul></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Premiers exemples de fonctions de densité</div>
+        <div class="bloc-c"><p>Soient \(a\), \(b\), \(\alpha\) des réels vérifiant \(a \lt b\) et \(\alpha \gt 0\). Les fonctions \(f\) et \(g\) suivantes, définies sur \(\mathbb{R}\), sont des fonctions de densité&nbsp;:</p><div class="formules"><span class="formule">\(f(x) = \begin{cases} \dfrac{1}{b - a} & \text{si } x \in [a, b] \\ 0 & \text{sinon} \end{cases}\)</span><span class="formule">\(g(x) = \begin{cases} \alpha e^{-\alpha x} & \text{si } x \geq 0 \\ 0 & \text{sinon} \end{cases}\)</span></div><p>La courbe de \(f\) est un «&nbsp;plateau&nbsp;» de hauteur \(\frac{1}{b - a}\) au-dessus de \([a, b]\)&nbsp;; celle de \(g\) part de \(\alpha\) en \(0\) et décroît vers \(0\). Ce seront les densités des lois uniforme et exponentielle (partie 2).</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">\(f\) et \(g\) vérifient les trois conditions</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span><b>Positivité</b>&nbsp;: \(\frac{1}{b - a} \gt 0\) car \(a \lt b\), et \(\alpha e^{-\alpha x} \gt 0\) car \(\alpha \gt 0\). Ailleurs, les deux fonctions sont nulles.</span></li><li><span><b>Continuité</b>&nbsp;: \(f\) est continue sauf en \(a\) et en \(b\)&nbsp;; \(g\) est continue sauf en \(0\). Cela fait un nombre fini de points.</span></li><li><span><b>Intégrale</b>&nbsp;: \(\int_{-\infty}^{+\infty} f = \int_a^b \frac{\mathrm{d}x}{b - a} = 1\), et pour \(A \gt 0\), \(\int_0^A \alpha e^{-\alpha x}\,\mathrm{d}x\) \(=  1 - e^{-\alpha A} \xrightarrow[A \to +\infty]{} 1\). L'intégrale de \(g\) converge et vaut 1.</span></li></ol></div>
+      </details>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · trouver \(c\) pour que \(c \times \frac{1}{1 + x^2}\) soit une densité</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>On pose \(h(x) = \frac{1}{1 + x^2}\)&nbsp;: \(h\) est positive et continue sur \(\mathbb{R}\). Il faut donc \(c \geq 0\), et que \(\int_{-\infty}^{+\infty} c\,h = 1\).</span></li><li><span>Pour \(A \gt 0\), \(\int_{-A}^{A} \frac{\mathrm{d}x}{1 + x^2}\) \(=  2\arctan A \xrightarrow[A \to +\infty]{} 2 \times \frac{\pi}{2} =  \pi\)&nbsp;: l'intégrale converge et vaut \(\pi\).</span></li><li><span>On veut \(c\pi = 1\), soit \(c = \dfrac{1}{\pi}\). La fonction \(x \mapsto \dfrac{1}{\pi(1 + x^2)}\) est une densité.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Une densité n'est pas une probabilité&nbsp;: elle peut dépasser 1. La densité de l'exemple \(f\) avec \([a, b] = [0, \frac{1}{2}]\) vaut 2 sur le segment. Seules les <b>aires</b> sous la courbe sont des probabilités.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Trois conditions à vérifier, dans l'ordre&nbsp;: \(f \geq 0\), \(f\) continue sauf en un nombre fini de points, \(\int_{-\infty}^{+\infty} f\) converge et vaut 1.</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-2"><i>1.2</i>Variable aléatoire à densité</h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · variable aléatoire à densité</div>
+        <div class="bloc-c"><p>Soient \((\Omega, \mathscr{A}, \mathbb{P})\) un espace probabilisé et \(X : \Omega \to \mathbb{R}\) une variable aléatoire définie sur cet espace.</p><ul><li>Soit \(f\) une fonction de densité. On dit que \(X\) <b>admet pour densité</b> \(f\) si, pour tout intervalle \(I\) de \(\mathbb{R}\), \(\mathbb{P}(X \in I) = \int_I f\). La fonction \(f\) est alors appelée <b>une</b> fonction de densité de \(X\), ou simplement une densité de \(X\).</li><li>On dit que \(X\) est une variable aléatoire <b>à densité</b> s'il existe une fonction de densité \(f\) telle que \(X\) admette pour densité \(f\).</li></ul><p>Autrement dit, la probabilité que \(X\) tombe dans \(I\) est l'<b>aire</b> sous la courbe de \(f\), au-dessus de \(I\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques</div>
+        <div class="bloc-c"><ul><li>D'après la définition de la convergence d'une intégrale «&nbsp;plusieurs fois impropre&nbsp;», la convergence de \(\int_{-\infty}^{+\infty} f\) implique, pour tout intervalle \(I\) de \(\mathbb{R}\), la convergence de \(\int_I f\)&nbsp;: la définition a bien un sens.</li><li>Si une variable \(X\) admet une densité \(f\), celle-ci n'est <b>jamais unique</b>. Si \(g\) est une fonction positive qui coïncide avec \(f\) partout sauf en un nombre fini de points, alors \(g\) est encore continue sauf en un nombre fini de points, et \(\int_I g = \int_I f\) pour tout intervalle \(I\)&nbsp;: \(g\) est encore une densité de \(X\). On dit donc toujours <b>une</b> fonction de densité de \(X\), et non <b>la</b> fonction de densité.</li></ul></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Toute fonction de densité est densité d'au moins une variable aléatoire</div>
+        <div class="bloc-c"><p>Si \(f : \mathbb{R} \to \mathbb{R}\) est une fonction de densité, il existe un espace probabilisé \((\Omega, \mathscr{A}, \mathbb{P})\) et une variable aléatoire \(X : \Omega \to \mathbb{R}\) définie sur cet espace admettant \(f\) comme fonction de densité.</p><p>Dans la pratique, ce résultat (admis) autorise les énoncés d'exercices à écrire&nbsp;: «&nbsp;Question 1&nbsp;: démontrer que la fonction \(f\) définie par… est une fonction de densité. Question 2&nbsp;: soit \(X\) une variable aléatoire admettant pour densité \(f\). Montrer que…&nbsp;»</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · une probabilité calculée comme une aire</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(X\) de densité \(g : x \mapsto 2e^{-2x}\) sur \([0, +\infty[\), nulle ailleurs (\(\alpha = 2\) dans l'exemple de 1.1). On cherche \(\mathbb{P}(X \in [0, 1])\).</span></li><li><span>Par définition, \(\mathbb{P}(X \in [0, 1]) =  \int_0^1 2e^{-2x}\,\mathrm{d}x\) \(=  \big[-e^{-2x}\big]_0^1\).</span></li><li><span>Donc \(\mathbb{P}(X \in [0, 1]) = 1 - e^{-2} \approx 0{,}865\).</span></li></ol></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-3"><i>1.3</i>Propriétés des variables aléatoires à densité</h3>
+      <p class="fx-intro">Rappelons que la fonction de répartition d'une variable aléatoire \(X\) quelconque (pas nécessairement à densité) est la fonction \(F_X : x \mapsto \mathbb{P}(X \leq x)\), définie sur \(\mathbb{R}\).</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Fonction de répartition d'une variable à densité</div>
+        <div class="bloc-c"><p>Si \(X\) admet une densité \(f_X\), sa fonction de répartition s'exprime au moyen d'une intégrale&nbsp;: pour tout réel \(x\),</p><div class="formules"><span class="formule">\(\begin{aligned} F_X(x) & = \mathbb{P}(X \leq x) = \mathbb{P}(X \in\, ]-\infty, x]) \\ & = \int_{-\infty}^{x} f_X(t)\,\mathrm{d}t \quad (\ast) \end{aligned}\)</span></div><p>Quand on dispose d'une densité \(f_X\) de \(X\), on obtient donc sa fonction de répartition par un calcul d'intégrale.</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Cas particulier&nbsp;: une densité continue sur \(\mathbb{R}\)</div>
+        <div class="bloc-c"><p>Si \(f_X\) est continue sur \(\mathbb{R}\) tout entier, alors \(F_X\) est une primitive de \(f_X\). Plus précisément, d'après \((\ast)\) et le théorème fondamental de l'analyse (étendu aux intégrales impropres), \(F_X\) est l'<b>unique primitive de \(f_X\) qui tend vers 0 en \(-\infty\)</b>.</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · la fonction de répartition de la densité \(x \mapsto \frac{1}{\pi}\,\frac{1}{1 + x^2}\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>La densité est continue sur \(\mathbb{R}\), et \(x \mapsto \frac{1}{\pi}\arctan x\) en est une primitive.</span></li><li><span>Pour tout réel \(x\), \(F_X(x) = \int_{-\infty}^{x} \frac{1}{\pi}\,\frac{\mathrm{d}t}{1 + t^2}\) \(= \frac{1}{\pi}\Big(\arctan x - \lim\limits_{A \to -\infty} \arctan A\Big)\).</span></li><li><span>Comme \(\arctan A \to -\frac{\pi}{2}\) quand \(A \to -\infty\)&nbsp;: \(F_X(x) = \dfrac{1}{\pi}\arctan x + \dfrac{1}{2}\).</span></li></ol></div>
+      </div>
+      <div class="fig" data-schema="repartition" data-titre="De la densité à la fonction de répartition&nbsp;: \(F_X(x)\) est une aire"></div>
+      <p class="fx-intro">La proposition suivante découle directement de la définition d'une variable à densité.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Propriétés des variables aléatoires à densité</div>
+        <div class="bloc-c"><p>Soient \(X\) une variable aléatoire à densité et \(F_X\) sa fonction de répartition. Alors&nbsp;:</p><ul><li>pour tout réel \(a\), \(\mathbb{P}(X = a) = 0\)&nbsp;;</li><li>pour tous réels \(a \lt b\), \(\mathbb{P}(X \in [a, b]) =  \mathbb{P}(X \in [a, b[)\) \(=  \mathbb{P}(X \in\, ]a, b]) =  \mathbb{P}(X \in\, ]a, b[)\) \(= F_X(b) - F_X(a)\).</li></ul><p>Pour une variable à densité, inclure ou non les bornes ne change rien.</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Un point ne porte aucune aire</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(\{a\} = [a, a]\) est un intervalle, donc \(\mathbb{P}(X = a) = \int_a^a f_X = 0\).</span></li><li><span>\([a, b] = \{a\} \cup\, ]a, b]\), union disjointe, donc \(\mathbb{P}(X \in [a, b])\) \(=  0 + \mathbb{P}(X \in\, ]a, b])\). On fait de même pour l'autre borne.</span></li><li><span>Enfin \(\mathbb{P}(X \in\, ]a, b]) =  \int_a^b f_X\) \(=  \int_{-\infty}^{b} f_X - \int_{-\infty}^{a} f_X\) \(=  F_X(b) - F_X(a)\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques</div>
+        <div class="bloc-c"><ul><li>Le premier point mérite d'être médité&nbsp;: chaque valeur réelle est prise par \(X\) avec une probabilité nulle… et pourtant \(\mathbb{P}(X \in \mathbb{R}) = 1\).</li><li>On en déduit qu'<b>une variable aléatoire discrète n'est jamais à densité</b>, et qu'<b>une variable à densité n'est jamais discrète</b> (démonstration ci-dessous).</li><li>Pour tout type de variable aléatoire \(X\) (à densité, discrète, ou ni l'un ni l'autre) et tous réels \(a \lt b\), on a \([X \leq b] = [X \leq a] \cup [a \lt X \leq b]\). Ces deux événements étant incompatibles, \(\mathbb{P}(X \leq b) = \mathbb{P}(X \leq a) + \mathbb{P}(a \lt X \leq b)\). Autrement dit, pour <b>toute</b> variable aléatoire&nbsp;: \(\mathbb{P}(X \in\, ]a, b]) = F_X(b) - F_X(a)\).</li><li>Attention&nbsp;: si \(X\) est discrète, \(\mathbb{P}(X \in [a, b])\) et \(\mathbb{P}(X \in\, ]a, b])\) peuvent être différentes. Si \(X\) suit la loi de Bernoulli de paramètre \(\frac{1}{2}\), avec \(a = 0\) et \(b = 1\)&nbsp;: \(\mathbb{P}(X \in\, ]0, 1]) = \mathbb{P}(X = 1) = \frac{1}{2}\), tandis que \(\mathbb{P}(X \in\, ]0, 1[) = 0\). Le deuxième point de la proposition est donc une propriété «&nbsp;agréable&nbsp;» des variables à densité.</li></ul></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Une variable ne peut pas être à la fois discrète et à densité</span></span></summary>
+        <div class="bloc-c"><p>On raisonne par l'absurde.</p><ol class="etapes"><li><span>Supposons \(X\) discrète&nbsp;: l'ensemble \(X(\Omega)\) est alors au plus dénombrable.</span></li><li><span>Par \(\sigma\)-additivité de \(\mathbb{P}\)&nbsp;: \(1 =  \mathbb{P}(\Omega)\) \(=  \mathbb{P}\Big(\bigcup_{x \in X(\Omega)} [X = x]\Big)\) \(=  \sum_{x \in X(\Omega)} \mathbb{P}(X = x)\).</span></li><li><span>Si \(X\) était aussi à densité, tous les \(\mathbb{P}(X = x)\) seraient nuls, et l'on obtiendrait \(1 = 0\)&nbsp;: c'est absurde.</span></li></ol></div>
+      </details>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Pour une variable <b>discrète</b>, \(\mathbb{P}(X \lt b)\) et \(\mathbb{P}(X \leq b)\) peuvent différer&nbsp;; on ne s'autorise à confondre \(\lt\) et \(\leq\) que pour une variable à densité.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(F_X(x) = \int_{-\infty}^{x} f_X(t)\,\mathrm{d}t\), \(\mathbb{P}(X = a) = 0\) et \(\mathbb{P}(a \leq X \leq b) = F_X(b) - F_X(a)\).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-4"><i>1.4</i>Caractérisation des fonctions de répartition des variables à densité</h3>
+      <p class="fx-intro">La proposition qui suit est fondamentale&nbsp;: elle reconnaît une variable à densité au seul vu de sa fonction de répartition.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Caractérisation des variables aléatoires à densité</div>
+        <div class="bloc-c"><p>Soient \((\Omega, \mathscr{A}, \mathbb{P})\) un espace probabilisé, \(X : \Omega \to \mathbb{R}\) une variable aléatoire et \(F_X\) sa fonction de répartition. Alors \(X\) est à densité si et seulement si&nbsp;:</p><ul><li>\(F_X\) est <b>continue sur \(\mathbb{R}\)</b> tout entier&nbsp;;</li><li>\(F_X\) est <b>de classe \(\mathscr{C}^1\) sur \(\mathbb{R}\)</b>, sauf éventuellement en un nombre fini de points \(x_1, \dots, x_p\).</li></ul><p>Dans ce cas, toute fonction \(f : \mathbb{R} \to \mathbb{R}\) <b>positive</b> vérifiant \(f(x) = F_X'(x)\) pour tout \(x \in \mathbb{R} \setminus \{x_1, \dots, x_p\}\) est une densité de \(X\). (Démonstration admise.)</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Allure de la fonction de répartition d'une variable à densité</div>
+        <div class="bloc-c"><p>Comme toute fonction de répartition, \(F_X\) est croissante, tend vers 0 en \(-\infty\) et vers 1 en \(+\infty\). Pour une variable à densité, elle est de plus <b>continue</b>&nbsp;: sa courbe monte de 0 à 1 sans aucun saut, avec au plus un nombre fini de points anguleux. C'est tout le contraire de la fonction de répartition d'une variable discrète, en escalier.</p></div>
+      </div>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · montrer que \(X\) est à densité et en trouver une densité</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Calculer \(F_X(x) = \mathbb{P}(X \leq x)\) pour tout réel \(x\), en distinguant les cas selon la position de \(x\).</span></li><li><span>Vérifier que \(F_X\) est continue sur \(\mathbb{R}\) (attention aux points de raccord) et de classe \(\mathscr{C}^1\) sauf en un nombre fini de points.</span></li><li><span>Dériver \(F_X\) là où c'est possible, et donner une valeur positive quelconque (souvent 0) aux points restants&nbsp;: on obtient une densité de \(X\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(F_X(x) = 0\) si \(x \lt 0\), \(x^2\) si \(0 \leq x \leq 1\), \(1\) si \(x \gt 1\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Aux points de raccord&nbsp;: en \(0\), \(0^2 = 0\)&nbsp;; en \(1\), \(1^2 = 1\). \(F_X\) est donc continue sur \(\mathbb{R}\).</span></li><li><span>\(F_X\) est de classe \(\mathscr{C}^1\) sur \(]-\infty, 0[\), \(]0, 1[\) et \(]1, +\infty[\), donc sur \(\mathbb{R}\) sauf peut-être en \(0\) et en \(1\)&nbsp;: \(X\) est à densité.</span></li><li><span>En dérivant&nbsp;: \(f_X(x) = 2x\) si \(x \in [0, 1]\), et \(0\) sinon, est une densité de \(X\) (valeurs en \(0\) et en \(1\) choisies librement, positives).</span></li></ol></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-5"><i>1.5</i>La loi d'une variable à densité&nbsp;: densité et fonction de répartition la caractérisent</h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · loi d'une variable aléatoire</div>
+        <div class="bloc-c"><p>Si \(X\) est une variable aléatoire, la <b>loi</b> de \(X\) est la donnée des probabilités \(\mathbb{P}(X \in I)\) pour tout intervalle \(I\) de \(\mathbb{R}\).</p></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Une densité caractérise la loi&nbsp;; la fonction de répartition aussi</div>
+        <div class="bloc-c"><p>Soit \(X\) une variable aléatoire à densité. Alors&nbsp;:</p><ul><li>la connaissance d'une densité \(f_X\) de \(X\) détermine la loi de \(X\), grâce à la relation \(\mathbb{P}(X \in I) = \int_I f_X\), valable pour tout intervalle \(I\) de \(\mathbb{R}\)&nbsp;;</li><li>une fonction de densité <b>caractérise</b> la loi d'une variable à densité&nbsp;: si \(X\) et \(Y\) admettent une même densité \(f\), elles ont même loi (cela découle immédiatement du premier point)&nbsp;;</li><li>la fonction de répartition d'une variable à densité <b>caractérise sa loi</b>&nbsp;: si \(X\) et \(Y\) sont à densité et ont la même fonction de répartition \(F\), elles ont même loi (cela découle de la caractérisation de 1.4).</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · deux variables différentes, une même loi</div>
+        <div class="bloc-c"><p><i>À réserver éventuellement à une deuxième lecture.</i></p><ol class="etapes"><li><span>On suppose \(U(\Omega) = [0, 1[\) et \(V(\Omega) = [0, 1]\), chacune de loi uniforme sur \([0, 1]\).</span></li><li><span>Toutes deux admettent pour densité \(f : x \mapsto 1\) si \(x \in [0, 1]\), \(0\) sinon.</span></li><li><span>Bien que \(V\) puisse prendre la valeur 1 et pas \(U\), elles suivent la même loi, la loi uniforme sur \([0, 1]\), ou sur \([0, 1[\) (peu importe&nbsp;!).</span></li></ol></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Deux «&nbsp;lacunes&nbsp;» de l'ensemble des variables à densité</div>
+        <div class="bloc-c"><p>Soit \((\Omega, \mathscr{A}, \mathbb{P})\) un espace probabilisé. L'ensemble des variables à densité définies sur cet espace est moins agréable que celui des variables discrètes&nbsp;:</p><ul><li>la variable nulle n'étant pas à densité, l'ensemble des variables à densité n'est <b>pas un sous-espace vectoriel</b> de l'espace des variables aléatoires définies sur \((\Omega, \mathscr{A}, \mathbb{P})\), contrairement à l'ensemble des variables discrètes&nbsp;;</li><li>si \(X\) est discrète, \(\varphi(X)\) est encore discrète pour toute fonction \(\varphi : \mathbb{R} \to \mathbb{R}\). Mais si \(X\) est à densité, \(\varphi(X)\) ne l'est pas forcément&nbsp;: avec \(\varphi\) nulle, \(Y = \varphi(X)\) est constante, donc pas à densité. L'ensemble des variables à densité n'est <b>pas stable</b> par composition par une fonction.</li></ul></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Ne jamais affirmer qu'une fonction d'une variable à densité est à densité sans le démontrer, par exemple en calculant sa fonction de répartition (1.6).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Deux variables à densité qui ont une même densité, ou la même fonction de répartition, ont la même loi.</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-6"><i>1.6</i>Utiliser la fonction de répartition pour le transfert de loi</h3>
+      <p class="fx-intro">La fonction de répartition sert notamment à trouver la loi d'une variable \(Y = \varphi(X)\) quand la loi de \(X\) est connue et que \(\varphi\) a de bonnes propriétés. On rencontrera cette démarche dans de nombreux exercices.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Loi de \(aX + b\)</div>
+        <div class="bloc-c"><p>Soient \(X\) une variable aléatoire admettant une densité \(f_X\), et \(a\), \(b\) deux réels avec \(a \neq 0\). Alors \(Y = aX + b\) est à densité, et une densité de \(Y\) est&nbsp;:</p><div class="formules"><span class="formule">\(f_Y(y) = \dfrac{1}{|a|}\, f_X\Big(\dfrac{y - b}{a}\Big)\)</span></div></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Dans le cas où \(f_X\) est continue sur \(\mathbb{R}\)</span></span></summary>
+        <div class="bloc-c"><p>La démonstration dans le cas général, où \(f_X\) n'est pas forcément continue sur \(\mathbb{R}\) tout entier, suit la même idée avec la caractérisation de 1.4.</p><ol class="etapes"><li><span>Si \(a \gt 0\)&nbsp;: \(F_Y(y) =  \mathbb{P}(aX + b \leq y)\) \(=  \mathbb{P}\big(X \leq \frac{y - b}{a}\big) =  F_X\big(\frac{y - b}{a}\big)\).</span></li><li><span>Si \(a \lt 0\), diviser par \(a\) change le sens&nbsp;: \(F_Y(y) =  \mathbb{P}\big(X \geq \frac{y - b}{a}\big)\) \(=  1 - F_X\big(\frac{y - b}{a}\big)\) (on a \(\mathbb{P}(X = c) = 0\)).</span></li><li><span>\(F_X\) est de classe \(\mathscr{C}^1\) sur \(\mathbb{R}\), donc \(F_Y\) aussi&nbsp;: \(Y\) est à densité, et en dérivant, \(F_Y'(y) = \frac{1}{a} f_X\big(\frac{y - b}{a}\big)\) si \(a \gt 0\), \(-\frac{1}{a} f_X\big(\frac{y - b}{a}\big)\) si \(a \lt 0\), soit \(\frac{1}{|a|} f_X\big(\frac{y - b}{a}\big)\) dans les deux cas.</span></li></ol></div>
+      </details>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Loi de \(-X\)</div>
+        <div class="bloc-c"><p>Soit \(X\) une variable aléatoire admettant une densité \(f_X\). Alors la variable aléatoire \(-X\) admet pour densité la fonction \(f_{-X} : x \mapsto f_X(-x)\). C'est le cas \(a = -1\), \(b = 0\) de la proposition précédente&nbsp;: la courbe de \(f_{-X}\) est la symétrique de celle de \(f_X\) par rapport à l'axe des ordonnées.</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · un transfert de loi non affine&nbsp;: \(X = U^2\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(U\) de densité \(f_U(x) = 1\) si \(x \in [0, 1]\), \(0\) sinon. Presque sûrement, \(U \in [0, 1]\), donc \(X = U^2 \in [0, 1]\)&nbsp;: \(F_X(x) = 0\) si \(x \lt 0\) et \(F_X(x) = 1\) si \(x \gt 1\).</span></li><li><span>Pour \(x \in [0, 1]\)&nbsp;: \(F_X(x) =  \mathbb{P}(U^2 \leq x)\) \(=  \mathbb{P}(-\sqrt{x} \leq U \leq \sqrt{x})\) \(= \mathbb{P}(0 \leq U \leq \sqrt{x}) = \sqrt{x}\).</span></li><li><span>\(F_X\) est continue sur \(\mathbb{R}\) et de classe \(\mathscr{C}^1\) sauf en \(0\) et \(1\)&nbsp;: \(X\) est à densité, et \(f_X(x) = \dfrac{1}{2\sqrt{x}}\) si \(x \in\, ]0, 1]\), \(0\) sinon, en est une densité.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>\(U^2 \leq x\) ne donne pas \(U \leq \sqrt{x}\) en général&nbsp;: c'est \(-\sqrt{x} \leq U \leq \sqrt{x}\). On peut simplifier ici seulement parce que \(U \geq 0\) presque sûrement. Et le cas \(x \lt 0\) se traite à part (\(\sqrt{x}\) n'existe pas).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Pour trouver la loi de \(Y = \varphi(X)\)&nbsp;: calculer \(F_Y\) en se ramenant à \(F_X\), vérifier la caractérisation de 1.4, puis dériver.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Partie 2 ═══ -->
+<section class="fx-partie" id="part2">
+  <div class="fx-p-tete"><span class="fx-num">2</span><h2>Lois à densité usuelles</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+      <p class="fx-intro">Quatre lois à densité sont au programme. Pour chacune, il faut connaître la densité, et, pour les deux premières, la fonction de répartition.</p>
+
+      <h3 class="fx-sous" id="s2-1"><i>2.1</i>Loi uniforme</h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · loi uniforme</div>
+        <div class="bloc-c"><p>Soient \(a\) et \(b\) deux réels vérifiant \(a \lt b\). On dit qu'une variable aléatoire \(X\) suit la <b>loi uniforme</b> sur le segment \([a, b]\), et on note \(X \hookrightarrow \mathscr{U}([a, b])\), si elle admet pour densité la fonction&nbsp;:</p><div class="formules"><span class="formule">\(f(x) = \begin{cases} \dfrac{1}{b - a} & \text{si } x \in [a, b] \\ 0 & \text{sinon} \end{cases}\)</span></div></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque</div>
+        <div class="bloc-c"><p>On a bien défini là une fonction de densité (1.1). En particulier, si \(X \hookrightarrow \mathscr{U}([a, b])\), alors \(\mathbb{P}(X \in [a, b]) = \int_a^b f = 1\)&nbsp;: \(X\) prend presque sûrement ses valeurs dans \([a, b]\). Sa densité est un plateau&nbsp;: aucune partie du segment n'est privilégiée.</p></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Fonction de répartition de la loi uniforme</div>
+        <div class="bloc-c"><p>Soient \(a \lt b\). La fonction de répartition de la loi \(\mathscr{U}([a, b])\) est&nbsp;:</p><div class="formules"><span class="formule">\(F(x) = \begin{cases} 0 & \text{si } x \lt a \\ \dfrac{x - a}{b - a} & \text{si } x \in [a, b] \\ 1 & \text{si } x \gt b \end{cases}\)</span></div><p>Sa courbe est nulle, puis monte en ligne droite de \((a, 0)\) à \((b, 1)\), puis reste égale à 1.</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">On intègre la densité</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Si \(x \lt a\), \(f\) est nulle sur \(]-\infty, x]\), donc \(F(x) = 0\).</span></li><li><span>Si \(x \in [a, b]\), \(F(x) = \int_a^x \frac{\mathrm{d}t}{b - a} = \frac{x - a}{b - a}\).</span></li><li><span>Si \(x \gt b\), \(F(x) = \int_a^b \frac{\mathrm{d}t}{b - a} = 1\).</span></li></ol></div>
+      </details>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · attendre un bus qui passe toutes les 10 minutes</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>On arrive au hasard&nbsp;: le temps d'attente \(X\), en minutes, suit la loi \(\mathscr{U}([0, 10])\). On cherche \(\mathbb{P}(2 \leq X \leq 5)\).</span></li><li><span>\(\mathbb{P}(2 \leq X \leq 5) =  F(5) - F(2)\) \(=  \frac{5}{10} - \frac{2}{10}\).</span></li><li><span>Donc \(\mathbb{P}(2 \leq X \leq 5) = \frac{3}{10}\)&nbsp;: pour un intervalle \([c, d] \subset [a, b]\), la probabilité vaut \(\frac{d - c}{b - a}\), elle est proportionnelle à la longueur.</span></li></ol></div>
+      </div>
+
+      <h3 class="fx-sous" id="s2-2"><i>2.2</i>Simuler une variable de loi uniforme en Python</h3>
+      <div class="bloc propriete">
+        <div class="bloc-t">La fonction <code>random</code></div>
+        <div class="bloc-c"><p>La bibliothèque <code>numpy</code> de Python contient une sous-bibliothèque appelée <code>random</code>, que l'on importe en tapant&nbsp;:</p><pre class="code"><span class="kw">import</span> numpy.random <span class="kw">as</span> rd</pre><p>Elle contient de nombreuses fonctions qui permettent de <b>simuler</b> des variables aléatoires. La plus importante est la fonction <code>random</code> (attention, elle porte le même nom que la bibliothèque&nbsp;!). La commande <code>rd.random()</code> renvoie un nombre réel (plus précisément un <i>flottant</i>, <i>float</i> en anglais) de l'intervalle \([0, 1[\). Si l'on fait de nombreux appels successifs à <code>rd.random()</code>, on obtient&nbsp;:</p><ul><li>«&nbsp;environ&nbsp;» un quart des résultats dans l'intervalle \([0, \frac{1}{4}[\)&nbsp;;</li><li>«&nbsp;environ&nbsp;» un quart dans \([\frac{1}{4}, \frac{1}{2}[\), un quart dans \([\frac{1}{2}, \frac{3}{4}[\) et un quart dans \([\frac{3}{4}, 1[\).</li></ul><p>Plus généralement, pour \(x \in [0, 1]\), la proportion des résultats dans \([0, x]\) est «&nbsp;proche&nbsp;» de \(x\)&nbsp;: la <i>fréquence empirique</i> est proche de la fréquence théorique \(\mathbb{P}(U \leq x) = x\), où \(U \hookrightarrow \mathscr{U}([0, 1])\). On dit alors que <b><code>rd.random()</code> simule une variable aléatoire de loi uniforme sur \([0, 1]\)</b>&nbsp;: trois appels de suite renvoient trois valeurs \(U(\omega_1)\), \(U(\omega_2)\), \(U(\omega_3)\) d'une telle variable \(U\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque&nbsp;: des nombres pseudo-aléatoires</div>
+        <div class="bloc-c"><p>Il ne s'agit que d'une <i>modélisation</i>&nbsp;: <code>random</code> ne peut renvoyer qu'un nombre <i>fini</i> de valeurs, alors qu'une variable de loi uniforme sur \([0, 1]\) prend ses valeurs dans \([0, 1]\) tout entier. En réalité, une machine ne crée pas d'aléa&nbsp;: elle renvoie des flottants <i>déterministes</i>. Pire, <code>random</code> renvoie toujours les mêmes flottants, toujours dans le même ordre&nbsp;! Heureusement, la période après laquelle un même nombre revient est extrêmement longue&nbsp;: elle vaut \(2^{19937} - 1\), un entier dont l'écriture en base 10 compte plus de 6 000 chiffres. Ce générateur de nombres <b>pseudo-aléatoires</b> nous donne l'illusion de l'aléa&nbsp;; toute l'année, on raisonnera comme si c'était un vrai générateur aléatoire.</p></div>
+      </div>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · simuler une loi de Bernoulli, binomiale ou uniforme sur \([a, b]\)</div>
+        <div class="bloc-c"><p>Soit \(U\) simulée par <code>rd.random()</code>. Pour \(p \in\, ]0, 1[\), on a \(\mathbb{P}(U \lt p) = p\)&nbsp;: l'événement «&nbsp;\(U \lt p\)&nbsp;» réalise un succès de probabilité \(p\).</p><ol class="etapes"><li><span><b>Bernoulli \(\mathscr{B}(p)\)</b>&nbsp;: renvoyer 1 si <code>rd.random() &lt; p</code>, 0 sinon.</span></li><li><span><b>Binomiale \(\mathscr{B}(n, p)\)</b>&nbsp;: compter les succès de \(n\) épreuves de Bernoulli indépendantes, donc de \(n\) appels à <code>rd.random()</code>.</span></li><li><span><b>Uniforme sur \([a, b]\)</b>&nbsp;: renvoyer <code>a + (b - a) * rd.random()</code>, car si \(U \hookrightarrow \mathscr{U}([0, 1])\), alors \(a + (b - a)U \hookrightarrow \mathscr{U}([a, b])\) (densité de \(aX + b\), 1.6).</span></li></ol><pre class="code"><span class="kw">def</span> <span class="fn">bernoulli</span>(p):
+    <span class="kw">if</span> rd.random() &lt; p:
+        <span class="kw">return</span> 1
+    <span class="kw">return</span> 0
+
+<span class="kw">def</span> <span class="fn">binomiale</span>(n, p):
+    s = 0
+    <span class="kw">for</span> k <span class="kw">in</span> range(n):
+        s = s + bernoulli(p)
+    <span class="kw">return</span> s
+
+<span class="kw">def</span> <span class="fn">uniforme</span>(a, b):
+    <span class="kw">return</span> a + (b - a) * rd.random()</pre></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Écrire <code>rd.random() &lt; p</code> ou <code>rd.random() &lt;= p</code> ne change rien en théorie&nbsp;: \(\mathbb{P}(U = p) = 0\). En revanche, <code>rd.random() &gt; p</code> simulerait une loi de Bernoulli de paramètre \(1 - p\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p><code>rd.random()</code> simule \(U \hookrightarrow \mathscr{U}([0, 1])\)&nbsp;; «&nbsp;\(U \lt p\)&nbsp;» est un succès de probabilité \(p\), et \(a + (b - a)U\) suit la loi \(\mathscr{U}([a, b])\).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s2-3"><i>2.3</i>Loi exponentielle</h3>
+      <p class="fx-intro">C'est la loi utilisée pour modéliser, par exemple, la durée d'une communication téléphonique, la durée de vie d'un composant électronique, ou encore celle d'une particule radioactive avant qu'elle ne se désintègre.</p>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · loi exponentielle</div>
+        <div class="bloc-c"><p>Soient \(\alpha\) un réel strictement positif et \(X\) une variable aléatoire. On dit que \(X\) suit la <b>loi exponentielle de paramètre \(\alpha\)</b>, et on note \(X \hookrightarrow \mathscr{E}(\alpha)\), si elle admet pour densité la fonction&nbsp;:</p><div class="formules"><span class="formule">\(f(x) = \begin{cases} 0 & \text{si } x \lt 0 \\ \alpha e^{-\alpha x} & \text{si } x \geq 0 \end{cases}\)</span></div><p>En particulier, une variable de loi exponentielle prend presque sûrement ses valeurs dans \(\mathbb{R}^+\)&nbsp;: \(\mathbb{P}(X \in \mathbb{R}^+) = \int_0^{+\infty} f = 1\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Allure de la densité</div>
+        <div class="bloc-c"><p>La courbe part de la valeur \(\alpha\) en \(0\) puis décroît vers \(0\). Pour un «&nbsp;petit&nbsp;» \(\alpha\), elle part de bas et décroît lentement&nbsp;: la masse est étalée loin de \(0\). Pour un «&nbsp;grand&nbsp;» \(\alpha\), elle part de haut et chute vite&nbsp;: la variable prend surtout de petites valeurs. (Schéma interactif en 3.3.)</p></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Fonction de répartition de la loi exponentielle</div>
+        <div class="bloc-c"><p>Soit \(\alpha \gt 0\). La fonction de répartition de la loi \(\mathscr{E}(\alpha)\) est&nbsp;:</p><div class="formules"><span class="formule">\(F(x) = \begin{cases} 0 & \text{si } x \lt 0 \\ 1 - e^{-\alpha x} & \text{si } x \geq 0 \end{cases}\)</span></div><p>En particulier, pour \(x \geq 0\), \(\mathbb{P}(X \gt x) = e^{-\alpha x}\).</p></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Lien entre les diverses lois exponentielles</div>
+        <div class="bloc-c"><p>Soient \(X\) une variable aléatoire et \(\alpha \gt 0\). On a&nbsp;:</p><div class="formules"><span class="formule">\(X \hookrightarrow \mathscr{E}(\alpha) \iff \alpha X \hookrightarrow \mathscr{E}(1)\)</span></div><p>ou encore, de façon équivalente, si \(Y\) est une variable aléatoire&nbsp;:</p><div class="formules"><span class="formule">\(Y \hookrightarrow \mathscr{E}(1) \iff \dfrac{1}{\alpha}\, Y \hookrightarrow \mathscr{E}(\alpha)\)</span></div></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Fonction de répartition et passage de \(\mathscr{E}(\alpha)\) à \(\mathscr{E}(1)\)</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Pour \(x \geq 0\)&nbsp;: \(F(x) =  \int_0^x \alpha e^{-\alpha t}\,\mathrm{d}t\) \(=  \big[-e^{-\alpha t}\big]_0^x =  1 - e^{-\alpha x}\)&nbsp;; pour \(x \lt 0\), \(F(x) = 0\).</span></li><li><span>Si \(X \hookrightarrow \mathscr{E}(\alpha)\)&nbsp;: pour \(x \geq 0\), \(\mathbb{P}(\alpha X \leq x) = \mathbb{P}\big(X \leq \frac{x}{\alpha}\big) = 1 - e^{-x}\), et pour \(x \lt 0\), c'est 0&nbsp;: c'est la fonction de répartition de \(\mathscr{E}(1)\).</span></li><li><span>Réciproquement, si \(\alpha X \hookrightarrow \mathscr{E}(1)\), alors \(\mathbb{P}(X \leq x) = \mathbb{P}(\alpha X \leq \alpha x) = 1 - e^{-\alpha x}\) pour \(x \geq 0\). Les fonctions de répartition des variables à densité caractérisent leur loi (1.5)&nbsp;: c'est terminé.</span></li></ol></div>
+      </details>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Caractérisation de la loi exponentielle par l'absence de mémoire</div>
+        <div class="bloc-c"><ul><li>Toute variable \(X\) de loi exponentielle est <b>sans mémoire</b>&nbsp;: pour tous \(t, h \geq 0\), \(\mathbb{P}(X \gt t) \gt 0\) et</li></ul><div class="formules"><span class="formule">\(\mathbb{P}(X \gt t + h \mid X \gt t) = \mathbb{P}(X \gt h) \quad (\ast)\)</span></div><ul><li>Réciproquement, si \(X\) prend presque sûrement ses valeurs dans \(\mathbb{R}^+\) (\(\mathbb{P}(X \in \mathbb{R}^+) = 1\)) et vérifie \((\ast)\), alors \(X\) suit une loi exponentielle (admis).</li></ul></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Le sens direct&nbsp;: un quotient d'exponentielles</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Pour \(t \geq 0\), \(\mathbb{P}(X \gt t) = e^{-\alpha t} \gt 0\)&nbsp;: la probabilité conditionnelle a un sens.</span></li><li><span>\([X \gt t + h] \subset [X \gt t]\), donc \(\mathbb{P}(X \gt t + h \mid X \gt t)\) \(=  \dfrac{\mathbb{P}(X \gt t + h)}{\mathbb{P}(X \gt t)}\).</span></li><li><span>Ce quotient vaut \(\dfrac{e^{-\alpha(t + h)}}{e^{-\alpha t}} =  e^{-\alpha h}\) \(=  \mathbb{P}(X \gt h)\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques</div>
+        <div class="bloc-c"><ul><li>C'est une propriété importante&nbsp;: la loi exponentielle modélise un phénomène <i>sans vieillissement</i>. Si \(X\) est la durée de vie d'un composant électronique, dire que \(X\) suit une loi exponentielle revient à supposer que le composant a autant de chances de fonctionner plus de \(t + h\) minutes sachant qu'il a déjà fonctionné plus de \(t\) minutes, qu'il n'en a de fonctionner plus de \(h\) minutes depuis sa mise en service. Le fait qu'il ait déjà fonctionné \(t\) minutes ne l'a pas usé.</li><li>La réciproque justifie le recours fréquent à la loi exponentielle en modélisation&nbsp;; on l'admet ici.</li><li>Rappelons que l'absence de mémoire <b>caractérise la loi géométrique</b> parmi les lois des variables à valeurs dans \(\mathbb{N}^*\). La loi exponentielle (à densité) est très proche de la loi géométrique (discrète)&nbsp;: l'histogramme de la loi géométrique a la même allure que la courbe d'une densité de la loi exponentielle.</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · un composant qui ne vieillit pas</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>La durée de vie \(X\) d'un composant, en heures, suit la loi \(\mathscr{E}\big(\frac{1}{1000}\big)\). Il a déjà fonctionné 500 heures&nbsp;: quelle est la probabilité qu'il tienne encore 1 000 heures&nbsp;?</span></li><li><span>Par l'absence de mémoire, \(\mathbb{P}(X \gt 1500 \mid X \gt 500)\) \(=  \mathbb{P}(X \gt 1000)\).</span></li><li><span>Donc la probabilité cherchée vaut \(e^{-1000/1000} = e^{-1} \approx 0{,}37\), exactement comme pour un composant neuf.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · simuler une loi exponentielle avec <code>random</code></div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(U\) à valeurs dans \([0, 1[\), de loi uniforme sur \([0, 1]\), et \(\alpha \gt 0\). On pose \(Y = -\frac{1}{\alpha}\ln(1 - U)\), bien définie car \(1 - U \in\, ]0, 1]\), et positive.</span></li><li><span>Pour \(x \geq 0\)&nbsp;: \(\mathbb{P}(Y \leq x) = \mathbb{P}\big(\ln(1 - U) \geq -\alpha x\big)\) \(= \mathbb{P}(1 - U \geq e^{-\alpha x})\) \(= \mathbb{P}(U \leq 1 - e^{-\alpha x}) = 1 - e^{-\alpha x}\)&nbsp;; pour \(x \lt 0\), \(\mathbb{P}(Y \leq x) = 0\).</span></li><li><span>C'est la fonction de répartition de \(\mathscr{E}(\alpha)\)&nbsp;: \(Y \hookrightarrow \mathscr{E}(\alpha)\). On simule donc une loi exponentielle de paramètre \(\alpha\) par <code>-np.log(1 - rd.random()) / alpha</code> (après <code>import numpy as np</code>).</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>La densité vaut \(\alpha e^{-\alpha x}\), mais \(\mathbb{P}(X \gt x) = e^{-\alpha x}\), sans le facteur \(\alpha\). Et \(\ln(U)\) n'est pas défini si <code>rd.random()</code> renvoie 0&nbsp;: d'où \(\ln(1 - U)\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\mathbb{P}(X \gt x) = e^{-\alpha x}\) pour \(x \geq 0\)&nbsp;; \(X \hookrightarrow \mathscr{E}(\alpha) \iff \alpha X \hookrightarrow \mathscr{E}(1)\)&nbsp;; la loi exponentielle est la loi à densité <b>sans mémoire</b>.</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s2-4"><i>2.4</i>Loi gamma</h3>
+      <div class="bloc propriete">
+        <div class="bloc-t">Rappels sur la fonction Gamma</div>
+        <div class="bloc-c"><p>La fonction \(\Gamma\) est définie sur \(]0, +\infty[\) par&nbsp;:</p><div class="formules"><span class="formule">\(\Gamma(x) = \int_0^{+\infty} t^{x - 1} e^{-t}\,\mathrm{d}t\)</span></div><p>Pour tout \(x \gt 0\), \(\Gamma(x + 1) = x\,\Gamma(x)\). On en déduit notamment, comme \(\Gamma(1) = 1\)&nbsp;:</p><div class="formules"><span class="formule">\(\forall n \in \mathbb{N}^*, \quad \Gamma(n) = (n - 1)!\)</span></div></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · loi gamma</div>
+        <div class="bloc-c"><p>Soient \(\nu\) un réel strictement positif et \(X\) une variable aléatoire. On dit que \(X\) suit la <b>loi gamma de paramètre \(\nu\)</b>, et on note \(X \hookrightarrow \gamma(\nu)\), si \(X\) admet pour densité la fonction&nbsp;:</p><div class="formules"><span class="formule">\(f_\nu(x) = \begin{cases} 0 & \text{si } x \leq 0 \\ \dfrac{1}{\Gamma(\nu)}\, x^{\nu - 1} e^{-x} & \text{si } x \gt 0 \end{cases}\)</span></div><p>En particulier, une variable de loi gamma prend presque sûrement ses valeurs dans \(\mathbb{R}^+\).</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">\(f_\nu\) est bien une densité</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f_\nu\) est positive, car \(\Gamma(\nu) \gt 0\) (intégrale d'une fonction strictement positive).</span></li><li><span>\(f_\nu\) est continue sur \(\mathbb{R}\) sauf peut-être en \(0\).</span></li><li><span>\(\int_{-\infty}^{+\infty} f_\nu\) \(=  \dfrac{1}{\Gamma(\nu)} \int_0^{+\infty} x^{\nu - 1} e^{-x}\,\mathrm{d}x\) \(=  \dfrac{\Gamma(\nu)}{\Gamma(\nu)} =  1\), l'intégrale convergeant par définition de \(\Gamma\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Allure et remarques</div>
+        <div class="bloc-c"><ul><li>Pour \(\nu = \frac{1}{2}\), la densité tend vers \(+\infty\) en \(0^+\) puis décroît&nbsp;; pour \(\nu = 1\), elle part de 1 et décroît&nbsp;; pour \(\nu = 2\), elle part de 0, monte jusqu'en \(x = 1\), puis redescend. (Schéma interactif en 3.3.)</li><li>La loi \(\gamma(1)\) est la loi \(\mathscr{E}(1)\)&nbsp;: \(f_1(x) = e^{-x}\) pour \(x \gt 0\), car \(\Gamma(1) = 1\).</li><li>Sauf dans quelques cas particuliers (comme \(\nu\) entier naturel non nul), on ne peut pas calculer explicitement la fonction de répartition de la loi \(\gamma(\nu)\).</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · la fonction de répartition de la loi \(\gamma(2)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(\Gamma(2) = 1! = 1\), donc \(f_2(t) = t e^{-t}\) pour \(t \gt 0\), et \(F(x) = 0\) pour \(x \leq 0\).</span></li><li><span>Pour \(x \gt 0\), par intégration par parties&nbsp;: \(\int_0^x t e^{-t}\,\mathrm{d}t\) \(=  \big[-t e^{-t}\big]_0^x + \int_0^x e^{-t}\,\mathrm{d}t\).</span></li><li><span>Donc \(F(x) =  -x e^{-x} + 1 - e^{-x}\) \(=  1 - (1 + x)e^{-x}\) pour \(x \gt 0\).</span></li></ol></div>
+      </div>
+
+      <h3 class="fx-sous" id="s2-5"><i>2.5</i>Loi normale, ou de Laplace-Gauss</h3>
+      <div class="bloc propriete">
+        <div class="bloc-t">Une intégrale à connaître</div>
+        <div class="bloc-c"><p>Dans le cours sur les intégrales impropres, on a justifié la convergence de l'intégrale ci-dessous et admis sa valeur&nbsp;:</p><div class="formules"><span class="formule">\(\int_{-\infty}^{+\infty} e^{-\frac{x^2}{2}}\,\mathrm{d}x = \sqrt{2\pi}\)</span></div><p>Autrement dit, la fonction \(x \mapsto \dfrac{1}{\sqrt{2\pi}}\, e^{-\frac{x^2}{2}}\), positive et continue sur \(\mathbb{R}\), est une fonction de densité.</p></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · loi normale centrée réduite</div>
+        <div class="bloc-c"><p>On dit qu'une variable aléatoire \(X\) suit la loi <b>normale centrée réduite</b> \(\mathscr{N}(0, 1)\) si elle admet pour densité&nbsp;:</p><div class="formules"><span class="formule">\(f(x) = \dfrac{1}{\sqrt{2\pi}}\, e^{-\frac{x^2}{2}}\)</span></div><p>On note alors souvent \(\Phi\) la fonction de répartition d'une telle variable \(X\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Allure des courbes</div>
+        <div class="bloc-c"><p>La courbe de \(f\) est la «&nbsp;courbe en cloche&nbsp;», symétrique par rapport à l'axe des ordonnées (\(f\) est paire), de maximum \(\frac{1}{\sqrt{2\pi}} \approx 0{,}40\) en \(0\). La courbe de \(\Phi\) monte de 0 à 1 en forme de S et passe par \((0, \frac{1}{2})\). La fonction \(f\) devient vite «&nbsp;très petite&nbsp;»&nbsp;: par exemple,</p><div class="formules"><span class="formule">\(\mathbb{P}(-2 \leq X \leq 2) = \int_{-2}^{2} \frac{1}{\sqrt{2\pi}}\, e^{-\frac{x^2}{2}}\,\mathrm{d}x \simeq 0{,}95\)</span></div></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques</div>
+        <div class="bloc-c"><ul><li>On verra plus tard pourquoi cette loi est si importante (théorème limite central).</li><li>Il est impossible d'exprimer la fonction de répartition \(\Phi\) sans symbole \(\int\), avec seulement les fonctions usuelles&nbsp;: \(\Phi(x) = \int_{-\infty}^{x} \frac{1}{\sqrt{2\pi}}\, e^{-\frac{t^2}{2}}\,\mathrm{d}t\).</li></ul></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Une propriété de la fonction de répartition de \(\mathscr{N}(0, 1)\)</div>
+        <div class="bloc-c"><p>Soient \(X \hookrightarrow \mathscr{N}(0, 1)\) et \(\Phi\) sa fonction de répartition. Alors&nbsp;:</p><div class="formules"><span class="formule">\(\forall x \in \mathbb{R}, \quad \Phi(-x) = 1 - \Phi(x)\)</span><span class="formule">\(\forall x \in \mathbb{R}^+, \quad \mathbb{P}(|X| \leq x) = 2\Phi(x) - 1\)</span></div><p>Sur la courbe en cloche&nbsp;: l'aire à gauche de \(-x\) est égale à l'aire à droite de \(x\).</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">La parité de la densité</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Par le changement de variable \(u = -t\)&nbsp;: \(\Phi(-x) =  \int_{-\infty}^{-x} f(t)\,\mathrm{d}t\) \(=  \int_{x}^{+\infty} f(-u)\,\mathrm{d}u\) \(=  \int_{x}^{+\infty} f(u)\,\mathrm{d}u\), car \(f\) est paire.</span></li><li><span>Or \(\int_x^{+\infty} f =  \int_{-\infty}^{+\infty} f - \int_{-\infty}^{x} f\) \(=  1 - \Phi(x)\).</span></li><li><span>Pour \(x \geq 0\)&nbsp;: \(\mathbb{P}(|X| \leq x) =  \mathbb{P}(-x \leq X \leq x)\) \(=  \Phi(x) - \Phi(-x)\) \(= \Phi(x) - (1 - \Phi(x)) = 2\Phi(x) - 1\).</span></li></ol></div>
+      </details>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · obtenir des valeurs de \(\Phi\) avec Python</div>
+        <div class="bloc-c"><p>On importe la bibliothèque <code>scipy.special</code>&nbsp;:</p><pre class="code"><span class="kw">import</span> scipy.special <span class="kw">as</span> sp</pre><ul><li><code>sp.ndtr(x)</code> (<i>normal distribution</i>) renvoie une valeur approchée de \(\Phi(x)\), pour tout réel \(x\)&nbsp;;</li><li><code>sp.ndtri(y)</code> (<i>normal distribution inverse</i>) renvoie une valeur approchée de \(\Phi^{-1}(y)\), pour tout \(y \in\, ]0, 1[\).</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(\mathbb{P}(X \in [-1, 1])\) et le réel \(u\) tel que \(\mathbb{P}(X \in [-u, u]) = 0{,}9\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(X \hookrightarrow \mathscr{N}(0, 1)\). \(\mathbb{P}(X \in [-1, 1]) = \Phi(1) - \Phi(-1)\), calculé par <code>sp.ndtr(1) - sp.ndtr(-1)</code>&nbsp;: environ \(0{,}68\) à \(10^{-2}\) près.</span></li><li><span>On cherche \(u \geq 0\) avec \(\mathbb{P}(|X| \leq u) = 2\Phi(u) - 1 = 0{,}9\), soit \(\Phi(u) = 0{,}95\), donc \(u = \Phi^{-1}(0{,}95)\).</span></li><li><span><code>sp.ndtri(0.95)</code> donne \(u \approx 1{,}64\)&nbsp;: 90&nbsp;% de l'aire sous la cloche est entre \(-1{,}64\) et \(1{,}64\).</span></li></ol></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · loi normale de paramètres \(\mu\) et \(\sigma^2\)</div>
+        <div class="bloc-c"><p>Soient \(\mu \in \mathbb{R}\) et \(\sigma \gt 0\). On dit qu'une variable aléatoire \(X\) suit la <b>loi normale</b> (ou de <b>Laplace-Gauss</b>) de paramètres \(\mu\) et \(\sigma^2\), et on note \(X \hookrightarrow \mathscr{N}(\mu, \sigma^2)\), si elle admet pour densité la fonction&nbsp;:</p><div class="formules"><span class="formule">\(f_{\mu, \sigma}(x) = \dfrac{1}{\sqrt{2\pi}\,\sigma} \exp\Big(-\dfrac{(x - \mu)^2}{2\sigma^2}\Big)\)</span></div><p>C'est encore une courbe en cloche, mais centrée en \(\mu\)&nbsp;: pour de faibles valeurs de \(\sigma\), elle est haute et étroite&nbsp;; pour de grandes valeurs de \(\sigma\), basse et large. (Schéma interactif en 3.3.)</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">\(f_{\mu, \sigma}\) est une densité&nbsp;: on se ramène à \(\mathscr{N}(0, 1)\)</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f_{\mu, \sigma}\) est positive et continue sur \(\mathbb{R}\).</span></li><li><span>Le changement de variable affine \(t = \frac{x - \mu}{\sigma}\), soit \(x = \mu + \sigma t\) et \(\mathrm{d}x = \sigma\,\mathrm{d}t\), donne pour \(A \lt B\)&nbsp;: \(\int_A^B f_{\mu, \sigma}(x)\,\mathrm{d}x\) \(=  \int_{(A - \mu)/\sigma}^{(B - \mu)/\sigma} \frac{1}{\sqrt{2\pi}}\, e^{-\frac{t^2}{2}}\,\mathrm{d}t\).</span></li><li><span>Quand \(A \to -\infty\) et \(B \to +\infty\), le membre de droite tend vers 1&nbsp;: l'intégrale de \(f_{\mu, \sigma}\) converge et vaut 1.</span></li></ol></div>
+      </details>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · calculer \(I = \int_{-\infty}^{+\infty} \exp(-x^2 + x + 1)\,\mathrm{d}x\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>On met sous forme canonique&nbsp;: \(-x^2 + x + 1 = -\big(x - \frac{1}{2}\big)^2 + \frac{5}{4}\).</span></li><li><span>Avec \(\mu = \frac{1}{2}\) et \(2\sigma^2 = 1\), soit \(\sigma = \frac{1}{\sqrt 2}\)&nbsp;: \(e^{-(x - \frac{1}{2})^2} =  \sqrt{2\pi}\,\sigma\, f_{\mu, \sigma}(x)\) \(=  \sqrt{\pi}\, f_{\mu, \sigma}(x)\).</span></li><li><span>L'intégrale de la densité converge et vaut 1, donc \(I\) converge et \(I = e^{\frac{5}{4}}\sqrt{\pi}\).</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Le second paramètre de \(\mathscr{N}(\mu, \sigma^2)\) est \(\sigma^2\), pas \(\sigma\)&nbsp;: la loi \(\mathscr{N}(0, 4)\) a pour paramètre \(\sigma = 2\). Et le facteur devant l'exponentielle est \(\frac{1}{\sqrt{2\pi}\,\sigma}\), pas \(\frac{1}{\sqrt{2\pi}\,\sigma^2}\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\int_{-\infty}^{+\infty} e^{-\frac{x^2}{2}}\,\mathrm{d}x = \sqrt{2\pi}\)&nbsp;; \(\Phi(-x) = 1 - \Phi(x)\)&nbsp;; \(\mathbb{P}(|X| \leq x) = 2\Phi(x) - 1\) pour \(X \hookrightarrow \mathscr{N}(0, 1)\).</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Partie 3 ═══ -->
+<section class="fx-partie" id="part3">
+  <div class="fx-p-tete"><span class="fx-num">3</span><h2>Espérance</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+
+      <h3 class="fx-sous" id="s3-1"><i>3.1</i>Définition</h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · espérance d'une variable aléatoire à densité</div>
+        <div class="bloc-c"><p>Soit \(X\) une variable aléatoire à densité, dont on note \(f_X\) une densité. On dit que \(X\) <b>admet une espérance</b> si l'intégrale \(\int_{-\infty}^{+\infty} x f_X(x)\,\mathrm{d}x\) <b>converge absolument</b>. La valeur de cette intégrale est alors appelée l'<b>espérance</b> (ou espérance mathématique) de \(X\)&nbsp;:</p><div class="formules"><span class="formule">\(\mathbb{E}(X) = \int_{-\infty}^{+\infty} x f_X(x)\,\mathrm{d}x\)</span></div><p>C'est l'analogue de \(\sum x\,\mathbb{P}(X = x)\) pour une variable discrète&nbsp;: la somme devient une intégrale, et \(\mathbb{P}(X = x)\) devient \(f_X(x)\,\mathrm{d}x\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques</div>
+        <div class="bloc-c"><ul><li>La valeur de l'espérance ne dépend <b>pas</b> du choix de la densité de \(X\). Si \(g\) est une autre densité de \(X\), \(f\) et \(g\) coïncident sauf peut-être en un nombre fini de points (on peut le montrer facilement), donc \(x \mapsto x f(x)\) et \(x \mapsto x g(x)\) aussi, et leurs intégrales sont égales.</li><li>Comme une densité \(f\) est positive, la convergence de \(\int_{-\infty}^{+\infty} x f(x)\,\mathrm{d}x\) équivaut à sa convergence absolue. <i>Attention, cela ne veut pas dire que, dans le cas général, convergence et convergence absolue d'une intégrale sont équivalentes.</i> En effet, les intégrales \(\int_0^{+\infty} x f(x)\,\mathrm{d}x\) et \(\int_0^{+\infty} |x| f(x)\,\mathrm{d}x\) coïncident&nbsp;; d'autre part, \(\int_{-\infty}^0 x f(x)\,\mathrm{d}x\) et \(\int_{-\infty}^0 (-x) f(x)\,\mathrm{d}x\) \(=  \int_{-\infty}^0 |x| f(x)\,\mathrm{d}x\) sont évidemment de même nature.</li><li>Si \(X\) admet une densité \(f_X\) <b>paire</b>, alors \(x \mapsto x f_X(x)\) est impaire. Si de plus \(X\) admet une espérance, celle-ci est nulle&nbsp;: \(\mathbb{E}(X) = 0\).</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(X\) de densité \(f_X(x) = 2x\) sur \([0, 1]\), nulle ailleurs</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(x f_X(x)\) est nulle hors de \([0, 1]\)&nbsp;: l'intégrale porte sur un segment, elle converge (absolument). \(X\) admet une espérance.</span></li><li><span>\(\mathbb{E}(X) =  \int_0^1 x \times 2x\,\mathrm{d}x\) \(=  \int_0^1 2x^2\,\mathrm{d}x =  \Big[\frac{2x^3}{3}\Big]_0^1\).</span></li><li><span>Donc \(\mathbb{E}(X) = \frac{2}{3}\)&nbsp;: plus grand que \(\frac{1}{2}\), car la densité donne plus de poids aux valeurs proches de 1.</span></li></ol></div>
+      </div>
+
+      <h3 class="fx-sous" id="s3-2"><i>3.2</i>Linéarité de l'espérance</h3>
+      <p class="fx-intro">On admet le résultat suivant&nbsp;: dans ce nouveau cadre, l'espérance est encore linéaire.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Linéarité de l'espérance</div>
+        <div class="bloc-c"><p>Soient \(X\) et \(Y\) deux variables aléatoires définies sur un même espace probabilisé (toutes deux à densité, ou toutes deux discrètes, ou l'une discrète et l'autre à densité, ou même ni discrètes ni à densité…) admettant chacune une espérance, et \(\lambda\) un réel. Alors \(\lambda X + Y\) admet une espérance, et&nbsp;:</p><div class="formules"><span class="formule">\(\mathbb{E}(\lambda X + Y) = \lambda\,\mathbb{E}(X) + \mathbb{E}(Y)\)</span></div><p>Par une récurrence immédiate, si \(X_1, \dots, X_n\) (\(n \in \mathbb{N}^*\)) admettent une espérance et si \(\lambda_1, \dots, \lambda_n\) sont des réels, alors \(\lambda_1 X_1 + \cdots + \lambda_n X_n\) admet une espérance, et \(\mathbb{E}(\lambda_1 X_1 + \cdots + \lambda_n X_n)\) \(=  \lambda_1 \mathbb{E}(X_1) + \cdots + \lambda_n \mathbb{E}(X_n)\).</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(\mathbb{E}(3X - 2)\) pour \(X \hookrightarrow \mathscr{E}(2)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>On verra en 3.3 que \(\mathbb{E}(X) = \frac{1}{2}\). La constante \(-2\) est une variable (discrète, certaine) d'espérance \(-2\).</span></li><li><span>Par linéarité, \(3X - 2\) admet une espérance et \(\mathbb{E}(3X - 2) = 3\,\mathbb{E}(X) - 2\).</span></li><li><span>Donc \(\mathbb{E}(3X - 2) = \frac{3}{2} - 2 = -\frac{1}{2}\).</span></li></ol></div>
+      </div>
+
+      <h3 class="fx-sous" id="s3-3"><i>3.3</i>Espérances des lois usuelles</h3>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Espérance de chacune des lois usuelles (à connaître)</div>
+        <div class="bloc-c"><p>Soient \(a, b, \alpha, \nu, \mu, \sigma\) des réels, avec \(a \lt b\), \(\alpha \gt 0\), \(\nu \gt 0\), \(\sigma \gt 0\).</p><ul><li>Si \(X \hookrightarrow \mathscr{U}([a, b])\), alors \(X\) admet une espérance, et \(\mathbb{E}(X) = \dfrac{a + b}{2}\).</li><li>Si \(X \hookrightarrow \mathscr{E}(\alpha)\), alors \(X\) admet une espérance, et \(\mathbb{E}(X) = \dfrac{1}{\alpha}\).</li><li>Si \(X \hookrightarrow \gamma(\nu)\), alors \(X\) admet une espérance, et \(\mathbb{E}(X) = \nu\).</li><li>Si \(X \hookrightarrow \mathscr{N}(\mu, \sigma^2)\), alors \(X\) admet une espérance, et \(\mathbb{E}(X) = \mu\).</li></ul></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Quatre calculs d'intégrales</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span><b>Uniforme</b>&nbsp;: \(\int_a^b \frac{x\,\mathrm{d}x}{b - a} =  \frac{b^2 - a^2}{2(b - a)}\) \(=  \frac{a + b}{2}\) (intégrale sur un segment).</span></li><li><span><b>Exponentielle</b>&nbsp;: avec \(t = \alpha x\), \(\int_0^{+\infty} x\,\alpha e^{-\alpha x}\,\mathrm{d}x\) \(=  \frac{1}{\alpha}\int_0^{+\infty} t e^{-t}\,\mathrm{d}t =  \frac{\Gamma(2)}{\alpha} =  \frac{1}{\alpha}\), intégrale convergente.</span></li><li><span><b>Gamma</b>&nbsp;: \(\int_0^{+\infty} x \frac{x^{\nu - 1} e^{-x}}{\Gamma(\nu)}\,\mathrm{d}x\) \(=  \frac{\Gamma(\nu + 1)}{\Gamma(\nu)} =  \frac{\nu\,\Gamma(\nu)}{\Gamma(\nu)}\) \(=  \nu\).</span></li><li><span><b>Normale</b>&nbsp;: avec \(x = \mu + \sigma t\), \(\int x f_{\mu, \sigma}(x)\,\mathrm{d}x\) \(=  \mu \int \frac{e^{-t^2/2}}{\sqrt{2\pi}}\,\mathrm{d}t + \sigma \int \frac{t\,e^{-t^2/2}}{\sqrt{2\pi}}\,\mathrm{d}t\). La seconde intégrale converge absolument (\(t^3 e^{-t^2/2} \to 0\)) et vaut 0 (fonction impaire)&nbsp;; la première vaut 1. Donc \(\mathbb{E}(X) = \mu\).</span></li></ol></div>
+      </details>
+      <div class="fig" data-schema="densites" data-titre="Les lois à densité usuelles&nbsp;: allure, espérance et écart-type"></div>
+      <div class="bloc propriete">
+        <div class="bloc-t">La cohérence des résultats</div>
+        <div class="bloc-c"><ul><li>Pour la loi uniforme sur \([a, b]\), l'espérance est le milieu du segment&nbsp;: aucun effort de mémoire n'est nécessaire.</li><li>Pour la loi exponentielle, la densité est d'autant plus concentrée près de 0 que \(\alpha\) est grand (schéma ci-dessus)&nbsp;: il est cohérent que l'espérance \(\frac{1}{\alpha}\) soit une fonction décroissante de \(\alpha\).</li><li>La courbe de la densité de \(\mathscr{N}(\mu, \sigma^2)\) est symétrique par rapport à la droite \(x = \mu\)&nbsp;: l'espérance vaut \(\mu\). Ceci éclaire, <i>a posteriori</i>, le choix de la lettre \(m\) ou \(\mu\) pour le premier paramètre de la loi normale&nbsp;: «&nbsp;\(m\)&nbsp;» comme «&nbsp;moyenne&nbsp;».</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · une variable à densité sans espérance</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(X\) de densité \(f(x) = \frac{1}{\pi(1 + x^2)}\) (1.1). On étudie \(\int_0^{+\infty} \frac{x}{\pi(1 + x^2)}\,\mathrm{d}x\).</span></li><li><span>Pour \(A \gt 0\), \(\int_0^A \frac{x\,\mathrm{d}x}{\pi(1 + x^2)}\) \(=  \frac{1}{2\pi}\ln(1 + A^2) \xrightarrow[A \to +\infty]{} +\infty\).</span></li><li><span>L'intégrale diverge&nbsp;: \(\int_{-\infty}^{+\infty} x f(x)\,\mathrm{d}x\) ne converge pas, et \(X\) n'admet pas d'espérance, bien que sa densité soit paire.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Une densité paire ne suffit pas pour écrire \(\mathbb{E}(X) = 0\)&nbsp;: il faut d'abord que l'espérance existe. L'exemple ci-dessus a une densité paire et pas d'espérance.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\mathbb{E}(X) = \frac{a + b}{2}\), \(\frac{1}{\alpha}\), \(\nu\), \(\mu\) pour \(\mathscr{U}([a, b])\), \(\mathscr{E}(\alpha)\), \(\gamma(\nu)\), \(\mathscr{N}(\mu, \sigma^2)\).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s3-4"><i>3.4</i>Croissance de l'espérance, existence par domination</h3>
+      <p class="fx-intro">On admet les deux résultats suivants, qui paraissent clairs intuitivement.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Croissance de l'espérance</div>
+        <div class="bloc-c"><p>Soient \(X\) et \(Y\) deux variables aléatoires définies sur un même espace probabilisé \((\Omega, \mathscr{A}, \mathbb{P})\). Si \(X \leq Y\) et si \(X\) et \(Y\) admettent chacune une espérance, alors \(\mathbb{E}(X) \leq \mathbb{E}(Y)\).</p></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Existence de l'espérance par domination</div>
+        <div class="bloc-c"><p>Soient \(X\) et \(Y\) deux variables aléatoires définies sur un même espace probabilisé \((\Omega, \mathscr{A}, \mathbb{P})\). Si \(|X| \leq Y\) et si \(Y\) admet une espérance, alors \(X\) admet une espérance, et \(\mathbb{E}(X) \leq |\mathbb{E}(X)| \leq \mathbb{E}(|X|) \leq \mathbb{E}(Y)\). Ces deux propositions sont vraies que les variables soient à densité ou non.</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(X^2\) et \(Y^2\) ont une espérance, donc \(XY\) aussi</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soient \(X\) et \(Y\) à densité, sur un même espace \((\Omega, \mathscr{A}, \mathbb{P})\), telles que \(X^2\) et \(Y^2\) admettent une espérance.</span></li><li><span>Pour tous réels \(x\), \(y\)&nbsp;: \((|x| - |y|)^2 \geq 0\), donc \(|xy| \leq \frac{x^2 + y^2}{2}\). Ainsi \(|XY| \leq \frac{1}{2}(X^2 + Y^2)\).</span></li><li><span>Par linéarité, \(\frac{1}{2}(X^2 + Y^2)\) admet une espérance&nbsp;; par domination, \(XY\) admet une espérance.</span></li></ol></div>
+      </div>
+
+      <h3 class="fx-sous" id="s3-5"><i>3.5</i>Le théorème de transfert</h3>
+      <p class="fx-intro">Comme pour une variable discrète, le théorème de transfert permet, dans certains cas, de calculer l'espérance de \(\varphi(X)\) sans avoir à calculer la loi de \(\varphi(X)\).</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Le théorème de transfert</div>
+        <div class="bloc-c"><p>Soient \(X\) une variable aléatoire admettant une densité \(f_X\), \(I\) un intervalle de \(\mathbb{R}\) et \(\varphi : I \to \mathbb{R}\) une fonction continue sauf éventuellement en un nombre fini de points. On suppose que \(\varphi(X)\) a un sens (au moins presque sûrement). Alors \(Y = \varphi(X)\) (<i>qui n'est pas nécessairement à densité&nbsp;!</i>) admet une espérance si et seulement si l'intégrale \(\int_{-\infty}^{+\infty} \varphi(x) f_X(x)\,\mathrm{d}x\) converge absolument. Dans ce cas&nbsp;:</p><div class="formules"><span class="formule">\(\mathbb{E}\big(\varphi(X)\big) = \int_{-\infty}^{+\infty} \varphi(x) f_X(x)\,\mathrm{d}x\)</span></div><p><i>On utilise la convention \(\varphi(x) f_X(x) = 0\) pour les valeurs de \(x\) éventuelles où \(\varphi(x)\) n'est pas défini et \(f_X(x) = 0\).</i></p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(Y = -\ln X\) pour \(X\) uniforme sur \(]0, 1]\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(X\) à valeurs dans \(]0, 1]\), de densité \(f_X = 1\) sur \([0, 1]\), 0 sinon, et \(\varphi = -\ln\), continue sur \(I = \,]0, +\infty[\). Par transfert, \(Y\) admet une espérance si et seulement si \(\int_0^1 -\ln x\,\mathrm{d}x\) converge&nbsp;; par convention, \(\varphi(x) f_X(x) = 0\) si \(x \leq 0\), et ce produit est nul si \(x \gt 1\).</span></li><li><span>Pour \(\varepsilon \in\, ]0, 1[\)&nbsp;: \(\int_\varepsilon^1 -\ln x\,\mathrm{d}x =  \big[x - x\ln x\big]_\varepsilon^1\) \(=  1 - \varepsilon + \varepsilon\ln\varepsilon \xrightarrow[\varepsilon \to 0]{} 1\).</span></li><li><span>L'intégrale converge (absolument, car \(-\ln x \geq 0\) sur \(]0, 1]\)), donc \(\mathbb{E}(Y) = 1\).</span></li></ol></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques</div>
+        <div class="bloc-c"><ul><li>Sur cet exemple très simple, le théorème de transfert n'était pas indispensable&nbsp;: on a vu en 2.3 que \(Y = -\ln X\) suit la loi exponentielle de paramètre 1 (c'est \(-\ln(1 - U)\) avec \(U = 1 - X\) uniforme). Par conséquent, \(\mathbb{E}(Y) = \int_0^{+\infty} t e^{-t}\,\mathrm{d}t = \Gamma(2) = 1\). Le changement de variable \(t = -\ln x\) fait passer d'une intégrale à l'autre&nbsp;: on entrevoit que le théorème de transfert est, au fond, un changement de variable.</li><li>Comme pour les variables discrètes, ce théorème calcule l'espérance de \(Y = \varphi(X)\) <b>sans</b> calculer la loi de \(Y\), en utilisant seulement la loi de \(X\).</li><li>On <b>admet</b> le théorème de transfert dans le cas général.</li></ul></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Idée de la démonstration <em>(à dérouler)</em></span><span class="dm-e">Quand \(\varphi\) est de classe \(\mathscr{C}^1\) et strictement croissante</span></span></summary>
+        <div class="bloc-c"><p>On suppose \(X\) à valeurs dans \(I = \,]a, b[\), \(f_X\) continue sur \(I\), et \(\varphi\) de classe \(\mathscr{C}^1\) sur \(I\) avec \(\varphi' \gt 0\) (si \(\varphi'\) ne s'annule pas, elle garde un signe constant par continuité&nbsp;; le cas \(\varphi' \lt 0\) est analogue).</p><ol class="etapes"><li><span>\(\varphi\) est une bijection de \(I\) sur \(J = \varphi(I)\), et pour \(y \in J\)&nbsp;: \(F_Y(y) =  \mathbb{P}(\varphi(X) \leq y)\) \(=  F_X\big(\varphi^{-1}(y)\big)\).</span></li><li><span>En dérivant, \(Y\) a pour densité \(f_Y(y)\) \(=  f_X\big(\varphi^{-1}(y)\big)\,(\varphi^{-1})'(y)\) sur \(J\) (et 0 ailleurs).</span></li><li><span>Le changement de variable \(y = \varphi(x)\) dans \(\int_J y f_Y(y)\,\mathrm{d}y\) donne \(\int_a^b \varphi(x) f_X(x)\,\mathrm{d}x\)&nbsp;: l'une converge si et seulement si l'autre converge, avec la même valeur.</span></li></ol></div>
+      </details>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · calculer \(\mathbb{E}(\varphi(X))\) par transfert</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Repérer une densité \(f_X\) de \(X\) et l'intervalle où elle n'est pas nulle&nbsp;: l'intégrale ne porte que sur cet intervalle.</span></li><li><span>Étudier la convergence <b>absolue</b> de \(\int \varphi(x) f_X(x)\,\mathrm{d}x\) (si \(\varphi \geq 0\), la convergence suffit).</span></li><li><span>Conclure&nbsp;: \(\varphi(X)\) admet une espérance, égale à cette intégrale.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(\mathbb{E}\big(e^{X/2}\big)\) pour \(X \hookrightarrow \mathscr{E}(1)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f_X(x) = e^{-x}\) sur \([0, +\infty[\), et \(\varphi(x) = e^{x/2} \geq 0\)&nbsp;: on étudie \(\int_0^{+\infty} e^{x/2} e^{-x}\,\mathrm{d}x\) \(=  \int_0^{+\infty} e^{-x/2}\,\mathrm{d}x\).</span></li><li><span>Pour \(A \gt 0\), \(\int_0^A e^{-x/2}\,\mathrm{d}x\) \(=  2\big(1 - e^{-A/2}\big) \xrightarrow[A \to +\infty]{} 2\)&nbsp;: l'intégrale converge.</span></li><li><span>Par transfert, \(e^{X/2}\) admet une espérance et \(\mathbb{E}\big(e^{X/2}\big) = 2\). (Pour \(\varphi(x) = e^{x}\), l'intégrale \(\int_0^{+\infty} 1\,\mathrm{d}x\) diverge&nbsp;: pas d'espérance.)</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Ne pas écrire \(\mathbb{E}(\varphi(X)) = \varphi(\mathbb{E}(X))\)&nbsp;: avec \(X \hookrightarrow \mathscr{U}([0, 1])\), \(\mathbb{E}(X^2) = \int_0^1 x^2\,\mathrm{d}x = \frac{1}{3}\), alors que \(\mathbb{E}(X)^2 = \frac{1}{4}\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\mathbb{E}(\varphi(X))\) \(=  \int_{-\infty}^{+\infty} \varphi(x) f_X(x)\,\mathrm{d}x\), sous réserve de convergence absolue&nbsp;; \(\varphi(X)\) n'a pas besoin d'être à densité.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Partie 4 ═══ -->
+<section class="fx-partie" id="part4">
+  <div class="fx-p-tete"><span class="fx-num">4</span><h2>Variance d'une variable aléatoire à densité</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+
+      <h3 class="fx-sous" id="s4-1"><i>4.1</i>Définition de la variance</h3>
+      <p class="fx-intro">Deux variables aléatoires \(X\) et \(Y\) peuvent avoir la même espérance tout en ayant des comportements très différents&nbsp;: les valeurs prises par \(X\) peuvent être très proches de son espérance, et celles prises par \(Y\) très dispersées autour de \(\mathbb{E}(Y)\). Pour mesurer la dispersion de \(X\) autour de \(\mathbb{E}(X)\), on a introduit la variance, «&nbsp;la moyenne des carrés des écarts entre les valeurs prises par \(X\) et la moyenne \(\mathbb{E}(X)\)&nbsp;». C'est la même définition que pour une variable discrète.</p>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · variance d'une variable aléatoire</div>
+        <div class="bloc-c"><p>Soit \(X\) une variable aléatoire (discrète, à densité, ou ni l'un ni l'autre). On dit que \(X\) <b>admet une variance</b> si \(X\) admet une espérance et si la variable \((X - \mathbb{E}(X))^2\) admet aussi une espérance. Dans ce cas, on appelle <b>variance</b> de \(X\) le réel positif&nbsp;:</p><div class="formules"><span class="formule">\(\mathbb{V}(X) = \mathbb{E}\big((X - \mathbb{E}(X))^2\big)\)</span></div><p>Lorsque la variance existe, on appelle <b>écart-type</b> de \(X\) le réel positif \(\sigma(X) = \sqrt{\mathbb{V}(X)}\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque</div>
+        <div class="bloc-c"><p>La variance d'une variable aléatoire quelconque est positive ou nulle (espérance d'une variable positive). On montre facilement qu'une variable discrète de variance nulle est presque sûrement constante. Pour une variable à densité, qui n'est jamais constante, on montre (feuille d'exercices) que la variance, quand elle existe, est toujours <b>strictement</b> positive.</p></div>
+      </div>
+
+      <h3 class="fx-sous" id="s4-2"><i>4.2</i>Propriétés de la variance</h3>
+      <p class="fx-intro">Les propriétés suivantes sont les mêmes que pour les variables discrètes&nbsp;: leurs démonstrations, vues en première année, n'utilisaient pas le fait que la variable était discrète. Elles restent donc valables ici.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Variance d'une transformation affine</div>
+        <div class="bloc-c"><p>Soient \(X\) une variable aléatoire (discrète, à densité, ou ni l'un ni l'autre) admettant une variance, et \(a\), \(b\) deux réels. Alors \(aX + b\) admet une variance, et&nbsp;:</p><div class="formules"><span class="formule">\(\mathbb{V}(aX + b) = a^2\,\mathbb{V}(X)\)</span><span class="formule">\(\sigma(aX + b) = |a|\,\sigma(X)\)</span></div><p>Rappelons que si \(X\) est à densité, \(aX + b\) est à densité si et seulement si \(a \neq 0\) (1.6). La formule ci-dessus, elle, vaut quelle que soit la valeur de \(a\).</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">On centre, puis on factorise</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Par linéarité, \(aX + b\) admet une espérance&nbsp;: \(\mathbb{E}(aX + b) = a\,\mathbb{E}(X) + b\).</span></li><li><span>Donc \(aX + b - \mathbb{E}(aX + b) = a\big(X - \mathbb{E}(X)\big)\)&nbsp;: la constante \(b\) disparaît.</span></li><li><span>\(\big(a(X - \mathbb{E}(X))\big)^2\) \(=  a^2 (X - \mathbb{E}(X))^2\) admet une espérance, égale à \(a^2\,\mathbb{V}(X)\). Enfin \(\sqrt{a^2} = |a|\).</span></li></ol></div>
+      </details>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · variable aléatoire centrée, réduite</div>
+        <div class="bloc-c"><p>Une variable aléatoire admettant une espérance nulle est dite <b>centrée</b>. Une variable admettant une variance égale à 1 est dite <b>réduite</b>. En particulier, si \(X\) (pas nécessairement à densité) admet une espérance et une variance non nulle, alors la variable</p><div class="formules"><span class="formule">\(X^* = \dfrac{X - \mathbb{E}(X)}{\sigma(X)}\)</span></div><p>est centrée réduite&nbsp;: c'est la <b>variable centrée réduite associée</b> à \(X\).</p></div>
+      </div>
+      <p class="fx-intro">Comme pour les variables discrètes, la formule de Koenig-Huygens est utile pour calculer une variance en pratique.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Formule de Koenig-Huygens</div>
+        <div class="bloc-c"><p>Soit \(X\) une variable aléatoire (pas nécessairement à densité). Alors \(X\) admet une variance si et seulement si \(X^2\) admet une espérance. Dans ce cas&nbsp;:</p><div class="formules"><span class="formule">\(\mathbb{V}(X) = \mathbb{E}\big((X - \mathbb{E}(X))^2\big) = \mathbb{E}(X^2) - \mathbb{E}(X)^2\)</span></div></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">On développe le carré</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Notons \(m = \mathbb{E}(X)\). \((X - m)^2 = X^2 - 2mX + m^2\).</span></li><li><span>Si \(X^2\) admet une espérance, par linéarité, \((X - m)^2\) aussi. Réciproquement, \(X^2 = (X - m)^2 + 2mX - m^2\)&nbsp;: si \((X - m)^2\) admet une espérance, \(X^2\) aussi.</span></li><li><span>Par linéarité&nbsp;: \(\mathbb{V}(X) =  \mathbb{E}(X^2) - 2m\,\mathbb{E}(X) + m^2\) \(=  \mathbb{E}(X^2) - m^2\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque</div>
+        <div class="bloc-c"><p>Soit \(X\) une variable admettant une densité \(f_X\). La plupart du temps, en pratique, on calcule \(\mathbb{E}(X^2)\) (si elle existe) par le théorème de transfert&nbsp;: \(\mathbb{E}(X^2) = \int_{-\infty}^{+\infty} x^2 f_X(x)\,\mathrm{d}x\).</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · variance de \(X\) de densité \(2x\) sur \([0, 1]\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>On a vu en 3.1 que \(\mathbb{E}(X) = \frac{2}{3}\).</span></li><li><span>Par transfert&nbsp;: \(\mathbb{E}(X^2) =  \int_0^1 x^2 \times 2x\,\mathrm{d}x\) \(=  \Big[\frac{x^4}{2}\Big]_0^1 =  \frac{1}{2}\).</span></li><li><span>Par Koenig-Huygens&nbsp;: \(\mathbb{V}(X) = \frac{1}{2} - \frac{4}{9} = \frac{1}{18}\), et \(\sigma(X) = \frac{1}{3\sqrt 2}\).</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>\(\mathbb{V}(aX + b) = a^2\,\mathbb{V}(X)\), et non \(a\,\mathbb{V}(X) + b\)&nbsp;: la constante \(b\) ne disperse rien, et le facteur sort au carré. En particulier \(\mathbb{V}(-X) = \mathbb{V}(X)\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\mathbb{V}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2\), avec \(\mathbb{E}(X^2) = \int x^2 f_X(x)\,\mathrm{d}x\)&nbsp;; \(\mathbb{V}(aX + b) = a^2\,\mathbb{V}(X)\).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s4-3"><i>4.3</i>Variances des lois usuelles</h3>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Variances des lois usuelles (à connaître)</div>
+        <div class="bloc-c"><p>On suppose \(a \lt b\), \(\alpha \gt 0\), \(\nu \gt 0\), \(\mu \in \mathbb{R}\), \(\sigma \gt 0\).</p><ul><li>Si \(X \hookrightarrow \mathscr{U}([a, b])\), alors \(X\) admet une variance, et \(\mathbb{V}(X) = \dfrac{(b - a)^2}{12}\).</li><li>Si \(X \hookrightarrow \mathscr{E}(\alpha)\), alors \(X\) admet une variance, et \(\mathbb{V}(X) = \dfrac{1}{\alpha^2}\).</li><li>Si \(X \hookrightarrow \gamma(\nu)\), alors \(X\) admet une variance, et \(\mathbb{V}(X) = \nu\).</li><li>Si \(X \hookrightarrow \mathscr{N}(\mu, \sigma^2)\), alors \(X\) admet une variance, et \(\mathbb{V}(X) = \sigma^2\).</li></ul></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">On calcule \(\mathbb{E}(X^2)\) par transfert, puis Koenig-Huygens</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span><b>Uniforme</b>&nbsp;: \(\mathbb{E}(X^2) =  \int_a^b \frac{x^2\,\mathrm{d}x}{b - a}\) \(=  \frac{a^2 + ab + b^2}{3}\), d'où \(\mathbb{V}(X) =  \frac{a^2 + ab + b^2}{3} - \frac{(a + b)^2}{4}\) \(=  \frac{(b - a)^2}{12}\).</span></li><li><span><b>Exponentielle</b>&nbsp;: avec \(t = \alpha x\), \(\mathbb{E}(X^2) =  \frac{1}{\alpha^2}\int_0^{+\infty} t^2 e^{-t}\,\mathrm{d}t\) \(=  \frac{\Gamma(3)}{\alpha^2} =  \frac{2}{\alpha^2}\), d'où \(\mathbb{V}(X) = \frac{2}{\alpha^2} - \frac{1}{\alpha^2} = \frac{1}{\alpha^2}\).</span></li><li><span><b>Gamma</b>&nbsp;: \(\mathbb{E}(X^2) =  \frac{\Gamma(\nu + 2)}{\Gamma(\nu)}\) \(=  (\nu + 1)\nu\), d'où \(\mathbb{V}(X) = \nu^2 + \nu - \nu^2 = \nu\).</span></li><li><span><b>Normale</b>&nbsp;: pour \(Z \hookrightarrow \mathscr{N}(0, 1)\), une intégration par parties donne \(\mathbb{E}(Z^2) =  \int t \cdot t\,\frac{e^{-t^2/2}}{\sqrt{2\pi}}\,\mathrm{d}t\) \(=  \Big[-t\,\frac{e^{-t^2/2}}{\sqrt{2\pi}}\Big] + \int \frac{e^{-t^2/2}}{\sqrt{2\pi}}\,\mathrm{d}t\) \(=  0 + 1\). Avec \(x = \mu + \sigma t\) dans les intégrales, \(\mathbb{V}(X) = \sigma^2\,\mathbb{E}(Z^2) = \sigma^2\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque</div>
+        <div class="bloc-c"><p>On comprend mieux, à la lumière de ce résultat, pourquoi on note \(\sigma^2\) le second paramètre de la loi normale&nbsp;: il est égal à la variance de la loi \(\mathscr{N}(\mu, \sigma^2)\), c'est-à-dire au carré de son écart-type.</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · une densité avec espérance mais sans variance</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(f(x) = \frac{2}{x^3}\) si \(x \geq 1\), \(0\) sinon. \(f\) est positive, continue sauf en 1, et \(\int_1^A \frac{2}{x^3}\,\mathrm{d}x = 1 - \frac{1}{A^2} \to 1\)&nbsp;: c'est une densité.</span></li><li><span>\(\int_1^{+\infty} x \times \frac{2}{x^3}\,\mathrm{d}x =  \int_1^{+\infty} \frac{2}{x^2}\,\mathrm{d}x\) \(=  2\) converge (Riemann, exposant 2)&nbsp;: \(X\) admet une espérance, \(\mathbb{E}(X) = 2\).</span></li><li><span>\(\int_1^{+\infty} x^2 \times \frac{2}{x^3}\,\mathrm{d}x = \int_1^{+\infty} \frac{2}{x}\,\mathrm{d}x\) diverge (Riemann, exposant 1)&nbsp;: \(X^2\) n'a pas d'espérance, donc \(X\) n'a pas de variance.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>La variance de \(\mathscr{E}(\alpha)\) est \(\frac{1}{\alpha^2}\), mais son écart-type est \(\frac{1}{\alpha}\), égal à son espérance. Pour \(\mathscr{U}([a, b])\), on divise par 12, pas par 2.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\mathbb{V}(X) = \frac{(b - a)^2}{12}\), \(\frac{1}{\alpha^2}\), \(\nu\), \(\sigma^2\) pour \(\mathscr{U}([a, b])\), \(\mathscr{E}(\alpha)\), \(\gamma(\nu)\), \(\mathscr{N}(\mu, \sigma^2)\).</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Partie 5 ═══ -->
+<section class="fx-partie" id="part5">
+  <div class="fx-p-tete"><span class="fx-num">5</span><h2>Transformation affine d'une variable de loi normale</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+      <div class="bloc theoreme">
+        <div class="bloc-t">Transformation affine d'une variable de loi normale</div>
+        <div class="bloc-c"><p>Soit \(X\) une variable aléatoire.</p><ul><li>Si \(X\) suit une loi normale, alors \(X \hookrightarrow \mathscr{N}\big(\mathbb{E}(X), \mathbb{V}(X)\big)\)&nbsp;: ses deux paramètres sont son espérance et sa variance.</li><li>Si \(X\) suit une loi normale, et si \(a\) et \(b\) sont deux réels avec \(a\) non nul, alors \(aX + b\) suit encore une loi normale.</li></ul></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques</div>
+        <div class="bloc-c"><ul><li>En combinant les deux points, on obtient, si \(\mu, \sigma, a, b\) sont des réels avec \(\sigma \gt 0\) et \(a \neq 0\)&nbsp;:</li></ul><div class="formules"><span class="formule">\(\begin{aligned} & X \hookrightarrow \mathscr{N}(\mu, \sigma^2) \\ \implies\ & aX + b \hookrightarrow \mathscr{N}\big(a\mu + b, (a\sigma)^2\big) \end{aligned}\)</span></div><ul><li>Cas particulier&nbsp;: si \(X\) admet une espérance et une variance non nulle, et si \(X^* = \frac{X - \mathbb{E}(X)}{\sigma(X)}\), alors&nbsp;:</li></ul><div class="formules"><span class="formule">\(\begin{aligned} & X \hookrightarrow \mathscr{N}\big(\mathbb{E}(X), \mathbb{V}(X)\big) \\ \iff\ & X^* \hookrightarrow \mathscr{N}(0, 1) \end{aligned}\)</span></div></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">La densité de \(aX + b\) (1.6) est encore une cloche</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Le premier point découle de 3.3 et 4.3&nbsp;: la loi \(\mathscr{N}(\mu, \sigma^2)\) a pour espérance \(\mu\) et pour variance \(\sigma^2\).</span></li><li><span>Si \(X \hookrightarrow \mathscr{N}(\mu, \sigma^2)\) et \(a \neq 0\), \(Y = aX + b\) a pour densité \(f_Y(y) = \frac{1}{|a|} f_{\mu, \sigma}\big(\frac{y - b}{a}\big)\) \(= \frac{1}{\sqrt{2\pi}\,|a|\sigma}\exp\Big(-\frac{(y - b - a\mu)^2}{2a^2\sigma^2}\Big)\).</span></li><li><span>On reconnaît \(f_{a\mu + b,\, |a|\sigma}\)&nbsp;: \(Y \hookrightarrow \mathscr{N}\big(a\mu + b, (a\sigma)^2\big)\). Avec \(a = \frac{1}{\sigma(X)}\) et \(b = -\frac{\mathbb{E}(X)}{\sigma(X)}\), on obtient le sens direct du cas particulier&nbsp;; la réciproque s'obtient avec \(X = \sigma(X)\,X^* + \mathbb{E}(X)\).</span></li></ol></div>
+      </details>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · calculer une probabilité pour une loi \(\mathscr{N}(\mu, \sigma^2)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Centrer et réduire&nbsp;: \(X^* = \frac{X - \mu}{\sigma} \hookrightarrow \mathscr{N}(0, 1)\).</span></li><li><span>Traduire l'événement&nbsp;: \(X \leq x \iff X^* \leq \frac{x - \mu}{\sigma}\) (\(\sigma \gt 0\), le sens ne change pas).</span></li><li><span>Lire le résultat avec \(\Phi\)&nbsp;: \(\mathbb{P}(X \leq x) = \Phi\big(\frac{x - \mu}{\sigma}\big)\), en utilisant au besoin \(\Phi(-t) = 1 - \Phi(t)\) et Python.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(\mathbb{P}(X \in [\mu - \sigma, \mu + \sigma])\) et \(\mathbb{P}(X \in [\mu - 2\sigma, \mu + 2\sigma])\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soient \(\mu \in \mathbb{R}\), \(\sigma \gt 0\) et \(X \hookrightarrow \mathscr{N}(\mu, \sigma^2)\). Alors \(X^* = \frac{X - \mu}{\sigma} \hookrightarrow \mathscr{N}(0, 1)\), et \(X \in [\mu - k\sigma, \mu + k\sigma] \iff |X^*| \leq k\).</span></li><li><span>Donc \(\mathbb{P}(X \in [\mu - k\sigma, \mu + k\sigma])\) \(=  2\Phi(k) - 1\)&nbsp;: ces probabilités ne dépendent ni de \(\mu\) ni de \(\sigma\).</span></li><li><span>Avec Python (<code>2 * sp.ndtr(1) - 1</code>…)&nbsp;: environ \(0{,}683\) pour \(k = 1\) et \(0{,}954\) pour \(k = 2\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · une note de concours \(X \hookrightarrow \mathscr{N}(10, 4)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Ici \(\mu = 10\) et \(\sigma = 2\). On cherche \(\mathbb{P}(X \geq 12)\).</span></li><li><span>\(X \geq 12 \iff X^* = \frac{X - 10}{2} \geq 1\), donc \(\mathbb{P}(X \geq 12) = 1 - \Phi(1)\).</span></li><li><span>\(\Phi(1) \approx 0{,}841\), donc \(\mathbb{P}(X \geq 12) \approx 0{,}159\)&nbsp;: environ 16&nbsp;% des candidats ont 12 ou plus.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>On réduit en divisant par l'écart-type \(\sigma\), pas par la variance \(\sigma^2\)&nbsp;: pour \(X \hookrightarrow \mathscr{N}(10, 4)\), \(X^* = \frac{X - 10}{2}\), et non \(\frac{X - 10}{4}\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Une transformation affine (\(a \neq 0\)) d'une variable normale est normale&nbsp;: \(aX + b \hookrightarrow \mathscr{N}(a\mu + b, a^2\sigma^2)\). Toute question sur \(\mathscr{N}(\mu, \sigma^2)\) se ramène à \(\Phi\) en centrant et en réduisant.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="fx-fin"><a href="chapitre2.html">← Chapitre 2 · Produit scalaire</a><a href="index.html">Tous les chapitres de maths</a><a href="revision-integrales-impropres.html">Révisions · Intégrales impropres →</a></div>
+
+</main>
+
+<script src="../../cours-maths-schemas.js"></script>
+<script src="../../cours-maths.js"></script>
+</body>
+</html>
