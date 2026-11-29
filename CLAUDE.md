@@ -1012,6 +1012,15 @@ minutes**. Un schéma, pas une carte.
     exemples » : les 13 points de la fiche de révision du concours blanc, méthode à gauche et exemple simple à droite,
     22 écrans, 12 min 50 avec voix). Whisper coupe les élisions (« l'exemple », « s'écrit ») et écorche certains mots
     (« triambulaire », « factorial ») : prendre comme repère un mot simple, ou le début d'un mot (`coordonn`).
+  - **Vidéo « le grand tableau » d'un chapitre** (novembre 2026, chapitre 3 de 2e année, parties 1 à 3, 27 min ; maquette et tableau
+    validés par le propriétaire sur la toile https://claude.ai/artifact/1ADZ77vmbJwVanvWXQgq6A, page « Le grand tableau ») : tout le cours
+    et les exercices de la colle, en planches de 2 480 px (une par partie ; exercices de colle en bandes horizontales étape / calcul /
+    « Pourquoi »), qu'une caméra parcourt bloc par bloc (projecteur sur le bloc, bande d'explication en bas, lignes de calcul allumées
+    au mot dit par la voix, étapes faites cochées). Sources `outils/video/maths2-ch3/` (`tab.py` composants, `p1.py`… planches,
+    `plans.py` cibles + bande + texte de la voix, `construire.py` écrit `maths2-ch3-tableau.html` et `-voix.txt`). **Voix « Rémy »**
+    (choix du propriétaire : `fr-FR-RemyMultilingualNeural` de Microsoft, gratuite) : `python3 outils/video/voix-edge.py <voix.txt>
+    --dossier <scratchpad>/voix` (minutage des mots fourni, pas de Whisper), puis `generer.py … --voix` et `voix.py poser` comme
+    d'habitude ; MP4 recompressé (crf 27) avant envoi. Parties 4 et 5 : plus tard, sur demande.
 
 ### Index des cours (`cours-ecg.html`)
 
