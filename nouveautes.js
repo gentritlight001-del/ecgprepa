@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Union européenne",
+"titre": "BCE : l'Espagnol Pablo Hernández de Cos choisi pour succéder à Christine Lagarde à la présidence",
+"url": "actualites/monde/articles/bce-hernandez-de-cos-succede-lagarde-2026.html",
+"image": "actualites/monde/images/bce-hernandez-de-cos-succede-lagarde-2026.webp",
+"date": "2026-11-29T13:12:21+00:00"
+},
+{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Argentine",
@@ -1252,15 +1261,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/monde/articles/bulgarie-presidentielle-premier-tour-iotova-gyurov-2026.html",
 "image": "actualites/monde/images/bulgarie-presidentielle-premier-tour-iotova-gyurov-2026.webp",
 "date": "2026-10-27T07:16:08+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Brésil",
-"titre": "Brésil : Lula est réélu président avec 52 % des voix contre Flávio Bolsonaro (48 %)",
-"url": "actualites/monde/articles/bresil-lula-reelu-flavio-bolsonaro-2026.html",
-"image": "actualites/monde/images/bresil-lula-reelu-flavio-bolsonaro-2026.webp",
-"date": "2026-10-27T07:07:16+00:00"
 },
 {
 "t": "es",
