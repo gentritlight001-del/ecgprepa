@@ -4,6 +4,15 @@ window.ECG_NOUVEAUTES = [
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
+"titre": "Métallurgie : accord entre l'IG Metall et les employeurs, +4,3 % de salaires et une prime unique",
+"url": "actualites/de/articles/allemagne-igmetall-accord-metallurgie-4-3-2026.html",
+"image": "actualites/de/images/allemagne-igmetall-accord-metallurgie-4-3-2026.webp",
+"date": "2026-11-29T12:47:16+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
 "titre": "Sommet de l'UE : Merz juge le budget 2028-2034 de Costa encore trop élevé et refuse toute dette",
 "url": "actualites/de/articles/allemagne-sommet-ue-budget-merz-costa-2026.html",
 "image": "actualites/de/images/allemagne-sommet-ue-budget-merz-costa-2026.webp",
@@ -1965,15 +1974,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/reunion-fraction-cdu-csu.html",
 "image": "actualites/de/images/reunion-fraction-cdu-csu.webp",
 "date": "2026-09-23T19:17:35+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Élections régionales : l'AfD en tête en Mecklembourg-Poméranie occidentale, Die Linke première force à Berlin",
-"url": "actualites/de/articles/elections-regionales-mecklembourg-berlin.html",
-"image": "actualites/de/images/elections-regionales-mecklembourg-berlin.webp",
-"date": "2026-09-21T19:18:06+00:00"
 },
 {
 "t": "cours",
