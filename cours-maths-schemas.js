@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════
    Schémas interactifs des chapitres de maths (cours-maths.css).
    Moteur repris de cours-particuliers/schema.js (fiche « La dérivation »).
-   <div class="fig" data-schema="secante|reference|trigo|pascal|telescope|produit|transposee|suites|toile|integrale|primitive|gauss|droites|venn|fleches|arbre|binomiale|racines|taylor|plan|coordonnees" data-titre="…"></div>
+   <div class="fig" data-schema="secante|reference|trigo|pascal|telescope|produit|transposee|suites|toile|integrale|primitive|gauss|droites|venn|fleches|arbre|binomiale|racines|taylor|plan|coordonnees|repartition|densites" data-titre="…"></div>
    Le script construit le dessin (SVG), les curseurs, les boutons et les
    valeurs lues. Toutes les écritures mathématiques sont en KaTeX (dans le
    SVG par <foreignObject>). Les couleurs viennent du CSS (classes .fig …).
@@ -1399,6 +1399,127 @@
     return { svg: g, infos: infos, note: notes[e - 1] };
   }
 
+  /* ─── 38. densité et fonction de répartition : F_X(x) est l'aire sous f_X jusqu'à x ─── */
+  function erfA(x) {                         /* Abramowitz et Stegun 7.1.26 (erreur < 1,5e-7) */
+    var s = x < 0 ? -1 : 1; x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  function Phi(x) { return 0.5 * (1 + erfA(x / Math.SQRT2)); }
+  function gammaFn(z) {                      /* Lanczos, z > 0 */
+    var g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gammaFn(1 - z));
+    z -= 1; var x = c[0];
+    for (var i = 1; i < g + 2; i++) x += c[i] / (z + i);
+    var t = z + g + 0.5;
+    return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * x;
+  }
+  function gammaCdf(nu, x) {                 /* P(X ≤ x) pour X de loi γ(ν), par la série de la fonction gamma incomplète */
+    if (x <= 0) return 0;
+    var s = 0, terme = 1 / nu, k = 0;
+    while (k < 400) { s += terme; k++; terme *= x / (nu + k); if (terme < 1e-12 * s) break; }
+    return Math.min(1, Math.exp(nu * Math.log(x) - x - Math.log(gammaFn(nu))) * s);
+  }
+  function graduer(r, pas, ys) {             /* petites graduations de l'axe des abscisses */
+    var g = '', y0 = ys == null ? r.Y(0) : ys;
+    for (var k = Math.ceil(r.xr[0] / pas) * pas; k <= r.xr[1] + 1e-9; k += pas) {
+      if (Math.abs(k) < 1e-9) continue;
+      g += '<line class="ax" x1="' + r.X(k).toFixed(1) + '" y1="' + (y0 - 5).toFixed(1) + '" x2="' + r.X(k).toFixed(1) + '" y2="' + (y0 + 5).toFixed(1) + '"/>';
+      g += lbl(r.X(k), y0 + 22, nbC(k), { an: 'middle', cls: 'g sm', w: 60, h: 30 });
+    }
+    return g;
+  }
+  var REP = {
+    unif: { f: function (x) { return x >= -1 && x <= 2 ? 1 / 3 : 0; }, F: function (x) { return x < -1 ? 0 : (x > 2 ? 1 : (x + 1) / 3); },
+            xr: [-2.5, 3.5], fmax: 0.5, pas: 1, x0: 0.5, ftex: function (x) { return x >= -1 && x <= 2 ? 'f_X(x) = \\tfrac{1}{3}' : 'f_X(x) = 0'; },
+            coins: [-1, 2], note: 'Loi uniforme sur \\([-1, 2]\\) : \\(F_X\\) monte en ligne droite sur le segment. Elle est continue partout, mais pas dérivable en \\(-1\\) et en \\(2\\), là où la densité saute : c\'est permis, en un nombre fini de points.' },
+    exp:  { f: function (x) { return x < 0 ? 0 : Math.exp(-x); }, F: function (x) { return x < 0 ? 0 : 1 - Math.exp(-x); },
+            xr: [-1.2, 5.5], fmax: 1.15, pas: 1, x0: 1, ftex: function (x) { return x < 0 ? 'f_X(x) = 0' : 'f_X(x) = e^{-x}'; },
+            coins: [0], note: 'Loi exponentielle de paramètre 1 : \\(F_X(x) = 1 - e^{-x}\\) pour \\(x \\geq 0\\). Elle est nulle sur \\(]-\\infty, 0]\\) et tend vers \\(1\\) sans jamais l\'atteindre. Seul point anguleux : \\(0\\).' },
+    norm: { f: function (x) { return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); }, F: Phi,
+            xr: [-3.6, 3.6], fmax: 0.46, pas: 1, x0: 1, ftex: function () { return 'f_X(x) = \\tfrac{1}{\\sqrt{2\\pi}} e^{-x^2/2}'; },
+            coins: [], note: 'Loi normale centrée réduite : la densité est continue sur \\(\\mathbb{R}\\), donc \\(\\Phi = F_X\\) est une primitive de \\(f_X\\), sans point anguleux. Elle vaut \\(\\frac{1}{2}\\) en \\(0\\), par symétrie.' },
+    cau:  { f: function (x) { return 1 / (Math.PI * (1 + x * x)); }, F: function (x) { return Math.atan(x) / Math.PI + 0.5; },
+            xr: [-7, 7], fmax: 0.36, pas: 2, x0: 1, ftex: function () { return 'f_X(x) = \\tfrac{1}{\\pi(1 + x^2)}'; },
+            coins: [], note: 'La densité de l\'exemple du cours : \\(F_X(x) = \\frac{1}{\\pi}\\arctan x + \\frac{1}{2}\\). La courbe de \\(f_X\\) décroît lentement : il reste encore beaucoup d\'aire loin de \\(0\\).' }
+  };
+  function repartition(S) {
+    var L = REP[S.l], x = S.x, Fx = L.F(x), fx = L.f(x);
+    var r1 = repere([60, 20, 930, 220], L.xr, [-0.04 * L.fmax, L.fmax]);
+    var r2 = repere([60, 300, 930, 500], L.xr, [-0.06, 1.12]);
+    var g = '<defs>' + clip(r1) + clip(r2) + '</defs>';
+    g += '<g clip-path="url(#' + r1.cx + ')">' + aires(r1, L.f, L.xr[0], x) + courbe(r1, L.f, [-Infinity, Infinity], 'cv', null) + trait(r1, x, 0, x, L.fmax, 'gd') + '</g>' + axes(r1);
+    g += '<g clip-path="url(#' + r2.cx + ')">' + trait(r2, L.xr[0], 1, L.xr[1], 1, 'as') + courbe(r2, L.F, [-Infinity, Infinity], 'cv d2', null) + trait(r2, x, -0.06, x, Fx, 'gd');
+    var coin = L.coins.some(function (c) { return Math.abs(x - c) < 0.04; });
+    if (!coin) { var d = (L.xr[1] - L.xr[0]) * 0.08; g += trait(r2, x - d, Fx - fx * d, x + d, Fx + fx * d, 'sc'); }
+    g += point(r2, x, Fx, 'pt') + '</g>' + axes(r2) + graduer(r2, L.pas);
+    g += lbl(r1.x1 - 4, r1.y0 + 14, 'f_X', { an: 'end', cls: 'b', w: 80, h: 36 });
+    g += lbl(r2.x1 - 4, r2.Y(1) + 22, 'F_X', { an: 'end', cls: 'tgt', w: 80, h: 36 });
+    g += lbl(r2.X(0) - 10, r2.Y(1) - 16, '1', { an: 'end', cls: 'g sm', w: 30, h: 30 });
+    return {
+      svg: g, hauteur: 540,
+      infos: [
+        { lab: 'La densité en \\(x\\)', tex: L.ftex(x), cls: 'b' },
+        { lab: 'L\'aire colorée', tex: 'F_X(x) = \\int_{-\\infty}^{x} f_X(t)\\,\\mathrm{d}t \\approx ' + nbT(Fx, 3), cls: 'tgt' },
+        coin ? { lab: 'Point anguleux', tex: 'F_X \\text{ non dérivable en } ' + nbC(x), cls: 'o' }
+             : { lab: 'La pente de \\(F_X\\) (en orange)', tex: "F_X'(x) = f_X(x) \\approx " + nbT(fx, 3), cls: 'o' }
+      ],
+      note: 'Fais glisser \\(x\\) : l\'aire sous la densité, à gauche de \\(x\\), est la hauteur du point sur la courbe de \\(F_X\\). ' + L.note
+    };
+  }
+
+
+  /* ─── 39. les lois à densité usuelles : allure, espérance et écart-type ─── */
+  function simpson(f, a, b, n) { n = n || 400; var h = (b - a) / n, s = f(a) + f(b); for (var i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; }
+  var DEN = {
+    unif: { q: 'b', min: 0.5, max: 4, step: 0.1, v0: 2, xr: [-0.6, 4.6], yr: 2.25, pas: 1,
+            f: function (p) { return function (x) { return x >= 0 && x <= p ? 1 / p : 0; }; },
+            E: function (p) { return p / 2; }, V: function (p) { return p * p / 12; },
+            F: function (p) { return function (x) { return x < 0 ? 0 : (x > p ? 1 : x / p); }; },
+            loi: function (p) { return '\\mathscr{U}([0, ' + nbC(p) + '])'; }, Etex: '\\tfrac{a + b}{2}', Vtex: '\\tfrac{(b - a)^2}{12}',
+            note: 'Densité constante sur \\([a, b]\\) (ici \\(a = 0\\)), d\'autant plus basse que le segment est long, puisque l\'aire vaut \\(1\\). L\'espérance est le milieu du segment.' },
+    exp:  { q: '\\alpha', min: 0.3, max: 3, step: 0.1, v0: 1, xr: [-0.6, 8.6], yr: 3.2, pas: 1,
+            f: function (p) { return function (x) { return x < 0 ? 0 : p * Math.exp(-p * x); }; },
+            E: function (p) { return 1 / p; }, V: function (p) { return 1 / (p * p); },
+            F: function (p) { return function (x) { return x < 0 ? 0 : 1 - Math.exp(-p * x); }; },
+            loi: function (p) { return '\\mathscr{E}(' + nbC(p) + ')'; }, Etex: '\\tfrac{1}{\\alpha}', Vtex: '\\tfrac{1}{\\alpha^2}',
+            note: 'Grand \\(\\alpha\\) : densité haute près de \\(0\\), la variable prend surtout de petites valeurs. Petit \\(\\alpha\\) : densité basse et étalée. L\'espérance \\(\\frac{1}{\\alpha}\\) décroît quand \\(\\alpha\\) augmente.' },
+    gam:  { q: '\\nu', min: 0.5, max: 6, step: 0.5, v0: 2, xr: [-0.6, 13], yr: 1.1, pas: 2,
+            f: function (p) { var c = gammaFn(p); return function (x) { return x <= 0 ? 0 : Math.pow(x, p - 1) * Math.exp(-x) / c; }; },
+            E: function (p) { return p; }, V: function (p) { return p; },
+            F: function (p) { return function (x) { return gammaCdf(p, x); }; },
+            loi: function (p) { return '\\gamma(' + nbC(p) + ')'; }, Etex: '\\nu', Vtex: '\\nu',
+            note: 'Pour \\(\\nu = 1\\), c\'est la loi \\(\\mathscr{E}(1)\\). Pour \\(\\nu \\lt 1\\), la densité tend vers \\(+\\infty\\) en \\(0\\) ; pour \\(\\nu > 1\\), elle part de \\(0\\), monte puis redescend. Espérance et variance valent toutes deux \\(\\nu\\).' },
+    norm: { q: '\\sigma', min: 0.3, max: 2.5, step: 0.1, v0: 1, xr: [-6, 8], yr: 1.4, pas: 2,
+            f: function (p) { return function (x) { return Math.exp(-(x - 1) * (x - 1) / (2 * p * p)) / (p * Math.sqrt(2 * Math.PI)); }; },
+            E: function () { return 1; }, V: function (p) { return p * p; },
+            F: function (p) { return function (x) { return Phi((x - 1) / p); }; },
+            loi: function (p) { return '\\mathscr{N}(1, ' + nbC(p) + '^2)'; }, Etex: '\\mu', Vtex: '\\sigma^2',
+            note: 'Courbe en cloche, symétrique autour de \\(\\mu = 1\\). Petit \\(\\sigma\\) : cloche haute et étroite ; grand \\(\\sigma\\) : basse et large. La probabilité de la bande ne dépend pas de \\(\\mu\\) ni de \\(\\sigma\\) : environ \\(0{,}68\\).' }
+  };
+  var DEN_CHOIX = [['unif', '\\mathscr{U}([a, b])'], ['exp', '\\mathscr{E}(\\alpha)'], ['gam', '\\gamma(\\nu)'], ['norm', '\\mathscr{N}(\\mu, \\sigma^2)']];
+  function vaut(v) { var r = +v.toFixed(2); return (Math.abs(v - r) > 1e-9 ? ' \\approx ' : ' = ') + nbC(r); }
+  function densites(S) {
+    var L = DEN[S.l], p = S.p, f = L.f(p), E = L.E(p), V = L.V(p), sg = Math.sqrt(V), F = L.F(p);
+    var lo = Math.max(L.xr[0], E - sg), hi = Math.min(L.xr[1], E + sg), P = F(E + sg) - F(E - sg);
+    var r = repere([60, 20, 930, 330], L.xr, [-0.04 * L.yr, L.yr]);
+    var g = '<defs>' + clip(r) + '</defs><g clip-path="url(#' + r.cx + ')">' + aires(r, f, lo, hi);
+    g += courbe(r, f, [-Infinity, Infinity], 'cv', null) + trait(r, E, 0, E, L.yr, 'bar') + '</g>' + axes(r) + graduer(r, L.pas);
+    g += lbl(Math.min(r.X(E) + 8, r.x1 - 130), r.y0 + 16, '\\mathbb{E}(X)', { cls: 'o sm', w: 130, h: 40 });
+    return {
+      svg: g,
+      infos: [
+        { lab: 'La loi', tex: 'X \\hookrightarrow ' + L.loi(p), cls: 'b' },
+        { lab: 'Espérance', tex: '\\mathbb{E}(X) = ' + L.Etex + vaut(E), cls: 'o' },
+        { lab: 'Variance', tex: '\\mathbb{V}(X) = ' + L.Vtex + vaut(V), cls: '' },
+        { lab: 'Aire de la bande', tex: '\\mathbb{P}(|X - \\mathbb{E}(X)| \\leq \\sigma) \\approx ' + nbT(P, 3), cls: 'tgt' }
+      ],
+      note: L.note + ' La bande colorée va de \\(\\mathbb{E}(X) - \\sigma(X)\\) à \\(\\mathbb{E}(X) + \\sigma(X)\\).'
+    };
+  }
+
+
   /* ─── fabrique ─── */
   var TYPES = {
     secante: {
@@ -1688,6 +1809,24 @@
       etat: function () { return { b: 'can' }; },
       ctl: function () { return [{ t: 'choix', k: 'b', q: 'Choisis une base', opts: [['can', '(\\vec{e}_1, \\vec{e}_2)'], ['b1', '(\\vec{u}, \\vec{v})'], ['b2', "(\\vec{u}', \\vec{v}')"]] }]; },
       draw: coordonnees, hauteur: 420, largeur: 640
+    },
+    repartition: {
+      etat: function () { return { l: 'exp', x: REP.exp.x0 }; },
+      ctl: function (S) {
+        var L = REP[S.l];
+        return [{ t: 'choix', k: 'l', q: 'Choisis une densité', opts: [['unif', '\\mathscr{U}([-1, 2])'], ['exp', '\\mathscr{E}(1)'], ['norm', '\\mathscr{N}(0, 1)'], ['cau', '\\tfrac{1}{\\pi(1 + x^2)}']], apres: function () { S.x = REP[S.l].x0; return true; } },
+                { k: 'x', t: 'range', tex: 'x', min: L.xr[0] + 0.2, max: L.xr[1] - 0.2, step: 0.01, aimant: L.coins }];
+      },
+      draw: repartition, hauteur: 540
+    },
+    densites: {
+      etat: function () { return { l: 'exp', p: 1 }; },
+      ctl: function (S) {
+        var L = DEN[S.l];
+        return [{ t: 'choix', k: 'l', q: 'Choisis une loi', opts: DEN_CHOIX, apres: function () { S.p = DEN[S.l].v0; return true; } },
+                { k: 'p', t: 'range', tex: L.q, min: L.min, max: L.max, step: L.step }];
+      },
+      draw: densites, hauteur: 360
     }
   };
 
