@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Costa Rica",
+"titre": "Costa Rica : l'entrée refusée à la rapporteuse de l'ONU Albanese, qui se rend ensuite au Mexique",
+"url": "actualites/es/articles/costa-rica-mexique-albanese-entree-refusee-2026.html",
+"image": "actualites/es/images/costa-rica-mexique-albanese-entree-refusee-2026.webp",
+"date": "2026-11-29T13:52:19+00:00"
+},
+{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne / Autriche",
@@ -1740,15 +1749,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/france-17-octobre-mobilisation-limoges-2026.html",
 "image": "actualites/fr/images/france-17-octobre-mobilisation-limoges-2026.webp",
 "date": "2026-10-18T08:12:16+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Costa Rica",
-"titre": "Costa Rica : Laura Fernández signe avec Bukele un accord contre le crime transnational",
-"url": "actualites/es/articles/costa-rica-salvador-accord-crime-transnational-2026.html",
-"image": "actualites/es/images/costa-rica-salvador-accord-crime-transnational-2026.webp",
-"date": "2026-10-18T07:59:54+00:00"
 },
 {
 "t": "de",
