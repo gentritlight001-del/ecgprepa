@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Colle 9 · Exercice 1 · La loi exponentielle est sans mémoire (vidéo)</title>
+<!--
+  Vidéo « motion design » d'un exercice de colle de maths (2e année, colle 9, exercice 1 du PDF « Exercices traités »).
+  Même moteur autonome que maths2-colle7-ex6.html (interface window.VIDEO), à l'accent framboise de la colle 9 :
+    python3 outils/video/voix-edge.py outils/video/maths2-colle9-ex1-voix.txt --dossier <scratchpad>/voix
+    python3 outils/video/generer.py outils/video/maths2-colle9-ex1.html --controle --voix <scratchpad>/voix/voix.json
+    python3 outils/video/generer.py outils/video/maths2-colle9-ex1.html <scratchpad>/colle9-ex1.mp4 --voix <scratchpad>/voix/voix.json
+    python3 outils/video/voix.py poser outils/video/maths2-colle9-ex1.html <muette.mp4> <finale.mp4> --dossier <scratchpad>/voix
+  Une scène = <section class="scene" data-dur="…">, data-in / data-a / data-d / data-out sur les éléments, data-v = mot repère
+  de la voix (mots.json), \htmlClass{hl hA}{…} + data-hl pour surligner. Le MP4 n'est jamais versionné.
+-->
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../colles/.katex/katex.min.css">
+<script src="../colles/.katex/katex.min.js"></script>
+<script src="../colles/.katex/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg: #130b0f; --bg2: #1c1016; --or: #ee6ea8; --or-f: #a0245e; --creme: #f6eaf0; --dim: #a8909b;
+  --vert: #7cc68f; --rouge: #ff8a5c; --bleu: #64b8c9; --ligne: rgba(238,110,168,.22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-family: 'IBM Plex Sans', sans-serif; color: var(--creme); -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: radial-gradient(ellipse at 30% 20%, #2a1220 0%, var(--bg) 60%); }
+#grille { position: absolute; inset: -80px; opacity: .55;
+  background-image: linear-gradient(rgba(238,110,168,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(238,110,168,.06) 1px, transparent 1px);
+  background-size: 80px 80px; }
+#logo { position: absolute; left: 80px; top: 52px; font: 700 30px 'Playfair Display', serif; color: var(--creme); z-index: 5; }
+#logo b { color: var(--or); }
+#etiq { position: absolute; right: 80px; top: 58px; font: 500 20px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--dim); z-index: 5; }
+#etiq span { color: var(--or); }
+#etapes { position: absolute; left: 80px; bottom: 50px; display: flex; gap: 36px; z-index: 5;
+  font: 500 19px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(168,144,155,.55); }
+#etapes .on { color: var(--or); }
+#etapes .fait { color: var(--vert); }
+#etapes .fait i { background: var(--vert); color: var(--bg); }
+#etapes i { font-style: normal; display: inline-block; width: 30px; height: 30px; line-height: 28px; text-align: center;
+  border: 1.5px solid currentColor; border-radius: 50%; margin-right: 10px; font-size: 16px; }
+#barre { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--or); z-index: 5; }
+#piste { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(238,110,168,.12); }
+
+.scene { position: absolute; inset: 0; padding: 150px 120px 120px; display: block; }
+.kick { font: 500 22px 'IBM Plex Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--or); margin-bottom: 22px; }
+.kick b { display: inline-block; background: var(--or); color: var(--bg); padding: 4px 12px; border-radius: 6px; margin-right: 14px; font-weight: 600; }
+h2.titre { font: 600 64px/1.1 'Fraunces', serif; margin-bottom: 40px; letter-spacing: -.01em; }
+h2.titre em { font-style: normal; color: var(--or); }
+.ligne { font-size: 38px; line-height: 1.45; margin-bottom: 26px; }
+.ligne.petit { font-size: 32px; color: var(--dim); }
+.big { font-size: 50px; text-align: center; margin: 26px 0 34px; }
+.carte { background: rgba(255,255,255,.035); border: 1.5px solid var(--ligne); border-radius: 22px; padding: 30px 40px; }
+.carte.or { border-color: var(--or); background: rgba(238,110,168,.07); }
+.carte.ko { border-color: var(--rouge); background: rgba(255,138,92,.07); color: var(--creme); }
+.carte.ko .kick { color: var(--rouge); }
+.carte .kick { margin-bottom: 12px; font-size: 19px; }
+.coche { display: inline-flex; align-items: center; gap: 16px; font: 600 36px 'IBM Plex Sans'; color: var(--vert);
+  border: 2px solid var(--vert); border-radius: 60px; padding: 12px 34px; background: rgba(124,198,143,.08); }
+.coche::before { content: '✓'; font-size: 38px; }
+.cols { display: grid; grid-template-columns: 1fr 700px; gap: 70px; align-items: start; }
+.katex { font-size: 1.08em; }
+.hl { border-radius: 6px; padding: 0 1px; }
+.anim { will-change: opacity, transform; }
+svg text { font-family: 'IBM Plex Sans', sans-serif; }
+
+.s-titre { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 80px; }
+.s-titre h1 { font: 600 150px/1 'Fraunces', serif; letter-spacing: -.02em; margin: 10px 0 40px; }
+.s-titre h1 span { color: var(--or); }
+.s-titre .big { font-size: 60px; margin: 10px 0 0; }
+.s-titre .sous { font-size: 38px; color: var(--dim); }
+.enonce { max-width: 1560px; margin: 0 auto; padding: 34px 54px; }
+.enonce .ligne { font-size: 40px; margin: 0 0 12px; }
+.ref { margin-top: 36px; text-align: center; font: 500 22px 'IBM Plex Mono'; letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
+.route { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.route div { background: rgba(255,255,255,.035); border: 1.5px solid var(--ligne); border-radius: 20px; padding: 26px 22px;
+  font: 600 34px/1.2 'Fraunces', serif; text-align: center; }
+.route b { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%;
+  background: var(--or); color: var(--bg); font: 600 30px 'IBM Plex Mono'; }
+.route small { display: block; margin-top: 12px; font: 400 27px/1.35 'IBM Plex Sans'; color: var(--dim); }
+
+/* graphiques avec étiquettes KaTeX posées par-dessus */
+.graphe { position: relative; width: 700px; height: 560px; }
+.graphe svg { position: absolute; inset: 0; }
+.graphe .et { position: absolute; transform: translate(-50%, -50%); font-size: 30px; white-space: nowrap; }
+
+/* axe des temps (scène 5) */
+.axe { position: relative; width: 1680px; height: 290px; margin: 0 0 20px; }
+.axe .tr { position: absolute; left: 40px; right: 20px; top: 200px; height: 3px; background: var(--dim); }
+.axe .tr::after { content: ''; position: absolute; right: -4px; top: -9px; border: 10.5px solid transparent; border-left: 18px solid var(--dim); border-right: 0; }
+.axe .tic { position: absolute; top: 186px; width: 3px; height: 31px; background: var(--creme); }
+.axe .lt { position: absolute; top: 236px; transform: translateX(-50%); font-size: 36px; }
+.axe .bar { position: absolute; height: 46px; border-radius: 10px; display: flex; align-items: center; padding-left: 22px; font-size: 30px; }
+.axe .b1 { left: 640px; right: 20px; top: 26px; background: rgba(100,184,201,.18); border: 2px solid var(--bleu); color: var(--bleu); }
+.axe .b2 { left: 1060px; right: 20px; top: 104px; background: rgba(238,110,168,.2); border: 2px solid var(--or); color: var(--or); }
+.eq { font-size: 42px; text-align: center; margin: 18px 0; }
+.chaine2 .eq { text-align: left; margin: 0 0 22px 150px; font-size: 40px; }
+
+.res { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cadre { border: 3px solid var(--or); border-radius: 26px; padding: 40px 80px; font-size: 70px; background: rgba(238,110,168,.07);
+  box-shadow: 0 0 80px rgba(238,110,168,.15); font-family: 'Fraunces', serif; font-weight: 600; }
+.pieges { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 50px; margin-top: 20px; }
+.piege { display: flex; gap: 26px; align-items: flex-start; font-size: 36px; line-height: 1.4; }
+.piege .katex { display: inline-block; white-space: nowrap; }
+.piege b.n { font: 600 56px/1 'Fraunces', serif; color: var(--or); flex: none; width: 54px; }
+.piege .carte { padding: 28px 36px; flex: 1; min-height: 250px; }
+.s-fin { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.s-fin .logo { font: 700 120px 'Playfair Display', serif; }
+.s-fin .logo b { color: var(--or); }
+.s-fin .ligne { color: var(--dim); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grille"></div>
+  <div id="logo">ECG <b>Prépa</b></div>
+  <div id="etiq">Colle 9 · <span>Exercice 1</span></div>
+  <div id="piste"></div><div id="barre"></div>
+  <div id="etapes"><span data-p="1"><i>1</i>Survie</span><span data-p="2"><i>2</i>Conditionner</span><span data-p="3"><i>3</i>Inclusion</span><span data-p="4"><i>4</i>Quotient</span></div>
+
+  <!-- 1. Titre -->
+  <section class="scene s-titre" data-dur="9">
+    <div class="kick anim" data-in="0.3">Colle n° 9 · Maths · 2e année</div>
+    <h1 class="anim" data-v="sans" data-in="0.8" data-a="pop" data-d="0.9">Sans <span>mémoire</span></h1>
+    <div class="sous anim" data-v="suit" data-in="2">\(X \hookrightarrow \mathcal{E}(\alpha)\), la loi exponentielle</div>
+    <div class="big anim" data-v="probabilite" data-in="3" data-a="wipe" data-d="1.4">\(\mathbb{P}(X > t + h \mid X > t) = \mathbb{P}(X > h)\)</div>
+  </section>
+
+  <!-- 2. Énoncé et feuille de route -->
+  <section class="scene" data-dur="22">
+    <div class="kick anim" data-in="0.2">L'énoncé</div>
+    <div class="carte enonce anim" data-in="0.6">
+      <div class="ligne">Soient \(\alpha > 0\) et \(X \hookrightarrow \mathcal{E}(\alpha)\). Montrer que pour tous \(t, h \geqslant 0\)&nbsp;:</div>
+      <div class="ligne" style="text-align:center;margin:18px 0 0">\(\mathbb{P}(X > t) > 0\) &nbsp;et&nbsp; \(\mathbb{P}(X > t + h \mid X > t) = \mathbb{P}(X > h)\)</div>
+    </div>
+    <div class="ligne petit anim" data-v="feuille" data-in="6" style="text-align:center;margin:34px 0 22px">La feuille de route&nbsp;: quatre étapes</div>
+    <div class="route">
+      <div class="anim" data-v="calculer" data-in="7" data-a="pop"><b>1</b>Survie<small>calculer \(\mathbb{P}(X > x)\)</small></div>
+      <div class="anim" data-v="verifier" data-in="8.5" data-a="pop"><b>2</b>Conditionner<small>a-t-on \(\mathbb{P}(X > t) > 0\)&nbsp;?</small></div>
+      <div class="anim" data-v="simplifier" data-in="10" data-a="pop"><b>3</b>Inclusion<small>simplifier l'intersection</small></div>
+      <div class="anim" data-v="quotient" data-in="11.5" data-a="pop"><b>4</b>Quotient<small>calculer et simplifier</small></div>
+    </div>
+    <div class="ref anim" data-v="propriete" data-in="13">Cours · propriété 9</div>
+  </section>
+
+  <!-- 3. Étape 1 : la fonction de survie -->
+  <section class="scene" data-dur="26" data-part="1">
+    <div class="kick anim" data-in="0.2"><b>1</b>Survie</div>
+    <h2 class="titre anim" data-in="0.4">La probabilité de <em>dépasser</em> \(x\)</h2>
+    <div class="cols">
+      <div>
+        <div class="ligne anim" data-v="densite" data-in="1.5">Densité&nbsp;: \(f(x) = \alpha\, e^{-\alpha x}\) pour \(x \geqslant 0\), \(0\) sinon.</div>
+        <div class="ligne anim" data-v="repartition" data-in="4">Pour \(x \geqslant 0\)&nbsp;: \(F(x) = 1 - e^{-\alpha x}\).</div>
+        <div class="big anim" data-v="donc" data-in="7" data-a="wipe" data-d="1.4" style="text-align:left;margin:10px 0 30px">\(\mathbb{P}(X > x) = 1 - F(x) = \htmlClass{hl hS}{e^{-\alpha x}}\)</div>
+        <div class="carte ko anim" data-v="attention" data-in="14">
+          <div class="kick">Piège</div>
+          <div style="font-size:34px;line-height:1.4">\(1 - e^{-\alpha x}\), c'est \(F(x) = \mathbb{P}(X \leqslant x)\), pas \(\mathbb{P}(X > x)\).</div>
+        </div>
+      </div>
+      <div class="graphe anim" data-in="1" data-a="fade">
+        <svg viewBox="0 0 700 560" width="700" height="560">
+          <defs><clipPath id="c3"><rect x="60" y="20" width="630" height="480"/></clipPath></defs>
+          <path id="g3a" class="anim" data-v="aire" data-in="10" data-a="fade" clip-path="url(#c3)" fill="rgba(238,110,168,.28)" stroke="none"/>
+          <line x1="60" y1="500" x2="690" y2="500" stroke="#a8909b" stroke-width="2.5"/>
+          <line x1="60" y1="500" x2="60" y2="15" stroke="#a8909b" stroke-width="2.5"/>
+          <path id="g3c" class="anim" data-v="densite" data-in="1.6" data-a="draw" data-d="1.8" clip-path="url(#c3)" fill="none" stroke="#64b8c9" stroke-width="5" stroke-linecap="round"/>
+          <line id="g3x" class="anim" data-v="aire" data-in="10" data-a="fade" y1="40" y2="500" stroke="#f6eaf0" stroke-width="2.5" stroke-dasharray="10 9"/>
+        </svg>
+        <div class="et" style="left:48px;top:530px;font-size:24px;color:#a8909b">0</div>
+        <div class="et anim" data-v="densite" data-in="2" data-a="fade" style="left:500px;top:130px;color:#64b8c9">\(f(x) = \alpha e^{-\alpha x}\)</div>
+        <div class="et anim" id="g3xl" data-v="aire" data-in="10" data-a="fade" style="top:530px">\(x\)</div>
+        <div class="et anim" id="g3al" data-v="queue" data-in="11.5" data-a="pop" style="color:#ee6ea8">aire \(= e^{-\alpha x}\)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Étape 2 : peut-on conditionner ? -->
+  <section class="scene" data-dur="22" data-part="2">
+    <div class="kick anim" data-in="0.2"><b>2</b>Conditionner</div>
+    <h2 class="titre anim" data-in="0.4">A-t-on le <em>droit</em> de conditionner&nbsp;?</h2>
+    <div class="carte anim" data-v="conditionnelle" data-in="1.5" style="max-width:1300px;margin:0 auto 40px">
+      <div class="kick">Rappel</div>
+      <div class="ligne" style="margin:0">\(\mathbb{P}(A \mid B) = \dfrac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}\) n'a de sens que si \(\mathbb{P}(B) > 0\).</div>
+    </div>
+    <div class="big anim" data-v="ici" data-in="6" data-a="wipe" data-d="1.4">\(\mathbb{P}(X > t) = e^{-\alpha t}\)</div>
+    <div class="ligne anim" data-v="toujours" data-in="9" style="text-align:center">Une exponentielle est toujours <b>strictement positive</b>.</div>
+    <div class="anim" data-v="conditionner" data-in="12" data-a="pop" style="text-align:center;margin-top:20px"><span class="coche">\(\mathbb{P}(X > t) > 0\)&nbsp;: on peut conditionner par \([X > t]\)</span></div>
+    <div class="ligne petit anim" data-v="demandee" data-in="16" style="text-align:center;margin-top:30px">C'est aussi la première chose demandée par l'énoncé.</div>
+  </section>
+
+  <!-- 5. Étape 3 : l'inclusion -->
+  <section class="scene" data-dur="24" data-part="3">
+    <div class="kick anim" data-in="0.2"><b>3</b>Inclusion</div>
+    <h2 class="titre anim" data-in="0.4">Dépasser \(t + h\), c'est <em>déjà</em> dépasser \(t\)</h2>
+    <div class="axe anim" data-in="1.5" data-a="fade">
+      <div class="tr"></div>
+      <div class="tic" style="left:118px"></div><div class="lt" style="left:120px">\(0\)</div>
+      <div class="tic anim" data-v="comme" data-in="2" data-a="fade" style="left:638px"></div><div class="lt anim" data-v="comme" data-in="2" data-a="fade" style="left:640px">\(t\)</div>
+      <div class="tic anim" data-v="comme" data-in="2.4" data-a="fade" style="left:1058px"></div><div class="lt anim" data-v="comme" data-in="2.4" data-a="fade" style="left:1060px">\(t + h\)</div>
+      <div class="bar b2 anim" data-v="regardez" data-in="5" data-a="wipe" data-d="1.2">\([X > t + h]\)</div>
+      <div class="bar b1 anim" data-v="forcement" data-in="7" data-a="wipe" data-d="1.2">\([X > t]\)</div>
+    </div>
+    <div class="ligne anim" data-v="comme" data-in="2" style="text-align:center">\(h \geqslant 0\), donc \(t + h \geqslant t\)&nbsp;: si \(X > t + h\), alors \(X > t\).</div>
+    <div class="eq anim" data-v="inclus" data-in="10" data-a="wipe" data-d="1.2">\([X > t + h] \subset [X > t]\)</div>
+    <div class="anim" data-v="vaut" data-in="15" data-a="pop" style="text-align:center;margin-top:10px"><span class="coche">\([X > t + h] \cap [X > t] = [X > t + h]\)</span></div>
+  </section>
+
+  <!-- 6. Étape 4 : le quotient -->
+  <section class="scene" data-dur="34" data-part="4" data-hl='{"hA": "simplifie"}'>
+    <div class="kick anim" data-in="0.2"><b>4</b>Quotient</div>
+    <h2 class="titre anim" data-in="0.4" style="margin-bottom:24px">Le calcul&nbsp;: <em>\(t\) disparaît</em></h2>
+    <div class="chaine2">
+      <div class="eq anim" data-v="definition" data-in="1.5" data-a="wipe" data-d="1.4">\(\mathbb{P}(X > t + h \mid X > t) = \dfrac{\mathbb{P}\big([X > t + h] \cap [X > t]\big)}{\mathbb{P}(X > t)}\)</div>
+      <div class="eq anim" data-v="numerateur" data-in="7" data-a="wipe" data-d="1.2">\(\phantom{\mathbb{P}(X > t + h \mid X > t)} = \dfrac{\mathbb{P}(X > t + h)}{\mathbb{P}(X > t)}\)</div>
+      <div class="eq anim" data-v="remplace" data-in="11" data-a="wipe" data-d="1.2">\(\phantom{\mathbb{P}(X > t + h \mid X > t)} = \dfrac{e^{-\alpha (t + h)}}{e^{-\alpha t}}\)</div>
+      <div class="eq anim" data-v="developpe" data-in="17" data-a="wipe" data-d="1.2">\(\phantom{\mathbb{P}(X > t + h \mid X > t)} = \dfrac{\htmlClass{hl hA}{e^{-\alpha t}}\, e^{-\alpha h}}{\htmlClass{hl hA}{e^{-\alpha t}}}\)</div>
+      <div class="eq anim" data-v="reste" data-in="23" data-a="wipe" data-d="1.2">\(\phantom{\mathbb{P}(X > t + h \mid X > t)} = e^{-\alpha h} = \mathbb{P}(X > h)\)</div>
+    </div>
+    <div class="anim" data-v="disparu" data-in="27" data-a="pop" style="text-align:center;margin-top:16px"><span class="coche">Le temps \(t\) a disparu</span></div>
+  </section>
+
+  <!-- 7. Interprétation -->
+  <section class="scene" data-dur="26" data-part="5" data-fn="memoire" data-fn-v="ramene" data-fn-t="12">
+    <div class="kick anim" data-in="0.2">Ce que ça veut dire</div>
+    <h2 class="titre anim" data-in="0.4">Un composant qui <em>ne s'use pas</em></h2>
+    <div class="cols">
+      <div>
+        <div class="ligne anim" data-v="imaginons" data-in="1.5">\(X\)&nbsp;: la durée de vie d'un composant électronique.</div>
+        <div class="ligne anim" data-v="savoir" data-in="5">Il a déjà tenu \(t\) heures&nbsp;? Sa probabilité de tenir encore \(h\) heures est <b>la même</b> que pour un composant neuf.</div>
+        <div class="ligne petit anim" data-v="graphique" data-in="10">La queue de la densité après \(t\), ramenée en \(0\) et remise à l'échelle, retombe sur la courbe de départ.</div>
+        <div class="anim" data-v="use" data-in="20" data-a="pop"><span class="coche">Aucune mémoire du passé</span></div>
+      </div>
+      <div class="graphe anim" data-in="1" data-a="fade">
+        <svg viewBox="0 0 700 560" width="700" height="560">
+          <defs><clipPath id="c7"><rect x="60" y="20" width="630" height="480"/></clipPath></defs>
+          <path id="g7a" clip-path="url(#c7)" fill="rgba(238,110,168,.25)" stroke="none"/>
+          <line x1="60" y1="500" x2="690" y2="500" stroke="#a8909b" stroke-width="2.5"/>
+          <line x1="60" y1="500" x2="60" y2="15" stroke="#a8909b" stroke-width="2.5"/>
+          <path id="g7c" class="anim" data-in="1.2" data-a="draw" data-d="1.6" clip-path="url(#c7)" fill="none" stroke="#64b8c9" stroke-width="5" stroke-linecap="round"/>
+          <path id="g7q" clip-path="url(#c7)" fill="none" stroke="#ee6ea8" stroke-width="6" stroke-linecap="round"/>
+          <line id="g7t" y1="40" y2="500" stroke="#f6eaf0" stroke-width="2.5" stroke-dasharray="10 9"/>
+        </svg>
+        <div class="et" style="left:48px;top:530px;font-size:24px;color:#a8909b">0</div>
+        <div class="et" id="g7tl" style="top:530px">\(t\)</div>
+        <div class="et anim" data-in="1.4" data-a="fade" style="left:500px;top:130px;color:#64b8c9">\(f(x) = \alpha e^{-\alpha x}\)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Conclusion -->
+  <section class="scene res" data-dur="20" data-part="5" style="justify-content:center">
+    <div class="big anim" data-v="pour" data-in="0.5" data-a="wipe" data-d="1.4" style="font-size:46px;margin-top:0">Pour tous \(t, h \geqslant 0\)&nbsp;: \(\mathbb{P}(X > t) > 0\) et \(\mathbb{P}(X > t + h \mid X > t) = \mathbb{P}(X > h)\)</div>
+    <div class="cadre anim" data-v="loi" data-in="8" data-a="pop" data-d="0.9">La loi exponentielle est sans mémoire</div>
+    <div class="ligne petit anim" data-v="reciproque" data-in="12" style="margin-top:50px">Réciproque (admise)&nbsp;: c'est la seule loi à densité sans mémoire.</div>
+  </section>
+
+  <!-- 9. Réflexes -->
+  <section class="scene" data-dur="22">
+    <div class="kick anim" data-in="0.2">Pour la colle</div>
+    <h2 class="titre anim" data-in="0.4">Les <em>4 réflexes</em> à montrer</h2>
+    <div class="pieges">
+      <div class="piege anim" data-v="premier" data-in="1.5"><b class="n">1</b><div class="carte">\(\mathbb{P}(X > x) = 1 - F(x) = e^{-\alpha x}\)&nbsp;: ne pas le confondre avec \(F(x)\).</div></div>
+      <div class="piege anim" data-v="deuxieme" data-in="6"><b class="n">2</b><div class="carte">Avant de conditionner par \(B\), vérifier que \(\mathbb{P}(B) > 0\).</div></div>
+      <div class="piege anim" data-v="troisieme" data-in="10"><b class="n">3</b><div class="carte">Justifier l'inclusion \([X > t + h] \subset [X > t]\) par \(h \geqslant 0\).</div></div>
+      <div class="piege anim" data-v="quatrieme" data-in="14"><b class="n">4</b><div class="carte">Simplifier le quotient et constater que \(t\) disparaît.</div></div>
+    </div>
+  </section>
+
+  <!-- 10. Fin -->
+  <section class="scene s-fin" data-dur="6">
+    <div class="logo anim" data-in="0.3" data-a="pop">ECG <b>Prépa</b></div>
+    <div class="ligne anim" data-v="exercices" data-in="1.2" style="margin-top:20px">Colle 9 · Variables aléatoires à densité</div>
+    <div class="ligne anim" data-v="pdf" data-in="2" style="color:var(--or)">Tous les exercices rédigés en PDF sur ecg-prepa.fr</div>
+  </section>
+</div>
+
+<script>
+(() => {
+  renderMathInElement(document.body, {
+    delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
+    trust: true, strict: false, throwOnError: false,
+  });
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+  const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+
+  // Repère commun aux scènes 3 et 7 : x ∈ [0, 5], y ∈ [0, 1.15], densité de E(1) (la forme ne dépend pas de α).
+  const X = x => 60 + 630 * x / 5, Y = y => 500 - 480 * y / 1.15;
+  const f = x => Math.exp(-x);
+  const courbe = (g, a, b, n = 200) => { let d = ''; for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(g(x)).toFixed(1); } return d; };
+  const aire = (g, a, b) => courbe(g, a, b) + `L${X(b).toFixed(1)} 500 L${X(a).toFixed(1)} 500 Z`;
+  const $ = id => document.getElementById(id);
+  $('g3c').setAttribute('d', courbe(f, 0, 5));
+  const X3 = 1.1;
+  $('g3a').setAttribute('d', aire(f, X3, 5.2));
+  $('g3x').setAttribute('x1', X(X3)); $('g3x').setAttribute('x2', X(X3));
+  $('g3xl').style.left = X(X3) + 'px';
+  $('g3al').style.left = X(2.6) + 'px'; $('g3al').style.top = Y(.2) + 'px';
+  $('g7c').setAttribute('d', courbe(f, 0, 5));
+  const T7 = 1.6;
+  $('g7t').setAttribute('x1', X(T7)); $('g7t').setAttribute('x2', X(T7));
+  $('g7tl').style.left = X(T7) + 'px';
+
+  const FN = {
+    memoire(sc, l) {   // la queue après t est ramenée en 0 (décalage), puis remise à l'échelle (× e^{αt}) : elle retombe sur la densité
+      const on = clamp((l - 9.5) / .6);
+      const p = easeInOut(clamp((l - 12) / 1.6)), k = 1 + (Math.exp(T7) - 1) * easeInOut(clamp((l - 13.9) / 1.6));
+      const s = p * T7, a = T7 - s, b = 5.2 - s;
+      const g = x => k * f(x + s);
+      sc.querySelector('#g7q').setAttribute('d', courbe(g, a, b));
+      sc.querySelector('#g7a').setAttribute('d', aire(g, a, b));
+      sc.querySelector('#g7q').style.opacity = on;
+      sc.querySelector('#g7a').style.opacity = on;
+    },
+  };
+
+  const scenes = [...document.querySelectorAll('.scene')];
+  const plans = scenes.map(el => {
+    const p = { el, dur: +el.dataset.dur, hl: JSON.parse(el.dataset.hl || '{}'), part: el.dataset.part || '', decal: 0, manque: [] };
+    p.items = [...el.querySelectorAll('[data-in]')].map(e => ({
+      e, t: +e.dataset.in, a: e.dataset.a || (e.classList.contains('mark') ? 'mark' : 'up'),
+      d: +(e.dataset.d || (e.dataset.a === 'draw' ? 1.4 : e.dataset.a === 'pop' ? .7 : e.dataset.a === 'wipe' ? 1 : .6)),
+      out: e.dataset.out ? +e.dataset.out : null,
+    }));
+    return p;
+  });
+
+  // Voix off (voix.py synthese) : chaque écran dure le temps de sa voix, et chaque élément data-v apparaît quand la
+  // voix prononce son mot repère (mots.json, transcrit par Whisper) ; les autres éléments suivent au prorata.
+  const DEPART = .4;
+  const norm = w => w.replace(/^(?:[ldjmnst]|qu)['’]/i, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  function trouve(mots, cle, depuis) {
+    const k = cle.split(' ').map(norm);
+    for (let j = depuis; j <= mots.length - k.length; j++)
+      if (k.every((x, q) => norm(mots[j + q][0]).startsWith(x))) return j;
+    return -1;
+  }
+  if (window.VOIX) plans.forEach((p, i) => {
+    const voix = window.VOIX[i + 1], mots = (window.VOIX_MOTS || {})[i + 1] || [];
+    if (voix == null) return;
+    const k = (DEPART + voix) / Math.max(1, p.dur - 1.5);
+    let curseur = 0;
+    [...p.items].sort((a, b) => a.t - b.t).forEach(it => {
+      const cle = it.e.dataset.v, j = cle ? trouve(mots, cle, curseur) : -1;
+      if (cle && j < 0) p.manque.push(cle);
+      if (j >= 0) { it.t = DEPART + mots[j][1] - .15; curseur = j; } else it.t *= k;
+    });
+    for (const [cl, t0] of Object.entries(p.hl)) {
+      const j = typeof t0 === 'string' ? trouve(mots, t0, 0) : -1;
+      if (typeof t0 === 'string' && j < 0) p.manque.push(t0);
+      p.hl[cl] = j >= 0 ? DEPART + mots[j][1] - .1 : typeof t0 === 'number' ? t0 * k : 1e9;
+    }
+    if (p.el.dataset.fnV) {
+      const j = trouve(mots, p.el.dataset.fnV, 0);
+      if (j >= 0) p.decal = DEPART + mots[j][1] - +p.el.dataset.fnT; else p.manque.push(p.el.dataset.fnV);
+    }
+    p.dur = Math.max(4, DEPART + voix + .9, ...p.items.map(it => it.t + it.d + .8));
+  });
+  let debut = 0;
+  plans.forEach(p => { p.start = debut; debut += p.dur; });
+  const DUREE = debut + .5;
+  const longueurs = new Map();
+  plans.forEach(p => { p.el.style.display = ''; });
+  plans.forEach(p => p.items.forEach(it => { if (it.a === 'draw' && it.e.getTotalLength) longueurs.set(it.e, it.e.getTotalLength()); }));
+  plans.forEach(p => { p.el.style.display = 'none'; });
+
+  const barre = document.getElementById('barre'), grille = document.getElementById('grille');
+  const etapes = [...document.querySelectorAll('#etapes [data-p]')], etapesBox = document.getElementById('etapes');
+
+  function anim(it, l) {
+    const p = clamp((l - it.t) / it.d), e = it.e;
+    let o = 1, tr = '';
+    if (it.a === 'up') { o = easeOut(p); tr = `translateY(${(1 - easeOut(p)) * 34}px)`; }
+    else if (it.a === 'fade') o = easeOut(p);
+    else if (it.a === 'pop') { o = clamp(p * 2.5); tr = `scale(${.82 + .18 * back(p)})`; }
+    else if (it.a === 'wipe') { o = clamp(p * 4); e.style.clipPath = `inset(-30px ${(1 - easeInOut(p)) * 100}% -30px -30px)`; }
+    else if (it.a === 'draw') { const L = longueurs.get(e) || 1; e.style.strokeDasharray = L; e.style.strokeDashoffset = L * (1 - easeInOut(p)); o = p > 0 ? 1 : 0; }
+    else if (it.a === 'mark') { e.style.backgroundSize = `${easeInOut(p) * 100}% 40%`; return; }
+    if (it.out != null) o *= 1 - clamp((l - it.out) / .4);
+    e.style.opacity = o;
+    if (e instanceof SVGElement) { if (tr) e.style.transformBox = 'fill-box', e.style.transformOrigin = 'center'; }
+    e.style.transform = tr;
+  }
+
+  function render(t) {
+    barre.style.width = (100 * clamp(t / (DUREE - .5))) + '%';
+    grille.style.transform = `translate(${-(t * 6) % 80}px, ${-(t * 3) % 80}px)`;
+    let actif = null;
+    plans.forEach(p => {
+      const l = t - p.start;
+      const vis = l >= 0 && (l < p.dur || (p === plans[plans.length - 1] && l < p.dur + 1));
+      p.el.style.display = vis ? '' : 'none';
+      if (!vis) return;
+      actif = p;
+      const fin = p === plans[plans.length - 1] ? 1 : 1 - clamp((l - (p.dur - .4)) / .4);
+      const ent = clamp(l / .45);
+      p.el.style.opacity = Math.min(easeOut(ent), fin);
+      p.el.style.transform = `translateY(${(1 - easeOut(ent)) * 18 - (1 - fin) * 18}px)`;
+      p.items.forEach(it => anim(it, l));
+      for (const [cl, t0] of Object.entries(p.hl)) {
+        const q = easeOut(clamp((l - t0) / .5));
+        p.el.querySelectorAll('.' + cl).forEach(s => {
+          s.style.background = `rgba(238,110,168,${.28 * q})`;
+          s.style.boxShadow = `0 0 0 ${2 * q}px rgba(238,110,168,${.8 * q})`;
+        });
+      }
+      if (p.el.dataset.fn) FN[p.el.dataset.fn](p.el, l - p.decal);
+    });
+    const part = actif ? actif.part : '';
+    etapesBox.style.opacity = part ? 1 : 0;
+    etapes.forEach(s => { s.classList.toggle('on', s.dataset.p === part); s.classList.toggle('fait', +s.dataset.p < +part); });
+  }
+
+  function controle() {
+    const err = [];
+    plans.forEach((p, i) => p.manque.forEach(m => err.push(`plan ${i + 1} : repère de voix « ${m} » introuvable`)));
+    document.querySelectorAll('.katex-error').forEach(e => err.push('KaTeX : ' + (e.title || e.textContent)));
+    plans.forEach((p, i) => {
+      render(p.start + p.dur - .5);
+      p.el.querySelectorAll('.anim, .ligne, .carte, .eq, .big, .cadre').forEach(e => {
+        const r = e.getBoundingClientRect();
+        if (!r.width || e instanceof SVGElement && e.tagName !== 'svg') return;
+        if (r.left < 40 || r.right > 1880 || r.top < 110 || r.bottom > 1020)
+          err.push(`plan ${i + 1} : « ${(e.textContent || e.id).trim().slice(0, 40)} » sort du cadre (${Math.round(r.left)}, ${Math.round(r.top)}, ${Math.round(r.right)}, ${Math.round(r.bottom)})`);
+        if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline')
+          err.push(`plan ${i + 1} : « ${(e.textContent || '').trim().slice(0, 40)} » déborde en largeur`);
+      });
+    });
+    return [...new Set(err)];
+  }
+
+  render(0);
+  window.VIDEO = { render, duree: DUREE, controle, plans: plans.map(p => ({ start: p.start, dur: p.dur, voix: DEPART })) };
+})();
+</script>
+</body>
+</html>
