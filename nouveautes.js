@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Sommet de l'UE : Merz juge le budget 2028-2034 de Costa encore trop élevé et refuse toute dette",
+"url": "actualites/de/articles/allemagne-sommet-ue-budget-merz-costa-2026.html",
+"image": "actualites/de/images/allemagne-sommet-ue-budget-merz-costa-2026.webp",
+"date": "2026-11-29T12:35:59+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1964,15 +1973,6 @@ window.ECG_NOUVEAUTES = [
 "titre": "Élections régionales : l'AfD en tête en Mecklembourg-Poméranie occidentale, Die Linke première force à Berlin",
 "url": "actualites/de/articles/elections-regionales-mecklembourg-berlin.html",
 "image": "actualites/de/images/elections-regionales-mecklembourg-berlin.webp",
-"date": "2026-09-21T19:18:06+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Oktoberfest : Dominik Krause, premier maire écologiste de Munich, ouvre la 191e Wiesn en deux coups de maillet",
-"url": "actualites/de/articles/ouverture-oktoberfest-munich.html",
-"image": "actualites/de/images/ouverture-oktoberfest-munich.webp",
 "date": "2026-09-21T19:18:06+00:00"
 },
 {
