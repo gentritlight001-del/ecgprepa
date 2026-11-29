@@ -1001,7 +1001,7 @@ minutes**. Un schéma, pas une carte.
     rhasspy/piper-voices, choisie en novembre 2026, moins naturelle), puis `generer.py … --voix <dossier>/voix.json` (chaque
     scène dure le temps de sa voix ; un élément `data-v="<mot>"` apparaît quand la voix dit ce mot, d'après `mots.json` ;
     `--controle` signale un repère introuvable) et `voix.py poser`. Fait : colle 7, exercices 3 (5 min), 6 (4 min 30, feuille de route des
-    5 axiomes cochée en bas d'écran) et 7 (4 min, vecteur qui tourne pour cos θ, barres E(X)² / E(X²)), voix Piper.
+    5 axiomes cochée en bas d'écran) et 7 (4 min, vecteur qui tourne pour cos θ, barres E(X)² / E(X²)), voix Piper. Colle 9, exercice 1 (loi exponentielle sans mémoire, `maths2-colle9-ex1.html`, accent framboise, 4 min 30, novembre 2026) : voix « Rémy » (`voix-edge.py`, comme le grand tableau), queue de la densité ramenée en 0 puis remise à l'échelle.
     Whisper écorche souvent les nombres (« 0,89 » pour 0,81) : vérifier la prononciation de Piper avec
     `EspeakPhonemizer().phonemize('fr', …)` de `piper.phonemize_espeak` plutôt qu'avec la transcription.
     Whisper écrit les nombres en chiffres (« zéros » devient « 0 ») : ne jamais prendre un nombre comme mot repère `data-v`.
