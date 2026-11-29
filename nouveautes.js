@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "es",
 "rubrique": "Actu Espagnol",
+"meta": "Argentine",
+"titre": "Malouines : le Tribunal du droit de la mer rejette la demande argentine contre le projet Sea Lion",
+"url": "actualites/es/articles/ar-malvinas-sea-lion-tribunal-mar-2026.html",
+"image": "actualites/es/images/ar-malvinas-sea-lion-tribunal-mar-2026.webp",
+"date": "2026-11-29T13:03:55+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
 "meta": "Colombie",
 "titre": "Colombie : à Riohacha, De la Espriella inaugure une méga-prison de 1 722 places « à la Bukele »",
 "url": "actualites/es/articles/co-megacarcel-riohacha-de-la-espriella-2026.html",
@@ -1722,15 +1731,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/costa-rica-salvador-accord-crime-transnational-2026.html",
 "image": "actualites/es/images/costa-rica-salvador-accord-crime-transnational-2026.webp",
 "date": "2026-10-18T07:59:54+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Colombie",
-"titre": "Colombie : De la Espriella retire 30 œuvres du Musée national, une « contrarrevolución cultural »",
-"url": "actualites/es/articles/colombie-musee-national-contrarrevolucion-culturelle-2026.html",
-"image": "actualites/es/images/colombie-musee-national-contrarrevolucion-culturelle-2026.webp",
-"date": "2026-10-18T07:51:47+00:00"
 },
 {
 "t": "de",
