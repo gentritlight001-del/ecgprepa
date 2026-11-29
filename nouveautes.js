@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne / Autriche",
+"titre": "TikTok : l'Allemagne et l'Autriche veulent placer l'activité européenne sous contrôle européen",
+"url": "actualites/de/articles/allemagne-autriche-tiktok-controle-europeen-2026.html",
+"image": "actualites/de/images/allemagne-autriche-tiktok-controle-europeen-2026.webp",
+"date": "2026-11-29T13:43:56+00:00"
+},
+{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "Belgique",
@@ -1974,15 +1983,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/retrait-candidature-jo-berlin.html",
 "image": "actualites/de/images/retrait-candidature-jo-berlin.webp",
 "date": "2026-09-26T15:06:19+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Réunion de la fraction CDU/CSU : critiques contre Merz après le « dimanche noir », mais pas de révolte",
-"url": "actualites/de/articles/reunion-fraction-cdu-csu.html",
-"image": "actualites/de/images/reunion-fraction-cdu-csu.webp",
-"date": "2026-09-23T19:17:35+00:00"
 },
 {
 "t": "cours",
