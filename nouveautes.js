@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "Belgique",
+"titre": "Belgique : cyberattaque sur les communes flamandes",
+"url": "actualites/fr/articles/belgique-cyberattaque-communes-flamandes-2026.html",
+"image": "actualites/fr/images/belgique-cyberattaque-communes-flamandes-2026.webp",
+"date": "2026-11-29T13:35:53+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Taïwan",
