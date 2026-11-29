@@ -983,7 +983,7 @@ minutes**. Un schéma, pas une carte.
     sans barres verticales : parenthèses vides, vecteurs de la nouvelle base au-dessus
     (e'_1 ⋯ e'_n), vecteurs de l'ancienne base à droite (e_1 ⋮ e_n).
     Une couleur par colle, jamais deux fois la même ni un autre bleu : 1 vert, 2 bordeaux,
-    3 sarcelle, 4 prune, 5 terre cuite, 6 olive, 7 moutarde.
+    3 sarcelle, 4 prune, 5 terre cuite, 6 olive, 7 moutarde, 9 framboise `#a0245e` (pas de colle 8 sur le site).
     PDF générés par `python3 outils/colles/generer.py <N>` à partir des sources
     `outils/colles/colle<N>/` (`config.json` : thème et couleurs ; `questions.html`, `exercices.html`
     en HTML + KaTeX, `\MatEtiq` pour la matrice de passage). Nouvelle colle : copier le dossier de la
