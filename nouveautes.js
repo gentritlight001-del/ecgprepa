@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : la faillite de United Fidelity Bank (Indiana), la plus importante depuis 2024",
+"url": "actualites/en/articles/us-united-fidelity-bank-faillite-2026.html",
+"image": "actualites/en/images/us-united-fidelity-bank-faillite-2026.webp",
+"date": "2026-11-29T12:24:54+00:00"
+},
+{
 "t": "cours",
 "rubrique": "Cours",
 "meta": "Maths 2e année · chapitre 3",
@@ -1794,15 +1803,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/france-cyberattaque-frigos-supermarches.html",
 "image": "actualites/fr/images/france-cyberattaque-frigos-supermarches.webp",
 "date": "2026-10-14T17:33:09+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Andy Burnham affirme que la Russie a interféré dans le Brexit et met en garde Berlin et Paris",
-"url": "actualites/en/articles/uk-burnham-russie-brexit-ingerence-2026.html",
-"image": "actualites/en/images/uk-burnham-russie-brexit-ingerence-2026.webp",
-"date": "2026-10-14T17:12:31+00:00"
 },
 {
 "t": "de",
