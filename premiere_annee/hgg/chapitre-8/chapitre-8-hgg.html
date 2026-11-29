@@ -5360,7 +5360,7 @@ nav.sn.sn-archive #ecg-avatar{background:#2f242b;border:1px solid #6d2353;color:
   }
   function atBlocks() {
     const E = ESSAY, I = E.intro, T = x => plain(x), B = [];
-    B.push(['kick', 'Dissertation · HGG'], ['h1', T(E.title)], ['h2', 'Introduction'], ['p', I[0].segs[0].t], ['p', [I[1].segs[0].t, I[1].segs[1].t].join(' ')], ['p', [I[1].segs[2].t, I[2].segs[0].t].join(' ')], ['h2', 'Développement']);
+    B.push(['kick', 'Sujet de dissertation'], ['h1', T(E.title)], ['h2', 'Introduction'], ['p', I[0].segs[0].t], ['p', [I[1].segs[0].t, I[1].segs[1].t].join(' ')], ['p', [I[1].segs[2].t, I[2].segs[0].t].join(' ')], ['h2', 'Développement']);
     E.parts.forEach((p, a) => {
       B.push(['h3', roman[a] + '. ' + T(p.t)], ['p', AT_PARTS[a].ch]);
       p.subs.forEach((sb, b) => { const d = AT_SUBS[a * 3 + b]; B.push(['h4', letter(b) + '. ' + T(sb.t)], ['p', d.g.join(' ')]); if (d.t) B.push(['p', d.t]); });
@@ -5398,20 +5398,27 @@ nav.sn.sn-archive #ecg-avatar{background:#2f242b;border:1px solid #6d2353;color:
         y += LH;
       });
     };
+    font('bold', 10); doc.setCharSpace(2); doc.text('ECG PRÉPA', M, y); doc.setCharSpace(0);
+    font('normal', 9); doc.text('Histoire, géographie et géopolitique · 1re année · Chapitre 8', W - M, y, { align: 'right' });
+    y += 3.2; doc.setLineWidth(0.9); doc.line(M, y, W - M, y); y += 15;
     const blocks = atBlocks();
     blocks.forEach((b, i) => {
       const k = b[0], t = fix(b[1]);
       if (k === 'p') { para(b[1]); return; }
-      if (k === 'kick') { font('bold', 8.5); doc.setCharSpace(1.2); doc.text(t.toUpperCase(), W / 2, y, { align: 'center' }); doc.setCharSpace(0); y += 9; return; }
-      if (k === 'h1') { font('bold', 20); const ls = doc.splitTextToSize(t, CW - 20); ls.forEach(l => { doc.text(l, W / 2, y, { align: 'center' }); y += 9; }); y += 1; doc.setLineWidth(0.25); doc.line(M, y, W - M, y); y += 5; return; }
+      if (k === 'kick') { font('italic', 12); doc.text(t, W / 2, y, { align: 'center' }); y += 9; return; }
+      if (k === 'h1') { font('bold', 23); const ls = doc.splitTextToSize(t, CW - 34); ls.forEach(l => { doc.text(l, W / 2, y, { align: 'center' }); y += 10; }); y += 3; doc.setLineWidth(0.25); doc.line(M, y, W - M, y); y += 1.1; doc.line(M, y, W - M, y); y += 4; return; }
       const need = k === 'h2' ? 22 : 20;
       if (!room(need + 3 * LH)) { doc.addPage(); y = M; }
       if (k === 'h2') { y += 6; font('bold', 13); doc.setCharSpace(1.6); doc.text(t.toUpperCase(), W / 2, y, { align: 'center' }); doc.setCharSpace(0); y += 8; }
       else if (k === 'h3') { y += 5; font('bold', 12.5); doc.splitTextToSize(t, CW).forEach(l => { doc.text(l, M, y); y += 6; }); y += 1.5; }
       else { y += 3; font('bolditalic', 11.5); doc.splitTextToSize(t, CW).forEach(l => { doc.text(l, M, y); y += 6; }); y += 0.5; }
     });
+    if (!room(26)) { doc.addPage(); y = M; }
+    y += 8; doc.setLineWidth(0.25); doc.line(W / 2 - 14, y, W / 2 + 14, y); y += 7;
+    font('italic', 10); doc.text('Corrigé rédigé · Chapitre 8, Le monde actuel : ordre et désordre mondial', W / 2, y, { align: 'center' }); y += 5.5;
+    font('bold', 9); doc.setCharSpace(1.4); doc.text('ECG-PREPA.FR', W / 2, y, { align: 'center' }); doc.setCharSpace(0);
     const N = doc.getNumberOfPages();
-    for (let p = 1; p <= N; p++) { doc.setPage(p); font('normal', 9); doc.text(String(p), W / 2, H - 12, { align: 'center' }); }
+    for (let p = 1; p <= N; p++) { doc.setPage(p); font('normal', 9); doc.setLineWidth(0.2); doc.line(M, H - 17, W - M, H - 17); doc.text('ECG Prépa · HGG 1re année · Chapitre 8', M, H - 12); doc.text(p + ' / ' + N, W - M, H - 12, { align: 'right' }); }
     doc.setProperties({ title: plain(ESSAY.title) });
     doc.save('dissertation-puissance-force-militaire-chapitre-8.pdf');
   }
