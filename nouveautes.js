@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "Norvège",
+"titre": "Norvège : la compagnie long-courrier Norse Atlantic Airways fait faillite sous le choc du kérosène",
+"url": "actualites/monde/articles/norvege-norse-atlantic-faillite-2026.html",
+"image": "actualites/monde/images/norvege-norse-atlantic-faillite-2026.webp",
+"date": "2026-11-29T13:19:48+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Union européenne",
 "titre": "BCE : l'Espagnol Pablo Hernández de Cos choisi pour succéder à Christine Lagarde à la présidence",
 "url": "actualites/monde/articles/bce-hernandez-de-cos-succede-lagarde-2026.html",
@@ -1252,15 +1261,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-meta-amende-25-milliards-nouveau-mexique-2026.html",
 "image": "actualites/en/images/us-meta-amende-25-milliards-nouveau-mexique-2026.webp",
 "date": "2026-10-27T07:23:36+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Bulgarie",
-"titre": "Bulgarie : Iliana Iotova élue présidente au second tour face à Andrey Gyurov",
-"url": "actualites/monde/articles/bulgarie-presidentielle-premier-tour-iotova-gyurov-2026.html",
-"image": "actualites/monde/images/bulgarie-presidentielle-premier-tour-iotova-gyurov-2026.webp",
-"date": "2026-10-27T07:16:08+00:00"
 },
 {
 "t": "es",
