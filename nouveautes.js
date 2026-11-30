@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : le PP de Feijóo remporte les législatives du 29-N et dépasse avec Vox la majorité absolue",
+"url": "actualites/es/articles/espagne-elections-legislatives-29n-droite-majorite-2026.html",
+"image": "actualites/es/images/espagne-elections-legislatives-29n-droite-majorite-2026.webp",
+"date": "2026-11-30T05:46:56+00:00"
+},
+{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1342,15 +1351,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/chili-anniversaire-estallido-2026.html",
 "image": "actualites/es/images/chili-anniversaire-estallido-2026.webp",
 "date": "2026-10-20T18:08:23+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Espagne",
-"titre": "Espagne : la DANA Adam déverse plus de 700 litres d'eau par m² sur le littoral méditerranéen",
-"url": "actualites/es/articles/espagne-dana-adam-inondations-2026.html",
-"image": "actualites/es/images/espagne-dana-adam-inondations-2026.webp",
-"date": "2026-10-20T17:59:25+00:00"
 },
 {
 "t": "humanite",
