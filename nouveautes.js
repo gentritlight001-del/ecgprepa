@@ -1,6 +1,24 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "États-Unis",
+"titre": "Droits de douane : Washington relance la guerre commerciale et vise quatorze économies dans le monde",
+"url": "actualites/monde/articles/etats-unis-nouveaux-droits-douane-14-economies-2026.html",
+"image": "actualites/monde/images/etats-unis-nouveaux-droits-douane-14-economies-2026.webp",
+"date": "2026-11-30T20:22:39+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Pakistan / Arabie saoudite",
+"titre": "Pakistan : 100 soldats du corps de Lahore déployés en Arabie saoudite face aux attaques houthies",
+"url": "actualites/monde/articles/pakistan-arabie-saoudite-deploiement-corps-lahore-houthis-2026.html",
+"image": "actualites/monde/images/pakistan-arabie-saoudite-deploiement-corps-lahore-houthis-2026.webp",
+"date": "2026-11-30T20:22:39+00:00"
+},
+{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
@@ -1218,15 +1236,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-01T08:36:19+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Israël",
-"titre": "Israël : le bloc de Netanyahou perd sa majorité, aucun camp n'atteint les 61 sièges à la Knesset",
-"url": "actualites/monde/articles/israel-legislatives-27-octobre-2026-impasse.html",
-"image": "actualites/monde/images/israel-legislatives-27-octobre-2026-impasse.webp",
-"date": "2026-10-29T12:49:28+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1252,15 +1261,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/espagne-tragedie-ferroviaire-urda-tolede-2026.html",
 "image": "actualites/es/images/espagne-tragedie-ferroviaire-urda-tolede-2026.webp",
 "date": "2026-10-29T09:56:54+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Chine",
-"titre": "Chine : le STAR 50 chute de 40 % en moins de quatre mois, la « bulle IA » a-t-elle éclaté ?",
-"url": "actualites/monde/articles/chine-star50-bulle-ia-chute-2026.html",
-"image": "actualites/monde/images/chine-star50-bulle-ia-chute-2026.webp",
-"date": "2026-10-29T09:39:41+00:00"
 },
 {
 "t": "de",
