@@ -26,7 +26,10 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   espaces « au quotidien » (langues de 1re année), seul le contenu le plus récent est
   gratuit, tous les autres passent Premium d'eux-mêmes. Pour les espaces « au quotidien », le
   plus récent est celui de la carte du haut de l'index (`.une`) : la mettre à jour
-  suffit, rien d'autre à faire.
+  suffit, rien d'autre à faire. Autre règle automatique voulue par le propriétaire (30 novembre 2026) : **toutes les fiches
+  auteurs sont Premium, sauf celle d'Aristote**, gratuite (`estFicheAuteur` dans `auth.js`, appliquée par
+  `appliquerRegleActu` comme pour les cours de langues de 2e année ; un réglage ✦ de l'admin l'emporte) : une nouvelle fiche
+  est Premium d'elle-même.
 - **3 contenus Premium au choix par mois** (novembre 2026, maquettes validées par le propriétaire ; `supabase/deblocages.sql`,
   module `Deblocages` de `auth.js`) : chaque compte gratuit reçoit 3 déblocages le 1er du mois (à partir de novembre 2026),
   **cumulés sans plafond** ; un contenu débloqué reste ouvert pour toujours ; tout est compté par la base (`mes_deblocages`,
@@ -1214,7 +1217,10 @@ Procédure de A à Z, sans poser de question jusqu'à la mise en ligne :
   `dispo`, `data-slug="<slug>"` et les deux couleurs de l'auteur (`style="--accent:…;--accent2:…"`, les mêmes
   que sur le `<body>` de sa fiche) au `<li>`, remplacer `.fr-initiale` par le portrait
   (`<img class="fr-visuel" src="images/<slug>.webp" …>`) et « Fiche à venir » par le lien
-  `<a class="fr-bouton" href="<slug>.html">` + durée, comme pour Rousseau. **Aucun auteur n'est ouvert à
+  `<a class="fr-bouton" href="<slug>.html">` + durée, comme pour Rousseau, et ajouter
+  `data-rubrique="humanite/cours-humanite/fiches auteurs/<slug>.html"` (en minuscules) au `<div class="fr-detail">` : le
+  badge « ✦ Premium » de `auth.js` s'y pose. « Lire la fiche → » se place seul **à gauche de la barre** (`placerLire`), sauf
+  quand la place manque devant elle (Aristote : « ← Lire la fiche » à droite). **Aucun auteur n'est ouvert à
   l'arrivée sur la page** (pas d'ouverture d'office). Titre « Fiches auteurs » tout en noir. Les numéros sont recalculés par le script ;
   après une insertion, corriger aussi ceux écrits dans la page (`.fr-num`, `N° …` de `.fr-meta`) et le
   « Fiche auteur n° » des fiches déjà faites (`grep -n 'f-num' *.html`). Demande type : « Fais la fiche auteur de Kant ».

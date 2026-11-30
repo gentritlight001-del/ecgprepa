@@ -590,6 +590,13 @@
     return /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/.+/.test(id || '') ||
            /^deuxieme_annee\/langues\/[^/]+\/(?!index\.html$)[^/]+\.html$/.test(id || '');
   }
+  /* Fiches auteurs du cours d'Humanité : Premium par défaut, sauf la
+     fiche d'Aristote, gratuite (choix du propriétaire, novembre 2026).
+     Un réglage manuel de l'admin l'emporte toujours. */
+  function estFicheAuteur(id) {
+    var m = /^humanite\/cours-humanite\/fiches auteurs\/([^/]+?)(?:\.html)?$/.exec(id || '');
+    return !!m && !/\.pdf$/.test(m[1]) && m[1] !== 'fiches-auteurs' && m[1] !== 'aristote' && m[1] !== 'index';
+  }
   function infoActu(id) {
     var m = /^actualites\/(en|es|de|fr|monde)\/articles\/([^/]+?)(?:\.html)?$/.exec(id || '');
     if (m) return { code: m[1], slug: m[2] };
@@ -636,7 +643,7 @@
   /* Complète « prem » : pour chaque article sans réglage manuel
      (absent de « lignes »), Premium s'il n'est pas le plus récent. */
   function appliquerRegleActu(prem, lignes, ids) {
-    ids.forEach(function (id) { if (!lignes[id] && estCoursLangue2(id)) prem[id] = true; });
+    ids.forEach(function (id) { if (!lignes[id] && (estCoursLangue2(id) || estFicheAuteur(id))) prem[id] = true; });
     var codes = {};
     ids.forEach(function (id) { var m = infoActu(id); if (m && !lignes[id]) codes[m.code] = 1; });
     return Promise.all(Object.keys(codes).map(function (c) {
