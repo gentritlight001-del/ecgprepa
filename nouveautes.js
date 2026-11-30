@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Sécurité : Dobrindt alerte sur un « front de l'ombre » d'espionnage et de sabotage en Allemagne",
+"url": "actualites/de/articles/allemagne-dobrindt-schattenfront-espionnage-sabotage-2026.html",
+"image": "actualites/de/images/allemagne-dobrindt-schattenfront-espionnage-sabotage-2026.webp",
+"date": "2026-11-30T20:10:33+00:00"
+},
+{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1982,15 +1991,6 @@ window.ECG_NOUVEAUTES = [
 "titre": "Croissance : les instituts économiques allemands relèvent nettement leurs prévisions pour 2026 et 2027",
 "url": "actualites/de/articles/previsions-economiques-relevees.html",
 "image": "actualites/de/images/previsions-economiques-relevees.webp",
-"date": "2026-09-26T15:06:19+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Berlin renonce à sa candidature olympique, la course se resserre à Munich et Cologne-Rhin-Ruhr",
-"url": "actualites/de/articles/retrait-candidature-jo-berlin.html",
-"image": "actualites/de/images/retrait-candidature-jo-berlin.webp",
 "date": "2026-09-26T15:06:19+00:00"
 },
 {
