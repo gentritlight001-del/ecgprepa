@@ -3,6 +3,42 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "Philippines",
+"titre": "CPI : ouverture du procès de Rodrigo Duterte, premier ancien chef d'État asiatique devant la Cour",
+"url": "actualites/monde/articles/cpi-ouverture-proces-duterte-ancien-chef-etat-asiatique-2026.html",
+"image": "actualites/monde/images/cpi-ouverture-proces-duterte-ancien-chef-etat-asiatique-2026.webp",
+"date": "2026-12-01T08:16:31+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Affaire libyenne : la cour d'appel confirme les cinq ans de prison ferme de Nicolas Sarkozy",
+"url": "actualites/fr/articles/france-affaire-libyenne-appel-sarkozy-cinq-ans-association-malfaiteurs-2026.html",
+"image": "actualites/fr/images/france-affaire-libyenne-appel-sarkozy-cinq-ans-association-malfaiteurs-2026.webp",
+"date": "2026-12-01T08:16:31+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Argentine",
+"titre": "Argentine : accord de 50,75 milliards de dollars avec Eni et XRG pour exporter du GNL de Vaca Muerta",
+"url": "actualites/es/articles/argentine-gnl-ypf-eni-xrg-accord-50-milliards-vaca-muerta-2026.html",
+"image": "actualites/es/images/argentine-gnl-ypf-eni-xrg-accord-50-milliards-vaca-muerta-2026.webp",
+"date": "2026-12-01T08:16:31+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Royaume-Uni",
+"titre": "Cyberattaque du DWP : Burnham met en garde contre un « point de bascule » de l'IA",
+"url": "actualites/en/articles/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.html",
+"image": "actualites/en/images/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp",
+"date": "2026-12-01T08:02:03+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "États-Unis",
 "titre": "Droits de douane : Washington relance la guerre commerciale et vise quatorze économies dans le monde",
 "url": "actualites/monde/articles/etats-unis-nouveaux-droits-douane-14-economies-2026.html",
@@ -1227,15 +1263,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-01T08:44:00+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Binance",
-"titre": "Binance : le vol de 6,3 milliards de dollars confirmé, le plus grand piratage de cryptomonnaies",
-"url": "actualites/monde/articles/binance-piratage-6-3-milliards-2026.html",
-"image": "actualites/monde/images/binance-piratage-6-3-milliards-2026.webp",
-"date": "2026-11-01T08:36:19+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1351,15 +1378,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/canada-alberta-referendum-2026.html",
 "image": "actualites/en/images/canada-alberta-referendum-2026.webp",
 "date": "2026-10-20T18:24:09+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Chili",
-"titre": "Chili : sept ans après l'estallido social, des milliers de manifestants défilent contre Kast",
-"url": "actualites/es/articles/chili-anniversaire-estallido-2026.html",
-"image": "actualites/es/images/chili-anniversaire-estallido-2026.webp",
-"date": "2026-10-20T18:08:23+00:00"
 },
 {
 "t": "humanite",
@@ -1812,15 +1830,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-zacharia-porte-parole-cinq-jours-2026.html",
 "image": "actualites/en/images/us-zacharia-porte-parole-cinq-jours-2026.webp",
 "date": "2026-10-17T20:39:43+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Zelensky à Londres : Andy Burnham réaffirme un soutien « indéfectible » à l'Ukraine",
-"url": "actualites/en/articles/uk-burnham-zelensky-londres-2026.html",
-"image": "actualites/en/images/uk-burnham-zelensky-londres-2026.webp",
-"date": "2026-10-17T20:32:10+00:00"
 },
 {
 "t": "cours",
