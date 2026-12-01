@@ -759,10 +759,19 @@ Playwright (1440 et 390 px, `auth.js` et `editeur.js` remplacés par un script v
    plus un exemple), **pas sa vie** ; 2 paragraphes courts, titre = la thèse en une phrase, kicker « Métier · œuvre, date ». Une fiche
    vient **après** le passage où l'auteur est cité (jamais avant). Portrait : photo nette du visage et des épaules, en carré, sous un
    **nouveau nom de fichier** quand on remplace (`portrait-allison-2.webp`).
-4. **Paragraphe sur les deux colonnes** : un paragraphe, une liste ou une définition qui doit courir sur toute la largeur (pour éviter
-   un vide à gauche ou à droite) se met dans une **feuille « trombone »** `<div class="corps suite">` (sur deux colonnes de texte :
-   `corps suite deux`), à placer comme une `section.sp` à part ; une définition pleine largeur : `<div class="def pleine">`. CSS
-   `.corps.suite` et `.def.pleine` en fin de `<style>` du chapitre 8.
+4. **Feuille « trombone »** : elle sert **uniquement** quand le texte d'une sous-partie **dépasse un peu** la colonne de côté et
+   laisserait un vide : on envoie alors la **fin d'un paragraphe** (ou une phrase, une puce) sur toute la largeur, sous la
+   sous-partie. **Une feuille trombone fait 3 ou 4 lignes au plus** (une phrase ou un petit paragraphe, jamais autre chose) :
+   **jamais une sous-partie entière, jamais plusieurs paragraphes, jamais un intertitre avec son texte, jamais « tout ce qu'on peut »**
+   (le propriétaire l'a refusé à plusieurs reprises : « fiche trombone énorme »). Si le texte restant est plus long que 3 ou 4 lignes,
+   on **n'utilise pas** de feuille : on rééquilibre autrement (une photo ou une fiche utile de plus dans la colonne, une phrase
+   vérifiée de plus ou de moins dans le texte ou dans une fiche, voir point 2). Un `h4.sub` **reste avec son paragraphe** dans la
+   colonne (ne jamais le laisser seul en bas du texte devant une feuille) : on fait de la place au-dessus en condensant une ou deux
+   phrases sans retirer de fait. **Pas de saut de ligne ajouté** : les phrases d'un même paragraphe restent dans le même
+   paragraphe, y compris dans la feuille (ne pas découper ni séparer « Sa théorie inspire… » de la phrase qui précède). Pas de
+   trait bleu (`p.fort`) dans une feuille. Balisage : `<section class="sp"><div class="corps suite"><p>…</p></div></section>` placée
+   juste après la sous-partie (deux colonnes : `corps suite deux`, à éviter) ; une définition pleine largeur : `<div class="def pleine">`.
+   CSS `.corps.suite` et `.def.pleine` en fin de `<style>` du chapitre 8.
 5. **Schémas et graphiques** : seuls les schémas qui servent vraiment restent (le propriétaire a refusé trois schémas de principe et
    n'a gardé que celui de la guerre hybride) ; un schéma simple et clair vaut mieux qu'un schéma chargé (celui de Clausewitz : trois
    éléments). Données sourcées et vérifiées (UCDP, SIPRI, Commission européenne…), source et date dans la légende de la fiche.
@@ -795,6 +804,33 @@ Playwright (1440 et 390 px, `auth.js` et `editeur.js` remplacés par un script v
     équilibre de chaque `section.sp` mesuré (point 2), repères `.rn` complets et dans l'ordre (point 7), cartes déplacées sur
     téléphone puis remises sur ordinateur (point 8), images chargées (faire défiler : elles sont en `loading="lazy"`),
     `grep -c '—'` à 0 dans le texte neuf.
+12. **Fiches qui redisent le texte** (chapitre 1, décembre 2026) : une fiche de la colonne de côté ou une fiche de penseur qui répète le
+    paragraphe est **supprimée ou remplacée** par du neuf (photo, schéma, donnée sourcée), jamais réécrite en un résumé du texte.
+    Une fiche de penseur n'est gardée que si elle apporte ce que le texte ne dit pas (un argument, un exemple) : au chapitre 1, 5 sur 6
+    ont été supprimées. Elle vient juste après le passage où l'auteur est présenté (couper la sous-partie en deux pour cela, sauf si
+    la coupure laisse un grand vide). **Besoin d'images** : ne jamais demander au propriétaire celles qu'on a déjà trouvées ; lui
+    dire précisément lesquelles manquent (sous-partie, sujet) et lesquelles sont déjà prises. En attendant, remettre la fiche
+    d'origine et la signaler, plutôt que de laisser un vide ou une grande feuille. Légendes honnêtes (nature et date de l'image : photo
+    de film, illustration récente…) et dire au propriétaire ce qui n'est pas libre de droits.
+13. **Encadrés** : pas d'encadré « post-it » (`.encadre`) ni d'encadré `.def` pour une notion simple : un intertitre `h4.sub` suivi d'un
+    paragraphe en phrases reliées au paragraphe précédent (« Ces trois critiques se rejoignent dans… »), pas de style télégraphique.
+    Une **citation** se met en encadré `figure.large.coupure` pleine largeur, **à la place où elle était dans le texte** (couper la
+    sous-partie en deux si besoin), sur **2 lignes** (`<blockquote style="max-width:none;font-size:1.15rem">`), avec la source en légende
+    (« auteur · œuvre, année »), **jamais entre parenthèses dans la citation**. Titres des encadrés `.cp` sur **1 ligne**
+    (`#cours.thC .cp h6{font-size:.98rem;white-space:nowrap}`) ; libellés des 4 chiffres de « L'essentiel » sur 2 lignes.
+14. **Gras surligné** (`<strong>`) dans **chaque** paragraphe et chaque puce du cours (un mot clé ou un groupe de mots, pas la phrase
+    entière), comme au chapitre 9 : contrôler qu'aucun paragraphe n'en est dépourvu (hors définitions et phrases clés `p.fort`).
+15. **Phrases ajoutées pour équilibrer** (texte ou fiche) : courtes, vérifiées sur source, **signalées** au propriétaire ; une phrase
+    qui ne vient pas du cours d'origine ne se glisse pas sans le dire. Le propriétaire peut demander « ajoute une phrase ici » pour
+    faire descendre une fiche : c'est la méthode d'équilibrage préférée, avant toute feuille trombone.
+16. **Méthode de la toile** (chapitre 1) : la toile se fabrique à partir de la vraie page par un script (CSS du chapitre 8 recoloré à
+    la palette du chapitre, images envoyées en assets, planches « Cours complet » et « Mode focus »), puis le propriétaire commente
+    sur la toile (répondre dans le fil, une retouche à la fois, ne rien changer d'autre). Mise en ligne : même script en mode « page »
+    (chemins relatifs, scripts « Renvois numérotés » et « Documents sous leur texte » avant `editeur.js`), `EVENTS` de « Mes révisions » à
+    revérifier (chaque extrait doit exister dans le texte), `resume-chapitreN.pdf` régénéré, puis section 2. **Fait** : chapitre 1 de
+    1re année (1er décembre 2026, Tangui Pennec, palette sépia et cobalt). **Chapitre 2** : toile commencée
+    (https://claude.ai/artifact/77DqNZFhRPnrU4dxoq9E4U) puis **arrêtée par le propriétaire** : rien n'est en ligne, repartir de ces règles
+    (surtout le point 4) et lui demander quelles images il fournit.
 
 **Corrigé de dissertation (chapitre 8 seulement, novembre 2026)** : l'onglet « Sujets » de « Mes révisions » ne montre plus que le **« Corrigé détaillé de A à Z »** du sujet « La puissance se mesure-t-elle encore à la force militaire ? » (le propriétaire a fait supprimer, le 29 novembre 2026, l'atelier en 5 étapes, la boîte à outils et les cases à remplir : ne pas les remettre sans demande). Contenu : analyse du sujet, problématique, plan, introduction rédigée, développement rédigé (chapeaux de partie, paragraphes en prose avec connecteurs, transitions fusionnées I vers II puis II vers III, pas de transition vers la conclusion), conclusion ; titres de parties = tous les mots importants du sujet ; à droite de chaque paragraphe « Lire ce paragraphe, geste par geste » (colonne étirée à la hauteur du texte, pas collante, couleurs éteintes par défaut et activables paragraphe par paragraphe) ; en revanche les encadrés violets « Pourquoi ça marche » de l'introduction et de la conclusion se **réduisent à leur texte** (pas étirés : demande du propriétaire) ; boutons « Télécharger le PDF » (téléchargement direct, sans passer par l'impression : `atDownloadPdf` fabrique le PDF avec jsPDF, `vendor/jspdf.umd.min.js`, chargé au clic ; PDF sobre en noir et blanc, police Times 11,5 pt, texte justifié avec alinéa, **sans analyse, plan ni couleur** ; mise en page choisie par le propriétaire : en-tête épuré (« ECG PRÉPA » en petites capitales espacées et centré, sujet en gros sur 2 lignes, « Sujet de dissertation · HGG, chapitre 8 » en italique, petit filet centré ; pas de barre épaisse ni de texte à droite : refusé), titres INTRODUCTION / DÉVELOPPEMENT / CONCLUSION **centrés** (largeur calculée avec l'espacement des lettres, sinon ils paraissent décalés), introduction en **3 alinéas** (accroche ; définition des termes avec le contexte ; problématique et annonce du plan), parties I, II, III en gras, sous-parties A, B, C en italique gras, transitions en paragraphes, signature de fin (« Corrigé rédigé · Chapitre 8, <titre du chapitre> », « ECG-PREPA.FR »), pied de page « ECG Prépa · HGG 1re année · Chapitre 8 » et « n / N » ; en-tête compact pour que la page 1 soit pleine, jamais de ligne seule en haut ou en bas de page, un titre jamais seul en bas de page. Contrôle : télécharger le PDF avec Playwright (`acceptDownloads`), `pdftoppm`, regarder les pages ; `atBlocks()` donne le contenu, `atDownloadPdf()` la mise en page) et « Copier le corrigé ». Données dans le script de la page : `ESSAY`, `AT_SUBS`, `AT_RS`, `AT_PARTS`, `AT_PROBS`, `AT_INTRO_NOTES`, `AT_INTRO_FULL`, `AT_CONCL_FULL` ; code : bloc « Atelier dissertation » et CSS `.at-*`. Pour un autre sujet : remplacer ces constantes. Les autres chapitres gardent l'ancien onglet ; ne pas l'étendre sans demande.
 
