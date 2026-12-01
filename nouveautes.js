@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Royaume-Uni",
+"titre": "Cyberattaque du DWP : Burnham met en garde contre un « point de bascule » de l'IA",
+"url": "actualites/en/articles/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.html",
+"image": "actualites/en/images/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp",
+"date": "2026-12-01T08:02:03+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "États-Unis",
@@ -1812,15 +1821,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-zacharia-porte-parole-cinq-jours-2026.html",
 "image": "actualites/en/images/us-zacharia-porte-parole-cinq-jours-2026.webp",
 "date": "2026-10-17T20:39:43+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Zelensky à Londres : Andy Burnham réaffirme un soutien « indéfectible » à l'Ukraine",
-"url": "actualites/en/articles/uk-burnham-zelensky-londres-2026.html",
-"image": "actualites/en/images/uk-burnham-zelensky-londres-2026.webp",
-"date": "2026-10-17T20:32:10+00:00"
 },
 {
 "t": "cours",

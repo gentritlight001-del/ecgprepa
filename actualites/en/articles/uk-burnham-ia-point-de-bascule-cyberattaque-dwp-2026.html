@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Burnham et le « point de bascule » de l'IA</title>
+<meta name="fiche-video" content="https://youtu.be/lOO3_zbF0PA" data-titre="Burnham warns that &#x2018;AI technology is advancing faster than our ability to control it&#x2019;" data-chaine="Channel 4 News">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>
+  :root {
+    --fond: #f3f4f6; --carte: #ffffff; --bord: #dfe3e8; --filet: #eef0f3;
+    --encre: #16202e; --texte: #25303e; --doux: #4f5b6b;
+    --marine: #1f3a5f;
+    /* Palette de l'article (une par article) : rose prune */
+    --accent: #b04a8c; --accent-fonce: #873568; --accent-pale: #f7e8f2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body.a-page { background: var(--fond); color: var(--encre); font-family: 'Figtree', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  a { color: var(--accent); }
+  strong { color: var(--encre); font-weight: 700; }
+
+  /* Barre du haut */
+  nav.a-nav { display: flex; align-items: center; gap: 16px; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 100; }
+  .nav-left { flex: 1 1 0; display: flex; align-items: center; }
+  .nav-right { flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .nav-logo { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--encre); text-decoration: none; white-space: nowrap; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--doux); flex-wrap: wrap; justify-content: center; }
+  .breadcrumb a { color: var(--doux); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: #9aa5b3; }
+  .breadcrumb .current { color: var(--encre); font-weight: 600; }
+  /* Choix de la langue : petit interrupteur FR / EN, dans le ton de la barre noire */
+  .a-langues { display: flex; gap: 2px; padding: 2px; border: 1px solid #2e2e33; border-radius: 999px; background: #161617; }
+  nav.sn .a-langues .ap-lang-btn { border: 0; border-radius: 999px; background: transparent; color: #bdbdb8; font: 500 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; padding: 0 11px; height: 30px; min-height: 0; cursor: pointer; transition: background .15s, color .15s; }
+  nav.sn .a-langues .ap-lang-btn:hover { color: #fff; }
+  nav.sn .a-langues .ap-lang-btn.active { background: #f3efe4; color: #0b0b0c; }
+  nav.sn .a-langues .ap-lang-btn:focus-visible { outline: 2px solid #f3efe4; outline-offset: 2px; }
+  .a-filet { height: 6px; background: var(--accent); }
+
+  .a-main { max-width: 1216px; margin: 0 auto; padding: 40px 32px 88px; }
+  .ap-es-section { display: none; }
+
+  /* Héros : titre à gauche, photo à droite */
+  .a-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .a-hero-texte { flex: 1 1 520px; min-width: 0; }
+  .a-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .a-tag { font-size: .82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #e6eaef; color: var(--texte); }
+  .a-tag.t0 { background: var(--encre); color: #fff; }
+  .a-tag.t1 { background: var(--accent-pale); color: var(--accent-fonce); }
+  .a-titre { font-family: 'Fraunces', Georgia, serif; font-size: 2.15rem; line-height: 1.1; font-weight: 600; color: var(--encre); }
+  .a-sous-titre { margin-top: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; line-height: 1.3; font-weight: 500; color: var(--doux); }
+  .a-meta { margin-top: 20px; font-size: .9rem; color: var(--doux); }
+  .a-hero-img { flex: 1 1 380px; min-width: 0; width: 100%; max-width: 480px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; display: block; }
+
+  /* Cartes */
+  .a-carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; }
+  .a-lab { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); margin-bottom: 16px; }
+  .a-lab.rouge { color: var(--accent); }
+
+  .a-essentiel { margin-top: 40px; padding: 28px 32px; }
+  .a-essentiel ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 32px; }
+  .a-essentiel li { display: flex; gap: 14px; }
+  .a-essentiel p { font-size: 1rem; line-height: 1.55; color: var(--texte); }
+  .a-rond { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--encre); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* Article */
+  .a-article { margin-top: 24px; padding: 48px 56px 56px; }
+  .a-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--filet); }
+  .a-chiffre { font-family: 'Fraunces', Georgia, serif; font-size: 2.5rem; font-weight: 700; line-height: 1; color: var(--encre); }
+  .a-chiffre.rouge { color: var(--accent); }
+  .a-chiffre-txt { margin-top: 8px; font-size: .9rem; line-height: 1.4; color: var(--doux); }
+  .a-chapo { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; line-height: 1.6; color: var(--encre); margin-bottom: 44px; }
+  .a-sec { margin-bottom: 44px; display: flow-root; }
+  .a-h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; line-height: 1.2; font-weight: 600; color: var(--encre); }
+  .a-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-pale); color: var(--accent-fonce); font-family: 'Figtree', sans-serif; font-size: .82rem; font-weight: 700; }
+  .a-p { font-size: 1.19rem; line-height: 1.7; color: var(--texte); margin-bottom: 16px; }
+  .a-sec .a-p:last-child, .a-analyse .a-p:last-child { margin-bottom: 0; }
+  .a-lien { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--accent); }
+
+  /* Photo dans le texte */
+  .a-photo { float: right; width: min(400px, 42%); margin: 6px 0 14px 32px; }
+  .a-photo.gauche { float: left; margin: 6px 36px 18px 0; }
+  .a-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+  .a-photo figcaption { margin-top: 8px; font-size: .82rem; line-height: 1.45; color: var(--doux); }
+
+  /* Citation : filet rouge, taille de lecture */
+  .a-citation { margin: 0 0 44px; padding: 4px 0 4px 26px; border-left: 3px solid var(--accent); max-width: 860px; }
+  .a-citation blockquote { font-family: 'Fraunces', Georgia, serif; font-size: 1.45rem; line-height: 1.4; font-weight: 500; color: var(--encre); }
+  .a-citation figcaption { margin-top: 12px; font-size: .9rem; line-height: 1.5; color: var(--doux); }
+  .a-citation figcaption b { color: var(--encre); font-weight: 700; }
+  .a-trad { display: block; margin-top: 4px; font-style: italic; }
+
+  /* Schémas */
+  .a-schema { margin: -12px 0 44px; padding: 26px 28px; background: #f5f6f8; border-radius: 14px; }
+  .a-schema-t { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; font-weight: 600; color: var(--encre); margin-bottom: 16px; }
+  .a-src { margin-top: 14px; font-size: .8rem; line-height: 1.45; color: var(--doux); }
+  .a-etapes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .a-etape { flex: 1 1 180px; min-width: 0; padding: 16px 18px; background: #fff; border: 2px solid var(--bord); border-radius: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .a-etape.non { background: var(--accent-pale); border-color: var(--accent); }
+  .a-statut { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1f6b3a; }
+  .a-etape.estime .a-statut { color: #8a5a00; }
+  .a-etape.non .a-statut { color: var(--accent-fonce); }
+  .a-val { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--encre); }
+  .a-txt { font-size: .9rem; line-height: 1.4; color: var(--texte); }
+  .a-fleche { flex: none; align-self: center; font-size: 1.4rem; color: #9aa5b3; }
+  .a-axe-bornes { display: flex; justify-content: space-between; gap: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); margin-bottom: 14px; }
+  .a-axe { list-style: none; border-top: 3px solid; border-image: linear-gradient(90deg, var(--marine), var(--accent)) 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+  .a-axe li { position: relative; padding-top: 18px; }
+  .a-point { position: absolute; top: -10px; left: 0; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #f5f6f8; }
+  .a-axe b { display: block; font-size: .95rem; color: var(--encre); }
+  .a-axe small { display: block; font-size: .8rem; color: var(--doux); }
+  .a-axe p { margin-top: 8px; font-size: .9rem; line-height: 1.45; color: var(--texte); }
+
+  /* Chronologie : frise horizontale, la plus récente à gauche */
+  .a-chrono-bloc .a-h2 { margin-bottom: 4px; }
+  .a-chrono-sous { font-size: .85rem; color: var(--doux); margin-bottom: 18px; }
+  .a-defile { overflow-x: auto; }
+  .a-chrono { list-style: none; min-width: 900px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 18px; }
+  .a-chrono li { border-top: 4px solid #c9d0d8; padding-top: 14px; }
+  .a-chrono li.recent { border-top-color: var(--accent); }
+  .a-date { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--encre); }
+  .a-chrono li.recent .a-date { color: var(--accent); }
+  .a-chrono p { margin-top: 8px; font-size: .9rem; line-height: 1.45; color: var(--texte); }
+
+  /* Analyse : page d'éditorial, filet noir, texte sur deux colonnes */
+  .a-analyse { margin-top: 8px; padding: 26px 0 30px; border-top: 3px solid var(--encre); border-bottom: 1px solid var(--bord); }
+  .a-analyse-lab { display: flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .a-analyse-lab::before { content: ""; width: 10px; height: 10px; background: var(--accent); }
+  .a-analyse-t { margin: 10px 0 22px; max-width: 820px; font-family: 'Fraunces', Georgia, serif; font-size: 2.1rem; line-height: 1.15; font-weight: 600; color: var(--encre); }
+  .a-analyse-corps { columns: 2 340px; column-gap: 48px; column-rule: 1px solid var(--filet); orphans: 1; widows: 1; }
+  .a-analyse-corps .a-p { font-size: 1.08rem; line-height: 1.7; margin-bottom: 14px; }
+  .a-analyse-corps .a-p:last-child { margin-bottom: 0; }
+  /* Dans une copie : accroche prête à l'emploi, idée-force, sujets, piège */
+  .a-copie { margin-top: 30px; padding: 24px 26px 26px; background: var(--fond); border-radius: 14px; }
+  .a-copie-t { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--encre); }
+  .a-copie-t::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--encre); }
+  .a-accroche { padding: 20px 22px 18px; background: var(--carte); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+  .a-copie h3 { margin-bottom: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .a-accroche p { font-family: 'Fraunces', Georgia, serif; font-size: 1.18rem; line-height: 1.55; color: var(--encre); }
+  .a-copie-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .a-copie-grille > div { padding: 18px 20px; background: var(--carte); border-radius: 10px; }
+  .a-copie-grille p, .a-copie-grille li { font-size: .95rem; line-height: 1.55; color: var(--texte); }
+  .a-copie-grille ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .a-copie-grille li { padding-left: 16px; position: relative; }
+  .a-copie-grille li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .a-copie-grille .a-piege { background: var(--accent-pale); }
+  .a-copie-grille .a-piege h3 { color: var(--accent-fonce); }
+  .a-analyse-corps .a-p:first-child::first-letter { float: left; margin: 6px 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 3.6rem; line-height: .8; font-weight: 700; color: var(--accent); }
+
+  /* Pour aller plus loin : le cours à réviser, les articles liés en vignettes, les sources */
+  .a-plus { margin-top: 24px; padding: 36px 36px 32px; }
+  .a-plus-t { font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; font-weight: 600; color: var(--encre); margin-bottom: 22px; }
+  .a-plus-h { display: flex; align-items: center; gap: 12px; margin: 34px 0 16px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  .a-plus-h::after { content: ""; flex: 1; height: 1px; background: var(--filet); }
+  .a-kicker { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .a-cours { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 16px; background: var(--fond); border-radius: 14px; text-decoration: none; color: var(--encre); }
+  .a-cours img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
+  .a-cours b { display: block; margin-top: 8px; font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; line-height: 1.2; font-weight: 600; }
+  .a-cours p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--texte); }
+  .a-cours-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 16px; border-radius: 999px; background: var(--encre); color: #fff; font-size: .9rem; font-weight: 700; }
+  .a-cours:hover .a-cours-btn { background: var(--accent); }
+  .a-lire { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .a-lire a { display: flex; flex-direction: column; gap: 10px; height: 100%; text-decoration: none; color: var(--encre); }
+  .a-lire img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; background: var(--filet); }
+  .a-lire b { font-family: 'Fraunces', Georgia, serif; font-size: 1.05rem; line-height: 1.3; font-weight: 600; }
+  .a-lire a:hover b { color: var(--accent); }
+  .a-lire .a-kicker { color: var(--doux); font-size: .72rem; }
+  .a-sources { list-style: none; counter-reset: src; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 40px; }
+  .a-sources li { counter-increment: src; display: grid; grid-template-columns: 28px minmax(0, 1fr); font-size: .88rem; line-height: 1.5; color: var(--doux); }
+  .a-sources li::before { content: counter(src); font-weight: 700; color: var(--accent); }
+  .a-sources b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--encre); }
+  .a-sources a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--bord); text-underline-offset: 3px; }
+  .a-sources a:hover { text-decoration-color: var(--accent); }
+
+
+  .a-fin { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .a-fin a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--encre); text-decoration: none; }
+  .a-fin a:hover { color: var(--accent); }
+  .a-partager { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 1px solid var(--bord); border-radius: 999px; background: var(--carte); color: var(--encre); font: 700 .9rem 'Figtree', sans-serif; cursor: pointer; }
+  .a-partager:hover { border-color: var(--encre); }
+
+  @media (max-width: 900px) {
+    .a-axe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; border-image: none; border-top: 0; }
+    .a-axe li { border-top: 3px solid var(--bord); }
+    .a-point { top: -10px; }
+  }
+  @media (max-width: 1000px) {
+    .a-copie-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .a-copie-grille .a-piege { grid-column: 1 / -1; }
+    .a-lire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Photo : sous 1000 px, plus de colonne de texte trop étroite à côté : elle passe au-dessus du texte */
+  @media (max-width: 1000px) {
+    .a-photo, .a-photo.gauche { float: none; width: 100%; max-width: 560px; margin: 4px auto 20px; }
+  }
+  @media (max-width: 760px) {
+    nav.a-nav { padding: 12px 16px; }
+    .breadcrumb { display: none; }
+    .a-main { padding: 24px 16px 64px; }
+    .a-hero { gap: 20px; }
+    .a-titre { font-size: 1.85rem; }
+    .a-sous-titre { font-size: 1.1rem; }
+    .a-essentiel { margin-top: 24px; padding: 22px 20px; }
+    .a-article { padding: 28px 20px 32px; }
+    .a-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .a-chiffre { font-size: 1.8rem; }
+    .a-chapo { font-size: 1.15rem; margin-bottom: 32px; }
+    .a-h2 { font-size: 1.35rem; }
+    .a-p { font-size: 1.05rem; }
+    .a-photo, .a-photo.gauche { float: none; width: 100%; margin: 0 0 18px; }
+    .a-citation { padding-left: 18px; }
+    .a-citation blockquote { font-size: 1.2rem; }
+    .a-schema { padding: 20px 18px; }
+    .a-fleche { transform: rotate(90deg); width: 100%; text-align: center; }
+    .a-axe { grid-template-columns: 1fr; }
+    .a-analyse-t { font-size: 1.55rem; }
+    .a-analyse-corps .a-p { font-size: 1.02rem; }
+    .a-copie { padding: 18px 14px 16px; margin-left: -6px; margin-right: -6px; }
+    .a-accroche p { font-size: 1.05rem; }
+    .a-copie-grille { grid-template-columns: 1fr; }
+    .a-plus { padding: 26px 20px 24px; }
+    .a-plus-t { margin-bottom: 18px; }
+    .a-cours { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+    .a-cours b { font-size: 1.35rem; }
+    .a-lire { grid-template-columns: 1fr; gap: 0; }
+    .a-lire a { flex-direction: row; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+    .a-lire li:last-child a { border-bottom: 0; }
+    .a-lire img { flex: none; width: 104px; border-radius: 8px; }
+    .a-lire b { font-size: .98rem; }
+    .a-sources { grid-template-columns: 1fr; }
+    .a-fin { justify-content: center; }
+  }
+
+  /* Schéma : barres comparatives (solde net par habitant) */
+  .a-bars { display: flex; flex-direction: column; gap: 12px; }
+  .a-bar-l { display: grid; grid-template-columns: 120px minmax(0, 1fr) 72px; align-items: center; gap: 14px; }
+  .a-bar-n { font-size: .95rem; font-weight: 700; color: var(--encre); }
+  .a-bar-b { display: block; height: 26px; border-radius: 6px; background: #e8ebf0; overflow: hidden; }
+  .a-bar-b i { display: block; height: 100%; background: #8c97ad; border-radius: 6px; }
+  .a-bar-l.top .a-bar-b i { background: var(--accent); }
+  .a-bar-v { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--encre); text-align: right; }
+  .a-bar-l.top .a-bar-v { color: var(--accent); }
+  /* Schéma : deux camps face à face */
+  .a-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .a-camp { padding: 18px 20px; background: #fff; border: 2px solid var(--bord); border-radius: 12px; border-top: 6px solid var(--marine); }
+  .a-camp.b { border-top-color: var(--accent); }
+  .a-camp .a-qui { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); }
+  .a-camp b { display: block; margin-top: 4px; font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--encre); }
+  .a-camp .a-pays { margin-top: 6px; font-size: .88rem; line-height: 1.45; color: var(--doux); }
+  .a-camp ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .a-camp li { position: relative; padding-left: 16px; font-size: .92rem; line-height: 1.45; color: var(--texte); }
+  .a-camp li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .a-camp .a-dit { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--filet); font-size: .9rem; line-height: 1.45; color: var(--encre); }
+  @media (max-width: 760px) {
+    .a-bar-l { grid-template-columns: 84px minmax(0, 1fr) 58px; gap: 8px; }
+    .a-bar-n { font-size: .85rem; }
+    .a-duo { grid-template-columns: 1fr; }
+  }
+
+  /* Schéma : barre empilée des 1 722 places */
+  .a-pile { display: flex; height: 52px; border-radius: 10px; overflow: hidden; border: 2px solid var(--bord); background: #fff; }
+  .a-pile i { display: block; height: 100%; }
+  .a-pile-leg { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px; margin-top: 14px; }
+  .a-pile-leg li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; align-items: start; font-size: .9rem; line-height: 1.4; color: var(--texte); }
+  .a-pile-leg li::before { content: ""; width: 14px; height: 14px; margin-top: 3px; border-radius: 3px; background: var(--c); }
+  .a-pile-leg b { color: var(--encre); }
+  .a-bar-l.top2 .a-bar-b i { background: var(--accent); }
+  .a-bar-l.top2 .a-bar-v { color: var(--accent); }
+
+  /* Schéma : tableau sortant / entrant */
+  .a-comp { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.3fr); gap: 0; background: #fff; border: 2px solid var(--bord); border-radius: 12px; overflow: hidden; }
+  .a-comp > div { padding: 12px 14px; border-top: 1px solid var(--filet); font-size: .92rem; line-height: 1.45; color: var(--texte); }
+  .a-comp > .h { border-top: 0; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); background: #f7f8fa; }
+  .a-comp > .h.fin { background: var(--accent); color: #fff; }
+  .a-comp > .r { font-weight: 700; color: var(--encre); }
+  .a-comp > .fin { background: var(--accent-pale); color: var(--encre); font-weight: 600; }
+  .a-etapes .a-etape { flex: 1 1 150px; }
+  .a-etapes .a-val { font-size: 1.1rem; line-height: 1.25; }
+  @media (max-width: 760px) {
+    .a-comp { grid-template-columns: 1fr; }
+    .a-comp > .h { display: none; }
+    .a-comp > .r { background: #f7f8fa; border-top: 6px solid var(--bord); font-size: 1rem; }
+    .a-comp > div[data-l]::before { content: attr(data-l); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); margin-bottom: 2px; }
+  }
+
+  .ap-de-section { display: none; }
+
+  /* Schéma : deux barres empilées (modèle américain, objectif européen) */
+  .a-duopile { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 14px; align-items: center; }
+  .a-duopile .an { font-weight: 700; color: var(--encre); font-size: .92rem; line-height: 1.3; }
+  .a-duopile .a-pile { height: 46px; }
+  .a-duopile .a-pile i { display: flex; align-items: center; justify-content: center; font-size: .82rem; font-weight: 700; color: #fff; font-style: normal; padding: 0 4px; text-align: center; line-height: 1.1; }
+  .a-duoleg { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+  .a-duoleg li { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--texte); }
+  .a-duoleg li::before { content: ""; width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
+  @media (max-width: 760px) { .a-duopile { grid-template-columns: 1fr; gap: 4px; } .a-duopile .a-pile i { font-size: .7rem; } }
+
+
+  .a-cours.sans-photo { grid-template-columns: 1fr; }
+  .ap-en-section { display: none; }
+  .a-camp ul + .a-dit { margin-top: 12px; }
+</style>
+<link rel="stylesheet" href="../../../barre-section.css">
+<link rel="stylesheet" href="../../fiche-article.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Burnham et le « point de bascule » de l&#x27;IA">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/actualites/en-uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Burnham et le « point de bascule » de l&#x27;IA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/actualites/en-uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.jpg">
+<meta name="description" content="Le lundi 30 novembre 2026, pour sa première audition devant la commission de liaison de la Chambre des communes, le Premier ministre britannique Andy…">
+<link rel="canonical" href="https://ecg-prepa.fr/actualites/en/articles/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.html">
+</head>
+<body class="a-page">
+<nav class="a-nav sn sn-actu">
+  <div class="nav-left"><a class="nav-logo sn-logo" href="../../../index.html">ECG Prépa</a></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../../index.html">Accueil</a><span class="sep">/</span>
+    <a href="../../actualites.html">Actualité</a><span class="sep">/</span>
+    <a href="../index-en.html">Anglais</a><span class="sep">/</span>
+    <a href="../royaume-uni.html">Royaume-Uni</a><span class="sep">/</span>
+    <span class="current">Burnham et l'IA</span>
+  </div>
+  <div class="nav-right"><div class="a-langues" role="group" aria-label="Langue de l'article">
+    <button id="ap-btn-fr" class="ap-lang-btn active" type="button" onclick="setLang('fr')" aria-pressed="true" aria-label="Français" title="Lire en français">FR</button>
+    <button id="ap-btn-en" class="ap-lang-btn" type="button" onclick="setLang('en')" aria-pressed="false" aria-label="English" title="Read in English">EN</button>
+  </div></div>
+</nav>
+<div class="a-filet"></div>
+<main class="a-main">
+<div class="ap-fr-section">
+<section class="a-hero">
+<div class="a-hero-texte">
+<div class="a-tags"><span class="a-tag t0">Royaume-Uni</span><span class="a-tag t1">Numérique</span><span class="a-tag t2">Intelligence artificielle</span><span class="a-tag t3">Cybersécurité</span></div>
+<h1 class="ap-title a-titre">Cyberattaque contre les prestations sociales : Burnham met en garde contre un « point de bascule » de l'IA</h1>
+<p class="a-sous-titre" lang="en">Burnham Warns of an AI “Tipping Point” After a Cyber Attack on the UK Benefits System</p>
+<p class="a-meta">Décembre 2026 · Royaume-Uni · 6 min de lecture</p>
+</div>
+<figure class="a-hero-fig"><img class="a-hero-img" src="../images/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp" alt="Andy Burnham en gros plan, de trois quarts, lunettes à monture d'écaille et costume sombre, devant un fond noir piqueté de projecteurs flous"><figcaption class="a-hero-credit">Photo : mezha.net</figcaption></figure>
+</section>
+<section class="a-carte a-essentiel"><p class="a-lab rouge">L'essentiel en 30 secondes</p><ol>
+<li><span class="a-rond">1</span><p>Le 30 novembre 2026, devant la commission de liaison des Communes, le Premier ministre <strong>Andy Burnham</strong> dit que la cyberattaque contre le ministère du Travail et des Pensions (<strong>DWP</strong>) a <strong>probablement</strong> été menée avec des outils d'IA, et que l'IA approche d'un <strong>« point de bascule »</strong>.</p></li>
+<li><span class="a-rond">2</span><p>Il propose <strong>quatre principes</strong> pour des garde-fous mondiaux (contrôle humain, transparence, accès des experts, bénéfices) et veut les porter lors de la <strong>présidence britannique du G20</strong> en 2027, avec un sommet à Manchester.</p></li>
+<li><span class="a-rond">3</span><p>La cheffe des conservateurs <strong>Kemi Badenoch</strong> répond que le piratage « a été fait par des humains ». Les paiements continuent, mais les services en ligne du DWP restent <strong>fermés</strong>, sans date de retour.</p></li>
+</ol></section>
+<article class="a-carte a-article">
+<section class="a-chiffres" aria-label="Chiffres clés">
+<div><div class="a-chiffre">2,5 M</div><div class="a-chiffre-txt">Paiements versés chaque jour par le DWP</div></div>
+<div><div class="a-chiffre">600</div><div class="a-chiffre-txt">Agents supplémentaires aux lignes téléphoniques</div></div>
+<div><div class="a-chiffre rouge">> 6 mois</div><div class="a-chiffre-txt">Les attaques assistées par l'IA signalées en novembre dépassent celles des six mois précédents réunis</div></div>
+<div><div class="a-chiffre">4</div><div class="a-chiffre-txt">Principes proposés par Burnham pour des garde-fous mondiaux</div></div>
+</section>
+<p class="ap-intro a-chapo">Le lundi 30 novembre 2026, pour sa première audition devant la commission de liaison de la Chambre des communes, le Premier ministre britannique Andy Burnham a déclaré que la cyberattaque qui prive d'accès en ligne les allocataires du ministère du Travail et des Pensions (DWP) depuis le 27 novembre avait vraisemblablement été menée avec des outils d'intelligence artificielle. Il a ensuite averti que l'IA approche d'un « point de bascule » où elle pourrait causer des « dommages importants », et proposé quatre principes pour des garde-fous mondiaux, dont le contrôle humain. Les paiements continuent, mais les services en ligne restent coupés, et la cheffe des conservateurs, Kemi Badenoch, rappelle que le piratage a été commis « par des humains ».</p>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">01</span>Un ministère à l'arrêt, des paiements maintenus</h2>
+<p class="a-p">Dans la nuit du jeudi 26 au vendredi 27 novembre, le ministre du Travail et des Pensions, Pat McFadden, est alerté d'un incident. Le DWP, le ministère le plus dépensier du Royaume-Uni, met hors ligne ses portails de pensions et de prestations pour protéger le public et ses données. Le samedi 28, McFadden confirme qu'il s'agit d'une attaque et non d'une panne : une « tentative non autorisée d'accéder aux systèmes du DWP ». « Nous ne remettrons pas les services en ligne tant que nous ne serons pas sûrs que c'est sans risque », ajoute-t-il.</p>
+<p class="a-p">Le ministère verse environ 2,5 millions de paiements par jour. Ils continuent, assure-t-il, car ils avaient été validés plusieurs jours à l'avance ; un éventuel retard le vendredi ne serait pas lié à l'attaque. Aucune donnée personnelle ne semble compromise. Dimanche, le DWP annonce que ses systèmes internes sont rétablis mais que l'accès extérieur reste suspendu, sans calendrier, et déploie 600 agents de plus aux lignes téléphoniques dès lundi.</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">Au DWP : ce qui tourne, ce qui reste coupé</p><div class="a-duo">
+<div class="a-camp"><span class="a-qui">Fonctionne encore</span><b>Les paiements et le téléphone</b><ul><li>Environ 2,5 millions de paiements par jour, validés plusieurs jours à l'avance</li><li>600 agents de plus aux lignes téléphoniques depuis lundi</li><li>Systèmes internes rétablis dès dimanche</li></ul><p class="a-dit">Aucune donnée personnelle ne semble compromise.</p></div>
+<div class="a-camp b"><span class="a-qui">Toujours coupé</span><b>Les services en ligne</b><ul><li>Portails publics des prestations et des pensions</li><li>Aucune date de retour annoncée</li><li>Pas de sanction pour ceux qui ne peuvent pas actualiser leur dossier en ligne</li></ul><p class="a-dit">Retour « quand ce sera sûr », selon le ministre.</p></div>
+</div><figcaption class="a-src">Sources : BBC (via Yahoo News), 29 novembre 2026 ; PA Media, 30 novembre 2026. Plusieurs services restaient fermés au 30 novembre, d'après les dernières informations consultées.</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">02</span>« Probablement menée avec des outils d'IA »</h2>
+<p class="a-p">Le lundi 30 novembre, lors de sa première audition devant la commission de liaison, qui réunit les présidents des commissions parlementaires, Burnham a dit aux députés que l'attaque avait vraisemblablement été menée avec des outils d'intelligence artificielle. Aucune des sources consultées ne rapporte qu'il ait désigné des auteurs. La ministre de l'Éducation, Lucy Powell, avait de son côté refusé de spéculer sur une éventuelle responsabilité de la Russie.</p>
+<p class="a-p">Le Premier ministre a ensuite élargi le propos : l'IA approche d'un « point de bascule » où elle pourrait causer des « dommages importants ». Il dit avoir été informé que « des décisions décisives devront être prises » dans les mois à venir.</p>
+</div>
+<figure class="a-citation"><blockquote lang="en">"We are drawing that line in the sand today and saying very clearly that humans have to remain in control of this technology."</blockquote><figcaption><b>Andy Burnham</b>, Premier ministre, devant la commission de liaison des Communes, 30 novembre 2026<span class="a-trad">« Nous traçons aujourd'hui une ligne dans le sable et nous disons très clairement que les humains doivent rester maîtres de cette technologie. »</span></figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">03</span>Les signaux que Burnham met en avant</h2>
+<p class="a-p">Pour étayer son alerte, Burnham cite un chiffre : le Centre national de cybersécurité (NCSC) a reçu, en novembre seulement, plus de signalements d'attaques assistées par l'IA que durant les six mois précédents réunis. Il lit aussi un passage d'une lettre d'experts de l'AI Security Institute (AISI), l'organisme public qui évalue les menaces liées à l'IA : « Nous pensons, tout en restant très incertains, que sur la trajectoire actuelle les capacités de l'IA pourraient progresser plus vite que notre capacité à les superviser et à les contrôler, avec des conséquences potentiellement graves. »</p>
+<p class="a-p">Selon ces avis, la perspective d'outils d'IA qui se développeraient sans intervention humaine s'est « beaucoup rapprochée » ces derniers mois. L'attaque du DWP suit d'autres incidents : des fournisseurs de viande ont vu leurs réfrigérateurs chauffer la nuit après le piratage d'un logiciel utilisé par des supermarchés européens, et les enseignes Next et Asos ont signalé des accès non autorisés à des données.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">04</span>Quatre principes pour des garde-fous mondiaux</h2>
+<p class="a-p">Burnham résume sa démarche en quatre principes : le contrôle humain de l'IA, la transparence des entreprises technologiques, l'accès des experts pour surveiller les risques, et la maximisation des bénéfices. Ils doivent, dit-il, « être le début de la conversation sur des garde-fous mondiaux ». Le Royaume-Uni prenant la présidence du G20 l'an prochain, il veut engager le travail dès maintenant, en visant un accord qui pourrait être ratifié lors du sommet des dirigeants à Manchester.</p>
+<p class="a-p">Il se garde du ton catastrophiste : « L'IA peut être une force majeure pour le bien, elle peut vraiment changer tant de choses pour le mieux si les garde-fous sont là. »</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">Les quatre principes de Burnham, entre appuis et obstacles</p><div class="a-comp" role="table">
+<div class="h">Principe</div><div class="h">Ce que dit Burnham</div><div class="h fin">Appuis et obstacles</div>
+<div class="r">Contrôle humain</div><div data-l="Ce que dit Burnham">« Les humains doivent rester maîtres de cette technologie »</div><div class="fin" data-l="Appuis et obstacles">Appui : Amodei veut garder des « humains dans la boucle ». Obstacle : Badenoch, le piratage « a été fait par des humains ».</div>
+<div class="r">Transparence des entreprises</div><div data-l="Ce que dit Burnham">Des laboratoires jugent eux-mêmes qu'une intervention est nécessaire</div><div class="fin" data-l="Appuis et obstacles">Obstacle : Trump parle de « canular » ; pour lui, le seul garde-fou est un président « fort et intelligent ».</div>
+<div class="r">Accès des experts</div><div data-l="Ce que dit Burnham">Que des experts puissent surveiller les risques</div><div class="fin" data-l="Appuis et obstacles">Appui : Amodei propose un accès permanent d'évaluateurs indépendants. Obstacle : la Maison-Blanche aurait demandé de ne pas partager les modèles avec l'AISI avant ses tests.</div>
+<div class="r">Bénéfices maximisés</div><div data-l="Ce que dit Burnham">« Une force majeure pour le bien si les garde-fous sont là »</div><div class="fin" data-l="Appuis et obstacles">Principe général : aucune mesure précise dans les comptes rendus consultés.</div>
+</div><figcaption class="a-src">Sources : PA Media et Finwire (Investing.com), 30 novembre 2026 ; AP, 16 septembre 2026.</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">05</span>Les laboratoires, entre alerte et rivalité</h2>
+<p class="a-p">Burnham dit avoir parlé à des « acteurs de premier plan des laboratoires », dont Anthropic. Certains jugent qu'une intervention est nécessaire : « même eux s'inquiètent de voir les choses s'accélérer sans garde-fous, pour reprendre l'expression du président Trump ». En septembre, le patron d'Anthropic, Dario Amodei, avait publié un long essai pour un ralentissement coordonné des IA avancées. Il proposait notamment que les laboratoires de pointe donnent à des évaluateurs indépendants un accès permanent, « comme celui d'un employé » ; Sam Altman, d'OpenAI, a jugé l'idée « excellente » et promis de la suivre, selon l'AP.</p>
+<p class="a-p">Le secteur reste pourtant divisé. Plusieurs départs très médiatisés de salariés d'Anthropic et d'OpenAI, motivés par des inquiétudes sur la sécurité, ont accru la pression sur les entreprises, note PA Media. Et la course à des modèles plus puissants, nourrie par la rivalité avec la Chine, complique tout ralentissement, rappelle l'AP.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">06</span>Washington, le grand absent</h2>
+<p class="a-p">Le contraste est net avec la Maison-Blanche. Donald Trump a qualifié de « canular » les craintes sur la sécurité de l'IA et affirmé que le seul « garde-fou » nécessaire était un président « fort et intelligent ». Cette position pèse sur le troisième principe de Burnham, l'accès des experts : en septembre, la Maison-Blanche aurait demandé à des laboratoires américains de ne pas partager leurs modèles avancés avec l'AISI avant la fin de ses propres tests, rapporte PA Media.</p>
+<p class="a-p">En octobre, le ministre britannique de l'IA, Kanishka Narayan, assurait que son gouvernement avait travaillé avec les États-Unis pour « conserver l'accès de l'AISI britannique aux modèles les plus puissants avant leur publication ». L'institut, lancé en novembre 2023 par Rishi Sunak, dépend donc en partie de l'accès que lui accordent des laboratoires américains.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">07</span>Westminster : l'humain, menace et garde-fou</h2>
+<p class="a-p">L'opposition conteste la lecture de Burnham. Kemi Badenoch, qui a une formation d'ingénieure, répond que le piratage du DWP « a été fait par des humains » : « Nous sommes plus menacés par des acteurs malveillants humains, qui travaillent avec des États hostiles ou sont aidés par eux, que par une IA qui déciderait de nous détruire. » Elle juge que le Premier ministre « dormait au volant » sur l'IA et qu'il a « mis du temps à se réveiller », tout en refusant le pessimisme : « les êtres humains ont la capacité de résoudre ces problèmes ».</p>
+<p class="a-p">La porte-parole conservatrice du Travail et des Pensions, Helen Whately, estime que le gouvernement travailliste « doit faire davantage » pour protéger les systèmes. Le NCSC et le centre de coordination cyber du gouvernement poursuivent l'enquête.</p>
+</div>
+<section class="a-sec a-chrono-bloc"><h2 class="ap-sub a-h2">Chronologie</h2><p class="a-chrono-sous">Du plus récent au plus ancien</p><div class="a-defile"><ol class="a-chrono">
+<li class="recent"><span class="a-date">30 novembre 2026</span><p>Burnham déclare à la commission de liaison que l'attaque a probablement été menée avec l'IA.</p></li>
+<li><span class="a-date">29 novembre 2026</span><p>Le DWP indique que l'accès extérieur reste suspendu et annonce 600 agents de plus au téléphone.</p></li>
+<li><span class="a-date">28 novembre 2026</span><p>McFadden confirme une « tentative non autorisée » d'accès aux systèmes du DWP.</p></li>
+<li><span class="a-date">27 novembre 2026</span><p>Les portails du DWP sont hors ligne ; McFadden avait été alerté dans la nuit.</p></li>
+<li><span class="a-date">Début novembre 2026</span><p>Réfrigérateurs de fournisseurs de viande piratés ; Next et Asos signalent des accès à des données.</p></li>
+<li><span class="a-date">Septembre 2026</span><p>Amodei publie un essai pour un ralentissement coordonné des IA avancées.</p></li>
+</ol></div></section>
+<aside class="a-analyse"><p class="a-analyse-lab">L'analyse</p><h2 class="a-analyse-t">Ce que l'attaque prouve, et ce qu'elle ne prouve pas</h2><div class="a-analyse-corps"><p class="a-p">En rattachant l'attaque du DWP à l'IA, Burnham fait passer un débat abstrait dans la vie quotidienne : ce qui est menacé, ce sont les prestations de millions de personnes. Mais il parle d'une attaque « probablement » menée avec des outils d'IA, une appréciation du Premier ministre, sans rapport d'enquête public à l'appui. La réplique de Badenoch touche donc un point réel : l'IA semble surtout démultiplier des attaquants humains, plus qu'elle ne les remplace.</p><p class="a-p">Les garde-fous doivent alors viser deux cibles : les systèmes d'IA eux-mêmes, par le contrôle humain et l'accès des experts, et la solidité des États qui en subissent les usages malveillants. Le premier chantier passe par une négociation mondiale, que Washington freine ; le second dépend de Londres seule. Le calendrier du G20 donne un horizon, mais les semaines à venir diront si le gouvernement sait garantir des services publics qui tiennent d'ici là.</p></div>
+<section class="a-copie" aria-label="Dans une copie"><p class="a-copie-t">Dans une copie</p>
+<div class="a-accroche"><h3>Accroche</h3><p>Le 30 novembre 2026, le Premier ministre britannique affirme qu'une cyberattaque contre le système de prestations sociales a probablement été menée avec des outils d'IA, et que l'IA est à un « point de bascule ». Peut-on réguler une technologie plus vite qu'elle ne progresse ?</p></div>
+<div class="a-copie-grille">
+<div><h3>Idée-force</h3><p>L'IA déplace le risque numérique du spectaculaire au quotidien : ce qui est menacé, c'est la continuité des services publics, et la réponse est double, des règles mondiales et des États plus résilients.</p></div>
+<div><h3>Sujets où la placer</h3><ul><li>La technologie échappe-t-elle au contrôle politique ?</li><li>Les États peuvent-ils encore protéger leurs citoyens à l'ère numérique ?</li><li>Faut-il une gouvernance mondiale de l'innovation ?</li></ul></div>
+<div class="a-piege"><h3>Piège à éviter</h3><p>Écrire que l'attaque a été « prouvée » menée par une IA, ou que le Royaume-Uni a adopté un traité : Burnham parle d'une attaque « probablement » menée avec des outils d'IA, sans désigner d'auteur, et ses quatre principes ne sont que le début d'une conversation prévue pour 2027.</p></div>
+</div></section></aside>
+</article>
+<section class="a-carte a-plus"><h2 class="a-plus-t">Pour aller plus loin</h2>
+<a class="a-cours" href="../../../deuxieme_annee/langues/anglais/royaume-uni/civi-uk-6.html"><img src="../../../deuxieme_annee/langues/anglais/royaume-uni/images/welfare-attlee-1945.webp" alt="" loading="lazy"><div><span class="a-kicker">Réviser le cours · Civilisation britannique · 2e année</span><b>Chapitre 6 · Le Welfare State</b><p>Des « cinq géants » de Beveridge à l'Universal Credit : l'État social britannique entre héritage universaliste et logique d'activation.</p><span class="a-cours-btn">Ouvrir le chapitre <span aria-hidden="true">→</span></span></div></a>
+<h3 class="a-plus-h">Lire aussi</h3><ul class="a-lire">
+<li><a href="trump-minimise-risques-ia-2026.html"><img src="../images/trump-minimise-risques-ia-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">États-Unis · Septembre 2026</span><b>Trump minimise les risques de l'intelligence artificielle, en pleine vague d'alertes venues de la Silicon Valley</b></span></a></li>
+<li><a href="trump-ai-summit-white-house-2026.html"><img src="../images/trump-ai-summit-white-house-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">États-Unis · Septembre 2026</span><b>Trump réunit les patrons de l'IA à la Maison-Blanche, qui signent un accord d'autorégulation</b></span></a></li>
+<li><a href="../../de/articles/allemagne-bsi-lagebericht-cyberbedrohung-ki-2026.html"><img src="../../de/images/allemagne-bsi-lagebericht-cyberbedrohung-ki-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">Allemagne · Novembre 2026</span><b>Cybersécurité : le BSI juge la situation « tendue à critique », l'IA accélère les attaques</b></span></a></li>
+<li><a href="uk-burnham-russie-brexit-ingerence-2026.html"><img src="../images/uk-burnham-russie-brexit-ingerence-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">Royaume-Uni · Octobre 2026</span><b>Andy Burnham affirme que la Russie a interféré dans le Brexit et met en garde Berlin et Paris</b></span></a></li>
+</ul><h3 class="a-plus-h">Sources</h3><ol class="a-sources">
+<li><span><b>PA Media (Yahoo News)</b><a href="https://www.yahoo.com/news/politics/articles/burnham-warns-ai-reaching-tipping-175520581.html" target="_blank" rel="noopener">« Burnham warns AI reaching a 'tipping point' as he calls for new safeguards »</a>, 30 novembre 2026.</span></li>
+<li><span><b>Finwire (Investing.com)</b><a href="https://finwire.io/news/economy-news/uk-pm-burnham-warns-ai-is-at-a-tipping-point-calls-for-global-rules" target="_blank" rel="noopener">« UK PM Burnham warns AI is at a 'tipping point,' calls for global rules »</a>, 30 novembre 2026.</span></li>
+<li><span><b>BBC (Yahoo News)</b><a href="https://www.yahoo.com/news/world/articles/dwp-confirms-cyber-attack-pensions-162549293.html" target="_blank" rel="noopener">« DWP confirms cyber attack forced it to take pension and benefits systems offline »</a>, 29 novembre 2026.</span></li>
+<li><span><b>BBC (Yahoo News Canada)</b><a href="https://ca.news.yahoo.com/dwp-deploys-extra-staff-services-192041637.html" target="_blank" rel="noopener">« DWP deploys 600 extra staff with services still offline after cyber attack »</a>, 29 novembre 2026.</span></li>
+<li><span><b>Associated Press (KSAT)</b><a href="https://www.ksat.com/news/politics/2026/09/16/ai-rivals-found-rare-agreement-on-safety-putting-it-into-practice-is-harder/" target="_blank" rel="noopener">« AI rivals found rare agreement on safety. Putting it into practice is harder »</a>, 16 septembre 2026.</span></li>
+</ol></section>
+<div class="a-fin"><a href="../tous-en.html">← Tous les articles</a><button class="a-partager" type="button" onclick="partager(this)">Partager l'article</button><a href="../royaume-uni.html">Royaume-Uni →</a></div>
+</div><!-- /ap-fr-section -->
+<div class="ap-en-section">
+<section class="a-hero">
+<div class="a-hero-texte">
+<div class="a-tags"><span class="a-tag t0">United Kingdom</span><span class="a-tag t1">Digital</span><span class="a-tag t2">Artificial intelligence</span><span class="a-tag t3">Cybersecurity</span></div>
+<h1 class="ap-title a-titre">Burnham Warns of an AI “Tipping Point” After a Cyber Attack on the UK Benefits System</h1>
+<p class="a-sous-titre" lang="fr">Cyberattaque contre les prestations sociales : Burnham met en garde contre un « point de bascule » de l'IA</p>
+<p class="a-meta">December 2026 · United Kingdom · 6 min read</p>
+</div>
+<figure class="a-hero-fig"><img class="a-hero-img" src="../images/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp" alt="Close-up of Andy Burnham in three-quarter profile, wearing tortoiseshell glasses and a dark suit, against a black background dotted with blurred spotlights"><figcaption class="a-hero-credit">Photo: mezha.net</figcaption></figure>
+</section>
+<section class="a-carte a-essentiel"><p class="a-lab rouge">The essentials in 30 seconds</p><ol>
+<li><span class="a-rond">1</span><p>On 30 November 2026, before the House of Commons Liaison Committee, Prime Minister <strong>Andy Burnham</strong> said the cyber attack on the Department for Work and Pensions (<strong>DWP</strong>) was <strong>likely</strong> carried out with AI tools, and that AI is nearing a <strong>“tipping point”</strong>.</p></li>
+<li><span class="a-rond">2</span><p>He proposes <strong>four principles</strong> for global guardrails (human control, transparency, expert access, benefits) and wants to carry them through the <strong>UK's G20 presidency</strong> in 2027, with a summit in Manchester.</p></li>
+<li><span class="a-rond">3</span><p>Conservative leader <strong>Kemi Badenoch</strong> replies that the hack “was done by humans”. Payments continue, but the DWP's online services remain <strong>closed</strong>, with no return date.</p></li>
+</ol></section>
+<article class="a-carte a-article">
+<section class="a-chiffres" aria-label="Key figures">
+<div><div class="a-chiffre">2.5m</div><div class="a-chiffre-txt">Payments made by the DWP every day</div></div>
+<div><div class="a-chiffre">600</div><div class="a-chiffre-txt">Extra staff on the phone lines</div></div>
+<div><div class="a-chiffre rouge">> 6 months</div><div class="a-chiffre-txt">AI-assisted attacks reported in November exceed those of the previous six months combined</div></div>
+<div><div class="a-chiffre">4</div><div class="a-chiffre-txt">Principles proposed by Burnham for global guardrails</div></div>
+</section>
+<p class="ap-intro a-chapo">On Monday 30 November 2026, in his first appearance before the House of Commons Liaison Committee, British Prime Minister Andy Burnham said that the cyber attack that has cut claimants at the Department for Work and Pensions (DWP) off from online services since 27 November had probably been carried out with artificial intelligence tools. He then warned that AI is nearing a “tipping point” where it could cause “significant harm”, and put forward four principles for global guardrails, including human control. Payments continue, but online services remain down, and Conservative leader Kemi Badenoch points out that the hack was carried out “by humans”.</p>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">01</span>A Department Offline, Payments Maintained</h2>
+<p class="a-p">In the night from Thursday 26 to Friday 27 November, Work and Pensions Secretary Pat McFadden was alerted to an incident. The DWP, the UK's biggest-spending department, took its pension and benefit portals offline to protect the public and their data. On Saturday 28, McFadden confirmed it was an attack, not a fault: an “unauthorised attempt to gain access to DWP systems”. “We will not put services back online until we have made sure that it's safe to do so,” he added.</p>
+<p class="a-p">The department makes around 2.5 million payments a day. They continue, he said, because they were cleared several days in advance; any delay on Friday is not thought to be linked to the attack. No personal data appears to have been compromised. On Sunday the DWP said internal systems had been restored but external access remained suspended, with no timeline, and that it would deploy 600 extra staff on its phone lines from Monday.</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">At the DWP: What Still Runs, What Remains Down</p><div class="a-duo">
+<div class="a-camp"><span class="a-qui">Still working</span><b>Payments and phone lines</b><ul><li>About 2.5 million payments a day, cleared several days in advance</li><li>600 extra staff on the phone lines since Monday</li><li>Internal systems restored by Sunday</li></ul><p class="a-dit">No personal data appears to have been compromised.</p></div>
+<div class="a-camp b"><span class="a-qui">Still offline</span><b>Online services</b><ul><li>Public benefit and pension portals</li><li>No return date announced</li><li>No sanctions for claimants who cannot update their details online</li></ul><p class="a-dit">Back “when it is safe”, according to the Secretary.</p></div>
+</div><figcaption class="a-src">Sources: BBC (via Yahoo News), 29 November 2026; PA Media, 30 November 2026. Several services were still closed on 30 November, according to the latest information consulted.</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">02</span>“Likely Carried Out Using AI Tools”</h2>
+<p class="a-p">On Monday 30 November, at his first appearance before the Liaison Committee, which brings together the chairs of parliamentary committees, Burnham told MPs the attack had probably been carried out using artificial intelligence tools. None of the sources consulted reports that he named any culprits. Education Secretary Lucy Powell had herself declined to speculate on whether Russia might be responsible.</p>
+<p class="a-p">The Prime Minister then widened his remarks: AI is nearing a “tipping point” where it could cause “significant harm”. He said he had been advised that “decisive decisions will need to be taken” in the coming months.</p>
+</div>
+<figure class="a-citation"><blockquote lang="en">"We are drawing that line in the sand today and saying very clearly that humans have to remain in control of this technology."</blockquote><figcaption><b>Andy Burnham</b>, Prime Minister, before the House of Commons Liaison Committee, 30 November 2026</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">03</span>The Warning Signs Burnham Points To</h2>
+<p class="a-p">To back up his warning, Burnham cited one figure: the National Cyber Security Centre (NCSC) received more reports of AI-assisted cyber attacks in November alone than in the previous six months combined. He also read from a letter by experts at the AI Security Institute (AISI), the public body that evaluates AI threats: “We believe, though remain highly uncertain, that on the current course AI capabilities could advance faster than the ability to oversee and control them with potentially significant consequences for harm.”</p>
+<p class="a-p">According to that advice, the prospect of AI tools developing without human involvement has “come a lot closer in recent months”. The DWP attack follows other incidents: meat suppliers saw their fridges heat up overnight after a hack on software used by supermarkets across Europe, and retailers Next and Asos reported unauthorised access to data.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">04</span>Four Principles for Global Guardrails</h2>
+<p class="a-p">Burnham sums up his approach in four principles: human control of AI, transparency from tech companies, expert access to monitor the risks, and maximising the benefits. They should, he said, “be the start of the conversation about global guardrails”. With the UK taking over the G20 presidency next year, he wants to start work now towards an agreement that could be ratified at the leaders' summit in Manchester.</p>
+<p class="a-p">He steers clear of doom: “AI can be a major force for good, it truly can change so many things for the better if the guardrails are there.”</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">Burnham's Four Principles, Between Allies and Obstacles</p><div class="a-comp" role="table">
+<div class="h">Principle</div><div class="h">What Burnham says</div><div class="h fin">Allies and obstacles</div>
+<div class="r">Human control</div><div data-l="What Burnham says">“Humans have to remain in control of this technology”</div><div class="fin" data-l="Allies and obstacles">Ally: Amodei wants to keep “humans in the loop”. Obstacle: Badenoch, the hack “was done by humans”.</div>
+<div class="r">Company transparency</div><div data-l="What Burnham says">Labs themselves think intervention is needed</div><div class="fin" data-l="Allies and obstacles">Obstacle: Trump calls it a “hoax”; for him the only guardrail is a “strong and smart” president.</div>
+<div class="r">Expert access</div><div data-l="What Burnham says">Experts able to monitor the risks</div><div class="fin" data-l="Allies and obstacles">Ally: Amodei proposes ongoing access for independent evaluators. Obstacle: the White House reportedly asked labs not to share models with the AISI before its own tests.</div>
+<div class="r">Maximising benefits</div><div data-l="What Burnham says">“A major force for good if the guardrails are there”</div><div class="fin" data-l="Allies and obstacles">General principle: no specific measure in the reports consulted.</div>
+</div><figcaption class="a-src">Sources: PA Media and Finwire (Investing.com), 30 November 2026; AP, 16 September 2026.</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">05</span>The Labs, Between Alarm and Rivalry</h2>
+<p class="a-p">Burnham said he has spoken to “leading players in the labs”, including Anthropic. Some believe intervention is needed: “even they are becoming worried that things are accelerating and there isn't the guardrails – to use President Trump's phrase”. In September, Anthropic chief Dario Amodei published a long essay calling for a coordinated slowdown of advanced AI. Among other things, he proposed that frontier labs give independent evaluators ongoing, “employee-like” access; OpenAI's Sam Altman called the idea “great” and said his company would follow suit, according to the AP.</p>
+<p class="a-p">The industry remains divided, however. A string of high-profile resignations from Anthropic and OpenAI staff over safety concerns has added to the pressure on companies, PA Media notes. And the race to build ever more powerful models, fuelled by rivalry with China, complicates any slowdown, the AP points out.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">06</span>Washington, the Big Absentee</h2>
+<p class="a-p">The contrast with the White House is stark. Donald Trump has called fears about AI safety a “hoax” and said the only “guardrails” needed were a “strong and smart” president. That position weighs on Burnham's third principle, expert access: in September, the White House reportedly asked some leading US labs not to share their advanced models with the AISI until its own tests were completed, PA Media reports.</p>
+<p class="a-p">In October, UK AI minister Kanishka Narayan said the government had worked with the US “to retain access for Britain's AISI to the most powerful AI models before they are released”. The institute, launched in November 2023 by Rishi Sunak, therefore depends in part on the access US labs give it.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">07</span>Westminster: Humans as Threat and Safeguard</h2>
+<p class="a-p">The opposition disputes Burnham's reading. Kemi Badenoch, who has a background in engineering, replies that the DWP hack “was done by humans”: “We are still more at risk from bad actors who are human working with or enabled by hostile states, we are more at risk of that than AI itself deciding to destroy us.” She says the Prime Minister has been “asleep at the wheel” on AI and that it has “taken a while for him to wake up”, while rejecting pessimism: “human beings do have the capacity to solve these problems”.</p>
+<p class="a-p">Conservative shadow work and pensions secretary Helen Whately says the Labour government “must do more” to protect systems. The NCSC and the Government Cyber Coordination Centre are continuing the investigation.</p>
+</div>
+<section class="a-sec a-chrono-bloc"><h2 class="ap-sub a-h2">Timeline</h2><p class="a-chrono-sous">Most recent first</p><div class="a-defile"><ol class="a-chrono">
+<li class="recent"><span class="a-date">30 November 2026</span><p>Burnham tells the Liaison Committee the attack was probably carried out with AI.</p></li>
+<li><span class="a-date">29 November 2026</span><p>The DWP says external access remains suspended and announces 600 extra phone staff.</p></li>
+<li><span class="a-date">28 November 2026</span><p>McFadden confirms an “unauthorised attempt” to access DWP systems.</p></li>
+<li><span class="a-date">27 November 2026</span><p>DWP portals are offline; McFadden had been alerted overnight.</p></li>
+<li><span class="a-date">Early November 2026</span><p>Meat suppliers' fridges hacked; Next and Asos report access to data.</p></li>
+<li><span class="a-date">September 2026</span><p>Amodei publishes an essay calling for a coordinated slowdown of advanced AI.</p></li>
+</ol></div></section>
+<aside class="a-analyse"><p class="a-analyse-lab">Analysis</p><h2 class="a-analyse-t">What the Attack Shows, and What It Doesn't</h2><div class="a-analyse-corps"><p class="a-p">By tying the DWP attack to AI, Burnham brings an abstract debate into daily life: what is at stake is the benefits of millions of people. But he speaks of an attack “probably” carried out with AI tools, an assessment by the Prime Minister with no public investigation report behind it. Badenoch's reply therefore touches a real point: AI appears above all to multiply human attackers rather than replace them.</p><p class="a-p">Guardrails must then aim at two targets: the AI systems themselves, through human control and expert access, and the resilience of the states that suffer their malicious uses. The first requires a global negotiation, which Washington is holding back; the second depends on London alone. The G20 calendar gives a horizon, but the coming weeks will show whether the government can keep public services standing until then.</p></div>
+<section class="a-copie" aria-label="In an essay"><p class="a-copie-t">In an essay</p>
+<div class="a-accroche"><h3>Opening hook</h3><p>On 30 November 2026, the British Prime Minister says a cyber attack on the benefits system was probably carried out with AI tools, and that AI is at a “tipping point”. Can a technology be regulated faster than it advances?</p></div>
+<div class="a-copie-grille">
+<div><h3>Key idea</h3><p>AI moves digital risk from the spectacular to the everyday: what is threatened is the continuity of public services, and the response is twofold, global rules and more resilient states.</p></div>
+<div><h3>Where to use it</h3><ul><li>Is technology slipping out of political control?</li><li>Can states still protect their citizens in the digital age?</li><li>Do we need global governance of innovation?</li></ul></div>
+<div class="a-piege"><h3>Pitfall to avoid</h3><p>Writing that the attack was “proven” to be carried out by an AI, or that the United Kingdom has adopted a treaty: Burnham speaks of an attack “probably” carried out with AI tools, without naming a culprit, and his four principles are only the start of a conversation planned for 2027.</p></div>
+</div></section></aside>
+</article>
+<section class="a-carte a-plus"><h2 class="a-plus-t">Going further</h2>
+<a class="a-cours" href="../../../deuxieme_annee/langues/anglais/royaume-uni/civi-uk-6.html"><img src="../../../deuxieme_annee/langues/anglais/royaume-uni/images/welfare-attlee-1945.webp" alt="" loading="lazy"><div><span class="a-kicker">Revise the course · British civilisation · Year 2</span><b>Chapter 6 · The Welfare State</b><p>From Beveridge's “five giants” to Universal Credit: Britain's welfare state between its universalist legacy and activation policy.</p><span class="a-cours-btn">Open the chapter <span aria-hidden="true">→</span></span></div></a>
+<h3 class="a-plus-h">Read also</h3><ul class="a-lire">
+<li><a href="trump-minimise-risques-ia-2026.html"><img src="../images/trump-minimise-risques-ia-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">United States · September 2026</span><b>Trump Downplays AI Risks Amid a Wave of Warnings From Silicon Valley's Own Ranks</b></span></a></li>
+<li><a href="trump-ai-summit-white-house-2026.html"><img src="../images/trump-ai-summit-white-house-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">United States · September 2026</span><b>AI: Trump Hosts a White House Summit With the Industry's Leaders</b></span></a></li>
+<li><a href="../../de/articles/allemagne-bsi-lagebericht-cyberbedrohung-ki-2026.html"><img src="../../de/images/allemagne-bsi-lagebericht-cyberbedrohung-ki-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">Germany · November 2026</span><b>Cybersecurity: Germany's BSI Rates the Situation “Tense to Critical” as AI Speeds Up Attacks</b></span></a></li>
+<li><a href="uk-burnham-russie-brexit-ingerence-2026.html"><img src="../images/uk-burnham-russie-brexit-ingerence-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">United Kingdom · October 2026</span><b>Andy Burnham Says Russia Interfered in the Brexit Referendum and Warns Germany and France</b></span></a></li>
+</ul><h3 class="a-plus-h">Sources</h3><ol class="a-sources">
+<li><span><b>PA Media (Yahoo News)</b><a href="https://www.yahoo.com/news/politics/articles/burnham-warns-ai-reaching-tipping-175520581.html" target="_blank" rel="noopener">“Burnham warns AI reaching a 'tipping point' as he calls for new safeguards”</a>, 30 November 2026.</span></li>
+<li><span><b>Finwire (Investing.com)</b><a href="https://finwire.io/news/economy-news/uk-pm-burnham-warns-ai-is-at-a-tipping-point-calls-for-global-rules" target="_blank" rel="noopener">“UK PM Burnham warns AI is at a 'tipping point,' calls for global rules”</a>, 30 November 2026.</span></li>
+<li><span><b>BBC (Yahoo News)</b><a href="https://www.yahoo.com/news/world/articles/dwp-confirms-cyber-attack-pensions-162549293.html" target="_blank" rel="noopener">“DWP confirms cyber attack forced it to take pension and benefits systems offline”</a>, 29 November 2026.</span></li>
+<li><span><b>BBC (Yahoo News Canada)</b><a href="https://ca.news.yahoo.com/dwp-deploys-extra-staff-services-192041637.html" target="_blank" rel="noopener">“DWP deploys 600 extra staff with services still offline after cyber attack”</a>, 29 November 2026.</span></li>
+<li><span><b>Associated Press (KSAT)</b><a href="https://www.ksat.com/news/politics/2026/09/16/ai-rivals-found-rare-agreement-on-safety-putting-it-into-practice-is-harder/" target="_blank" rel="noopener">“AI rivals found rare agreement on safety. Putting it into practice is harder”</a>, 16 September 2026.</span></li>
+</ol></section>
+<div class="a-fin"><a href="../tous-en.html">← All articles</a><button class="a-partager" type="button" onclick="partager(this)">Share the article</button><a href="../royaume-uni.html">United Kingdom →</a></div>
+</div><!-- /ap-en-section -->
+</main>
+<script>
+function setLang(lang) {
+  ['fr', 'en'].forEach(l => {
+    const b = document.getElementById('ap-btn-' + l);
+    b.classList.toggle('active', l === lang);
+    b.setAttribute('aria-pressed', l === lang);
+  });
+  const isEn = lang === 'en';
+  document.querySelectorAll('.ap-fr-section').forEach(el => el.style.display = isEn ? 'none' : 'block');
+  document.querySelectorAll('.ap-en-section').forEach(el => el.style.display = isEn ? 'block' : 'none');
+  document.documentElement.lang = isEn ? 'en' : 'fr';
+}
+setLang('fr');
+function partager(btn) {
+  const url = location.href.split('#')[0], titre = document.title.replace(/^ECG Prépa — /, '');
+  const fini = t => { const v = btn.textContent; btn.textContent = t; setTimeout(() => btn.textContent = v, 2000); };
+  if (navigator.share) { navigator.share({ title: titre, url }).catch(() => {}); return; }
+  navigator.clipboard.writeText(url).then(() => fini(document.documentElement.lang === 'en' ? 'Link copied' : 'Lien copié'), () => {});
+}
+</script>
+<script src="../../fiche-article.js"></script>
+</body>
+</html>
