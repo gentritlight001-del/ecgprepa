@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Automobile : Ford met fin à la production à Cologne mi-2028, 2 300 emplois supprimés",
+"url": "actualites/de/articles/allemagne-ford-cologne-fin-production-2028.html",
+"image": "actualites/de/images/allemagne-ford-cologne-fin-production-2028.webp",
+"date": "2026-12-02T15:42:12+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Philippines",
@@ -1992,15 +2001,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/pape-leon-xiv-france.html",
 "image": "actualites/fr/images/pape-leon-xiv-france.webp",
 "date": "2026-09-27T12:49:02+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Croissance : les instituts économiques allemands relèvent nettement leurs prévisions pour 2026 et 2027",
-"url": "actualites/de/articles/previsions-economiques-relevees.html",
-"image": "actualites/de/images/previsions-economiques-relevees.webp",
-"date": "2026-09-26T15:06:19+00:00"
 },
 {
 "t": "cours",
