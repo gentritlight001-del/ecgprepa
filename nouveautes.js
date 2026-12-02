@@ -3,6 +3,51 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "RDC",
+"titre": "RDC : Kinshasa suspend toutes ses exportations de cobalt dès le 30 novembre, sans date de reprise",
+"url": "actualites/monde/articles/rdc-cobalt-suspension-exportations-2026.html",
+"image": "actualites/monde/images/rdc-cobalt-suspension-exportations-2026.webp",
+"date": "2026-12-02T15:51:36+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Estonie",
+"titre": "Estonie : frontière fermée avec la Russie pour six mois, Moscou dénonce un « rideau de fer »",
+"url": "actualites/monde/articles/estonie-frontiere-fermee-russie-six-mois-2026.html",
+"image": "actualites/monde/images/estonie-frontiere-fermee-russie-six-mois-2026.webp",
+"date": "2026-12-02T15:50:35+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "El Salvador",
+"titre": "Salvador : s'ouvre le procès collectif de plus de 500 présumés membres du gang Barrio 18",
+"url": "actualites/es/articles/salvador-juicio-masivo-barrio-18-cecot-2026.html",
+"image": "actualites/es/images/salvador-juicio-masivo-barrio-18-cecot-2026.webp",
+"date": "2026-12-02T15:49:59+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Chine / Corée du Nord",
+"titre": "Chine – Corée du Nord : Kim Jong-un à Pékin en train blindé pour sa première visite d'État",
+"url": "actualites/monde/articles/chine-coree-nord-kim-jong-un-visite-etat-pekin-2026.html",
+"image": "actualites/monde/images/chine-coree-nord-kim-jong-un-visite-etat-pekin-2026.webp",
+"date": "2026-12-02T15:49:05+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Automobile : Ford met fin à la production à Cologne mi-2028, 2 300 emplois supprimés",
+"url": "actualites/de/articles/allemagne-ford-cologne-fin-production-2028.html",
+"image": "actualites/de/images/allemagne-ford-cologne-fin-production-2028.webp",
+"date": "2026-12-02T15:42:12+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Philippines",
 "titre": "CPI : ouverture du procès de Rodrigo Duterte, premier ancien chef d'État asiatique devant la Cour",
 "url": "actualites/monde/articles/cpi-ouverture-proces-duterte-ancien-chef-etat-asiatique-2026.html",
@@ -1236,33 +1281,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-01T09:11:31+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Italie",
-"titre": "Italie : grève générale contre la vie chère",
-"url": "actualites/monde/articles/italie-greve-generale-vie-chere-meloni-2026.html",
-"image": "actualites/monde/images/italie-greve-generale-vie-chere-meloni-2026.webp",
-"date": "2026-11-01T08:58:00+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Pologne",
-"titre": "Pologne : crise du Tribunal constitutionnel",
-"url": "actualites/monde/articles/pologne-tribunal-constitutionnel-crise-2026.html",
-"image": "actualites/monde/images/pologne-tribunal-constitutionnel-crise-2026.webp",
-"date": "2026-11-01T08:52:06+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Russie",
-"titre": "Russie : Novaya Gazeta annonce cesser ses activités le 9 novembre sous la pression des autorités",
-"url": "actualites/monde/articles/russie-novaya-gazeta-fermeture-2026.html",
-"image": "actualites/monde/images/russie-novaya-gazeta-fermeture-2026.webp",
-"date": "2026-11-01T08:44:00+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1351,15 +1369,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/espagne-milei-madrid-campagne-29n-2026.html",
 "image": "actualites/es/images/espagne-milei-madrid-campagne-29n-2026.webp",
 "date": "2026-10-22T13:53:42+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Cuba",
-"titre": "Cuba : un juge de Miami délivre un mandat d'arrêt sans caution contre Raúl Castro",
-"url": "actualites/es/articles/cuba-raul-castro-mandat-arret-miami-2026.html",
-"image": "actualites/es/images/cuba-raul-castro-mandat-arret-miami-2026.webp",
-"date": "2026-10-20T18:46:30+00:00"
 },
 {
 "t": "de",
@@ -1992,15 +2001,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/pape-leon-xiv-france.html",
 "image": "actualites/fr/images/pape-leon-xiv-france.webp",
 "date": "2026-09-27T12:49:02+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Croissance : les instituts économiques allemands relèvent nettement leurs prévisions pour 2026 et 2027",
-"url": "actualites/de/articles/previsions-economiques-relevees.html",
-"image": "actualites/de/images/previsions-economiques-relevees.webp",
-"date": "2026-09-26T15:06:19+00:00"
 },
 {
 "t": "cours",
