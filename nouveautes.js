@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "États-Unis",
+"titre": "Décès : Warren Buffett meurt à 96 ans, onze mois après avoir cédé les rênes de Berkshire à Greg Abel",
+"url": "actualites/monde/articles/etats-unis-deces-warren-buffett-berkshire-2026.html",
+"image": "actualites/monde/images/etats-unis-deces-warren-buffett-berkshire-2026.webp",
+"date": "2026-12-03T19:40:13+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "RDC",
 "titre": "RDC : Kinshasa suspend toutes ses exportations de cobalt dès le 30 novembre, sans date de reprise",
 "url": "actualites/monde/articles/rdc-cobalt-suspension-exportations-2026.html",
@@ -1198,15 +1207,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/chili-ketamine-saisies-drogues-synthetiques-2026.html",
 "image": "actualites/es/images/chili-ketamine-saisies-drogues-synthetiques-2026.webp",
 "date": "2026-11-04T19:09:31+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Europe",
-"titre": "Cyberattaques : les frigos de supermarchés visés en Europe",
-"url": "actualites/monde/articles/europe-cyberattaques-frigos-supermarches-allemagne-2026.html",
-"image": "actualites/monde/images/europe-cyberattaques-frigos-supermarches-allemagne-2026.webp",
-"date": "2026-11-04T19:03:01+00:00"
 },
 {
 "t": "de",
