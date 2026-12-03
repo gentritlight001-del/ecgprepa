@@ -1,6 +1,51 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Panama",
+"titre": "Panama : le Canal limite le tirant d'eau à 14,94 m le 27 décembre après le novembre le plus sec",
+"url": "actualites/es/articles/panama-canal-tirant-eau-secheresse-el-nino-2026.html",
+"image": "actualites/es/images/panama-canal-tirant-eau-secheresse-el-nino-2026.webp",
+"date": "2026-12-03T19:52:25+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Carburants : le cabinet approuve un « Spritpreisdeckel » renforcé, plafond des prix dès janvier",
+"url": "actualites/de/articles/allemagne-spritpreisdeckel-plafond-prix-carburants-2026.html",
+"image": "actualites/de/images/allemagne-spritpreisdeckel-plafond-prix-carburants-2026.webp",
+"date": "2026-12-03T19:51:01+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "France : Météo-France annonce que 2026 est l'année la plus chaude jamais mesurée, à 15,0 °C",
+"url": "actualites/fr/articles/france-2026-annee-la-plus-chaude-record-meteo-france.html",
+"image": "actualites/fr/images/france-2026-annee-la-plus-chaude-record-meteo-france.webp",
+"date": "2026-12-03T19:50:46+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Soudan",
+"titre": "Soudan : les Émirats arabes unis quittent le Quad, l'effort de paix à quatre pays",
+"url": "actualites/monde/articles/soudan-emirats-retrait-quad-paix-2026.html",
+"image": "actualites/monde/images/soudan-emirats-retrait-quad-paix-2026.webp",
+"date": "2026-12-03T19:49:36+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Turquie",
+"titre": "Turquie : Trump annonce que les F-35 seront livrés si Ankara se sépare de ses S-400 russes",
+"url": "actualites/monde/articles/turquie-f35-vente-approuvee-trump-2026.html",
+"image": "actualites/monde/images/turquie-f35-vente-approuvee-trump-2026.webp",
+"date": "2026-12-03T19:49:22+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "États-Unis",
@@ -1146,24 +1191,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-05T21:05:20+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Bangladesh",
-"titre": "Bangladesh : le salaire minimum du textile",
-"url": "actualites/monde/articles/bangladesh-textile-salaire-minimum-conseil-2026.html",
-"image": "actualites/monde/images/bangladesh-textile-salaire-minimum-conseil-2026.webp",
-"date": "2026-11-05T20:59:30+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Hongrie",
-"titre": "Hongrie : les archives de la police secrète communiste ouvertes",
-"url": "actualites/monde/articles/hongrie-archives-police-secrete-communiste-2026.html",
-"image": "actualites/monde/images/hongrie-archives-police-secrete-communiste-2026.webp",
-"date": "2026-11-05T20:52:24+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Royaume-Uni",
@@ -1360,15 +1387,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-meta-amende-25-milliards-nouveau-mexique-2026.html",
 "image": "actualites/en/images/us-meta-amende-25-milliards-nouveau-mexique-2026.webp",
 "date": "2026-10-27T07:23:36+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Espagne",
-"titre": "Espagne : Milei s'invite dans la campagne du 29-N, reçu par Ayuso et insultant Sánchez",
-"url": "actualites/es/articles/espagne-milei-madrid-campagne-29n-2026.html",
-"image": "actualites/es/images/espagne-milei-madrid-campagne-29n-2026.webp",
-"date": "2026-10-22T13:53:42+00:00"
 },
 {
 "t": "de",
@@ -1983,15 +2001,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/biontech-fermeture-sites-allemagne.html",
 "image": "actualites/de/images/biontech-fermeture-sites-allemagne.webp",
 "date": "2026-10-01T13:52:44+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Suisse",
-"titre": "Les électeurs suisses rejettent l'inscription d'une neutralité plus stricte dans la Constitution",
-"url": "actualites/de/articles/suisse-initiative-neutralite.html",
-"image": "actualites/de/images/suisse-initiative-neutralite.webp",
-"date": "2026-09-27T16:33:13+00:00"
 },
 {
 "t": "fr",
