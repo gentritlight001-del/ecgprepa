@@ -1553,6 +1553,24 @@ propriétaire (règle « maquette d'abord », section 1).
 - **À vérifier à la mise en ligne** (fiche 09) : citation de Roosevelt mot pour mot ; légende de la photo de Lange ; carte « Child poverty »
   (le Census donne 13,4 % en 2025 pour la mesure officielle) ; ligne de pauvreté d'environ 27 000 $ pour une famille de trois ; 114 % de KFF
   (même plan, après crédits d'impôt : +58 % en moyenne pour les primes payées).
+- **Liste des fiches express, États-Unis (validée par le propriétaire le 4 décembre 2026, 47 fiches)** : elle remplace les 20 chapitres
+  `civi-us-N` (qui restent en ligne tant que les fiches ne les remplacent pas). Classée par priorité (ce qui peut être le sujet d'une
+  copie ou d'une question d'oral), à faire dans cet ordre ; la liste de priorité n'a **pas** été comparée au programme officiel d'anglais
+  des concours (à faire avant de figer). Une fiche = un sujet ; la numérotation « Fiche NN » suit l'ordre de réalisation (la pauvreté
+  garde le 09). Pour les autres pays (Royaume-Uni, Canada, puis espagnol et allemand), refaire les listes de la même façon.
+  - **Priorité 1 (20)** : immigration ; frontière avec le Mexique ; pauvreté et inégalités (**fiche 09, faite**) ; droits civiques ; Black
+    Lives Matter et violences policières ; rêve américain ; polarisation démocrates / républicains ; élection présidentielle et collège
+    électoral ; système de santé ; armes à feu ; avortement ; Cour suprême ; réseaux sociaux ; fausses informations ; géants du numérique
+    (GAFAM) ; inégalités de genre ; climat et politique ; éducation et universités (avec la dette étudiante) ; guerre culturelle
+    (« wokisme », livres censurés) ; relations avec la Chine.
+  - **Priorité 2 (15)** : Constitution ; fédéralisme ; pouvoirs du président ; Congrès ; argent en politique et lobbying ; droit de vote et
+    découpage des circonscriptions ; droits LGBTQ+ ; logement et sans-abri ; droits de douane ; intelligence artificielle ; médias et
+    polarisation ; énergie ; politique étrangère (avec l'OTAN, l'Ukraine et le Moyen-Orient en quelques lignes) ; soft power ; opioïdes.
+  - **Priorité 3 (12)** : histoire en 6 fiches (indépendance et Pères fondateurs ; esclavage et guerre de Sécession ; ségrégation Jim Crow ;
+    New Deal ; guerre froide ; 11 septembre) ; les minorités (Amérindiens, Latinos, Asio-Américains) ; justice pénale (peine de mort et
+    incarcération de masse) ; religion et politique ; liberté d'expression (fiche à part) ; capitalisme et Wall Street ; dette publique.
+  - **Écartés** par le propriétaire : travail, salaires et syndicats ; dette étudiante (fiche à part) ; OTAN et Ukraine ; Moyen-Orient
+    (fiches à part). Les fusions « histoire en une fiche » et « liberté d'expression dans la guerre culturelle » ont été refusées.
 
 ### Espace flashcards
 
