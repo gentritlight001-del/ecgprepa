@@ -1496,6 +1496,64 @@ faits : Royaume-Uni chapitres 1 (histoire), 2 (système politique), 3 (Brexit), 
 - Contrôles à 1280 et 390 px (aucune erreur JS, pas de défilement horizontal, images chargées, liens
   valides, titre du héros sur 2 lignes au plus), puis mise en ligne complète.
 
+### Fiches express de civilisation (maquette validée, décembre 2026)
+
+Le propriétaire remplace les gros chapitres de civilisation par deux formats légers, pour traiter **beaucoup plus de sujets** :
+**A. la fiche express** (une page, 5 minutes, un sujet : cette section) ; **B. la « civi du jour »** (3 minutes, pas encore commencée : maquette
+d'abord). **Rien n'est encore sur le site** : tout est sur la toile Design « Civi légère : fiche d'une page et civi du jour »
+(https://claude.ai/artifact/3YXcfGCugjPF42niUDqk2m, planche modèle `project/Fiche9.dc.html`, fichier `canvas.json`), validée pour le sujet
+**États-Unis, fiche 09, « Poverty and inequality »**. Copie du modèle : `outils/civi-express/modele-fiche9.dc.html` (les images y sont des
+assets de la toile `/_blob/<id>` : à renvoyer comme assets pour une nouvelle fiche). Demande type : « Fais la fiche express sur X ». Les
+faits, chiffres, citations et liens sont **à vérifier chaque fois** (recherche web, source primaire d'abord ; une page lue ou au moins
+testée avec `curl` ; jamais un fait de mémoire non signalé : le dire dans la réponse). Mise en ligne seulement après validation du
+propriétaire (règle « maquette d'abord », section 1).
+
+- **Planche** : 1 200 px de large, fond `#f6f4ef`, encre `#14213d`, rouge `#b3282d`, bleu `#1f4e96`, vert `#1f6b4a`, titres Fraunces 600 et 700,
+  texte Inter ; cartes blanches (bord 1 px `#e4e0d6`, coins 20 px, `margin:24px 48px 0`, `padding:28px 30px`), titre de carte `h2` 24 px.
+  Page en **anglais** (traductions en français seulement dans les mots) ; pas de tiret cadratin ; espaces insécables dans le français.
+  Générée par un script Python (scratchpad) qui écrit `<x-dc>` + `<script src="./support.js">` + `<helmet>` (Google Fonts) ; contrôle par
+  capture Playwright (aucun vide, aucun débordement) ; ajout dans `canvas.json` (x, y, w, h, titre) ; publication avec `publish_files`
+  (`mode: "patch"`, `base_version` relu avant chaque envoi). Interactivité **sans script** : cases radio et `label for` (carrousel), cases
+  à cocher (boutons des mots).
+- **Barre noire** `#0b0b0c` : « ECG Prépa » et « Anglais · Civi express », interrupteur EN / FR. **Pas** de sous-titre français ni de
+  rangée « 1 Lire · 2 Mots · 3 Quiz » (retirés).
+- **1. Héros** (2 colonnes : texte, puis photo de 380 px) : ligne « United States · Fiche NN · à lire en 5 minutes » et « Mise à jour le
+  <date> » à droite ; `h1` 68 px sur 2 lignes ; **présentation générale du sujet** en un paragraphe (17 px, 4 lignes, ce qui divise le
+  pays, sans chiffre inventé) ; filet ; **citation** de 33 px (source dessous : auteur, discours ou œuvre, date) ; **photo** portrait (colonne
+  de 380 px, haut égal à celui du texte, aucun vide entre intro et citation), légende « lieu, date : ce que montre la photo » et crédit
+  « Photo: auteur / agence », photo libre de droits vérifiée (Wikimedia Commons, vignette 960 px), **différente de toutes les photos du
+  carrousel**. Fiche 09 : « Migrant Mother » de Dorothea Lange, Nipomo, mars 1936, domaine public.
+- **2. « 5 ideas to remember »** dans une carte blanche : carrousel (photo à gauche 1,15 fr, 452 px de haut, légende sur dégradé ; flèches
+  rondes blanches ← → ; panneau de droite : « Idea N of 5 », **date repère** à droite (année en Fraunces 54 px, phrase en capitales rouges
+  dessous), filet, titre 28 px, paragraphe 17,5 px) et **bande de 5 vignettes** numérotées. **Une photo différente par idée**, réelle et
+  légendée honnêtement. Pas de grand chiffre en filigrane.
+- **3. « 4 figures »** dans une carte : grille 2 × 2 de cartes `#fafaf7` ; étiquette rouge en capitales, « n / 4 », **grand chiffre** (54 px,
+  44 px s'il est long), **comparaison en barres** (rails `#eef1f8`, barres à l'échelle réelle, largeur maximale 74 %, valeur à droite de la
+  barre ; deux barres pour comparer, ou dix barres en dégradé pour une évolution), explication de 15 px. **Pas de photo, pas de bloc « Dans ta
+  copie »** (refusés).
+- **4. « 5 dates »** dans une carte : **colonne verticale**, la plus récente en haut ; chaque date = pastille de couleur sur la ligne, date
+  en Fraunces 28 px à gauche, étiquette (« ▲ The state steps in » en vert / « ▼ The state pulls back » en rouge ; à adapter au sujet),
+  titre 20 px, texte 15 px. Chaque date dit ce qui s'est passé et pourquoi elle compte.
+- **5. « 10 words for your essay »** : 2 colonnes, mot anglais en gras, traduction française en gris, et à droite un **petit rond « ＋ »** discret
+  (24 px) qui devient une pastille verte « ✓ » au clic : ajout du mot **un par un** aux flashcards (sur le site : paquet de flashcards du
+  compte). Pas de bouton « tout ajouter », pas de quiz.
+- **6. « Where it stands now »** : à gauche la **carte de l'article du site** (`Sur ECG Prépa`, pays · mois, `cardTitle` exact du site, **résumé
+  de 3 lignes** tiré de l'article, image de l'article, « Lire l'article → » en bas, carte aussi haute que la colonne de droite) ; à
+  droite « Sources to cite, each with its link » : **3 faits récents, le plus récent en haut**, chacun avec date, **pastille de l'organisme
+  d'une couleur différente** (KFF sarcelle, Census bleu, PBS violet…), phrase de 2 lignes, **lien vers la page réelle** (presse sérieuse ou
+  source officielle, testée), et si elle existe une **vidéo** d'une chaîne sérieuse (titre et chaîne vérifiés par oEmbed ; sinon aucun lien
+  vidéo, jamais OAN, NTD ni chaîne d'agrégation).
+- **Gras surligné** dans **chaque** paragraphe (intro, idées, explications des chiffres, dates, résumé, phrases des sources) : 2 ou 3 groupes de
+  mots clés, `.f strong{font-weight:700;color:#14213d;background:linear-gradient(transparent 50%,rgba(179,40,45,.2) 50%)}`.
+- **Retirés** à la demande du propriétaire (ne pas remettre sans demande) : « In your essay » (accroche, phrases, sujets, piège), les 3 boutons
+  du bas, le bloc « An essay, step by step » (sujet, introduction en trois temps citation / pivot chiffré / problématique et plan, plan en
+  trois parties qui renvoie aux éléments de la fiche : **à reprendre plus tard**), tout ce qui est écrit en trop. Principes de ses
+  retours : peu de texte, chiffres réels comparés en barres, cartes blanches propres, des images à la place des aplats de couleur, des
+  choix proposés à chaque étape et un seul retouché à la fois.
+- **À vérifier à la mise en ligne** (fiche 09) : citation de Roosevelt mot pour mot ; légende de la photo de Lange ; carte « Child poverty »
+  (le Census donne 13,4 % en 2025 pour la mesure officielle) ; ligne de pauvreté d'environ 27 000 $ pour une famille de trois ; 114 % de KFF
+  (même plan, après crédits d'impôt : +58 % en moyenne pour les primes payées).
+
 ### Espace flashcards
 
 Une application de flashcards à la racine : `flashcards/index.html` (`flashcards.js`, `flashcards.css`),
