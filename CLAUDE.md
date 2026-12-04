@@ -1571,6 +1571,21 @@ propriétaire (règle « maquette d'abord », section 1).
     incarcération de masse) ; religion et politique ; liberté d'expression (fiche à part) ; capitalisme et Wall Street ; dette publique.
   - **Écartés** par le propriétaire : travail, salaires et syndicats ; dette étudiante (fiche à part) ; OTAN et Ukraine ; Moyen-Orient
     (fiches à part). Les fusions « histoire en une fiche » et « liberté d'expression dans la guerre culturelle » ont été refusées.
+- **Liste des fiches express, Royaume-Uni (validée par le propriétaire le 4 décembre 2026, 36 fiches)** : elle remplace les 21 chapitres
+  `civi-uk-N` (qui restent en ligne tant que les fiches ne les remplacent pas). Même méthode que pour les États-Unis (priorité 1 d'abord,
+  non comparée au programme officiel).
+  - **Priorité 1 (18)** : Brexit, le référendum et ses causes ; Brexit, conséquences économiques et commerciales ; immigration et asile
+    (« small boats ») ; NHS ; pauvreté, inégalités et coût de la vie ; logement ; Écosse et indépendance ; Irlande du Nord et frontière ;
+    système politique (Westminster, Parlement) ; partis et élections (Labour, conservateurs, Reform UK) ; Special Relationship ; racisme et
+    multiculturalisme ; inégalités de genre ; éducation et système de classes (écoles privées, Oxbridge) ; médias et BBC ; climat et énergie
+    (« net zero ») ; monarchie ; Welfare State et austérité.
+  - **Priorité 2 (13)** : pays de Galles ; Commonwealth ; mémoire de l'Empire (colonisation, esclavage, restitutions) ; City et économie ;
+    désindustrialisation et inégalités entre régions (« levelling up ») ; « Global Britain » (UE, Chine, Indo-Pacifique) ; droits trans et
+    guerre culturelle ; liberté d'expression et sécurité en ligne ; criminalité, police et prisons ; intelligence artificielle et numérique ;
+    terrorisme et sécurité ; identité anglaise (« Englishness ») et nationalisme ; pop culture.
+  - **Priorité 3 (5)** : Chambre des lords et réforme constitutionnelle ; Empire britannique ; révolution industrielle ; ère Thatcher ;
+    New Labour et Tony Blair (l'ancien chapitre d'histoire, civi-uk-1, est éclaté en ces fiches).
+  - **Écartés** par le propriétaire : les deux guerres mondiales ; défense, Ukraine et OTAN.
 
 ### Espace flashcards
 
