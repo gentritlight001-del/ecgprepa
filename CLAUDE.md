@@ -1571,10 +1571,10 @@ propriétaire (règle « maquette d'abord », section 1).
     incarcération de masse) ; religion et politique ; liberté d'expression (fiche à part) ; capitalisme et Wall Street ; dette publique.
   - **Écartés** par le propriétaire : travail, salaires et syndicats ; dette étudiante (fiche à part) ; OTAN et Ukraine ; Moyen-Orient
     (fiches à part). Les fusions « histoire en une fiche » et « liberté d'expression dans la guerre culturelle » ont été refusées.
-- **Liste des fiches express, Royaume-Uni (validée par le propriétaire le 4 décembre 2026, 36 fiches)** : elle remplace les 21 chapitres
+- **Liste des fiches express, Royaume-Uni (validée par le propriétaire le 4 décembre 2026, 35 fiches)** : elle remplace les 21 chapitres
   `civi-uk-N` (qui restent en ligne tant que les fiches ne les remplacent pas). Même méthode que pour les États-Unis (priorité 1 d'abord,
   non comparée au programme officiel).
-  - **Priorité 1 (18)** : Brexit, le référendum et ses causes ; Brexit, conséquences économiques et commerciales ; immigration et asile
+  - **Priorité 1 (17)** : Brexit (une seule fiche) ; immigration et asile
     (« small boats ») ; NHS ; pauvreté, inégalités et coût de la vie ; logement ; Écosse et indépendance ; Irlande du Nord et frontière ;
     système politique (Westminster, Parlement) ; partis et élections (Labour, conservateurs, Reform UK) ; Special Relationship ; racisme et
     multiculturalisme ; inégalités de genre ; éducation et système de classes (écoles privées, Oxbridge) ; médias et BBC ; climat et énergie
@@ -1585,7 +1585,21 @@ propriétaire (règle « maquette d'abord », section 1).
     terrorisme et sécurité ; identité anglaise (« Englishness ») et nationalisme ; pop culture.
   - **Priorité 3 (5)** : Chambre des lords et réforme constitutionnelle ; Empire britannique ; révolution industrielle ; ère Thatcher ;
     New Labour et Tony Blair (l'ancien chapitre d'histoire, civi-uk-1, est éclaté en ces fiches).
-  - **Écartés** par le propriétaire : les deux guerres mondiales ; défense, Ukraine et OTAN.
+  - **Écartés** par le propriétaire : les deux guerres mondiales ; défense, Ukraine et OTAN ; le Brexit en deux fiches (une seule).
+- **Listes des fiches express, Canada, Irlande, Australie (validées le 4 décembre 2026)** : même méthode, bien moins de fiches.
+  - **Canada (13)**, remplace `civi-ca-1` à `10`. P1 : Québec, langue et souverainisme ; peuples autochtones et réconciliation ; immigration et
+    multiculturalisme ; relations Canada–États-Unis (droits de douane, « 51e État ») ; fédéralisme (aliénation de l'Ouest) ; santé ;
+    environnement et climat (sables bitumineux) ; politique contemporaine (Trudeau, Carney). P2 : économie et ressources naturelles ; logement
+    et coût de la vie ; l'Arctique et la souveraineté. P3 : histoire (Nouvelle-France à la Confédération) ; monarchie, Commonwealth et identité.
+  - **Irlande (9)**, aucun chapitre existant. P1 : indépendance, guerre civile et partition ; Brexit, frontière et protocole (vu de Dublin) ;
+    économie (« Celtic Tiger », multinationales) ; immigration et identité ; logement. P2 : l'Église et la société (mariage, avortement) ;
+    neutralité et Union européenne ; réunification (sondages). P3 : Grande Famine et diaspora.
+  - **Australie (10)**, aucun chapitre existant. P1 : Aborigènes (Stolen Generations, référendum de la Voice) ; immigration et frontières
+    (détention offshore) ; Chine, AUKUS et Indo-Pacifique ; climat, incendies et charbon ; système politique (vote obligatoire, république ?).
+    P2 : économie et mines ; multiculturalisme ; logement. P3 : histoire (colonie pénitentiaire, Gallipoli) ; « société et identité »
+    (réseaux sociaux interdits aux moins de 16 ans, sport) **à trancher**.
+  - **Vue d'ensemble** : planche « Les sujets de civilisation · 5 pays, 114 fiches » sur la toile (`project/Listes.dc.html`). Nouvelle-Zélande :
+    pas de liste. Espagnol et allemand : listes à refaire.
 
 ### Espace flashcards
 
