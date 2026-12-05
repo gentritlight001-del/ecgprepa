@@ -1094,6 +1094,7 @@ minutes**. Un schéma, pas une carte.
   ces deux éléments par les boutons « Lire le cours → » / « Résumé en PDF ». Ne jamais ajouter de cours inventé.
   Auteurs (`#autCar`, rempli par le script) : 3 fiches entières (portrait en haut, années, nom, thèse) et le début de la
   4e, sans carte réduite ; thèse sur **2 lignes au plus** (au-delà, coupée : l'écrire en 80 caractères environ).
+- **Crédit des auteurs d'un cours d'Humanité** (maquette validée par le propriétaire, décembre 2026, toile https://claude.ai/artifact/XcqgV3wBnDNWybQcfDZ3m2) : **seulement en bas du cours**, `div.credit-cours` juste après `</div><!-- /content -->` : « Cours rédigé par **<Prénom Nom>** et **<Prénom Nom>** », centré sous un filet, sans étiquette « Fin du cours » (retirée) ; **rien dans le héros** (ligne sous le chapeau et pastille refusées). CSS `.credit-cours` en fin de `<style>` de `cours1.html`. Cours 1 : **Geoffroy Lauvau et Bénédicte Berbessou**. Pour un autre cours, demander au propriétaire qui en est l'auteur (ne jamais deviner).
 - **Liste des cours** (`humanite/cours-humanite/Cours/cours.html`, lien « Tous les cours → ») : même habillage « cabinet
   clair » (maquette validée, novembre 2026), plus l'atlas nocturne. Héros « Penser l'humanité » (boutons « Commencer par le
   cours 1 → » et « Fiches auteurs », photos des cours en tirages de travers), « 01 · Le programme du cours » (une ligne
