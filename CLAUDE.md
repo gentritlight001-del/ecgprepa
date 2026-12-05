@@ -1647,6 +1647,12 @@ propriétaire (règle « maquette d'abord », section 1).
     étrangère. **Autriche (10)** et **Suisse (10)** : voir `allemand.py`. Les 20 anciens chapitres `civi-de-N` sont supprimés (Autriche et Suisse
     n'avaient pas de chapitre). Sujets du moment = articles de l'édition germanophone. Fiches futures en allemand.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
+  - **Première fiche en ligne : « 25 ans après le 11-Septembre »** (6 décembre 2026, maquette validée par le propriétaire sur la toile, planches `Fiche911` EN et `Fiche911fr` FR) :
+    `deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html` (images dans `sujets/images/`), page unique avec interrupteur EN / FR,
+    gratuite (`estCoursLangue2` de `auth.js` : tout `deuxieme_annee/langues/<langue>/sujets/` est gratuit, les fiches d'actualité sont gratuites).
+    Les « 10 words » se jettent d'un clic (＋ / ✓) dans le paquet perso `civi-anglais` des flashcards (`ECGFlashSync`). Faits de mémoire ou de presse
+    secondaire à revérifier : date du Patriot Act (26 octobre 2001), DHS 2002, détenus de Guantánamo, votes et 28 pages de la JASTA, explication de la
+    section 702 ; photo du mémorial par Jeffrey Zeldman (CC BY 2.0, crédit dans la légende), Camp X-Ray par Shane T. McCoy (US Navy).
   - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
     chaque pays (`etats-unis/`, `royaume-uni/`, `canada/`, `australie/`, `irlande/` + `index.html`) sont générés par
     `python3 outils/civi-express/pages.py` (données `donnees.json` : titres, descriptions écrites de mémoire et **non vérifiées**, groupes,
