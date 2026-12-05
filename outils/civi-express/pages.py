@@ -238,6 +238,13 @@ def page_pays(c):
     open(os.path.join(BASE, dos, 'index.html'), 'w', encoding='utf-8').write(html)
 
 
+CONCOURS = '''<section class="cx-concours"><div class="cx-cc-t"><span class="m or">S'ENTRAÎNER SUR UN VRAI FORMAT</span><h2>Les épreuves du concours</h2></div>
+<a class="cx-cc" href="concours/sujet-25-ans-apres-le-11-septembre.pdf" target="_blank" rel="noopener"><div class="g"><span class="m">SUJET DE CONCOURS · ANGLAIS · LVA ET LVB</span><h3>25 years after 9/11</h3>
+<p>Un dossier de cinq documents (trois articles de presse et deux dessins) et trois exercices, à faire dans les conditions de l’épreuve.</p>
+<ul><li><b>Résumé</b> analytique comparatif</li><li><b>Essai</b> argumenté</li><li><b>Thème</b> : traduire en anglais</li></ul></div>
+<div class="d"><span class="btn">Télécharger le sujet (PDF) ↓</span><span class="m">6 pages · à faire sans corrigé</span></div></a></section>'''
+
+
 def page_index():
     cs = DONNEES['countries']
     us = cs[0]
@@ -279,6 +286,7 @@ def page_index():
 <section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les sujets du moment</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
 {une}
 <section class="cx-pays"><span class="m or">LES FICHES PAR PAYS</span><div class="cx-bento">{tiles}</div></section>
+{CONCOURS if CFG['langue'] == 'anglais' else ''}
 </main>
 <script type="application/json" id="cx-fiches">{json.dumps(allf, ensure_ascii=False)}</script>
 {SCRIPT}
