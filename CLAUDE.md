@@ -1553,53 +1553,78 @@ propriétaire (règle « maquette d'abord », section 1).
 - **À vérifier à la mise en ligne** (fiche 09) : citation de Roosevelt mot pour mot ; légende de la photo de Lange ; carte « Child poverty »
   (le Census donne 13,4 % en 2025 pour la mesure officielle) ; ligne de pauvreté d'environ 27 000 $ pour une famille de trois ; 114 % de KFF
   (même plan, après crédits d'impôt : +58 % en moyenne pour les primes payées).
-- **Liste des fiches express, États-Unis (validée par le propriétaire le 4 décembre 2026, 47 fiches)** : elle remplace les 20 chapitres
-  `civi-us-N` (qui restent en ligne tant que les fiches ne les remplacent pas). Classée par priorité (ce qui peut être le sujet d'une
-  copie ou d'une question d'oral), à faire dans cet ordre ; la liste de priorité n'a **pas** été comparée au programme officiel d'anglais
-  des concours (à faire avant de figer). Une fiche = un sujet ; la numérotation « Fiche NN » suit l'ordre de réalisation (la pauvreté
-  garde le 09). Pour les autres pays (Royaume-Uni, Canada, puis espagnol et allemand), refaire les listes de la même façon.
-  - **Priorité 1 (20)** : immigration ; frontière avec le Mexique ; pauvreté et inégalités (**fiche 09, faite**) ; droits civiques ; Black
-    Lives Matter et violences policières ; rêve américain ; polarisation démocrates / républicains ; élection présidentielle et collège
-    électoral ; système de santé ; armes à feu ; avortement ; Cour suprême ; réseaux sociaux ; fausses informations ; géants du numérique
-    (GAFAM) ; inégalités de genre ; climat et politique ; éducation et universités (avec la dette étudiante) ; guerre culturelle
-    (« wokisme », livres censurés) ; relations avec la Chine.
-  - **Priorité 2 (15)** : Constitution ; fédéralisme ; pouvoirs du président ; Congrès ; argent en politique et lobbying ; droit de vote et
-    découpage des circonscriptions ; droits LGBTQ+ ; logement et sans-abri ; droits de douane ; intelligence artificielle ; médias et
-    polarisation ; énergie ; politique étrangère (avec l'OTAN, l'Ukraine et le Moyen-Orient en quelques lignes) ; soft power ; opioïdes.
-  - **Priorité 3 (12)** : histoire en 6 fiches (indépendance et Pères fondateurs ; esclavage et guerre de Sécession ; ségrégation Jim Crow ;
-    New Deal ; guerre froide ; 11 septembre) ; les minorités (Amérindiens, Latinos, Asio-Américains) ; justice pénale (peine de mort et
-    incarcération de masse) ; religion et politique ; liberté d'expression (fiche à part) ; capitalisme et Wall Street ; dette publique.
-  - **Écartés** par le propriétaire : travail, salaires et syndicats ; dette étudiante (fiche à part) ; OTAN et Ukraine ; Moyen-Orient
-    (fiches à part). Les fusions « histoire en une fiche » et « liberté d'expression dans la guerre culturelle » ont été refusées.
-- **Liste des fiches express, Royaume-Uni (validée par le propriétaire le 4 décembre 2026, 35 fiches)** : elle remplace les 21 chapitres
-  `civi-uk-N` (qui restent en ligne tant que les fiches ne les remplacent pas). Même méthode que pour les États-Unis (priorité 1 d'abord,
-  non comparée au programme officiel).
-  - **Priorité 1 (17)** : Brexit (une seule fiche) ; immigration et asile
-    (« small boats ») ; NHS ; pauvreté, inégalités et coût de la vie ; logement ; Écosse et indépendance ; Irlande du Nord et frontière ;
-    système politique (Westminster, Parlement) ; partis et élections (Labour, conservateurs, Reform UK) ; Special Relationship ; racisme et
-    multiculturalisme ; inégalités de genre ; éducation et système de classes (écoles privées, Oxbridge) ; médias et BBC ; climat et énergie
-    (« net zero ») ; monarchie ; Welfare State et austérité.
-  - **Priorité 2 (13)** : pays de Galles ; Commonwealth ; mémoire de l'Empire (colonisation, esclavage, restitutions) ; City et économie ;
-    désindustrialisation et inégalités entre régions (« levelling up ») ; « Global Britain » (UE, Chine, Indo-Pacifique) ; droits trans et
-    guerre culturelle ; liberté d'expression et sécurité en ligne ; criminalité, police et prisons ; intelligence artificielle et numérique ;
-    terrorisme et sécurité ; identité anglaise (« Englishness ») et nationalisme ; pop culture.
-  - **Priorité 3 (5)** : Chambre des lords et réforme constitutionnelle ; Empire britannique ; révolution industrielle ; ère Thatcher ;
-    New Labour et Tony Blair (l'ancien chapitre d'histoire, civi-uk-1, est éclaté en ces fiches).
-  - **Écartés** par le propriétaire : les deux guerres mondiales ; défense, Ukraine et OTAN ; le Brexit en deux fiches (une seule).
-- **Listes des fiches express, Canada, Irlande, Australie (validées le 4 décembre 2026)** : même méthode, bien moins de fiches.
-  - **Canada (13)**, remplace `civi-ca-1` à `10`. P1 : Québec, langue et souverainisme ; peuples autochtones et réconciliation ; immigration et
-    multiculturalisme ; relations Canada–États-Unis (droits de douane, « 51e État ») ; fédéralisme (aliénation de l'Ouest) ; santé ;
-    environnement et climat (sables bitumineux) ; politique contemporaine (Trudeau, Carney). P2 : économie et ressources naturelles ; logement
-    et coût de la vie ; l'Arctique et la souveraineté. P3 : histoire (Nouvelle-France à la Confédération) ; monarchie, Commonwealth et identité.
-  - **Irlande (9)**, aucun chapitre existant. P1 : indépendance, guerre civile et partition ; Brexit, frontière et protocole (vu de Dublin) ;
-    économie (« Celtic Tiger », multinationales) ; immigration et identité ; logement. P2 : l'Église et la société (mariage, avortement) ;
-    neutralité et Union européenne ; réunification (sondages). P3 : Grande Famine et diaspora.
-  - **Australie (10)**, aucun chapitre existant. P1 : Aborigènes (Stolen Generations, référendum de la Voice) ; immigration et frontières
-    (détention offshore) ; Chine, AUKUS et Indo-Pacifique ; climat, incendies et charbon ; système politique (vote obligatoire, république ?).
-    P2 : économie et mines ; multiculturalisme ; logement. P3 : histoire (colonie pénitentiaire, Gallipoli) ; « société et identité »
-    (réseaux sociaux interdits aux moins de 16 ans, sport) **à trancher**.
-  - **Vue d'ensemble** : planche « Les sujets de civilisation · 5 pays, 114 fiches » sur la toile (`project/Listes.dc.html`). Nouvelle-Zélande :
-    pas de liste. Espagnol et allemand : listes à refaire.
+- **Index « Civilisation anglophone », maquette F validée (5 décembre 2026)** : toile https://claude.ai/artifact/3YXcfGCugjPF42niUDqk2m
+  (`IndexF.dc.html`, bureau ; `IndexFm.dc.html`, téléphone 390 px), il remplacera `deuxieme_annee/langues/anglais/index.html` (même nom de
+  fichier, section 1). Fond sombre : titre, phrase et recherche ; **« Les sujets du moment » en carrousel de cartes photo tout au début** (pas de
+  filtre, pas de gros chiffres) ; tuile « À la une » (dernière fiche faite) ; tuiles par pays (États-Unis 7 colonnes, Royaume-Uni 5, Canada,
+  Australie, Irlande 4 chacune) avec **le vrai drapeau en fond atténué**, nombre de fiches, nom, « Pour commencer » (6 fiches aux États-Unis, 4 au
+  Royaume-Uni, 5 ailleurs, alignées pour ne laisser aucun vide) et « Voir les N fiches → ». Ni séparation par thème, ni priorités, ni
+  statistiques, **pas d'article devant les titres de l'index** (« Les 250 ans… » reste tel quel). Les anciens chapitres `civi-us-N`,
+  `civi-uk-N`, `civi-ca-N` sont **amenés à disparaître** : aucun lien vers eux depuis ces pages.
+- **Page d'un pays, maquette Q4 validée (5 décembre 2026)** : `IndexQ4.dc.html` (États-Unis, modèle), `IndexQ4m.dc.html` (téléphone),
+  `IndexQ4uk`, `IndexQ4ca`, `IndexQ4au`, `IndexQ4ie` (autres pays). Après plusieurs essais refusés (liste en deux colonnes, affiches, grosse tuile
+  de 47 lignes) : barre noire, fil, **bandeau du pays** (drapeau atténué, grand nombre de fiches, nom, « 3 déblocages Premium ce mois-ci »), **recherche de la
+  page pays seulement** (le site a déjà sa recherche globale), **grand bandeau photo de la fiche la plus récemment faite** (« Nouvelle fiche · la
+  plus récente », titre, une phrase, « Lire la fiche → » ; pour un pays sans fiche faite : « Commencer ici », première fiche gratuite ; **rien
+  d'autre dans le bandeau** : ni tuiles de contenu, ni ligne « 5 idées, 4 chiffres… », refusées), puis **une rangée par thème** (nom du thème, nombre de fiches,
+  « Tout voir » et flèches seulement s'il y a plus de 4 fiches), **4 cartes visibles par rangée** (moins : elles s'élargissent pour remplir la
+  largeur ; téléphone : rangée qui défile, carte suivante qui dépasse). Une carte = panneau sombre `#12151c` : image de 172 px en haut avec pastille
+  du numéro à gauche (même pastille « ACTU » pour un sujet du moment), **GRATUITE** (pastille blanche) ou cadenas doré à droite ; dessous le titre et une
+  **description d'une phrase courte** (2 lignes au plus ; espace insécable avant `: ? !`), cartes de la rangée de même hauteur, pas de vide entre
+  titre et description. **Titres avec article** (« Le New Deal », « Les armes à feu », « L'immigration ») : sur les pages pays seulement.
+  Pas de jauge de lecture, pas de « reprendre où tu en es », pas d'état Premium par élève sur la maquette (le vrai site les calculera).
+  Pas de « Fiche 1 à 12 » : les rangées suivent les thèmes. Chaque fiche a **sa propre image** (les maquettes en tirent au hasard dans le stock
+  de la toile : à remplacer par la vraie photo de chaque fiche) ; seule la fiche Pauvreté et inégalités (photo de Lange) est faite.
+- **Sujets du moment** (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
+  **l'événement** (commémorations, mémoire, bilan, enjeux), **jamais le fond historique** qui a déjà sa fiche de pays (la fiche « 25 ans du
+  11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Huit sujets : 25 ans après le 11 septembre, les 250 ans de l'indépendance
+  américaine, les midterms 2026, la guerre en Iran, l'Amérique inabordable, les JO et la Coupe du monde, l'intelligence artificielle, les
+  questions de genre (les trois derniers sont transversaux : index seulement). **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de
+  son thème, au début (États-Unis : 11 septembre et 250 ans dans Histoire, midterms dans Institutions, Amérique inabordable dans Société, guerre
+  en Iran dans Le monde). **Toutes les fiches d'actualité sont gratuites** (décision du 5 décembre 2026, qui remplace « le plus récent gratuit, le
+  reste Premium »). Descriptions et dates des maquettes = intentions, **faits non vérifiés** (aucun résultat de scrutin affirmé) : à
+  vérifier par recherche web au moment de faire chaque fiche.
+- **Gratuité des fiches de civilisation** : dans chaque pays, **seule la première fiche est gratuite**, toutes les autres sont Premium (avec les
+  3 déblocages par mois du compte gratuit, un contenu débloqué reste ouvert pour toujours) ; Premium payant pas encore ouvert (voir section 1).
+  Les fiches d'actualité font exception (gratuites).
+- **Listes des fiches par pays (5 décembre 2026)** : rangées **par thème**, **sans priorités ni niveaux** ; l'ordre du thème est celui de la page
+  pays, la numérotation « Fiche NN » suit l'ordre de réalisation. Pas de Nouvelle-Zélande ; **espagnol et allemand : plus tard**. Non comparées au
+  programme officiel d'anglais des concours (à faire avant de figer). Un sujet = une fiche ; chaque liste remplace les anciens chapitres.
+  - **États-Unis (47)** : *Histoire* (6) : indépendance et Pères fondateurs ; esclavage et guerre de Sécession ; ségrégation (Jim Crow) ; New
+    Deal ; guerre froide ; 11 septembre. *Institutions* (10) : Constitution ; fédéralisme ; pouvoirs du président ; Congrès ; Cour suprême ;
+    élection présidentielle et collège électoral ; argent en politique et lobbying ; droit de vote et découpage des circonscriptions ;
+    polarisation démocrates / républicains ; religion et politique. *Société* (10) : rêve américain ; pauvreté et inégalités (**faite**) ;
+    immigration ; frontière avec le Mexique ; les minorités (Amérindiens, Latinos, Asio-Américains) ; droits civiques ; Black Lives Matter et
+    violences policières ; inégalités de genre ; droits LGBTQ+ ; logement et sans-abri. *Santé, justice, éducation* (8) : système de santé ;
+    opioïdes ; avortement ; armes à feu ; justice pénale (peine de mort, incarcération) ; éducation et universités (avec la dette étudiante) ;
+    guerre culturelle (« wokisme », livres censurés) ; liberté d'expression. *Économie, numérique, climat* (10) : capitalisme et Wall Street ;
+    droits de douane ; dette publique ; géants du numérique (GAFAM) ; réseaux sociaux ; fausses informations ; médias et polarisation ;
+    intelligence artificielle ; climat et politique ; énergie. *Le monde* (3) : politique étrangère (OTAN, Ukraine, Moyen-Orient en quelques lignes) ;
+    relations avec la Chine ; soft power. Écartés : travail, salaires et syndicats ; dette étudiante seule ; OTAN et Ukraine et Moyen-Orient
+    en fiches à part ; histoire fusionnée en une fiche ; liberté d'expression fusionnée dans la guerre culturelle.
+  - **Royaume-Uni (35)** : *Histoire* (4) : Empire britannique ; révolution industrielle ; ère Thatcher ; New Labour et Tony Blair. *Institutions*
+    (4) : système politique (Westminster) ; monarchie ; Chambre des lords ; partis et élections (Labour, conservateurs, Reform UK). *Les quatre
+    nations* (4) : Écosse et indépendance ; pays de Galles ; Irlande du Nord et frontière ; identité anglaise. *Brexit et le monde* (5) : Brexit (une seule
+    fiche) ; « Global Britain » ; Special Relationship ; Commonwealth ; mémoire de l'Empire. *Société* (9) : immigration et asile (« small boats ») ;
+    racisme et multiculturalisme ; inégalités de genre ; droits trans et guerre culturelle ; éducation et système de classes ; pauvreté, inégalités et
+    coût de la vie ; Welfare State et austérité ; logement ; NHS. *Économie, médias, numérique* (6) : City et économie ; « levelling up » ; médias et
+    BBC ; liberté d'expression et sécurité en ligne ; intelligence artificielle ; pop culture. *Environnement et sécurité* (3) : climat et énergie
+    (« net zero ») ; criminalité, police et prisons ; terrorisme et sécurité. Écartés : les deux guerres mondiales ; défense, Ukraine et OTAN.
+  - **Canada (13)**, remplace `civi-ca-1` à `10` : *Histoire et institutions* (4) : histoire (Nouvelle-France à la Confédération) ; fédéralisme
+    (aliénation de l'Ouest) ; monarchie, Commonwealth et identité ; politique contemporaine (Trudeau, Carney). *Société* (5) : Québec, langue et
+    souverainisme ; peuples autochtones et réconciliation ; immigration et multiculturalisme ; santé ; logement et coût de la vie. *Économie,
+    environnement, monde* (4) : économie et ressources naturelles ; environnement et climat (sables bitumineux) ; Arctique et souveraineté ;
+    relations Canada–États-Unis (droits de douane, « 51e État »).
+  - **Australie (10)** : *Histoire et institutions* (2) : histoire (colonie pénitentiaire, Gallipoli) ; système politique (vote obligatoire,
+    république ?). *Société* (5) : Aborigènes (Stolen Generations, référendum de la Voice) ; immigration et frontières (détention offshore) ;
+    multiculturalisme ; logement ; société et identité (réseaux sociaux interdits aux moins de 16 ans, sport) **à trancher**. *Économie, climat,
+    monde* (3) : économie et mines ; climat, incendies et charbon ; Chine, AUKUS et Indo-Pacifique.
+  - **Irlande (9)** : *Histoire* (2) : Grande Famine et diaspora ; indépendance, guerre civile et partition. *Brexit et le monde* (3) : Brexit,
+    frontière et protocole (vu de Dublin) ; réunification (sondages) ; neutralité et Union européenne. *Société et économie* (4) : économie
+    (« Celtic Tiger ») ; l'Église et la société (mariage, avortement) ; immigration et identité ; logement.
+  - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
+  - **Pas encore fait** : version téléphone des pages pays autres que les États-Unis ; descriptions et articles des titres des cartes cachées
+    derrière les flèches ; première vraie fiche (la prochaine : l'immigration, sur demande) ; « civi du jour » (B, maquette d'abord).
 
 ### Espace flashcards
 
