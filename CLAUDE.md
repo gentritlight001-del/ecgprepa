@@ -1622,33 +1622,26 @@ propriétaire (règle « maquette d'abord », section 1).
   - **Irlande (9)** : *Histoire* (2) : Grande Famine et diaspora ; indépendance, guerre civile et partition. *Brexit et le monde* (3) : Brexit,
     frontière et protocole (vu de Dublin) ; réunification (sondages) ; neutralité et Union européenne. *Société et économie* (4) : économie
     (« Celtic Tiger ») ; l'Église et la société (mariage, avortement) ; immigration et identité ; logement.
-  - **Civilisation hispanophone : listes proposées (6 décembre 2026, à valider ; le propriétaire a demandé « comme pour les USA », en tranchant)**.
-    Même format que l'anglais (index F, pages pays Q4, fiches express **en espagnol**, mêmes règles de gratuité), **on commence par l'Espagne seule** (demande du propriétaire, 6 décembre 2026), puis Mexique,
-    Cuba, Argentine, Chili (les autres pays de l'index actuel, Colombie, Pérou, Venezuela…, viennent plus tard). Les anciens chapitres
-    `civi-esp-N`, `civi-mexique-N`, `civi-cuba-N`, `civi-argentine-N`, `civi-chili-N` (60) et les DS `esp-ds1`, `esp-ds2` seraient supprimés
-    **à la mise en ligne seulement** (pas encore fait : rien n'est supprimé tant que le propriétaire n'a pas validé ces listes).
+  - **Civilisation hispanophone, en ligne le 6 décembre 2026** (même format que l'anglais, fiches futures **en espagnol**, première fiche de chaque pays
+    gratuite) : `deuxieme_annee/langues/espagnol/index.html` + `Espagne/`, `Mexique/`, `Cuba/`, `Argentine/`, `Chili/` (`index.html`), générés par
+    `python3 outils/civi-express/pages.py espagnol` à partir de `outils/civi-express/espagnol.py` (listes, descriptions **non vérifiées**,
+    images, sujets du moment, drapeaux ; `python3 outils/civi-express/espagnol.py` écrit `donnees-espagnol.json` avant). Feuille commune :
+    `deuxieme_annee/langues/commun/civilisation-express.css`. `pages.py` sans argument refait les deux langues. Les 60 anciens chapitres
+    `civi-esp/mexique/cuba/argentine/chili-N`, leurs PDF, leurs sources `outils/fiche-civi/` et les 2 DS (`esp-ds1`, `esp-ds2`) sont supprimés.
+    Les « sujets du moment » hispanophones mènent aux **articles d'actualité du site** (pas de fiche à écrire pour eux). Listes validées :
     **Espagne (26)** : *Histoire* (5) : Reconquista, Empire et Siècle d'or ; guerre civile ; franquisme ; Transition ; mémoire historique.
-    *Institutions* (5) : système politique (Cortès, gouvernement) ; monarchie ; communautés autonomes ; partis et fragmentation politique ;
-    corruption politique. *Territoires* (4) : nationalisme catalan et 2017 ; Pays basque et ETA ; langues de
-    l'Espagne ; España vaciada. *Société* (6) : immigration ; Ceuta, Melilla et le Maroc ; féminisme et violences de genre ; Vox et l'extrême
-    droite ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ; modèle
-    économique (tourisme, agriculture, renouvelables) ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
-    **Mexique (11)** : *Histoire* (3) : héritage précolombien et métissage ; indépendance et révolution ; PRI et « dictature parfaite ».
-    *Société* (5) : zapatisme et peuples indigènes ; narcotrafic et cartels ; féminicides ; migration et diaspora ; art et culture.
-    *Politique et monde* (3) : AMLO et la « quatrième transformation » (puis Sheinbaum) ; frontière avec les États-Unis et T-MEC ; histoire récente.
-    **Cuba (9)** : *Histoire* (3) : histoire de Cuba ; révolution ; Fidel Castro et le régime. *Régime et société* (3) : dissidence et répression ;
-    émigration ; réformes de Raúl Castro et Díaz-Canel. *Économie et monde* (3) : embargo américain ; « periodo especial » et crise actuelle ; Cuba et les États-Unis.
-    **Argentine (9)** : *Histoire* (3) : histoire ; péronisme ; dictature et guerre des Malouines. *Société* (3) : Mères de la place de Mai ; inégalités et
-    villas miseria ; droits des femmes. *Économie et politique* (3) : crises et dette ; Milei et la rupture libertarienne ; Brésil et Mercosur.
-    **Chili (10)** : *Histoire* (3) : histoire du Chili ; Allende et la voie chilienne ; coup d'État et dictature de Pinochet. *Économie et société* (4) :
-    modèle néolibéral ; inégalités sociales ; estallido social (2019) ; peuple mapuche. *Politique* (3) : transition démocratique ; processus
-    constitutionnel ; présidence Boric et alternance (**à vérifier** : résultat de la présidentielle de fin 2025). Total : 64 fiches.
-    Sujets du moment hispanophones : à proposer au propriétaire.
+    *Institutions* (5) : système politique ; monarchie ; communautés autonomes ; partis et fragmentation ; corruption. *Territoires* (4) :
+    nationalisme catalan ; Pays basque et ETA ; langues de l'Espagne ; España vaciada. *Société* (6) : immigration ; Ceuta, Melilla et le Maroc ;
+    féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
+    modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
+    **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
+    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Aucune fiche n'est écrite (cartes vers la 404).
+    Autres pays (Colombie, Pérou, Venezuela…) : plus tard. Allemand : plus tard.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
     chaque pays (`etats-unis/`, `royaume-uni/`, `canada/`, `australie/`, `irlande/` + `index.html`) sont générés par
     `python3 outils/civi-express/pages.py` (données `donnees.json` : titres, descriptions écrites de mémoire et **non vérifiées**, groupes,
-    drapeaux ; `IMAGES` : photos du site par fiche, dégradé du pays + numéro quand il n'y en a pas ; feuille `civilisation-express.css`,
+    drapeaux ; `IMAGES` : photos du site par fiche, dégradé du pays + numéro quand il n'y en a pas ; feuille `deuxieme_annee/langues/commun/civilisation-express.css`,
     téléphone sous 760 px). Ne pas modifier ces pages à la main : changer le script. **Aucune fiche n'est écrite** : chaque carte mène à
     `<pays>/<titre-slugifié>.html` (ou `sujets/<slug>.html`), donc à la 404, jusqu'à ce que la fiche existe (ajouter alors son nom à `FAITES` si on
     veut un traitement spécial, et poser la gratuité dans `auth.js` : l'ancienne règle `civi-xx-1.html` ne vise plus rien). Les anciens chapitres
