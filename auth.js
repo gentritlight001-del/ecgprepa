@@ -587,6 +587,8 @@
   function estCoursLangue2(id) {
     /* Première leçon de chaque pays (civi-xx-1) : gratuite. */
     if (/\/civi-[a-z]+-1\.html$/.test(id || '')) return false;
+    /* Fiches d'actualité (sujets du moment) : gratuites. */
+    if (/^deuxieme_annee\/langues\/[^/]+\/sujets\//.test(id || '')) return false;
     return /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/.+/.test(id || '') ||
            /^deuxieme_annee\/langues\/[^/]+\/(?!index\.html$)[^/]+\.html$/.test(id || '');
   }
