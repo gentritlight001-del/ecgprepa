@@ -1,6 +1,8 @@
 /* ══════════════════════════════════════════════════════════════
-   Schémas interactifs des fiches de cours particuliers (dérivation).
-   <div class="fig" data-schema="secante|derivee|variations" data-titre="…"></div>
+   Schémas interactifs des fiches de cours particuliers (dérivation, nombres).
+   <div class="fig" data-schema="secante|derivee|variations|ensembles|intervalle|diviseurs|crible" data-titre="…"></div>
+   Contrôles : 'range' (curseur, dec = décimales affichées), 'choix' (fonctions),
+   'boutons' (liste de valeurs { k, q, opts: [[valeur, libellé avec \( … \)]] }).
    Le script construit le dessin (SVG), le ou les curseurs et les valeurs lues.
    Toutes les écritures mathématiques sont en KaTeX (dans le SVG par
    <foreignObject>). Les couleurs viennent du CSS (fiche.css, classes .fig …).
@@ -174,6 +176,136 @@
     };
   }
 
+
+  /* ─── 4. ensembles de nombres : ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ ─── */
+  var ENS = ['\\mathbb{N}', '\\mathbb{Z}', '\\mathbb{D}', '\\mathbb{Q}', '\\mathbb{R}'];
+  var ENS_NOM = ['les entiers naturels', 'les entiers relatifs', 'les décimaux', 'les rationnels', 'les réels'];
+  var NOMBRES = {
+    n7:    { tex: '7', niv: 0, x: 640, y: 214, note: '\\(7\\) est un entier naturel : il est dans les cinq ensembles.' },
+    rac9:  { tex: '\\sqrt{9}', niv: 0, x: 730, y: 214, note: '\\(\\sqrt{9} = 3\\) : c’est un entier naturel, même écrit avec une racine.' },
+    m3:    { tex: '-3', niv: 1, x: 475, y: 190, note: '\\(-3\\) est négatif : il n’est pas dans \\(\\mathbb{N}\\), mais il est dans \\(\\mathbb{Z}\\).' },
+    f124:  { tex: '-\\frac{12}{4}', niv: 1, x: 475, y: 240, note: '\\(-\\frac{12}{4} = -3\\) : c’est un entier relatif, même écrit en fraction.' },
+    d025:  { tex: '0{,}25', niv: 2, x: 345, y: 190, note: '\\(0{,}25 = \\frac{25}{100}\\) : un décimal, qui n’est pas entier.' },
+    tiers: { tex: '\\frac{1}{3}', niv: 3, x: 215, y: 190, note: '\\(\\frac{1}{3} = 0{,}333\\ldots\\) : un rationnel qui n’est pas décimal (démontré plus bas).' },
+    rac2:  { tex: '\\sqrt{2}', niv: 4, x: 85, y: 190, note: '\\(\\sqrt{2}\\) n’est le quotient d’aucun couple d’entiers : il est irrationnel.' },
+    pi:    { tex: '\\pi', niv: 4, x: 85, y: 250, note: '\\(\\pi\\) est irrationnel (démontré en 1761 par Lambert, hors programme).' }
+  };
+  var AUTRES = [['1{,}5', 2, 345, 250], ['-\\frac{2}{7}', 3, 215, 250], ['0', 0, 820, 214]];
+  function ensembles(S) {
+    var N = NOMBRES[S.x], g = '';
+    var B = [[540, 136, 900, 290], [410, 104, 920, 314], [280, 72, 935, 334], [150, 42, 945, 352], [16, 12, 952, 372]];
+    for (var i = 4; i >= 0; i--) {
+      var b = B[i], dedans = i >= N.niv;
+      g += '<rect class="en' + (dedans ? ' en-in' : '') + '" x="' + b[0] + '" y="' + b[1] + '" width="' + (b[2] - b[0]) + '" height="' + (b[3] - b[1]) + '" rx="22"/>' +
+           lbl(b[0] + 16, b[1] + 24, ENS[i], { cls: dedans ? 'b' : 'g', w: 80 });
+    }
+    AUTRES.forEach(function (a) { g += lbl(a[2], a[3], a[0], { an: 'middle', cls: 'g', w: 120 }); });
+    Object.keys(NOMBRES).forEach(function (k) {
+      var m = NOMBRES[k];
+      if (k === S.x) g += '<circle class="en-pt" cx="' + m.x + '" cy="' + m.y + '" r="30"/>';
+      g += lbl(m.x, m.y, m.tex, { an: 'middle', cls: k === S.x ? 'o' : 'g', w: 120 });
+    });
+    var dans = ENS.slice(N.niv), hors = ENS.slice(0, N.niv);
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Plus petit ensemble qui le contient', tex: N.tex + ' \\in ' + ENS[N.niv], cls: 'o' },
+        { lab: 'Il appartient à', tex: dans.join(',\\ '), cls: '' },
+        { lab: 'Il n’appartient pas à', tex: hors.length ? hors.join(',\\ ') : '\\text{(aucun : il est partout)}', cls: '' }
+      ],
+      note: N.note
+    };
+  }
+
+  /* ─── 5. intervalle et valeur absolue : |x − a| ≤ r ─── */
+  function intervalle(S) {
+    var a = S.a, r = S.r, xr = [-7, 7], R = repere([40, 30, 920, 150], xr, [0, 1]), y = 120, X = R.X, g = '';
+    g += '<line class="ax" x1="30" y1="' + y + '" x2="930" y2="' + y + '"/>';
+    for (var k = -7; k <= 7; k++) {
+      g += '<line class="ax" x1="' + X(k).toFixed(1) + '" y1="' + (y - 7) + '" x2="' + X(k).toFixed(1) + '" y2="' + (y + 7) + '"/>';
+      g += lbl(X(k), y + 30, String(k).replace('-', '-'), { an: 'middle', cls: 'g sm', w: 60, h: 36 });
+    }
+    var g0 = X(a - r), g1 = X(a + r);
+    g += '<line class="iv" x1="' + g0.toFixed(1) + '" y1="' + y + '" x2="' + g1.toFixed(1) + '" y2="' + y + '"/>';
+    g += '<path class="iv-b" d="M' + (g0 + 10).toFixed(1) + ' ' + (y - 16) + 'H' + g0.toFixed(1) + 'V' + (y + 16) + 'H' + (g0 + 10).toFixed(1) + '"/>';
+    g += '<path class="iv-b" d="M' + (g1 - 10).toFixed(1) + ' ' + (y - 16) + 'H' + g1.toFixed(1) + 'V' + (y + 16) + 'H' + (g1 - 10).toFixed(1) + '"/>';
+    g += '<line class="iv-r" x1="' + X(a).toFixed(1) + '" y1="' + (y - 40) + '" x2="' + g1.toFixed(1) + '" y2="' + (y - 40) + '"/>';
+    g += '<line class="iv-r" x1="' + g0.toFixed(1) + '" y1="' + (y - 40) + '" x2="' + X(a).toFixed(1) + '" y2="' + (y - 40) + '"/>';
+    g += lbl((X(a) + g1) / 2, y - 62, 'r', { an: 'middle', cls: 'o', w: 60 }) + lbl((X(a) + g0) / 2, y - 62, 'r', { an: 'middle', cls: 'o', w: 60 });
+    g += '<circle class="pt" cx="' + X(a).toFixed(1) + '" cy="' + y + '" r="8"/>' + lbl(X(a), y - 22, 'a', { an: 'middle', cls: 'o', w: 40, h: 30 });
+    var I = '\\left[\\,' + nbT(a - r, 1).replace('{,}0', '') + '\\,;\\,' + nbT(a + r, 1).replace('{,}0', '') + '\\,\\right]';
+    var A = nbT(a, 1).replace('{,}0', ''), Rr = nbT(r, 1).replace('{,}0', '');
+    var ecart = a < 0 ? 'x + ' + nbT(-a, 1).replace('{,}0', '') : (a === 0 ? 'x' : 'x - ' + A);
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Les x à distance au plus ' + nb(r, 1).replace(',0', '') + ' de ' + nb(a, 1).replace(',0', ''), tex: '\\lvert ' + ecart + ' \\rvert \\le ' + Rr, cls: 'o' },
+        { lab: 'C’est l’intervalle', tex: 'x \\in ' + I, cls: '' }
+      ],
+      note: 'Le centre de l’intervalle est \\(a\\), son rayon \\(r\\) : on va de \\(a - r\\) à \\(a + r\\).'
+    };
+  }
+
+  /* ─── 6. diviseurs : les rectangles de n carreaux ─── */
+  function diviseurs(S) {
+    var n = S.n, P = [], D = [], g = '';
+    for (var a = 1; a * a <= n; a++) if (n % a === 0) P.push([a, n / a]);
+    for (var d = 1; d <= n; d++) if (n % d === 0) D.push(d);
+    var somme = P.reduce(function (s, p) { return s + p[1]; }, 0), maxA = P[P.length - 1][0];
+    var c = Math.min(28, Math.floor((900 - 36 * (P.length - 1)) / somme), Math.floor(150 / maxA)), x = 30;
+    var y0 = Math.max(16, Math.round((236 - (maxA * c + 48)) / 2));   /* bloc centré en hauteur */
+    P.forEach(function (p) {
+      var w = p[1] * c, h = p[0] * c, x0 = x;
+      for (var i = 0; i < p[0]; i++) for (var j = 0; j < p[1]; j++)
+        g += '<rect class="dv' + (D.length === 2 ? ' dv-p' : '') + '" x="' + (x0 + j * c + 1).toFixed(1) + '" y="' + (y0 + i * c + 1).toFixed(1) + '" width="' + (c - 2) + '" height="' + (c - 2) + '" rx="' + Math.min(4, c / 4).toFixed(1) + '"/>';
+      g += lbl(x0 + w / 2, y0 + h + 26, p[0] + ' \\times ' + p[1], { an: 'middle', cls: 'b sm', w: Math.max(120, w + 20), h: 36 });
+      x += w + 36;
+    });
+    var note = n === 1 ? '\\(1\\) n’a qu’un seul diviseur : il n’est pas premier.'
+      : D.length === 2 ? 'Un seul rectangle, \\(1 \\times ' + n + '\\) : \\(' + n + '\\) n’a que deux diviseurs, \\(1\\) et lui-même. Il est premier.'
+      : 'Chaque rectangle donne deux diviseurs : sa largeur et sa longueur.' + (Math.round(Math.sqrt(n)) ** 2 === n ? ' Le carré \\(' + Math.sqrt(n) + ' \\times ' + Math.sqrt(n) + '\\) n’en donne qu’un : \\(' + n + '\\) a un nombre impair de diviseurs.' : '');
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Diviseurs de ' + n, tex: D.join(',\\ '), cls: 'o' },
+        { lab: 'Nombre de diviseurs', tex: String(D.length) + (n === 1 ? '' : D.length === 2 ? '\\ \\text{: premier}' : '\\ \\text{: pas premier}'), cls: '' }
+      ],
+      note: note
+    };
+  }
+
+  /* ─── 7. crible d'Ératosthène ─── */
+  var CRIBLE_P = [2, 3, 5, 7];
+  function crible(S) {
+    var e = S.e, g = '', w = 92, h = 42, x0 = 20, y0 = 12, reste = 0;
+    function plusPetit(m) { for (var d = 2; d * d <= m; d++) if (m % d === 0) return d; return m; }
+    for (var m = 1; m <= 100; m++) {
+      var i = Math.floor((m - 1) / 10), j = (m - 1) % 10, x = x0 + j * w, y = y0 + i * h, sp = plusPetit(m);
+      var barre = m > 1 && sp !== m && CRIBLE_P.indexOf(sp) !== -1 && CRIBLE_P.indexOf(sp) < e;
+      var trouve = CRIBLE_P.indexOf(m) !== -1 && CRIBLE_P.indexOf(m) < e;
+      var cls = m === 1 ? 'cb-un' : barre ? 'cb-x cb' + sp : (trouve || (e === 4 && sp === m)) ? 'cb-pr' : 'cb-n';
+      if (!barre && m > 1) reste++;
+      g += '<rect class="cb-c ' + cls + '" x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (w - 4) + '" height="' + (h - 4) + '" rx="6"/>';
+      g += '<text class="cb-t ' + cls + '" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 7) + '" text-anchor="middle">' + m + '</text>';
+      if (barre) g += '<line class="cb-l cb' + sp + '" x1="' + (x + 14) + '" y1="' + (y + h - 8) + '" x2="' + (x + w - 14) + '" y2="' + (y + 8) + '"/>';
+    }
+    var notes = [
+      'On part de tous les nombres de \\(2\\) à \\(100\\) (\\(1\\) n’est pas premier). Clique sur les étapes.',
+      '\\(2\\) est premier : on l’entoure et on barre tous ses multiples (\\(4, 6, 8, \\ldots\\)), qui ne sont pas premiers.',
+      'Le premier nombre non barré, \\(3\\), est premier : on barre ses multiples qui restent (\\(9, 15, 21, \\ldots\\)).',
+      'Puis \\(5\\) : on barre \\(25, 35, 55, \\ldots\\) (ses autres multiples étaient déjà barrés).',
+      'Enfin \\(7\\) : on barre \\(49, 77, 91\\). Comme \\(11 \\times 11 = 121 > 100\\), tous les nombres qui restent sont premiers.'
+    ];
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Nombres encore non barrés', tex: String(reste), cls: 'o' },
+        { lab: e === 4 ? 'Nombres premiers jusqu’à 100' : 'Nombres premiers déjà sûrs', tex: e === 4 ? '25' : (e ? CRIBLE_P.slice(0, e).join(',\\ ') : '\\text{aucun pour l’instant}'), cls: '' }
+      ],
+      note: notes[e]
+    };
+  }
+
   /* ─── fabrique ─── */
   var TYPES = {
     secante: {
@@ -190,6 +322,26 @@
       etat: function () { return { a: -1.7 }; },
       ctl: function () { return [{ k: 'a', t: 'range', tex: 'a', min: -2.2, max: 2.2, step: 0.05 }]; },
       draw: variations, hauteur: 350
+    },
+    ensembles: {
+      etat: function () { return { x: 'tiers' }; },
+      ctl: function () { return [{ k: 'x', t: 'boutons', q: 'Choisis un nombre', opts: Object.keys(NOMBRES).map(function (k) { return [k, '\\(' + NOMBRES[k].tex + '\\)']; }) }]; },
+      draw: ensembles, hauteur: 384
+    },
+    intervalle: {
+      etat: function () { return { a: 1, r: 2 }; },
+      ctl: function () { return [{ k: 'a', t: 'range', tex: 'a', min: -4, max: 4, step: 0.5, dec: 1 }, { k: 'r', t: 'range', tex: 'r', min: 0.5, max: 3, step: 0.5, dec: 1 }]; },
+      draw: intervalle, hauteur: 170
+    },
+    diviseurs: {
+      etat: function () { return { n: 12 }; },
+      ctl: function () { return [{ k: 'n', t: 'range', tex: 'n', min: 1, max: 36, step: 1, dec: 0 }]; },
+      draw: diviseurs, hauteur: 236
+    },
+    crible: {
+      etat: function () { return { e: 0 }; },
+      ctl: function () { return [{ k: 'e', t: 'boutons', q: 'Les étapes du crible', opts: [[0, 'Départ'], [1, 'Multiples de 2'], [2, 'de 3'], [3, 'de 5'], [4, 'de 7']] }]; },
+      draw: crible, hauteur: 446
     }
   };
 
@@ -215,7 +367,7 @@
     function synchroniser() {
       Object.keys(ins).forEach(function (k) {
         ins[k].value = S[k];
-        if (vals[k]) vals[k].innerHTML = K(ins[k].getAttribute('data-tex') + ' = ' + nbT(+S[k], 2));
+        if (vals[k]) vals[k].innerHTML = K(ins[k].getAttribute('data-tex') + ' = ' + nbT(+S[k], +ins[k].getAttribute('data-dec')));
       });
     }
     function maj() {
@@ -240,11 +392,27 @@
             g.appendChild(bt);
           });
           w.appendChild(g); ctl.appendChild(w);
+        } else if (c.t === 'boutons') {
+          var wb = html('div', 'fig-c fig-choix', '<span class="fig-q">' + (c.q || 'Choisis') + '</span>');
+          var gb = html('div', 'fig-seg');
+          c.opts.forEach(function (o) {
+            var bt = html('button', 'fig-chip', T(o[1]));
+            bt.type = 'button';
+            bt.setAttribute('aria-pressed', o[0] === S[c.k] ? 'true' : 'false');
+            bt.addEventListener('click', function () {
+              S[c.k] = o[0];
+              Array.prototype.forEach.call(gb.children, function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
+              maj();
+            });
+            gb.appendChild(bt);
+          });
+          wb.appendChild(gb); ctl.appendChild(wb);
         } else {
           var w2 = html('label', 'fig-c fig-range', '<span class="fig-q">Fais glisser le curseur</span><b class="fig-v"></b>');
           var inp = document.createElement('input');
           inp.type = 'range'; inp.min = c.min; inp.max = c.max; inp.step = c.step; inp.value = S[c.k];
           inp.setAttribute('data-tex', c.tex);
+          inp.setAttribute('data-dec', c.dec == null ? 2 : c.dec);
           inp.setAttribute('aria-label', 'Curseur ' + c.tex);
           inp.addEventListener('input', function () { S[c.k] = +inp.value; maj(); });
           w2.appendChild(inp); ctl.appendChild(w2);
