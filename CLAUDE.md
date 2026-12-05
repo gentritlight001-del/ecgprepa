@@ -1500,7 +1500,7 @@ faits : Royaume-Uni chapitres 1 (histoire), 2 (système politique), 3 (Brexit), 
 
 Le propriétaire remplace les gros chapitres de civilisation par deux formats légers, pour traiter **beaucoup plus de sujets** :
 **A. la fiche express** (une page, 5 minutes, un sujet : cette section) ; **B. la « civi du jour »** (3 minutes, pas encore commencée : maquette
-d'abord). **Rien n'est encore sur le site** : tout est sur la toile Design « Civi légère : fiche d'une page et civi du jour »
+d'abord). **Seuls l'index et les 5 pages pays sont en ligne** (5 décembre 2026, voir « Mise en ligne de la civilisation anglophone » plus bas) ; les fiches elles-mêmes sont encore sur la toile Design « Civi légère : fiche d'une page et civi du jour »
 (https://claude.ai/artifact/3YXcfGCugjPF42niUDqk2m, planche modèle `project/Fiche9.dc.html`, fichier `canvas.json`), validée pour le sujet
 **États-Unis, fiche 09, « Poverty and inequality »**. Copie du modèle : `outils/civi-express/modele-fiche9.dc.html` (les images y sont des
 assets de la toile `/_blob/<id>` : à renvoyer comme assets pour une nouvelle fiche). Demande type : « Fais la fiche express sur X ». Les
@@ -1554,13 +1554,13 @@ propriétaire (règle « maquette d'abord », section 1).
   (le Census donne 13,4 % en 2025 pour la mesure officielle) ; ligne de pauvreté d'environ 27 000 $ pour une famille de trois ; 114 % de KFF
   (même plan, après crédits d'impôt : +58 % en moyenne pour les primes payées).
 - **Index « Civilisation anglophone », maquette F validée (5 décembre 2026)** : toile https://claude.ai/artifact/3YXcfGCugjPF42niUDqk2m
-  (`IndexF.dc.html`, bureau ; `IndexFm.dc.html`, téléphone 390 px), il remplacera `deuxieme_annee/langues/anglais/index.html` (même nom de
+  (`IndexF.dc.html`, bureau ; `IndexFm.dc.html`, téléphone 390 px), il a remplacé `deuxieme_annee/langues/anglais/index.html` (même nom de
   fichier, section 1). Fond sombre : titre, phrase et recherche ; **« Les sujets du moment » en carrousel de cartes photo tout au début** (pas de
   filtre, pas de gros chiffres) ; tuile « À la une » (dernière fiche faite) ; tuiles par pays (États-Unis 7 colonnes, Royaume-Uni 5, Canada,
   Australie, Irlande 4 chacune) avec **le vrai drapeau en fond atténué**, nombre de fiches, nom, « Pour commencer » (6 fiches aux États-Unis, 4 au
   Royaume-Uni, 5 ailleurs, alignées pour ne laisser aucun vide) et « Voir les N fiches → ». Ni séparation par thème, ni priorités, ni
   statistiques, **pas d'article devant les titres de l'index** (« Les 250 ans… » reste tel quel). Les anciens chapitres `civi-us-N`,
-  `civi-uk-N`, `civi-ca-N` sont **amenés à disparaître** : aucun lien vers eux depuis ces pages.
+  `civi-uk-N`, `civi-ca-N` ont été **supprimés** le 5 décembre 2026 (avec leurs PDF, leurs sources `outils/fiche-civi/` et les images non reprises) : aucun lien vers eux.
 - **Page d'un pays, maquette Q4 validée (5 décembre 2026)** : `IndexQ4.dc.html` (États-Unis, modèle), `IndexQ4m.dc.html` (téléphone),
   `IndexQ4uk`, `IndexQ4ca`, `IndexQ4au`, `IndexQ4ie` (autres pays). Après plusieurs essais refusés (liste en deux colonnes, affiches, grosse tuile
   de 47 lignes) : barre noire, fil, **bandeau du pays** (drapeau atténué, grand nombre de fiches, nom, « 3 déblocages Premium ce mois-ci »), **recherche de la
@@ -1623,8 +1623,15 @@ propriétaire (règle « maquette d'abord », section 1).
     frontière et protocole (vu de Dublin) ; réunification (sondages) ; neutralité et Union européenne. *Société et économie* (4) : économie
     (« Celtic Tiger ») ; l'Église et la société (mariage, avortement) ; immigration et identité ; logement.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
-  - **Pas encore fait** : version téléphone des pages pays autres que les États-Unis ; descriptions et articles des titres des cartes cachées
-    derrière les flèches ; première vraie fiche (la prochaine : l'immigration, sur demande) ; « civi du jour » (B, maquette d'abord).
+  - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
+    chaque pays (`etats-unis/`, `royaume-uni/`, `canada/`, `australie/`, `irlande/` + `index.html`) sont générés par
+    `python3 outils/civi-express/pages.py` (données `donnees.json` : titres, descriptions écrites de mémoire et **non vérifiées**, groupes,
+    drapeaux ; `IMAGES` : photos du site par fiche, dégradé du pays + numéro quand il n'y en a pas ; feuille `civilisation-express.css`,
+    téléphone sous 760 px). Ne pas modifier ces pages à la main : changer le script. **Aucune fiche n'est écrite** : chaque carte mène à
+    `<pays>/<titre-slugifié>.html` (ou `sujets/<slug>.html`), donc à la 404, jusqu'à ce que la fiche existe (ajouter alors son nom à `FAITES` si on
+    veut un traitement spécial, et poser la gratuité dans `auth.js` : l'ancienne règle `civi-xx-1.html` ne vise plus rien). Les anciens chapitres
+    sont supprimés (choix du propriétaire) ; les cartes « Réviser le cours » des articles qui y menaient ont été retirées. La « civi du jour »
+    est **abandonnée**. À faire : descriptions des cartes à vérifier, Australie « Société et identité » à trancher, espagnol et allemand plus tard.
 
 ### Espace flashcards
 

@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Pages de la civilisation anglophone (maquettes F et Q4 validées, décembre 2026).
+
+Écrit l'index `deuxieme_annee/langues/anglais/index.html` et la page de chaque pays
+(`<pays>/index.html`) à partir de `donnees.json` (titres, descriptions, groupes, drapeaux)
+et de `IMAGES` (photos du site). Une fiche écrite = son nom dans `FAITES` (lien actif) ;
+les autres cartes mènent à la page 404 tant que la fiche n'existe pas.
+La feuille de style est `deuxieme_annee/langues/anglais/civilisation-express.css`.
+Usage : python3 outils/civi-express/pages.py
+"""
+import json
+import os
+import re
+import unicodedata
+from html import escape
+
+RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'anglais')
+DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees.json'), encoding='utf-8'))
+DOSSIER = {'us': 'etats-unis', 'uk': 'royaume-uni', 'ca': 'canada', 'au': 'australie', 'ie': 'irlande'}
+ACT = '../../../actualites/en/images/'
+
+# Photos du site (chemin depuis le dossier `anglais/`), une par fiche quand le site en a une qui convient.
+IMAGES = {
+    'us': {1: 'etats-unis/images/histoire-declaration.webp', 3: 'etats-unis/images/droits-civiques-greensboro.webp',
+           4: 'etats-unis/images/reve-americain-soupe-populaire.webp', 5: 'etats-unis/images/histoire-apollo-11.webp',
+           6: ACT + '25-ans-11-septembre-2026.webp', 7: 'etats-unis/images/constitution-signature.webp',
+           8: 'etats-unis/images/federalisme-little-rock.webp', 9: 'etats-unis/images/constitution-bureau-ovale.webp',
+           10: 'etats-unis/images/constitution-capitole.webp', 11: 'etats-unis/images/constitution-cour-supreme.webp',
+           12: 'etats-unis/images/elections-isoloirs.webp', 13: 'etats-unis/images/elections-trump-meeting.webp',
+           14: 'etats-unis/images/constitution-gerrymander.webp', 15: ACT + 'us-no-kings-vote-early-2026.webp',
+           17: 'etats-unis/images/reve-americain-maison-tourbe.webp', 18: 'etats-unis/images/reve-americain-mere-migrante.webp',
+           19: 'etats-unis/images/immigration-loi-1965.webp', 20: 'etats-unis/images/immigration-mur-tijuana.webp',
+           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-civiques-selma-pont.webp',
+           27: 'etats-unis/images/pauvrete-medicare-1965.webp', 29: ACT + 'abortion-usa-2026.webp',
+           31: ACT + 'us-tennessee-execution-ratee-2026.webp', 32: ACT + 'us-cornell-jane-doe-2026.webp',
+           34: ACT + 'pen-america-censorship.webp', 35: ACT + 'spacex-ipo-bourse-2026.webp',
+           36: ACT + 'trump-tariffs-supreme-court.webp', 38: ACT + 'us-meta-amende-25-milliards-nouveau-mexique-2026.webp',
+           39: ACT + 'tiktok-amende-400-millions-2026.webp', 42: ACT + 'trump-ai-summit-white-house-2026.webp',
+           43: ACT + 'trump-climat-2026.webp', 44: ACT + 'us-vehicle-efficiency-standards-2026.webp',
+           45: ACT + 'us-iraq-withdrawal-complete-2026.webp', 46: ACT + 'trump-xi-jinping-maison-blanche-2026.webp',
+           47: ACT + 'bad-bunny-superbowl-2026.webp'},
+    'uk': {1: 'royaume-uni/images/monarchie-jubile-victoria-1897.webp', 2: 'royaume-uni/images/histoire-crystal-palace.webp',
+           5: 'royaume-uni/images/systeme-westminster.webp', 6: 'royaume-uni/images/monarchie-buckingham-palace.webp',
+           7: 'royaume-uni/images/systeme-lords.webp', 8: ACT + 'uk-local-elections-2026.webp',
+           9: 'royaume-uni/images/ecosse-royal-mile.webp', 10: 'royaume-uni/images/galles-conwy.webp',
+           11: 'royaume-uni/images/brexit-frontiere-belleek.webp', 13: 'royaume-uni/images/brexit-foule-31-janvier-2020.webp',
+           14: ACT + 'uk-poland-northolt-treaty-2026.webp', 15: 'royaume-uni/images/special-churchill-truman-1946.webp',
+           16: 'royaume-uni/images/commonwealth-chogm-antigua-2026.webp', 17: ACT + 'uk-burnham-excuses-traite-esclaves-2026.webp',
+           18: 'royaume-uni/images/immigration-sunak-stop-the-boats-2024.webp', 19: 'royaume-uni/images/multiculturalisme-brick-lane.webp',
+           20: 'royaume-uni/images/genre-pankhurst-arrestation-1914.webp', 22: 'royaume-uni/images/education-eton.webp',
+           23: 'royaume-uni/images/pauvrete-manifestation-cout-vie-2022.webp', 24: 'royaume-uni/images/welfare-attlee-1945.webp',
+           25: 'royaume-uni/images/logement-grenfell.webp', 26: 'royaume-uni/images/sante-bevan-park-hospital-1948.webp',
+           27: 'royaume-uni/images/city-skyline.webp', 29: 'royaume-uni/images/medias-broadcasting-house.webp',
+           30: ACT + 'uk-social-media-ban-under16-2026.webp', 31: ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp',
+           32: 'royaume-uni/images/pop-beatles-new-york.webp', 33: 'royaume-uni/images/climat-eolien-barrow.webp'},
+    'ca': {2: ACT + 'canada-alberta-referendum-2026.webp', 4: ACT + 'canada-budget-federal-carney-2026.webp',
+           6: ACT + 'canada-journee-verite-reconciliation-2026.webp', 10: ACT + 'canada-lng-phase-2-pipeline-2026.webp',
+           11: ACT + 'canada-incendies.webp', 13: ACT + 'canada-carney-trump-apec-shenzhen-accord-commercial-2026.webp'},
+    'au': {3: ACT + 'australia-indigenous-compensation.webp', 7: ACT + 'australia-social-media.webp', 10: ACT + 'aukus-2026.webp'},
+    'ie': {2: 'royaume-uni/images/irlande-free-derry.webp', 3: 'royaume-uni/images/brexit-frontiere-belleek.webp',
+           6: ACT + 'irlande-manifestation-data-centers-2026.webp'},
+}
+# Position du cadrage (object-position) quand le sujet n'est pas au centre.
+CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%'}
+
+# Sujets du moment : fiches d'actualité (gratuites). Les 3 derniers sont transversaux : index seulement.
+SUJETS = [
+    ('25-ans-apres-le-11-septembre', 'ANNIVERSAIRE', '25 ans après le 11 septembre', 'Mémoire et bilan de vingt-cinq ans de guerre contre la terreur.', ACT + '25-ans-11-septembre-2026.webp', '#e0525f'),
+    ('les-250-ans-de-l-independance', 'ANNIVERSAIRE', 'Les 250 ans de l’indépendance', 'Les célébrations de 2026 et ce que l’on fête vraiment.', 'etats-unis/images/constitution-independence-hall.webp', '#6c9be0'),
+    ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
+    ('la-guerre-en-iran', 'CONFLIT', 'La guerre en Iran', 'Origines, acteurs et conséquences pour la région et les États-Unis.', ACT + 'us-senat-pouvoirs-de-guerre-iran-2026.webp', '#e68a4a'),
+    ('l-amerique-inabordable', 'ENJEU', 'L’Amérique inabordable', 'Logement, santé, études : pourquoi la vie est devenue chère.', ACT + 'fed-hausse-taux-iran-2026.webp', '#3fc0b8'),
+    ('les-jo-et-la-coupe-du-monde', 'ÉVÉNEMENT', 'Les JO et la Coupe du monde', 'Billets, sécurité, soft power : ce que le sport dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
+    ('l-intelligence-artificielle', 'ENJEU', 'L’intelligence artificielle', 'Régulation, emploi, rivalité entre les grandes puissances.', ACT + 'trump-ai-summit-white-house-2026.webp', '#5fb0e8'),
+    ('les-questions-de-genre', 'DÉBAT', 'Les questions de genre', 'Droits, débats et fractures dans les pays anglophones.', None, '#d77bb0'),
+]
+# Sujet du moment rangé au début de la rangée de son thème (États-Unis).
+SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
+FAITES = set()  # slugs des fiches déjà écrites (liens actifs)
+
+
+def nbsp(t):
+    return re.sub(r' ([?!:;»%])', ' \\1', t.replace('« ', '« '))
+
+
+def slug(t):
+    s = unicodedata.normalize('NFD', t.lower().replace('’', "'")).encode('ascii', 'ignore').decode()
+    return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s)).strip('-')
+
+
+def attr(t):
+    return escape(t, quote=True)
+
+
+def carte(href, img, cadre, pastille, libre, titre, desc, couleurs, num=None):
+    if img:
+        im = f'<img src="{img}" alt="" loading="lazy" style="object-position:{cadre}">'
+        cl = 'im'
+    else:
+        im = f'<span class="gros">{num}</span>' if num else ''
+        cl = 'im sans'
+    bad = '<span class="gr">GRATUITE</span>' if libre else f'<span class="lk" title="Premium">{DONNEES["lock"]}</span>'
+    pst = f'<span class="pill">{pastille}</span>'
+    return (f'<a class="cx-carte" href="{href}" data-t="{attr(titre.lower())}"><div class="{cl}" style="--g1:{couleurs[0]};--g2:{couleurs[1]}">{im}'
+            f'<div class="g">{pst}</div><div class="d">{bad}</div></div>'
+            f'<div class="tx"><h3>{nbsp(titre)}</h3><p>{nbsp(desc)}</p></div></a>')
+
+
+def rangee(titre, nb, cartes):
+    long_ = nb > 4
+    fl = ('<span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button>'
+          '<button type="button" class="sv" aria-label="Suivant">→</button></span>') if long_ else ''
+    return (f'<section class="cx-rangee"><div class="cx-rt"><div><h2>{nbsp(titre)}</h2><span class="n">{nb} FICHES</span></div>{fl}</div>'
+            f'<div class="cx-cartes{" long" if long_ else ""}">{cartes}</div></section>')
+
+
+def barre(prof, fil):
+    r = '../' * prof
+    liens = ''.join(f'<a href="{h}">{t}</a><i>/</i>' for t, h in fil[:-1])
+    return (f'<nav class="barre sn sn-cours sn-anglais">\n  <a class="logo sn-logo" href="{r}../../../index.html">ECG Prépa</a>\n'
+            f'  <div class="ariane sn-fil" aria-label="Fil d\'Ariane">\n    <a href="{r}../../../index.html">Accueil</a><i>/</i>\n'
+            f'    <a href="{r}../../index.html">2e année</a><i>/</i>\n    <a href="{r}../index.html">Langues</a><i>/</i>\n    {liens}<b>{fil[-1][0]}</b>\n  </div>\n'
+            f'  <div class="nav-right"></div>\n</nav>')
+
+
+def tete(titre, desc, prof, canon):
+    r = '../' * (prof + 3)
+    return f'''<!DOCTYPE html>
+<html lang="fr" data-langue="anglais">
+<head>
+<script src="{r}auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{titre}</title>
+<meta name="description" content="{attr(desc)}">
+<link rel="canonical" href="https://ecg-prepa.fr/{canon}">
+<link rel="stylesheet" href="{r}fonts/fonts.css">
+<link rel="stylesheet" href="{'../' * prof}civilisation-express.css">
+<link rel="stylesheet" href="{r}barre-section.css">
+</head>
+'''
+
+
+SCRIPT = '''<script>
+(function () {
+  var d = document;
+  d.querySelectorAll('.cx-rangee').forEach(function (r) {
+    var c = r.querySelector('.cx-cartes'), p = r.querySelector('.pr'), s = r.querySelector('.sv');
+    if (!p) return;
+    function pas() { return c.clientWidth + 18; }
+    p.onclick = function () { c.scrollBy({ left: -pas(), behavior: 'smooth' }); };
+    s.onclick = function () { c.scrollBy({ left: pas(), behavior: 'smooth' }); };
+  });
+  var q = d.getElementById('cx-q'); if (!q) return;
+  var liste = d.getElementById('cx-res'), tout = JSON.parse(d.getElementById('cx-fiches').textContent);
+  function net(t) { return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); }
+  q.addEventListener('input', function () {
+    var v = net(q.value.trim());
+    d.body.classList.toggle('cx-cherche', v.length > 0);
+    d.querySelectorAll('.cx-rangee').forEach(function (r) {
+      var n = 0;
+      r.querySelectorAll('.cx-carte').forEach(function (a) {
+        var ok = !v || net(a.getAttribute('data-t')).indexOf(v) > -1; a.style.display = ok ? '' : 'none'; if (ok) n++;
+      });
+      r.style.display = n ? '' : 'none';
+    });
+    if (!liste) return;
+    if (!v) { liste.innerHTML = ''; return; }
+    var rs = tout.filter(function (f) { return net(f.t).indexOf(v) > -1; }).slice(0, 12);
+    liste.innerHTML = rs.length ? rs.map(function (f) { return '<a href="' + f.u + '"><b>' + f.t + '</b><span>' + f.p + '</span></a>'; }).join('') : '<p>Aucune fiche pour cette recherche.</p>';
+  });
+  d.addEventListener('keydown', function (e) { if (e.key === '/' && d.activeElement.tagName !== 'INPUT') { e.preventDefault(); q.focus(); } });
+})();
+</script>'''
+
+
+def fiches_pays(c):
+    """[(groupe, [(n, titre, desc, href, img, cadre, libre)])] avec les sujets du moment (États-Unis)."""
+    code = c['code']
+    out = []
+    for g in c['groupes']:
+        lignes = []
+        if code == 'us':
+            for i in SUJ_US.get(g['nom'], []):
+                s = SUJETS[i]
+                lignes.append(('ACTU', s[2], s[3], f'sujets/{s[0]}.html', s[4], '50% 40%', True, None))
+        for n in g['fiches']:
+            t = c['titres'][str(n)]
+            img = IMAGES[code].get(n)
+            lignes.append((f'{n:02d}', t, c['descr'][str(n)], f'{slug(t)}.html', img, CADRAGE.get((code, n), '50% 40%'), n == 1, n))
+        out.append((g['nom'], lignes))
+    return out
+
+
+def page_pays(c):
+    code = c['code']
+    dos = DOSSIER[code]
+    total = sum(len(g['fiches']) for g in c['groupes'])
+    g1, g2 = c['couleurs']
+    rows = ''
+    for nom, lignes in fiches_pays(c):
+        cartes = ''
+        for pst, t, ds, href, img, cadre, libre, n in lignes:
+            im = None if not img else ('../' + img)
+            cartes += carte(href, im, cadre, pst, libre, t, ds, c['couleurs'], pst if pst != 'ACTU' else None)
+        rows += rangee(nom, len(lignes), cartes)
+    first = 18 if code == 'us' else 1
+    t1 = c['titres'][str(first)]
+    img1 = IMAGES[code].get(first)
+    lab = 'NOUVELLE FICHE · LA PLUS RÉCENTE' if code == 'us' else 'COMMENCER ICI · FICHE GRATUITE'
+    bg = f'<img src="../{img1}" alt="" style="object-position:{CADRAGE.get((code, first), "50% 40%")}">' if img1 else ''
+    nom_recherche = 'les États-Unis' if code == 'us' else c['nom']
+    fiches = [{'t': t, 'u': slug(t) + '.html', 'p': c['nom']} for t in c['titres'].values()]
+    fil = [('Civilisation', '../index.html'), (c['nom'], '')]
+    corps = f'''<body class="cx cx-pays">
+{barre(1, fil)}
+<main class="cx-in">
+<div class="cx-banniere" style="--g1:{g1};--g2:{g2}"><div class="drap">{c['flag']}</div>
+<div class="h"><span class="m">{c['label']}</span><span class="m pr">{DONNEES['lock']} 3 DÉBLOCAGES PREMIUM CE MOIS-CI</span></div>
+<div class="b"><span class="nb">{total}</span><div><h1>{c['nom']}</h1><p>{total} fiches de 5 minutes, rangées par grand thème.</p></div></div></div>
+<div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher une fiche sur {nom_recherche}…" aria-label="Chercher une fiche" autocomplete="off"></div>
+<a class="cx-une" href="{slug(t1)}.html"><div class="ph">{bg}</div><div class="vo"></div><div class="tt"><span class="m">{lab}</span><h2>{nbsp(t1)}</h2>{'' if code != 'us' else ''}<span class="btn">Lire la fiche →</span></div></a>
+{rows}
+</main>
+<script type="application/json" id="cx-fiches">{json.dumps(fiches, ensure_ascii=False)}</script>
+{SCRIPT}
+</body>
+</html>
+'''
+    html = tete(f'{c["nom"]} · Civilisation anglophone', f'Civilisation anglophone : {total} fiches de 5 minutes sur {nom_recherche}, rangées par grand thème (histoire, institutions, société, économie).', 1, f'deuxieme_annee/langues/anglais/{dos}/index.html') + corps
+    open(os.path.join(BASE, dos, 'index.html'), 'w', encoding='utf-8').write(html)
+
+
+def page_index():
+    cs = DONNEES['countries']
+    us = cs[0]
+    # sujets du moment
+    sj = ''
+    for slg, tag, t, ds, img, ac in SUJETS:
+        im = f'<img src="{img}" alt="" loading="lazy">' if img else ''
+        sj += (f'<a class="cx-sujet" href="sujets/{slg}.html" style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
+               f'<span class="tag"><i></i>{tag}</span></div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
+    # à la une
+    t18 = us['titres']['18']
+    une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t18)}.html"><div class="ph"><img src="{IMAGES["us"][18]}" alt="" style="object-position:50% 30%"></div><div class="vo"></div>'
+           f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t18)}</h2><p>Cinq idées, quatre chiffres, cinq dates et dix mots pour parler du rêve américain.</p><span class="btn">Lire la fiche →</span></div></a>')
+    spans = {'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}
+    tiles = ''
+    allf = []
+    for c in cs:
+        code = c['code']
+        total = sum(len(g['fiches']) for g in c['groupes'])
+        ordre = [n for g in c['groupes'] for n in g['fiches']]
+        k = 6 if code == 'us' else 4 if code == 'uk' else 5
+        pv = ''.join(f'<div class="pv"><span>{n:02d}</span>{nbsp(c["titres"][str(n)])}</div>' for n in ordre[:k])
+        for n in ordre:
+            allf.append({'t': c['titres'][str(n)], 'u': f'{DOSSIER[code]}/{slug(c["titres"][str(n)])}.html', 'p': c['nom']})
+        tiles += (f'<a class="cx-tuile s{spans[code]}" href="{DOSSIER[code]}/index.html" style="--g1:{c["couleurs"][0]};--g2:{c["couleurs"][1]}"><div class="drap">{c["flag"]}</div>'
+                  f'<div class="h"><span class="m">{c["label"]}</span><span class="m">{total} FICHES</span></div>'
+                  f'<div class="b"><span class="nb">{total}</span><h2>{c["nom"]}</h2></div><div class="m pc">POUR COMMENCER</div><div class="pvs{" deux" if code == "us" else ""}">{pv}</div>'
+                  f'<span class="btn">Voir les {total} fiches →</span></a>')
+    for s in SUJETS:
+        allf.append({'t': s[2], 'u': f'sujets/{s[0]}.html', 'p': 'Sujet du moment'})
+    corps = f'''<body class="cx cx-index">
+{barre(0, [('Civilisation', '')])}
+<main class="cx-in">
+<header class="cx-titre"><span class="m">ANGLAIS · 2E ANNÉE</span><h1>Civilisation anglophone</h1><p>Une fiche, un sujet, cinq minutes : les idées à retenir, les chiffres, les dates et le vocabulaire.</p></header>
+<div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher un sujet…" aria-label="Chercher un sujet" autocomplete="off"></div>
+<div id="cx-res" class="cx-res"></div>
+<section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les sujets du moment</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
+{une}
+<section class="cx-pays"><span class="m or">LES FICHES PAR PAYS</span><div class="cx-bento">{tiles}</div></section>
+</main>
+<script type="application/json" id="cx-fiches">{json.dumps(allf, ensure_ascii=False)}</script>
+{SCRIPT}
+</body>
+</html>
+'''
+    html = tete('Civilisation anglophone · Anglais 2e année', 'Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l’Australie et l’Irlande, et les sujets du moment pour l’épreuve d’anglais.', 0, 'deuxieme_annee/langues/anglais/index.html') + corps
+    open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html)
+
+
+if __name__ == '__main__':
+    for c in DONNEES['countries']:
+        os.makedirs(os.path.join(BASE, DOSSIER[c['code']]), exist_ok=True)
+        page_pays(c)
+    page_index()
+    print('pages écrites')
