@@ -264,7 +264,7 @@ def page_index():
         pv = ''.join(f'<div class="pv"><span>{n:02d}</span>{nbsp(c["titres"][str(n)])}</div>' for n in ordre[:k])
         for n in ordre:
             allf.append({'t': c['titres'][str(n)], 'u': f'{DOSSIER[code]}/{slug(c["titres"][str(n)])}.html', 'p': c['nom']})
-        tiles += (f'<a class="cx-tuile s{spans[code]}" href="{DOSSIER[code]}/index.html" style="--g1:{c["couleurs"][0]};--g2:{c["couleurs"][1]}"><div class="drap">{c["flag"]}</div>'
+        tiles += (f'<a class="cx-tuile s{spans.get(code, 4)}" href="{DOSSIER[code]}/index.html" style="--g1:{c["couleurs"][0]};--g2:{c["couleurs"][1]}"><div class="drap">{c["flag"]}</div>'
                   f'<div class="h"><span class="m">{c["label"]}</span><span class="m">{total} FICHES</span></div>'
                   f'<div class="b"><span class="nb">{total}</span><h2>{c["nom"]}</h2></div><div class="m pc">POUR COMMENCER</div><div class="pvs{" deux" if k > 5 else ""}">{pv}</div>'
                   f'<span class="btn">Voir les {total} fiches →</span></a>')

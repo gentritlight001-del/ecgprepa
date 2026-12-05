@@ -6,12 +6,20 @@ import os
 
 AIDE = os.path.dirname(os.path.abspath(__file__))
 ACT = '../../../actualites/es/images/'
-DOSSIER = {'es': 'Espagne', 'mx': 'Mexique', 'cu': 'Cuba', 'ar': 'Argentine', 'cl': 'Chili'}
+DOSSIER = {'es': 'Espagne', 'mx': 'Mexique', 'cu': 'Cuba', 'ar': 'Argentine', 'cl': 'Chili',
+           've': 'Venezuela', 'co': 'Colombie', 'pe': 'Perou', 'bo': 'Bolivie', 'gt': 'Guatemala', 'ni': 'Nicaragua',
+           'do': 'Republique-dominicaine', 'ec': 'Equateur', 'uy': 'Uruguay', 'py': 'Paraguay', 'cr': 'Costa-Rica',
+           'pa': 'Panama', 'hn': 'Honduras', 'sv': 'Salvador'}
 DE = {'es': "l'Espagne", 'mx': 'le Mexique', 'cu': 'Cuba', 'ar': "l'Argentine", 'cl': 'le Chili'}
-SPANS = {'es': 7, 'mx': 5, 'cu': 4, 'ar': 4, 'cl': 4}
+SPANS = {'es': 7, 'mx': 5, 'cu': 4, 'ar': 4, 'cl': 4, 'hn': 6, 'sv': 6}
 K = {'es': 6, 'mx': 4}
 COULEURS = {'es': ['#b3202e', '#6a0f19'], 'mx': ['#1f7a4d', '#0d4a2e'], 'cu': ['#2b4ea0', '#14286a'],
-            'ar': ['#3d8fcf', '#1d5f9a'], 'cl': ['#d9822b', '#8a4a0f']}
+            'ar': ['#3d8fcf', '#1d5f9a'], 'cl': ['#d9822b', '#8a4a0f'],
+            've': ['#c9a21c', '#7a5a08'], 'co': ['#d8b020', '#1f3f8f'], 'pe': ['#c0282d', '#6f1118'],
+            'bo': ['#2f8f4e', '#a8202a'], 'gt': ['#4f9fd6', '#245f8f'], 'ni': ['#2a6fb8', '#102f66'],
+            'do': ['#2c4a9a', '#a3202b'], 'ec': ['#e0b020', '#a02830'], 'uy': ['#5aa0d8', '#1e4f8a'],
+            'py': ['#c0282d', '#1f3f8f'], 'cr': ['#1f4e96', '#b3202e'], 'pa': ['#2a5aa8', '#a3202b'],
+            'hn': ['#2f7fc0', '#143f78'], 'sv': ['#2a62b0', '#0f3470']}
 
 
 def st5(cx, cy, r, f='#fff'):
@@ -35,6 +43,38 @@ def drapeau(code):
         return f'<svg viewBox="0 0 30 20" {v}>{bandes}<polygon points="0,0 13,10 0,20" fill="#CF142B"/>{st5(4.3, 10, 2.6)}</svg>'
     if code == 'ar':
         return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="#74ACDF"/><rect y="6.7" width="30" height="6.6" fill="#fff"/><circle cx="15" cy="10" r="2.1" fill="#F6B40E"/></svg>'
+    if code == 've':
+        pts = ''.join(f'<circle cx="{15 + 7.5 * __import__("math").cos(__import__("math").pi * (1 - i / 7) )}" cy="{10.6 - 5 * __import__("math").sin(__import__("math").pi * (i / 7))}" r=".55" fill="#fff"/>' for i in range(8))
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="6.7" fill="#FFCC00"/><rect y="6.7" width="30" height="6.6" fill="#00247D"/><rect y="13.3" width="30" height="6.7" fill="#CF142B"/>{pts}</svg>'
+    if code in ('co', 'ec'):
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/></svg>'
+    if code == 'pe':
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="#D91023"/><rect x="10" width="10" height="20" fill="#fff"/></svg>'
+    if code == 'bo':
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="6.7" fill="#D52B1E"/><rect y="6.7" width="30" height="6.6" fill="#F9E300"/><rect y="13.3" width="30" height="6.7" fill="#007934"/></svg>'
+    if code == 'gt':
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="#4997D0"/><rect x="10" width="10" height="20" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#9aa86a"/></svg>'
+    if code in ('ni', 'sv', 'hn'):
+        extra = ''
+        if code == 'hn':
+            extra = st5(15, 10, 1.3, '#0073CF') + st5(11.5, 8.6, 1, '#0073CF') + st5(18.5, 8.6, 1, '#0073CF') + st5(11.5, 11.6, 1, '#0073CF') + st5(18.5, 11.6, 1, '#0073CF')
+        elif code == 'ni':
+            extra = '<circle cx="15" cy="10" r="2.2" fill="#c8b04a"/>'
+        else:
+            extra = '<circle cx="15" cy="10" r="2.2" fill="#8aa66a"/>'
+        cb = '#0073CF' if code == 'hn' else '#0F47AF' if code == 'sv' else '#0067C6'
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="{cb}"/><rect y="6.7" width="30" height="6.6" fill="#fff"/>{extra}</svg>'
+    if code == 'do':
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="#fff"/><rect width="13" height="8.5" fill="#002D62"/><rect x="17" width="13" height="8.5" fill="#CE1126"/><rect y="11.5" width="13" height="8.5" fill="#CE1126"/><rect x="17" y="11.5" width="13" height="8.5" fill="#002D62"/></svg>'
+    if code == 'uy':
+        r = ''.join(f'<rect y="{i * 20 / 9:.2f}" width="30" height="{20 / 9:.2f}" fill="{"#0038A8" if i % 2 else "#fff"}"/>' for i in range(9))
+        return f'<svg viewBox="0 0 30 20" {v}>{r}<rect width="11" height="11.1" fill="#fff"/><circle cx="5.5" cy="5.5" r="2.4" fill="#FCD116"/></svg>'
+    if code == 'py':
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="6.7" fill="#D52B1E"/><rect y="6.7" width="30" height="6.6" fill="#fff"/><rect y="13.3" width="30" height="6.7" fill="#0038A8"/><circle cx="15" cy="10" r="1.9" fill="none" stroke="#6a8a3a" stroke-width=".5"/></svg>'
+    if code == 'cr':
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="#002B7F"/><rect y="3.3" width="30" height="13.4" fill="#fff"/><rect y="6.7" width="30" height="6.6" fill="#CE1126"/></svg>'
+    if code == 'pa':
+        return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="#fff"/><rect x="15" width="15" height="10" fill="#D21034"/><rect y="10" width="15" height="10" fill="#005293"/>{st5(7.5, 5, 2.6, "#005293")}{st5(22.5, 15, 2.6, "#D21034")}</svg>'
     return f'<svg viewBox="0 0 30 20" {v}><rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/>{st5(5, 5, 2.8)}</svg>'
 
 
@@ -148,6 +188,187 @@ PAYS = [
             (10, "De Boric à Kast : l'alternance", "Un jeune président de gauche, puis la victoire de la droite."),
         ]),
     ]),
+    ('ve', 'Venezuela', 'VE', [
+        ('Histoire', [
+            (1, "L'histoire du Venezuela", "De Bolívar au XXe siècle : l'indépendance, puis le pays du pétrole."),
+            (2, 'Le chavisme et Hugo Chávez', 'La « révolution bolivarienne » et le culte de son chef.'),
+            (3, 'Le pétrole et la rente pétrolière', 'Une richesse immense qui a rendu tout le pays dépendant.'),
+        ]),
+        ('Pouvoir et opposition', [
+            (4, 'Nicolás Maduro et la dérive autoritaire', 'Du successeur de Chávez au pouvoir sans partage.'),
+            (5, 'Répression, élections contestées et opposition', 'Scrutins controversés et opposants sous pression.'),
+            (6, 'Le Venezuela après Maduro', "Dialogue, retour de l'opposition et avenir du pouvoir."),
+        ]),
+        ('Crise et monde', [
+            (7, "La crise économique et l'hyperinflation", 'Effondrement de la production, des salaires et de la monnaie.'),
+            (8, 'La crise migratoire vénézuélienne', "Des millions de départs : l'un des plus grands exodes du continent."),
+            (9, "Les sanctions internationales et l'isolement", "Sanctions américaines et pétrole : un pays à l'écart."),
+        ]),
+    ]),
+    ('co', 'Colombie', 'CO', [
+        ('Histoire', [
+            (1, "L'histoire de la Colombie", 'De la Grande Colombie de Bolívar à la République.'),
+            (2, 'Le conflit armé et les FARC', "Plus d'un demi-siècle de guérilla, de paramilitaires et de violence."),
+            (3, 'Les accords de paix de 2016', "L'accord avec les FARC et ses limites, dix ans après."),
+        ]),
+        ('Violence et société', [
+            (4, 'Le narcotrafic et le cartel de Medellín', 'Pablo Escobar, la cocaïne et la guerre contre la drogue.'),
+            (5, "Le paramilitarisme et la violence après l'accord", 'Des groupes armés qui persistent malgré la paix.'),
+            (6, 'Les déplacés et les réfugiés vénézuéliens', 'Un des pays comptant le plus de déplacés au monde.'),
+        ]),
+        ('Politique', [
+            (7, 'Gustavo Petro et le premier gouvernement de gauche', 'Une alternance historique et ses réformes contestées.'),
+            (8, 'Le virage sécuritaire de 2026', 'Après Petro, la sécurité redevient la priorité du pouvoir.'),
+        ]),
+    ]),
+    ('pe', 'Pérou', 'PE', [
+        ('Histoire', [
+            (1, "L'histoire du Pérou et l'héritage inca", 'Des Incas à la République : les grandes étapes.'),
+            (2, 'Le Sentier lumineux et la guerre interne', 'Vingt ans de violence et des dizaines de milliers de morts.'),
+            (3, 'Le fujimorisme', 'Un nom, deux présidences et une famille au cœur de la vie politique.'),
+        ]),
+        ('Politique', [
+            (4, "L'instabilité politique chronique", 'Présidents destitués et Congrès tout-puissant.'),
+            (5, 'Pedro Castillo et la crise de 2022-2023', 'Un instituteur président, une tentative de coup et la rue en colère.'),
+        ]),
+        ('Société et économie', [
+            (6, 'Les inégalités entre côte, Andes et Amazonie', 'Trois Pérou qui ne se parlent pas.'),
+            (7, 'Le tourisme et le patrimoine', 'Machu Picchu : une manne et un patrimoine fragile.'),
+        ]),
+    ]),
+    ('bo', 'Bolivie', 'BO', [
+        ('Histoire', [
+            (1, "L'histoire de la Bolivie et les peuples indigènes", "Une majorité indigène longtemps tenue à l'écart du pouvoir."),
+            (2, 'Evo Morales et le mouvement indigène', 'Le premier président indigène et le parti MAS.'),
+        ]),
+        ('Économie', [
+            (3, 'Le lithium, le gaz et la nationalisation', 'Des ressources stratégiques et la question de leur contrôle.'),
+        ]),
+        ('Politique', [
+            (4, "La crise de 2019 et l'instabilité institutionnelle", 'Une élection contestée, une démission, un gouvernement de transition.'),
+            (5, 'Luis Arce et les tensions au sein du MAS', "La guerre fratricide d'un parti qui a dominé vingt ans."),
+            (6, "De Arce à Rodrigo Paz : l'alternance", "La fin de l'ère MAS et le retour de la droite."),
+        ]),
+    ]),
+    ('gt', 'Guatemala', 'GT', [
+        ('Histoire', [
+            (1, "L'histoire du Guatemala", "Des Mayas à la République : une société marquée par l'inégalité."),
+            (2, 'La guerre civile (1960-1996)', 'Trente-six ans de conflit et des centaines de milliers de victimes.'),
+            (3, 'Le génocide maya', 'Les massacres des années 1980 et le procès de Ríos Montt.'),
+        ]),
+        ('Société et politique', [
+            (4, "La corruption et l'impunité", 'La CICIG et le combat contre les élites corrompues.'),
+            (5, 'La migration vers les États-Unis', 'Pauvreté, violence et départs massifs.'),
+            (6, 'Bernardo Arévalo et la défense de la démocratie', "Une élection de 2023 qu'on a tenté de contester."),
+        ]),
+    ]),
+    ('ni', 'Nicaragua', 'NI', [
+        ('Histoire', [
+            (1, "L'histoire du Nicaragua", "Des Somoza à l'intervention américaine."),
+            (2, 'La révolution sandiniste (1979)', 'La chute de Somoza et la décennie des sandinistes.'),
+        ]),
+        ('Pouvoir', [
+            (3, 'Daniel Ortega et la dérive autoritaire', "D'un héros de la révolution à un régime familial."),
+            (4, "La répression et l'exil", 'Opposants emprisonnés, déchus de leur nationalité, exilés.'),
+        ]),
+    ]),
+    ('do', 'République dominicaine', 'DO', [
+        ('Histoire', [
+            (1, "L'histoire de la République dominicaine", "De la première colonie d'Amérique à l'indépendance."),
+            (2, 'La dictature de Trujillo', 'Trente et un ans de pouvoir absolu.'),
+        ]),
+        ('Société', [
+            (3, 'Haïti et la frontière', 'Deux pays sur une même île et un mur en construction.'),
+            (4, 'La diaspora dominicaine', "Des millions de Dominicains à l'étranger et leurs envois d'argent."),
+        ]),
+        ('Économie', [
+            (5, 'Le tourisme et la croissance', "L'une des économies les plus dynamiques des Caraïbes."),
+        ]),
+    ]),
+    ('ec', 'Équateur', 'EC', [
+        ('Histoire', [
+            (1, "L'histoire de l'Équateur", "De l'indépendance aux soubresauts du XXe siècle."),
+        ]),
+        ('Politique', [
+            (2, 'Le correísme', 'Rafael Correa, la « révolution citoyenne » et ses héritages.'),
+            (3, "L'instabilité politique chronique", 'Présidents chassés par la rue ou par le Congrès.'),
+            (4, "Daniel Noboa et l'état d'urgence", 'Un jeune président en guerre contre les gangs.'),
+        ]),
+        ('Économie et violence', [
+            (5, "Les ressources naturelles et l'Amazonie", 'Pétrole, Yasuní et conflits avec les peuples indigènes.'),
+            (6, 'La montée de la violence et du narcotrafic', "De l'un des pays les plus sûrs à l'un des plus violents."),
+        ]),
+    ]),
+    ('uy', 'Uruguay', 'UY', [
+        ('Histoire', [
+            (1, "L'histoire de l'Uruguay", "Un petit pays pris entre l'Argentine et le Brésil."),
+            (2, 'La dictature militaire (1973-1985)', 'Répression et prisonniers politiques dans un pays réputé calme.'),
+        ]),
+        ('Un modèle à part', [
+            (3, 'Le modèle progressiste de Mujica', 'Le « président le plus pauvre du monde » et ses réformes.'),
+            (4, 'Un laboratoire des droits', 'Cannabis, avortement, mariage pour tous : des lois pionnières.'),
+            (5, 'La stabilité démocratique', "Pourquoi l'Uruguay est une démocratie solide."),
+        ]),
+    ]),
+    ('py', 'Paraguay', 'PY', [
+        ('Histoire', [
+            (1, "L'histoire du Paraguay", 'La guerre de la Triple Alliance, un pays presque détruit.'),
+            (2, 'La dictature de Stroessner', 'Trente-cinq ans de pouvoir, de 1954 à 1989.'),
+        ]),
+        ('Identité et économie', [
+            (3, "Le guarani et l'identité nationale", 'Une langue indigène parlée par la majorité de la population.'),
+            (4, "L'agriculture et l'économie", 'Soja, élevage et énergie hydroélectrique.'),
+            (5, 'Le parti Colorado', 'Un parti au pouvoir presque sans interruption.'),
+        ]),
+    ]),
+    ('cr', 'Costa Rica', 'CR', [
+        ('Histoire', [
+            (1, "L'histoire du Costa Rica", 'Un pays pauvre devenu une exception régionale.'),
+            (2, 'La démilitarisation de 1948', "L'armée abolie après la guerre civile."),
+        ]),
+        ('Un modèle', [
+            (3, 'Le modèle démocratique', "Pourquoi le Costa Rica fait figure d'exception."),
+            (4, 'Le modèle écologique et le tourisme durable', 'Forêts protégées et énergies renouvelables.'),
+        ]),
+        ('Défis', [
+            (5, 'La montée de la violence et de la sécurité', 'Un pays tranquille rattrapé par le narcotrafic.'),
+        ]),
+    ]),
+    ('pa', 'Panama', 'PA', [
+        ('Histoire', [
+            (1, "L'histoire du Panama", "De la Colombie à l'indépendance de 1903."),
+            (2, 'Le canal de Panama', 'Un passage mondial et sa rétrocession en 1999.'),
+            (3, "Noriega et l'intervention américaine", "L'invasion de 1989 et la chute d'un dictateur."),
+        ]),
+        ('Économie et monde', [
+            (4, 'Le paradis fiscal', "Panama Papers : un centre financier qui attire l'argent opaque."),
+            (5, 'Le canal, la Chine et les États-Unis', 'Un passage au cœur de la rivalité des puissances.'),
+        ]),
+    ]),
+    ('hn', 'Honduras', 'HN', [
+        ('Histoire', [
+            (1, "L'histoire du Honduras", 'Des « républiques bananières » au XXe siècle.'),
+            (2, "Les coups d'État et l'instabilité politique", 'Du putsch de 2009 à une démocratie fragile.'),
+        ]),
+        ('Société', [
+            (3, 'La violence des maras', "Gangs, extorsion et l'un des taux d'homicides les plus élevés."),
+            (4, 'La migration vers les États-Unis', 'Les caravanes de migrants et leurs causes.'),
+        ]),
+    ]),
+    ('sv', 'Salvador', 'SV', [
+        ('Histoire', [
+            (1, "L'histoire du Salvador", 'Du café aux oligarchies : un pays très inégal.'),
+            (2, 'La guerre civile (1980-1992)', 'Douze ans de conflit et les accords de paix.'),
+        ]),
+        ('Violence et pouvoir', [
+            (3, 'Les maras et la violence', "MS-13, Barrio 18 : l'un des pays les plus meurtriers."),
+            (4, "Nayib Bukele et le régime d'exception", 'Une répression massive qui fait chuter les homicides.'),
+            (5, 'Le CECOT et les prisons', "La plus grande prison d'Amérique et les critiques des ONG."),
+        ]),
+        ('Économie', [
+            (6, 'Le bitcoin et les paris économiques de Bukele', 'Une monnaie légale puis un recul face au FMI.'),
+        ]),
+    ]),
 ]
 
 IMAGES = {
@@ -168,6 +389,18 @@ IMAGES = {
     'ar': {3: 'Argentine/images/juicio-juntas.webp', 4: 'Argentine/images/madre-plaza-de-mayo.webp',
            8: ACT + 'ar-tesla-arrivee-argentine-milei-musk-2026.webp'},
     'cl': {},
+    've': {3: ACT + 'venezuela-pdvsa-exxonmobil-memorandum-2026.webp', 6: ACT + 'venezuela-post-maduro.webp', 8: ACT + 'venezuela-diaspora-save-the-date-2026.webp',
+           4: ACT + 'venezuela-maduro-immunite-refusee-2026.webp'},
+    'co': {3: ACT + 'co-diez-anos-acuerdo-de-paz-2026.webp', 7: ACT + 'colombie-ambassade-jerusalem-petro.webp', 8: ACT + 'colombie-virage-securitaire.webp'},
+    'pe': {4: ACT + 'perou-elections.webp'},
+    'bo': {6: ACT + 'bolivie-politique.webp'},
+    'gt': {6: ACT + 'guatemala-politique.webp'},
+    'do': {3: ACT + 'rd-immigration.webp'},
+    'ec': {5: ACT + 'equateur-rubio-offensive-narcotrafiquants.webp'},
+    'cr': {5: ACT + 'costa-rica-cacco-megaprison.webp'},
+    'pa': {5: ACT + 'panama-canal-hongkong.webp'},
+    'ni': {}, 'uy': {}, 'py': {}, 'hn': {},
+    'sv': {4: ACT + 'el-salvador-bukele-candidature-troisieme-mandat-2027.webp', 5: ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp'},
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
 SUJETS = [
@@ -180,7 +413,8 @@ SUJETS = [
     ('../../../actualites/es/articles/mx-chapo-isidro-arrestation-2026.html', 'SÉCURITÉ', 'L’arrestation de « Chapo Isidro »', 'L’armée capture l’un des dix fugitifs les plus recherchés du FBI.', ACT + 'mx-chapo-isidro-arrestation-2026.webp', '#5fb0e8'),
     ('../../../actualites/es/articles/co-diez-anos-acuerdo-de-paz-2026.html', 'ANNIVERSAIRE', 'Dix ans après l’accord de paix', 'En Colombie, une paix avec les FARC toujours inachevée.', ACT + 'co-diez-anos-acuerdo-de-paz-2026.webp', '#d77bb0'),
 ]
-SUJ_PAYS = {('es', 'Institutions'): [0], ('ar', 'Histoire'): [1], ('cu', 'Économie et monde'): [3], ('mx', 'Société'): [6]}
+SUJ_PAYS = {('es', 'Institutions'): [0], ('ar', 'Histoire'): [1], ('cu', 'Économie et monde'): [3], ('mx', 'Société'): [6],
+            ('ve', 'Pouvoir et opposition'): [5], ('co', 'Histoire'): [7], ('sv', 'Violence et pouvoir'): [4]}
 
 
 def donnees():

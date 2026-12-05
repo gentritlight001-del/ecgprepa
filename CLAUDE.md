@@ -1623,7 +1623,7 @@ propriétaire (règle « maquette d'abord », section 1).
     frontière et protocole (vu de Dublin) ; réunification (sondages) ; neutralité et Union européenne. *Société et économie* (4) : économie
     (« Celtic Tiger ») ; l'Église et la société (mariage, avortement) ; immigration et identité ; logement.
   - **Civilisation hispanophone, en ligne le 6 décembre 2026** (même format que l'anglais, fiches futures **en espagnol**, première fiche de chaque pays
-    gratuite) : `deuxieme_annee/langues/espagnol/index.html` + `Espagne/`, `Mexique/`, `Cuba/`, `Argentine/`, `Chili/` (`index.html`), générés par
+    gratuite) : `deuxieme_annee/langues/espagnol/index.html` + les 19 pays de l'ancien index (`Espagne/`, `Mexique/`, `Cuba/`, `Argentine/`, `Chili/`, `Venezuela/`, `Colombie/`, `Perou/`, `Bolivie/`, `Guatemala/`, `Nicaragua/`, `Republique-dominicaine/`, `Equateur/`, `Uruguay/`, `Paraguay/`, `Costa-Rica/`, `Panama/`, `Honduras/`, `Salvador/`, chacun avec `index.html`), générés par
     `python3 outils/civi-express/pages.py espagnol` à partir de `outils/civi-express/espagnol.py` (listes, descriptions **non vérifiées**,
     images, sujets du moment, drapeaux ; `python3 outils/civi-express/espagnol.py` écrit `donnees-espagnol.json` avant). Feuille commune :
     `deuxieme_annee/langues/commun/civilisation-express.css`. `pages.py` sans argument refait les deux langues. Les 60 anciens chapitres
@@ -1636,7 +1636,7 @@ propriétaire (règle « maquette d'abord », section 1).
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
     Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Aucune fiche n'est écrite (cartes vers la 404).
-    Autres pays (Colombie, Pérou, Venezuela…) : plus tard.
+    Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
