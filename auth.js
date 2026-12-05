@@ -658,7 +658,7 @@
 
   function collecterNoeudsVerrouillables() {
     var noeuds = [];
-    document.querySelectorAll('[data-rubrique], .chapter-item, .choice-card, .home-card, .actu-card, .civi-card').forEach(function (el) {
+    document.querySelectorAll('[data-rubrique], .chapter-item, .choice-card, .home-card, .actu-card, .civi-card, a.matiere').forEach(function (el) {
       var id = el.getAttribute('data-rubrique') || resoudreDestination(el);
       if (!id) return; /* carte décorative ou déjà figée « à venir » : on n'y touche pas */
       noeuds.push({ el: el, id: id });
