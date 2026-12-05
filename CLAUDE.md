@@ -1627,11 +1627,11 @@ propriétaire (règle « maquette d'abord », section 1).
     Cuba, Argentine, Chili (les autres pays de l'index actuel, Colombie, Pérou, Venezuela…, viennent plus tard). Les anciens chapitres
     `civi-esp-N`, `civi-mexique-N`, `civi-cuba-N`, `civi-argentine-N`, `civi-chili-N` (60) et les DS `esp-ds1`, `esp-ds2` seraient supprimés
     **à la mise en ligne seulement** (pas encore fait : rien n'est supprimé tant que le propriétaire n'a pas validé ces listes).
-    **Espagne (28)** : *Histoire* (5) : Reconquista, Empire et Siècle d'or ; guerre civile ; franquisme ; Transition ; mémoire historique.
+    **Espagne (27)** : *Histoire* (5) : Reconquista, Empire et Siècle d'or ; guerre civile ; franquisme ; Transition ; mémoire historique.
     *Institutions* (6) : système politique (Cortès, gouvernement) ; monarchie ; communautés autonomes ; partis et fragmentation politique ;
-    corruption politique ; justice et blocage du CGPJ. *Territoires* (4) : nationalisme catalan et 2017 ; Pays basque et ETA ; langues de
-    l'Espagne ; España vaciada. *Société* (7) : immigration ; Ceuta, Melilla et le Maroc ; féminisme et violences de genre ; Vox et l'extrême
-    droite ; chômage des jeunes ; logement et tourisme de masse ; Église et laïcité. *Économie, climat, monde* (6) : crise de 2008 ; modèle
+    corruption politique ; justice et indépendance des juges (CGPJ). *Territoires* (4) : nationalisme catalan et 2017 ; Pays basque et ETA ; langues de
+    l'Espagne ; España vaciada. *Société* (6) : immigration ; Ceuta, Melilla et le Maroc ; féminisme et violences de genre ; Vox et l'extrême
+    droite ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ; modèle
     économique (tourisme, agriculture, renouvelables) ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)** : *Histoire* (3) : héritage précolombien et métissage ; indépendance et révolution ; PRI et « dictature parfaite ».
     *Société* (5) : zapatisme et peuples indigènes ; narcotrafic et cartels ; féminicides ; migration et diaspora ; art et culture.
@@ -1642,7 +1642,7 @@ propriétaire (règle « maquette d'abord », section 1).
     villas miseria ; droits des femmes. *Économie et politique* (3) : crises et dette ; Milei et la rupture libertarienne ; Brésil et Mercosur.
     **Chili (10)** : *Histoire* (3) : histoire du Chili ; Allende et la voie chilienne ; coup d'État et dictature de Pinochet. *Économie et société* (4) :
     modèle néolibéral ; inégalités sociales ; estallido social (2019) ; peuple mapuche. *Politique* (3) : transition démocratique ; processus
-    constitutionnel ; présidence Boric et alternance (**à vérifier** : résultat de la présidentielle de fin 2025). Total : 67 fiches.
+    constitutionnel ; présidence Boric et alternance (**à vérifier** : résultat de la présidentielle de fin 2025). Total : 65 fiches.
     Sujets du moment hispanophones : à proposer au propriétaire.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
