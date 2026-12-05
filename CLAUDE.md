@@ -1567,7 +1567,7 @@ propriétaire (règle « maquette d'abord », section 1).
   page pays seulement** (le site a déjà sa recherche globale), **grand bandeau photo de la fiche la plus récemment faite** (« Nouvelle fiche · la
   plus récente », titre, une phrase, « Lire la fiche → » ; pour un pays sans fiche faite : « Commencer ici », première fiche gratuite ; **rien
   d'autre dans le bandeau** : ni tuiles de contenu, ni ligne « 5 idées, 4 chiffres… », refusées), puis **une rangée par thème** (nom du thème, nombre de fiches,
-  « Tout voir » et flèches seulement s'il y a plus de 4 fiches), **4 cartes visibles par rangée** (moins : elles s'élargissent pour remplir la
+  flèches ← → seulement s'il y a plus de 4 fiches (**pas de « Tout voir »**, retiré à la demande du propriétaire)), **4 cartes visibles par rangée** (moins : elles s'élargissent pour remplir la
   largeur ; téléphone : rangée qui défile, carte suivante qui dépasse). Une carte = panneau sombre `#12151c` : image de 172 px en haut avec pastille
   du numéro à gauche (même pastille « ACTU » pour un sujet du moment), **GRATUITE** (pastille blanche) ou cadenas doré à droite ; dessous le titre et une
   **description d'une phrase courte** (2 lignes au plus ; espace insécable avant `: ? !`), cartes de la rangée de même hauteur, pas de vide entre
