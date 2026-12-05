@@ -1496,6 +1496,143 @@ faits : Royaume-Uni chapitres 1 (histoire), 2 (système politique), 3 (Brexit), 
 - Contrôles à 1280 et 390 px (aucune erreur JS, pas de défilement horizontal, images chargées, liens
   valides, titre du héros sur 2 lignes au plus), puis mise en ligne complète.
 
+### Fiches express de civilisation (maquette validée, décembre 2026)
+
+Le propriétaire remplace les gros chapitres de civilisation par deux formats légers, pour traiter **beaucoup plus de sujets** :
+**A. la fiche express** (une page, 5 minutes, un sujet : cette section) ; **B. la « civi du jour »** (3 minutes, pas encore commencée : maquette
+d'abord). **Seuls l'index et les 5 pages pays sont en ligne** (5 décembre 2026, voir « Mise en ligne de la civilisation anglophone » plus bas) ; les fiches elles-mêmes sont encore sur la toile Design « Civi légère : fiche d'une page et civi du jour »
+(https://claude.ai/artifact/3YXcfGCugjPF42niUDqk2m, planche modèle `project/Fiche9.dc.html`, fichier `canvas.json`), validée pour le sujet
+**États-Unis, fiche 09, « Poverty and inequality »**. Copie du modèle : `outils/civi-express/modele-fiche9.dc.html` (les images y sont des
+assets de la toile `/_blob/<id>` : à renvoyer comme assets pour une nouvelle fiche). Demande type : « Fais la fiche express sur X ». Les
+faits, chiffres, citations et liens sont **à vérifier chaque fois** (recherche web, source primaire d'abord ; une page lue ou au moins
+testée avec `curl` ; jamais un fait de mémoire non signalé : le dire dans la réponse). Mise en ligne seulement après validation du
+propriétaire (règle « maquette d'abord », section 1).
+
+- **Planche** : 1 200 px de large, fond `#f6f4ef`, encre `#14213d`, rouge `#b3282d`, bleu `#1f4e96`, vert `#1f6b4a`, titres Fraunces 600 et 700,
+  texte Inter ; cartes blanches (bord 1 px `#e4e0d6`, coins 20 px, `margin:24px 48px 0`, `padding:28px 30px`), titre de carte `h2` 24 px.
+  Page en **anglais** (traductions en français seulement dans les mots) ; pas de tiret cadratin ; espaces insécables dans le français.
+  Générée par un script Python (scratchpad) qui écrit `<x-dc>` + `<script src="./support.js">` + `<helmet>` (Google Fonts) ; contrôle par
+  capture Playwright (aucun vide, aucun débordement) ; ajout dans `canvas.json` (x, y, w, h, titre) ; publication avec `publish_files`
+  (`mode: "patch"`, `base_version` relu avant chaque envoi). Interactivité **sans script** : cases radio et `label for` (carrousel), cases
+  à cocher (boutons des mots).
+- **Barre noire** `#0b0b0c` : « ECG Prépa » et « Anglais · Civi express », interrupteur EN / FR. **Pas** de sous-titre français ni de
+  rangée « 1 Lire · 2 Mots · 3 Quiz » (retirés).
+- **1. Héros** (2 colonnes : texte, puis photo de 380 px) : ligne « United States · Fiche NN · à lire en 5 minutes » et « Mise à jour le
+  <date> » à droite ; `h1` 68 px sur 2 lignes ; **présentation générale du sujet** en un paragraphe (17 px, 4 lignes, ce qui divise le
+  pays, sans chiffre inventé) ; filet ; **citation** de 33 px (source dessous : auteur, discours ou œuvre, date) ; **photo** portrait (colonne
+  de 380 px, haut égal à celui du texte, aucun vide entre intro et citation), légende « lieu, date : ce que montre la photo » et crédit
+  « Photo: auteur / agence », photo libre de droits vérifiée (Wikimedia Commons, vignette 960 px), **différente de toutes les photos du
+  carrousel**. Fiche 09 : « Migrant Mother » de Dorothea Lange, Nipomo, mars 1936, domaine public.
+- **2. « 5 ideas to remember »** dans une carte blanche : carrousel (photo à gauche 1,15 fr, 452 px de haut, légende sur dégradé ; flèches
+  rondes blanches ← → ; panneau de droite : « Idea N of 5 », **date repère** à droite (année en Fraunces 54 px, phrase en capitales rouges
+  dessous), filet, titre 28 px, paragraphe 17,5 px) et **bande de 5 vignettes** numérotées. **Une photo différente par idée**, réelle et
+  légendée honnêtement. Pas de grand chiffre en filigrane.
+- **3. « 4 figures »** dans une carte : grille 2 × 2 de cartes `#fafaf7` ; étiquette rouge en capitales, « n / 4 », **grand chiffre** (54 px,
+  44 px s'il est long), **comparaison en barres** (rails `#eef1f8`, barres à l'échelle réelle, largeur maximale 74 %, valeur à droite de la
+  barre ; deux barres pour comparer, ou dix barres en dégradé pour une évolution), explication de 15 px. **Pas de photo, pas de bloc « Dans ta
+  copie »** (refusés).
+- **4. « 5 dates »** dans une carte : **colonne verticale**, la plus récente en haut ; chaque date = pastille de couleur sur la ligne, date
+  en Fraunces 28 px à gauche, étiquette (« ▲ The state steps in » en vert / « ▼ The state pulls back » en rouge ; à adapter au sujet),
+  titre 20 px, texte 15 px. Chaque date dit ce qui s'est passé et pourquoi elle compte.
+- **5. « 10 words for your essay »** : 2 colonnes, mot anglais en gras, traduction française en gris, et à droite un **petit rond « ＋ »** discret
+  (24 px) qui devient une pastille verte « ✓ » au clic : ajout du mot **un par un** aux flashcards (sur le site : paquet de flashcards du
+  compte). Pas de bouton « tout ajouter », pas de quiz.
+- **6. « Where it stands now »** : à gauche la **carte de l'article du site** (`Sur ECG Prépa`, pays · mois, `cardTitle` exact du site, **résumé
+  de 3 lignes** tiré de l'article, image de l'article, « Lire l'article → » en bas, carte aussi haute que la colonne de droite) ; à
+  droite « Sources to cite, each with its link » : **3 faits récents, le plus récent en haut**, chacun avec date, **pastille de l'organisme
+  d'une couleur différente** (KFF sarcelle, Census bleu, PBS violet…), phrase de 2 lignes, **lien vers la page réelle** (presse sérieuse ou
+  source officielle, testée), et si elle existe une **vidéo** d'une chaîne sérieuse (titre et chaîne vérifiés par oEmbed ; sinon aucun lien
+  vidéo, jamais OAN, NTD ni chaîne d'agrégation).
+- **Gras surligné** dans **chaque** paragraphe (intro, idées, explications des chiffres, dates, résumé, phrases des sources) : 2 ou 3 groupes de
+  mots clés, `.f strong{font-weight:700;color:#14213d;background:linear-gradient(transparent 50%,rgba(179,40,45,.2) 50%)}`.
+- **Retirés** à la demande du propriétaire (ne pas remettre sans demande) : « In your essay » (accroche, phrases, sujets, piège), les 3 boutons
+  du bas, le bloc « An essay, step by step » (sujet, introduction en trois temps citation / pivot chiffré / problématique et plan, plan en
+  trois parties qui renvoie aux éléments de la fiche : **à reprendre plus tard**), tout ce qui est écrit en trop. Principes de ses
+  retours : peu de texte, chiffres réels comparés en barres, cartes blanches propres, des images à la place des aplats de couleur, des
+  choix proposés à chaque étape et un seul retouché à la fois.
+- **À vérifier à la mise en ligne** (fiche 09) : citation de Roosevelt mot pour mot ; légende de la photo de Lange ; carte « Child poverty »
+  (le Census donne 13,4 % en 2025 pour la mesure officielle) ; ligne de pauvreté d'environ 27 000 $ pour une famille de trois ; 114 % de KFF
+  (même plan, après crédits d'impôt : +58 % en moyenne pour les primes payées).
+- **Index « Civilisation anglophone », maquette F validée (5 décembre 2026)** : toile https://claude.ai/artifact/3YXcfGCugjPF42niUDqk2m
+  (`IndexF.dc.html`, bureau ; `IndexFm.dc.html`, téléphone 390 px), il a remplacé `deuxieme_annee/langues/anglais/index.html` (même nom de
+  fichier, section 1). Fond sombre : titre, phrase et recherche ; **« Les sujets du moment » en carrousel de cartes photo tout au début** (pas de
+  filtre, pas de gros chiffres) ; tuile « À la une » (dernière fiche faite) ; tuiles par pays (États-Unis 7 colonnes, Royaume-Uni 5, Canada,
+  Australie, Irlande 4 chacune) avec **le vrai drapeau en fond atténué**, nombre de fiches, nom, « Pour commencer » (6 fiches aux États-Unis, 4 au
+  Royaume-Uni, 5 ailleurs, alignées pour ne laisser aucun vide) et « Voir les N fiches → ». Ni séparation par thème, ni priorités, ni
+  statistiques, **pas d'article devant les titres de l'index** (« Les 250 ans… » reste tel quel). Les anciens chapitres `civi-us-N`,
+  `civi-uk-N`, `civi-ca-N` ont été **supprimés** le 5 décembre 2026 (avec leurs PDF, leurs sources `outils/fiche-civi/` et les images non reprises) : aucun lien vers eux.
+- **Page d'un pays, maquette Q4 validée (5 décembre 2026)** : `IndexQ4.dc.html` (États-Unis, modèle), `IndexQ4m.dc.html` (téléphone),
+  `IndexQ4uk`, `IndexQ4ca`, `IndexQ4au`, `IndexQ4ie` (autres pays). Après plusieurs essais refusés (liste en deux colonnes, affiches, grosse tuile
+  de 47 lignes) : barre noire, fil, **bandeau du pays** (drapeau atténué, grand nombre de fiches, nom, « 3 déblocages Premium ce mois-ci »), **recherche de la
+  page pays seulement** (le site a déjà sa recherche globale), **grand bandeau photo de la fiche la plus récemment faite** (« Nouvelle fiche · la
+  plus récente », titre, une phrase, « Lire la fiche → » ; pour un pays sans fiche faite : « Commencer ici », première fiche gratuite ; **rien
+  d'autre dans le bandeau** : ni tuiles de contenu, ni ligne « 5 idées, 4 chiffres… », refusées), puis **une rangée par thème** (nom du thème, nombre de fiches,
+  flèches ← → seulement s'il y a plus de 4 fiches (**pas de « Tout voir »**, retiré à la demande du propriétaire)), **4 cartes visibles par rangée** (moins : elles s'élargissent pour remplir la
+  largeur ; téléphone : rangée qui défile, carte suivante qui dépasse). Une carte = panneau sombre `#12151c` : image de 172 px en haut avec pastille
+  du numéro à gauche (même pastille « ACTU » pour un sujet du moment), **GRATUITE** (pastille blanche) ou cadenas doré à droite ; dessous le titre et une
+  **description d'une phrase courte** (2 lignes au plus ; espace insécable avant `: ? !`), cartes de la rangée de même hauteur, pas de vide entre
+  titre et description. **Titres avec article** (« Le New Deal », « Les armes à feu », « L'immigration ») : sur les pages pays seulement.
+  Pas de jauge de lecture, pas de « reprendre où tu en es », pas d'état Premium par élève sur la maquette (le vrai site les calculera).
+  Pas de « Fiche 1 à 12 » : les rangées suivent les thèmes. Chaque fiche a **sa propre image** (les maquettes en tirent au hasard dans le stock
+  de la toile : à remplacer par la vraie photo de chaque fiche) ; seule la fiche Pauvreté et inégalités (photo de Lange) est faite.
+- **Sujets du moment** (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
+  **l'événement** (commémorations, mémoire, bilan, enjeux), **jamais le fond historique** qui a déjà sa fiche de pays (la fiche « 25 ans du
+  11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Huit sujets : 25 ans après le 11 septembre, les 250 ans de l'indépendance
+  américaine, les midterms 2026, la guerre en Iran, l'Amérique inabordable, les JO et la Coupe du monde, l'intelligence artificielle, les
+  questions de genre (les trois derniers sont transversaux : index seulement). **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de
+  son thème, au début (États-Unis : 11 septembre et 250 ans dans Histoire, midterms dans Institutions, Amérique inabordable dans Société, guerre
+  en Iran dans Le monde). **Toutes les fiches d'actualité sont gratuites** (décision du 5 décembre 2026, qui remplace « le plus récent gratuit, le
+  reste Premium »). Descriptions et dates des maquettes = intentions, **faits non vérifiés** (aucun résultat de scrutin affirmé) : à
+  vérifier par recherche web au moment de faire chaque fiche.
+- **Gratuité des fiches de civilisation** : dans chaque pays, **seule la première fiche est gratuite**, toutes les autres sont Premium (avec les
+  3 déblocages par mois du compte gratuit, un contenu débloqué reste ouvert pour toujours) ; Premium payant pas encore ouvert (voir section 1).
+  Les fiches d'actualité font exception (gratuites).
+- **Listes des fiches par pays (5 décembre 2026)** : rangées **par thème**, **sans priorités ni niveaux** ; l'ordre du thème est celui de la page
+  pays, la numérotation « Fiche NN » suit l'ordre de réalisation. Pas de Nouvelle-Zélande ; **espagnol et allemand : plus tard**. Non comparées au
+  programme officiel d'anglais des concours (à faire avant de figer). Un sujet = une fiche ; chaque liste remplace les anciens chapitres.
+  - **États-Unis (47)** : *Histoire* (6) : indépendance et Pères fondateurs ; esclavage et guerre de Sécession ; ségrégation (Jim Crow) ; New
+    Deal ; guerre froide ; 11 septembre. *Institutions* (10) : Constitution ; fédéralisme ; pouvoirs du président ; Congrès ; Cour suprême ;
+    élection présidentielle et collège électoral ; argent en politique et lobbying ; droit de vote et découpage des circonscriptions ;
+    polarisation démocrates / républicains ; religion et politique. *Société* (10) : rêve américain ; pauvreté et inégalités (**faite**) ;
+    immigration ; frontière avec le Mexique ; les minorités (Amérindiens, Latinos, Asio-Américains) ; droits civiques ; Black Lives Matter et
+    violences policières ; inégalités de genre ; droits LGBTQ+ ; logement et sans-abri. *Santé, justice, éducation* (8) : système de santé ;
+    opioïdes ; avortement ; armes à feu ; justice pénale (peine de mort, incarcération) ; éducation et universités (avec la dette étudiante) ;
+    guerre culturelle (« wokisme », livres censurés) ; liberté d'expression. *Économie, numérique, climat* (10) : capitalisme et Wall Street ;
+    droits de douane ; dette publique ; géants du numérique (GAFAM) ; réseaux sociaux ; fausses informations ; médias et polarisation ;
+    intelligence artificielle ; climat et politique ; énergie. *Le monde* (3) : politique étrangère (OTAN, Ukraine, Moyen-Orient en quelques lignes) ;
+    relations avec la Chine ; soft power. Écartés : travail, salaires et syndicats ; dette étudiante seule ; OTAN et Ukraine et Moyen-Orient
+    en fiches à part ; histoire fusionnée en une fiche ; liberté d'expression fusionnée dans la guerre culturelle.
+  - **Royaume-Uni (35)** : *Histoire* (4) : Empire britannique ; révolution industrielle ; ère Thatcher ; New Labour et Tony Blair. *Institutions*
+    (4) : système politique (Westminster) ; monarchie ; Chambre des lords ; partis et élections (Labour, conservateurs, Reform UK). *Les quatre
+    nations* (4) : Écosse et indépendance ; pays de Galles ; Irlande du Nord et frontière ; identité anglaise. *Brexit et le monde* (5) : Brexit (une seule
+    fiche) ; « Global Britain » ; Special Relationship ; Commonwealth ; mémoire de l'Empire. *Société* (9) : immigration et asile (« small boats ») ;
+    racisme et multiculturalisme ; inégalités de genre ; droits trans et guerre culturelle ; éducation et système de classes ; pauvreté, inégalités et
+    coût de la vie ; Welfare State et austérité ; logement ; NHS. *Économie, médias, numérique* (6) : City et économie ; « levelling up » ; médias et
+    BBC ; liberté d'expression et sécurité en ligne ; intelligence artificielle ; pop culture. *Environnement et sécurité* (3) : climat et énergie
+    (« net zero ») ; criminalité, police et prisons ; terrorisme et sécurité. Écartés : les deux guerres mondiales ; défense, Ukraine et OTAN.
+  - **Canada (13)**, remplace `civi-ca-1` à `10` : *Histoire et institutions* (4) : histoire (Nouvelle-France à la Confédération) ; fédéralisme
+    (aliénation de l'Ouest) ; monarchie, Commonwealth et identité ; politique contemporaine (Trudeau, Carney). *Société* (5) : Québec, langue et
+    souverainisme ; peuples autochtones et réconciliation ; immigration et multiculturalisme ; santé ; logement et coût de la vie. *Économie,
+    environnement, monde* (4) : économie et ressources naturelles ; environnement et climat (sables bitumineux) ; Arctique et souveraineté ;
+    relations Canada–États-Unis (droits de douane, « 51e État »).
+  - **Australie (10)** : *Histoire et institutions* (2) : histoire (colonie pénitentiaire, Gallipoli) ; système politique (vote obligatoire,
+    république ?). *Société* (5) : Aborigènes (Stolen Generations, référendum de la Voice) ; immigration et frontières (détention offshore) ;
+    multiculturalisme ; logement ; société et identité (réseaux sociaux interdits aux moins de 16 ans, sport) **à trancher**. *Économie, climat,
+    monde* (3) : économie et mines ; climat, incendies et charbon ; Chine, AUKUS et Indo-Pacifique.
+  - **Irlande (9)** : *Histoire* (2) : Grande Famine et diaspora ; indépendance, guerre civile et partition. *Brexit et le monde* (3) : Brexit,
+    frontière et protocole (vu de Dublin) ; réunification (sondages) ; neutralité et Union européenne. *Société et économie* (4) : économie
+    (« Celtic Tiger ») ; l'Église et la société (mariage, avortement) ; immigration et identité ; logement.
+  - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
+  - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
+    chaque pays (`etats-unis/`, `royaume-uni/`, `canada/`, `australie/`, `irlande/` + `index.html`) sont générés par
+    `python3 outils/civi-express/pages.py` (données `donnees.json` : titres, descriptions écrites de mémoire et **non vérifiées**, groupes,
+    drapeaux ; `IMAGES` : photos du site par fiche, dégradé du pays + numéro quand il n'y en a pas ; feuille `civilisation-express.css`,
+    téléphone sous 760 px). Ne pas modifier ces pages à la main : changer le script. **Aucune fiche n'est écrite** : chaque carte mène à
+    `<pays>/<titre-slugifié>.html` (ou `sujets/<slug>.html`), donc à la 404, jusqu'à ce que la fiche existe (ajouter alors son nom à `FAITES` si on
+    veut un traitement spécial, et poser la gratuité dans `auth.js` : l'ancienne règle `civi-xx-1.html` ne vise plus rien). Les anciens chapitres
+    sont supprimés (choix du propriétaire) ; les cartes « Réviser le cours » des articles qui y menaient ont été retirées. La « civi du jour »
+    est **abandonnée**. À faire : descriptions des cartes à vérifier, Australie « Société et identité » à trancher, espagnol et allemand plus tard.
+
 ### Espace flashcards
 
 Une application de flashcards à la racine : `flashcards/index.html` (`flashcards.js`, `flashcards.css`),
