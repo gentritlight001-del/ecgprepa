@@ -1623,7 +1623,7 @@ propriétaire (règle « maquette d'abord », section 1).
     frontière et protocole (vu de Dublin) ; réunification (sondages) ; neutralité et Union européenne. *Société et économie* (4) : économie
     (« Celtic Tiger ») ; l'Église et la société (mariage, avortement) ; immigration et identité ; logement.
   - **Civilisation hispanophone : listes proposées (6 décembre 2026, à valider ; le propriétaire a demandé « comme pour les USA », en tranchant)**.
-    Même format que l'anglais (index F, pages pays Q4, fiches express **en espagnol**, mêmes règles de gratuité), pays : Espagne, Mexique,
+    Même format que l'anglais (index F, pages pays Q4, fiches express **en espagnol**, mêmes règles de gratuité), **on commence par l'Espagne seule** (demande du propriétaire, 6 décembre 2026), puis Mexique,
     Cuba, Argentine, Chili (les autres pays de l'index actuel, Colombie, Pérou, Venezuela…, viennent plus tard). Les anciens chapitres
     `civi-esp-N`, `civi-mexique-N`, `civi-cuba-N`, `civi-argentine-N`, `civi-chili-N` (60) et les DS `esp-ds1`, `esp-ds2` seraient supprimés
     **à la mise en ligne seulement** (pas encore fait : rien n'est supprimé tant que le propriétaire n'a pas validé ces listes).
