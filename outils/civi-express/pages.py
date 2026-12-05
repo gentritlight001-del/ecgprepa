@@ -5,7 +5,7 @@
 (`<pays>/index.html`) à partir de `donnees.json` (titres, descriptions, groupes, drapeaux)
 et de `IMAGES` (photos du site). Une fiche écrite = son nom dans `FAITES` (lien actif) ;
 les autres cartes mènent à la page 404 tant que la fiche n'existe pas.
-La feuille de style est `deuxieme_annee/langues/anglais/civilisation-express.css`.
+La feuille de style est `deuxieme_annee/langues/commun/civilisation-express.css`.
 Usage : python3 outils/civi-express/pages.py
 """
 import json
@@ -16,12 +16,13 @@ from html import escape
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'anglais')
-DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees.json'), encoding='utf-8'))
-DOSSIER = {'us': 'etats-unis', 'uk': 'royaume-uni', 'ca': 'canada', 'au': 'australie', 'ie': 'irlande'}
+DONNEES_EN = DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees.json'), encoding='utf-8'))
+DOSSIER_EN = DOSSIER = {'us': 'etats-unis', 'uk': 'royaume-uni', 'ca': 'canada', 'au': 'australie', 'ie': 'irlande'}
 ACT = '../../../actualites/en/images/'
+CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 
 # Photos du site (chemin depuis le dossier `anglais/`), une par fiche quand le site en a une qui convient.
-IMAGES = {
+IMAGES_EN = IMAGES = {
     'us': {1: 'etats-unis/images/histoire-declaration.webp', 3: 'etats-unis/images/droits-civiques-greensboro.webp',
            4: 'etats-unis/images/reve-americain-soupe-populaire.webp', 5: 'etats-unis/images/histoire-apollo-11.webp',
            6: ACT + '25-ans-11-septembre-2026.webp', 7: 'etats-unis/images/constitution-signature.webp',
@@ -62,10 +63,10 @@ IMAGES = {
            6: ACT + 'irlande-manifestation-data-centers-2026.webp'},
 }
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
-CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%'}
+CADRAGE_EN = CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%'}
 
 # Sujets du moment : fiches d'actualité (gratuites). Les 3 derniers sont transversaux : index seulement.
-SUJETS = [
+SUJETS_EN = SUJETS = [
     ('25-ans-apres-le-11-septembre', 'ANNIVERSAIRE', '25 ans après le 11 septembre', 'Mémoire et bilan de vingt-cinq ans de guerre contre la terreur.', ACT + '25-ans-11-septembre-2026.webp', '#e0525f'),
     ('les-250-ans-de-l-independance', 'ANNIVERSAIRE', 'Les 250 ans de l’indépendance', 'Les célébrations de 2026 et ce que l’on fête vraiment.', 'etats-unis/images/constitution-independence-hall.webp', '#6c9be0'),
     ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
@@ -118,7 +119,7 @@ def rangee(titre, nb, cartes):
 def barre(prof, fil):
     r = '../' * prof
     liens = ''.join(f'<a href="{h}">{t}</a><i>/</i>' for t, h in fil[:-1])
-    return (f'<nav class="barre sn sn-cours sn-anglais">\n  <a class="logo sn-logo" href="{r}../../../index.html">ECG Prépa</a>\n'
+    return (f'<nav class="barre sn sn-cours sn-{CFG["sn"]}">\n  <a class="logo sn-logo" href="{r}../../../index.html">ECG Prépa</a>\n'
             f'  <div class="ariane sn-fil" aria-label="Fil d\'Ariane">\n    <a href="{r}../../../index.html">Accueil</a><i>/</i>\n'
             f'    <a href="{r}../../index.html">2e année</a><i>/</i>\n    <a href="{r}../index.html">Langues</a><i>/</i>\n    {liens}<b>{fil[-1][0]}</b>\n  </div>\n'
             f'  <div class="nav-right"></div>\n</nav>')
@@ -127,7 +128,7 @@ def barre(prof, fil):
 def tete(titre, desc, prof, canon):
     r = '../' * (prof + 3)
     return f'''<!DOCTYPE html>
-<html lang="fr" data-langue="anglais">
+<html lang="fr" data-langue="{CFG['langue']}">
 <head>
 <script src="{r}auth.js"></script>
 <meta charset="UTF-8">
@@ -136,7 +137,7 @@ def tete(titre, desc, prof, canon):
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="https://ecg-prepa.fr/{canon}">
 <link rel="stylesheet" href="{r}fonts/fonts.css">
-<link rel="stylesheet" href="{'../' * prof}civilisation-express.css">
+<link rel="stylesheet" href="{'../' * prof}../commun/civilisation-express.css">
 <link rel="stylesheet" href="{r}barre-section.css">
 </head>
 '''
@@ -175,16 +176,19 @@ SCRIPT = '''<script>
 </script>'''
 
 
+def sujet_href(slg):
+    return slg if slg.startswith('..') or slg.endswith('.html') else f'sujets/{slg}.html'
+
+
 def fiches_pays(c):
     """[(groupe, [(n, titre, desc, href, img, cadre, libre)])] avec les sujets du moment (États-Unis)."""
     code = c['code']
     out = []
     for g in c['groupes']:
         lignes = []
-        if code == 'us':
-            for i in SUJ_US.get(g['nom'], []):
-                s = SUJETS[i]
-                lignes.append(('ACTU', s[2], s[3], f'sujets/{s[0]}.html', s[4], '50% 40%', True, None))
+        for i in CFG['suj_pays'].get((code, g['nom']), []):
+            s = SUJETS[i]
+            lignes.append(('ACTU', s[2], s[3], '../' + sujet_href(s[0]), s[4], '50% 40%', True, None))
         for n in g['fiches']:
             t = c['titres'][str(n)]
             img = IMAGES[code].get(n)
@@ -203,14 +207,16 @@ def page_pays(c):
         cartes = ''
         for pst, t, ds, href, img, cadre, libre, n in lignes:
             im = None if not img else ('../' + img)
+            if href.startswith('../../../'):
+                href = href  # sujet vers un article : déjà relatif à la langue
             cartes += carte(href, im, cadre, pst, libre, t, ds, c['couleurs'], pst if pst != 'ACTU' else None)
         rows += rangee(nom, len(lignes), cartes)
-    first = 18 if code == 'us' else 1
+    first = CFG['une'].get(code, 1)
     t1 = c['titres'][str(first)]
     img1 = IMAGES[code].get(first)
-    lab = 'NOUVELLE FICHE · LA PLUS RÉCENTE' if code == 'us' else 'COMMENCER ICI · FICHE GRATUITE'
+    lab = 'NOUVELLE FICHE · LA PLUS RÉCENTE' if code in CFG['une'] else 'COMMENCER ICI · FICHE GRATUITE'
     bg = f'<img src="../{img1}" alt="" style="object-position:{CADRAGE.get((code, first), "50% 40%")}">' if img1 else ''
-    nom_recherche = 'les États-Unis' if code == 'us' else c['nom']
+    nom_recherche = CFG['de'].get(code, c['nom'])
     fiches = [{'t': t, 'u': slug(t) + '.html', 'p': c['nom']} for t in c['titres'].values()]
     fil = [('Civilisation', '../index.html'), (c['nom'], '')]
     corps = f'''<body class="cx cx-pays">
@@ -220,7 +226,7 @@ def page_pays(c):
 <div class="h"><span class="m">{c['label']}</span><span class="m pr">{DONNEES['lock']} 3 DÉBLOCAGES PREMIUM CE MOIS-CI</span></div>
 <div class="b"><span class="nb">{total}</span><div><h1>{c['nom']}</h1><p>{total} fiches de 5 minutes, rangées par grand thème.</p></div></div></div>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher une fiche sur {nom_recherche}…" aria-label="Chercher une fiche" autocomplete="off"></div>
-<a class="cx-une" href="{slug(t1)}.html"><div class="ph">{bg}</div><div class="vo"></div><div class="tt"><span class="m">{lab}</span><h2>{nbsp(t1)}</h2>{'' if code != 'us' else ''}<span class="btn">Lire la fiche →</span></div></a>
+<a class="cx-une" href="{slug(t1)}.html"><div class="ph">{bg}</div><div class="vo"></div><div class="tt"><span class="m">{lab}</span><h2>{nbsp(t1)}</h2><span class="btn">Lire la fiche →</span></div></a>
 {rows}
 </main>
 <script type="application/json" id="cx-fiches">{json.dumps(fiches, ensure_ascii=False)}</script>
@@ -228,7 +234,7 @@ def page_pays(c):
 </body>
 </html>
 '''
-    html = tete(f'{c["nom"]} · Civilisation anglophone', f'Civilisation anglophone : {total} fiches de 5 minutes sur {nom_recherche}, rangées par grand thème (histoire, institutions, société, économie).', 1, f'deuxieme_annee/langues/anglais/{dos}/index.html') + corps
+    html = tete(f'{c["nom"]} · {CFG["titre"]}', f'{CFG["titre"]} : {total} fiches de 5 minutes sur {nom_recherche}, rangées par grand thème (histoire, institutions, société, économie).', 1, f'deuxieme_annee/langues/{CFG["langue"]}/{dos}/index.html') + corps
     open(os.path.join(BASE, dos, 'index.html'), 'w', encoding='utf-8').write(html)
 
 
@@ -239,33 +245,35 @@ def page_index():
     sj = ''
     for slg, tag, t, ds, img, ac in SUJETS:
         im = f'<img src="{img}" alt="" loading="lazy">' if img else ''
-        sj += (f'<a class="cx-sujet" href="sujets/{slg}.html" style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
+        sj += (f'<a class="cx-sujet" href="{sujet_href(slg)}" style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
                f'<span class="tag"><i></i>{tag}</span></div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
     # à la une
-    t18 = us['titres']['18']
-    une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t18)}.html"><div class="ph"><img src="{IMAGES["us"][18]}" alt="" style="object-position:50% 30%"></div><div class="vo"></div>'
-           f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t18)}</h2><p>Cinq idées, quatre chiffres, cinq dates et dix mots pour parler du rêve américain.</p><span class="btn">Lire la fiche →</span></div></a>')
-    spans = {'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}
+    une = ''
+    if CFG.get('une_index'):
+        t18 = us['titres']['18']
+        une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t18)}.html"><div class="ph"><img src="{IMAGES["us"][18]}" alt="" style="object-position:50% 30%"></div><div class="vo"></div>'
+               f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t18)}</h2><p>Cinq idées, quatre chiffres, cinq dates et dix mots pour parler du rêve américain.</p><span class="btn">Lire la fiche →</span></div></a>')
+    spans = CFG['spans']
     tiles = ''
     allf = []
     for c in cs:
         code = c['code']
         total = sum(len(g['fiches']) for g in c['groupes'])
         ordre = [n for g in c['groupes'] for n in g['fiches']]
-        k = 6 if code == 'us' else 4 if code == 'uk' else 5
+        k = CFG['k'].get(code, 5)
         pv = ''.join(f'<div class="pv"><span>{n:02d}</span>{nbsp(c["titres"][str(n)])}</div>' for n in ordre[:k])
         for n in ordre:
             allf.append({'t': c['titres'][str(n)], 'u': f'{DOSSIER[code]}/{slug(c["titres"][str(n)])}.html', 'p': c['nom']})
         tiles += (f'<a class="cx-tuile s{spans[code]}" href="{DOSSIER[code]}/index.html" style="--g1:{c["couleurs"][0]};--g2:{c["couleurs"][1]}"><div class="drap">{c["flag"]}</div>'
                   f'<div class="h"><span class="m">{c["label"]}</span><span class="m">{total} FICHES</span></div>'
-                  f'<div class="b"><span class="nb">{total}</span><h2>{c["nom"]}</h2></div><div class="m pc">POUR COMMENCER</div><div class="pvs{" deux" if code == "us" else ""}">{pv}</div>'
+                  f'<div class="b"><span class="nb">{total}</span><h2>{c["nom"]}</h2></div><div class="m pc">POUR COMMENCER</div><div class="pvs{" deux" if k > 5 else ""}">{pv}</div>'
                   f'<span class="btn">Voir les {total} fiches →</span></a>')
     for s in SUJETS:
-        allf.append({'t': s[2], 'u': f'sujets/{s[0]}.html', 'p': 'Sujet du moment'})
+        allf.append({'t': s[2], 'u': sujet_href(s[0]), 'p': 'Sujet du moment'})
     corps = f'''<body class="cx cx-index">
 {barre(0, [('Civilisation', '')])}
 <main class="cx-in">
-<header class="cx-titre"><span class="m">ANGLAIS · 2E ANNÉE</span><h1>Civilisation anglophone</h1><p>Une fiche, un sujet, cinq minutes : les idées à retenir, les chiffres, les dates et le vocabulaire.</p></header>
+<header class="cx-titre"><span class="m">{CFG['sur']}</span><h1>{CFG['titre']}</h1><p>Une fiche, un sujet, cinq minutes : les idées à retenir, les chiffres, les dates et le vocabulaire.</p></header>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher un sujet…" aria-label="Chercher un sujet" autocomplete="off"></div>
 <div id="cx-res" class="cx-res"></div>
 <section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les sujets du moment</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
@@ -281,9 +289,37 @@ def page_index():
     open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html)
 
 
-if __name__ == '__main__':
+def configurer(nom):
+    global BASE, DONNEES, DOSSIER, IMAGES, SUJETS, CADRAGE, CFG
+    if nom == 'anglais':
+        BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'anglais')
+        DONNEES = DONNEES_EN
+        DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
+        CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 18}, une_index=True,
+                   de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
+                   desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les sujets du moment pour l\u2019épreuve d\u2019anglais.')
+    else:
+        import espagnol as E
+        BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'espagnol')
+        DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees-espagnol.json'), encoding='utf-8'))
+        DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
+        CFG = dict(langue='espagnol', sn='espagnol', matiere='Espagnol', sur='ESPAGNOL · 2E ANNÉE', titre='Civilisation hispanophone',
+                   suj_pays=E.SUJ_PAYS, une={}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
+                   desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les sujets du moment pour l\u2019épreuve d\u2019espagnol.')
+
+
+def ecrire(nom):
+    configurer(nom)
     for c in DONNEES['countries']:
         os.makedirs(os.path.join(BASE, DOSSIER[c['code']]), exist_ok=True)
         page_pays(c)
     page_index()
+
+
+if __name__ == '__main__':
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    for nom in (sys.argv[1:] or ['anglais', 'espagnol']):
+        ecrire(nom)
     print('pages écrites')
