@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : Carney admet que la cible climatique de 2030 sera manquée et mise sur l'investissement",
+"url": "actualites/en/articles/canada-carney-plan-climatique-cibles-2030-2026.html",
+"image": "actualites/en/images/canada-carney-plan-climatique-cibles-2030-2026.webp",
+"date": "2026-12-05T15:18:16+00:00"
+},
+{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Panama",
@@ -1839,15 +1848,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/ireland-public-sector-strike-2026.html",
 "image": "actualites/en/images/ireland-public-sector-strike-2026.webp",
 "date": "2026-10-18T06:52:56+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "Maison-Blanche : la porte-parole Katie Zacharia quitte son poste après seulement cinq jours",
-"url": "actualites/en/articles/us-zacharia-porte-parole-cinq-jours-2026.html",
-"image": "actualites/en/images/us-zacharia-porte-parole-cinq-jours-2026.webp",
-"date": "2026-10-17T20:39:43+00:00"
 },
 {
 "t": "cours",
