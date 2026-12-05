@@ -1636,7 +1636,16 @@ propriétaire (règle « maquette d'abord », section 1).
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
     Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Aucune fiche n'est écrite (cartes vers la 404).
-    Autres pays (Colombie, Pérou, Venezuela…) : plus tard. Allemand : plus tard.
+    Autres pays (Colombie, Pérou, Venezuela…) : plus tard.
+  - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
+    `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
+    `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
+    et nazisme ; division et RDA ; chute du Mur et réunification ; travail de mémoire ; ère Merkel. *Institutions* (5) : système politique ;
+    fédéralisme et Länder ; partis et coalitions ; Cour de Karlsruhe ; AfD. *Société* (6) : immigration ; fractures Est-Ouest ; État social ;
+    démographie ; éducation et formation duale ; médias et culture. *Économie et énergie* (4) : modèle économique ; automobile ; transition
+    énergétique ; dette et frein à l'endettement. *Europe et monde* (4) : couple franco-allemand ; UE ; défense et Zeitenwende ; politique
+    étrangère. **Autriche (10)** et **Suisse (10)** : voir `allemand.py`. Les 20 anciens chapitres `civi-de-N` sont supprimés (Autriche et Suisse
+    n'avaient pas de chapitre). Sujets du moment = articles de l'édition germanophone. Fiches futures en allemand.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
     chaque pays (`etats-unis/`, `royaume-uni/`, `canada/`, `australie/`, `irlande/` + `index.html`) sont générés par

@@ -299,6 +299,14 @@ def configurer(nom):
                    suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 18}, une_index=True,
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les sujets du moment pour l\u2019épreuve d\u2019anglais.')
+    elif nom == 'allemand':
+        import allemand as E
+        BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'allemand')
+        DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees-allemand.json'), encoding='utf-8'))
+        DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
+        CFG = dict(langue='allemand', sn='allemand', matiere='Allemand', sur='ALLEMAND · 2E ANNÉE', titre='Civilisation germanophone',
+                   suj_pays=E.SUJ_PAYS, une={}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
+                   desc_index='Civilisation germanophone : des fiches de 5 minutes sur l\u2019Allemagne, l\u2019Autriche et la Suisse, et les sujets du moment pour l\u2019épreuve d\u2019allemand.')
     else:
         import espagnol as E
         BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'espagnol')
@@ -320,6 +328,6 @@ def ecrire(nom):
 if __name__ == '__main__':
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    for nom in (sys.argv[1:] or ['anglais', 'espagnol']):
+    for nom in (sys.argv[1:] or ['anglais', 'espagnol', 'allemand']):
         ecrire(nom)
     print('pages écrites')
