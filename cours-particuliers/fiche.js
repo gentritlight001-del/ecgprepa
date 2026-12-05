@@ -21,7 +21,9 @@
      ouverte à cet élève (cp_fiches_ouvertes.ouverte_le), pas un numéro de bibliothèque ;
    - un élève ne voit que les fiches que son professeur lui a ouvertes.
    Formes (data-forme) : « nombre » (sans racine), « simplifiee » (a√b
-   réduit, racines regroupées, pas de racine au dénominateur).
+   réduit, racines regroupées, pas de racine au dénominateur), « premiers »
+   (produit de facteurs premiers, facteurs égaux regroupés en puissances : 2^2×3×5),
+   « fraction » (une fraction irréductible a/b, pas une écriture décimale).
    Réponse avec la lettre x (calcul littéral) : ajouter data-var à la .rep
    (<div class="rep" data-var data-attendu="x^2+6x+9" data-forme="developpee">) ;
    x est alors la variable (le produit s'écrit ×, * ou sans signe : 3x, 2(x+1)),
@@ -158,7 +160,31 @@
     return fractionNonReduite(n.a) || fractionNonReduite(n.b);
   }
   /* Ce qui empêche la réponse d'être sous la forme demandée (ou null). */
+  /* Décomposition en produit de facteurs premiers (2^2 × 3 × 5) : ce qui ne va pas, ou null. */
+  function estPremier(n) { if (n < 2) return false; for (var d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }
+  function defautPremiers(ast) {
+    var fs = [];
+    (function plat(n) { n = nu(n); if (n.t === '*') { plat(n.a); plat(n.b); } else fs.push(n); })(ast);
+    var vus = {};
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], b, e = 1;
+      if (f.t === 'n') b = f.v;
+      else if (f.t === '^' && nu(f.a).t === 'n' && nu(f.b).t === 'n') { b = nu(f.a).v; e = nu(f.b).v; }
+      else return 'Écris un produit de nombres premiers, avec des puissances si besoin : par exemple \\(2^3 \\times 5\\).';
+      if (!entier(b) || !entier(e) || e < 1) return 'Écris un produit de nombres premiers, avec des puissances si besoin : par exemple \\(2^3 \\times 5\\).';
+      if (!estPremier(b)) return '\\(' + b + '\\) n\'est pas premier : décompose-le encore.';
+      if (vus[b]) return 'Regroupe les facteurs égaux avec une puissance : \\(2 \\times 2 \\times 2 = 2^3\\).';
+      vus[b] = 1;
+    }
+    return null;
+  }
   function defautForme(ast, forme) {
+    if (forme === 'premiers') return defautPremiers(ast);
+    if (forme === 'fraction') {
+      var q = nu(ast); if (q.t === 'neg') q = nu(q.a);
+      if (q.t !== '/') return 'Écris le résultat sous forme de fraction \\(\\dfrac{a}{b}\\) (tape a/b).';
+      forme = 'simplifiee';
+    }
     var rs = racines(ast);
     if (forme === 'nombre') return rs.length ? 'Calcule la racine : la réponse s\'écrit sans le symbole \\(\\sqrt{\\ }\\).' : null;
     if (forme !== 'simplifiee') return null;
