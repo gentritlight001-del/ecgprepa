@@ -1667,6 +1667,15 @@ propriétaire (règle « maquette d'abord », section 1).
     Les « 10 words » se jettent d'un clic (＋ / ✓) dans le paquet perso `civi-anglais` des flashcards (`ECGFlashSync`). Faits de mémoire ou de presse
     secondaire à revérifier : date du Patriot Act (26 octobre 2001), DHS 2002, détenus de Guantánamo, votes et 28 pages de la JASTA, explication de la
     section 702 ; photo du mémorial par Jeffrey Zeldman (CC BY 2.0, crédit dans la légende), Camp X-Ray par Shane T. McCoy (US Navy).
+  - **Fiches de pays : générateur `outils/civi-express/fiche.py`** (6 décembre 2026). Une fiche = un module `outils/civi-express/fiches/<nom>.py`
+    (`FICHE` : slug, surlignage, images, mots, article, sources, `site` ; `TEXTE['fr']` et `TEXTE['en']`). `fiche.py <nom> --toile <fr|en> <sortie.dc.html>
+    --blobs blobs.json` écrit la planche de la toile (images envoyées en assets) ; `fiche.py <nom> --site` écrit la page du site
+    `<pays>/<slug>.html` d'après `outils/civi-express/gabarit-fiche.html` (même page que les fiches de `sujets/` : interrupteur FR / EN, flashcards).
+    Toile des fiches des États-Unis : **« Civi anglophone · fiches des États-Unis »**, https://claude.ai/artifact/DdV1sdLctdTX7SRzBXknW9 (demande
+    du propriétaire : une toile propre, l'ancienne est trop chargée). **Fiche 01 « L'indépendance et les Pères fondateurs » en ligne**
+    (6 décembre 2026, gratuite) : elle est « À la une » de l'index et de la page États-Unis (`une` dans `pages.py` = dernière fiche faite,
+    `une_texte` pour la phrase de l'index). Gratuité : `FICHES_CIVI_GRATUITES` de `auth.js` (fiche n° 1 de chaque pays, toutes langues).
+    Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
