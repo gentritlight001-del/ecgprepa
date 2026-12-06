@@ -284,7 +284,7 @@ def page_index():
 </body>
 </html>
 '''
-    html = tete('Civilisation anglophone · Anglais 2e année', 'Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l’Australie et l’Irlande, et les sujets du moment pour l’épreuve d’anglais.', 0, 'deuxieme_annee/langues/anglais/index.html') + corps
+    html = tete(f'{CFG["titre"]} · {CFG["matiere"]} 2e année', CFG['desc_index'], 0, f'deuxieme_annee/langues/{CFG["langue"]}/index.html') + corps
     open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html)
 
 
@@ -297,7 +297,7 @@ def configurer(nom):
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
                    suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 18}, une_index=True,
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
-                   desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les sujets du moment pour l\u2019épreuve d\u2019anglais.')
+                   desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
         import allemand as E
         BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'allemand')
@@ -305,7 +305,7 @@ def configurer(nom):
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
         CFG = dict(langue='allemand', sn='allemand', matiere='Allemand', sur='ALLEMAND · 2E ANNÉE', titre='Civilisation germanophone',
                    suj_pays=E.SUJ_PAYS, une={}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
-                   desc_index='Civilisation germanophone : des fiches de 5 minutes sur l\u2019Allemagne, l\u2019Autriche et la Suisse, et les sujets du moment pour l\u2019épreuve d\u2019allemand.')
+                   desc_index='Civilisation germanophone : des fiches de 5 minutes sur l\u2019Allemagne, l\u2019Autriche et la Suisse, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019allemand.')
     else:
         import espagnol as E
         BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'espagnol')
@@ -313,7 +313,7 @@ def configurer(nom):
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
         CFG = dict(langue='espagnol', sn='espagnol', matiere='Espagnol', sur='ESPAGNOL · 2E ANNÉE', titre='Civilisation hispanophone',
                    suj_pays=E.SUJ_PAYS, une={}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
-                   desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les sujets du moment pour l\u2019épreuve d\u2019espagnol.')
+                   desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019espagnol.')
 
 
 def ecrire(nom):
