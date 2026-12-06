@@ -882,7 +882,7 @@ juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement
   colonnes de même hauteur, Accroche, Idée-force, Sujets où la placer (pas de piège, de copie annotée ni de chiffres à
   retenir : refusés) ; « Pour aller plus loin » (chapitre + 3 articles du site, kicker sur une ligne) ; bouton retour au chapitre
   (pas de lien vers une étude qui n'existe pas encore). Crédit en ligne grise 11 px sous chaque photo (`.lg .cr`).
-  Lien dans le chapitre : `a.etude-lien` (CSS dans le `<style>` du chapitre 4) à la fin du passage, sans balise `p`/`li`/`h*`.
+  Lien dans le chapitre : `a.etude-lien` (maquette I1 validée par le propriétaire, décembre 2026, toile https://claude.ai/artifact/YMXUHHEKRkG9abdxY9GNop), bande blanche pleine largeur placée juste après la sous-partie (`</section>`), sur les deux colonnes : à gauche « Étude de cas NN », titre, problématique et « Ouvrir l'étude de cas → », à droite la photo du Doc. 1 de l'étude qui s'efface sous le texte (photo au-dessus du texte sur téléphone) ; CSS dans le `<style>` du chapitre 4, rien d'autre que `a`, `img`, `span` (éditeur). Refusés : petit bouton encadré, chemises de couleur, la carte complète en image.
 - **Nouvelle étude, procédure** :
   1. Contenu : passage du cours (chapitre 4 de 2e année et chapitres de 1re année liés), articles d'actualité du site,
      puis **recherche web** pour les faits récents ; tout fait écrit de mémoire est **signalé au propriétaire** dans la réponse.
