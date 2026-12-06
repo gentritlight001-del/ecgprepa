@@ -222,7 +222,7 @@ def page_pays(c):
 {barre(1, fil)}
 <main class="cx-in">
 <div class="cx-banniere" style="--g1:{g1};--g2:{g2}"><div class="drap">{c['flag']}</div>
-<div class="h"><span class="m">{c['label']}</span><span class="m pr">{DONNEES['lock']} 3 DÉBLOCAGES PREMIUM CE MOIS-CI</span></div>
+<div class="h"><span class="m">{c['label']}</span></div>
 <div class="b"><span class="nb">{total}</span><div><h1>{c['nom']}</h1><p>{total} fiches de 5 minutes, rangées par grand thème.</p></div></div></div>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher une fiche sur {nom_recherche}…" aria-label="Chercher une fiche" autocomplete="off"></div>
 <a class="cx-une" href="{slug(t1)}.html"><div class="ph">{bg}</div><div class="vo"></div><div class="tt"><span class="m">{lab}</span><h2>{nbsp(t1)}</h2><span class="btn">Lire la fiche →</span></div></a>
