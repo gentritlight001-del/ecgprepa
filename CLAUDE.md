@@ -858,7 +858,7 @@ Playwright (1440 et 390 px, `auth.js` et `editeur.js` remplacés par un script v
 ### Exemplier d'HGG : études de cas en double page
 
 Gabarit « étude de cas, manuel de géographie » validé par le propriétaire (novembre 2026), pour se constituer un
-exemplier par grande région (premier : **Moyen-Orient**, chapitre 4 de 2e année). Demande type : « Fais l'étude de cas
+exemplier par grande région (premier : **Moyen-Orient**, chapitre 4 de 2e année ; la planche de la toile sert de brouillon, la page du site est la version publiée). Demande type : « Fais l'étude de cas
 sur X » ; le propriétaire envoie ensuite son **schéma cartographique** (PNG 1720 × 1048, titre en haut, carte à gauche,
 légende à droite en 3 parties numérotées et colorées), ou demande à Claude de le faire : voir « Schémas cartographiques »
 juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement ce format).
@@ -870,10 +870,19 @@ juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement
   (essai d'exemplier pour L'Humanité, à palette brune ; le propriétaire préfère rester sur l'HGG). Pistes proposées et
   acceptées comme pertinentes : Kurdes, Irak État-mosaïque, Tigre-Euphrate, Golan, Qatar, Liban confessionnel, Iran,
   Sykes-Picot, Printemps arabes, prix du pétrole.
-- **Pas sur le site pour l'instant** (choix du propriétaire, novembre 2026 : des liens PDF discrets dans le chapitre ont été
-  posés puis retirés). Si on le redemande : PDF d'une page par `outils/exemplier/pdf.js`, rangé dans
-  `deuxieme_annee/hgg/etudes-de-cas/etude-de-cas-NN-<slug>.pdf`, lien discret à la fin du passage du cours (une ligne
-  `a.etude-pdf` en petites capitales mono, icône de document, « Étude de cas : X (PDF) », sans balise `p`/`li`/`h*`).
+- **Sur le site : une page web interactive par étude** (maquette validée par le propriétaire, décembre 2026 ; plus de PDF).
+  Faite : 01 Bab el-Mandeb, `deuxieme_annee/hgg/etudes-de-cas/bab-el-mandeb.html` (modèle des suivantes, une page par étude
+  dans ce dossier, images propres dans `images/`, les autres reprises des chapitres et des articles par chemin relatif).
+  Barre `sn sn-cours sn-hgg`, fil Accueil / HGG / Chapitre 4 / lieu. Ordre : photo du Doc. 1 en bandeau (`.ch-hero-media`,
+  lu par `outils/images-partage.py`) avec étiquettes et cartouche de légende ; titre, problématique et fiche d'identité ;
+  parties 1, 2, 3 en deux colonnes égales (texte, Doc. 2 à 5, bouton « Voir sur la carte ↓ ») ; **« Le schéma cartographique »** :
+  la carte du propriétaire redessinée en SVG, couche par couche, qui **se remplit quand on clique les éléments de la légende**
+  (légende complète à droite, rien qui défile ni ne bouge, encadré « Par où commencer ? » qui explique l'élément choisi,
+  « Tout afficher », « Recommencer ») ; frise Doc. 7 (6 dates, la plus récente à gauche) ; « Dans une copie » **sobre** : trois
+  colonnes de même hauteur, Accroche, Idée-force, Sujets où la placer (pas de piège, de copie annotée ni de chiffres à
+  retenir : refusés) ; « Pour aller plus loin » (chapitre + 3 articles du site, kicker sur une ligne) ; bouton retour au chapitre
+  (pas de lien vers une étude qui n'existe pas encore). Crédit en ligne grise 11 px sous chaque photo (`.lg .cr`).
+  Lien dans le chapitre : `a.etude-lien` (CSS dans le `<style>` du chapitre 4) à la fin du passage, sans balise `p`/`li`/`h*`.
 - **Nouvelle étude, procédure** :
   1. Contenu : passage du cours (chapitre 4 de 2e année et chapitres de 1re année liés), articles d'actualité du site,
      puis **recherche web** pour les faits récents ; tout fait écrit de mémoire est **signalé au propriétaire** dans la réponse.
@@ -1552,6 +1561,12 @@ propriétaire (règle « maquette d'abord », section 1).
   trois parties qui renvoie aux éléments de la fiche : **à reprendre plus tard**), tout ce qui est écrit en trop. Principes de ses
   retours : peu de texte, chiffres réels comparés en barres, cartes blanches propres, des images à la place des aplats de couleur, des
   choix proposés à chaque étape et un seul retouché à la fois.
+- **Consignes valables pour TOUTES les fiches express** (propriétaire, 6 décembre 2026 : « ça vaut pour chaque fiche ») : des **idées claires, efficaces, utiles,
+  réutilisables facilement dans une copie** (chaque idée = une thèse en titre, qu'on peut recopier comme argument, puis 2 ou 3 phrases courtes) ; **peu de chiffres, seulement
+  les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; **jamais « selon Brookings », « d'après Gallup », « (NPR) » dans les idées, les chiffres ni les dates** (« ça ne sert à rien de retenir ça » : les sources ne sont citées que dans « Sources to cite ») ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;
+  idées distinctes (jamais deux qui se recoupent) ; citation d'ouverture exacte, sourcée et datée, **sans guillemets en double ni coupure en deux lignes** ; une photo
+  différente par idée, légendée honnêtement ; 3 sources lues et testées, d'organismes différents, libellé du lien sur une ligne sans guillemets ; une couleur de surlignage
+  propre à chaque fiche ; version française validée sur la toile **avant** l'anglais, le site et la mise en ligne.
 - **À vérifier à la mise en ligne** (fiche 09) : citation de Roosevelt mot pour mot ; légende de la photo de Lange ; carte « Child poverty »
   (le Census donne 13,4 % en 2025 pour la mesure officielle) ; ligne de pauvreté d'environ 27 000 $ pour une famille de trois ; 114 % de KFF
   (même plan, après crédits d'impôt : +58 % en moyenne pour les primes payées).
@@ -1565,7 +1580,7 @@ propriétaire (règle « maquette d'abord », section 1).
   `civi-uk-N`, `civi-ca-N` ont été **supprimés** le 5 décembre 2026 (avec leurs PDF, leurs sources `outils/fiche-civi/` et les images non reprises) : aucun lien vers eux.
 - **Page d'un pays, maquette Q4 validée (5 décembre 2026)** : `IndexQ4.dc.html` (États-Unis, modèle), `IndexQ4m.dc.html` (téléphone),
   `IndexQ4uk`, `IndexQ4ca`, `IndexQ4au`, `IndexQ4ie` (autres pays). Après plusieurs essais refusés (liste en deux colonnes, affiches, grosse tuile
-  de 47 lignes) : barre noire, fil, **bandeau du pays** (drapeau atténué, grand nombre de fiches, nom, « 3 déblocages Premium ce mois-ci »), **recherche de la
+  de 47 lignes) : barre noire, fil, **bandeau du pays** (drapeau atténué, grand nombre de fiches, nom ; plus de « 3 déblocages Premium ce mois-ci », retiré le 6 décembre 2026 à la demande du propriétaire), **recherche de la
   page pays seulement** (le site a déjà sa recherche globale), **grand bandeau photo de la fiche la plus récemment faite** (« Nouvelle fiche · la
   plus récente », titre, une phrase, « Lire la fiche → » ; pour un pays sans fiche faite : « Commencer ici », première fiche gratuite ; **rien
   d'autre dans le bandeau** : ni tuiles de contenu, ni ligne « 5 idées, 4 chiffres… », refusées), puis **une rangée par thème** (nom du thème, nombre de fiches,
@@ -1577,11 +1592,17 @@ propriétaire (règle « maquette d'abord », section 1).
   Pas de jauge de lecture, pas de « reprendre où tu en es », pas d'état Premium par élève sur la maquette (le vrai site les calculera).
   Pas de « Fiche 1 à 12 » : les rangées suivent les thèmes. Chaque fiche a **sa propre image** (les maquettes en tirent au hasard dans le stock
   de la toile : à remplacer par la vraie photo de chaque fiche) ; seule la fiche Pauvreté et inégalités (photo de Lange) est faite.
-- **Sujets du moment** (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
+- **Retouches du 6 décembre 2026** (validées par le propriétaire sur la toile https://claude.ai/artifact/DF2EicLfrwbyiJQYvoH79M, maquette exacte de
+  l'index) : **fond noir uni `#000`** sans halo de couleur, pour les trois langues (plus de halo bleu, rouge ni doré) ; cartes des rangées et des sujets
+  noires aussi (`#000`, liseré gris clair) ; le carrousel s'appelle **« Les grands sujets de l'année »** ; plus d'étiquette (« Anniversaire »,
+  « Élection »…) sur la photo des cartes de sujets ; « Voir la fiche » en bas à gauche de chaque carte, à la même hauteur. Tout est dans
+  `civilisation-express.css` et `outils/civi-express/pages.py` : ne pas remettre ce qui a été retiré. Les fiches elles-mêmes ne disent plus
+  « Sujet du moment » (ligne du héros : « États-Unis · à lire en 5 minutes ») : ne pas l'écrire dans une nouvelle fiche.
+- **Sujets du moment**, devenus « Les grands sujets de l'année » (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
   **l'événement** (commémorations, mémoire, bilan, enjeux), **jamais le fond historique** qui a déjà sa fiche de pays (la fiche « 25 ans du
-  11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Huit sujets : 25 ans après le 11 septembre, les 250 ans de l'indépendance
-  américaine, les midterms 2026, la guerre en Iran, l'Amérique inabordable, les JO et la Coupe du monde, l'intelligence artificielle, les
-  questions de genre (les trois derniers sont transversaux : index seulement). **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de
+  11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Six sujets : 25 ans après le 11 septembre, les 250 ans de l'indépendance
+  américaine, les midterms 2026, la guerre en Iran, l'Amérique inabordable, les JO et la Coupe du monde (transversal : index seulement ;
+  l'intelligence artificielle et les questions de genre ont été retirées le 6 décembre 2026 à la demande du propriétaire). **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de
   son thème, au début (États-Unis : 11 septembre et 250 ans dans Histoire, midterms dans Institutions, Amérique inabordable dans Société, guerre
   en Iran dans Le monde). **Toutes les fiches d'actualité sont gratuites** (décision du 5 décembre 2026, qui remplace « le plus récent gratuit, le
   reste Premium »). Descriptions et dates des maquettes = intentions, **faits non vérifiés** (aucun résultat de scrutin affirmé) : à
@@ -1655,13 +1676,32 @@ propriétaire (règle « maquette d'abord », section 1).
     Les « 10 words » se jettent d'un clic (＋ / ✓) dans le paquet perso `civi-anglais` des flashcards (`ECGFlashSync`). Faits de mémoire ou de presse
     secondaire à revérifier : date du Patriot Act (26 octobre 2001), DHS 2002, détenus de Guantánamo, votes et 28 pages de la JASTA, explication de la
     section 702 ; photo du mémorial par Jeffrey Zeldman (CC BY 2.0, crédit dans la légende), Camp X-Ray par Shane T. McCoy (US Navy).
+  - **Fiches de pays : générateur `outils/civi-express/fiche.py`** (6 décembre 2026). Une fiche = un module `outils/civi-express/fiches/<nom>.py`
+    (`FICHE` : slug, surlignage, images, mots, article, sources, `site` ; `TEXTE['fr']` et `TEXTE['en']`). `fiche.py <nom> --toile <fr|en> <sortie.dc.html>
+    --blobs blobs.json` écrit la planche de la toile (images envoyées en assets) ; `fiche.py <nom> --site` écrit la page du site
+    `<pays>/<slug>.html` d'après `outils/civi-express/gabarit-fiche.html` (même page que les fiches de `sujets/` : interrupteur FR / EN, flashcards).
+    Toile des fiches des États-Unis : **« Civi anglophone · fiches des États-Unis »**, https://claude.ai/artifact/DdV1sdLctdTX7SRzBXknW9 (demande
+    du propriétaire : une toile propre, l'ancienne est trop chargée). **Fiche 01 « L'indépendance et les Pères fondateurs » en ligne**
+    (6 décembre 2026, gratuite) : elle est « À la une » de l'index et de la page États-Unis (`une` dans `pages.py` = dernière fiche faite,
+    `une_texte` pour la phrase de l'index). Gratuité : `FICHES_CIVI_GRATUITES` de `auth.js` (fiche n° 1 de chaque pays, toutes langues).
+    **Fiche 02 « L'esclavage et la guerre de Sécession » en ligne** (6 décembre 2026, Premium, module `fiches/esclavage.py`, images
+    `etats-unis/images/esclavage-*.webp`) : elle est à son tour « À la une » (`une={'us': 2}` dans `pages.py`). Ordre de travail : planche FR sur
+    la toile, validation, puis anglais, page du site et mise en ligne ; garder le module dans le dépôt dès la planche FR (un redémarrage du
+    conteneur efface le scratchpad). Les images de la toile se récupèrent avec `read_asset` (blobs).
+    **Fiche 03 « La ségrégation (Jim Crow) » en ligne** (6 décembre 2026, Premium, module `fiches/segregation.py`, images
+    `etats-unis/images/segregation-*.webp`) : faite et mise en ligne directement à la demande du propriétaire (« à faire et à mettre en
+    ligne »), sans planche sur la toile ; « À la une » (`une={'us': 3}`). Photos Commons : la recherche par l'API est souvent bloquée (429),
+    la page `Special:MediaSearch` et les pages `File:` répondent, puis télécharger l'original sur upload.wikimedia.org avec des pauses.
+    Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
     `deuxieme_annee/langues/anglais/concours/sujet-25-ans-apres-le-11-septembre.pdf`, source `outils/concours/sujet-25-ans-11-septembre.html`, PDF avec
     `python3 outils/concours/generer.py <source> <pdf>`. **Pas de rubrique concours dans la civilisation** (la section d'index posée d'abord a été retirée à
     la demande du propriétaire) : l'espace Concours viendra plus tard dans `concours.html`, maquettes déjà faites sur la toile (`Concours1` à `Concours3` :
-    présentations, page des épreuves, écran « faire le sujet en ligne » avec compteur de mots et minuteur). Pas de corrigé pour l'instant ; nombres de
+    présentations, page des épreuves, écran « faire le sujet en ligne » avec compteur de mots et minuteur). **Format ELVi**, pas « BCE » (correction du
+    propriétaire, 6 décembre 2026, sur la carte de la fiche et dans le PDF) ; **pas de version « faire le sujet en ligne »** sur le site (page
+    `faire-le-sujet-25-ans-11-septembre.html` supprimée à sa demande) : seulement le PDF. Pas de corrigé pour l'instant ; nombres de
     mots LVA / LVB et durée à vérifier sur le sujet avant toute mise en ligne.
   - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
     chaque pays (`etats-unis/`, `royaume-uni/`, `canada/`, `australie/`, `irlande/` + `index.html`) sont générés par

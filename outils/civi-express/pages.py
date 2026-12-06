@@ -23,7 +23,7 @@ CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 
 # Photos du site (chemin depuis le dossier `anglais/`), une par fiche quand le site en a une qui convient.
 IMAGES_EN = IMAGES = {
-    'us': {1: 'etats-unis/images/histoire-declaration.webp', 3: 'etats-unis/images/droits-civiques-greensboro.webp',
+    'us': {1: 'etats-unis/images/histoire-declaration.webp', 2: 'etats-unis/images/esclavage-fort-sumter.webp', 3: 'etats-unis/images/segregation-fontaine.webp',
            4: 'etats-unis/images/reve-americain-soupe-populaire.webp', 5: 'etats-unis/images/histoire-apollo-11.webp',
            6: ACT + '25-ans-11-septembre-2026.webp', 7: 'etats-unis/images/constitution-signature.webp',
            8: 'etats-unis/images/federalisme-little-rock.webp', 9: 'etats-unis/images/constitution-bureau-ovale.webp',
@@ -65,20 +65,19 @@ IMAGES_EN = IMAGES = {
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
 CADRAGE_EN = CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%'}
 
-# Sujets du moment : fiches d'actualité (gratuites). Les 3 derniers sont transversaux : index seulement.
+# Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
+# L'intelligence artificielle et les questions de genre ont été retirées le 6 décembre 2026 (choix du propriétaire).
 SUJETS_EN = SUJETS = [
     ('25-ans-apres-le-11-septembre', 'ANNIVERSAIRE', '25 ans après le 11 septembre', 'Mémoire et bilan de vingt-cinq ans de guerre contre la terreur.', ACT + '25-ans-11-septembre-2026.webp', '#e0525f'),
     ('les-250-ans-de-l-independance', 'ANNIVERSAIRE', 'Les 250 ans de l’indépendance', 'Les célébrations de 2026 et ce que l’on fête vraiment.', 'etats-unis/images/constitution-independence-hall.webp', '#6c9be0'),
     ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
-    ('la-guerre-en-iran', 'CONFLIT', 'La guerre en Iran', 'Origines, acteurs et conséquences pour la région et les États-Unis.', ACT + 'us-senat-pouvoirs-de-guerre-iran-2026.webp', '#e68a4a'),
+    ('la-guerre-en-iran', 'CONFLIT', 'La guerre en Iran', 'Le Congrès peut-il arrêter une guerre lancée par le président ?', ACT + 'us-senat-pouvoirs-de-guerre-iran-2026.webp', '#e68a4a'),
     ('l-amerique-inabordable', 'ENJEU', 'L’Amérique inabordable', 'Logement, santé, études : pourquoi la vie est devenue chère.', ACT + 'fed-hausse-taux-iran-2026.webp', '#3fc0b8'),
-    ('les-jo-et-la-coupe-du-monde', 'ÉVÉNEMENT', 'Les JO et la Coupe du monde', 'Billets, sécurité, soft power : ce que le sport dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
-    ('l-intelligence-artificielle', 'ENJEU', 'L’intelligence artificielle', 'Régulation, emploi, rivalité entre les grandes puissances.', ACT + 'trump-ai-summit-white-house-2026.webp', '#5fb0e8'),
-    ('les-questions-de-genre', 'DÉBAT', 'Les questions de genre', 'Droits, débats et fractures dans les pays anglophones.', None, '#d77bb0'),
+    ('la-coupe-du-monde', 'ÉVÉNEMENT', 'La Coupe du monde 2026', 'Billets, villes hôtes, politique : ce que le tournoi dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = set()  # slugs des fiches déjà écrites (liens actifs)
+FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow'}  # slugs des fiches déjà écrites
 
 
 def nbsp(t):
@@ -223,7 +222,7 @@ def page_pays(c):
 {barre(1, fil)}
 <main class="cx-in">
 <div class="cx-banniere" style="--g1:{g1};--g2:{g2}"><div class="drap">{c['flag']}</div>
-<div class="h"><span class="m">{c['label']}</span><span class="m pr">{DONNEES['lock']} 3 DÉBLOCAGES PREMIUM CE MOIS-CI</span></div>
+<div class="h"><span class="m">{c['label']}</span></div>
 <div class="b"><span class="nb">{total}</span><div><h1>{c['nom']}</h1><p>{total} fiches de 5 minutes, rangées par grand thème.</p></div></div></div>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher une fiche sur {nom_recherche}…" aria-label="Chercher une fiche" autocomplete="off"></div>
 <a class="cx-une" href="{slug(t1)}.html"><div class="ph">{bg}</div><div class="vo"></div><div class="tt"><span class="m">{lab}</span><h2>{nbsp(t1)}</h2><span class="btn">Lire la fiche →</span></div></a>
@@ -246,13 +245,14 @@ def page_index():
     for slg, tag, t, ds, img, ac in SUJETS:
         im = f'<img src="{img}" alt="" loading="lazy">' if img else ''
         sj += (f'<a class="cx-sujet" href="{sujet_href(slg)}" style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
-               f'<span class="tag"><i></i>{tag}</span></div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
+               f'</div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
     # à la une
     une = ''
     if CFG.get('une_index'):
-        t18 = us['titres']['18']
-        une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t18)}.html"><div class="ph"><img src="{IMAGES["us"][18]}" alt="" style="object-position:50% 30%"></div><div class="vo"></div>'
-               f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t18)}</h2><p>Cinq idées, quatre chiffres, cinq dates et dix mots pour parler du rêve américain.</p><span class="btn">Lire la fiche →</span></div></a>')
+        n1 = CFG['une']['us']
+        t1 = us['titres'][str(n1)]
+        une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t1)}.html"><div class="ph"><img src="{IMAGES["us"][n1]}" alt="" style="object-position:{CADRAGE.get(("us", n1), "50% 40%")}"></div><div class="vo"></div>'
+               f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t1)}</h2><p>{CFG["une_texte"]}</p><span class="btn">Lire la fiche →</span></div></a>')
     spans = CFG['spans']
     tiles = ''
     allf = []
@@ -269,14 +269,14 @@ def page_index():
                   f'<div class="b"><span class="nb">{total}</span><h2>{c["nom"]}</h2></div><div class="m pc">POUR COMMENCER</div><div class="pvs{" deux" if k > 5 else ""}">{pv}</div>'
                   f'<span class="btn">Voir les {total} fiches →</span></a>')
     for s in SUJETS:
-        allf.append({'t': s[2], 'u': sujet_href(s[0]), 'p': 'Sujet du moment'})
+        allf.append({'t': s[2], 'u': sujet_href(s[0]), 'p': 'Grand sujet de l\u2019année'})
     corps = f'''<body class="cx cx-index">
 {barre(0, [('Civilisation', '')])}
 <main class="cx-in">
 <header class="cx-titre"><span class="m">{CFG['sur']}</span><h1>{CFG['titre']}</h1><p>Une fiche, un sujet, cinq minutes : les idées à retenir, les chiffres, les dates et le vocabulaire.</p></header>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher un sujet…" aria-label="Chercher un sujet" autocomplete="off"></div>
 <div id="cx-res" class="cx-res"></div>
-<section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les sujets du moment</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
+<section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les grands sujets de l’année</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
 {une}
 <section class="cx-pays"><span class="m or">LES FICHES PAR PAYS</span><div class="cx-bento">{tiles}</div></section>
 </main>
@@ -285,7 +285,7 @@ def page_index():
 </body>
 </html>
 '''
-    html = tete('Civilisation anglophone · Anglais 2e année', 'Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l’Australie et l’Irlande, et les sujets du moment pour l’épreuve d’anglais.', 0, 'deuxieme_annee/langues/anglais/index.html') + corps
+    html = tete(f'{CFG["titre"]} · {CFG["matiere"]} 2e année', CFG['desc_index'], 0, f'deuxieme_annee/langues/{CFG["langue"]}/index.html') + corps
     open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html)
 
 
@@ -296,9 +296,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 18}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 3}, une_index=True,
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre les lois qui séparaient Noirs et Blancs, et leur fin.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
-                   desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les sujets du moment pour l\u2019épreuve d\u2019anglais.')
+                   desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
         import allemand as E
         BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'allemand')
@@ -306,7 +307,7 @@ def configurer(nom):
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
         CFG = dict(langue='allemand', sn='allemand', matiere='Allemand', sur='ALLEMAND · 2E ANNÉE', titre='Civilisation germanophone',
                    suj_pays=E.SUJ_PAYS, une={}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
-                   desc_index='Civilisation germanophone : des fiches de 5 minutes sur l\u2019Allemagne, l\u2019Autriche et la Suisse, et les sujets du moment pour l\u2019épreuve d\u2019allemand.')
+                   desc_index='Civilisation germanophone : des fiches de 5 minutes sur l\u2019Allemagne, l\u2019Autriche et la Suisse, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019allemand.')
     else:
         import espagnol as E
         BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'espagnol')
@@ -314,7 +315,7 @@ def configurer(nom):
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
         CFG = dict(langue='espagnol', sn='espagnol', matiere='Espagnol', sur='ESPAGNOL · 2E ANNÉE', titre='Civilisation hispanophone',
                    suj_pays=E.SUJ_PAYS, une={}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
-                   desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les sujets du moment pour l\u2019épreuve d\u2019espagnol.')
+                   desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019espagnol.')
 
 
 def ecrire(nom):

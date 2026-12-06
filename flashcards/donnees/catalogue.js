@@ -1086,11 +1086,16 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "II",
     "nom": "II · Une région au cœur de la géoéconomie",
-    "n": 22
+    "n": 46
+   },
+   {
+    "id": "III",
+    "nom": "III · Conflits et jeu des puissances",
+    "n": 40
    }
   ],
-  "n": 91,
-  "v": "5274fe77ee"
+  "n": 155,
+  "v": "99dfc60ec8"
  },
  {
   "id": "humanite-cours1",
