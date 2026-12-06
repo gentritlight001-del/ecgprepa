@@ -1688,6 +1688,10 @@ propriétaire (règle « maquette d'abord », section 1).
     `etats-unis/images/esclavage-*.webp`) : elle est à son tour « À la une » (`une={'us': 2}` dans `pages.py`). Ordre de travail : planche FR sur
     la toile, validation, puis anglais, page du site et mise en ligne ; garder le module dans le dépôt dès la planche FR (un redémarrage du
     conteneur efface le scratchpad). Les images de la toile se récupèrent avec `read_asset` (blobs).
+    **Fiche 03 « La ségrégation (Jim Crow) » en ligne** (6 décembre 2026, Premium, module `fiches/segregation.py`, images
+    `etats-unis/images/segregation-*.webp`) : faite et mise en ligne directement à la demande du propriétaire (« à faire et à mettre en
+    ligne »), sans planche sur la toile ; « À la une » (`une={'us': 3}`). Photos Commons : la recherche par l'API est souvent bloquée (429),
+    la page `Special:MediaSearch` et les pages `File:` répondent, puis télécharger l'original sur upload.wikimedia.org avec des pauses.
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
