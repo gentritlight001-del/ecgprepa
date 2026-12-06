@@ -1673,7 +1673,9 @@ propriétaire (règle « maquette d'abord », section 1).
     `deuxieme_annee/langues/anglais/concours/sujet-25-ans-apres-le-11-septembre.pdf`, source `outils/concours/sujet-25-ans-11-septembre.html`, PDF avec
     `python3 outils/concours/generer.py <source> <pdf>`. **Pas de rubrique concours dans la civilisation** (la section d'index posée d'abord a été retirée à
     la demande du propriétaire) : l'espace Concours viendra plus tard dans `concours.html`, maquettes déjà faites sur la toile (`Concours1` à `Concours3` :
-    présentations, page des épreuves, écran « faire le sujet en ligne » avec compteur de mots et minuteur). Pas de corrigé pour l'instant ; nombres de
+    présentations, page des épreuves, écran « faire le sujet en ligne » avec compteur de mots et minuteur). **Format ELVi**, pas « BCE » (correction du
+    propriétaire, 6 décembre 2026, sur la carte de la fiche et dans le PDF) ; **pas de version « faire le sujet en ligne »** sur le site (page
+    `faire-le-sujet-25-ans-11-septembre.html` supprimée à sa demande) : seulement le PDF. Pas de corrigé pour l'instant ; nombres de
     mots LVA / LVB et durée à vérifier sur le sujet avant toute mise en ligne.
   - **Mise en ligne de la civilisation anglophone (5 décembre 2026)** : l'index (`deuxieme_annee/langues/anglais/index.html`) et la page de
     chaque pays (`etats-unis/`, `royaume-uni/`, `canada/`, `australie/`, `irlande/` + `index.html`) sont générés par
