@@ -1571,7 +1571,7 @@ propriétaire (règle « maquette d'abord », section 1).
   `civi-uk-N`, `civi-ca-N` ont été **supprimés** le 5 décembre 2026 (avec leurs PDF, leurs sources `outils/fiche-civi/` et les images non reprises) : aucun lien vers eux.
 - **Page d'un pays, maquette Q4 validée (5 décembre 2026)** : `IndexQ4.dc.html` (États-Unis, modèle), `IndexQ4m.dc.html` (téléphone),
   `IndexQ4uk`, `IndexQ4ca`, `IndexQ4au`, `IndexQ4ie` (autres pays). Après plusieurs essais refusés (liste en deux colonnes, affiches, grosse tuile
-  de 47 lignes) : barre noire, fil, **bandeau du pays** (drapeau atténué, grand nombre de fiches, nom, « 3 déblocages Premium ce mois-ci »), **recherche de la
+  de 47 lignes) : barre noire, fil, **bandeau du pays** (drapeau atténué, grand nombre de fiches, nom ; plus de « 3 déblocages Premium ce mois-ci », retiré le 6 décembre 2026 à la demande du propriétaire), **recherche de la
   page pays seulement** (le site a déjà sa recherche globale), **grand bandeau photo de la fiche la plus récemment faite** (« Nouvelle fiche · la
   plus récente », titre, une phrase, « Lire la fiche → » ; pour un pays sans fiche faite : « Commencer ici », première fiche gratuite ; **rien
   d'autre dans le bandeau** : ni tuiles de contenu, ni ligne « 5 idées, 4 chiffres… », refusées), puis **une rangée par thème** (nom du thème, nombre de fiches,
