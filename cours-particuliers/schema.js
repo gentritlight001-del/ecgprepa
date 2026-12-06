@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════
-   Schémas interactifs des fiches de cours particuliers (dérivation, nombres).
-   <div class="fig" data-schema="secante|derivee|variations|ensembles|intervalle|diviseurs|crible" data-titre="…"></div>
+   Schémas interactifs des fiches de cours particuliers (dérivation, nombres, probabilités).
+   <div class="fig" data-schema="secante|derivee|variations|ensembles|intervalle|diviseurs|crible|arbre|esperance|echantillons" data-titre="…"></div>
    Contrôles : 'range' (curseur, dec = décimales affichées), 'choix' (fonctions),
    'boutons' (liste de valeurs { k, q, opts: [[valeur, libellé avec \( … \)]] }).
    Le script construit le dessin (SVG), le ou les curseurs et les valeurs lues.
@@ -306,6 +306,115 @@
     };
   }
 
+  /* ─── 8. arbre pondéré : dépistage, probabilités totales et inversion du conditionnement ─── */
+  function arbre(S) {
+    var p = S.p, se = S.se, fp = S.fp;
+    var vp = p * se, fn = p * (1 - se), fx = (1 - p) * fp, vn = (1 - p) * (1 - fp), t = vp + fx, inv = t > 0 ? vp / t : 0;
+    var R0 = [34, 170], N1 = [[262, 82], [262, 258]], N2 = [[500, 36], [500, 128], [500, 212], [500, 304]];
+    var g = '', nd = function (x, y, tex, o) {
+      return '<rect class="nd' + (o ? ' nd-o' : '') + '" x="' + (x - 26) + '" y="' + (y - 22) + '" width="52" height="44" rx="10"/>' + lbl(x, y, tex, { an: 'middle', cls: o ? 'o' : 'b', w: 60 });
+    };
+    function br(a, b, o) { return '<line class="br' + (o ? ' o' : '') + '" x1="' + (a[0] + 28) + '" y1="' + a[1] + '" x2="' + (b[0] - 28) + '" y2="' + b[1] + '"/>'; }
+    function pb(a, b, v, haut) {
+      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      return lbl(mx, my + (haut ? -22 : 22), nbT(v, 2), { an: 'middle', cls: 'g sm', w: 120, h: 40 });
+    }
+    g += br(R0, N1[0]) + br(R0, N1[1]) + br(N1[0], N2[0], 1) + br(N1[0], N2[1]) + br(N1[1], N2[2], 1) + br(N1[1], N2[3]);
+    g += pb(R0, N1[0], p, 1) + pb(R0, N1[1], 1 - p, 0) + pb(N1[0], N2[0], se, 1) + pb(N1[0], N2[1], 1 - se, 0) + pb(N1[1], N2[2], fp, 1) + pb(N1[1], N2[3], 1 - fp, 0);
+    g += '<circle class="pt fixe" cx="' + R0[0] + '" cy="' + R0[1] + '" r="7"/>';
+    g += nd(N1[0][0], N1[0][1], 'M') + nd(N1[1][0], N1[1][1], '\\overline{M}');
+    g += nd(N2[0][0], N2[0][1], 'T', 1) + nd(N2[1][0], N2[1][1], '\\overline{T}') + nd(N2[2][0], N2[2][1], 'T', 1) + nd(N2[3][0], N2[3][1], '\\overline{T}');
+    [['M \\cap T', vp, 1], ['M \\cap \\overline{T}', fn, 0], ['\\overline{M} \\cap T', fx, 1], ['\\overline{M} \\cap \\overline{T}', vn, 0]].forEach(function (f, i) {
+      g += lbl(546, N2[i][1], 'P(' + f[0] + ') = ' + nbT(f[1], 4), { cls: f[2] ? 'o sm' : 'g sm', w: 400, h: 44 });
+    });
+    /* les tests positifs : vrais positifs et faux positifs */
+    var x0 = 34, L = 892, w1 = Math.max(0, L * inv), y = 364;
+    g += lbl(x0, 344, '\\text{Les tests positifs :}\\ ' + (t > 0 ? '' : '\\text{aucun}'), { cls: 'b sm', w: 500, h: 36 });
+    g += '<rect class="vp" x="' + x0 + '" y="' + y + '" width="' + w1.toFixed(1) + '" height="38" rx="6"/>' +
+         '<rect class="fpx" x="' + (x0 + w1).toFixed(1) + '" y="' + y + '" width="' + (L - w1).toFixed(1) + '" height="38" rx="6"/>';
+    if (w1 > 230) g += '<text class="w" x="' + (x0 + 14) + '" y="' + (y + 26) + '">malades ' + Math.round(inv * 100) + ' %</text>';
+    if (L - w1 > 260) g += '<text class="fpt" x="' + (x0 + L - 14) + '" y="' + (y + 26) + '" text-anchor="end">non malades ' + Math.round((1 - inv) * 100) + ' %</text>';
+    var note = inv < se - 0.15
+      ? 'Un test positif ne prouve pas grand-chose : sur 100 tests positifs, environ ' + Math.round(inv * 100) + ' viennent de personnes malades. \\(P_T(M)\\) est bien plus petite que \\(P_M(T)\\) : ne pas les confondre.'
+      : 'Ici, la plupart des tests positifs viennent de personnes malades (environ ' + Math.round(inv * 100) + ' sur 100). Baisse \\(P(M)\\) pour voir le piège des faux positifs.';
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Probabilités totales : P(T)', tex: 'P(T) = ' + nbT(vp, 4) + ' + ' + nbT(fx, 4) + ' = ' + nbT(t, 4), cls: 'o' },
+        { lab: 'Inversion : malade sachant le test positif', tex: 'P_T(M) = \\dfrac{P(M \\cap T)}{P(T)} \\approx ' + nbT(inv, 3), cls: 'tgt' }
+      ],
+      note: note
+    };
+  }
+
+  /* ─── 9. espérance d'un jeu : la loi en bâtons et son point d'équilibre ─── */
+  function esperance(S) {
+    var a = S.a, L = [[-2, 1 / 2, '\\tfrac{1}{2}'], [0, 1 / 3, '\\tfrac{1}{3}'], [a - 2, 1 / 6, '\\tfrac{1}{6}']];
+    var E = (a - 8) / 6, V = 4 / 2 + (a - 2) * (a - 2) / 6 - E * E, s = Math.sqrt(V);
+    var xr = [-4, 20], r = repere([40, 40, 920, 236], xr, [0, 0.6]), y0 = r.Y(0), g = '';
+    g += '<rect class="sig" x="' + r.X(Math.max(xr[0], E - s)).toFixed(1) + '" y="' + (y0 + 4) + '" width="' + (r.X(Math.min(xr[1], E + s)) - r.X(Math.max(xr[0], E - s))).toFixed(1) + '" height="14" rx="7"/>';
+    g += '<line class="ax" x1="' + r.x0 + '" y1="' + y0 + '" x2="' + r.x1 + '" y2="' + y0 + '"/>';
+    for (var k = -4; k <= 20; k += 2) {
+      g += '<line class="ax" x1="' + r.X(k).toFixed(1) + '" y1="' + (y0 - 6) + '" x2="' + r.X(k).toFixed(1) + '" y2="' + (y0 + 6) + '"/>';
+      g += '<text class="g" x="' + r.X(k).toFixed(1) + '" y="' + (y0 + 74) + '" text-anchor="middle">' + String(k).replace('-', '−') + '</text>';
+    }
+    L.forEach(function (b) {
+      g += '<rect class="barre" x="' + (r.X(b[0]) - 15).toFixed(1) + '" y="' + r.Y(b[1]).toFixed(1) + '" width="30" height="' + (y0 - r.Y(b[1])).toFixed(1) + '" rx="4"/>';
+      g += lbl(r.X(b[0]), r.Y(b[1]) - 22, b[2], { an: 'middle', cls: 'b sm', w: 80, h: 40 });
+    });
+    var xe = r.X(Math.max(xr[0], Math.min(xr[1], E)));
+    g += '<path class="pivot" d="M' + xe.toFixed(1) + ' ' + (y0 + 2) + ' l-16 30 h32 z"/>';
+    g += lbl(xe, y0 + 46, 'E(X)', { an: 'middle', cls: 'o sm', w: 100, h: 34 });
+    var etat = Math.abs(E) < 1e-9 ? 'Le jeu est <b>équitable</b> : \\(E(X) = 0\\). Sur un grand nombre de parties, on ne gagne ni ne perd en moyenne.'
+      : E < 0 ? 'Le jeu est <b>défavorable</b> au joueur : \\(E(X) < 0\\), il perd en moyenne \\(' + nbT(-E, 2) + '\\) € par partie. Monte le gain \\(a\\).'
+      : 'Le jeu est <b>favorable</b> au joueur : \\(E(X) > 0\\), il gagne en moyenne \\(' + nbT(E, 2) + '\\) € par partie.';
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Espérance (le point d’équilibre)', tex: 'E(X) = \\dfrac{' + a + ' - 8}{6} \\approx ' + nbT(E, 2), cls: 'o' },
+        { lab: 'Écart type (la bande bleue)', tex: '\\sigma(X) \\approx ' + nbT(s, 2), cls: 'tgt' }
+      ],
+      note: etat
+    };
+  }
+
+  /* ─── 10. échantillons : 100 moyennes d'échantillons de n lancers de dé ─── */
+  function hasard(graine) {
+    return function () {
+      graine = (graine + 0x6D2B79F5) | 0;
+      var t = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function echantillons(S) {
+    var n = S.n, mu = 3.5, sig = Math.sqrt(35 / 12), e = 2 * sig / Math.sqrt(n), R = hasard(S.s * 7919 + n * 31), N = 100, dans = 0;
+    var r = repere([40, 34, 920, 290], [1, 6], [0, N]), g = '';
+    g += '<rect class="bande" x="' + r.X(Math.max(1, mu - e)).toFixed(1) + '" y="' + r.y0 + '" width="' + (r.X(Math.min(6, mu + e)) - r.X(Math.max(1, mu - e))).toFixed(1) + '" height="' + (r.y1 - r.y0) + '"/>';
+    g += '<line class="mu" x1="' + r.X(mu) + '" y1="' + (r.y0 - 6) + '" x2="' + r.X(mu) + '" y2="' + r.y1 + '"/>';
+    for (var i = 0; i < N; i++) {
+      var som = 0;
+      for (var j = 0; j < n; j++) som += Math.floor(R() * 6) + 1;
+      var m = som / n, ok = Math.abs(m - mu) <= e;
+      if (ok) dans++;
+      g += '<circle class="' + (ok ? 'pt-ok' : 'pt-ko') + '" cx="' + r.X(m).toFixed(1) + '" cy="' + r.Y(i + 0.5).toFixed(1) + '" r="5.5"/>';
+    }
+    g += '<line class="ax" x1="' + r.x0 + '" y1="' + r.y1 + '" x2="' + r.x1 + '" y2="' + r.y1 + '"/>';
+    for (var k = 1; k <= 6; k++) {
+      g += '<line class="ax" x1="' + r.X(k) + '" y1="' + (r.y1 - 6) + '" x2="' + r.X(k) + '" y2="' + (r.y1 + 6) + '"/>';
+      g += '<text class="g" x="' + r.X(k) + '" y="' + (r.y1 + 32) + '" text-anchor="middle">' + k + '</text>';
+    }
+    g += lbl(r.X(mu) + 10, 18, '\\mu = 3{,}5', { cls: 'tgt sm', w: 160, h: 32 });
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Demi-largeur de la bande', tex: '\\dfrac{2\\sigma}{\\sqrt{n}} = \\dfrac{2 \\times 1{,}71}{\\sqrt{' + n + '}} \\approx ' + nbT(e, 2), cls: 'tgt' },
+        { lab: 'Moyennes dans la bande', tex: dans + '\\ \\text{sur}\\ 100', cls: 'o' }
+      ],
+      note: 'Chaque point est la moyenne d’un échantillon de \\(' + n + '\\) lancers de dé. Quand \\(n\\) grandit, les moyennes se resserrent autour de \\(\\mu = 3{,}5\\), et environ \\(95\\) sur \\(100\\) restent dans la bande verte.'
+    };
+  }
+
   /* ─── fabrique ─── */
   var TYPES = {
     secante: {
@@ -342,6 +451,28 @@
       etat: function () { return { e: 0 }; },
       ctl: function () { return [{ k: 'e', t: 'boutons', q: 'Les étapes du crible', opts: [[0, 'Départ'], [1, 'Multiples de 2'], [2, 'de 3'], [3, 'de 5'], [4, 'de 7']] }]; },
       draw: crible, hauteur: 446
+    },
+    arbre: {
+      etat: function () { return { p: 0.01, se: 0.95, fp: 0.05 }; },
+      ctl: function () {
+        return [{ k: 'p', t: 'range', tex: 'P(M)', min: 0.01, max: 0.5, step: 0.01 },
+                { k: 'se', t: 'range', tex: 'P_M(T)', min: 0.5, max: 1, step: 0.01 },
+                { k: 'fp', t: 'range', tex: 'P_{\\overline{M}}(T)', min: 0, max: 0.3, step: 0.01 }];
+      },
+      draw: arbre, hauteur: 416
+    },
+    esperance: {
+      etat: function () { return { a: 5 }; },
+      ctl: function () { return [{ k: 'a', t: 'range', tex: 'a', min: 4, max: 20, step: 1, dec: 0 }]; },
+      draw: esperance, hauteur: 330
+    },
+    echantillons: {
+      etat: function () { return { n: 10, s: 1 }; },
+      ctl: function () {
+        return [{ k: 'n', t: 'range', tex: 'n', min: 5, max: 500, step: 5, dec: 0 },
+                { k: 's', t: 'boutons', q: 'Refaire les 100 échantillons', opts: [[1, 'Série 1'], [2, 'Série 2'], [3, 'Série 3']] }];
+      },
+      draw: echantillons, hauteur: 340
     }
   };
 
