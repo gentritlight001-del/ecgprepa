@@ -35,7 +35,7 @@ FICHE = {
     'heros': {'img': 'heros', 'cadre': '52% 50%'},
     'idees': [
         {'img': 'nast', 'cadre': '50% 50%'},
-        {'img': 'cinema', 'cadre': '50% 45%'},
+        {'img': 'cinema', 'cadre': '30% 40%'},
         {'img': 'wilmington', 'cadre': '50% 50%'},
         {'img': 'chicago', 'cadre': '50% 30%'},
         {'img': 'johnson', 'cadre': '50% 40%'},
@@ -43,7 +43,7 @@ FICHE = {
     'images': {
         'heros': 'images/segregation-fontaine.webp',
         'nast': 'images/segregation-nast-1874.webp',
-        'cinema': 'images/segregation-cinema.webp',
+        'cinema': 'images/segregation-durham.webp',
         'wilmington': 'images/segregation-wilmington.webp',
         'chicago': 'images/segregation-famille-arthur.webp',
         'johnson': 'images/segregation-civil-rights-act.webp',
@@ -114,9 +114,9 @@ TEXTE = {
              'texte': ('En 1892, Homer Plessy est arrêté pour s’être assis dans un wagon <strong>réservé aux Blancs</strong> en Louisiane. '
                        'En 1896, la Cour suprême juge la séparation légale si les équipements sont « <strong>égaux</strong> ». '
                        'Ils ne le sont jamais : écoles, hôpitaux et transports des Noirs restent <strong>pauvres et délabrés</strong>.'),
-             'legende': ('Belzoni (Mississippi), octobre 1939 : un homme monte l’escalier extérieur réservé aux Noirs pour entrer '
-                         'dans un cinéma.'),
-             'credit': 'Photo : Marion Post Wolcott, Bibliothèque du Congrès, domaine public'},
+             'legende': ('Durham (Caroline du Nord), mai 1940 : à la gare routière, un panneau signale la salle d’attente réservée '
+                         'aux « gens de couleur ».'),
+             'credit': 'Photo : Jack Delano, Bibliothèque du Congrès, domaine public'},
             {'annee': '1898', 'repere': '10 nov. · Wilmington',
              'titre': 'Sans droit de vote, les Noirs du Sud perdent tout moyen de se défendre.',
              'texte': ('Taxe électorale, <strong>test de lecture</strong>, clause du grand-père : les États du Sud rayent les Noirs des '
@@ -221,8 +221,8 @@ TEXTE = {
              'texte': ('In 1892, Homer Plessy was arrested for sitting in a <strong>whites-only</strong> railway car in Louisiana. In '
                        '1896, the Supreme Court ruled that separation was legal if facilities were “<strong>equal</strong>”. They never '
                        'were: Black schools, hospitals and transport stayed <strong>poor and run-down</strong>.'),
-             'legende': 'Belzoni, Mississippi, October 1939: a man climbs the outside stairs reserved for Black people to enter a cinema.',
-             'credit': 'Photo: Marion Post Wolcott, Library of Congress, public domain'},
+             'legende': 'Durham, North Carolina, May 1940: at the bus station, a sign marks the waiting room for “colored” passengers.',
+             'credit': 'Photo: Jack Delano, Library of Congress, public domain'},
             {'annee': '1898', 'repere': '10 Nov · Wilmington',
              'titre': 'Without the vote, Black Southerners lost every means of defending themselves.',
              'texte': ('Poll taxes, <strong>literacy tests</strong>, grandfather clauses: the Southern states struck Black voters off the '
