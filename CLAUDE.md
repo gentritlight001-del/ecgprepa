@@ -858,7 +858,7 @@ Playwright (1440 et 390 px, `auth.js` et `editeur.js` remplacés par un script v
 ### Exemplier d'HGG : études de cas en double page
 
 Gabarit « étude de cas, manuel de géographie » validé par le propriétaire (novembre 2026), pour se constituer un
-exemplier par grande région (premier : **Moyen-Orient**, chapitre 4 de 2e année). Demande type : « Fais l'étude de cas
+exemplier par grande région (premier : **Moyen-Orient**, chapitre 4 de 2e année ; la planche de la toile sert de brouillon, la page du site est la version publiée). Demande type : « Fais l'étude de cas
 sur X » ; le propriétaire envoie ensuite son **schéma cartographique** (PNG 1720 × 1048, titre en haut, carte à gauche,
 légende à droite en 3 parties numérotées et colorées), ou demande à Claude de le faire : voir « Schémas cartographiques »
 juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement ce format).
@@ -870,10 +870,19 @@ juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement
   (essai d'exemplier pour L'Humanité, à palette brune ; le propriétaire préfère rester sur l'HGG). Pistes proposées et
   acceptées comme pertinentes : Kurdes, Irak État-mosaïque, Tigre-Euphrate, Golan, Qatar, Liban confessionnel, Iran,
   Sykes-Picot, Printemps arabes, prix du pétrole.
-- **Pas sur le site pour l'instant** (choix du propriétaire, novembre 2026 : des liens PDF discrets dans le chapitre ont été
-  posés puis retirés). Si on le redemande : PDF d'une page par `outils/exemplier/pdf.js`, rangé dans
-  `deuxieme_annee/hgg/etudes-de-cas/etude-de-cas-NN-<slug>.pdf`, lien discret à la fin du passage du cours (une ligne
-  `a.etude-pdf` en petites capitales mono, icône de document, « Étude de cas : X (PDF) », sans balise `p`/`li`/`h*`).
+- **Sur le site : une page web interactive par étude** (maquette validée par le propriétaire, décembre 2026 ; plus de PDF).
+  Faite : 01 Bab el-Mandeb, `deuxieme_annee/hgg/etudes-de-cas/bab-el-mandeb.html` (modèle des suivantes, une page par étude
+  dans ce dossier, images propres dans `images/`, les autres reprises des chapitres et des articles par chemin relatif).
+  Barre `sn sn-cours sn-hgg`, fil Accueil / HGG / Chapitre 4 / lieu. Ordre : photo du Doc. 1 en bandeau (`.ch-hero-media`,
+  lu par `outils/images-partage.py`) avec étiquettes et cartouche de légende ; titre, problématique et fiche d'identité ;
+  parties 1, 2, 3 en deux colonnes égales (texte, Doc. 2 à 5, bouton « Voir sur la carte ↓ ») ; **« Le schéma cartographique »** :
+  la carte du propriétaire redessinée en SVG, couche par couche, qui **se remplit quand on clique les éléments de la légende**
+  (légende complète à droite, rien qui défile ni ne bouge, encadré « Par où commencer ? » qui explique l'élément choisi,
+  « Tout afficher », « Recommencer ») ; frise Doc. 7 (6 dates, la plus récente à gauche) ; « Dans une copie » **sobre** : trois
+  colonnes de même hauteur, Accroche, Idée-force, Sujets où la placer (pas de piège, de copie annotée ni de chiffres à
+  retenir : refusés) ; « Pour aller plus loin » (chapitre + 3 articles du site, kicker sur une ligne) ; bouton retour au chapitre
+  (pas de lien vers une étude qui n'existe pas encore). Crédit en ligne grise 11 px sous chaque photo (`.lg .cr`).
+  Lien dans le chapitre : `a.etude-lien` (CSS dans le `<style>` du chapitre 4) à la fin du passage, sans balise `p`/`li`/`h*`.
 - **Nouvelle étude, procédure** :
   1. Contenu : passage du cours (chapitre 4 de 2e année et chapitres de 1re année liés), articles d'actualité du site,
      puis **recherche web** pour les faits récents ; tout fait écrit de mémoire est **signalé au propriétaire** dans la réponse.
