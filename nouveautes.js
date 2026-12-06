@@ -91,6 +91,16 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-12-06T08:50:54+00:00"
 },
 {
+"t": "humanite",
+"rubrique": "Humanité",
+"meta": "Cinéma",
+"titre": "Elephant Man",
+"url": "humanite/cinema/elephant-man.html",
+"image": "humanite/cinema/images/elephant-man-affiche.webp",
+"portrait": true,
+"date": "2026-12-05T15:29:28+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1838,16 +1848,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/d-ou-venons-nous-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T08:43:46+00:00"
-},
-{
-"t": "humanite",
-"rubrique": "Humanité",
-"meta": "Art",
-"titre": "La fillette au napalm",
-"url": "humanite/art/fillette-au-napalm.html",
-"image": "humanite/art/images/fillette-au-napalm-oeuvre.webp",
-"portrait": false,
-"date": "2026-10-20T08:24:47+00:00"
 },
 {
 "t": "en",
