@@ -1684,6 +1684,10 @@ propriétaire (règle « maquette d'abord », section 1).
     du propriétaire : une toile propre, l'ancienne est trop chargée). **Fiche 01 « L'indépendance et les Pères fondateurs » en ligne**
     (6 décembre 2026, gratuite) : elle est « À la une » de l'index et de la page États-Unis (`une` dans `pages.py` = dernière fiche faite,
     `une_texte` pour la phrase de l'index). Gratuité : `FICHES_CIVI_GRATUITES` de `auth.js` (fiche n° 1 de chaque pays, toutes langues).
+    **Fiche 02 « L'esclavage et la guerre de Sécession » en ligne** (6 décembre 2026, Premium, module `fiches/esclavage.py`, images
+    `etats-unis/images/esclavage-*.webp`) : elle est à son tour « À la une » (`une={'us': 2}` dans `pages.py`). Ordre de travail : planche FR sur
+    la toile, validation, puis anglais, page du site et mise en ligne ; garder le module dans le dépôt dès la planche FR (un redémarrage du
+    conteneur efface le scratchpad). Les images de la toile se récupèrent avec `read_asset` (blobs).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
