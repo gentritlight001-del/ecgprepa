@@ -1,6 +1,96 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "France : l'Assemblée adopte un texte pour évaluer l'indemnité de 1825 imposée à Haïti",
+"url": "actualites/fr/articles/france-haiti-indemnite-1825-commission-mixte-2026.html",
+"image": "actualites/fr/images/france-haiti-indemnite-1825-commission-mixte-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Dissuasion nucléaire : le Danemark s'associe à la France, sans partager la décision d'emploi",
+"url": "actualites/fr/articles/danemark-france-dissuasion-nucleaire-accord-2026.html",
+"image": "actualites/fr/images/danemark-france-dissuasion-nucleaire-accord-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : Trump signe la loi BAAJA sur les autorisations et promet de terminer Keystone XL",
+"url": "actualites/en/articles/us-trump-baaja-autorisations-keystone-xl-2026.html",
+"image": "actualites/en/images/us-trump-baaja-autorisations-keystone-xl-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : Jensen Huang admet devant le Sénat que des puces Nvidia sont passées en contrebande",
+"url": "actualites/en/articles/us-jensen-huang-senat-puces-nvidia-contrebande-2026.html",
+"image": "actualites/en/images/us-jensen-huang-senat-puces-nvidia-contrebande-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Australie",
+"titre": "Australie : radar transhorizon vendu au Canada pour 2,5 milliards de dollars, record d'export",
+"url": "actualites/en/articles/australia-canada-radar-over-the-horizon-defense-2026.html",
+"image": "actualites/en/images/australia-canada-radar-over-the-horizon-defense-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Amérique latine",
+"titre": "Amérique latine : à Montevideo, Lula menace de négocier seul, Milei veut « chacun son chemin »",
+"url": "actualites/es/articles/mercosur-sommet-montevideo-2026.html",
+"image": "actualites/es/images/mercosur-sommet-montevideo-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Cuba",
+"titre": "Cuba : La Havane dénonce une violation de son espace aérien après un largage de tracts",
+"url": "actualites/es/articles/cuba-avionnette-tracts-espace-aerien-diaz-canel-2026.html",
+"image": "actualites/es/images/cuba-avionnette-tracts-espace-aerien-diaz-canel-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Venezuela",
+"titre": "Venezuela : Edmundo González rentre à Caracas après plus de deux ans d'exil en Espagne",
+"url": "actualites/es/articles/venezuela-edmundo-gonzalez-retour-caracas-2026.html",
+"image": "actualites/es/images/venezuela-edmundo-gonzalez-retour-caracas-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Énergie : Ultranet, première « autoroute électrique » nord-sud, mise sous tension",
+"url": "actualites/de/articles/allemagne-ultranet-autoroute-electrique-2026.html",
+"image": "actualites/de/images/allemagne-ultranet-autoroute-electrique-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Diplomatie : un drone russe près de l'ambassade d'Allemagne à Kiev, Berlin convoque l'ambassadeur",
+"url": "actualites/de/articles/allemagne-ambassade-kiev-drone-russe-incident-2026.html",
+"image": "actualites/de/images/allemagne-ambassade-kiev-drone-russe-incident-2026.webp",
+"date": "2026-12-06T08:50:54+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1317,24 +1407,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-10-29T12:29:32+00:00"
 },
 {
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Cuba",
-"titre": "Cuba : l'ONU rejette pour la 34e fois l'embargo américain, avec le soutien le plus bas en vingt ans",
-"url": "actualites/es/articles/cuba-onu-vote-blocus-34e-2026.html",
-"image": "actualites/es/images/cuba-onu-vote-blocus-34e-2026.webp",
-"date": "2026-10-29T10:12:31+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Espagne",
-"titre": "Tragédie ferroviaire à Urda : la collision de deux trains à grande vitesse fait au moins 68 morts",
-"url": "actualites/es/articles/espagne-tragedie-ferroviaire-urda-tolede-2026.html",
-"image": "actualites/es/images/espagne-tragedie-ferroviaire-urda-tolede-2026.webp",
-"date": "2026-10-29T09:56:54+00:00"
-},
-{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
@@ -1351,15 +1423,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-merz-asie-singapour-tokyo-seoul-2026.html",
 "image": "actualites/de/images/allemagne-merz-asie-singapour-tokyo-seoul-2026.webp",
 "date": "2026-10-29T09:11:33+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Venezuela",
-"titre": "Venezuela : la prix Nobel de la paix María Corina Machado rentre au pays après dix mois d'exil",
-"url": "actualites/es/articles/venezuela-machado-retour-exil-2026.html",
-"image": "actualites/es/images/venezuela-machado-retour-exil-2026.webp",
-"date": "2026-10-27T08:02:10+00:00"
 },
 {
 "t": "en",
@@ -1796,15 +1859,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-10-18T08:28:47+00:00"
 },
 {
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "États-Unis : Trump suspend un large paquet de sanctions et de droits de douane contre la Russie",
-"url": "actualites/en/articles/us-trump-suspend-sanctions-russie-2026.html",
-"image": "actualites/en/images/us-trump-suspend-sanctions-russie-2026.webp",
-"date": "2026-10-18T08:28:47+00:00"
-},
-{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1830,24 +1884,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-reforme-medecine-urgence-2026.html",
 "image": "actualites/de/images/allemagne-reforme-medecine-urgence-2026.webp",
 "date": "2026-10-18T07:06:13+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Royaume-Uni : sécheresse sévère déclarée dans plusieurs comtés du sud de l'Angleterre",
-"url": "actualites/en/articles/uk-severe-drought-southern-england-2026.html",
-"image": "actualites/en/images/uk-severe-drought-southern-england-2026.webp",
-"date": "2026-10-18T06:59:48+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Irlande",
-"titre": "Irlande : plus de 300 000 agents publics en grève, la plus grande mobilisation depuis 2009",
-"url": "actualites/en/articles/ireland-public-sector-strike-2026.html",
-"image": "actualites/en/images/ireland-public-sector-strike-2026.webp",
-"date": "2026-10-18T06:52:56+00:00"
 },
 {
 "t": "cours",
@@ -1967,15 +2003,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-10-04T07:18:03+00:00"
 },
 {
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Suisse",
-"titre": "Les glaciers suisses ont perdu environ 5,5 % de leur glace en 2026, deuxième pire année après 2022",
-"url": "actualites/de/articles/suisse-glaciers-annee-catastrophique-2026.html",
-"image": "actualites/de/images/suisse-glaciers-annee-catastrophique-2026.webp",
-"date": "2026-10-02T06:40:14+00:00"
-},
-{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1983,15 +2010,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/france-blocus-etudiants.html",
 "image": "actualites/fr/images/france-blocus-etudiants.webp",
 "date": "2026-10-01T13:53:18+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "BioNTech ferme trois sites en Allemagne faute d'acquéreur : environ 1 800 salariés touchés",
-"url": "actualites/de/articles/biontech-fermeture-sites-allemagne.html",
-"image": "actualites/de/images/biontech-fermeture-sites-allemagne.webp",
-"date": "2026-10-01T13:52:44+00:00"
 },
 {
 "t": "fr",
