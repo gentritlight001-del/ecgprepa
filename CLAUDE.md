@@ -1587,7 +1587,8 @@ propriétaire (règle « maquette d'abord », section 1).
   l'index) : **fond noir uni `#000`** sans halo de couleur, pour les trois langues (plus de halo bleu, rouge ni doré) ; cartes des rangées et des sujets
   noires aussi (`#000`, liseré gris clair) ; le carrousel s'appelle **« Les grands sujets de l'année »** ; plus d'étiquette (« Anniversaire »,
   « Élection »…) sur la photo des cartes de sujets ; « Voir la fiche » en bas à gauche de chaque carte, à la même hauteur. Tout est dans
-  `civilisation-express.css` et `outils/civi-express/pages.py` : ne pas remettre ce qui a été retiré.
+  `civilisation-express.css` et `outils/civi-express/pages.py` : ne pas remettre ce qui a été retiré. Les fiches elles-mêmes ne disent plus
+  « Sujet du moment » (ligne du héros : « États-Unis · à lire en 5 minutes ») : ne pas l'écrire dans une nouvelle fiche.
 - **Sujets du moment**, devenus « Les grands sujets de l'année » (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
   **l'événement** (commémorations, mémoire, bilan, enjeux), **jamais le fond historique** qui a déjà sa fiche de pays (la fiche « 25 ans du
   11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Six sujets : 25 ans après le 11 septembre, les 250 ans de l'indépendance
