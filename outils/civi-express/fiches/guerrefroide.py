@@ -24,8 +24,8 @@ Faits vérifiés le 6 décembre 2026 (recherche web) :
 - Sommet de l'OTAN à Ankara, 7-8 juillet 2026 : défense collective réaffirmée, 70 milliards d'euros d'aide militaire à
   l'Ukraine pour 2026 (déclaration d'Ankara, NATO).
 - Article du site : armes américaines en orbite reconnues le 14 septembre 2026 par le secrétaire de l'Air Force.
-- Photos : Reagan à la porte de Brandebourg (12 juin 1987, Maison-Blanche, NARA, domaine public) ; Berlinois regardant un
-  C-54 atterrir à Tempelhof (1948, US Air Force, domaine public) ; McCarthy et Roy Cohn (12 mars 1954, Associated Press,
+- Photos : Reagan à la porte de Brandebourg (12 juin 1987, Maison-Blanche, NARA, domaine public) ; C-54 se posant à
+  Tempelhof pendant le pont aérien (septembre 1948, US Army Corps of Engineers, domaine public) ; McCarthy et Roy Cohn (12 mars 1954, Associated Press,
   domaine public faute de mention de copyright) ; ExComm (29 octobre 1962, Cecil Stoughton, Maison-Blanche, domaine
   public) ; marche sur le Pentagone (21 octobre 1967, Albert R. Simpson, US Army, domaine public) ; Berlinois sur le mur
   devant la porte de Brandebourg (novembre 1989, Sue Ream, CC BY 3.0 : attribution exigée).
@@ -48,7 +48,7 @@ FICHE = {
                              'avec une version française.')},
     'heros': {'img': 'heros', 'cadre': '50% 50%'},
     'idees': [
-        {'img': 'pont', 'cadre': '50% 50%'},
+        {'img': 'pont', 'cadre': '70% 50%'},
         {'img': 'mccarthy', 'cadre': '50% 35%'},
         {'img': 'excomm', 'cadre': '50% 60%'},
         {'img': 'pentagone', 'cadre': '50% 45%'},
@@ -106,7 +106,8 @@ TEXTE = {
         'intro': ('De <strong>1947 à 1991</strong>, les États-Unis et l’URSS s’affrontent sans jamais se faire la guerre '
                   'directement. C’est un duel de <strong>deux modèles</strong>, démocratie capitaliste contre communisme, mené '
                   'par la bombe, l’espionnage, la propagande et des guerres par alliés interposés. Il fait des États-Unis une '
-                  '<strong>puissance mondiale en armes</strong>, en permanence.'),
+                  '<strong>puissance mondiale en armes</strong>, en permanence : ses alliances, ses bases à l’étranger et son arsenal '
+                  'nucléaire datent de cette époque.'),
         'citation': '« Monsieur Gorbatchev, abattez ce <span style="white-space:nowrap">mur ! »</span>',
         'citation_src': ('Ronald Reagan, discours devant la porte de Brandebourg, Berlin-Ouest, 12 juin 1987 '
                          '(« Mr. Gorbachev, tear down this wall! », traduit)'),
@@ -120,9 +121,9 @@ TEXTE = {
              'texte': ('Truman promet d’aider les « peuples libres » menacés : c’est l’<strong>endiguement</strong>. Le '
                        '<strong>plan Marshall</strong> reconstruit l’Europe de l’Ouest, et avec l’OTAN, en 1949, Washington '
                        's’engage pour la première fois à <strong>défendre l’Europe en temps de paix</strong>.'),
-             'legende': ('Berlin, 1948 : des Berlinois regardent un avion de ravitaillement américain atterrir à Tempelhof, '
-                         'pendant le blocus soviétique de la ville.'),
-             'credit': 'Photo : US Air Force, domaine public'},
+             'legende': ('Berlin, septembre 1948 : pendant le blocus soviétique, un avion de ravitaillement américain se pose à Tempelhof '
+                         'tandis qu’un engin aplanit une seconde piste.'),
+             'credit': 'Photo : US Army Corps of Engineers, domaine public'},
             {'annee': '1950', 'repere': '9 févr. · Le discours de McCarthy',
              'titre': 'La peur du communisme fait reculer les libertés à l’intérieur même des États-Unis.',
              'texte': ('Le sénateur <strong>Joseph McCarthy</strong> affirme que des communistes infiltrent le département d’État, '
@@ -217,10 +218,12 @@ TEXTE = {
         'titre_h1': 'The<br>Cold War',
         'intro': ('From <strong>1947 to 1991</strong>, the United States and the Soviet Union confronted each other without ever '
                   'fighting directly. It was a duel between <strong>two models</strong>, capitalist democracy against communism, '
-                  'waged with the bomb, spies, propaganda and wars fought through allies. It turned the United States into a '
-                  '<strong>permanently armed world power</strong>.'),
+                  'waged with the bomb, espionage, propaganda and wars fought through allies and client states. It turned the United States into a '
+                  '<strong>permanently armed world power</strong>: its alliances, its military bases abroad and its nuclear arsenal all date '
+                  'from that era.'),
         'citation': '“Mr. Gorbachev, tear down this <span style="white-space:nowrap">wall!”</span>',
-        'citation_src': 'Ronald Reagan, speech at the Brandenburg Gate, West Berlin, 12 June 1987',
+        'citation_src': ('Ronald Reagan, speech at the Brandenburg Gate, West Berlin, 12 June 1987, in front of the Wall that had '
+                         'divided the city since 1961'),
         'heros_alt': 'Ronald Reagan at a flag-lined podium in front of the Berlin Wall and the Brandenburg Gate',
         'heros_legende': ('West Berlin, 12 June 1987: Ronald Reagan speaks from the stage set up in front of the Wall and the '
                           'Brandenburg Gate.'),
@@ -231,9 +234,9 @@ TEXTE = {
              'texte': ('Truman pledged to help threatened “free peoples”: this was <strong>containment</strong>. The '
                        '<strong>Marshall Plan</strong> rebuilt Western Europe, and with NATO, in 1949, Washington committed for the '
                        'first time to <strong>defending Europe in peacetime</strong>.'),
-             'legende': ('Berlin, 1948: Berliners watch an American supply plane land at Tempelhof during the Soviet blockade of '
-                         'the city.'),
-             'credit': 'Photo: US Air Force, public domain'},
+             'legende': ('Berlin, September 1948: during the Soviet blockade, an American supply plane lands at Tempelhof while a '
+                         'grader levels a second runway.'),
+             'credit': 'Photo: US Army Corps of Engineers, public domain'},
             {'annee': '1950', 'repere': '9 Feb · McCarthy’s speech',
              'titre': 'The fear of communism rolled back freedoms inside the United States itself.',
              'texte': ('Senator <strong>Joseph McCarthy</strong> claimed that communists had infiltrated the State Department, but '
