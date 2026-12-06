@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Fiches express de civilisation (maquette validée, décembre 2026).
+
+Une fiche = un module de contenu dans `outils/civi-express/fiches/<nom>.py` qui définit `FICHE`
+(métadonnées, images) et `TEXTE = {'fr': {...}, 'en': {...}}` (le texte dans chaque langue).
+Ce script écrit :
+  - la planche de la toile Design (une langue) : `fiche.py <nom> --toile <fr|en> <sortie.dc.html> [--blobs blobs.json]`
+  - la page du site (les deux langues, interrupteur FR / EN) : `fiche.py <nom> --site`
+Le balisage reprend exactement celui des fiches déjà en ligne (« 25 ans après le 11-Septembre »).
+"""
+import importlib.util
+import json
+import os
+import re
+import sys
+from html import escape
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(os.path.dirname(ICI))
+
+ENC, ROUGE, BLEU, VERT = '#14213d', '#b3282d', '#1f4e96', '#1f6b4a'
+CARTE = 'margin:24px 48px 0;background:#fff;border:1px solid #e4e0d6;border-radius:20px;padding:28px 30px;box-shadow:0 1px 0 #e4e0d6'
+FLECHE = ('cursor:pointer;position:absolute;{c}:16px;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:99px;background:#fff;'
+          'display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.3)')
+
+LIB = {
+    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idee': 'Idée {n} sur 5',
+           'chiffres': '4 chiffres', 'chiffres_s': 'ce que mesure chaque nombre', 'dates': '5 dates',
+           'mots': '10 mots pour ta copie', 'mots_s': '＋ ajoute un mot à tes flashcards', 'plus': 'Pour aller plus loin',
+           'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Lire l’article →', 'photo': 'Photo',
+           'maj': 'Mise à jour le', 'lire5': 'à lire en 5 minutes'},
+    'en': {'idees': '5 ideas to remember', 'idees_s': 'one at a time, each with its landmark date', 'idee': 'Idea {n} of 5',
+           'chiffres': '4 figures', 'chiffres_s': 'what each number measures', 'dates': '5 dates',
+           'mots': '10 words for your essay', 'mots_s': '＋ adds a word to your flashcards', 'plus': 'To go further',
+           'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Read the article →', 'photo': 'Photo',
+           'maj': 'Updated', 'lire5': '5-minute read'},
+}
+
+
+def charger(nom):
+    chemin = os.path.join(ICI, 'fiches', nom + '.py')
+    spec = importlib.util.spec_from_file_location('fiche_' + nom, chemin)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def nbsp(t, l):
+    """Espaces insécables du français (avant : ; ! ? % » et après «), hors balises."""
+    if l != 'fr':
+        return t
+    morceaux = re.split(r'(<[^>]+>)', t)
+    for i, m in enumerate(morceaux):
+        if not m.startswith('<'):
+            m = re.sub(r' ([:;!?%»])', '\u00a0\\1', m)
+            m = m.replace('« ', '«\u00a0')
+            m = re.sub(r'(\d) (\d{3})', '\\1\u202f\\2', m)
+            morceaux[i] = m
+    return ''.join(morceaux)
+
+
+class Rendu:
+    def __init__(self, F, T, l, img, police, pref):
+        self.F, self.T, self.l, self.img, self.police, self.p = F, T, l, img, police, pref
+        self.L = LIB[l]
+
+    def n(self, t):
+        return nbsp(t, self.l)
+
+    def i(self, cle):
+        return self.img(cle)
+
+    # 1. Héros
+    def heros(self):
+        T, F, L = self.T, self.F, self.L
+        h = F['heros']
+        return (f'<div style="padding-top:40px"><div style="margin:0 48px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:stretch">\n'
+                f'<div style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:4px 0">\n'
+                f'<div><div style="display:flex;justify-content:space-between;font:700 12px {self.police};letter-spacing:.14em;text-transform:uppercase;color:{ROUGE}">'
+                f'<span>{T["ligne"]}</span><span style="font-weight:500;letter-spacing:0;text-transform:none;color:#5b6372;font-size:13px">{L["maj"]} {T["maj"]}</span></div>'
+                f'<h1 style="font:700 {T.get("h1_taille", 68)}px/1.02 Fraunces,serif;margin-top:14px">{self.n(T["titre_h1"])}</h1>\n'
+                f'<p style="font-size:17px;line-height:1.62;color:#2c3550;margin-top:20px">{self.n(T["intro"])}</p></div>\n'
+                f'<div style="border-top:1.5px solid {ENC};padding-top:20px"><div style="font:600 33px/1.22 Fraunces,serif">{self.n(T["citation"])}</div>'
+                f'<div style="font-size:13px;color:#5b6372;margin-top:12px">{self.n(T["citation_src"])}</div></div></div>\n'
+                f'<div style="position:relative;border-radius:22px;overflow:hidden;min-height:480px"><img src="{self.i(h["img"])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{h["cadre"]}" alt="{escape(T["heros_alt"])}">\n'
+                f'<div style="position:absolute;left:0;right:0;bottom:0;padding:60px 18px 14px;background:linear-gradient(transparent,rgba(10,14,28,.85));color:#fff;font-size:12.5px;line-height:1.4">{self.n(T["heros_legende"])}<br>'
+                f'<span style="color:#cdd3e0;font-size:11.5px">{self.n(T["heros_credit"])}</span></div></div></div></div>\n')
+
+    # 2. Les 5 idées
+    def idees(self):
+        p, L = self.p, self.L
+        out = (f'<div style="{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["idees"]}</h2>'
+               f'<span style="font-size:13px;color:#5b6372">{L["idees_s"]}</span></div>')
+        out += ''.join(f'<input type="radio" name="{p}" id="{p}{k}" style="position:absolute;opacity:0;pointer-events:none"{" checked" if k == 0 else ""}>' for k in range(5))
+        out += '<div class="st" style="margin:18px 0 0;border-radius:22px;overflow:hidden;border:1px solid #e4e0d6;display:flex">'
+        for k, (fi, ti) in enumerate(zip(self.F['idees'], self.T['idees'])):
+            src = self.i(fi['img'])
+            out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:452px">\n'
+                    f'<div style="position:relative;background:{ENC};height:452px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
+                    f'<div style="position:absolute;left:0;right:0;bottom:0;padding:50px 24px 18px;background:linear-gradient(transparent,rgba(10,14,28,.85));color:#fff;font-size:13px">{self.n(ti["legende"])} '
+                    f'<span style="color:#cdd3e0;font-size:11.5px">{self.n(ti["credit"])}</span></div>\n'
+                    f'<label for="{p}{(k - 1) % 5}" style="{FLECHE.format(c="left")}">←</label><label for="{p}{(k + 1) % 5}" style="{FLECHE.format(c="right")}">→</label></div>\n'
+                    f'<div style="position:relative;overflow:hidden;padding:28px 34px;background:#fff;height:452px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">\n'
+                    f'<div style="position:relative"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ROUGE}">{L["idee"].format(n=k + 1)}</div>'
+                    f'<b style="font:700 54px/.85 Fraunces,serif;color:{ENC}">{ti["annee"]}</b></div>\n'
+                    f'<div style="margin-top:6px;text-align:right;font:600 11.5px/1.4 {self.police};letter-spacing:.1em;text-transform:uppercase;color:{ROUGE}">{self.n(ti["repere"])}</div>\n'
+                    f'<div style="border-top:1.5px solid {ENC};margin-top:14px"></div>\n'
+                    f'<h2 style="font:700 28px/1.15 Fraunces,serif;margin:14px 0 0">{self.n(ti["titre"])}</h2>\n'
+                    f'<p style="font-size:17.5px;line-height:1.62;color:#2c3550;margin:12px 0 0">{self.n(ti["texte"])}</p></div>\n</div></div>')
+        out += '</div><div class="th" style="display:flex;gap:12px;margin:16px 0 0">'
+        for k, fi in enumerate(self.F['idees']):
+            out += (f'<label for="{p}{k}" style="cursor:pointer;flex:1;opacity:.6;border-radius:12px;overflow:hidden;position:relative;height:84px;display:block">'
+                    f'<img src="{self.i(fi["img"])}" style="width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="">'
+                    f'<b style="position:absolute;left:8px;top:6px;background:#0b0b0c;color:#fff;border-radius:99px;font:700 13px {self.police};padding:2px 9px">{k + 1}</b></label>')
+        return out + '</div></div>\n'
+
+    # 3. Les 4 chiffres
+    def chiffres(self):
+        L = self.L
+        out = (f'<div style="{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["chiffres"]}</h2>'
+               f'<span style="font-size:13px;color:#5b6372">{L["chiffres_s"]}</span></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px">')
+        for k, c in enumerate(self.T['chiffres']):
+            vmax = max(b[2] for b in c['barres']) or 1
+            barres = ''
+            for lib, txt, v, coul in c['barres']:
+                w = round(74 * v / vmax, 1)
+                fond = {'r': ROUGE, 'e': ENC, 'c': '#9fb3dc'}[coul]
+                barres += (f'<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px"><span style="font:600 12.5px/1.25 {self.police};color:#4a5570">{self.n(lib)}</span>'
+                           f'<div style="position:relative;height:22px;background:#eef1f8;border-radius:7px"><i style="position:absolute;left:0;top:0;bottom:0;width:{w:g}%;background:{fond};border-radius:7px"></i>'
+                           f'<b style="position:absolute;left:calc({w:g}% + 10px);top:50%;transform:translateY(-50%);font:700 15px Fraunces,serif;white-space:nowrap;color:{ENC}">{self.n(txt)}</b></div></div>')
+            out += (f'<div style="background:#fafaf7;border:1px solid #e4e0d6;border-radius:16px;padding:24px 26px 22px;display:flex;flex-direction:column;gap:12px">'
+                    f'<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ROUGE}">{self.n(c["etiquette"])}</div>'
+                    f'<span style="font:700 12px {self.police};color:#9aa1b2;white-space:nowrap">{k + 1} / 4</span></div>'
+                    f'<b style="font:700 {c.get("taille", 54)}px/1 Fraunces,serif">{self.n(c["grand"])}</b><div>{barres}</div>'
+                    f'<p style="font-size:15px;line-height:1.55;color:#2c3550">{self.n(c["texte"])}</p></div>')
+        return out + '</div></div>\n'
+
+    # 4. Les 5 dates
+    def dates(self):
+        T = self.T
+        out = (f'<div style="{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{self.L["dates"]}</h2>'
+               f'<span style="font-size:13px;color:#5b6372">{self.n(T["dates_s"])}</span></div><div style="margin-top:20px">')
+        for d in T['dates']:
+            coul, pale = (VERT, '#e6f2ec') if d['sens'] == 'v' else (ROUGE, '#fbe9ea')
+            out += (f'<div style="display:grid;grid-template-columns:150px 34px minmax(0,1fr);gap:0 18px"><div style="text-align:right;padding-top:2px"><b style="font:700 28px/1.1 Fraunces,serif">{self.n(d["date"])}</b></div>'
+                    f'<div style="position:relative"><i style="position:absolute;left:50%;top:0;bottom:-1px;width:3px;margin-left:-1.5px;background:#d9d3c4"></i>'
+                    f'<i style="position:absolute;left:50%;top:8px;width:20px;height:20px;margin-left:-10px;border-radius:99px;background:{coul};border:4px solid #fff;box-shadow:0 0 0 2px {coul}"></i></div>'
+                    f'<div style="padding-bottom:24px"><span style="display:inline-flex;font:700 11px {self.police};letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:{pale};color:{coul}">{self.n(T["sens"][d["sens"]])}</span>'
+                    f'<div style="font:700 20px/1.25 Fraunces,serif;margin-top:8px">{self.n(d["titre"])}</div>'
+                    f'<p style="font-size:15px;line-height:1.58;color:#2c3550;margin-top:6px;max-width:700px">{self.n(d["texte"])}</p></div></div>')
+        return out + '</div></div>\n'
+
+    # 5. Les 10 mots
+    def mots(self):
+        out = (f'<div style="{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{self.L["mots"]}</h2>'
+               f'<span style="font-size:13px;color:#5b6372">{self.L["mots_s"]}</span></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;margin-top:16px;font-size:14.5px">')
+        for en, fr in self.F['mots']:
+            out += (f'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;gap:14px;align-items:center;border-bottom:1px solid #eee9de;padding-bottom:7px">'
+                    f'<b>{en}</b><span class="fr">{nbsp(fr, "fr")}</span><label class="fcw"><input type="checkbox" data-en="{escape(en)}" data-fr="{escape(fr)}">'
+                    f'<span class="fa" title="Ajouter à mes flashcards">＋</span><span class="fd" title="Dans mes flashcards">✓</span></label></div>')
+        return out + '</div></div>\n'
+
+    # 6. Pour aller plus loin
+    def plus(self):
+        T, F, L = self.T, self.F, self.L
+        a = F['article']
+        out = (f'<div style="margin:24px 48px 0;background:#fff;border:1px solid #e4e0d6;border-radius:20px;padding:28px 30px">\n'
+               f'<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["plus"]}</h2>'
+               f'<span style="font:600 12px {self.police};letter-spacing:.1em;text-transform:uppercase;color:{ROUGE}">{L["plus_k"]}</span></div>\n'
+               f'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;margin-top:18px;align-items:stretch">\n'
+               f'<a href="{a["url"]}" style="display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #e4e0d6;border-radius:14px;overflow:hidden;background:#fbfaf6">'
+               f'<img src="{self.i(a["img"])}" loading="lazy" style="width:100%;height:210px;flex:none;object-fit:cover;display:block" alt="{escape(a["alt"])}">'
+               f'<div style="padding:16px 18px 18px;flex:1;display:flex;flex-direction:column"><div style="display:flex;gap:8px;align-items:center">'
+               f'<span style="padding:3px 9px;border-radius:99px;background:{BLEU};color:#fff;font:600 11px {self.police}">Sur ECG Prépa</span><span style="font-size:12px;color:#5b6372">{a["meta"]}</span></div>'
+               f'<div style="font:700 18px/1.25 Fraunces,serif;margin-top:10px">{nbsp(a["titre"], "fr")}</div>'
+               f'<div style="font-size:13.5px;line-height:1.5;color:#3d4556;margin-top:8px">{self.n(T["article_resume"])}</div>'
+               f'<div style="margin-top:auto;padding-top:14px;font-size:14px;font-weight:600;color:{BLEU}">{L["lire"]}</div></div></a>\n'
+               f'<div><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:#5b6372;margin-bottom:2px">{L["sources"]}</div>'
+               f'<ul style="display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none">')
+        for k, (s, ts) in enumerate(zip(F['sources'], T['sources'])):
+            liens = ''.join(f'<a href="{u}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:{BLEU};text-decoration:none;border-bottom:1px solid #b9c8e6">{lib} ↗</a>'
+                            for u, lib in s['liens'])
+            out += (f'<li style="padding:14px 0;border-top:1px solid #eee9de"><div style="display:flex;gap:8px;align-items:center"><b style="font-size:13px;color:{ROUGE if k == 0 else ENC}">{self.n(ts["date"])}</b>'
+                    f'<span style="padding:3px 10px;border-radius:99px;background:{s["fond"]};font:700 11px {self.police};color:{s["coul"]}">{s["org"]}</span></div>'
+                    f'<div style="font-size:14.5px;line-height:1.5;margin-top:5px">{self.n(ts["texte"])}</div>'
+                    f'<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px">{liens}</div></li>')
+        return out + '</ul></div>\n</div></div>\n'
+
+    def corps(self):
+        return self.heros() + self.idees() + self.chiffres() + self.dates() + self.mots() + self.plus()
+
+
+def css_commun(prefixes, surligne):
+    c = ('.f *{box-sizing:border-box}\n.f h1,.f h2{font-family:Fraunces,serif;margin:0}\n.f .fr{color:#5b6372;font-weight:400}\n'
+         '.f ol,.f ul{margin:0;padding:0;list-style:none}.f p{margin:0}')
+    for p in prefixes:
+        c += ''.join(f'#{p}{k}:checked~.st .s{k}{{display:grid}}#{p}{k}:checked~.th label[for={p}{k}]{{outline:3px solid {BLEU};opacity:1}}' for k in range(5))
+        c += '\n'
+    c += ('.sl{display:none;width:100%}.fcw{position:relative;display:block}.fcw input{position:absolute;opacity:0;pointer-events:none}'
+          '.fcw .fa,.fcw .fd{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:99px;cursor:pointer;font:600 15px/1 Inter,sans-serif;box-sizing:border-box}'
+          '.fcw .fa{border:1px solid #d6d1c3;color:#9aa0ae;background:#fff}.fcw .fd{display:none;background:#e3f1e8;border:1px solid #bcdcc7;color:#1f6b4a;font-size:13px}'
+          '.fcw input:checked~.fa{display:none}.fcw input:checked~.fd{display:inline-flex}.fcw:hover .fa{border-color:#1f4e96;color:#1f4e96;background:#e6edf9}'
+          f'.f strong{{font-weight:700;color:#14213d;background:linear-gradient(transparent 50%,{surligne} 50%)}}\n')
+    return c
+
+
+def toile(m, l, sortie, blobs):
+    F, T = m.FICHE, m.TEXTE[l]
+    img = lambda cle: blobs[cle]
+    r = Rendu(F, T, l, img, 'Inter,sans-serif', 'a')
+    lang = '<span style="padding:6px 14px;border-radius:99px;{}">{}</span>'
+    actif, inactif = 'background:#fff;color:#0b0b0c', 'border:1px solid #4a5163;color:#cdd3e0'
+    bascule = (lang.format(actif if l == 'en' else inactif, 'EN') + lang.format(actif if l == 'fr' else inactif, 'FR'))
+    corps = r.corps()
+    html = f'''<!doctype html>
+<html lang="{l}">
+<head>
+<meta charset="utf-8">
+<title>Fiche express : {re.sub('<[^>]+>', ' ', T['titre_h1']).replace('  ', ' ')}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{{margin:0}}
+{css_commun(['a'], F['surligne'])}</style>
+</helmet>
+<div class="f" style="width:1200px;background:#f6f4ef;color:#14213d;font-family:Inter,sans-serif;padding:0 0 48px">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:#0b0b0c;color:#fff">
+    <div style="font:700 20px Fraunces,serif">ECG Prépa <span style="font:500 13px Inter,sans-serif;color:#9db4de;margin-left:14px">Anglais · Civi express</span></div>
+    <div style="display:flex;gap:6px;font-size:13px;font-weight:600">{bascule}</div>
+  </div>
+{corps}</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1200,"height":{F.get("hauteur_toile", 3800)}}}}}'>
+class Component extends DCLogic {{ renderVals(){{ return {{}}; }} }}
+</script>
+</body>
+</html>
+'''
+    open(sortie, 'w', encoding='utf-8').write(html)
+    print('écrit', sortie)
+
+
+def main():
+    a = sys.argv[1:]
+    m = charger(a[0])
+    if a[1] == '--toile':
+        blobs = json.load(open(a[a.index('--blobs') + 1])) if '--blobs' in a else {k: v for k, v in m.FICHE['images'].items()}
+        toile(m, a[2], a[3], blobs)
+    else:
+        raise SystemExit('--site : à faire après validation de la maquette')
+
+
+if __name__ == '__main__':
+    main()
