@@ -1692,6 +1692,8 @@ propriétaire (règle « maquette d'abord », section 1).
     `etats-unis/images/segregation-*.webp`) : faite et mise en ligne directement à la demande du propriétaire (« à faire et à mettre en
     ligne »), sans planche sur la toile ; « À la une » (`une={'us': 3}`). Photos Commons : la recherche par l'API est souvent bloquée (429),
     la page `Special:MediaSearch` et les pages `File:` répondent, puis télécharger l'original sur upload.wikimedia.org avec des pauses.
+    **Fiche 04 « Le New Deal » en ligne** (6 décembre 2026, Premium, module `fiches/newdeal.py`, images `etats-unis/images/newdeal-*.webp`,
+    affiche WPA de Vera Bock en héros) : faite et mise en ligne directement, comme la fiche 03 ; « À la une » (`une={'us': 4}`).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le

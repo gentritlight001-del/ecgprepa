@@ -146,8 +146,8 @@ TEXTE = {
              'texte': ('La retraite exclut <strong>ouvriers agricoles et domestiques</strong>, des métiers surtout tenus par des '
                        'Noirs. Les aides agricoles, versées aux propriétaires, poussent beaucoup d’entre eux à <strong>chasser '
                        'leurs métayers</strong>. Et le chômage ne disparaît vraiment qu’avec <strong>la guerre</strong>.'),
-             'legende': ('Comté de New Madrid (Missouri), janvier 1939 : la police de l’État déplace des métayers expulsés qui '
-                         'campaient au bord de la route pour protester.'),
+             'legende': ('Comté de New Madrid (Missouri), janvier 1939 : des agents des routes de l’État déplacent des métayers expulsés '
+                         'qui campaient au bord de la route pour protester.'),
              'credit': 'Photo : Arthur Rothstein, Bibliothèque du Congrès, domaine public'},
         ],
         'chiffres': [
@@ -158,8 +158,8 @@ TEXTE = {
             {'etiquette': 'Américains employés par la WPA, 1935-1943', 'grand': '8,5 millions',
              'taille': 44,
              'barres': [('Au total, en huit ans', '8,5 M', 8.5, 'r'), ('Au plus fort, fin 1938', '3,3 M', 3.3, 'e')],
-             'texte': ('Routes, ponts, écoles, mais aussi <strong>peintres, écrivains et musiciens</strong> : la WPA verse un '
-                       '<strong>salaire</strong> plutôt qu’une aumône.')},
+             'texte': ('Routes, ponts, écoles, mais aussi <strong>peintres, écrivains et musiciens</strong> : pour environ 11 milliards '
+                       'de dollars, la WPA verse un <strong>salaire</strong> plutôt qu’une aumône.')},
             {'etiquette': 'Travailleurs exclus de la retraite de 1935', 'grand': '65 %',
              'barres': [('Travailleurs noirs', '65 %', 65, 'r'), ('Travailleurs blancs', '27 %', 27, 'e')],
              'texte': ('Ouvriers agricoles et domestiques n’entrent dans le système que <strong>dans les années 1950</strong> : '
@@ -258,7 +258,7 @@ TEXTE = {
              'texte': ('The pension excluded <strong>farm workers and domestic servants</strong>, jobs held largely by Black people. '
                        'Farm subsidies, paid to landowners, led many of them to <strong>evict their sharecroppers</strong>. And '
                        'unemployment only truly vanished with <strong>the war</strong>.'),
-             'legende': ('New Madrid County, Missouri, January 1939: state officials move evicted sharecroppers who had camped by '
+             'legende': ('New Madrid County, Missouri, January 1939: state highway officials move evicted sharecroppers who had camped by '
                          'the roadside in protest.'),
              'credit': 'Photo: Arthur Rothstein, Library of Congress, public domain'},
         ],
@@ -270,8 +270,8 @@ TEXTE = {
             {'etiquette': 'Americans employed by the WPA, 1935-1943', 'grand': '8.5 million',
              'taille': 44,
              'barres': [('In total, over eight years', '8.5 M', 8.5, 'r'), ('At its peak, late 1938', '3.3 M', 3.3, 'e')],
-             'texte': ('Roads, bridges, schools, but also <strong>painters, writers and musicians</strong>: the WPA paid a '
-                       '<strong>wage</strong> rather than a handout.')},
+             'texte': ('Roads, bridges, schools, but also <strong>painters, writers and musicians</strong>: for about $11 billion, '
+                       'the WPA paid a <strong>wage</strong> rather than a handout.')},
             {'etiquette': 'Workers left out of the 1935 pension', 'grand': '65%',
              'barres': [('Black workers', '65%', 65, 'r'), ('White workers', '27%', 27, 'e')],
              'texte': ('Farm workers and domestic servants only joined the system <strong>in the 1950s</strong>: the New Deal '
