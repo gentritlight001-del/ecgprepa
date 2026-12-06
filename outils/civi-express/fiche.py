@@ -29,7 +29,7 @@ LIB = {
            'mots': '10 mots pour ta copie', 'mots_s': '＋ ajoute un mot à tes flashcards', 'plus': 'Pour aller plus loin',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Lire l’article →', 'photo': 'Photo',
            'maj': 'Mise à jour le', 'lire5': 'à lire en 5 minutes'},
-    'en': {'idees': '5 ideas to remember', 'idees_s': 'one at a time, each with its landmark date', 'idee': 'Idea {n} of 5',
+    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idee': 'Idea {n} of 5',
            'chiffres': '4 figures', 'chiffres_s': 'what each number measures', 'dates': '5 dates',
            'mots': '10 words for your essay', 'mots_s': '＋ adds a word to your flashcards', 'plus': 'To go further',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Read the article →', 'photo': 'Photo',
@@ -89,7 +89,7 @@ class Rendu:
     # 2. Les 5 idées
     def idees(self):
         p, L = self.p, self.L
-        out = (f'<div style="{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["idees"]}</h2>'
+        out = (f'<div style="position:relative;{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["idees"]}</h2>'
                f'<span style="font-size:13px;color:#5b6372">{L["idees_s"]}</span></div>')
         out += ''.join(f'<input type="radio" name="{p}" id="{p}{k}" style="position:absolute;opacity:0;pointer-events:none"{" checked" if k == 0 else ""}>' for k in range(5))
         out += '<div class="st" style="margin:18px 0 0;border-radius:22px;overflow:hidden;border:1px solid #e4e0d6;display:flex">'
@@ -245,14 +245,33 @@ class Component extends DCLogic {{ renderVals(){{ return {{}}; }} }}
     print('écrit', sortie)
 
 
+def site(m):
+    """Page du site : les deux langues (anglais caché, français à l'arrivée), interrupteur FR / EN, flashcards."""
+    F, S = m.FICHE, m.FICHE['site']
+    police = "'Inter Tight','DM Sans',sans-serif"
+    img = lambda cle: F['images'][cle]
+    corps = {l: Rendu(F, m.TEXTE[l], l, img, police, 'a' if l == 'en' else 'b').corps() for l in ('en', 'fr')}
+    chemin = f"{S['dossier']}/{F['slug']}.html"
+    g = open(os.path.join(ICI, 'gabarit-fiche.html'), encoding='utf-8').read()
+    rempl = {'CSS_FICHE': css_commun(['a', 'b'], F['surligne']).rstrip('\n'), 'TITRE_FR': S['titre_fr'], 'TITRE_EN': S['titre_en'],
+             'DESCRIPTION': escape(S['description']), 'CHEMIN': chemin, 'PAYS_HREF': 'index.html', 'PAYS': S['pays'],
+             'FIL': S['fil'], 'CORPS_EN': corps['en'], 'CORPS_FR': corps['fr']}
+    for k, v in rempl.items():
+        g = g.replace('{{' + k + '}}', v)
+    assert '{{' not in g, re.findall(r'\{\{\w+\}\}', g)
+    sortie = os.path.join(RACINE, chemin)
+    open(sortie, 'w', encoding='utf-8').write(g)
+    print('écrit', os.path.relpath(sortie, RACINE))
+
+
 def main():
     a = sys.argv[1:]
     m = charger(a[0])
     if a[1] == '--toile':
         blobs = json.load(open(a[a.index('--blobs') + 1])) if '--blobs' in a else {k: v for k, v in m.FICHE['images'].items()}
         toile(m, a[2], a[3], blobs)
-    else:
-        raise SystemExit('--site : à faire après validation de la maquette')
+    elif a[1] == '--site':
+        site(m)
 
 
 if __name__ == '__main__':

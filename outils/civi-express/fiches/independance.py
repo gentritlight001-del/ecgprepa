@@ -17,6 +17,11 @@ FICHE = {
     'slug': 'l-independance-et-les-peres-fondateurs',
     'surligne': 'rgba(200,150,30,.3)',
     'hauteur_toile': 3820,
+    'site': {'dossier': 'deuxieme_annee/langues/anglais/etats-unis', 'pays': 'États-Unis', 'fil': 'L’indépendance et les Pères fondateurs',
+             'titre_fr': 'L’indépendance et les Pères fondateurs · Civilisation anglophone',
+             'titre_en': 'Independence and the Founding Fathers · Civilisation anglophone',
+             'description': ('Fiche express sur l’indépendance des États-Unis et les Pères fondateurs : consentement à l’impôt, '
+                             'nationalisme civique, aide de la France, esclavage, usages politiques des fondateurs. En anglais, avec une version française.')},
     'heros': {'img': 'heros', 'cadre': '58% 50%'},
     'idees': [
         {'img': 'the', 'cadre': '50% 60%'},
@@ -159,6 +164,98 @@ TEXTE = {
              'texte': '<strong>83 %</strong> des Américains estiment que le pays s’est <strong>éloigné de ses principes fondateurs</strong>, dont 47 % qu’il s’en est « beaucoup » éloigné.'},
             {'date': '24 juin 2026',
              'texte': '<strong>77 %</strong> pensent que les signataires de la Déclaration seraient <strong>déçus</strong> du pays, mais <strong>69 %</strong> jugent qu’il a au moins en partie réalisé ses idéaux.'},
+        ],
+    },
+    'en': {
+        'ligne': 'United States · Fiche 01 · 5-minute read',
+        'maj': '6 December 2026',
+        'titre_h1': 'Independence and<br>the Founding Fathers',
+        'h1_taille': 60,
+        'intro': ('Between <strong>1765 and 1791</strong>, thirteen British colonies broke with their king, won an eight-year war '
+                  'and invented a new kind of government: a <strong>republic</strong> founded on rights and on the consent of its citizens. '
+                  'The men who led this break, Washington, Jefferson, Adams, Franklin or Hamilton, became the '
+                  '<strong>Founding Fathers</strong>, a reference that every political camp still invokes.'),
+        'citation': '“We have it in our power to begin the world <span style="white-space:nowrap">over again.”</span>',
+        'citation_src': 'Thomas Paine, <i>Common Sense</i>, appendix, February 1776',
+        'heros_alt': 'Painting by John Trumbull: the draft of the Declaration of Independence presented to Congress',
+        'heros_legende': '28 June 1776: the draft of the Declaration of Independence is presented to Congress, painted by John Trumbull in 1818.',
+        'heros_credit': 'Painting: John Trumbull, United States Capitol, public domain',
+        'idees': [
+            {'annee': '1773', 'repere': '16 Dec · Boston Tea Party',
+             'titre': 'The revolt was about consent, not money.',
+             'texte': ('In debt after the war against France, London wanted the colonies to pay: a stamp tax in 1765, then a tax on tea. '
+                       'The colonists objected less to the tax than to where it came from, since they elected <strong>no members</strong> of Parliament. '
+                       'Their slogan, “<strong>no taxation without representation</strong>”, made <strong>consent</strong> '
+                       'the heart of American democracy.'),
+             'legende': '16 December 1773: colonists throw the East India Company’s tea into Boston Harbor (lithograph by Nathaniel Currier, 1846).',
+             'credit': 'Public domain'},
+            {'annee': '1776', 'repere': '4 July · the Declaration',
+             'titre': 'The United States is a nation founded on an idea.',
+             'texte': ('The Declaration of Independence says nothing about language, religion or origin. It states that all men are created '
+                       '<strong>equal</strong>, with <strong>unalienable rights</strong>, and that a government draws its power only from the '
+                       '<strong>consent of the governed</strong>. You become American by embracing these principles: this is '
+                       '<strong>civic nationalism</strong>.'),
+             'legende': '9 July 1776: in New York, after the Declaration is read, the crowd pulls down the statue of King George III (idealised painting by Johannes Oertel, c. 1852).',
+             'credit': 'Public domain'},
+            {'annee': '1781', 'repere': '19 Oct · Yorktown',
+             'titre': 'Independence was won by arms, with decisive help from France.',
+             'texte': ('After the victory at Saratoga, France allied with the rebels in 1778: money, weapons, soldiers and a fleet. '
+                       'At Yorktown, <strong>half of the troops</strong> surrounding the British army were French. '
+                       'This debt feeds the story of <strong>Franco-American friendship</strong>, from Lafayette to the present day.'),
+             'legende': '19 October 1781: the British surrender at Yorktown, between the French army (left) and the American army (right), painting by John Trumbull (1820).',
+             'credit': 'Public domain'},
+            {'annee': '1787', 'repere': '17 Sept · the Constitution',
+             'titre': 'The founders proclaimed equality but kept slavery.',
+             'texte': ('Jefferson, who wrote that “all men are created equal”, enslaved <strong>more than 600 people</strong> over his lifetime. '
+                       'The 1787 Constitution protects slavery without naming it: an enslaved person counts as <strong>three fifths</strong> '
+                       'of a person when seats are shared out. Only the Civil War would settle this <strong>founding contradiction</strong>.'),
+             'legende': 'Mount Vernon: George Washington, who owned more than a hundred slaves, among those bringing in the harvest (idealised painting by Junius Brutus Stearns, 1851).',
+             'credit': 'Public domain'},
+            {'annee': '2025', 'repere': '14 June · No Kings',
+             'titre': 'Every camp claims the Founding Fathers.',
+             'texte': ('Conservatives defend an <strong>originalist</strong> reading of the Constitution, true to the meaning it had in 1787. '
+                       'Their opponents take up the rejection of the king in 1776: on 14 June 2025, millions of Americans marched against Trump chanting '
+                       '“<strong>No Kings</strong>”. The founding past has become a political <strong>battleground</strong>.'),
+             'legende': '14 June 2025: in Manhattan, a protester holds up a “No Kings!” sign.',
+             'credit': 'Photo: Rhododendrites, CC BY-SA 4.0'},
+        ],
+        'chiffres': [
+            {'etiquette': 'British debt after the Seven Years’ War', 'grand': '£133m',
+             'barres': [('1756, before the war', '£75m', 75, 'e'), ('1763, after the war', '£133m', 133, 'r')],
+             'texte': 'The war against France <strong>nearly doubled</strong> the debt. To repay it, London taxed the colonies, which had <strong>never voted</strong> for these taxes.'},
+            {'etiquette': 'French soldiers marching to Yorktown, 1781', 'grand': '9,000',
+             'barres': [('American soldiers', '9,000', 9000, 'e'), ('French soldiers', '9,000', 9000, 'r')],
+             'texte': 'An allied army <strong>in equal shares</strong>, and a <strong>French fleet</strong> that closed Chesapeake Bay to British reinforcements.'},
+            {'etiquette': 'Slaves counted in the United States in 1790', 'grand': '694,280',
+             'barres': [('Virginia', '39%', 39, 'r'), ('The whole country', '18%', 18, 'e'), ('Massachusetts', '0%', 0, 'c')],
+             'texte': 'Nearly <strong>one inhabitant in five</strong> was enslaved at the first census. In the <strong>South</strong>, in Virginia, home of Washington and Jefferson, it was almost <strong>four in ten</strong>.'},
+            {'etiquette': 'Think the founders would be disappointed', 'grand': '77%',
+             'barres': [('2001', '42%', 42, 'c'), ('2013', '71%', 71, 'e'), ('2026', '77%', 77, 'r')],
+             'texte': 'Americans <strong>still admire</strong> their founders, but more and more believe the country has <strong>strayed from their ideal</strong>.'},
+        ],
+        'dates_s': 'the most recent first: from the break with London to the republic',
+        'sens': {'v': '▲ Building the republic', 'r': '⚑ Breaking with London'},
+        'dates': [
+            {'date': '15 Dec 1791', 'sens': 'v', 'titre': 'The Bill of Rights comes into force',
+             'texte': 'The <strong>first ten amendments</strong> guarantee freedom of speech, religion and the press, or the right to bear arms. They lie at the heart of <strong>today’s debates</strong>.'},
+            {'date': '30 Apr 1789', 'sens': 'v', 'titre': 'Washington, the first president',
+             'texte': 'Elected <strong>unanimously</strong> by the electors, he takes the oath in New York. By refusing a third term, he sets a <strong>two-term rule</strong>, written into the Constitution in 1951.'},
+            {'date': '3 Sept 1783', 'sens': 'r', 'titre': 'The Treaty of Paris',
+             'texte': 'London <strong>recognises the independence</strong> of the thirteen States, whose territory now stretches to the <strong>Mississippi</strong>.'},
+            {'date': '2 July 1776', 'sens': 'r', 'titre': 'Congress votes for independence',
+             'texte': 'The colonies declare themselves <strong>free and independent States</strong>. The text that justifies it, the Declaration, is adopted two days later: the <strong>Fourth of July</strong> becomes the national holiday.'},
+            {'date': '19 Apr 1775', 'sens': 'r', 'titre': 'Lexington and Concord',
+             'texte': 'The first shots between militiamen and British soldiers near Boston: the quarrel over taxes turns into a <strong>war</strong> that will last <strong>eight years</strong>.'},
+        ],
+        'article_resume': ('On <strong>17 October 2026</strong>, the movement whose name echoes the <strong>rejection of the king</strong> in 1776 '
+                           'urges <strong>early voting</strong> ahead of the midterm elections.'),
+        'sources': [
+            {'date': '9 Nov 2026',
+             'texte': 'For “National American History and Founders Month”, the president accuses “radical left-wing ideologues” of presenting the country’s past as a <strong>source of shame</strong> and targets the <strong>Smithsonian</strong>.'},
+            {'date': '1 July 2026',
+             'texte': '<strong>83%</strong> of Americans believe the country has <strong>strayed from its founding principles</strong>, 47% that it has strayed “a lot”.'},
+            {'date': '24 June 2026',
+             'texte': '<strong>77%</strong> think the signers of the Declaration would be <strong>disappointed</strong> in the country, but <strong>69%</strong> say it has at least partly lived up to their ideals.'},
         ],
     },
 }

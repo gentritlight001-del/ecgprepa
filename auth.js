@@ -584,11 +584,24 @@
   /* Cours de langues de 2e année (leçons de civilisation, DS) : Premium
      par défaut, tant qu'aucun réglage manuel n'existe pour la page. Les
      pages d'accueil de chaque langue restent ouvertes. */
+  var FICHES_CIVI_GRATUITES = [
+    'l-independance-et-les-peres-fondateurs', 'l-empire-britannique', 'l-histoire-du-canada', 'l-histoire-de-l-australie',
+    'la-grande-famine-et-la-diaspora', 'la-reconquista-l-empire-et-le-siecle-d-or', 'l-histoire-du-mexique', 'l-histoire-de-cuba',
+    'l-histoire-de-l-argentine', 'l-histoire-du-chili', 'l-histoire-du-venezuela', 'l-histoire-de-la-colombie',
+    'l-histoire-du-perou-et-l-heritage-inca', 'l-histoire-de-la-bolivie-et-les-peuples-indigenes', 'l-histoire-du-guatemala',
+    'l-histoire-du-nicaragua', 'l-histoire-de-la-republique-dominicaine', 'l-histoire-de-l-equateur', 'l-histoire-de-l-uruguay',
+    'l-histoire-du-paraguay', 'l-histoire-du-costa-rica', 'l-histoire-du-panama', 'l-histoire-du-honduras', 'l-histoire-du-salvador',
+    'l-histoire-de-l-allemagne', 'l-histoire-de-l-autriche', 'l-histoire-de-la-suisse'
+  ];
   function estCoursLangue2(id) {
     /* Première leçon de chaque pays (civi-xx-1) : gratuite. */
     if (/\/civi-[a-z]+-1\.html$/.test(id || '')) return false;
     /* Fiches d'actualité (sujets du moment) : gratuites. */
     if (/^deuxieme_annee\/langues\/[^/]+\/sujets\//.test(id || '')) return false;
+    /* Fiches express : la première fiche de chaque pays est gratuite (liste de
+       outils/civi-express, fiche n° 1 de chaque pays). */
+    var m1 = /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/([^/]+)\.html$/.exec(id || '');
+    if (m1 && FICHES_CIVI_GRATUITES.indexOf(m1[1]) !== -1) return false;
     return /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/.+/.test(id || '') ||
            /^deuxieme_annee\/langues\/[^/]+\/(?!index\.html$)[^/]+\.html$/.test(id || '');
   }

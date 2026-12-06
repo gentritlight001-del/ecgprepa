@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = set()  # slugs des fiches déjà écrites (liens actifs)
+FAITES = {'l-independance-et-les-peres-fondateurs'}  # slugs des fiches déjà écrites
 
 
 def nbsp(t):
@@ -249,9 +249,10 @@ def page_index():
     # à la une
     une = ''
     if CFG.get('une_index'):
-        t18 = us['titres']['18']
-        une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t18)}.html"><div class="ph"><img src="{IMAGES["us"][18]}" alt="" style="object-position:50% 30%"></div><div class="vo"></div>'
-               f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t18)}</h2><p>Cinq idées, quatre chiffres, cinq dates et dix mots pour parler du rêve américain.</p><span class="btn">Lire la fiche →</span></div></a>')
+        n1 = CFG['une']['us']
+        t1 = us['titres'][str(n1)]
+        une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t1)}.html"><div class="ph"><img src="{IMAGES["us"][n1]}" alt="" style="object-position:{CADRAGE.get(("us", n1), "50% 40%")}"></div><div class="vo"></div>'
+               f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t1)}</h2><p>{CFG["une_texte"]}</p><span class="btn">Lire la fiche →</span></div></a>')
     spans = CFG['spans']
     tiles = ''
     allf = []
@@ -295,7 +296,8 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 18}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 1}, une_index=True,
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre la naissance des États-Unis.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
