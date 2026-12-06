@@ -24,7 +24,7 @@ CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 # Photos du site (chemin depuis le dossier `anglais/`), une par fiche quand le site en a une qui convient.
 IMAGES_EN = IMAGES = {
     'us': {1: 'etats-unis/images/histoire-declaration.webp', 2: 'etats-unis/images/esclavage-fort-sumter.webp', 3: 'etats-unis/images/segregation-fontaine.webp',
-           4: 'etats-unis/images/newdeal-social-security-act.webp', 5: 'etats-unis/images/histoire-apollo-11.webp',
+           4: 'etats-unis/images/newdeal-social-security-act.webp', 5: 'etats-unis/images/guerrefroide-mur-berlin.webp',
            6: ACT + '25-ans-11-septembre-2026.webp', 7: 'etats-unis/images/constitution-signature.webp',
            8: 'etats-unis/images/federalisme-little-rock.webp', 9: 'etats-unis/images/constitution-bureau-ovale.webp',
            10: 'etats-unis/images/constitution-capitole.webp', 11: 'etats-unis/images/constitution-cour-supreme.webp',
@@ -63,7 +63,7 @@ IMAGES_EN = IMAGES = {
            6: ACT + 'irlande-manifestation-data-centers-2026.webp'},
 }
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
-CADRAGE_EN = CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%'}
+CADRAGE_EN = CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
 
 # Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
 # L'intelligence artificielle et les questions de genre ont été retirées le 6 décembre 2026 (choix du propriétaire).
@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal'}  # slugs des fiches déjà écrites
+FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal', 'la-guerre-froide'}  # slugs des fiches déjà écrites
 
 
 def nbsp(t):
@@ -296,8 +296,8 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 4}, une_index=True,
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre comment Roosevelt a fait entrer l’État dans la vie des Américains.',
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 5}, une_index=True,
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre comment le duel avec l’URSS a fait des États-Unis une puissance mondiale en armes.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
