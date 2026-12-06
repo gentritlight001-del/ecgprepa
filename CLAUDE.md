@@ -1697,6 +1697,9 @@ propriétaire (règle « maquette d'abord », section 1).
     **Fiche 05 « La guerre froide » en ligne** (6 décembre 2026, Premium, module `fiches/guerrefroide.py`, images
     `etats-unis/images/guerrefroide-*.webp`, Reagan à la porte de Brandebourg en héros) : faite et mise en ligne directement ;
     « À la une » (`une={'us': 5}`).
+    **Fiche 06 « Le 11 septembre » en ligne** (6 décembre 2026, Premium, module `fiches/onzeseptembre.py`, images
+    `etats-unis/images/11s-*.webp`, pompiers de New York dans les décombres en héros) : l'événement et la riposte, sans rien reprendre
+    de la fiche d'actualité « 25 ans après le 11-Septembre » ; « À la une » (`une={'us': 6}`).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le

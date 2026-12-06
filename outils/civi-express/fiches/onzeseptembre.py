@@ -16,8 +16,9 @@ Faits vérifiés le 6 décembre 2026 (recherche web) :
 - Roll Call, décembre 2025 : la loi de défense signée le 18 décembre 2025 abroge les autorisations de guerre de 1991 et 2002 ;
   celle de 2001 reste en vigueur, sans date de fin.
 - Article du site : Mamdani publie 170 000 pages d'archives sur l'air de Ground Zero (8 septembre 2026).
-- Photos : World Trade Center en feu (11 septembre 2001, Bibliothèque du Congrès, photographe inconnu, domaine public) ;
-  façade ouest du Pentagone (11 septembre 2001, US Navy, domaine public) ; Bush à Ground Zero (14 septembre 2001,
+- Photos : pompiers dans les décombres du World Trade Center (11 septembre 2001, Bibliothèque du Congrès, photographe inconnu,
+  domaine public) ;
+  façade ouest du Pentagone (11 septembre 2001, US Navy, domaine public) ; Bush parmi les sauveteurs au World Trade Center (14 septembre 2001,
   Maison-Blanche, domaine public) ; statue de Saddam Hussein place Firdos (9 avril 2003, armée américaine, domaine public) ;
   note du 6 août 2001 (document de la Maison-Blanche, domaine public) ; Obama et son équipe dans la Situation Room (1er mai
   2011, Pete Souza, Maison-Blanche, domaine public).
@@ -42,16 +43,16 @@ FICHE = {
              'description': ('Fiche express sur le 11 septembre 2001 : les attentats, la riposte en Afghanistan, la guerre '
                              'd’Irak, la faillite du renseignement, la mort de Ben Laden et ce qui en reste. En anglais, avec '
                              'une version française.')},
-    'heros': {'img': 'heros', 'cadre': '50% 50%'},
+    'heros': {'img': 'heros', 'cadre': '56% 50%'},
     'idees': [
         {'img': 'pentagone', 'cadre': '50% 50%'},
         {'img': 'bush', 'cadre': '50% 40%'},
         {'img': 'saddam', 'cadre': '50% 40%'},
         {'img': 'note', 'cadre': '50% 0%'},
-        {'img': 'obama', 'cadre': '50% 50%'},
+        {'img': 'obama', 'cadre': '12% 50%'},
     ],
     'images': {
-        'heros': 'images/11s-wtc-en-feu.webp',
+        'heros': 'images/11s-pompiers-ground-zero.webp',
         'pentagone': 'images/11s-pentagone-facade.webp',
         'bush': 'images/11s-bush-ground-zero.webp',
         'saddam': 'images/11s-statue-saddam.webp',
@@ -82,7 +83,7 @@ FICHE = {
         {'org': 'CDC', 'fond': '#e0f2ef', 'coul': '#16705f',
          'liens': [('https://cdc.gov/media/releases/2026/twenty-five-years-after-9-11-lessons-from-the-world-trade-center-health-program.html',
                     'CDC : Lessons from the World Trade Center Health Program'),
-                   ('https://youtu.be/nC1HjrsNBLA', '▶ ABC News : 25 years after 9/11, responders’ health')]},
+                   ('https://youtu.be/nC1HjrsNBLA', '▶ ABC News : 25 years after 9/11, the health effects')]},
         {'org': 'AP', 'fond': '#e6edf9', 'coul': '#1f4e96',
          'liens': [('https://abcnews.com/US/wireStory/military-judge-sets-june-2028-trial-date-alleged-135991132',
                     'AP : Judge sets June 2028 trial for alleged 9/11 mastermind'),
@@ -105,8 +106,8 @@ TEXTE = {
         'citation': '« Soit vous êtes avec nous, soit vous êtes avec les <span style="white-space:nowrap">terroristes. »</span>',
         'citation_src': ('George W. Bush, discours devant le Congrès, Washington, 20 septembre 2001 (« Either you are with us, '
                          'or you are with the terrorists », traduit)'),
-        'heros_alt': 'Les tours jumelles du World Trade Center en feu, d’épaisses fumées noires au-dessus de Manhattan',
-        'heros_legende': 'New York, 11 septembre 2001 : les deux tours du World Trade Center brûlent, vues du nord de Manhattan.',
+        'heros_alt': 'Des pompiers casqués dans les décombres, devant un camion couvert de poussière, une colonne de fumée noire et des flammes au fond',
+        'heros_legende': 'New York, 11 septembre 2001 : des pompiers dans les décombres du World Trade Center, après l’effondrement des tours.',
         'heros_credit': 'Photo : photographe inconnu, Bibliothèque du Congrès, domaine public',
         'idees': [
             {'annee': '2001', 'repere': '11 sept. · Les attentats',
@@ -114,26 +115,26 @@ TEXTE = {
              'texte': ('Dix-neuf terroristes détournent quatre avions : deux visent les tours du <strong>World Trade Center</strong>, '
                        'un le <strong>Pentagone</strong>, le dernier s’écrase en Pennsylvanie. Les cibles sont les symboles de la '
                        'puissance <strong>économique et militaire</strong>. L’océan ne protège plus le pays.'),
-             'legende': ('Arlington (Virginie), 11 septembre 2001 : la façade ouest du Pentagone, noircie par l’incendie après le '
-                         'crash du vol 77.'),
-             'credit': 'Photo : US Navy, domaine public'},
+             'legende': ('Arlington (Virginie), 11 septembre 2001 : une partie de la façade ouest du Pentagone, aux fenêtres noircies '
+                         'par la fumée après le crash du vol 77.'),
+             'credit': 'Photo : Jim Watson / US Navy, domaine public'},
             {'annee': '2001', 'repere': '7 oct. · La guerre en Afghanistan',
              'titre': 'Le monde se range d’abord derrière l’Amérique, qui riposte en Afghanistan.',
              'texte': ('« Nous sommes tous Américains », titre <em>Le Monde</em>. Pour la première fois, l’<strong>OTAN</strong> '
                        'active sa clause de défense mutuelle. Le 7 octobre, les États-Unis attaquent l’Afghanistan des '
                        '<strong>talibans</strong>, qui abritent Ben Laden : la « guerre contre le terrorisme » '
                        '<strong>commence</strong>.'),
-             'legende': ('Ground Zero, 14 septembre 2001 : George W. Bush, un bras sur l’épaule d’un pompier, s’adresse aux '
-                         'sauveteurs dans les décombres.'),
+             'legende': ('New York, 14 septembre 2001 : George W. Bush, au milieu des pompiers et des sauveteurs, sur le site du '
+                         'World Trade Center.'),
              'credit': 'Photo : Maison-Blanche, domaine public'},
             {'annee': '2003', 'repere': '20 mars · L’invasion de l’Irak',
              'titre': 'Avec l’Irak, l’Amérique s’arroge le droit de frapper la première, et perd une partie de ses alliés.',
              'texte': ('Bush défend la <strong>guerre préventive</strong> : attaquer avant d’être menacé. Il accuse Saddam Hussein '
                        'de cacher des <strong>armes de destruction massive</strong>, qu’on ne trouvera jamais. La France et '
                        'l’Allemagne refusent de suivre : l’<strong>élan de solidarité</strong> de 2001 se brise.'),
-             'legende': ('Bagdad, 9 avril 2003 : un blindé américain aide à abattre la statue de Saddam Hussein, place Firdos, le '
+             'legende': ('Bagdad, 9 avril 2003 : la statue de Saddam Hussein, tirée par un câble, bascule sur la place Firdos, le '
                          'jour de la chute de la ville.'),
-             'credit': 'Photo : armée américaine, domaine public'},
+             'credit': 'Photo : département de la Défense, domaine public'},
             {'annee': '2004', 'repere': '22 juil. · Le rapport de la commission',
              'titre': 'Le 11 septembre est aussi une faillite du renseignement : l’alerte était donnée, personne n’a relié les signaux.',
              'texte': ('Le 6 août 2001, Bush reçoit une note : « <strong>Ben Laden déterminé à frapper aux États-Unis</strong> ». '
@@ -215,8 +216,8 @@ TEXTE = {
                   'Kabul to Baghdad.'),
         'citation': '“Either you are with us, or you are with the <span style="white-space:nowrap">terrorists.”</span>',
         'citation_src': 'George W. Bush, address to a joint session of Congress, Washington, 20 September 2001',
-        'heros_alt': 'The twin towers of the World Trade Center on fire, thick black smoke above Manhattan',
-        'heros_legende': 'New York, 11 September 2001: both towers of the World Trade Center burn, seen from midtown Manhattan.',
+        'heros_alt': 'Firefighters in helmets in the rubble, by a dust-covered fire truck, with black smoke and flames in the background',
+        'heros_legende': 'New York, 11 September 2001: firefighters in the rubble of the World Trade Center, after the towers collapsed.',
         'heros_credit': 'Photo: unknown photographer, Library of Congress, public domain',
         'idees': [
             {'annee': '2001', 'repere': '11 Sept · The attacks',
@@ -224,25 +225,25 @@ TEXTE = {
              'texte': ('Nineteen terrorists hijacked four planes: two hit the <strong>World Trade Center</strong> towers, one the '
                        '<strong>Pentagon</strong>, and the last crashed in Pennsylvania. The targets were symbols of '
                        '<strong>economic and military</strong> power. The ocean no longer protected the country.'),
-             'legende': ('Arlington, Virginia, 11 September 2001: the west face of the Pentagon, blackened by fire after Flight 77 '
-                         'crashed into it.'),
-             'credit': 'Photo: US Navy, public domain'},
+             'legende': ('Arlington, Virginia, 11 September 2001: part of the Pentagon’s west wall, its windows blackened by smoke '
+                         'after Flight 77 crashed into it.'),
+             'credit': 'Photo: Jim Watson / US Navy, public domain'},
             {'annee': '2001', 'repere': '7 Oct · The war in Afghanistan',
              'titre': 'At first, the world stood behind America, which struck back in Afghanistan.',
              'texte': ('“We are all Americans,” ran the headline of <em>Le Monde</em>. For the first time, <strong>NATO</strong> '
                        'triggered its mutual defense clause. On 7 October, the United States attacked the <strong>Taliban</strong>’s '
                        'Afghanistan, which sheltered bin Laden: the “war on terror” <strong>began</strong>.'),
-             'legende': ('Ground Zero, 14 September 2001: George W. Bush, an arm around a firefighter’s shoulder, speaks to rescue '
-                         'workers in the rubble.'),
+             'legende': ('New York, 14 September 2001: George W. Bush among firefighters and rescue workers at the World Trade '
+                         'Center site.'),
              'credit': 'Photo: White House, public domain'},
             {'annee': '2003', 'repere': '20 Mar · The invasion of Iraq',
              'titre': 'With Iraq, America claimed the right to strike first, and lost some of its allies.',
              'texte': ('Bush defended <strong>pre-emptive war</strong>: attacking before being threatened. He accused Saddam Hussein '
                        'of hiding <strong>weapons of mass destruction</strong>, which were never found. France and Germany refused '
                        'to follow: the <strong>wave of solidarity</strong> of 2001 broke.'),
-             'legende': ('Baghdad, 9 April 2003: an American armored vehicle helps pull down the statue of Saddam Hussein in Firdos '
-                         'Square, the day the city fell.'),
-             'credit': 'Photo: US military, public domain'},
+             'legende': ('Baghdad, 9 April 2003: pulled by a cable, the statue of Saddam Hussein topples in Firdos Square, the day '
+                         'the city fell.'),
+             'credit': 'Photo: US Department of Defense, public domain'},
             {'annee': '2004', 'repere': '22 July · The commission’s report',
              'titre': '9/11 was also an intelligence failure: the warning was there, but no one connected the dots.',
              'texte': ('On 6 August 2001, Bush received a briefing titled “<strong>Bin Ladin Determined To Strike in US</strong>”. '

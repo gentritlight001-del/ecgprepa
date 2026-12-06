@@ -25,7 +25,7 @@ CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 IMAGES_EN = IMAGES = {
     'us': {1: 'etats-unis/images/histoire-declaration.webp', 2: 'etats-unis/images/esclavage-fort-sumter.webp', 3: 'etats-unis/images/segregation-fontaine.webp',
            4: 'etats-unis/images/newdeal-social-security-act.webp', 5: 'etats-unis/images/guerrefroide-mur-berlin.webp',
-           6: 'etats-unis/images/11s-wtc-en-feu.webp', 7: 'etats-unis/images/constitution-signature.webp',
+           6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constitution-signature.webp',
            8: 'etats-unis/images/federalisme-little-rock.webp', 9: 'etats-unis/images/constitution-bureau-ovale.webp',
            10: 'etats-unis/images/constitution-capitole.webp', 11: 'etats-unis/images/constitution-cour-supreme.webp',
            12: 'etats-unis/images/elections-isoloirs.webp', 13: 'etats-unis/images/elections-trump-meeting.webp',
