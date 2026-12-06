@@ -1583,11 +1583,16 @@ propriétaire (règle « maquette d'abord », section 1).
   Pas de jauge de lecture, pas de « reprendre où tu en es », pas d'état Premium par élève sur la maquette (le vrai site les calculera).
   Pas de « Fiche 1 à 12 » : les rangées suivent les thèmes. Chaque fiche a **sa propre image** (les maquettes en tirent au hasard dans le stock
   de la toile : à remplacer par la vraie photo de chaque fiche) ; seule la fiche Pauvreté et inégalités (photo de Lange) est faite.
-- **Sujets du moment** (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
+- **Retouches du 6 décembre 2026** (validées par le propriétaire sur la toile https://claude.ai/artifact/DF2EicLfrwbyiJQYvoH79M, maquette exacte de
+  l'index) : **fond noir uni `#000`** sans halo de couleur, pour les trois langues (plus de halo bleu, rouge ni doré) ; cartes des rangées et des sujets
+  noires aussi (`#000`, liseré gris clair) ; le carrousel s'appelle **« Les grands sujets de l'année »** ; plus d'étiquette (« Anniversaire »,
+  « Élection »…) sur la photo des cartes de sujets ; « Voir la fiche » en bas à gauche de chaque carte, à la même hauteur. Tout est dans
+  `civilisation-express.css` et `outils/civi-express/pages.py` : ne pas remettre ce qui a été retiré.
+- **Sujets du moment**, devenus « Les grands sujets de l'année » (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
   **l'événement** (commémorations, mémoire, bilan, enjeux), **jamais le fond historique** qui a déjà sa fiche de pays (la fiche « 25 ans du
-  11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Huit sujets : 25 ans après le 11 septembre, les 250 ans de l'indépendance
-  américaine, les midterms 2026, la guerre en Iran, l'Amérique inabordable, les JO et la Coupe du monde, l'intelligence artificielle, les
-  questions de genre (les trois derniers sont transversaux : index seulement). **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de
+  11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Six sujets : 25 ans après le 11 septembre, les 250 ans de l'indépendance
+  américaine, les midterms 2026, la guerre en Iran, l'Amérique inabordable, les JO et la Coupe du monde (transversal : index seulement ;
+  l'intelligence artificielle et les questions de genre ont été retirées le 6 décembre 2026 à la demande du propriétaire). **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de
   son thème, au début (États-Unis : 11 septembre et 250 ans dans Histoire, midterms dans Institutions, Amérique inabordable dans Société, guerre
   en Iran dans Le monde). **Toutes les fiches d'actualité sont gratuites** (décision du 5 décembre 2026, qui remplace « le plus récent gratuit, le
   reste Premium »). Descriptions et dates des maquettes = intentions, **faits non vérifiés** (aucun résultat de scrutin affirmé) : à

@@ -65,7 +65,8 @@ IMAGES_EN = IMAGES = {
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
 CADRAGE_EN = CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%'}
 
-# Sujets du moment : fiches d'actualité (gratuites). Les 3 derniers sont transversaux : index seulement.
+# Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
+# L'intelligence artificielle et les questions de genre ont été retirées le 6 décembre 2026 (choix du propriétaire).
 SUJETS_EN = SUJETS = [
     ('25-ans-apres-le-11-septembre', 'ANNIVERSAIRE', '25 ans après le 11 septembre', 'Mémoire et bilan de vingt-cinq ans de guerre contre la terreur.', ACT + '25-ans-11-septembre-2026.webp', '#e0525f'),
     ('les-250-ans-de-l-independance', 'ANNIVERSAIRE', 'Les 250 ans de l’indépendance', 'Les célébrations de 2026 et ce que l’on fête vraiment.', 'etats-unis/images/constitution-independence-hall.webp', '#6c9be0'),
@@ -73,8 +74,6 @@ SUJETS_EN = SUJETS = [
     ('la-guerre-en-iran', 'CONFLIT', 'La guerre en Iran', 'Le Congrès peut-il arrêter une guerre lancée par le président ?', ACT + 'us-senat-pouvoirs-de-guerre-iran-2026.webp', '#e68a4a'),
     ('l-amerique-inabordable', 'ENJEU', 'L’Amérique inabordable', 'Logement, santé, études : pourquoi la vie est devenue chère.', ACT + 'fed-hausse-taux-iran-2026.webp', '#3fc0b8'),
     ('la-coupe-du-monde', 'ÉVÉNEMENT', 'La Coupe du monde 2026', 'Billets, villes hôtes, politique : ce que le tournoi dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
-    ('l-intelligence-artificielle', 'ENJEU', 'L’intelligence artificielle', 'Régulation, emploi, rivalité entre les grandes puissances.', ACT + 'trump-ai-summit-white-house-2026.webp', '#5fb0e8'),
-    ('les-questions-de-genre', 'DÉBAT', 'Les questions de genre', 'Droits, débats et fractures dans les pays anglophones.', None, '#d77bb0'),
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
@@ -246,7 +245,7 @@ def page_index():
     for slg, tag, t, ds, img, ac in SUJETS:
         im = f'<img src="{img}" alt="" loading="lazy">' if img else ''
         sj += (f'<a class="cx-sujet" href="{sujet_href(slg)}" style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
-               f'<span class="tag"><i></i>{tag}</span></div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
+               f'</div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
     # à la une
     une = ''
     if CFG.get('une_index'):
@@ -269,14 +268,14 @@ def page_index():
                   f'<div class="b"><span class="nb">{total}</span><h2>{c["nom"]}</h2></div><div class="m pc">POUR COMMENCER</div><div class="pvs{" deux" if k > 5 else ""}">{pv}</div>'
                   f'<span class="btn">Voir les {total} fiches →</span></a>')
     for s in SUJETS:
-        allf.append({'t': s[2], 'u': sujet_href(s[0]), 'p': 'Sujet du moment'})
+        allf.append({'t': s[2], 'u': sujet_href(s[0]), 'p': 'Grand sujet de l\u2019année'})
     corps = f'''<body class="cx cx-index">
 {barre(0, [('Civilisation', '')])}
 <main class="cx-in">
 <header class="cx-titre"><span class="m">{CFG['sur']}</span><h1>{CFG['titre']}</h1><p>Une fiche, un sujet, cinq minutes : les idées à retenir, les chiffres, les dates et le vocabulaire.</p></header>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher un sujet…" aria-label="Chercher un sujet" autocomplete="off"></div>
 <div id="cx-res" class="cx-res"></div>
-<section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les sujets du moment</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
+<section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les grands sujets de l’année</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
 {une}
 <section class="cx-pays"><span class="m or">LES FICHES PAR PAYS</span><div class="cx-bento">{tiles}</div></section>
 </main>
