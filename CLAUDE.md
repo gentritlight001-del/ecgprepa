@@ -1552,6 +1552,12 @@ propriétaire (règle « maquette d'abord », section 1).
   trois parties qui renvoie aux éléments de la fiche : **à reprendre plus tard**), tout ce qui est écrit en trop. Principes de ses
   retours : peu de texte, chiffres réels comparés en barres, cartes blanches propres, des images à la place des aplats de couleur, des
   choix proposés à chaque étape et un seul retouché à la fois.
+- **Consignes valables pour TOUTES les fiches express** (propriétaire, 6 décembre 2026 : « ça vaut pour chaque fiche ») : des **idées claires, efficaces, utiles,
+  réutilisables facilement dans une copie** (chaque idée = une thèse en titre, qu'on peut recopier comme argument, puis 2 ou 3 phrases courtes) ; **peu de chiffres, seulement
+  les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;
+  idées distinctes (jamais deux qui se recoupent) ; citation d'ouverture exacte, sourcée et datée, **sans guillemets en double ni coupure en deux lignes** ; une photo
+  différente par idée, légendée honnêtement ; 3 sources lues et testées, d'organismes différents, libellé du lien sur une ligne sans guillemets ; une couleur de surlignage
+  propre à chaque fiche ; version française validée sur la toile **avant** l'anglais, le site et la mise en ligne.
 - **À vérifier à la mise en ligne** (fiche 09) : citation de Roosevelt mot pour mot ; légende de la photo de Lange ; carte « Child poverty »
   (le Census donne 13,4 % en 2025 pour la mesure officielle) ; ligne de pauvreté d'environ 27 000 $ pour une famille de trois ; 114 % de KFF
   (même plan, après crédits d'impôt : +58 % en moyenne pour les primes payées).
