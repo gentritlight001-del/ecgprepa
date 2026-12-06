@@ -72,7 +72,7 @@ SUJETS_EN = SUJETS = [
     ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
     ('la-guerre-en-iran', 'CONFLIT', 'La guerre en Iran', 'Le Congrès peut-il arrêter une guerre lancée par le président ?', ACT + 'us-senat-pouvoirs-de-guerre-iran-2026.webp', '#e68a4a'),
     ('l-amerique-inabordable', 'ENJEU', 'L’Amérique inabordable', 'Logement, santé, études : pourquoi la vie est devenue chère.', ACT + 'fed-hausse-taux-iran-2026.webp', '#3fc0b8'),
-    ('les-jo-et-la-coupe-du-monde', 'ÉVÉNEMENT', 'Les JO et la Coupe du monde', 'Billets, sécurité, soft power : ce que le sport dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
+    ('la-coupe-du-monde', 'ÉVÉNEMENT', 'La Coupe du monde 2026', 'Billets, villes hôtes, politique : ce que le tournoi dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
     ('l-intelligence-artificielle', 'ENJEU', 'L’intelligence artificielle', 'Régulation, emploi, rivalité entre les grandes puissances.', ACT + 'trump-ai-summit-white-house-2026.webp', '#5fb0e8'),
     ('les-questions-de-genre', 'DÉBAT', 'Les questions de genre', 'Droits, débats et fractures dans les pays anglophones.', None, '#d77bb0'),
 ]
