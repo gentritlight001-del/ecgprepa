@@ -1554,7 +1554,7 @@ propriétaire (règle « maquette d'abord », section 1).
   choix proposés à chaque étape et un seul retouché à la fois.
 - **Consignes valables pour TOUTES les fiches express** (propriétaire, 6 décembre 2026 : « ça vaut pour chaque fiche ») : des **idées claires, efficaces, utiles,
   réutilisables facilement dans une copie** (chaque idée = une thèse en titre, qu'on peut recopier comme argument, puis 2 ou 3 phrases courtes) ; **peu de chiffres, seulement
-  les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;
+  les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; **jamais « selon Brookings », « d'après Gallup », « (NPR) » dans les idées, les chiffres ni les dates** (« ça ne sert à rien de retenir ça » : les sources ne sont citées que dans « Sources to cite ») ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;
   idées distinctes (jamais deux qui se recoupent) ; citation d'ouverture exacte, sourcée et datée, **sans guillemets en double ni coupure en deux lignes** ; une photo
   différente par idée, légendée honnêtement ; 3 sources lues et testées, d'organismes différents, libellé du lien sur une ligne sans guillemets ; une couleur de surlignage
   propre à chaque fiche ; version française validée sur la toile **avant** l'anglais, le site et la mise en ligne.
