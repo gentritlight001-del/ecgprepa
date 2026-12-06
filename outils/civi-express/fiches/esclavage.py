@@ -1,8 +1,6 @@
 """Fiche express États-Unis n° 02 : L'esclavage et la guerre de Sécession (décembre 2026).
 
-Version française seulement, à faire valider sur la toile « Civi anglophone · fiches des États-Unis »
-avant l'anglais et la page du site (TEXTE['en'] à écrire ensuite, images à enregistrer dans
-`deuxieme_annee/langues/anglais/etats-unis/images/esclavage-*.webp`).
+Version française validée sur la toile le 6 décembre 2026, version anglaise écrite ensuite ; en ligne le 6 décembre 2026.
 
 Faits vérifiés le 6 décembre 2026 (recherche web) :
 - Recensement de 1860 : 3 953 760 esclaves sur 31 443 321 habitants (12,6 %) ; 1790 : 694 280.
@@ -63,7 +61,7 @@ FICHE = {
     'article': {
         'url': 'https://ecg-prepa.fr/actualites/en/articles/trump-birthright-citizenship-2026.html',
         'img': 'article',
-        'alt': 'Donald Trump dans le Bureau ovale',
+        'alt': 'Une manifestante brandit une pancarte « Birthright Citizenship » devant la Cour suprême',
         'meta': 'États-Unis · août 2026',
         'titre': 'Citoyenneté par naissance : Trump signe de nouvelles mesures pour restreindre le birthright citizenship',
     },
@@ -191,6 +189,113 @@ TEXTE = {
             {'date': '25 oct. 2025',
              'texte': ('Abattue par des manifestants le jour de <strong>Juneteenth 2020</strong>, la statue du général confédéré '
                        '<strong>Albert Pike</strong> est réinstallée à Washington.')},
+        ],
+    },
+    'en': {
+        'ligne': 'United States · Fiche 02 · 5-minute read',
+        'maj': '6 December 2026',
+        'titre_h1': 'Slavery and<br>the Civil War',
+        'intro': ('From <strong>1619</strong>, when the first Africans were landed in Virginia, to <strong>1865</strong>, slavery shaped '
+                  'the United States: it made the South rich and split the country in two, until the <strong>Civil War</strong>, '
+                  'the deadliest in its history. The North’s victory abolished slavery without settling the <strong>race question</strong>, '
+                  'and the memory of that war still divides Americans.'),
+        'citation': '“A house divided against itself cannot <span style="white-space:nowrap">stand.”</span>',
+        'citation_src': 'Abraham Lincoln, speech in Springfield, Illinois, 16 June 1858',
+        'heros_alt': 'Photographic portrait of Abraham Lincoln in 1863',
+        'heros_legende': '8 November 1863: Abraham Lincoln photographed by Alexander Gardner in Washington, eleven days before the Gettysburg Address.',
+        'heros_credit': 'Photo: Alexander Gardner, Library of Congress, public domain',
+        'idees': [
+            {'annee': '1793', 'repere': 'The cotton gin',
+             'titre': 'Slavery was no relic of the past: it made the country rich.',
+             'texte': ('With the gin invented in 1793, <strong>cotton</strong> grown by enslaved people spread across the South and became the '
+                       'United States’ <strong>leading export</strong>. It also enriched Northern banks and English mills: slavery was a modern '
+                       '<strong>economic system</strong>, at the heart of American growth.'),
+             'legende': ('Edisto Island, South Carolina, May 1862: on the Hopkinson plantation, now under the control of the Union army, '
+                         'formerly enslaved people plant sweet potatoes.'),
+             'credit': 'Photo: Henry P. Moore, Library of Congress, public domain'},
+            {'annee': '1857', 'repere': '6 March · Dred Scott ruling',
+             'titre': 'The country was torn apart by the spread of slavery to the West.',
+             'texte': ('Each new territory raised the same question: would it be <strong>free or slave</strong>? Compromises only put off the '
+                       'crisis. In 1857, the Supreme Court ruled that a Black man could not be a <strong>citizen</strong> and that Congress '
+                       'could not ban slavery in the territories: the North saw it as a <strong>threat to its own freedom</strong>.'),
+             'legende': ('1856: Reynolds’s political map contrasts the free states (in red), the slave states (in grey) and the Western '
+                         'territories now open to slavery (in green).'),
+             'credit': 'Map: William C. Reynolds and J. C. Jones, Library of Congress, public domain'},
+            {'annee': '1861', 'repere': '12 April · Fort Sumter',
+             'titre': 'The South seceded to defend slavery, not “states’ rights”.',
+             'texte': ('After the election of Lincoln, who opposed the spread of slavery, <strong>eleven states</strong> of the South left the '
+                       'Union and formed the <strong>Confederacy</strong>. Its vice-president called slavery its “<strong>cornerstone</strong>”. '
+                       'The “Lost Cause”, which speaks of a war for states’ freedom, is a post-war <strong>rewriting</strong>.'),
+             'legende': ('12 April 1861: Confederate guns bombard Fort Sumter, in Charleston harbour, the first battle of the war '
+                         '(lithograph by Currier & Ives, 1861).'),
+             'credit': 'Public domain'},
+            {'annee': '1863', 'repere': '1 Jan · Emancipation',
+             'titre': 'The war to save the Union became a war for freedom.',
+             'texte': ('At first Lincoln wanted to <strong>save the Union</strong>, not to abolish slavery. But on 1 January 1863, his '
+                       '<strong>Emancipation Proclamation</strong> freed the slaves in the rebel states and opened the army to '
+                       '<strong>Black soldiers</strong>. Two years later, the <strong>Thirteenth Amendment</strong> abolished slavery across the country.'),
+             'legende': 'Fort Lincoln, Washington, between 1863 and 1866: Company E of the 4th U.S. Colored Infantry, Union army.',
+             'credit': 'Photo: William Morris Smith, Library of Congress, public domain'},
+            {'annee': '2023', 'repere': '20 Dec · Arlington',
+             'titre': 'More than 160 years on, the memory of the war still divides.',
+             'texte': ('After the Charleston church massacre in 2015 and the killing of George Floyd in 2020, many <strong>Confederate monuments</strong> '
+                       'were taken down. Trump’s second term reversed the trend: military bases got back their <strong>old names</strong>, '
+                       'statues returned. Remembering means choosing between <strong>reconciliation</strong> and '
+                       '<strong>the truth about slavery</strong>.'),
+             'legende': ('20 December 2023: at Arlington National Cemetery, workers take down the Confederate Memorial, which the army '
+                         'plans to reinstall in 2027.'),
+             'credit': 'Photo: Elizabeth Fraser, Arlington National Cemetery, public domain'},
+        ],
+        'chiffres': [
+            {'etiquette': 'Enslaved people counted in the U.S. in 1860', 'grand': '3,953,760', 'taille': 44,
+             'barres': [('1790', '0.7m', 694280, 'e'), ('1860', '3.95m', 3953760, 'r')],
+             'texte': ('Despite the ban on the <strong>slave trade</strong> in 1808, their number was <strong>multiplied by almost six</strong> '
+                       'in seventy years: one inhabitant in eight was enslaved in 1860.')},
+            {'etiquette': 'Cotton’s share of exports, 1860', 'grand': '61%',
+             'barres': [('Cotton', '61%', 61, 'r'), ('Everything else', '39%', 39, 'e')],
+             'texte': ('Hence Southerners’ certainty that the world could not <strong>do without their cotton</strong>: the doctrine of '
+                       '“<strong>King Cotton</strong>”.')},
+            {'etiquette': 'Deaths in the Civil War', 'grand': '750,000',
+             'barres': [('Traditional estimate', '620,000', 620000, 'e'), ('2011 estimate', '750,000', 750000, 'r'),
+                        ('Second World War', '405,000', 405000, 'c')],
+             'texte': ('The <strong>deadliest war</strong> in American history: more deaths than in 1941-1945, in a country '
+                       '<strong>four times less populous</strong>.')},
+            {'etiquette': 'Black soldiers in the Union army', 'grand': '179,000',
+             'barres': [('Black soldiers', '10%', 10, 'r'), ('Other soldiers', '90%', 90, 'e')],
+             'texte': ('Often formerly enslaved, they fought for the <strong>freedom of their people</strong> and for their place as '
+                       '<strong>citizens</strong>. Nearly 40,000 died in battle or of disease.')},
+        ],
+        'dates_s': 'the most recent first: from a divided country to abolition',
+        'sens': {'v': '▲ Towards freedom', 'r': '▼ The country divides'},
+        'dates': [
+            {'date': '6 Dec 1865', 'sens': 'v', 'titre': 'The Thirteenth Amendment abolishes slavery',
+             'texte': ('Ratified by three quarters of the states, it <strong>bans slavery</strong> throughout the country. Four million people '
+                       'are free, but <strong>without land</strong> or guaranteed rights.')},
+            {'date': '9 Apr 1865', 'sens': 'v', 'titre': 'Lee surrenders at Appomattox',
+             'texte': ('In Virginia, the Southern general Lee surrenders to General Grant: the <strong>Confederacy collapses</strong>. Five days '
+                       'later, Lincoln is <strong>assassinated</strong> in Washington.')},
+            {'date': '19 Nov 1863', 'sens': 'v', 'titre': 'The Gettysburg Address',
+             'texte': ('On a battlefield, Lincoln promises in a few minutes “a <strong>new birth of freedom</strong>”: the war becomes the fight '
+                       'for the ideal of <strong>equality</strong> of 1776.')},
+            {'date': '20 Dec 1860', 'sens': 'r', 'titre': 'South Carolina secedes',
+             'texte': ('Six weeks after Lincoln’s election, it becomes the <strong>first state</strong> to leave the Union. Ten others follow '
+                       'and form the <strong>Confederacy</strong>.')},
+            {'date': '6 Mar 1820', 'sens': 'r', 'titre': 'The Missouri Compromise',
+             'texte': ('Missouri joins the Union as a slave state, Maine as a free state, and slavery is banned <strong>north of a line</strong>: '
+                       'the country is <strong>cut in two</strong>.')},
+        ],
+        'article_resume': ('The <strong>Fourteenth Amendment</strong>, passed after the war to make formerly enslaved people '
+                           '<strong>citizens</strong>, still protects birthright citizenship: the Supreme Court said so on <strong>30 June 2026</strong>.'),
+        'sources': [
+            {'date': '4 Dec 2026',
+             'texte': ('The Commission of Fine Arts backs the <strong>return of the Confederate Memorial</strong> to Arlington National Cemetery, '
+                       'removed in 2023: the army wants to reinstall it in <strong>2027</strong>.')},
+            {'date': '18 June 2026',
+             'texte': ('A federal appeals court allows the government to <strong>replace the panels</strong> on <strong>George Washington’s nine '
+                       'enslaved people</strong> in Philadelphia, removed in January by the National Park Service.')},
+            {'date': '25 Oct 2025',
+             'texte': ('Pulled down by protesters on <strong>Juneteenth 2020</strong>, the statue of Confederate general <strong>Albert Pike</strong> '
+                       'is reinstalled in Washington.')},
         ],
     },
 }
