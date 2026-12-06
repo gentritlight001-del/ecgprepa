@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Étude de cas : Bab el-Mandeb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : une page de manuel de géographie, sérieuse mais vivante
+   IDEA la double page d'étude de cas du manuel, devenue une carte qu'on construit soi-même
+   PICTURE le schéma cartographique de Gentrit, redessiné couche par couche, qui se remplit au clic sur la légende
+   COLOUR papier blanc, bleu nuit #14315c, bleu #1f5fa8, orange #c25e12, violet #4b3fa0, rouge #c62839
+   TYPE Archivo (titres, légendes) + Source Serif 4 (texte)
+   LAYOUT ordinateur : carte 1,6 / légende 1 côte à côte ; téléphone : carte collée en haut, légende dessous */
+:root{color-scheme:light;--bg:#fff;--papier:#f7f4ee;--ink:#2a2722;--nuit:#14315c;--bleu:#1f5fa8;--orange:#c25e12;--violet:#4b3fa0;--rouge:#c62839;--ligne:#e2dbcd;--gris:#6b6558;--terre:#ece6d6;--mer:#d6e7ef}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+/* héros */
+.hero{background:#0f1d33}
+.hero+.titre{padding-top:40px}
+.photo{position:relative;max-width:1240px;margin:0 auto}
+.ch-hero-media{position:relative;aspect-ratio:1240/440}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.lab{position:absolute;font:800 clamp(10px,1.4vw,17px)/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+.nord{position:absolute;top:4%;left:4%;display:flex;align-items:center;gap:6px;background:#fff;padding:5px 9px;border-radius:4px;font:800 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--nuit)}
+.doc1{position:absolute;right:0;bottom:0;width:min(480px,42%);background:#fbf8f2;padding:14px 20px 12px}
+.doc1 .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:6px}
+.doc1 p{font:500 13px/1.45 Archivo,sans-serif;color:var(--ink)}
+.doc1 .src{margin-top:5px}
+.tag{font:800 11px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:5px 8px;border-radius:4px;white-space:nowrap;flex:none}
+.titre{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding-block:36px 40px;align-items:start}
+.kick{display:flex;align-items:center;border-bottom:2px solid #e07b2c;padding-bottom:10px;margin-bottom:16px}
+.kick .n{font:900 40px/1 Archivo,sans-serif;color:#e07b2c;padding-right:14px;margin-right:14px;border-right:1px solid var(--ligne)}
+.kick .k1{display:block;font:900 14px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.kick .k2{display:block;font:700 12px/1.25 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu)}
+h1{margin:0 0 18px;font:900 clamp(30px,4.2vw,48px)/1.04 Archivo,sans-serif;letter-spacing:-.025em;color:var(--nuit)}
+.pb-l{font:800 12px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:7px}
+.pb{font:600 19px/1.45 'Source Serif 4',Georgia,serif}
+.id{margin:0}
+.id div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--ligne)}
+.id div:first-child{border-top:3px solid var(--nuit)}
+.id div:last-child{border-bottom:1px solid var(--ligne)}
+.id dt{font:800 11px/1.6 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bleu)}
+.id dd{margin:0;font:500 15px/1.4 Archivo,sans-serif}
+.id dd b{font-weight:900;color:var(--nuit);font-size:17px}
+/* la carte */
+.atelier{background:var(--papier);border-block:1px solid var(--ligne);padding-block:40px 44px;margin-top:44px}
+.at-tete{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:18px}
+.at-tete h2{margin:0 0 4px;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.at-tete p{color:var(--gris);font-size:15px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.compte{font:800 15px/1 Archivo,sans-serif;color:var(--nuit);margin-right:6px;font-variant-numeric:tabular-nums}
+.btn{font:700 14px/1 Archivo,sans-serif;border:1.5px solid var(--nuit);background:#fff;color:var(--nuit);border-radius:999px;padding:11px 16px;cursor:pointer}
+.btn:hover{background:var(--nuit);color:#fff}
+.btn:focus-visible,.it:focus-visible{outline:3px solid #e07b2c;outline-offset:2px}
+.at{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-areas:"carte leg" "info leg" "ctrl leg";grid-template-rows:auto auto 1fr;gap:14px 26px;align-items:start}
+.at .ctrl{grid-area:ctrl}
+.cadre{grid-area:carte}
+.leg{grid-area:leg}
+.at .info{grid-area:info;margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--bleu);border-radius:10px;padding:14px 18px;min-height:98px}
+.at .info .sym{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--papier)}
+.at .info b{font-size:14px;margin-bottom:4px}
+.at .info span{display:block;font-size:16px}
+.cadre{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:14px 14px 12px;}
+.cadre .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:10px}
+.dl span{font:700 15px/1.3 Archivo,sans-serif;color:#1c1a17}
+.dl .tag,.doc1 .tag{font:800 11px/1 Archivo,sans-serif;color:#fff}
+.carte{display:block;width:100%;height:auto;border:1px solid #5f5a4e;border-radius:2px;background:var(--terre)}
+.carte .ly{opacity:0;transition:opacity .45s ease,transform .45s ease;transform-box:fill-box;transform-origin:center;transform:scale(.96)}
+.carte .ly.on{opacity:1;transform:none}
+.carte .ly.flash{animation:flash 1.1s ease 2}
+@keyframes flash{50%{opacity:.25}}
+.carte text{font-family:Archivo,sans-serif}
+.carte .pays{font-size:19px;font-weight:700;letter-spacing:.18em;fill:#4a453c}
+.carte .mer{font-size:22px;font-style:italic;fill:#2b6aa8}
+.carte .eti{font-size:17.5px;font-weight:600;fill:#2a2722}
+.carte .eti.b{font-weight:800}
+.src{font:500 12px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:8px}
+.info{margin-top:12px;border-left:4px solid var(--bleu);background:#f3f6fb;border-radius:0 8px 8px 0;padding:11px 14px;min-height:66px}
+.info b{display:block;font:800 13px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:3px}
+.info span{font:400 15px/1.45 'Source Serif 4',Georgia,serif}
+.leg h3{margin:14px 0 7px;font:800 14px/1.3 Archivo,sans-serif}
+.leg h3:first-child{margin-top:0}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ligne);border-radius:9px;padding:6px 10px;margin-bottom:5px;cursor:pointer;font:500 13.5px/1.3 Archivo,sans-serif;color:var(--ink);transition:border-color .2s,background .2s}
+.it:hover{border-color:#b9b0a0}
+.it svg{display:block}
+.it .ok{width:22px;height:22px;border-radius:50%;border:1.5px solid #c9c1b2;display:grid;place-items:center;color:transparent;font-size:13px;font-weight:900}
+.it.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.it.on .ok{background:var(--c);border-color:var(--c);color:#fff}
+/* parties */
+.partie{padding-block:44px 8px}
+.p-tete{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.p-tete i{font:900 17px/1 Archivo,sans-serif;font-style:normal;color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.p-tete h2{margin:0;font:800 clamp(21px,2.6vw,27px)/1.2 Archivo,sans-serif;letter-spacing:-.01em;flex:1}
+.voir{font:700 13px/1 Archivo,sans-serif;background:none;border:1.5px solid currentColor;border-radius:999px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.voir:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.cols.large{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.txt p{font:400 17.5px/1.65 'Source Serif 4',Georgia,serif;margin-bottom:14px}
+.txt strong,.txt b{color:var(--nuit)}
+a.lien{color:var(--bleu);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.lien:hover{color:var(--nuit)}
+figure{margin:0}
+.boite{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:18px 20px}
+.boite.pleine{display:flex;flex-direction:column}
+.boite.pleine .barres{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:8px}
+.boite.pleine .barre{grid-template-columns:minmax(0,1fr);gap:7px;margin:0}
+.boite.pleine .barre i{height:30px}
+.boite .dl,.fig .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:12px}
+.lg{font:500 14px/1.5 Archivo,sans-serif;color:var(--ink);margin-top:9px}
+.lg .cr{display:block;font:500 11px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:4px}
+.barre{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font:700 14px/1.25 Archivo,sans-serif}
+.barre div{display:flex;align-items:center;gap:8px}
+.barre i{display:block;height:24px;border-radius:3px}
+.barre b{font:800 15px/1 Archivo,sans-serif;white-space:nowrap}
+.fig{display:flex;flex-direction:column}
+.fig img{display:block;width:100%;flex:1 1 0;min-height:220px;object-fit:cover;border-radius:10px}
+.enj{display:flex;flex-direction:column;gap:12px}
+.enj div{flex:1;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:15px 18px}
+.enj h3{margin:0 0 6px;font:800 12.5px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.enj p{font:400 16.5px/1.58 'Source Serif 4',Georgia,serif}
+.enj b{color:var(--nuit)}
+.droite{display:flex;flex-direction:column;gap:22px}
+.droite .fig{flex:1}
+.suez{display:flex;align-items:flex-end;gap:24px;height:120px;border-bottom:2px solid var(--ink);padding:0 6px}
+.suez div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.suez div i{display:block;width:100%;border-radius:3px 3px 0 0}
+.suez span{font:900 19px/1 Archivo,sans-serif}
+.suez p{flex:1.4;align-self:center;font:600 14px/1.4 Archivo,sans-serif}
+.ans{display:flex;gap:24px;padding:7px 6px 0;font:700 13px/1 Archivo,sans-serif;color:#4a453c}
+.ans span{flex:1;text-align:center}.ans em{flex:1.4}
+/* frise */
+.frise-b{padding-block:44px 10px}
+.frise-w{overflow-x:auto;padding-bottom:6px}
+.frise{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));border-top:3px solid var(--nuit)}
+.frise li{position:relative;padding:18px 16px 0 0;font:500 15px/1.45 Archivo,sans-serif}
+.frise li:before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--nuit);border:3px solid #fff}
+.frise li b{display:block;font:800 15.5px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:6px;white-space:nowrap}
+.frise li.cur b{color:var(--rouge)}.frise li.cur:before{background:var(--rouge)}
+/* dans une copie : simple, trois colonnes */
+.copie{background:var(--papier);border-top:1px solid var(--ligne);padding-block:40px 30px;margin-top:44px}
+.cp-tete{margin-bottom:20px}
+.cp-tete h2{margin:0;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.cp-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.3fr);gap:36px;border-top:3px solid var(--nuit);padding-top:20px}
+.cp-l{margin:0 0 10px;font:800 12px/1.3 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.cp-g p,.cp-g li{font:400 16.5px/1.55 'Source Serif 4',Georgia,serif;color:var(--ink)}
+.cp-g .idee{font-weight:600;color:var(--nuit)}
+.cp-g>div{display:flex;flex-direction:column}
+.sujets{margin:0;padding:0;list-style:none;counter-reset:s;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.sujets li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--ligne)}
+.sujets li:first-child{padding-top:0}
+.sujets li:last-child{border-bottom:0;padding-bottom:0}
+.sujets li:before{content:counter(s);font:900 15px/1.6 Archivo,sans-serif;color:var(--orange)}
+.plus{padding-top:34px}
+.plus h2{margin:0 0 14px;font:800 20px/1.2 Archivo,sans-serif;color:var(--nuit)}
+.plus-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--ligne);border-radius:10px;overflow:hidden;background:#fff;transition:border-color .2s}
+.pc:hover{border-color:var(--bleu)}
+.pc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pt{display:flex;flex-direction:column}
+.pc .k{font:800 11px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding:12px 14px 4px}
+.pc b{font:700 15.5px/1.35 Archivo,sans-serif;color:var(--nuit);padding:0 14px 14px}
+.fin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px 50px}
+.fin a{font:700 14px/1 Archivo,sans-serif;color:var(--nuit);text-decoration:none;border:1.5px solid var(--nuit);border-radius:999px;padding:12px 18px}
+.fin a:hover{background:var(--nuit);color:#fff}
+@media(max-width:900px){
+ .titre{grid-template-columns:minmax(0,1fr);gap:26px}
+ .at{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "carte" "leg" "info";gap:14px}
+ .cadre{padding:8px}
+ .it{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:6px 9px;margin-bottom:5px;font-size:13px}
+ .leg h3{margin:10px 0 6px;font-size:13px}
+ .it svg{width:34px;height:19px}
+ .it .ok{display:none}
+ .cadre .dl,.cadre .src{display:none}
+ .at .info{min-height:0;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:11px 13px}
+ .at .info .sym{width:40px;height:40px}
+ .at .info span{font-size:15px}
+ .carte .pays{font-size:25px}.carte .mer{font-size:27px}.carte .eti{font-size:24px}
+ .cols,.cols.large{grid-template-columns:minmax(0,1fr);gap:24px}
+ .cp-g{grid-template-columns:minmax(0,1fr);gap:26px}
+ .plus-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:600px){
+ .doc1{position:static;width:auto;padding:12px 16px}
+ .lab.perim{display:none}
+ .nord{font-size:9px;padding:4px 6px}
+ .txt p{font-size:17px}
+ .at-tete{align-items:start}
+ .plus-g{grid-template-columns:minmax(0,1fr)}
+ .pc{flex-direction:row;align-items:stretch}
+ .pc img{width:118px;aspect-ratio:auto;flex:none}
+ .pc .k{padding:10px 12px 3px}.pc b{padding:0 12px 10px;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){.carte .ly{transition:none}.carte .ly.flash{animation:none}}
+</style>
+<link rel="stylesheet" href="../../../barre-section.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Étude de cas : Bab el-Mandeb">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/cours/deuxieme_annee-hgg-etudes-de-cas-bab-el-mandeb.jpg?v=202612061618">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Étude de cas : Bab el-Mandeb">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/cours/deuxieme_annee-hgg-etudes-de-cas-bab-el-mandeb.jpg?v=202612061618">
+<meta name="description" content="Comment un détroit de 30 km, bordé d&#x27;États en guerre ou fragiles, est-il devenu l&#x27;un des points les plus disputés du commerce mondial ?">
+<link rel="canonical" href="https://ecg-prepa.fr/deuxieme_annee/hgg/etudes-de-cas/bab-el-mandeb.html">
+</head>
+<body>
+
+<nav class="sn sn-cours sn-hgg">
+  <div class="nav-left"><div class="nav-logo sn-logo"><a href="../../../index.html">ECG Prépa</a></div></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../../index.html"><span>Accueil</span></a>
+    <span class="sep">/</span>
+    <a href="../index.html"><span>HGG</span></a>
+    <span class="sep">/</span>
+    <a href="../chapitre-4-hgg.html"><span>Chapitre 4</span></a>
+    <span class="sep">/</span>
+    <span class="current">Bab el-Mandeb</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<header class="hero">
+  <figure class="photo"><div class="ch-hero-media">
+    <img src="images/bab-el-mandeb-iss.webp" alt="Photographie prise depuis la Station spatiale internationale : un bras de mer bleu entre deux côtes désertiques, avec une petite île au milieu du passage">
+    <div class="nord"><svg width="22" height="10" viewBox="0 0 26 12"><path d="M25 6H3M8 1 2 6l6 5" fill="none" stroke="#14315c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nord</div>
+    <span class="lab" style="left:32.3%;top:10.9%">Yémen</span>
+    <span class="lab perim" style="left:54.1%;top:50.7%;letter-spacing:.06em;text-transform:none">← Île de Perim</span>
+    <span class="lab" style="left:20.2%;top:67%;color:#dbe8f7;font-size:clamp(9px,1.15vw,14px)">Détroit de Bab el-Mandeb</span>
+    <span class="lab" style="left:26.6%;top:88%">Djibouti</span></div>
+    <figcaption class="doc1"><div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 1</span><span>Le détroit vu de l'espace</span></div><p>Vue oblique prise depuis la Station spatiale internationale (octobre 2010), le nord à gauche. En haut, la pointe sud-ouest du Yémen et l'île de Perim, qui coupe le passage en deux chenaux&nbsp;; en bas, la côte de Djibouti.</p><div class="src">Photo&nbsp;: NASA, domaine public.</div></figcaption>
+  </figure>
+</header>
+
+<section class="in titre">
+  <div>
+    <div class="kick"><span class="n">01</span><span><span class="k1">Étude de cas</span><span class="k2">Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</span></span></div>
+    <h1>Bab el-Mandeb, la «&nbsp;porte des lamentations&nbsp;» de la mondialisation</h1>
+    <div class="pb-l">Problématique</div>
+    <p class="pb">Comment un détroit de 30&nbsp;km, bordé d'États en guerre ou fragiles, est-il devenu l'un des points les plus disputés du commerce mondial&nbsp;?</p>
+  </div>
+  <dl class="id">
+    <div><dt>Relie</dt><dd>la mer Rouge au golfe d'Aden, donc l'Europe à l'Asie par Suez</dd></div>
+    <div><dt>Largeur</dt><dd><b>≈&nbsp;30&nbsp;km</b>, en deux chenaux de part et d'autre de Perim</dd></div>
+    <div><dt>Riverains</dt><dd>Yémen, Djibouti, Érythrée</dd></div>
+    <div><dt>Trafic</dt><dd><b>12&nbsp;%</b> du commerce mondial et <b>30&nbsp;%</b> des conteneurs avant 2023</dd></div>
+    <div><dt>En 2026</dt><dd><b style="color:var(--rouge)">−&nbsp;47&nbsp;%</b> de passages en septembre par rapport à l'avant-crise, puis une reprise&nbsp;: <b>1&nbsp;380</b> en novembre</dd></div>
+  </dl>
+</section>
+
+
+<section class="in partie" id="p1">
+  <div class="p-tete" style="color:var(--bleu)"><i style="background:var(--bleu)">1</i><h2>Un verrou du commerce mondial…</h2><button class="voir" type="button" data-g="1">Voir sur la carte ↓</button></div>
+  <div class="cols large">
+    <div class="txt">
+      <p>Bab el-Mandeb relie la <strong>mer Rouge</strong> au <strong>golfe d'Aden</strong>, donc à l'océan Indien. La mer Rouge est un couloir étroit, long de 2&nbsp;000&nbsp;km et large de 300&nbsp;km au plus. Avec le <strong>canal de Suez</strong>, qui la ferme au nord, il forme la route la plus courte entre l'Europe et l'Asie&nbsp;: c'est la grande artère des porte-conteneurs qui relient Shanghai à Rotterdam. Son nom arabe, la «&nbsp;porte des lamentations&nbsp;», rappelle les dangers de ses courants et de ses récifs pour les marins d'autrefois.</p>
+      <p>Sur ses rives, trois ports vivent du passage&nbsp;: <strong>Djibouti</strong>, <strong>Aden</strong> et <strong>Hodeïda</strong>. Djibouti en a fait sa rente&nbsp;: l'Éthiopie, privée de mer depuis l'indépendance de l'Érythrée (1993), y fait passer l'essentiel de son commerce par le corridor ferroviaire Addis-Abeba–Djibouti.</p>
+    </div>
+    <figure class="boite pleine">
+      <div class="dl"><span class="tag" style="background:var(--bleu)">Doc. 2</span><span>Rotterdam–Shanghai&nbsp;: le prix du détour</span></div>
+      <div class="barres"><div class="barre"><span>Par Suez et Bab el-Mandeb</span><div><i style="width:75%;background:var(--bleu)"></i><b style="color:var(--nuit)">10&nbsp;670</b></div></div>
+      <div class="barre"><span>Par le cap de Bonne-Espérance</span><div><i style="flex:1;background:var(--rouge)"></i><b style="color:var(--rouge)">14&nbsp;190</b></div></div></div>
+      <p class="lg">Distances en milles nautiques. Le contournement de l'Afrique ajoute <b>3&nbsp;520 milles (+&nbsp;33&nbsp;%)</b>, soit 10 à 14 jours de mer, plus de carburant et plus d'assurance.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="in partie" id="p2">
+  <div class="p-tete" style="color:#a24f0d"><i style="background:#d0661c">2</i><h2>… cerné par les guerres et les tensions</h2><button class="voir" type="button" data-g="2">Voir sur la carte ↓</button></div>
+  <div class="cols">
+    <div class="txt">
+      <p>Le détroit est bordé d'États fragiles. Au Yémen, la guerre civile oppose depuis 2014 les <strong>houthis</strong>, soutenus par l'<strong>Iran</strong>, au gouvernement reconnu, appuyé depuis 2015 par une coalition menée par l'<strong>Arabie saoudite</strong>. En face, l'Érythrée est fermée, le Somaliland n'est pas reconnu par l'ONU et le Tigré éthiopien est de nouveau en guerre.</p>
+      <p>À partir de <strong>novembre 2023</strong>, les houthis attaquent les navires liés à Israël en représailles à la guerre à Gaza. Le 19 novembre, ils détournent le <i>Galaxy Leader</i>, un coup d'éclat qui les rend populaires dans le monde arabe&nbsp;: un détroit de transit devient une ligne de front. En 2026, la guerre contre l'Iran et la fin de la trêve saoudo-houthie aggravent la crise&nbsp;: le <strong>10 septembre</strong>, la prise de Mokha donne aux houthis toute la rive yéménite du détroit. Ils disent ne plus viser que les navires saoudiens, sous blocus depuis le 20&nbsp;juillet, et frappent le royaume jusqu'à <a class="lien" href="../../../actualites/monde/articles/arabie-aeroport-riyad-attaque-houthie.html">l'aéroport de Riyad</a> (octobre 2026).</p>
+    </div>
+    <figure class="fig">
+      <div class="dl"><span class="tag" style="background:#d0661c">Doc. 3</span><span>La mer Rouge, nouvelle zone de guerre navale</span></div>
+      <img src="../../../premiere_annee/hgg/chapitre-8/images/mer-rouge-2024.webp" alt="Vue plongeante sur le pont avant d'un navire de guerre gris, couvert de dizaines de couvercles de silos de missiles, au-dessus de la mer" loading="lazy">
+      <figcaption class="lg">Février 2024&nbsp;: les silos de missiles d'un navire de guerre britannique déployé en mer Rouge pour protéger le trafic maritime des attaques des houthis.<span class="cr">Photo&nbsp;: LPhot Chris Sellars / Royal Navy, © Crown copyright 2024, licence OGL v3.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="in partie" id="p3">
+  <div class="p-tete" style="color:var(--violet)"><i style="background:var(--violet)">3</i><h2>… qui attire les puissances et ébranle l'économie mondiale</h2><button class="voir" type="button" data-g="3">Voir sur la carte ↓</button></div>
+  <div class="cols">
+    <div class="enj">
+      <div><h3 style="color:var(--bleu)">Un enjeu économique</h3><p>Les grands armateurs se déroutent par le Cap&nbsp;: le fret et les assurances renchérissent, et l'<b>Égypte</b> perd plus de la moitié des revenus du canal de Suez, sa troisième source de devises (doc.&nbsp;4). Le trafic du détroit, divisé par deux en 2024, ne remonte qu'à l'automne 2026 (1&nbsp;380 passages en novembre).</p></div>
+      <div><h3 style="color:#a24f0d">Un enjeu énergétique</h3><p>Depuis la fermeture d'<b>Ormuz</b> (mars 2026), Riyad exporte par l'oléoduc Est-Ouest et le port de Yanbu&nbsp;: 8,1&nbsp;millions de barils par jour passent le détroit au 2e trimestre 2026, contre 5,4 fin 2025 (EIA). Quand les houthis s'approchent du détroit, le baril de Brent dépasse 100&nbsp;dollars (10 septembre 2026).</p></div>
+      <div><h3 style="color:var(--violet)">Un enjeu de puissance</h3><p><b>Djibouti</b> loue son territoire aux États-Unis, à la France, au Japon, à l'Italie et à la Chine (première base chinoise à l'étranger, 2017). L'UE y escorte les navires (Atalanta, Aspides) et Israël reconnaît le Somaliland (décembre 2025). En face, l'Iran arme les houthis&nbsp;: le détroit est un front de son «&nbsp;axe de la résistance&nbsp;».</p></div>
+    </div>
+    <div class="droite">
+      <figure class="boite">
+        <div class="dl"><span class="tag" style="background:var(--bleu)">Doc. 4</span><span>Les revenus du canal de Suez s'effondrent</span></div>
+        <div class="suez">
+          <div><span style="color:var(--nuit)">10,25</span><i style="height:86px;background:var(--bleu)"></i></div>
+          <div><span style="color:var(--rouge)">3,99</span><i style="height:34px;background:var(--rouge)"></i></div>
+          <p>−&nbsp;61&nbsp;% en un an, en milliards de dollars.</p>
+        </div>
+        <div class="ans"><span>2023</span><span>2024</span><em></em></div>
+        <div class="src">Source&nbsp;: Autorité du canal de Suez.</div>
+      </figure>
+      <figure class="fig">
+        <div class="dl"><span class="tag" style="background:var(--bleu)">Doc. 5</span><span>Les armateurs contournent l'Afrique</span></div>
+        <img src="../../../premiere_annee/hgg/chapitre-13/images/porte-conteneurs.webp" alt="Deux immenses porte-conteneurs bleus de Maersk chargés de conteneurs colorés, à quai sous des portiques" loading="lazy">
+        <figcaption class="lg">Porte-conteneurs de Maersk à Rotterdam. Le numéro deux mondial du conteneur suspend ses passages par la mer Rouge dès décembre 2023.<span class="cr">Photo&nbsp;: Kees Torn, via Wikimedia Commons, licence CC BY-SA 2.0.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="carte">
+  <div class="in">
+    <div class="at-tete">
+      <div><h2>Le schéma cartographique</h2><p>Clique sur chaque élément de la légende pour le placer sur le schéma.</p></div>
+    </div>
+    <div class="at">
+      <figure class="cadre">
+        <div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 6</span><span>Bab el-Mandeb, un «&nbsp;choke point&nbsp;» mondial menacé par les conflits régionaux</span></div>
+        <svg class="carte" id="svg" viewBox="0 0 1000 808" role="img" aria-label="Schéma cartographique du détroit de Bab el-Mandeb, à compléter"></svg>
+        <div class="src">Schéma réalisé par Gentrit. Situation en novembre 2026.</div>
+      </figure>
+      <div class="leg" id="leg"></div>
+      <div class="info" id="info"></div>
+      <div class="ctrl"><span class="compte" id="compte">0 sur 13</span><button class="btn" id="tout" type="button">Tout afficher</button><button class="btn" id="zero" type="button">Recommencer</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="in frise-b">
+  <div class="dl" style="display:flex;gap:9px;align-items:baseline"><span class="tag" style="background:var(--rouge)">Doc. 7</span><span>La crise de la mer Rouge en six dates</span></div>
+  <div class="frise-w"><ol class="frise">
+    <li class="cur"><b>Nov. 2026</b>1&nbsp;380 passages&nbsp;: le trafic au plus haut depuis décembre 2023.</li>
+    <li><b>10 sept. 2026</b>Les houthis prennent Mokha et toute la rive yéménite du détroit.</li>
+    <li><b>13 juil. 2026</b>Fin de la trêve de 2022 entre Riyad et les houthis.</li>
+    <li><b>19 févr. 2024</b>L'Union européenne lance l'opération Aspides.</li>
+    <li><b>12 janv. 2024</b>Premières frappes américaines et britanniques au Yémen.</li>
+    <li><b>19 nov. 2023</b>Les houthis s'emparent du <i>Galaxy Leader</i>.</li>
+  </ol></div>
+</section>
+
+<section class="copie">
+ <div class="in">
+  <div class="cp-tete"><h2>Dans une copie</h2></div>
+  <div class="cp-g">
+   <div><h3 class="cp-l">Accroche</h3><p>Le 19 novembre 2023, un hélicoptère houthi se pose sur le pont du <i>Galaxy Leader</i>. Quelques semaines plus tard, les plus grands armateurs contournent l'Afrique. Comment un mouvement armé du pays le plus pauvre du Moyen-Orient peut-il dérégler la mondialisation&nbsp;?</p></div>
+   <div><h3 class="cp-l">Idée-force</h3><p class="idee">Un détroit vaut par les flux qui le traversent, et sa fragilité vient des États faibles qui le bordent&nbsp;: il suffit d'un mouvement armé, au Yémen, pour détourner 12&nbsp;% du commerce mondial.</p></div>
+   <div><h3 class="cp-l">Sujets où la placer</h3><ol class="sujets"><li>La mondialisation est-elle vulnérable&nbsp;?</li><li>Les espaces maritimes, enjeux de puissance</li><li>Le Moyen-Orient au cœur des tensions mondiales</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="in">
+  <div class="plus">
+    <h2>Pour aller plus loin</h2>
+    <div class="plus-g">
+      <a class="pc" href="../chapitre-4-hgg.html"><img src="../images/jerusalem-mur-dome-du-rocher.webp" alt="Jérusalem, le mur des Lamentations et le Dôme du Rocher" loading="lazy"><span class="pt"><span class="k">Réviser le cours</span><b>Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</b></span></a>
+      <a class="pc" href="../../../actualites/monde/articles/arabie-houthis-front-aggrave.html"><img src="../../../actualites/monde/images/arabie-houthis-front-aggrave.webp" alt="" loading="lazy"><span class="pt"><span class="k">Arabie saoudite · Sept. 2026</span><b>Arabie saoudite – Houthis&nbsp;: le front s'aggrave dangereusement</b></span></a>
+      <a class="pc" href="../../../actualites/monde/articles/arabie-aeroport-riyad-attaque-houthie.html"><img src="../../../actualites/monde/images/arabie-aeroport-riyad-attaque-houthie.webp" alt="" loading="lazy"><span class="pt"><span class="k">Arabie saoudite · Oct. 2026</span><b>L'aéroport de Riyad frappé à plusieurs reprises par les houthis, 13 morts</b></span></a>
+      <a class="pc" href="../../../actualites/monde/articles/iran-ormuz.html"><img src="../../../actualites/monde/images/iran-ormuz.webp" alt="" loading="lazy"><span class="pt"><span class="k">Iran · Avril 2026</span><b>Iran&nbsp;: la guerre de 2026, le détroit d'Ormuz et le cessez-le-feu fragile</b></span></a>
+    </div>
+  </div>
+  <div class="fin"><a href="../chapitre-4-hgg.html#s2-1g">← Chapitre 4 · Le Proche et le Moyen-Orient</a></div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const typo=s=>s.replace(/ ([:;!?%])/g,' $1').replace(/« /g,'« ').replace(/ »/g,' »');
+const svg=document.getElementById('svg');
+const C={bleu:'#1f5fa8',nuit:'#14315c',orange:'#c25e12',violet:'#4b3fa0',rouge:'#c62839',vert:'#2e7046',brun:'#6b4a2b'};
+const star=(x,y,r)=>`M${x},${y-r} L${x+r*.32},${y-r*.32} L${x+r},${y} L${x+r*.32},${y+r*.32} L${x},${y+r} L${x-r*.32},${y+r*.32} L${x-r},${y} L${x-r*.32},${y-r*.32}Z`;
+const tri=(x,y,s)=>`M${x},${y-s*.62} L${x+s*.6},${y+s*.42} L${x-s*.6},${y+s*.42}Z`;
+// étiquette dans un cartouche blanc : la largeur est mesurée après rendu
+const lab=(x,y,t,cl,col,anchor)=>`<g class="lb" data-a="${anchor||'start'}"><rect fill="#fff" rx="3"/><text class="eti ${cl||''}" x="${x}" y="${y}" text-anchor="${anchor||'start'}" dominant-baseline="central" ${col?`fill="${col}"`:''}>${t}</text></g>`;
+const lab2=(x,y,t1,t2,col)=>`<g class="lb" data-a="middle"><rect fill="#fff" rx="3"/><text class="eti b" x="${x}" y="${y}" text-anchor="middle" fill="${col}"><tspan x="${x}" dy="-.15em">${t1}</tspan><tspan x="${x}" dy="1.2em">${t2}</tspan></text></g>`;
+
+// fond : terres, mer, frontières, noms (toujours visibles)
+const fond=`<rect width="1000" height="808" fill="#ece6d6"/>
+<path d="M122,0 L345,0 L487,228 L615,430 L700,433 L1000,450 L1000,808 L898,808 L940,660 L700,608 L585,500 Z" fill="#d6e7ef"/>`;
+const traits=`<g fill="none" stroke="#5f5a4e" stroke-width="1.8" stroke-linejoin="round"><polyline points="122,0 585,500 700,608 940,660 898,808"/><polyline points="345,0 487,228 615,430 700,433 1000,450"/></g>
+<g fill="none" stroke="#8a8374" stroke-width="1.4" stroke-dasharray="7 5"><polyline points="487,228 1000,200"/><polyline points="240,266 503,413"/><polyline points="503,413 470,540 620,533"/><polyline points="560,537 600,660 790,698 820,636"/><polyline points="790,698 735,808"/></g>`;
+const noms=`<text class="pays" x="680" y="105" text-anchor="middle">ARABIE SAOUDITE</text>
+<text class="pays" x="860" y="336" text-anchor="middle">YÉMEN</text>
+<text class="pays" x="230" y="182" text-anchor="middle" transform="rotate(58 230 182)">ÉRYTHRÉE</text>
+<text class="pays" x="300" y="554" text-anchor="middle">ÉTHIOPIE</text>
+<text class="pays" x="522" y="527" text-anchor="middle" style="font-size:.78em">DJIBOUTI</text>
+<text class="pays" x="830" y="746" text-anchor="middle">SOMALIE</text>
+<text class="mer" x="300" y="152" text-anchor="middle" transform="rotate(54 300 152)">Mer Rouge</text>
+<text class="mer" x="825" y="598" text-anchor="middle">Golfe d'Aden</text>
+${lab(706,481,'Bab el-Mandeb','b','#1c1a17','middle')}`;
+
+// couches à placer, dans l'ordre de la légende
+const L=[
+ {id:'route',k:"Route Europe-Asie",g:1,c:C.bleu,t:"Route maritime Europe-Asie par la mer Rouge et Suez : environ 12 % du commerce mondial avant 2023",z:3,
+  e:"La route la plus courte entre l'Europe et l'Asie : environ 12 % du commerce mondial et 30 % des conteneurs passaient par là avant 2023.",
+  s:`<path d="M6,12H38" stroke="${C.bleu}" stroke-width="5" marker-start="url(#fl)" marker-end="url(#fl)"/>`,
+  d:`<polyline points="232,20 455,295 570,455 800,535 978,558" fill="none" stroke="${C.bleu}" stroke-width="9" stroke-linejoin="round" marker-start="url(#fl)" marker-end="url(#fl)"/>${lab2(300,32,'Vers Suez',"et l'Europe",C.bleu)}${lab(928,510,"Vers l'Asie",'b',C.bleu,'middle')}`},
+ {id:'ports',k:"Ports du détroit",g:1,c:C.bleu,t:"Ports du détroit : Djibouti, Aden, Hodeïda",z:4,
+  e:"Trois ports vivent du passage. Djibouti en a fait sa rente.",
+  s:`<circle cx="22" cy="12" r="5.5" fill="#fff" stroke="${C.bleu}" stroke-width="2.6"/>`,
+  d:`${[[541,320],[740,436],[590,507]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#fff" stroke="${C.bleu}" stroke-width="2.6"/>`).join('')}${lab(560,321,'Hodeïda')}${lab(770,416,'Aden')}${lab(612,519,'Djibouti')}`},
+ {id:'corridor',k:"Corridor Addis-Abeba-Djibouti",g:1,c:C.brun,t:"Corridor Addis-Abeba-Djibouti : l'Éthiopie, sans accès à la mer, dépend de Djibouti",z:2,
+  e:"Privée de mer depuis l'indépendance de l'Érythrée (1993), l'Éthiopie fait passer l'essentiel de son commerce par Djibouti.",
+  s:`<path d="M4,12H40" stroke="${C.brun}" stroke-width="3" stroke-dasharray="8 5"/>`,
+  d:`<polyline points="232,698 585,510" fill="none" stroke="${C.brun}" stroke-width="3.4" stroke-dasharray="11 7"/>`},
+ {id:'capitales',k:"Capitales",g:1,c:'#1c1a17',t:"Capitale",z:4,
+  e:"Sanaa, la capitale du Yémen, est aux mains des houthis ; Addis-Abeba est la capitale de l'Éthiopie.",
+  s:`<rect x="17" y="7" width="10" height="10" fill="#1c1a17"/>`,
+  d:`<rect x="634" y="292" width="12" height="12" fill="#1c1a17"/><rect x="220" y="697" width="12" height="12" fill="#1c1a17"/>${lab(656,299,'Sanaa','b')}${lab(226,726,'Addis-Abeba','b','#1c1a17','middle')}`},
+ {id:'houthis',k:"Yémen des houthis",g:2,c:C.orange,t:"Yémen tenu par les houthis, dont toute la côte de la mer Rouge",z:0,
+  e:"Depuis la prise de Mokha, le 10 septembre 2026, les houthis tiennent toute la rive yéménite du détroit.",
+  s:`<rect x="5" y="3" width="34" height="18" fill="#f1a65e" stroke="#d8741e" stroke-width="1.5"/>`,
+  d:`<polygon points="487,230 700,221 700,432 615,430 561,342 538,311" fill="#f1a65e" stroke="#d8741e" stroke-width="2"/>`},
+ {id:'gouv',k:"Yémen du gouvernement",g:2,c:'#b59b2a',t:"Yémen du gouvernement reconnu, soutenu par l'Arabie saoudite",z:0,
+  e:"Le gouvernement reconnu, appuyé depuis 2015 par une coalition menée par l'Arabie saoudite.",
+  s:`<rect x="5" y="3" width="34" height="18" fill="#f3e7a7" stroke="#d9c873" stroke-width="1.5"/>`,
+  d:`<polygon points="700,221 1000,201 1000,449 700,433" fill="#f3e7a7"/><line x1="700" y1="221" x2="700" y2="433" stroke="#d8741e" stroke-width="2"/>`},
+ {id:'iran',k:"Soutien de l'Iran",g:2,c:C.vert,t:"Soutien de l'Iran aux houthis (missiles, drones)",z:3,
+  e:"L'Iran arme les houthis : le détroit est un front de son « axe de la résistance ».",
+  s:`<path d="M4,12H32" stroke="${C.vert}" stroke-width="4" marker-end="url(#fv)"/>`,
+  d:`<line x1="982" y1="46" x2="712" y2="254" stroke="${C.vert}" stroke-width="5.5" stroke-linecap="round" marker-end="url(#fv)"/>`},
+ {id:'attaques',k:"Zone des attaques",g:2,c:C.rouge,t:"Zone des attaques des houthis contre les navires, depuis novembre 2023",z:1,
+  e:"Depuis novembre 2023, les houthis attaquent les navires liés à Israël : un détroit de transit devient une ligne de front.",
+  s:`<ellipse cx="22" cy="12" rx="17" ry="9" fill="rgba(198,40,57,.12)" stroke="${C.rouge}" stroke-width="1.6" stroke-dasharray="4 3"/><path d="${star(22,12,6)}" fill="${C.rouge}"/>`,
+  d:`<ellipse cx="560" cy="399" rx="203" ry="50" transform="rotate(40 560 399)" fill="rgba(120,130,170,.2)" stroke="${C.rouge}" stroke-width="2" stroke-dasharray="7 6"/>${[[494,302],[560,398],[640,450]].map(p=>`<path d="${star(p[0],p[1],13)}" fill="${C.rouge}"/>`).join('')}`},
+ {id:'tigre',k:"Guerre au Tigré",g:2,c:'#8e1f24',t:"Tigré : guerre entre l'armée éthiopienne et les rebelles tigréens, reprise en septembre 2026",z:0,
+  e:"Le Tigré éthiopien est de nouveau en guerre depuis septembre 2026.",
+  s:`<rect x="5" y="3" width="34" height="18" fill="url(#hach)" stroke="#8e1f24" stroke-width="1.5"/>`,
+  d:`<polygon points="0,130 240,265 172,380 0,340" fill="url(#hach)" stroke="#8e1f24" stroke-width="2.2"/>${lab(95,271,'TIGRÉ','b','#8e1f24','middle')}`},
+ {id:'somaliland',k:"Somaliland",g:2,c:'#1c1a17',t:"Somaliland : État proclamé en 1991, non reconnu par l'ONU (reconnu par Israël seul, en décembre 2025)",z:2,
+  e:"Un État proclamé en 1991 et non reconnu par l'ONU, qu'Israël reconnaît seul en décembre 2025.",
+  s:`<rect x="6" y="4" width="32" height="16" fill="none" stroke="#1c1a17" stroke-width="2" stroke-dasharray="2 3"/>`,
+  d:`<polyline points="560,537 600,660 790,698 820,636" fill="none" stroke="#1c1a17" stroke-width="2.6" stroke-dasharray="2.5 5" stroke-linecap="round"/><text class="pays" x="682" y="640" text-anchor="middle" style="font-style:italic;font-size:.82em">SOMALILAND</text>`},
+ {id:'bases',k:"Bases étrangères à Djibouti",g:3,c:C.violet,t:"Bases militaires étrangères à Djibouti : États-Unis, France, Chine, Japon, Italie",z:4,
+  e:"Djibouti loue son territoire aux États-Unis, à la France, au Japon, à l'Italie et à la Chine (première base chinoise à l'étranger, 2017).",
+  s:`<rect x="13" y="3" width="18" height="18" fill="${C.violet}"/>`,
+  d:`<rect x="503" y="469" width="22" height="22" fill="${C.violet}"/>`},
+ {id:'missions',k:"Missions navales de l'UE",g:3,c:C.violet,t:"Missions navales de l'UE : Aspides (escorte des navires, 2024) et Atalanta (piraterie, 2008)",z:4,
+  e:"L'UE escorte les navires : Atalanta contre la piraterie depuis 2008, Aspides contre les attaques des houthis depuis 2024.",
+  s:`<path d="${tri(22,13,20)}" fill="${C.violet}"/>`,
+  d:`<path d="${tri(434,212,24)}" fill="${C.violet}"/><path d="${tri(731,559,24)}" fill="${C.violet}"/>${lab(456,213,'Aspides','b',C.violet)}${lab(753,560,'Atalanta','b',C.violet)}`},
+ {id:'detour',k:"Détour par le Cap",g:3,c:C.bleu,t:"Détour par le cap de Bonne-Espérance (10 à 14 jours de mer en plus) : passages en baisse de 47 % en septembre 2026",z:3,
+  e:"Les armateurs contournent l'Afrique : 10 à 14 jours de mer en plus, et 47 % de passages en moins dans le détroit en septembre 2026.",
+  s:`<path d="M4,12H32" stroke="${C.bleu}" stroke-width="3.2" stroke-dasharray="7 5" marker-end="url(#fb)"/>`,
+  d:`<polyline points="988,598 966,742" fill="none" stroke="${C.bleu}" stroke-width="4" stroke-dasharray="11 8" marker-end="url(#fb)"/>${lab2(888,782,'Vers le cap de','Bonne-Espérance',C.bleu)}`}
+];
+const G={1:['1. Un verrou du commerce mondial…',C.bleu],2:['2. … cerné par les guerres et les tensions…',C.orange],3:['3. … qui attire les puissances et fait fuir les navires',C.violet]};
+
+const defs=`<defs>
+<marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="${C.bleu}"/></marker>
+<marker id="fb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="${C.bleu}"/></marker>
+<marker id="fv" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="${C.vert}"/></marker>
+<pattern id="hach" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f6e7e4"/><rect width="3" height="10" fill="#a8323a"/></pattern>
+</defs>`;
+const couche=z=>L.filter(l=>l.z===z).map(l=>`<g class="ly" id="ly-${l.id}">${l.d}</g>`).join('');
+const echelle=`<g fill="#4a453c" font-family="Archivo,sans-serif" font-size="16" font-weight="700"><text x="24" y="752" text-anchor="middle">N</text><path d="M24,758 l-6,20 6,-5 6,5z"/><rect x="44" y="768" width="140" height="6" fill="none" stroke="#4a453c" stroke-width="1.5"/><rect x="44" y="768" width="70" height="6"/><text x="44" y="796" text-anchor="middle">0</text><text x="184" y="796" text-anchor="middle">≈ 200 km</text></g>`;
+svg.innerHTML=defs+fond+couche(0)+couche(1)+traits+couche(2)+couche(3)+noms+couche(4)+echelle;
+
+// cartouches blancs ajustés au texte
+function cartouches(){svg.querySelectorAll('.lb').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');const b=t.getBBox();r.setAttribute('x',b.x-6);r.setAttribute('y',b.y-3);r.setAttribute('width',b.width+12);r.setAttribute('height',b.height+6)})}
+
+// légende
+const leg=document.getElementById('leg');
+leg.innerHTML=[1,2,3].map(g=>`<h3 style="color:${G[g][1]}">${G[g][0]}</h3>`+L.filter(l=>l.g===g).map(l=>`<button class="it" type="button" data-id="${l.id}" style="--c:${l.c}" aria-pressed="false"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${defs}${l.s}</svg><span>${typo(l.t)}</span><span class="ok">✓</span></button>`).join('')).join('');
+
+const on=new Set();
+const info=document.getElementById('info'),compte=document.getElementById('compte');
+function maj(){
+ L.forEach(l=>{document.getElementById('ly-'+l.id).classList.toggle('on',on.has(l.id));const b=leg.querySelector(`[data-id="${l.id}"]`);b.classList.toggle('on',on.has(l.id));b.setAttribute('aria-pressed',on.has(l.id))});
+ compte.textContent=`${on.size} sur ${L.length}`;
+ if(on.size===L.length)ecrire(C.nuit,`<svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-14" fill="none" stroke="${C.nuit}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'La carte est complète','Essaie maintenant de la refaire de mémoire sur une feuille, partie par partie.')
+}
+function ecrire(c,sym,t,e){info.style.borderLeftColor=c;info.innerHTML=`<i class="sym">${sym}</i><div><b style="color:${c}">${t}</b><span>${typo(e)}</span></div>`}
+const symb=l=>`<svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${l.s}</svg>`;
+const debut=()=>ecrire(C.bleu,symb(L[0]),'Par où commencer ?',"Par la route maritime : c'est elle qui fait toute l'importance du détroit.");
+function dire(l){ecrire(l.c,symb(l),l.k,l.e)}
+function flash(id){const g=document.getElementById('ly-'+id);g.classList.remove('flash');void g.getBBox();g.classList.add('flash')}
+leg.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const l=L.find(x=>x.id===b.dataset.id);
+ if(on.has(l.id)){on.delete(l.id);maj();return}
+ on.add(l.id);maj();if(on.size<L.length)dire(l)});
+leg.addEventListener('mouseover',e=>{const b=e.target.closest('.it.on');if(b)flash(b.dataset.id)});
+document.getElementById('tout').onclick=()=>{L.forEach(l=>on.add(l.id));maj()};
+document.getElementById('zero').onclick=()=>{on.clear();maj();debut()};
+document.querySelectorAll('.voir').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;L.filter(l=>l.g===g).forEach(l=>on.add(l.id));maj();
+ ecrire(G[g][1],`<b style="font:900 22px/1 Archivo,sans-serif;color:${G[g][1]}">${g}</b>`,G[g][0],'Les éléments de cette partie sont sur la carte.');
+ document.getElementById('carte').scrollIntoView({behavior:'smooth'})});
+
+L.forEach(l=>{l.t=typo(l.t);l.e=typo(l.e)});
+debut();
+maj();
+const prets=()=>requestAnimationFrame(cartouches);
+
+document.fonts?document.fonts.ready.then(prets):prets();
+const mq=matchMedia('(max-width:900px)');mq.addEventListener?.('change',prets);
+}
+</script>
+</body>
+</html>
