@@ -155,11 +155,11 @@ TEXTE = {
                          'visiteurs plusieurs sentiers du parc.'),
              'credit': 'Photo : MallardTV, Wikimedia Commons, CC0'},
             {'annee': '1975', 'repere': '7 mars · La règle des 60 voix',
-             'titre': 'Au Sénat, la minorité peut tout bloquer : avec l’obstruction, il faut 60 voix sur 100 pour faire passer une loi.',
+             'titre': 'Au Sénat, la minorité peut tout bloquer : il faut 60 voix sur 100 pour faire passer une loi.',
              'texte': ('Pour empêcher un vote, la minorité peut prolonger le débat sans fin : c’est le '
-                       '<strong>filibuster</strong>. Pour le clore, il faut <strong>60 sénateurs</strong>, un seuil qu’aucun parti '
-                       'n’atteint presque jamais seul. Les grandes réformes s’enlisent, et le Sénat refuse pourtant de '
-                       'supprimer une règle qui protège <strong>chaque minorité</strong> à son tour.'),
+                       '<strong>filibuster</strong>. Le clore exige <strong>60 sénateurs</strong>, un seuil qu’aucun parti '
+                       'n’atteint seul. Les réformes s’enlisent, mais aucun camp ne supprime une règle qui le protège '
+                       '<strong>dans l’opposition</strong>.'),
              'legende': ('Monsieur Smith au Sénat (Frank Capra, 1939) : James Stewart, en sénateur idéaliste, garde la parole des '
                          'heures durant pour bloquer un projet de loi.'),
              'credit': 'Image : bande-annonce du film, Columbia Pictures, domaine public'},
@@ -176,8 +176,8 @@ TEXTE = {
              'titre': 'Le Congrès s’efface souvent de lui-même : il délègue au président des pouvoirs qu’il ne reprend jamais.',
              'texte': ('En 1964, il vote presque à l’unanimité la <strong>résolution du golfe du Tonkin</strong>, un chèque en '
                        'blanc qui permet à Johnson d’engager l’armée au Vietnam. Il a fait de même pour les droits de douane et '
-                       'les <strong>urgences nationales</strong>. Divisé et paralysé, il laisse le président et les juges '
-                       'trancher à sa place : c’est l’<strong>abdication</strong> du premier pouvoir.'),
+                       'les <strong>urgences nationales</strong>. Divisé, il laisse le président et les juges trancher : c’est '
+                       'l’<strong>abdication</strong> du premier pouvoir.'),
              'legende': ('Washington, 10 août 1964 : à la Maison-Blanche, Lyndon Johnson signe la résolution du golfe du Tonkin, '
                          'votée trois jours plus tôt par le Congrès.'),
              'credit': 'Photo : Cecil Stoughton, Maison-Blanche, Archives nationales, domaine public'},
@@ -271,11 +271,10 @@ TEXTE = {
                          'park’s trails to visitors.'),
              'credit': 'Photo: MallardTV, Wikimedia Commons, CC0'},
             {'annee': '1975', 'repere': '7 March · The 60-vote rule',
-             'titre': 'In the Senate, the minority can block everything: because of the filibuster, a bill needs 60 votes out of 100.',
+             'titre': 'In the Senate, the minority can block everything: a bill needs 60 votes out of 100.',
              'texte': ('To prevent a vote, the minority can drag out the debate endlessly: this is the '
-                       '<strong>filibuster</strong>. Ending it takes <strong>60 senators</strong>, a threshold that no party '
-                       'almost ever reaches alone. Major reforms stall, yet the Senate refuses to scrap a rule that protects '
-                       '<strong>each minority</strong> in turn.'),
+                       '<strong>filibuster</strong>. Ending it takes <strong>60 senators</strong>, a threshold no party reaches '
+                       'alone. Reforms stall, but neither side scraps a rule that protects it <strong>in opposition</strong>.'),
              'legende': ('Mr. Smith Goes to Washington (Frank Capra, 1939): James Stewart, as an idealistic senator, holds the '
                          'floor for hours to block a bill.'),
              'credit': 'Image: film trailer, Columbia Pictures, public domain'},
@@ -292,8 +291,8 @@ TEXTE = {
              'titre': 'Congress often sidelines itself: it delegates powers to the president that it never takes back.',
              'texte': ('In 1964, it passed the <strong>Gulf of Tonkin Resolution</strong> almost unanimously, a blank check that '
                        'let Johnson send troops into Vietnam. It did the same with tariffs and <strong>national '
-                       'emergencies</strong>. Divided and paralyzed, it lets the president and the courts decide in its place: '
-                       'the <strong>abdication</strong> of the first branch.'),
+                       'emergencies</strong>. Divided, it lets the president and the courts decide: the '
+                       '<strong>abdication</strong> of the first branch.'),
              'legende': ('Washington, 10 August 1964: at the White House, Lyndon Johnson signs the Gulf of Tonkin Resolution, '
                          'passed by Congress three days earlier.'),
              'credit': 'Photo: Cecil Stoughton, White House, National Archives, public domain'},
