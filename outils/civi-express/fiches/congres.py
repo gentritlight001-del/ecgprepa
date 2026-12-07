@@ -34,7 +34,9 @@ Faits vérifiés le 6 et le 7 décembre 2026 (recherche web) :
 - Loi sur le budget et le contrôle des gels de crédits : signée le 12 juillet 1974 (bureau de l'historien de la Chambre,
   American Presidency Project) ; création du Bureau du budget du Congrès ; annulation de crédits soumise à l'accord du
   Congrès sous 45 jours.
-- 22 juillet 1937 : le Sénat renvoie en commission, par 70 voix contre 20, le plan de Roosevelt pour agrandir la Cour
+- Retouche du chef de projet (7 décembre 2026) : la date de 1937 (déjà dans la fiche 11) est remplacée par le rejet de
+  Robert Bork par le Sénat, 23 octobre 1987, 58 voix contre 42 (de mémoire).
+- (retiré) 22 juillet 1937 : le Sénat renvoie en commission, par 70 voix contre 20, le plan de Roosevelt pour agrandir la Cour
   suprême (Cornell LII). 19 novembre 1919 : le Sénat rejette le traité de Versailles (39 voix contre 55 avec les réserves de
   Lodge, 38 contre 53 sans) (Sénat, CFR).
 - Article du site : le 10 novembre 2026, la Chambre renvoie en commission, par 211 voix contre 204, les huit articles de mise
@@ -87,11 +89,11 @@ FICHE = {
         ('appropriations', 'les crédits budgétaires'),
         ('a government shutdown', 'la fermeture des services fédéraux'),
         ('a filibuster', 'une obstruction parlementaire'),
-        ('gridlock', 'la paralysie politique'),
+        ('a lawmaker', 'un parlementaire, un élu'),
         ('a bill', 'un projet de loi'),
         ('congressional oversight', 'le contrôle parlementaire'),
         ('a subpoena', 'une citation à comparaître'),
-        ('to confirm a nominee', 'confirmer une nomination'),
+        ('a joint session', 'une séance commune des deux chambres'),
     ],
     'article': {
         'url': 'https://ecg-prepa.fr/actualites/en/articles/us-destitution-hegseth-massie-2026.html',
@@ -188,7 +190,7 @@ TEXTE = {
              'texte': ('Chaque État a <strong>deux sénateurs</strong>, du plus peuplé au plus petit : au Sénat, la voix d’un habitant du Wyoming pèse donc '
                        '<strong>67 fois plus</strong> que celle d’un Californien.')},
             {'etiquette': 'Les plus longs shutdowns, en jours', 'grand': '43 jours', 'taille': 44,
-             'barres': [('2025', '43 jours', 43, 'r'), ('2018-2019', '35 jours', 35, 'e'), ('2013', '16 jours', 16, 'e')],
+             'barres': [('2025', '43', 43, 'r'), ('2018-2019', '35', 35, 'e'), ('2013', '16', 16, 'e')],
              'texte': ('Le record de <strong>l’automne 2025</strong> n’a pas suffi : début 2026, la Sécurité intérieure reste '
                        'encore <strong>76 jours</strong> sans budget.')},
             {'etiquette': 'Lois votées avant les élections de mi-mandat', 'grand': '121',
@@ -209,12 +211,12 @@ TEXTE = {
             {'date': '26 mars 2019', 'sens': 'r', 'titre': 'Le veto sur le mur résiste',
              'texte': ('Les deux chambres ont annulé l’<strong>urgence nationale</strong> décrétée pour financer le mur ; la '
                        'Chambre échoue à renverser le veto de Trump, faute des <strong>deux tiers</strong>.')},
+            {'date': '23 oct. 1987', 'sens': 'v', 'titre': 'Le Sénat rejette le juge de Reagan',
+             'texte': ('Par <strong>58 voix contre 42</strong>, il refuse Robert Bork, nommé à la Cour suprême : le Sénat ne '
+                       'se contente pas d’<strong>enregistrer</strong> les choix du président.')},
             {'date': '12 juil. 1974', 'sens': 'v', 'titre': 'Le Congrès reprend la main sur le budget',
              'texte': ('Après les gels de crédits de Nixon, la loi crée le <strong>Bureau du budget du Congrès</strong> et oblige '
                        'le président à obtenir son <strong>accord</strong> pour annuler une dépense.')},
-            {'date': '22 juil. 1937', 'sens': 'v', 'titre': 'Le Sénat enterre le plan de Roosevelt',
-             'texte': ('Par <strong>70 voix contre 20</strong>, il renvoie en commission le projet de Roosevelt pour '
-                       '<strong>agrandir la Cour suprême</strong> et y nommer des juges favorables au New Deal.')},
             {'date': '19 nov. 1919', 'sens': 'v', 'titre': 'Le Sénat rejette le traité de Versailles',
              'texte': ('Faute des <strong>deux tiers</strong> requis pour un traité, les États-Unis n’entrent pas à la '
                        '<strong>Société des Nations</strong> voulue par Wilson.')},
@@ -303,7 +305,7 @@ TEXTE = {
              'texte': ('Every state has <strong>two senators</strong>, from the largest to the smallest: in the Senate, a Wyoming resident’s vote therefore weighs '
                        '<strong>67 times more</strong> than a Californian’s.')},
             {'etiquette': 'The longest shutdowns, in days', 'grand': '43 days', 'taille': 44,
-             'barres': [('2025', '43 days', 43, 'r'), ('2018-2019', '35 days', 35, 'e'), ('2013', '16 days', 16, 'e')],
+             'barres': [('2025', '43', 43, 'r'), ('2018-2019', '35', 35, 'e'), ('2013', '16', 16, 'e')],
              'texte': ('The record of <strong>autumn 2025</strong> was not the end: in early 2026, Homeland Security went '
                        '<strong>76 days</strong> without funding.')},
             {'etiquette': 'Laws passed before the midterm elections', 'grand': '121',
@@ -324,12 +326,12 @@ TEXTE = {
             {'date': '26 Mar 2019', 'sens': 'r', 'titre': 'The border wall veto holds',
              'texte': ('Both chambers had voted to end the <strong>national emergency</strong> declared to fund the wall; the House '
                        'fails to override Trump’s veto, short of <strong>two thirds</strong>.')},
+            {'date': '23 Oct 1987', 'sens': 'v', 'titre': 'The Senate rejects Reagan’s judge',
+             'texte': ('By <strong>58 votes to 42</strong>, it turns down Robert Bork, nominated to the Supreme Court: the Senate '
+                       'does not simply <strong>rubber-stamp</strong> the president’s choices.')},
             {'date': '12 July 1974', 'sens': 'v', 'titre': 'Congress takes back the budget',
              'texte': ('After Nixon’s impoundments, the law creates the <strong>Congressional Budget Office</strong> and requires '
                        'the president to obtain its <strong>approval</strong> to cancel spending.')},
-            {'date': '22 July 1937', 'sens': 'v', 'titre': 'The Senate buries Roosevelt’s plan',
-             'texte': ('By <strong>70 votes to 20</strong>, it sends back to committee Roosevelt’s plan to <strong>enlarge the '
-                       'Supreme Court</strong> and appoint judges friendly to the New Deal.')},
             {'date': '19 Nov 1919', 'sens': 'v', 'titre': 'The Senate rejects the Treaty of Versailles',
              'texte': ('Without the <strong>two thirds</strong> required for a treaty, the United States stays out of the '
                        '<strong>League of Nations</strong> that Wilson wanted.')},
