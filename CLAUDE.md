@@ -1707,6 +1707,8 @@ propriétaire (règle « maquette d'abord », section 1).
     tenus pour éviter les doublons entre fiches voisines (aucune idée, date, photo ni mot repris d'une autre fiche : Marbury et
     Obergefell dans la 11, le plan de Roosevelt de 1937 dans la 11, Dobbs dans la 08, la loi IEEPA et l'immunité dans la 09) :
     vérifier de même les fiches suivantes (mots : script qui compare les `mots` de tous les modules).
+    **Fiche 13 « L'argent en politique et le lobbying » en ligne** (7 décembre 2026, Premium, module `fiches/argent.py`, images
+    `etats-unis/images/argent-*.webp`, panneau de K Street en héros) ; « À la une » (`une={'us': 13}`).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
