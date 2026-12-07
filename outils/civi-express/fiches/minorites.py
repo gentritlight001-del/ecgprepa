@@ -45,7 +45,7 @@ FICHE = {
              'description': ('Fiche express sur les minorités américaines : les nations amérindiennes, les pensionnats '
                              'indiens, l’internement des Japonais-Américains, le vote latino et le mythe de la « minorité '
                              'modèle ». En anglais, avec une version française.')},
-    'heros': {'img': 'heros', 'cadre': '50% 50%'},
+    'heros': {'img': 'heros', 'cadre': '45% 40%'},
     'idees': [
         {'img': 'deportations', 'cadre': '50% 50%'},
         {'img': 'carlisle', 'cadre': '50% 40%'},
@@ -102,13 +102,13 @@ TEXTE = {
         'intro': ('Plus de <strong>quatre Américains sur dix</strong> appartiennent aujourd’hui à une minorité. Mais le mot '
                   'range ensemble des histoires qui n’ont rien de commun : des nations conquises sur leur propre sol, des '
                   'immigrés d’Amérique latine et d’Asie, des citoyens traités en <strong>étrangers</strong> à cause de leurs '
-                  'origines.'),
-        'citation': '« Tuer l’Indien en lui, et sauver <span style="white-space:nowrap">l’homme. »</span>',
+                  'origines. Chacune a son histoire, ses <strong>blessures</strong> et ses propres combats pour l’égalité.'),
+        'citation': '« Tout ce qu’il y a d’indien dans la race doit mourir. Tuer l’Indien en lui, et sauver <span style="white-space:nowrap">l’homme. »</span>',
         'citation_src': ('Richard Henry Pratt, fondateur de l’école indienne de Carlisle, discours à Denver, 1892 '
-                         '(« Kill the Indian in him, and save the man », traduit)'),
-        'heros_alt': 'HEROS_ALT',
-        'heros_legende': 'HEROS_LEGENDE',
-        'heros_credit': 'HEROS_CREDIT',
+                         '(« All the Indian there is in the race should be dead. Kill the Indian in him, and save the man », traduit)'),
+        'heros_alt': 'Une rangée de danseurs amérindiens en costumes de franges multicolores, coiffes de plumes et broderies de perles',
+        'heros_legende': 'Washington, 12 août 2007 : des danseurs de la « grass dance » au National Pow Wow organisé par le musée national des Amérindiens.',
+        'heros_credit': 'Photo : Cynthia Frankenburg / Smithsonian Institution, domaine public',
         'idees': [
             {'annee': '1830', 'repere': '28 mai · L’Indian Removal Act',
              'titre': 'Les Amérindiens ne sont pas une minorité comme les autres : ce sont des nations dépossédées.',
@@ -161,7 +161,7 @@ TEXTE = {
              'barres': [('2016', '28 %', 28, 'e'), ('2020', '36 %', 36, 'e'), ('2024', '48 %', 48, 'r')],
              'texte': ('Vingt points gagnés en huit ans : un électorat que les démocrates croyaient <strong>acquis</strong> '
                        'devient <strong>disputé</strong>.')},
-            {'etiquette': 'Revenus des 10 % les plus riches / des 10 % les plus pauvres', 'grand': '× 10,7',
+            {'etiquette': 'Écart de revenus entre riches et pauvres', 'grand': '× 10,7',
              'barres': [('Asiatiques', '× 10,7', 10.7, 'r'), ('Noirs', '× 9,8', 9.8, 'e'), ('Blancs', '× 7,8', 7.8, 'e')],
              'texte': ('En 2016, les Asio-Américains forment le groupe le plus <strong>inégal</strong> du pays : la '
                        '« minorité modèle » est une <strong>moyenne</strong> trompeuse.')},
@@ -206,12 +206,13 @@ TEXTE = {
         'titre_h1': 'Minorities in America',
         'intro': ('More than <strong>four Americans in ten</strong> now belong to a minority. But the word lumps together '
                   'stories that have nothing in common: nations conquered on their own land, immigrants from Latin America '
-                  'and Asia, citizens treated as <strong>foreigners</strong> because of their origins.'),
-        'citation': '“Kill the Indian in him, and save the <span style="white-space:nowrap">man.”</span>',
+                  'and Asia, citizens treated as <strong>foreigners</strong> because of their origins. Each has its own history, its '
+                  'own <strong>wounds</strong> and its own fight for equality.'),
+        'citation': '“All the Indian there is in the race should be dead. Kill the Indian in him, and save the <span style="white-space:nowrap">man.”</span>',
         'citation_src': ('Richard Henry Pratt, founder of the Carlisle Indian School, speech in Denver, 1892'),
-        'heros_alt': 'HEROS_ALT',
-        'heros_legende': 'HEROS_LEGENDE',
-        'heros_credit': 'HEROS_CREDIT',
+        'heros_alt': 'A row of Native American dancers in multicoloured fringed regalia, feather headdresses and beadwork',
+        'heros_legende': 'Washington, 12 August 2007: grass dancers at the National Pow Wow hosted by the National Museum of the American Indian.',
+        'heros_credit': 'Photo: Cynthia Frankenburg / Smithsonian Institution, public domain',
         'idees': [
             {'annee': '1830', 'repere': '28 May · The Indian Removal Act',
              'titre': 'Native Americans are not a minority like any other: they are dispossessed nations.',
@@ -264,7 +265,7 @@ TEXTE = {
              'barres': [('2016', '28%', 28, 'e'), ('2020', '36%', 36, 'e'), ('2024', '48%', 48, 'r')],
              'texte': ('Twenty points gained in eight years: a vote Democrats took for <strong>granted</strong> is now '
                        '<strong>up for grabs</strong>.')},
-            {'etiquette': 'Income of the top 10% / the bottom 10%', 'grand': '× 10.7',
+            {'etiquette': 'Income gap between rich and poor', 'grand': '× 10.7',
              'barres': [('Asians', '× 10.7', 10.7, 'r'), ('Black', '× 9.8', 9.8, 'e'), ('White', '× 7.8', 7.8, 'e')],
              'texte': ('In 2016, Asian Americans were the most <strong>unequal</strong> group in the country: the “model '
                        'minority” is a misleading <strong>average</strong>.')},
