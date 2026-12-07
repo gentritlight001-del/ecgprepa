@@ -36,12 +36,12 @@ FICHE = {
              'description': ('Fiche express sur l’immigration aux États-Unis : la nation d’immigrés, une porte toujours '
                              'sélective, la loi de 1965, les sans-papiers et les Dreamers, les expulsions massives depuis 2025. '
                              'En anglais, avec une version française.')},
-    'heros': {'img': 'heros', 'cadre': '50% 50%'},
+    'heros': {'img': 'heros', 'cadre': '45% 60%'},
     'idees': [
         {'img': 'ellis', 'cadre': '50% 50%'},
         {'img': 'chinois', 'cadre': '50% 40%'},
         {'img': 'loi1965', 'cadre': '50% 60%'},
-        {'img': 'dreamers', 'cadre': '50% 50%'},
+        {'img': 'dreamers', 'cadre': '50% 30%'},
         {'img': 'ice', 'cadre': '50% 50%'},
     ],
     'images': {
@@ -99,17 +99,17 @@ TEXTE = {
                      '<span style="white-space:nowrap">librement. »</span>'),
         'citation_src': ('Emma Lazarus, poème « The New Colossus », 1883, gravé au pied de la statue de la Liberté '
                          '(« Give me your tired, your poor, / Your huddled masses yearning to breathe free », traduit)'),
-        'heros_alt': 'HEROS_ALT_FR',
-        'heros_legende': 'HEROS_LEGENDE_FR',
-        'heros_credit': 'HEROS_CREDIT_FR',
+        'heros_alt': 'Une foule d’immigrants serrés sur le pont d’un paquebot transatlantique',
+        'heros_legende': 'Sur l’Atlantique, vers 1906 : des centaines d’immigrants, hommes, femmes et enfants, entassés sur le pont d’un paquebot.',
+        'heros_credit': 'Photo : Edwin Levick / Bibliothèque du Congrès, domaine public',
         'idees': [
             {'annee': '1892', 'repere': 'Ellis Island ouvre ses portes',
              'titre': 'L’immigration est au cœur du récit national : l’Amérique se pense comme une terre d’accueil.',
              'texte': ('Environ <strong>12 millions</strong> d’immigrés passent par Ellis Island, à New York, jusqu’en 1954. '
                        'Irlandais, Italiens, Juifs d’Europe de l’Est y deviennent américains. Le mythe du '
                        '<strong>melting pot</strong>, le creuset où les origines se fondent, naît de ces vagues.'),
-             'legende': 'LEGENDE_ELLIS_FR',
-             'credit': 'CREDIT_ELLIS_FR'},
+             'legende': 'Ellis Island (New York), 1902 : des immigrants, ballots à la main, débarquent sur l’île devant les bâtiments d’accueil.',
+             'credit': 'Photo : auteur inconnu / Bibliothèque du Congrès, domaine public'},
             {'annee': '1882', 'repere': 'Les Chinois sont exclus',
              'titre': 'Mais la porte a toujours été sélective : chaque vague a fait peur, et l’on a trié selon l’origine.',
              'texte': ('En 1882, la première loi d’exclusion vise les <strong>Chinois</strong>. En 1924, des '
@@ -130,16 +130,16 @@ TEXTE = {
              'texte': ('La dernière grande <strong>régularisation</strong> date de 1986. Depuis, chaque réforme échoue au Congrès. '
                        'En 2012, Barack Obama protège seulement par décret les <strong>Dreamers</strong>, arrivés enfants '
                        'sans papiers : une protection <strong>provisoire</strong>, sans droit à la nationalité.'),
-             'legende': 'LEGENDE_DREAM_FR',
-             'credit': 'CREDIT_DREAM_FR'},
+             'legende': 'San Francisco, 5 septembre 2017 : le jour où Donald Trump annonce la fin du DACA, des manifestants défendent les Dreamers, en anglais et en espagnol.',
+             'credit': 'Photo : Pax Ahimsa Gethen, CC BY-SA 4.0'},
             {'annee': '2025', 'repere': 'Les expulsions de masse commencent',
              'titre': 'Depuis 2025, Washington mise sur les expulsions de masse, au prix de fortes tensions.',
              'texte': ('Donald Trump promet la plus grande <strong>campagne d’expulsions</strong> de l’histoire. Les agents de '
                        'l’ICE, la police de l’immigration, multiplient les arrestations dans les villes, jusqu’aux '
                        '<strong>morts de Minneapolis</strong> en janvier 2026. Pour la première fois depuis un demi-siècle, '
                        'il sort plus de migrants qu’il n’en entre.'),
-             'legende': 'LEGENDE_ICE_FR',
-             'credit': 'CREDIT_ICE_FR'},
+             'legende': 'Minneapolis, 23 janvier 2026 : manifestation contre l’ICE par un froid glacial ; une pancarte proclame « ICE out! Fuera ICE! ».',
+             'credit': 'Photo : Fibonacci Blue, CC BY 4.0'},
         ],
         'chiffres': [
             {'etiquette': 'Part des immigrés dans la population', 'grand': '15,8 %',
@@ -204,17 +204,17 @@ TEXTE = {
         'citation': ('“Give me your tired, your poor, / Your huddled masses yearning to breathe '
                      '<span style="white-space:nowrap">free.”</span>'),
         'citation_src': 'Emma Lazarus, “The New Colossus”, 1883, engraved at the foot of the Statue of Liberty',
-        'heros_alt': 'HEROS_ALT_EN',
-        'heros_legende': 'HEROS_LEGENDE_EN',
-        'heros_credit': 'HEROS_CREDIT_EN',
+        'heros_alt': 'A crowd of immigrants packed on the deck of a transatlantic liner',
+        'heros_legende': 'On the Atlantic, around 1906: hundreds of immigrants, men, women and children, crowded on the deck of a liner.',
+        'heros_credit': 'Photo: Edwin Levick / Library of Congress, public domain',
         'idees': [
             {'annee': '1892', 'repere': 'Ellis Island opens',
              'titre': 'Immigration is at the heart of the national story: America sees itself as a land of welcome.',
              'texte': ('About <strong>12 million</strong> immigrants passed through Ellis Island, in New York, until 1954. '
                        'Irish, Italians and Eastern European Jews became Americans there. The myth of the '
                        '<strong>melting pot</strong>, where origins blend, was born of these waves.'),
-             'legende': 'LEGENDE_ELLIS_EN',
-             'credit': 'CREDIT_ELLIS_EN'},
+             'legende': 'Ellis Island, New York, 1902: immigrants carrying bundles land on the island in front of the reception buildings.',
+             'credit': 'Photo: unknown author / Library of Congress, public domain'},
             {'annee': '1882', 'repere': 'The Chinese are excluded',
              'titre': 'Yet the door has always been selective: each wave caused fear, and newcomers were sorted by origin.',
              'texte': ('In 1882 the first exclusion law targeted the <strong>Chinese</strong>. In 1924 <strong>national '
@@ -234,15 +234,15 @@ TEXTE = {
              'texte': ('The last major <strong>amnesty</strong> dates from 1986. Since then every reform has failed in '
                        'Congress. In 2012 Barack Obama protected, by executive action only, the <strong>Dreamers</strong> '
                        'brought in as children: a <strong>temporary</strong> shield, with no path to citizenship.'),
-             'legende': 'LEGENDE_DREAM_EN',
-             'credit': 'CREDIT_DREAM_EN'},
+             'legende': 'San Francisco, 5 September 2017: on the day Donald Trump announces the end of DACA, protesters defend the Dreamers, in English and Spanish.',
+             'credit': 'Photo: Pax Ahimsa Gethen, CC BY-SA 4.0'},
             {'annee': '2025', 'repere': 'Mass deportations begin',
              'titre': 'Since 2025 Washington has bet on mass deportations, at the cost of sharp tensions.',
              'texte': ('Donald Trump promised the largest <strong>deportation campaign</strong> in history. Agents of ICE, the '
                        'immigration police, stepped up arrests in cities, up to the <strong>deaths in Minneapolis</strong> '
                        'in January 2026. For the first time in half a century, more migrants leave than arrive.'),
-             'legende': 'LEGENDE_ICE_EN',
-             'credit': 'CREDIT_ICE_EN'},
+             'legende': 'Minneapolis, 23 January 2026: a protest against ICE in freezing cold; one sign reads “ICE out! Fuera ICE!”.',
+             'credit': 'Photo: Fibonacci Blue, CC BY 4.0'},
         ],
         'chiffres': [
             {'etiquette': 'Immigrants’ share of the population', 'grand': '15.8%',
