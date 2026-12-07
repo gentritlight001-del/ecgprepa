@@ -1713,6 +1713,8 @@ propriétaire (règle « maquette d'abord », section 1).
     `fiches/vote.py`, images `etats-unis/images/vote-*.webp`, panneau « Vote » de Madison en héros) ; « À la une » (`une={'us': 14}`).
     **Fiche 15 « La polarisation démocrates / républicains » en ligne** (7 décembre 2026, Premium, module `fiches/polarisation.py`,
     images `etats-unis/images/polar-*.webp`, face-à-face de la « marche pour Trump » de 2017 en héros) ; « À la une » (`une={'us': 15}`).
+    **Fiche 16 « La religion et la politique » en ligne** (7 décembre 2026, Premium, module `fiches/religion.py`, images
+    `etats-unis/images/relig-*.webp`, monument des Dix Commandements d'Austin en héros) ; « À la une » (`une={'us': 16}`).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
