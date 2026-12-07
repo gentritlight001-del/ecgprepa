@@ -36,6 +36,12 @@ Maine et Nebraska qui répartissent leurs grands électeurs par circonscription 
 la première certification sous la loi de 2022 est celle du 6 janvier 2025 ; Jackson en tête en voix en 1824.
 Liens des sources (NPR, CS Monitor, Bloomberg Government) non testables depuis la session (sites bloqués), pris dans les
 résultats de recherche. Vidéo WSET ABC 13 vérifiée par oEmbed.
+Photos (Wikimedia Commons, chacune regardée) : « 2008 voting line in Brooklyn.jpg » (April Sikorski, CC BY-SA 2.0) ;
+« 2020 presidential election US electoral college certificates.jpg » (bureau du sénateur Jeff Merkley, domaine public) ;
+« Kamala Harris rally at Alliant Energy Center (October 30, 2024) IMG 9940.jpg » (SecretName101, CC BY 4.0) ;
+« First debate 3244.jpg » (Bibliothèque présidentielle George Bush, PD-USGov, Saint-Louis, 11 octobre 1992) ;
+« AllWeAreSaying.ElectionProtest.SupremeCourt.WDC.11December2000 (2284767039).jpg » (Elvert Barnes, CC BY-SA 2.0 ;
+la description dit dimanche 3 décembre 2000) ; « 2021 United States Capitol VOA 2.jpg » (Voice of America, domaine public).
 """
 
 FICHE = {
@@ -51,8 +57,8 @@ FICHE = {
     'heros': {'img': 'heros', 'cadre': '50% 50%'},
     'idees': [
         {'img': 'coffrets', 'cadre': '50% 50%'},
-        {'img': 'madison', 'cadre': '50% 50%'},
-        {'img': 'debat', 'cadre': '50% 50%'},
+        {'img': 'madison', 'cadre': '15% 50%'},
+        {'img': 'debat', 'cadre': '62% 50%'},
         {'img': 'recomptage', 'cadre': '50% 50%'},
         {'img': 'capitole', 'cadre': '50% 50%'},
     ],
@@ -130,14 +136,14 @@ TEXTE = {
              'legende': ('Madison (Wisconsin), 30 octobre 2024 : la foule d’un meeting de Kamala Harris sous les banderoles « Vote early », '
                          'dans l’un des sept États pivots de l’élection.'),
              'credit': 'Photo : SecretName101, CC BY 4.0'},
-            {'annee': '1992', 'repere': '15 oct. · Trois candidats au débat',
-             'titre': 'Primaires et conventions font des partis des machines électorales, et le scrutin enferme le pays dans le bipartisme.',
+            {'annee': '1992', 'repere': '11 oct. · Trois candidats au débat',
+             'titre': 'Les primaires désignent les candidats, et le scrutin enferme le pays dans le bipartisme.',
              'texte': ('Ce sont les électeurs des <strong>primaires</strong> qui choisissent le candidat ; la convention du parti '
                        'ne fait plus que l’introniser. Avec la règle du vainqueur qui prend tout, un troisième candidat n’a aucune '
                        'chance : en 1992, <strong>Ross Perot</strong> obtient près de 19 % des voix et <strong>aucun</strong> grand '
                        'électeur.'),
-             'legende': ('Richmond (Virginie), 15 octobre 1992 : George Bush, Bill Clinton et Ross Perot lors du deuxième débat '
-                         'présidentiel.'),
+             'legende': ('Saint-Louis (Missouri), 11 octobre 1992 : George Bush (de dos), Ross Perot (au fond) et Bill Clinton à leurs pupitres, '
+                         'lors du premier débat présidentiel à trois.'),
              'credit': 'Photo : Bibliothèque présidentielle George Bush, domaine public'},
             {'annee': '2000', 'repere': '12 déc. · La Cour suprême tranche',
              'titre': 'Le collège électoral peut élire le candidat arrivé second en voix, ce qui fragilise la légitimité du président.',
@@ -241,13 +247,13 @@ TEXTE = {
              'legende': ('Madison, Wisconsin, 30 October 2024: the crowd at a Kamala Harris rally under “Vote early” banners, in one of '
                          'the seven swing states of the election.'),
              'credit': 'Photo: SecretName101, CC BY 4.0'},
-            {'annee': '1992', 'repere': '15 Oct · Three candidates on stage',
-             'titre': 'Primaries and conventions turn the parties into election machines, and the voting system locks the country into a two-party system.',
+            {'annee': '1992', 'repere': '11 Oct · Three candidates on stage',
+             'titre': 'Primaries pick the nominees, and the voting system locks the country into a two-party system.',
              'texte': ('<strong>Primary</strong> voters choose the nominee; the party convention merely crowns them. With winner-take-all, '
                        'a third candidate stands no chance: in 1992, <strong>Ross Perot</strong> won nearly 19% of the vote and '
                        '<strong>not a single</strong> elector.'),
-             'legende': ('Richmond, Virginia, 15 October 1992: George Bush, Bill Clinton and Ross Perot during the second presidential '
-                         'debate.'),
+             'legende': ('St. Louis, Missouri, 11 October 1992: George Bush (seen from behind), Ross Perot (in the background) and Bill Clinton at their '
+                         'podiums during the first three-way presidential debate.'),
              'credit': 'Photo: George Bush Presidential Library, public domain'},
             {'annee': '2000', 'repere': '12 Dec · The Supreme Court decides',
              'titre': 'The Electoral College can elect the runner-up in the popular vote, which weakens the president’s legitimacy.',
