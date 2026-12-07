@@ -115,8 +115,8 @@ TEXTE = {
              'texte': ('La loi de 1830 <strong>déporte</strong> les peuples du Sud-Est à l’ouest du Mississippi : des '
                        'milliers de Cherokees meurent sur la « piste des larmes ». Mais les tribus restent des '
                        '<strong>nations</strong>, liées à Washington par des traités : 575 sont reconnues aujourd’hui.'),
-             'legende': 'LEGENDE_DEPORTATIONS',
-             'credit': 'CREDIT_DEPORTATIONS'},
+             'legende': 'Les déportations des années 1830 : les routes suivies par les Cherokees, les Chickasaws, les Choctaws, les Creeks et les Séminoles jusqu’au Territoire indien, l’actuel Oklahoma.',
+             'credit': 'Carte : Nikater / Wikimedia Commons, domaine public'},
             {'annee': '1879', 'repere': '1er nov. · L’école de Carlisle ouvre',
              'titre': 'Pour les assimiler, l’État a arraché des générations d’enfants à leur culture.',
              'texte': ('Dans plus de <strong>400 pensionnats</strong>, on coupe les cheveux des enfants, on leur interdit leur '
@@ -138,15 +138,15 @@ TEXTE = {
              'texte': ('Mexicains, Portoricains, Cubains, Salvadoriens : le mot <strong>latino</strong> recouvre des pays, des '
                        'statuts et des opinions très différents. Les démocrates croyaient leur vote acquis ; en 2024, une part '
                        'record choisit Trump, sur l’<strong>économie</strong> et l’immigration.'),
-             'legende': 'LEGENDE_LATINOS',
-             'credit': 'CREDIT_LATINOS'},
+             'legende': 'New York, 9 juin 2024 : le public du défilé portoricain sur la 5e Avenue, l’une des grandes fêtes latinos du pays.',
+             'credit': 'Photo : Deans Charbal / Wikimedia Commons, CC BY-SA 4.0'},
             {'annee': '1966', 'repere': '9 janv. · La « minorité modèle »',
              'titre': 'Le mythe de la « minorité modèle » cache des écarts immenses et oppose les minorités entre elles.',
              'texte': ('La presse cite les Asio-Américains en exemple de réussite par le travail. Le cliché fait oublier les '
                        '<strong>réfugiés pauvres</strong> d’Asie du Sud-Est et sert à reprocher aux Noirs leurs revendications. '
                        'Il ne protège pas de la <strong>haine</strong> : l’Asiatique reste vu comme un étranger.'),
-             'legende': 'LEGENDE_HAINE',
-             'credit': 'CREDIT_HAINE'},
+             'legende': 'Columbia (Maryland), 24 mars 2021 : rassemblement contre la haine anti-asiatique, huit jours après la tuerie d’Atlanta.',
+             'credit': 'Photo : I’mInterestedInEverything / Wikimedia Commons, CC BY-SA 4.0'},
         ],
         'chiffres': [
             {'etiquette': 'Part des Hispaniques dans la population', 'grand': '20,5 %',
@@ -218,8 +218,8 @@ TEXTE = {
              'texte': ('The 1830 law <strong>deports</strong> the peoples of the Southeast west of the Mississippi: thousands '
                        'of Cherokees die on the “Trail of Tears”. Yet the tribes remain <strong>nations</strong>, bound to '
                        'Washington by treaties: 575 are recognised today.'),
-             'legende': 'LEGENDE_DEPORTATIONS',
-             'credit': 'CREDIT_DEPORTATIONS'},
+             'legende': 'The removals of the 1830s: the routes taken by the Cherokee, Chickasaw, Choctaw, Creek and Seminole to Indian Territory, today’s Oklahoma.',
+             'credit': 'Map: Nikater / Wikimedia Commons, public domain'},
             {'annee': '1879', 'repere': '1 Nov · Carlisle school opens',
              'titre': 'To assimilate them, the state tore generations of children from their culture.',
              'texte': ('In more than <strong>400 boarding schools</strong>, children have their hair cut and are banned from '
@@ -241,15 +241,15 @@ TEXTE = {
              'texte': ('Mexicans, Puerto Ricans, Cubans, Salvadorans: the word <strong>Latino</strong> covers very different '
                        'countries, statuses and opinions. Democrats took their vote for granted; in 2024, a record share chose '
                        'Trump, on the <strong>economy</strong> and immigration.'),
-             'legende': 'LEGENDE_LATINOS',
-             'credit': 'CREDIT_LATINOS'},
+             'legende': 'New York, 9 June 2024: the crowd at the Puerto Rican Day Parade on Fifth Avenue, one of the country’s great Latino festivals.',
+             'credit': 'Photo: Deans Charbal / Wikimedia Commons, CC BY-SA 4.0'},
             {'annee': '1966', 'repere': '9 Jan · The “model minority”',
              'titre': 'The “model minority” myth hides huge gaps and pits minorities against each other.',
              'texte': ('The press holds up Asian Americans as proof that hard work pays. The cliché ignores the '
                        '<strong>poor refugees</strong> from Southeast Asia and is used to blame Black Americans for their '
                        'demands. It offers no shield from <strong>hate</strong>: Asians are still seen as foreigners.'),
-             'legende': 'LEGENDE_HAINE',
-             'credit': 'CREDIT_HAINE'},
+             'legende': 'Columbia, Maryland, 24 March 2021: a rally against anti-Asian hate, eight days after the Atlanta shootings.',
+             'credit': 'Photo: I’mInterestedInEverything / Wikimedia Commons, CC BY-SA 4.0'},
         ],
         'chiffres': [
             {'etiquette': 'Hispanic share of the population', 'grand': '20.5%',
