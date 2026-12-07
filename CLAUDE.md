@@ -1724,6 +1724,8 @@ propriétaire (règle « maquette d'abord », section 1).
     « À la une » (`une={'us': 18}`).
     **Fiche 19 « L'immigration » en ligne** (7 décembre 2026, Premium, module `fiches/immigration.py`, images
     `etats-unis/images/immig-*.webp` + `immigration-loi-1965.webp`, immigrants sur un paquebot vers 1906 en héros) ; « À la une » (`une={'us': 19}`).
+    **Fiche 20 « La frontière avec le Mexique » en ligne** (7 décembre 2026, Premium, module `fiches/frontiere.py`, images
+    `etats-unis/images/front-*.webp` + `immigration-mur-tijuana.webp`, clôture qui entre dans le Pacifique en héros) ; « À la une » (`une={'us': 20}`).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le

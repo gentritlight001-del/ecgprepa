@@ -39,17 +39,17 @@ FICHE = {
              'description': ('Fiche express sur la frontière entre les États-Unis et le Mexique : une frontière née d’une guerre, '
                              'le programme Bracero, l’ALENA et le désert, le mur, la crise de l’asile et la fermeture depuis 2025. '
                              'En anglais, avec une version française.')},
-    'heros': {'img': 'heros', 'cadre': '50% 50%'},
+    'heros': {'img': 'heros', 'cadre': '30% 50%'},
     'idees': [
-        {'img': 'borne', 'cadre': '50% 50%'},
-        {'img': 'bracero', 'cadre': '50% 40%'},
+        {'img': 'borne', 'cadre': '40% 50%'},
+        {'img': 'bracero', 'cadre': '50% 60%'},
         {'img': 'croix', 'cadre': '50% 50%'},
         {'img': 'prototypes', 'cadre': '50% 50%'},
         {'img': 'fermeture', 'cadre': '50% 50%'},
     ],
     'images': {
         'heros': 'images/front-heros.webp',
-        'borne': 'images/front-borne-40.webp',
+        'borne': 'images/front-cession-1848.webp',
         'bracero': 'images/front-bracero.webp',
         'croix': 'images/immigration-mur-tijuana.webp',
         'prototypes': 'images/front-prototypes.webp',
@@ -102,45 +102,45 @@ TEXTE = {
                      '<span style="white-space:nowrap">Mexique. »</span>'),
         'citation_src': ('Donald Trump, discours de candidature, Trump Tower, New York, 16 juin 2015 (« I will build a great, '
                          'great wall on our southern border, and I will have Mexico pay for that wall », traduit)'),
-        'heros_alt': 'HEROS_ALT_FR',
-        'heros_legende': 'HEROS_LEGENDE_FR',
-        'heros_credit': 'HEROS_CREDIT_FR',
+        'heros_alt': 'La clôture frontière qui s’avance dans l’océan Pacifique, sur une plage au soleil couchant',
+        'heros_legende': 'Border Field State Park (Californie), décembre 2014 : la clôture qui sépare San Diego de Tijuana s’avance jusque dans le Pacifique.',
+        'heros_credit': 'Photo : Tony Webster, CC BY 2.0',
         'idees': [
             {'annee': '1848', 'repere': '2 févr. · Le traité de Guadalupe Hidalgo',
              'titre': 'La frontière est née d’une guerre : le Sud-Ouest américain a d’abord été mexicain.',
              'texte': ('Vaincu, le Mexique cède <strong>55 %</strong> de son territoire : la Californie, le Nevada, l’Utah, '
                        'l’Arizona, le Nouveau-Mexique. La frontière passe sur des habitants qui n’ont pas bougé : '
                        'l’<strong>héritage hispanique</strong> du Sud-Ouest est plus ancien que la frontière elle-même.'),
-             'legende': 'LEGENDE_BORNE_FR',
-             'credit': 'CREDIT_BORNE_FR'},
+             'legende': 'En rouge, la cession mexicaine de 1848 : les terres que le Mexique cède aux États-Unis au traité de Guadalupe Hidalgo (le Texas, annexé en 1845, n’en fait pas partie).',
+             'credit': 'Carte : Kballen / Wikimedia Commons, CC BY 3.0'},
             {'annee': '1942', 'repere': '4 août · Le programme Bracero',
              'titre': 'Pendant des décennies, l’Amérique ouvre la frontière quand elle a besoin de bras.',
              'texte': ('En pleine guerre, Washington fait venir des ouvriers agricoles mexicains sous contrat : '
                        '<strong>4,6 millions</strong> de contrats jusqu’en 1964. Ils récoltent sans droit de s’installer. Le '
                        'programme fermé, les besoins demeurent : l’immigration <strong>clandestine</strong> prend le relais.'),
-             'legende': 'LEGENDE_BRACERO_FR',
-             'credit': 'CREDIT_BRACERO_FR'},
+             'legende': 'Los Angeles, 1942 : les premiers ouvriers mexicains du programme Bracero descendent du train, valises à la main.',
+             'credit': 'Photo : Dorothea Lange / Farm Security Administration, domaine public'},
             {'annee': '1994', 'repere': '1er janv. · L’ALENA entre en vigueur',
              'titre': 'Depuis 1994, la frontière s’ouvre aux marchandises et se ferme aux hommes.',
              'texte': ('L’<strong>ALENA</strong> supprime les droits de douane l’année même où l’opération Gatekeeper '
                        'verrouille les passages urbains de San Diego. Les migrants traversent alors le désert : la frontière '
                        'devient la route terrestre la plus <strong>meurtrière</strong> du monde.'),
-             'legende': 'LEGENDE_CROIX_FR',
-             'credit': 'CREDIT_CROIX_FR'},
+             'legende': 'Tijuana (Mexique), mai 2006 : sur le mur frontalier, des croix rappellent les migrants morts en tentant de passer ; l’une porte « No identificado ».',
+             'credit': 'Photo : © Tomas Castelazo, www.tomascastelazo.com / Wikimedia Commons, CC BY-SA 4.0'},
             {'annee': '2017', 'repere': '25 janv. · Le décret sur le mur',
              'titre': 'Le mur est d’abord un symbole politique : il rassure plus qu’il n’arrête.',
              'texte': ('Promis « payé par le Mexique », il est financé par les contribuables américains, et fait surtout de '
                        '<strong>clôtures remplacées</strong>. Relancé en 2025, le chantier avance lentement. Or la drogue passe '
                        'surtout par les <strong>postes-frontières</strong>, que le mur ne ferme pas.'),
-             'legende': 'États-Unis, près de San Diego, octobre 2017 : les huit prototypes du mur testés par le gouvernement, face à la clôture qui sépare la Californie de Tijuana.',
+             'legende': 'Près de San Diego (Californie), 17 octobre 2017 : des ouvriers achèvent les prototypes du mur que le gouvernement va tester, le long de la frontière.',
              'credit': 'Photo : douanes et police des frontières américaines (CBP), domaine public'},
             {'annee': '2025', 'repere': '20 janv. · L’urgence à la frontière',
              'titre': 'Après la crise de l’asile, la frontière est presque fermée depuis 2025.',
              'texte': ('Fin 2023, près de <strong>250 000</strong> arrestations par mois : un record qui pèse sur l’élection '
                        'de 2024. Depuis 2025, l’<strong>asile</strong> est quasi suspendu, l’armée patrouille et les passages '
                        'tombent au plus bas depuis la fin des années 1960.'),
-             'legende': 'LEGENDE_2025_FR',
-             'credit': 'CREDIT_2025_FR'},
+             'legende': 'Calexico (Californie), 4 juillet 2025 : un soldat de l’armée américaine patrouille à pied le long du mur, en appui de la police des frontières.',
+             'credit': 'Photo : Dominic Atlas / armée américaine, domaine public'},
         ],
         'chiffres': [
             {'etiquette': 'Arrestations à la frontière, sur un an', 'grand': '98 700',
@@ -204,45 +204,45 @@ TEXTE = {
         'citation': ('“I will build a great, great wall on our southern border, and I will have Mexico pay for that '
                      '<span style="white-space:nowrap">wall.”</span>'),
         'citation_src': 'Donald Trump, speech announcing his candidacy, Trump Tower, New York, 16 June 2015',
-        'heros_alt': 'HEROS_ALT_EN',
-        'heros_legende': 'HEROS_LEGENDE_EN',
-        'heros_credit': 'HEROS_CREDIT_EN',
+        'heros_alt': 'The border fence running into the Pacific Ocean, on a beach in the late afternoon sun',
+        'heros_legende': 'Border Field State Park, California, December 2014: the fence that separates San Diego from Tijuana runs right into the Pacific.',
+        'heros_credit': 'Photo: Tony Webster, CC BY 2.0',
         'idees': [
             {'annee': '1848', 'repere': '2 Feb · The Treaty of Guadalupe Hidalgo',
              'titre': 'The border was born of a war: the American Southwest was Mexican first.',
              'texte': ('Defeated, Mexico gives up <strong>55%</strong> of its territory: California, Nevada, Utah, Arizona, New '
                        'Mexico. The border moves over people who never moved: the Southwest’s <strong>Hispanic heritage</strong> '
                        'is older than the border itself.'),
-             'legende': 'LEGENDE_BORNE_EN',
-             'credit': 'CREDIT_BORNE_EN'},
+             'legende': 'In red, the Mexican Cession of 1848: the land Mexico gave up to the United States in the Treaty of Guadalupe Hidalgo (Texas, annexed in 1845, is not part of it).',
+             'credit': 'Map: Kballen / Wikimedia Commons, CC BY 3.0'},
             {'annee': '1942', 'repere': '4 Aug · The Bracero Program',
              'titre': 'For decades, America opened the border whenever it needed workers.',
              'texte': ('In the middle of the war, Washington brings in Mexican farm workers on contracts: <strong>4.6 '
                        'million</strong> contracts until 1964. They harvest crops with no right to settle. Once the program ends, '
                        'the demand remains: <strong>illegal</strong> immigration takes over.'),
-             'legende': 'LEGENDE_BRACERO_EN',
-             'credit': 'CREDIT_BRACERO_EN'},
+             'legende': 'Los Angeles, 1942: the first Mexican workers of the Bracero Program step off the train, suitcases in hand.',
+             'credit': 'Photo: Dorothea Lange / Farm Security Administration, public domain'},
             {'annee': '1994', 'repere': '1 Jan · NAFTA comes into force',
              'titre': 'Since 1994, the border has opened to goods and closed to people.',
              'texte': ('<strong>NAFTA</strong> removes tariffs in the very year Operation Gatekeeper seals off the urban crossings '
                        'of San Diego. Migrants then cross the desert: the border becomes the <strong>deadliest</strong> land '
                        'route in the world.'),
-             'legende': 'LEGENDE_CROIX_EN',
-             'credit': 'CREDIT_CROIX_EN'},
+             'legende': 'Tijuana, Mexico, May 2006: on the border wall, crosses remember the migrants who died trying to cross; one reads “No identificado”.',
+             'credit': 'Photo: © Tomas Castelazo, www.tomascastelazo.com / Wikimedia Commons, CC BY-SA 4.0'},
             {'annee': '2017', 'repere': '25 Jan · The executive order on the wall',
              'titre': 'The wall is above all a political symbol: it reassures more than it stops.',
              'texte': ('Promised as “paid for by Mexico”, it is funded by American taxpayers and mostly made of <strong>replaced '
                        'fencing</strong>. Revived in 2025, construction moves slowly. Yet drugs mostly come through <strong>ports '
                        'of entry</strong>, which a wall does not close.'),
-             'legende': 'United States, near San Diego, October 2017: the eight wall prototypes tested by the government, facing the fence that separates California from Tijuana.',
+             'legende': 'Near San Diego, California, 17 October 2017: construction crews finish the wall prototypes the government is about to test, along the border.',
              'credit': 'Photo: U.S. Customs and Border Protection (CBP), public domain'},
             {'annee': '2025', 'repere': '20 Jan · The border emergency',
              'titre': 'After the asylum crisis, the border has been all but closed since 2025.',
              'texte': ('In late 2023, nearly <strong>250,000</strong> arrests a month: a record that weighs on the 2024 election. '
                        'Since 2025, <strong>asylum</strong> has been all but suspended, the army patrols, and crossings have '
                        'fallen to their lowest level since the late 1960s.'),
-             'legende': 'LEGENDE_2025_EN',
-             'credit': 'CREDIT_2025_EN'},
+             'legende': 'Calexico, California, 4 July 2025: a U.S. Army soldier patrols on foot along the wall, in support of the Border Patrol.',
+             'credit': 'Photo: Dominic Atlas / U.S. Army, public domain'},
         ],
         'chiffres': [
             {'etiquette': 'Border arrests in one year', 'grand': '98,700',
