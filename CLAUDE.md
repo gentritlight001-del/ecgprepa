@@ -1718,6 +1718,10 @@ propriétaire (règle « maquette d'abord », section 1).
     **Fiche 17 « Le rêve américain » en ligne** (7 décembre 2026, Premium, module `fiches/reve.py`, images
     `etats-unis/images/reve-*.webp` et `reve-americain-*.webp` de l'ancien chapitre, maison de tourbe des Haumont (Nebraska, 1886) en
     héros ; la photo « Migrant Mother » reste réservée à la fiche 18) ; « À la une » (`une={'us': 17}`).
+    **Fiche 18 « La pauvreté et les inégalités » en ligne** (7 décembre 2026, Premium, module `fiches/pauvrete.py`, images
+    `etats-unis/images/pauv-*.webp`, « Migrant Mother » de Dorothea Lange en héros), d'après la planche modèle validée (« Poverty
+    and inequality ») revue pour ne rien reprendre des fiches 04 (dates de 1965 et 1996, « the safety net ») et 17 ;
+    « À la une » (`une={'us': 18}`).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
