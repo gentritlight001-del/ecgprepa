@@ -28,7 +28,7 @@ IMAGES_EN = IMAGES = {
            6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constit-we-the-people.webp',
            8: 'etats-unis/images/fede-capitole-texas.webp', 9: 'etats-unis/images/pres-nixon-depart.webp',
            10: 'etats-unis/images/congres-etat-union-2019.webp', 11: 'etats-unis/images/cour-salle-audience.webp',
-           12: 'etats-unis/images/elec-file-brooklyn.webp', 13: 'etats-unis/images/elections-trump-meeting.webp',
+           12: 'etats-unis/images/elec-file-brooklyn.webp', 13: 'etats-unis/images/argent-k-street.webp',
            14: 'etats-unis/images/constitution-gerrymander.webp', 15: ACT + 'us-no-kings-vote-early-2026.webp',
            17: 'etats-unis/images/reve-americain-maison-tourbe.webp', 18: 'etats-unis/images/reve-americain-mere-migrante.webp',
            19: 'etats-unis/images/immigration-loi-1965.webp', 20: 'etats-unis/images/immigration-mur-tijuana.webp',
@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal', 'la-guerre-froide', 'le-11-septembre', 'la-constitution', 'le-federalisme', 'les-pouvoirs-du-president', 'le-congres', 'la-cour-supreme', 'l-election-presidentielle-et-le-college-electoral'}  # slugs des fiches déjà écrites
+FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal', 'la-guerre-froide', 'le-11-septembre', 'la-constitution', 'le-federalisme', 'les-pouvoirs-du-president', 'le-congres', 'la-cour-supreme', 'l-election-presidentielle-et-le-college-electoral', 'l-argent-en-politique-et-le-lobbying'}  # slugs des fiches déjà écrites
 
 
 def nbsp(t):
@@ -296,8 +296,8 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 12}, une_index=True,
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre pourquoi les Américains élisent leur président par des grands électeurs, et ce que ce scrutin indirect change.',
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 13}, une_index=True,
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre le poids des dons, des super PACs et des lobbyistes dans la démocratie américaine.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
