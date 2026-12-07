@@ -28,7 +28,7 @@ De mémoire (histoire classique, non revérifiée en ligne) : arrêt Marbury v. 
 Marshall (« It is emphatically the province and duty of the Judicial Department to say what the law is ») ; Marshall
 président de la Cour de 1801 à 1835 ; Brown v. Board (1954) ; Obergefell v. Hodges, 26 juin 2015, 5 voix contre 4 ; refus
 du Sénat d'examiner Merrick Garland en 2016 ; confirmation de Barrett le 26 octobre 2020 par 52 voix contre 48, huit jours
-avant l'élection, sans voix démocrate, serment constitutionnel reçu par Clarence Thomas ; votes de Scalia (98 contre 0,
+avant l'élection, sans voix démocrate ; votes de Scalia (98 contre 0,
 1986) et de Ginsburg (96 contre 3, 1993) ; durée moyenne des fonctions de 14,9 ans (1789-1970) et de 26,1 ans pour les
 juges partis depuis 1970 (Calabresi et Lindgren) ; approbation à 58 % à l'été 2020 (Gallup) ; Dobbs, 24 juin 2022 ;
 SFFA v. Harvard, 29 juin 2023 ; voyages offerts à Clarence Thomas par Harlan Crow (ProPublica, avril 2023) ; code de conduite
@@ -51,7 +51,7 @@ FICHE = {
     'idees': [
         {'img': 'marshall', 'cadre': '50% 22%'},
         {'img': 'obergefell', 'cadre': '50% 35%'},
-        {'img': 'barrett', 'cadre': '50% 50%'},
+        {'img': 'barrett', 'cadre': '0% 50%'},
         {'img': 'juges', 'cadre': '50% 45%'},
         {'img': 'biden', 'cadre': '50% 50%'},
     ],
@@ -73,7 +73,7 @@ FICHE = {
         ('a conservative majority', 'une majorité conservatrice'),
         ('a dissenting opinion', 'une opinion dissidente'),
         ('court-packing', 'l’élargissement partisan de la Cour'),
-        ('a binding code of ethics', 'un code de déontologie contraignant'),
+        ('a code of ethics', 'un code de déontologie'),
         ('legitimacy', 'la légitimité'),
     ],
     'article': {
@@ -144,10 +144,10 @@ TEXTE = {
                        '</strong>. En 2020, il confirme pourtant Amy Coney Barrett <strong>huit jours avant</strong> le '
                        'scrutin.'),
              'legende': ('Washington, 26 octobre 2020 : sur la pelouse sud de la Maison-Blanche, Donald Trump présente Amy Coney '
-                         'Barrett, aux côtés de son mari ; à droite, le juge Clarence Thomas, qui lui fait prêter serment.'),
+                         'Barrett, aux côtés de son mari, juste avant qu’elle prête serment.'),
              'credit': 'Photo : Maison-Blanche, domaine public'},
             {'annee': '2023', 'repere': '29 juin · Fin de la discrimination positive',
-             'titre': 'Avec six juges sur neuf, la majorité conservatrice défait des jurisprudences vieilles de plusieurs décennies.',
+             'titre': 'Avec six juges sur neuf, la majorité conservatrice défait des jurisprudences établies.',
              'texte': ('En 2022, l’arrêt Dobbs supprime le <strong>droit fédéral à l’avortement</strong>. En 2023, la Cour '
                        'interdit aux universités de tenir compte de la race dans leurs admissions : c’est la fin de la '
                        '<strong>discrimination positive</strong>. Les trois juges nommés par Trump font <strong>basculer'
@@ -256,10 +256,10 @@ TEXTE = {
                        'consider Merrick Garland, Obama’s pick, because it was an <strong>election year</strong>. In 2020, it '
                        'confirmed Amy Coney Barrett <strong>eight days before</strong> the vote.'),
              'legende': ('Washington, 26 October 2020: on the South Lawn of the White House, Donald Trump presents Amy Coney '
-                         'Barrett, next to her husband; on the right, Justice Clarence Thomas, who swears her in.'),
+                         'Barrett, next to her husband, just before she takes the oath.'),
              'credit': 'Photo: White House, public domain'},
             {'annee': '2023', 'repere': '29 June · Affirmative action ends',
-             'titre': 'With six seats out of nine, the conservative majority is undoing decades-old precedents.',
+             'titre': 'With six seats out of nine, the conservative majority is undoing established precedents.',
              'texte': ('In 2022, Dobbs ended the <strong>federal right to abortion</strong>. In 2023, the Court barred universities '
                        'from considering race in admissions: the end of <strong>affirmative action</strong>. The three justices '
                        'appointed by Trump <strong>tipped the balance</strong>.'),

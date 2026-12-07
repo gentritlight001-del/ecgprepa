@@ -52,6 +52,8 @@ amendement (vote à 18 ans, 1971) ; 14e amendement ratifié le 9 juillet 1868 ; 
 Vérifié en ligne (Britannica, SCOTUSblog, Cornell LII, Constitution Center) : District of Columbia v. Heller, 26 juin 2008,
 5 voix contre 4, opinion de Scalia, droit individuel de détenir une arme pour se défendre chez soi ; Dick Heller, gardien de
 sécurité armé ; Obergefell v. Hodges, 26 juin 2015, 5 voix contre 4, 14e amendement (due process et equal protection).
+Retouche du chef de projet (7 décembre 2026) : dates Obergefell et Marbury retirées (elles sont des idées de la fiche 11),
+remplacées par le 26e amendement (ratifié le 1er juillet 1971, le plus rapide) et Miranda v. Arizona (13 juin 1966) : de mémoire.
 Dobbs, Roe et le shutdown sont laissés aux fiches 08, 10 et 11 (la photo du shutdown reste pour l'idée des contre-pouvoirs).
 """
 
@@ -203,21 +205,21 @@ TEXTE = {
         'dates_s': 'la plus récente en premier : la Constitution change par les amendements et par les juges',
         'sens': {'v': '✎ On amende le texte', 'r': '⚖ Les juges le relisent'},
         'dates': [
-            {'date': '26 juin 2015', 'sens': 'r', 'titre': 'L’arrêt Obergefell',
-             'texte': ('La Cour tire du 14e amendement un <strong>droit au mariage</strong> pour les couples de même sexe : '
-                       'une lecture de <strong>Constitution vivante</strong>, adoptée par 5 voix contre 4.')},
             {'date': '7 mai 1992', 'sens': 'v', 'titre': 'Le 27e amendement, 202 ans après',
              'texte': ('Proposé en 1789, il interdit aux élus du Congrès de <strong>s’augmenter</strong> en cours de mandat. '
                        'Relancé par un étudiant, il est ratifié <strong>202 ans</strong> après son vote.')},
+            {'date': '1er juil. 1971', 'sens': 'v', 'titre': 'Le 26e amendement',
+             'texte': ('En pleine guerre du Vietnam, le <strong>droit de vote à 18 ans</strong> est ratifié en à peine plus '
+                       'de trois mois : l’amendement le plus <strong>rapide</strong> de l’histoire.')},
+            {'date': '13 juin 1966', 'sens': 'r', 'titre': 'L’arrêt Miranda contre Arizona',
+             'texte': ('La Cour lit le 5e amendement comme un <strong>droit de se taire</strong> : la police doit en avertir '
+                       'tout suspect avant l’interrogatoire, d’où les fameux « <strong>droits Miranda</strong> ».')},
             {'date': '18 août 1920', 'sens': 'v', 'titre': 'Le 19e amendement',
              'texte': ('Le Tennessee, 36e État à le ratifier, donne aux femmes le <strong>droit de vote</strong> dans tout le '
                        'pays, après soixante-dix ans de <strong>combat</strong> des suffragistes.')},
             {'date': '9 juil. 1868', 'sens': 'v', 'titre': 'Le 14e amendement',
              'texte': ('Toute personne née sur le sol américain est <strong>citoyenne</strong>, et chaque État doit à tous '
                        'l’<strong>égale protection des lois</strong> : la base de presque toutes les luttes pour l’égalité.')},
-            {'date': '24 févr. 1803', 'sens': 'r', 'titre': 'L’arrêt Marbury contre Madison',
-             'texte': ('Le juge <strong>John Marshall</strong> pose que c’est aux juges de dire ce que dit la Constitution : la '
-                       'Cour peut <strong>annuler une loi</strong> contraire au texte.')},
         ],
         'article_resume': ('Le <strong>20 février 2026</strong>, par 6 voix contre 3, la Cour suprême annule les droits de douane '
                            'de Trump : la Constitution réserve ce pouvoir au <strong>Congrès</strong>, pas au président seul.'),
@@ -320,21 +322,21 @@ TEXTE = {
         'dates_s': 'the most recent first: the Constitution changes through amendments and through the judges',
         'sens': {'v': '✎ The text is amended', 'r': '⚖ The judges reread it'},
         'dates': [
-            {'date': '26 June 2015', 'sens': 'r', 'titre': 'Obergefell v. Hodges',
-             'texte': ('The Court draws from the 14th Amendment a <strong>right to marry</strong> for same-sex couples: a '
-                       '<strong>living Constitution</strong> reading, adopted 5 to 4.')},
             {'date': '7 May 1992', 'sens': 'v', 'titre': 'The 27th Amendment, 202 years later',
              'texte': ('Proposed in 1789, it bars members of Congress from <strong>raising their own pay</strong> during their '
                        'term. Revived by a student, it was ratified <strong>202 years</strong> after it was passed.')},
+            {'date': '1 July 1971', 'sens': 'v', 'titre': 'The 26th Amendment',
+             'texte': ('In the middle of the Vietnam War, the <strong>vote at 18</strong> was ratified in just over three '
+                       'months: the <strong>fastest</strong> amendment in history.')},
+            {'date': '13 June 1966', 'sens': 'r', 'titre': 'Miranda v. Arizona',
+             'texte': ('The Court reads the 5th Amendment as a <strong>right to remain silent</strong>: the police must warn '
+                       'every suspect before questioning, hence the famous <strong>Miranda rights</strong>.')},
             {'date': '18 Aug 1920', 'sens': 'v', 'titre': 'The 19th Amendment',
              'texte': ('Tennessee, the 36th state to ratify it, gives women the <strong>right to vote</strong> across the country, '
                        'after seventy years of <strong>struggle</strong> by the suffragists.')},
             {'date': '9 July 1868', 'sens': 'v', 'titre': 'The 14th Amendment',
              'texte': ('Every person born on American soil is a <strong>citizen</strong>, and every state owes all people the '
                        '<strong>equal protection of the laws</strong>: the basis of nearly every struggle for equality.')},
-            {'date': '24 Feb 1803', 'sens': 'r', 'titre': 'Marbury v. Madison',
-             'texte': ('Chief Justice <strong>John Marshall</strong> declares that it is for judges to say what the Constitution '
-                       'says: the Court can <strong>strike down a law</strong> that violates it.')},
         ],
         'article_resume': ('On <strong>20 February 2026</strong>, by 6 votes to 3, the Supreme Court struck down Trump’s tariffs: '
                            'the Constitution gives that power to <strong>Congress</strong>, not to the president alone.'),

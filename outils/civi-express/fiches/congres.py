@@ -49,7 +49,7 @@ Faits vérifiés le 6 et le 7 décembre 2026 (recherche web) :
 De mémoire (histoire classique, non revérifiée en ligne) : 435 représentants élus pour deux ans, deux sénateurs par État
 élus pour six ans, 535 élus en tout ; compromis du Connecticut adopté le 16 juillet 1787 ; seuil de clôture abaissé des deux
 tiers aux trois cinquièmes le 7 mars 1975 ; la Chambre met en accusation, le Sénat juge ; le Sénat confirme ministres,
-ambassadeurs et juges ; shutdown de 1995-1996 de 21 jours ; traité soumis aux deux tiers du Sénat ; le plan de Roosevelt
+ambassadeurs et juges ; traité soumis aux deux tiers du Sénat ; le plan de Roosevelt
 visait à nommer des juges favorables au New Deal ; délégation au président des droits de douane et des urgences nationales ;
 dans le film de Capra, Jefferson Smith tient la parole près d'une journée.
 """
@@ -185,11 +185,10 @@ TEXTE = {
         'chiffres': [
             {'etiquette': 'Habitants pour deux sénateurs, en millions, 2025', 'grand': '× 67',
              'barres': [('Californie', '39,4', 39.4, 'r'), ('Wyoming', '0,59', 0.59, 'e')],
-             'texte': ('Chaque État a <strong>deux sénateurs</strong> : au Sénat, la voix d’un habitant du Wyoming pèse donc '
+             'texte': ('Chaque État a <strong>deux sénateurs</strong>, du plus peuplé au plus petit : au Sénat, la voix d’un habitant du Wyoming pèse donc '
                        '<strong>67 fois plus</strong> que celle d’un Californien.')},
             {'etiquette': 'Les plus longs shutdowns, en jours', 'grand': '43 jours', 'taille': 44,
-             'barres': [('2025', '43 jours', 43, 'r'), ('2018-2019', '35 jours', 35, 'e'), ('1995-1996', '21 jours', 21, 'e'),
-                        ('2013', '16 jours', 16, 'e')],
+             'barres': [('2025', '43 jours', 43, 'r'), ('2018-2019', '35 jours', 35, 'e'), ('2013', '16 jours', 16, 'e')],
              'texte': ('Le record de <strong>l’automne 2025</strong> n’a pas suffi : début 2026, la Sécurité intérieure reste '
                        'encore <strong>76 jours</strong> sans budget.')},
             {'etiquette': 'Lois votées avant les élections de mi-mandat', 'grand': '121',
@@ -302,11 +301,10 @@ TEXTE = {
         'chiffres': [
             {'etiquette': 'People per two senators, in millions, 2025', 'grand': '× 67',
              'barres': [('California', '39.4', 39.4, 'r'), ('Wyoming', '0.59', 0.59, 'e')],
-             'texte': ('Every state has <strong>two senators</strong>: in the Senate, a Wyoming resident’s vote therefore weighs '
+             'texte': ('Every state has <strong>two senators</strong>, from the largest to the smallest: in the Senate, a Wyoming resident’s vote therefore weighs '
                        '<strong>67 times more</strong> than a Californian’s.')},
             {'etiquette': 'The longest shutdowns, in days', 'grand': '43 days', 'taille': 44,
-             'barres': [('2025', '43 days', 43, 'r'), ('2018-2019', '35 days', 35, 'e'), ('1995-1996', '21 days', 21, 'e'),
-                        ('2013', '16 days', 16, 'e')],
+             'barres': [('2025', '43 days', 43, 'r'), ('2018-2019', '35 days', 35, 'e'), ('2013', '16 days', 16, 'e')],
              'texte': ('The record of <strong>autumn 2025</strong> was not the end: in early 2026, Homeland Security went '
                        '<strong>76 days</strong> without funding.')},
             {'etiquette': 'Laws passed before the midterm elections', 'grand': '121',
