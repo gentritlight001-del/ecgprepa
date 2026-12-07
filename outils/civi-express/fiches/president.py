@@ -104,7 +104,7 @@ FICHE = {
 TEXTE = {
     'fr': {
         'ligne': 'États-Unis · Fiche 09 · à lire en 5 minutes',
-        'maj': '6 décembre 2026',
+        'maj': '7 décembre 2026',
         'titre_h1': 'Les pouvoirs<br>du président',
         'intro': ('Le président des États-Unis réunit ce que la France partage entre deux têtes : il est à la fois '
                   '<strong>chef de l’État et chef du gouvernement</strong>. Élu pour quatre ans, il commande une administration '
@@ -217,7 +217,7 @@ TEXTE = {
     },
     'en': {
         'ligne': 'United States · Fiche 09 · 5-minute read',
-        'maj': '6 December 2026',
+        'maj': '7 December 2026',
         'titre_h1': 'Presidential<br>power',
         'intro': ('The president of the United States combines what France splits between two leaders: he is both '
                   '<strong>head of state and head of government</strong>. Elected for four years, he runs a vast administration '

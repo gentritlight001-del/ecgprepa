@@ -106,7 +106,7 @@ FICHE = {
 TEXTE = {
     'fr': {
         'ligne': 'États-Unis · Fiche 08 · à lire en 5 minutes',
-        'maj': '6 décembre 2026',
+        'maj': '7 décembre 2026',
         'titre_h1': 'Le<br>fédéralisme',
         'intro': ('Les États-Unis sont une <strong>fédération</strong> : le pouvoir y est partagé entre le gouvernement de '
                   'Washington et <strong>50 États</strong> qui ont chacun leur constitution, leur gouverneur, leur parlement et '
@@ -227,7 +227,7 @@ TEXTE = {
     },
     'en': {
         'ligne': 'United States · Fiche 08 · 5-minute read',
-        'maj': '6 December 2026',
+        'maj': '7 December 2026',
         'titre_h1': 'American<br>federalism',
         'intro': ('The United States is a <strong>federation</strong>: power is shared between the government in Washington and '
                   '<strong>50 states</strong>, each with its own constitution, governor, legislature and courts. This balance has '

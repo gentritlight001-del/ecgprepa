@@ -101,7 +101,7 @@ FICHE = {
 TEXTE = {
     'fr': {
         'ligne': 'États-Unis · Fiche 12 · à lire en 5 minutes',
-        'maj': '6 décembre 2026',
+        'maj': '7 décembre 2026',
         'titre_h1': 'L’élection<br>présidentielle',
         'intro': ('Tous les quatre ans, le premier mardi après le premier lundi de novembre, les Américains votent pour un '
                   'président. Mais leur bulletin ne l’élit pas directement : il désigne des <strong>grands électeurs</strong>, '
@@ -213,7 +213,7 @@ TEXTE = {
     },
     'en': {
         'ligne': 'United States · Fiche 12 · 5-minute read',
-        'maj': '6 December 2026',
+        'maj': '7 December 2026',
         'titre_h1': 'Electing the<br>president',
         'intro': ('Every four years, on the first Tuesday after the first Monday in November, Americans vote for a president. '
                   'But their ballot does not elect him directly: it chooses <strong>electors</strong>, state by state, under rules '

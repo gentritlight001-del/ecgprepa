@@ -102,7 +102,7 @@ FICHE = {
 TEXTE = {
     'fr': {
         'ligne': 'États-Unis · Fiche 11 · à lire en 5 minutes',
-        'maj': '6 décembre 2026',
+        'maj': '7 décembre 2026',
         'titre_h1': 'La Cour<br>suprême',
         'intro': ('Neuf juges, nommés à vie, siègent au sommet de la justice fédérale. Chaque année, ils ne retiennent que '
                   '<strong>quelques dizaines d’affaires</strong> parmi des milliers de requêtes, mais leurs arrêts s’imposent '
@@ -219,7 +219,7 @@ TEXTE = {
     },
     'en': {
         'ligne': 'United States · Fiche 11 · 5-minute read',
-        'maj': '6 December 2026',
+        'maj': '7 December 2026',
         'titre_h1': 'The Supreme<br>Court',
         'intro': ('Nine justices, appointed for life, sit at the top of the federal judiciary. Each year they take only '
                   '<strong>a few dozen cases</strong> out of thousands of petitions, yet their rulings bind the whole country. '

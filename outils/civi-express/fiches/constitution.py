@@ -119,7 +119,7 @@ FICHE = {
 TEXTE = {
     'fr': {
         'ligne': 'États-Unis · Fiche 07 · à lire en 5 minutes',
-        'maj': '6 décembre 2026',
+        'maj': '7 décembre 2026',
         'titre_h1': 'La<br>Constitution',
         'intro': ('Signée à Philadelphie en 1787, en vigueur depuis 1789, la Constitution des États-Unis tient en '
                   '<strong>quatre pages et sept articles</strong>, complétés au fil du temps par des amendements. Elle organise '
@@ -238,7 +238,7 @@ TEXTE = {
     },
     'en': {
         'ligne': 'United States · Fiche 07 · 5-minute read',
-        'maj': '6 December 2026',
+        'maj': '7 December 2026',
         'titre_h1': 'The<br>Constitution',
         'intro': ('Signed in Philadelphia in 1787 and in force since 1789, the Constitution of the United States fits on '
                   '<strong>four pages and seven articles</strong>, supplemented over time by amendments. It organizes the federal '

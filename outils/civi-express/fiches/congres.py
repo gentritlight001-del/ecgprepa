@@ -119,7 +119,7 @@ FICHE = {
 TEXTE = {
     'fr': {
         'ligne': 'États-Unis · Fiche 10 · à lire en 5 minutes',
-        'maj': '6 décembre 2026',
+        'maj': '7 décembre 2026',
         'titre_h1': 'Le<br>Congrès',
         'intro': ('Le Congrès est le premier pouvoir de la Constitution : l’article I, avant même le président, lui confie '
                   '<strong>la loi et l’argent</strong>. Il siège au Capitole, à Washington, et réunit deux chambres, la Chambre '
@@ -236,7 +236,7 @@ TEXTE = {
     },
     'en': {
         'ligne': 'United States · Fiche 10 · 5-minute read',
-        'maj': '6 December 2026',
+        'maj': '7 December 2026',
         'titre_h1': 'The US<br>Congress',
         'intro': ('Congress is the first branch in the Constitution: Article I, before it even mentions the president, gives it '
                   '<strong>lawmaking and money</strong>. It meets in the Capitol, in Washington, and has two chambers, the House '
