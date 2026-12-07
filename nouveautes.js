@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : Nidal Hasan, le tireur de Fort Hood, exécuté par un peloton, une première depuis 1961",
+"url": "actualites/en/articles/us-hasan-execution-peloton-fort-hood-2026.html",
+"image": "actualites/en/images/us-hasan-execution-peloton-fort-hood-2026.webp",
+"date": "2026-12-07T05:59:48+00:00"
+},
+{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1848,15 +1857,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/d-ou-venons-nous-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T08:43:46+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "États-Unis : le mouvement « No Kings » appelle à voter tôt avant les élections de mi-mandat",
-"url": "actualites/en/articles/us-no-kings-vote-early-2026.html",
-"image": "actualites/en/images/us-no-kings-vote-early-2026.webp",
-"date": "2026-10-18T08:28:47+00:00"
 },
 {
 "t": "fr",
