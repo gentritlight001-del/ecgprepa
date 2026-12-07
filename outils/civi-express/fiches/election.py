@@ -110,8 +110,8 @@ TEXTE = {
         'citation': '« Si le mode d’élection n’est pas parfait, il est du moins <span style="white-space:nowrap">excellent. »</span>',
         'citation_src': ('Alexander Hamilton, <em>Le Fédéraliste</em> n° 68, New York, 12 mars 1788 (« if the manner of it be '
                          'not perfect, it is at least excellent », traduit)'),
-        'heros_alt': 'Une longue file d’électeurs sur un trottoir de Brooklyn, le matin d’une élection',
-        'heros_legende': 'Brooklyn (New York), 4 novembre 2008 : une file d’électeurs devant un bureau de vote, le matin de l’élection présidentielle.',
+        'heros_alt': 'Une longue file d’électeurs sur un trottoir de Brooklyn, derrière un panneau « Vote here, vote aquí »',
+        'heros_legende': 'Brooklyn (New York), 4 novembre 2008 : une file d’électeurs devant un bureau de vote signalé en anglais, en espagnol, en chinois et en coréen, le jour de l’élection présidentielle.',
         'heros_credit': 'Photo : April Sikorski, CC BY-SA 2.0',
         'idees': [
             {'annee': '2024', 'repere': '17 déc. · Le vote des grands électeurs',
@@ -127,8 +127,8 @@ TEXTE = {
              'texte': ('La plupart des États votent toujours pour le même parti : les candidats y passent à peine. Ils '
                        'concentrent meetings et publicités sur les <strong>swing states</strong>, comme la Pennsylvanie ou le '
                        'Wisconsin. Un électeur de Californie pèse donc <strong>bien moins</strong> qu’un électeur du Michigan.'),
-             'legende': ('Madison (Wisconsin), 20 septembre 2024 : la foule à un meeting de Kamala Harris, dans l’un des sept '
-                         'États pivots de l’élection.'),
+             'legende': ('Madison (Wisconsin), 30 octobre 2024 : la foule d’un meeting de Kamala Harris sous les banderoles « Vote early », '
+                         'dans l’un des sept États pivots de l’élection.'),
              'credit': 'Photo : SecretName101, CC BY 4.0'},
             {'annee': '1992', 'repere': '15 oct. · Trois candidats au débat',
              'titre': 'Primaires et conventions font des partis des machines électorales, et le scrutin enferme le pays dans le bipartisme.',
@@ -221,8 +221,8 @@ TEXTE = {
                   'the <strong>legitimacy</strong> of the winner.'),
         'citation': '“If the manner of it be not perfect, it is at least <span style="white-space:nowrap">excellent.”</span>',
         'citation_src': 'Alexander Hamilton, <em>The Federalist</em> No. 68, New York, 12 March 1788',
-        'heros_alt': 'A long line of voters on a Brooklyn sidewalk on the morning of an election',
-        'heros_legende': 'Brooklyn, New York, 4 November 2008: a line of voters outside a polling station on the morning of the presidential election.',
+        'heros_alt': 'A long line of voters on a Brooklyn sidewalk, behind a “Vote here, vote aquí” sign',
+        'heros_legende': 'Brooklyn, New York, 4 November 2008: a line of voters outside a polling station signposted in English, Spanish, Chinese and Korean, on presidential election day.',
         'heros_credit': 'Photo: April Sikorski, CC BY-SA 2.0',
         'idees': [
             {'annee': '2024', 'repere': '17 Dec · The electors vote',
@@ -238,8 +238,8 @@ TEXTE = {
              'texte': ('Most states always vote for the same party, so candidates barely visit them. They pour their rallies and ads '
                        'into the <strong>swing states</strong>, such as Pennsylvania or Wisconsin. A voter in California therefore '
                        'counts for <strong>far less</strong> than a voter in Michigan.'),
-             'legende': ('Madison, Wisconsin, 20 September 2024: the crowd at a Kamala Harris rally, in one of the seven swing states '
-                         'of the election.'),
+             'legende': ('Madison, Wisconsin, 30 October 2024: the crowd at a Kamala Harris rally under “Vote early” banners, in one of '
+                         'the seven swing states of the election.'),
              'credit': 'Photo: SecretName101, CC BY 4.0'},
             {'annee': '1992', 'repere': '15 Oct · Three candidates on stage',
              'titre': 'Primaries and conventions turn the parties into election machines, and the voting system locks the country into a two-party system.',

@@ -42,13 +42,17 @@ pewresearch.org, cato.org ne sont pas joignables depuis la session : vérificati
 - Photos : page 1 de la Constitution (Archives nationales, domaine public) ; Truman au sanctuaire des Archives, 15 décembre 1952
   (Abbie Rowe, Archives nationales, domaine public) ; exemplaire officiel des douze amendements du 25 septembre 1789 (Archives
   nationales, domaine public) ; rassemblement pour l'ERA au Capitole de l'Illinois, 6 juin 1982 (Downtowngal, CC0) ;
-  manifestants devant la Cour suprême le 24 juin 2022 (John Brighenti, CC BY 2.0) ; barrière du shutdown devant le
+  Dick Heller à la CPAC, National Harbor (Maryland), 24 février 2018 (Gage Skidmore, CC BY-SA 2.0) ; barrière du shutdown devant le
   Washington Monument, 4 octobre 2013 (DrTorstenHenning, CC0).
 De mémoire (histoire classique, non revérifiée en ligne) : Constitution de quatre pages et sept articles ; « plus ancienne
 constitution nationale écrite encore en vigueur » (formule courante) ; serment présidentiel « preserve, protect and defend » ;
 premier amendement qui commence par « Congress shall make no law » ; amendements de la Reconstruction (1865-1870) ; 26e
 amendement (vote à 18 ans, 1971) ; 14e amendement ratifié le 9 juillet 1868 ; 19e amendement ratifié le 18 août 1920 (Tennessee,
-36e État) ; Marbury v. Madison, 24 février 1803 ; Roe v. Wade, 22 janvier 1973 ; Dobbs, 24 juin 2022.
+36e État) ; Marbury v. Madison, 24 février 1803 ; lecture originaliste du 2e amendement par Scalia dans Heller.
+Vérifié en ligne (Britannica, SCOTUSblog, Cornell LII, Constitution Center) : District of Columbia v. Heller, 26 juin 2008,
+5 voix contre 4, opinion de Scalia, droit individuel de détenir une arme pour se défendre chez soi ; Dick Heller, gardien de
+sécurité armé ; Obergefell v. Hodges, 26 juin 2015, 5 voix contre 4, 14e amendement (due process et equal protection).
+Dobbs, Roe et le shutdown sont laissés aux fiches 08, 10 et 11 (la photo du shutdown reste pour l'idée des contre-pouvoirs).
 """
 
 FICHE = {
@@ -67,7 +71,7 @@ FICHE = {
         {'img': 'shutdown', 'cadre': '62% 70%'},
         {'img': 'bor', 'cadre': '50% 0%'},
         {'img': 'era', 'cadre': '50% 60%'},
-        {'img': 'dobbs', 'cadre': '60% 50%'},
+        {'img': 'heller', 'cadre': '50% 30%'},
     ],
     'images': {
         'heros': 'images/constit-we-the-people.webp',
@@ -75,7 +79,7 @@ FICHE = {
         'shutdown': 'images/constit-shutdown-2013.webp',
         'bor': 'images/constit-bill-of-rights.webp',
         'era': 'images/constit-era-illinois.webp',
-        'dobbs': 'images/constit-cour-supreme-dobbs.webp',
+        'heller': 'images/constit-heller-2018.webp',
         'article': '../../../../actualites/en/images/trump-tariffs-supreme-court.webp',
     },
     'mots': [
@@ -138,7 +142,7 @@ TEXTE = {
                          '« sanctuaire » de la Déclaration d’indépendance, de la Constitution et du Bill of Rights.'),
              'credit': 'Photo : Abbie Rowe, Archives nationales, domaine public'},
             {'annee': '1788', 'repere': 'Le Fédéraliste n° 51',
-             'titre': 'La Constitution divise le pouvoir pour empêcher la tyrannie, quitte à paralyser le gouvernement.',
+             'titre': 'Le pouvoir est divisé pour empêcher la tyrannie, quitte à paralyser l’État.',
              'texte': ('Les fondateurs se méfient de tout pouvoir, même élu. Ils le partagent entre le Congrès, le président et '
                        'les juges, qui se <strong>surveillent</strong> les uns les autres : ce sont les <strong>freins et '
                        'contrepoids</strong>. « L’ambition doit contrecarrer l’ambition », écrit Madison. Le prix à payer est le '
@@ -156,7 +160,7 @@ TEXTE = {
                          'dix derniers deviennent le Bill of Rights.'),
              'credit': 'Document : Archives nationales des États-Unis, domaine public'},
             {'annee': '1982', 'repere': '30 juin · L’échec de l’ERA',
-             'titre': 'Changer la Constitution est presque impossible : le texte ne bouge qu’aux moments de rupture.',
+             'titre': 'Amender le texte est presque impossible : il ne bouge qu’aux moments de rupture.',
              'texte': ('Un amendement doit être voté par les <strong>deux tiers</strong> du Congrès, puis ratifié par les '
                        '<strong>trois quarts</strong> des États. Les grandes réformes naissent des crises : après la guerre de '
                        'Sécession, les trois amendements de la <strong>Reconstruction</strong> refondent le pays. '
@@ -164,15 +168,15 @@ TEXTE = {
              'legende': ('Springfield (Illinois), 6 juin 1982 : rassemblement pour l’amendement sur l’égalité des droits (ERA) '
                          'devant le Capitole de l’État, qui refuse de le ratifier avant la fin du délai.'),
              'credit': 'Photo : Downtowngal, CC0'},
-            {'annee': '2022', 'repere': '24 juin · L’arrêt Dobbs',
-             'titre': 'Faute de pouvoir réécrire la Constitution, les Américains se battent sur la manière de la lire.',
+            {'annee': '2008', 'repere': '26 juin · L’arrêt Heller',
+             'titre': 'Faute de pouvoir réécrire le texte, les Américains se battent sur sa lecture.',
              'texte': ('Les juges de la <strong>Cour suprême</strong> peuvent annuler une loi contraire à la Constitution. Les '
                        '<strong>originalistes</strong> veulent s’en tenir au sens du texte au moment de son adoption ; les '
-                       'partisans d’une <strong>Constitution vivante</strong> veulent l’adapter à leur époque. En 2022, une '
-                       'majorité originaliste supprime le droit fédéral à l’avortement.'),
-             'legende': ('Washington, 24 juin 2022 : devant la Cour suprême, partisans et adversaires de l’avortement, quelques '
-                         'heures après l’arrêt Dobbs.'),
-             'credit': 'Photo : John Brighenti, CC BY 2.0'},
+                       'partisans d’une <strong>Constitution vivante</strong> veulent l’adapter à leur époque. En 2008, une '
+                       'lecture originaliste du deuxième amendement consacre le droit de chacun à garder une arme chez soi.'),
+             'legende': ('National Harbor (Maryland), 24 février 2018 : Dick Heller, le gardien de sécurité dont la plainte a '
+                         'mené à l’arrêt de 2008, invité d’une conférence conservatrice.'),
+             'credit': 'Photo : Gage Skidmore, CC BY-SA 2.0'},
         ],
         'chiffres': [
             {'etiquette': 'Années d’existence de la Constitution', 'grand': '237 ans',
@@ -199,12 +203,12 @@ TEXTE = {
         'dates_s': 'la plus récente en premier : la Constitution change par les amendements et par les juges',
         'sens': {'v': '✎ On amende le texte', 'r': '⚖ Les juges le relisent'},
         'dates': [
+            {'date': '26 juin 2015', 'sens': 'r', 'titre': 'L’arrêt Obergefell',
+             'texte': ('La Cour tire du 14e amendement un <strong>droit au mariage</strong> pour les couples de même sexe : '
+                       'une lecture de <strong>Constitution vivante</strong>, adoptée par 5 voix contre 4.')},
             {'date': '7 mai 1992', 'sens': 'v', 'titre': 'Le 27e amendement, 202 ans après',
              'texte': ('Proposé en 1789, il interdit aux élus du Congrès de <strong>s’augmenter</strong> en cours de mandat. '
                        'Relancé par un étudiant, il est ratifié <strong>202 ans</strong> après son vote.')},
-            {'date': '22 janv. 1973', 'sens': 'r', 'titre': 'L’arrêt Roe contre Wade',
-             'texte': ('La Cour tire du 14e amendement un <strong>droit à la vie privée</strong> qui protège l’avortement : '
-                       'une lecture de <strong>Constitution vivante</strong>, renversée en 2022.')},
             {'date': '18 août 1920', 'sens': 'v', 'titre': 'Le 19e amendement',
              'texte': ('Le Tennessee, 36e État à le ratifier, donne aux femmes le <strong>droit de vote</strong> dans tout le '
                        'pays, après soixante-dix ans de <strong>combat</strong> des suffragistes.')},
@@ -256,7 +260,7 @@ TEXTE = {
                          'the Constitution and the Bill of Rights in the National Archives rotunda.'),
              'credit': 'Photo: Abbie Rowe, National Archives, public domain'},
             {'annee': '1788', 'repere': 'Federalist No. 51',
-             'titre': 'The Constitution divides power to prevent tyranny, even at the risk of paralyzing government.',
+             'titre': 'Power is divided to prevent tyranny, even at the risk of paralyzing government.',
              'texte': ('The founders distrusted all power, even elected power. They split it between Congress, the president '
                        'and the judges, who <strong>watch over</strong> one another: these are <strong>checks and '
                        'balances</strong>. “Ambition must be made to counteract ambition,” wrote Madison. The price is '
@@ -282,15 +286,15 @@ TEXTE = {
              'legende': ('Springfield, Illinois, 6 June 1982: a rally for the Equal Rights Amendment (ERA) outside the State '
                          'Capitol, which refused to ratify it before the deadline.'),
              'credit': 'Photo: Downtowngal, CC0'},
-            {'annee': '2022', 'repere': '24 June · The Dobbs ruling',
+            {'annee': '2008', 'repere': '26 June · The Heller ruling',
              'titre': 'Unable to rewrite the Constitution, Americans fight over how to read it.',
              'texte': ('<strong>Supreme Court</strong> justices can strike down a law that violates the Constitution. '
                        '<strong>Originalists</strong> want to stick to the meaning of the text when it was adopted; supporters of '
-                       'a <strong>living Constitution</strong> want to adapt it to their times. In 2022, an originalist majority '
-                       'ended the federal right to abortion.'),
-             'legende': ('Washington, 24 June 2022: supporters and opponents of abortion outside the Supreme Court, a few hours '
-                         'after the Dobbs ruling.'),
-             'credit': 'Photo: John Brighenti, CC BY 2.0'},
+                       'a <strong>living Constitution</strong> want to adapt it to their times. In 2008, an originalist reading '
+                       'of the Second Amendment upheld each person’s right to keep a handgun at home.'),
+             'legende': ('National Harbor, Maryland, 24 February 2018: Dick Heller, the security guard whose lawsuit led to the '
+                         '2008 ruling, at a conservative conference.'),
+             'credit': 'Photo: Gage Skidmore, CC BY-SA 2.0'},
         ],
         'chiffres': [
             {'etiquette': 'Age of the Constitution', 'grand': '237 years', 'taille': 44,
@@ -316,12 +320,12 @@ TEXTE = {
         'dates_s': 'the most recent first: the Constitution changes through amendments and through the judges',
         'sens': {'v': '✎ The text is amended', 'r': '⚖ The judges reread it'},
         'dates': [
+            {'date': '26 June 2015', 'sens': 'r', 'titre': 'Obergefell v. Hodges',
+             'texte': ('The Court draws from the 14th Amendment a <strong>right to marry</strong> for same-sex couples: a '
+                       '<strong>living Constitution</strong> reading, adopted 5 to 4.')},
             {'date': '7 May 1992', 'sens': 'v', 'titre': 'The 27th Amendment, 202 years later',
              'texte': ('Proposed in 1789, it bars members of Congress from <strong>raising their own pay</strong> during their '
                        'term. Revived by a student, it was ratified <strong>202 years</strong> after it was passed.')},
-            {'date': '22 Jan 1973', 'sens': 'r', 'titre': 'Roe v. Wade',
-             'texte': ('The Court draws from the 14th Amendment a <strong>right to privacy</strong> that protects abortion: a '
-                       '<strong>living Constitution</strong> reading, overturned in 2022.')},
             {'date': '18 Aug 1920', 'sens': 'v', 'titre': 'The 19th Amendment',
              'texte': ('Tennessee, the 36th state to ratify it, gives women the <strong>right to vote</strong> across the country, '
                        'after seventy years of <strong>struggle</strong> by the suffragists.')},

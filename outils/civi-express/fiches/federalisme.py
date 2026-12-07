@@ -173,7 +173,8 @@ TEXTE = {
             {'etiquette': 'Agents publics, 2026', 'grand': '20,7 millions', 'taille': 44,
              'barres': [('États et collectivités', '20,7 M', 20.7, 'r'), ('État fédéral, civils', '2,7 M', 2.7, 'e')],
              'texte': ('Enseignants, policiers, juges : plus de <strong>sept agents publics sur huit</strong> travaillent pour un '
-                       'État, un comté ou une ville, pas pour <strong>Washington</strong>.')},
+                       'État, un comté ou une ville, pas pour <strong>Washington</strong>. Le Congrès vote les lois, mais ce sont '
+                       'surtout les États qui les <strong>appliquent</strong>.')},
             {'etiquette': 'Argent fédéral dans les recettes des États', 'grand': '34,2 %',
              'barres': [('Louisiane', '50,7 %', 50.7, 'r'), ('Moyenne, 2024', '34,2 %', 34.2, 'e'),
                         ('Dakota du Nord', '23,9 %', 23.9, 'c')],
@@ -289,7 +290,8 @@ TEXTE = {
             {'etiquette': 'Public employees, 2026', 'grand': '20.7 million', 'taille': 44,
              'barres': [('States and local', '20.7m', 20.7, 'r'), ('Federal, civilian', '2.7m', 2.7, 'e')],
              'texte': ('Teachers, police officers, judges: more than <strong>seven public employees in eight</strong> work for a '
-                       'state, a county or a city, not for <strong>Washington</strong>.')},
+                       'state, a county or a city, not for <strong>Washington</strong>. Congress passes laws, but it is mostly the '
+                       'states that <strong>carry them out</strong>.')},
             {'etiquette': 'Federal money in state revenue', 'grand': '34.2%',
              'barres': [('Louisiana', '50.7%', 50.7, 'r'), ('Average, 2024', '34.2%', 34.2, 'e'),
                         ('North Dakota', '23.9%', 23.9, 'c')],

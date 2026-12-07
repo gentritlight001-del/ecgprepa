@@ -54,7 +54,7 @@ FICHE = {
         {'img': 'washington', 'cadre': '50% 40%'},
         {'img': 'truman', 'cadre': '50% 30%'},
         {'img': 'lettre', 'cadre': '50% 20%'},
-        {'img': 'decrets', 'cadre': '50% 50%'},
+        {'img': 'decrets', 'cadre': '62% 50%'},
         {'img': 'ftc', 'cadre': '50% 50%'},
     ],
     'images': {
@@ -146,7 +146,7 @@ TEXTE = {
                          'en une phrase.'),
              'credit': 'Document : Archives nationales des États-Unis, domaine public'},
             {'annee': '2025', 'repere': '20 janv. · Les décrets du premier jour',
-             'titre': 'Face à un Congrès lent ou divisé, le président gouverne par décrets, mais ce qu’un décret fait, un autre peut le défaire.',
+             'titre': 'Face à un Congrès bloqué, le président gouverne par décrets, mais ce qu’un décret fait, un autre le défait.',
              'texte': ('Un <strong>décret présidentiel</strong> est un ordre donné à l’administration, sans vote du Congrès. Trump '
                        'en signe des dizaines dès son retour, sur l’immigration ou l’énergie. Mais un décret ne peut pas '
                        'contredire la loi : les <strong>juges</strong> en suspendent beaucoup, et le <strong>président '
@@ -258,7 +258,7 @@ TEXTE = {
                          'is one sentence long.'),
              'credit': 'Document: US National Archives, public domain'},
             {'annee': '2025', 'repere': '20 Jan · Day-one executive orders',
-             'titre': 'Faced with a slow or divided Congress, presidents govern by executive order, but what one order does, another can undo.',
+             'titre': 'When Congress stalls, presidents rule by executive order, but what one order does, another can undo.',
              'texte': ('An <strong>executive order</strong> is an instruction to the administration, with no vote in Congress. '
                        'Trump signed dozens as soon as he returned, on immigration or energy. But an order cannot contradict the '
                        'law: <strong>judges</strong> block many of them, and the <strong>next president</strong> can cancel them all.'),
