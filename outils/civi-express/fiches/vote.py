@@ -40,21 +40,21 @@ FICHE = {
              'description': ('Fiche express sur le droit de vote aux États-Unis : des règles fixées par chaque État, l’arrêt '
                              'Shelby County, le gerrymandering, la guerre des cartes de 2025 et le vote des anciens condamnés. '
                              'En anglais, avec une version française.')},
-    'heros': {'img': 'heros', 'cadre': '50% 50%'},
+    'heros': {'img': 'heros', 'cadre': '42% 50%'},
     'idees': [
-        {'img': 'amend15', 'cadre': '50% 50%'},
+        {'img': 'amend15', 'cadre': '50% 40%'},
         {'img': 'shelby', 'cadre': '50% 50%'},
-        {'img': 'gerry', 'cadre': '50% 50%'},
+        {'img': 'gerry', 'cadre': '50% 45%'},
         {'img': 'texas', 'cadre': '50% 50%'},
-        {'img': 'condamnes', 'cadre': '50% 50%'},
+        {'img': 'condamnes', 'cadre': '50% 62%'},
     ],
     'images': {
-        'heros': 'images/vote-heros.webp',
+        'heros': 'images/vote-panneau-madison.webp',
         'amend15': 'images/vote-15e-amendement-1870.webp',
-        'shelby': 'images/vote-shelby.webp',
+        'shelby': 'images/vote-photo-id-2013.webp',
         'gerry': 'images/vote-gerry-mander-1812.webp',
-        'texas': 'images/vote-texas-2025.webp',
-        'condamnes': 'images/vote-condamnes.webp',
+        'texas': 'images/vote-newsom-texas-2025.webp',
+        'condamnes': 'images/vote-pancarte-2010.webp',
         'article': '../../../../actualites/en/images/us-no-kings-vote-early-2026.webp',
     },
     'mots': [
@@ -103,9 +103,9 @@ TEXTE = {
                      '<span style="white-space:nowrap">hectares. »</span>'),
         'citation_src': ('Earl Warren, président de la Cour suprême, arrêt <em>Reynolds v. Sims</em>, 15 juin 1964 '
                          '(« Legislators represent people, not trees or acres », traduit)'),
-        'heros_alt': '',
-        'heros_legende': '',
-        'heros_credit': '',
+        'heros_alt': 'Un panneau bleu « VOTE » avec une flèche, planté dans l’herbe devant un mur de briques',
+        'heros_legende': 'Madison (Wisconsin), 31 octobre 2022 : un panneau « Vote » indique le bureau de vote anticipé, une semaine avant les midterms.',
+        'heros_credit': 'Photo : Chali Pittman / WORT News, CC BY 2.0',
         'idees': [
             {'annee': '1870', 'repere': '3 févr. · Le 15e amendement',
              'titre': 'La Constitution interdit d’exclure du vote, mais ce sont les États qui organisent le scrutin.',
@@ -113,35 +113,35 @@ TEXTE = {
                        'amendements protègent ensuite les femmes et les jeunes. Mais aucun article ne garantit un droit de vote '
                        'en général : chaque <strong>État</strong>, souvent chaque comté, fixe l’inscription, les pièces exigées et '
                        'les horaires, d’où un <strong>patchwork</strong> de règles.'),
-             'legende': '', 'credit': ''},
+             'legende': 'New York, 1870 : estampe de Thomas Kelly qui célèbre le 15e amendement autour d’un défilé de Noirs américains à Baltimore.', 'credit': 'Estampe : Thomas Kelly, domaine public'},
             {'annee': '2013', 'repere': '25 juin · Shelby County contre Holder',
              'titre': 'Depuis 2013, les États au passé discriminatoire peuvent changer leurs règles de vote sans contrôle fédéral.',
              'texte': ('Le Voting Rights Act obligeait ces États, surtout au Sud, à faire valider toute réforme électorale par '
                        'Washington. La Cour suprême juge cette liste <strong>dépassée</strong> et la rend inapplicable. Plusieurs '
                        'États imposent aussitôt une <strong>pièce d’identité</strong> avec photo, ferment des bureaux de vote ou '
                        'nettoient les <strong>listes électorales</strong>.'),
-             'legende': '', 'credit': ''},
+             'legende': 'Nashua (New Hampshire), 5 novembre 2013 : à l’entrée d’un bureau de vote, une affiche prévient qu’une pièce d’identité avec photo sera demandée.', 'credit': 'Photo : MarkBuckawicki, domaine public (CC0)'},
             {'annee': '1812', 'repere': '26 mars · La « salamandre » de Gerry',
              'titre': 'Le parti au pouvoir dessine souvent les circonscriptions, et choisit ainsi ses électeurs.',
              'texte': ('Après chaque <strong>recensement</strong>, la plupart des États confient le découpage des circonscriptions '
                        'de la Chambre à leur Parlement. Le parti majoritaire peut entasser les électeurs adverses dans quelques '
                        'circonscriptions ou les disperser : c’est le <strong>gerrymandering</strong>. Depuis 2019, la Cour suprême '
                        'refuse de juger ces découpages <strong>partisans</strong>.'),
-             'legende': '', 'credit': ''},
+             'legende': 'Boston, mars 1812 : la caricature de la « Gerry-mander », une circonscription du Massachusetts découpée en forme de monstre pour favoriser le parti du gouverneur Elbridge Gerry.', 'credit': 'Dessin attribué à Elkanah Tisdale, domaine public'},
             {'annee': '2025', 'repere': '3 août · Les démocrates du Texas s’en vont',
              'titre': 'En 2025, le redécoupage devient une arme nationale, au service du président.',
              'texte': ('À la demande de Donald Trump, le Texas redessine sa carte en pleine décennie pour gagner <strong>cinq '
                        'sièges</strong> ; ses élus démocrates quittent l’État pour bloquer le vote, en vain. La '
                        '<strong>Californie</strong> riposte par référendum, puis d’autres États suivent : une <strong>course aux '
                        'cartes</strong> partisanes.'),
-             'legende': '', 'credit': ''},
+             'legende': 'Californie, juillet 2025 : le gouverneur Gavin Newsom (au centre) reçoit des élus démocrates du Texas, opposés à la nouvelle carte voulue par Donald Trump.', 'credit': 'Photo : bureau du gouverneur de Californie, domaine public'},
             {'annee': '2018', 'repere': '6 nov. · La Floride rend le vote aux condamnés',
              'titre': 'Des millions d’Américains sont privés de vote à cause d’une condamnation.',
              'texte': ('Dans 48 États, une condamnation pour un <strong>crime</strong> retire le droit de vote, en prison et '
                        'parfois bien après, voire à vie. Les Noirs, plus souvent condamnés, sont les plus touchés. En 2018, les '
                        'Floridiens rendent le vote aux anciens détenus par <strong>référendum</strong>, mais l’État exige ensuite '
                        'qu’ils aient payé leurs <strong>amendes</strong>.'),
-             'legende': '', 'credit': ''},
+             'legende': '15 octobre 2010 : une manifestante réclame la fin des lois sur la pièce d’identité et le droit de vote pour les détenus et les condamnés.', 'credit': 'Photo : sharonkubo, CC BY 2.0'},
         ],
         'chiffres': [
             {'etiquette': 'Citoyens majeurs qui ont voté', 'grand': '65,3 %',
@@ -205,43 +205,43 @@ TEXTE = {
                   'America’s <strong>political battles</strong>.'),
         'citation': '“Legislators represent people, not trees or <span style="white-space:nowrap">acres.”</span>',
         'citation_src': 'Chief Justice Earl Warren, <em>Reynolds v. Sims</em>, Supreme Court, 15 June 1964',
-        'heros_alt': '',
-        'heros_legende': '',
-        'heros_credit': '',
+        'heros_alt': 'A blue “VOTE” sign with an arrow, planted in the grass in front of a brick wall',
+        'heros_legende': 'Madison, Wisconsin, 31 October 2022: a “Vote” sign points to the early voting site, a week before the midterms.',
+        'heros_credit': 'Photo: Chali Pittman / WORT News, CC BY 2.0',
         'idees': [
             {'annee': '1870', 'repere': '3 Feb · The 15th Amendment',
              'titre': 'The Constitution forbids excluding voters, but it is the states that run elections.',
              'texte': ('The <strong>15th Amendment</strong> bans denying the vote on account of race; later amendments protect '
                        'women and young people. But no article guarantees a general right to vote: each <strong>state</strong>, often '
                        'each county, sets registration, ID requirements and hours, hence a <strong>patchwork</strong> of rules.'),
-             'legende': '', 'credit': ''},
+             'legende': 'New York, 1870: a print by Thomas Kelly celebrating the 15th Amendment around a parade of Black Americans in Baltimore.', 'credit': 'Print: Thomas Kelly, public domain'},
             {'annee': '2013', 'repere': '25 June · Shelby County v. Holder',
              'titre': 'Since 2013, states with a history of discrimination can change their voting rules without federal oversight.',
              'texte': ('The Voting Rights Act required these states, mostly in the South, to have any electoral reform cleared by '
                        'Washington. The Supreme Court ruled the list <strong>outdated</strong> and made it unenforceable. Several '
                        'states at once imposed photo <strong>ID</strong>, closed polling places or purged <strong>voter '
                        'rolls</strong>.'),
-             'legende': '', 'credit': ''},
+             'legende': 'Nashua, New Hampshire, 5 November 2013: at the door of a polling place, a notice warns that photo ID will be requested.', 'credit': 'Photo: MarkBuckawicki, public domain (CC0)'},
             {'annee': '1812', 'repere': '26 Mar · Gerry’s “salamander”',
              'titre': 'The party in power often draws the districts, and so picks its own voters.',
              'texte': ('After each <strong>census</strong>, most states leave the drawing of House districts to their legislature. The '
                        'majority party can pack opposing voters into a few districts or spread them thin: that is '
                        '<strong>gerrymandering</strong>. Since 2019, the Supreme Court has refused to rule on these '
                        '<strong>partisan</strong> maps.'),
-             'legende': '', 'credit': ''},
+             'legende': 'Boston, March 1812: the “Gerry-mander” cartoon, a Massachusetts district carved into the shape of a monster to favor Governor Elbridge Gerry’s party.', 'credit': 'Drawing attributed to Elkanah Tisdale, public domain'},
             {'annee': '2025', 'repere': '3 Aug · Texas Democrats walk out',
              'titre': 'In 2025, redistricting became a national weapon, in the service of the president.',
              'texte': ('At Donald Trump’s request, Texas redrew its map mid-decade to gain <strong>five seats</strong>; its Democratic '
                        'lawmakers fled the state to block the vote, in vain. <strong>California</strong> struck back by referendum, '
                        'and other states followed: a partisan <strong>map race</strong>.'),
-             'legende': '', 'credit': ''},
+             'legende': 'California, July 2025: Governor Gavin Newsom (center) hosts Democratic lawmakers from Texas who oppose the new map pushed by Donald Trump.', 'credit': 'Photo: Office of the Governor of California, public domain'},
             {'annee': '2018', 'repere': '6 Nov · Florida restores the vote',
              'titre': 'Millions of Americans are barred from voting because of a criminal conviction.',
              'texte': ('In 48 states, a <strong>felony</strong> conviction takes away the right to vote, in prison and sometimes long '
                        'after, even for life. Black Americans, more often convicted, are hit hardest. In 2018, Floridians restored '
                        'the vote to former inmates by <strong>referendum</strong>, but the state then required them to pay their '
                        '<strong>fines</strong> first.'),
-             'legende': '', 'credit': ''},
+             'legende': '15 October 2010: a protester calls for an end to voter ID laws and for prisoners and people with convictions to be allowed to vote.', 'credit': 'Photo: sharonkubo, CC BY 2.0'},
         ],
         'chiffres': [
             {'etiquette': 'Adult citizens who voted', 'grand': '65.3%',
