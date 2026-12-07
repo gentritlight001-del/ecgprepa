@@ -3,6 +3,24 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "en",
 "rubrique": "Actu Anglais",
+"meta": "Royaume-Uni",
+"titre": "Royaume-Uni : le chef du MI6 alerte sur la « guerre cognitive » russe dopée à l'IA",
+"url": "actualites/en/articles/uk-mi6-metreweli-guerre-cognitive-ia-russie-2026.html",
+"image": "actualites/en/images/uk-mi6-metreweli-guerre-cognitive-ia-russie-2026.webp",
+"date": "2026-12-07T06:14:50+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Allemagne : Mercedes et l'IG Metall s'accordent, aucune usine fermée et 7 milliards investis",
+"url": "actualites/de/articles/allemagne-mercedes-igmetall-accord-sites-7-milliards-2026.html",
+"image": "actualites/de/images/allemagne-mercedes-igmetall-accord-sites-7-milliards-2026.webp",
+"date": "2026-12-07T06:14:50+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
 "meta": "États-Unis",
 "titre": "États-Unis : Nidal Hasan, le tireur de Fort Hood, exécuté par un peloton, une première depuis 1961",
 "url": "actualites/en/articles/us-hasan-execution-peloton-fort-hood-2026.html",
@@ -1480,15 +1498,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-10-20T18:32:43+00:00"
 },
 {
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : l'Alberta vote à 75 % pour rester dans le pays lors d'un référendum sur la séparation",
-"url": "actualites/en/articles/canada-alberta-referendum-2026.html",
-"image": "actualites/en/images/canada-alberta-referendum-2026.webp",
-"date": "2026-10-20T18:24:09+00:00"
-},
-{
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Musique",
@@ -1992,15 +2001,6 @@ window.ECG_NOUVEAUTES = [
 "url": "deuxieme_annee/hgg/chapitre-2-hgg.html",
 "image": "deuxieme_annee/hgg/images/monument-valley-route.webp",
 "date": "2026-10-04T15:01:52+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Unité allemande : à Brême, Steinmeier met en garde contre la « démagogie extrémiste »",
-"url": "actualites/de/articles/jour-unite-allemande-breme.html",
-"image": "actualites/de/images/jour-unite-allemande-breme.webp",
-"date": "2026-10-04T07:18:03+00:00"
 },
 {
 "t": "fr",
