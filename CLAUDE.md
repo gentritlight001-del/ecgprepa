@@ -1763,6 +1763,11 @@ propriétaire (règle « maquette d'abord », section 1).
     Parlement (Dicey), fusion des pouvoirs, opposition et questions au Premier ministre, « dictature élective » ; rien sur la monarchie (06),
     les Lords (07), le mode de scrutin et les partis (08), la dévolution (09 à 11) ni le Brexit (13). « À la une »
     (`une={'us': 25, 'uk': 5}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 06 « La monarchie » en ligne** (8 décembre 2026, Premium, module `fiches/monarchie.py`, images
+    `royaume-uni/images/monarchie-*.webp`, carrosse d'or du couronnement de 2023 (Katie Chan) en héros) : un roi qui règne sans
+    gouverner (dernier veto en 1708), les trois droits de Bagehot et le discours du Trône, la couronne symbole de continuité (mort
+    d'Élisabeth II), le Sovereign Grant et le Crown Estate, une légitimité qui dépend de l'opinion (Diana, sondages YouGov) ; rien
+    sur les Lords (07), les royaumes du Commonwealth (16) ni la mémoire de l'Empire (17). « À la une » (`'uk': 6`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
