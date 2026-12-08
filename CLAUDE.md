@@ -1758,6 +1758,11 @@ propriétaire (règle « maquette d'abord », section 1).
     indépendance de la Banque d'Angleterre, salaire minimum et services publics, guerre d'Irak, crise de 2008 et défaite de 2010 ; le
     Vendredi saint en une date seulement (fiche 11), rien sur la relation Bush-Blair (15), la dévolution (09, 10) ni les Lords (07).
     « À la une » (`une={'us': 24, 'uk': 4}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 05 « Le système politique » en ligne** (8 décembre 2026, Premium, module `fiches/systeme.py`, images
+    `royaume-uni/images/systeme-*.webp`, palais de Westminster (Julian Herzog) en héros) : Constitution non écrite, souveraineté du
+    Parlement (Dicey), fusion des pouvoirs, opposition et questions au Premier ministre, « dictature élective » ; rien sur la monarchie (06),
+    les Lords (07), le mode de scrutin et les partis (08), la dévolution (09 à 11) ni le Brexit (13). « À la une »
+    (`une={'us': 25, 'uk': 5}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
