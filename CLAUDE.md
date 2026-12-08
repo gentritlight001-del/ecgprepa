@@ -1788,6 +1788,11 @@ propriétaire (règle « maquette d'abord », section 1).
     OxyContin et Purdue, héroïne puis fentanyl, « morts de désespoir », procès de Purdue et des Sackler, fentanyl et sécurité
     nationale ; rien sur l'espérance de vie ni la source KFF de la fiche 27, ni la loi IEEPA (fiche 09)) ; « À la une »
     (`une={'us': 28, 'uk': 6}`, `une_code='us'`).
+    **Fiche 29 « L'avortement » en ligne** (8 décembre 2026, Premium, module `fiches/avortement.py`, images
+    `etats-unis/images/avort-*.webp`, manifestation « Bans Off Our Bodies » de New York (14 mai 2022) en héros ; Roe, un droit né des
+    juges, pro-life et pro-choice, amendement Hyde, référendums depuis le Kansas, pilule abortive et téléconsultation ; Dobbs
+    seulement dans la citation d'Alito et en passant (date repère de la fiche 08), rien sur la droite religieuse (fiche 16)) ;
+    « À la une » (`une={'us': 29, 'uk': 6}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
