@@ -24,16 +24,16 @@ CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 # Photos du site (chemin depuis le dossier `anglais/`), une par fiche quand le site en a une qui convient.
 IMAGES_EN = IMAGES = {
     'us': {1: 'etats-unis/images/histoire-declaration.webp', 2: 'etats-unis/images/esclavage-fort-sumter.webp', 3: 'etats-unis/images/segregation-fontaine.webp',
-           4: 'etats-unis/images/reve-americain-soupe-populaire.webp', 5: 'etats-unis/images/histoire-apollo-11.webp',
-           6: ACT + '25-ans-11-septembre-2026.webp', 7: 'etats-unis/images/constitution-signature.webp',
-           8: 'etats-unis/images/federalisme-little-rock.webp', 9: 'etats-unis/images/constitution-bureau-ovale.webp',
-           10: 'etats-unis/images/constitution-capitole.webp', 11: 'etats-unis/images/constitution-cour-supreme.webp',
-           12: 'etats-unis/images/elections-isoloirs.webp', 13: 'etats-unis/images/elections-trump-meeting.webp',
-           14: 'etats-unis/images/constitution-gerrymander.webp', 15: ACT + 'us-no-kings-vote-early-2026.webp',
+           4: 'etats-unis/images/newdeal-social-security-act.webp', 5: 'etats-unis/images/guerrefroide-mur-berlin.webp',
+           6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constit-we-the-people.webp',
+           8: 'etats-unis/images/fede-capitole-texas.webp', 9: 'etats-unis/images/pres-nixon-depart.webp',
+           10: 'etats-unis/images/congres-etat-union-2019.webp', 11: 'etats-unis/images/cour-salle-audience.webp',
+           12: 'etats-unis/images/elec-file-brooklyn.webp', 13: 'etats-unis/images/argent-k-street.webp',
+           14: 'etats-unis/images/vote-panneau-madison.webp', 15: 'etats-unis/images/polar-heros.webp', 16: 'etats-unis/images/relig-heros.webp',
            17: 'etats-unis/images/reve-americain-maison-tourbe.webp', 18: 'etats-unis/images/reve-americain-mere-migrante.webp',
            19: 'etats-unis/images/immigration-loi-1965.webp', 20: 'etats-unis/images/immigration-mur-tijuana.webp',
-           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-civiques-selma-pont.webp',
-           27: 'etats-unis/images/pauvrete-medicare-1965.webp', 29: ACT + 'abortion-usa-2026.webp',
+           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-heros.webp', 23: 'etats-unis/images/blm-fresque.webp', 24: 'etats-unis/images/genre-heros.webp', 25: 'etats-unis/images/lgbt-heros.webp', 26: 'etats-unis/images/logement-heros.webp', 27: 'etats-unis/images/sante-heros.webp', 28: 'etats-unis/images/opio-heros.webp', 29: 'etats-unis/images/avort-heros.webp', 30: 'etats-unis/images/armes-heros.webp',
+           29: ACT + 'abortion-usa-2026.webp',
            31: ACT + 'us-tennessee-execution-ratee-2026.webp', 32: ACT + 'us-cornell-jane-doe-2026.webp',
            34: ACT + 'pen-america-censorship.webp', 35: ACT + 'spacex-ipo-bourse-2026.webp',
            36: ACT + 'trump-tariffs-supreme-court.webp', 38: ACT + 'us-meta-amende-25-milliards-nouveau-mexique-2026.webp',
@@ -41,7 +41,7 @@ IMAGES_EN = IMAGES = {
            43: ACT + 'trump-climat-2026.webp', 44: ACT + 'us-vehicle-efficiency-standards-2026.webp',
            45: ACT + 'us-iraq-withdrawal-complete-2026.webp', 46: ACT + 'trump-xi-jinping-maison-blanche-2026.webp',
            47: ACT + 'bad-bunny-superbowl-2026.webp'},
-    'uk': {1: 'royaume-uni/images/monarchie-jubile-victoria-1897.webp', 2: 'royaume-uni/images/histoire-crystal-palace.webp',
+    'uk': {1: 'royaume-uni/images/monarchie-jubile-victoria-1897.webp', 2: 'royaume-uni/images/revind-coalbrookdale-nuit.webp', 3: 'royaume-uni/images/thatcher-portrait-1983.webp', 4: 'royaume-uni/images/newlabour-blair-1997.webp',
            5: 'royaume-uni/images/systeme-westminster.webp', 6: 'royaume-uni/images/monarchie-buckingham-palace.webp',
            7: 'royaume-uni/images/systeme-lords.webp', 8: ACT + 'uk-local-elections-2026.webp',
            9: 'royaume-uni/images/ecosse-royal-mile.webp', 10: 'royaume-uni/images/galles-conwy.webp',
@@ -63,7 +63,7 @@ IMAGES_EN = IMAGES = {
            6: ACT + 'irlande-manifestation-data-centers-2026.webp'},
 }
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
-CADRAGE_EN = CADRAGE = {('us', 18): '50% 30%', ('us', 6): '50% 40%'}
+CADRAGE_EN = CADRAGE = {('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
 
 # Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
 # L'intelligence artificielle et les questions de genre ont été retirées le 6 décembre 2026 (choix du propriétaire).
@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow'}  # slugs des fiches déjà écrites
+FAITES = {'les-opioides', 'l-avortement', 'les-armes-a-feu', 'le-systeme-de-sante', 'le-logement-et-les-sans-abri', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-immigration', 'l-independance-et-les-peres-fondateurs', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-guerre-froide', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-segregation-jim-crow', 'le-11-septembre', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-new-deal', 'le-reve-americain', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-pouvoirs-du-president', 'la-chambre-des-lords', 'la-monarchie', 'le-systeme-politique', 'new-labour-et-tony-blair'}
 
 
 def nbsp(t):
@@ -249,9 +249,10 @@ def page_index():
     # à la une
     une = ''
     if CFG.get('une_index'):
-        n1 = CFG['une']['us']
-        t1 = us['titres'][str(n1)]
-        une = (f'<a class="cx-une cx-une-i" href="etats-unis/{slug(t1)}.html"><div class="ph"><img src="{IMAGES["us"][n1]}" alt="" style="object-position:{CADRAGE.get(("us", n1), "50% 40%")}"></div><div class="vo"></div>'
+        cu = CFG.get('une_code', 'us')  # pays de la dernière fiche faite
+        n1 = CFG['une'][cu]
+        t1 = next(c for c in cs if c['code'] == cu)['titres'][str(n1)]
+        une = (f'<a class="cx-une cx-une-i" href="{DOSSIER[cu]}/{slug(t1)}.html"><div class="ph"><img src="{IMAGES[cu][n1]}" alt="" style="object-position:{CADRAGE.get((cu, n1), "50% 40%")}"></div><div class="vo"></div>'
                f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t1)}</h2><p>{CFG["une_texte"]}</p><span class="btn">Lire la fiche →</span></div></a>')
     spans = CFG['spans']
     tiles = ''
@@ -296,8 +297,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 3}, une_index=True,
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre les lois qui séparaient Noirs et Blancs, et leur fin.',
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 30, 'uk': 7}, une_index=True,
+                   # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
+                   une_code='us',
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre pourquoi l’Amérique ne renonce pas à ses armes, du deuxième amendement aux tueries de masse.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':

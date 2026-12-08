@@ -1692,7 +1692,117 @@ propriétaire (règle « maquette d'abord », section 1).
     `etats-unis/images/segregation-*.webp`) : faite et mise en ligne directement à la demande du propriétaire (« à faire et à mettre en
     ligne »), sans planche sur la toile ; « À la une » (`une={'us': 3}`). Photos Commons : la recherche par l'API est souvent bloquée (429),
     la page `Special:MediaSearch` et les pages `File:` répondent, puis télécharger l'original sur upload.wikimedia.org avec des pauses.
+    **Fiche 04 « Le New Deal » en ligne** (6 décembre 2026, Premium, module `fiches/newdeal.py`, images `etats-unis/images/newdeal-*.webp`,
+    affiche WPA de Vera Bock en héros) : faite et mise en ligne directement, comme la fiche 03 ; « À la une » (`une={'us': 4}`).
+    **Fiche 05 « La guerre froide » en ligne** (6 décembre 2026, Premium, module `fiches/guerrefroide.py`, images
+    `etats-unis/images/guerrefroide-*.webp`, Reagan à la porte de Brandebourg en héros) : faite et mise en ligne directement ;
+    « À la une » (`une={'us': 5}`).
+    **Fiche 06 « Le 11 septembre » en ligne** (6 décembre 2026, Premium, module `fiches/onzeseptembre.py`, images
+    `etats-unis/images/11s-*.webp`, pompiers de New York dans les décombres en héros) : l'événement et la riposte, sans rien reprendre
+    de la fiche d'actualité « 25 ans après le 11-Septembre » ; « À la une » (`une={'us': 6}`).
+    **Fiches 07 à 12 en ligne** (7 décembre 2026, Premium, faites en parallèle par six sous-agents puis relues) : 07 « La Constitution »
+    (`fiches/constitution.py`, `constit-*`), 08 « Le fédéralisme » (`federalisme.py`, `fede-*`), 09 « Les pouvoirs du président »
+    (`president.py`, `pres-*`), 10 « Le Congrès » (`congres.py`, `congres-*`), 11 « La Cour suprême » (`coursupreme.py`, `cour-*`),
+    12 « L'élection présidentielle et le collège électoral » (`election.py`, `elec-*`) ; « À la une » (`une={'us': 12}`). Périmètres
+    tenus pour éviter les doublons entre fiches voisines (aucune idée, date, photo ni mot repris d'une autre fiche : Marbury et
+    Obergefell dans la 11, le plan de Roosevelt de 1937 dans la 11, Dobbs dans la 08, la loi IEEPA et l'immunité dans la 09) :
+    vérifier de même les fiches suivantes (mots : script qui compare les `mots` de tous les modules).
+    **Fiche 13 « L'argent en politique et le lobbying » en ligne** (7 décembre 2026, Premium, module `fiches/argent.py`, images
+    `etats-unis/images/argent-*.webp`, panneau de K Street en héros) ; « À la une » (`une={'us': 13}`).
+    **Fiche 14 « Le droit de vote et le découpage des circonscriptions » en ligne** (7 décembre 2026, Premium, module
+    `fiches/vote.py`, images `etats-unis/images/vote-*.webp`, panneau « Vote » de Madison en héros) ; « À la une » (`une={'us': 14}`).
+    **Fiche 15 « La polarisation démocrates / républicains » en ligne** (7 décembre 2026, Premium, module `fiches/polarisation.py`,
+    images `etats-unis/images/polar-*.webp`, face-à-face de la « marche pour Trump » de 2017 en héros) ; « À la une » (`une={'us': 15}`).
+    **Fiche 16 « La religion et la politique » en ligne** (7 décembre 2026, Premium, module `fiches/religion.py`, images
+    `etats-unis/images/relig-*.webp`, monument des Dix Commandements d'Austin en héros) ; « À la une » (`une={'us': 16}`).
+    **Fiche 17 « Le rêve américain » en ligne** (7 décembre 2026, Premium, module `fiches/reve.py`, images
+    `etats-unis/images/reve-*.webp` et `reve-americain-*.webp` de l'ancien chapitre, maison de tourbe des Haumont (Nebraska, 1886) en
+    héros ; la photo « Migrant Mother » reste réservée à la fiche 18) ; « À la une » (`une={'us': 17}`).
+    **Fiche 18 « La pauvreté et les inégalités » en ligne** (7 décembre 2026, Premium, module `fiches/pauvrete.py`, images
+    `etats-unis/images/pauv-*.webp`, « Migrant Mother » de Dorothea Lange en héros), d'après la planche modèle validée (« Poverty
+    and inequality ») revue pour ne rien reprendre des fiches 04 (dates de 1965 et 1996, « the safety net ») et 17 ;
+    « À la une » (`une={'us': 18}`).
+    **Fiche 19 « L'immigration » en ligne** (7 décembre 2026, Premium, module `fiches/immigration.py`, images
+    `etats-unis/images/immig-*.webp` + `immigration-loi-1965.webp`, immigrants sur un paquebot vers 1906 en héros) ; « À la une » (`une={'us': 19}`).
+    **Fiche 20 « La frontière avec le Mexique » en ligne** (7 décembre 2026, Premium, module `fiches/frontiere.py`, images
+    `etats-unis/images/front-*.webp` + `immigration-mur-tijuana.webp`, clôture qui entre dans le Pacifique en héros) ; « À la une » (`une={'us': 20}`).
+    **Fiche 21 « Les minorités » en ligne** (7 décembre 2026, Premium, module `fiches/minorites.py`, images
+    `etats-unis/images/minor-*.webp` + `minorites-torlino.webp` et `minorites-mochida.webp`, danseurs du National Pow Wow en héros) ; « À la une » (`une={'us': 21}`).
+    **Fiche 22 « Les droits civiques » en ligne** (8 décembre 2026, Premium, module `fiches/droitsciviques.py`, images
+    `etats-unis/images/droits-*.webp` + `droits-civiques-washington.webp`, marcheurs du 28 août 1963 photographiés par Leffler en héros ;
+    le mouvement lui-même, sa stratégie, sa scission et ses limites, sans rien reprendre de la fiche 03) ; « À la une » (`une={'us': 22}`).
+    **Fiche 23 « Black Lives Matter et les violences policières » en ligne** (8 décembre 2026, Premium, module `fiches/blm.py`,
+    images `etats-unis/images/blm-*.webp`, jeune manifestant de Washington le 2 juin 2020 en héros ; le mouvement né en 2013,
+    Ferguson, George Floyd, « Defund the police » et le retour de balancier, sans rien reprendre des fiches 02, 03, 19 et 22) ;
+    « À la une » (`une={'us': 23, 'uk': 2}`, `une_code='us'`).
+    **Fiche 24 « Les inégalités de genre » en ligne** (8 décembre 2026, Premium, module `fiches/genre.py`,
+    images `etats-unis/images/genre-*.webp`, pancartes de la Marche des femmes de Washington (21 janvier 2017) en héros ;
+    féminisme de Friedan, Title IX, pénalité de maternité, #MeToo et plafond de verre, sans le 19e amendement (fiche 07) ni
+    l'avortement (fiches 08 et 11)) ; « À la une » (`une={'us': 24, 'uk': 2}`, `une_code='us'`).
+    **Royaume-Uni, fiche 01 « L'Empire britannique » en ligne** (8 décembre 2026, gratuite, module `fiches/empire.py`, images
+    `royaume-uni/images/empire-*.webp`, jubilé de diamant de Victoria (Gow) en héros ; faite et mise en ligne directement à la demande du
+    propriétaire, « occupons-nous du Royaume-Uni ») : construction de l'Empire, Inde, force, partition, Suez ; ne reprend rien des fiches 16
+    (Commonwealth) et 17 (mémoire de l'Empire : excuses, réparations, statues), à garder pour elles. « À la une » de la page Royaume-Uni
+    (`une={'us': 22, 'uk': 1}`) et de l'index : `une_code` dans `pages.py` = pays de la dernière fiche faite (`une_texte` la décrit).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
+    **Royaume-Uni, fiche 02 « La révolution industrielle » en ligne** (8 décembre 2026, Premium, module `fiches/revolution.py`, images
+    `royaume-uni/images/revind-*.webp`, *Coalbrookdale by Night* de Loutherbourg en héros) : pourquoi le Royaume-Uni, l'usine et le coton,
+    le chemin de fer, le coût humain, la désindustrialisation (Ratcliffe-on-Soar) ; rien sur Thatcher ni la grève des mineurs (fiche 03),
+    ni sur le « net zero » (fiche 33). « À la une » (`une={'us': 22, 'uk': 2}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 03 « L'ère Thatcher » en ligne** (8 décembre 2026, Premium, module `fiches/thatcher.py`, images
+    `royaume-uni/images/thatcher-*.webp`, portrait de 1983 (Nationaal Archief, CC0) en héros) : rupture de 1979, Malouines, grève des
+    mineurs, privatisations et « capitalisme populaire », poll tax et chute ; rien sur New Labour (04), le Brexit (13), la City et le
+    Big Bang (27) ni la désindustrialisation (02). « À la une » (`une={'us': 24, 'uk': 3}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 04 « New Labour et Tony Blair » en ligne** (8 décembre 2026, Premium, module `fiches/newlabour.py`, images
+    `royaume-uni/images/newlabour-*.webp`, Tony Blair à Noordwijk en mai 1997 en héros) : clause IV et troisième voie, victoire de 1997 et
+    indépendance de la Banque d'Angleterre, salaire minimum et services publics, guerre d'Irak, crise de 2008 et défaite de 2010 ; le
+    Vendredi saint en une date seulement (fiche 11), rien sur la relation Bush-Blair (15), la dévolution (09, 10) ni les Lords (07).
+    « À la une » (`une={'us': 24, 'uk': 4}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 05 « Le système politique » en ligne** (8 décembre 2026, Premium, module `fiches/systeme.py`, images
+    `royaume-uni/images/systeme-*.webp`, palais de Westminster (Julian Herzog) en héros) : Constitution non écrite, souveraineté du
+    Parlement (Dicey), fusion des pouvoirs, opposition et questions au Premier ministre, « dictature élective » ; rien sur la monarchie (06),
+    les Lords (07), le mode de scrutin et les partis (08), la dévolution (09 à 11) ni le Brexit (13). « À la une »
+    (`une={'us': 25, 'uk': 5}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 06 « La monarchie » en ligne** (8 décembre 2026, Premium, module `fiches/monarchie.py`, images
+    `royaume-uni/images/monarchie-*.webp`, carrosse d'or du couronnement de 2023 (Katie Chan) en héros) : un roi qui règne sans
+    gouverner (dernier veto en 1708), les trois droits de Bagehot et le discours du Trône, la couronne symbole de continuité (mort
+    d'Élisabeth II), le Sovereign Grant et le Crown Estate, une légitimité qui dépend de l'opinion (Diana, sondages YouGov) ; rien
+    sur les Lords (07), les royaumes du Commonwealth (16) ni la mémoire de l'Empire (17). « À la une » (`'uk': 6`, `une_code='uk'`).
+    **Royaume-Uni, fiche 07 « La Chambre des lords » en ligne** (8 décembre 2026, Premium, module `fiches/lords.py`, images
+    `royaume-uni/images/lords-*.webp`, la Chambre pendant un débat sur l'Ukraine (House of Lords, Flickr, 2022) en héros ; photos du
+    Parlement prises directement sur Flickr quand Wikimedia renvoie des erreurs 429) : Parliament Act de 1911, convention de
+    Salisbury, pairs à vie et crossbenchers, fin des héréditaires (1999, 2026), chambre de relecture (aide à mourir tombée en
+    avril 2026), réformes réussies ou échouées ; rien sur la Cour suprême ni Hailsham (05), le discours du Trône (06) ni les partis
+    (08). « À la une » (`'uk': 7`, `une_code='uk'`).
+    **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
+    `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
+    Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
+    (`une={'us': 25, 'uk': 4}`, `une_code='us'`).
+    **Fiche 26 « Le logement et les sans-abri » en ligne** (8 décembre 2026, Premium, module `fiches/logement.py`, images
+    `etats-unis/images/logement-*.webp`, tente de Skid Row (Los Angeles, 2018) en héros ; zonage, Pruitt-Igoe et aides au loyer,
+    locataires et gel des loyers de New York, sans-abrisme des villes chères, Housing First contre « Treatment First », citation de
+    Sotomayor (Grants Pass) ; rien sur Levittown ni l'accession à la propriété (fiche 17), ni la citation de Roosevelt de 1937
+    (fiche 18)) ; « À la une » (`une={'us': 26, 'uk': 5}`, `une_code='us'`).
+    **Fiche 27 « Le système de santé » en ligne** (8 décembre 2026, Premium, module `fiches/sante.py`, images
+    `etats-unis/images/sante-*.webp`, marche « Medicare for All » de Seattle (24 juillet 2021) en héros ; assurance liée à l'emploi,
+    échec de l'assurance universelle (Truman, Clinton), Obamacare, coût record, prix des médicaments ; rien sur la création de
+    Medicare et Medicaid en 1965 (fiche 04), NFIB v. Sebelius (fiche 08), le 23 mars 2010 (fiche 15), les coupes de 2025 dans
+    Medicaid (fiche 18) ni la fin des crédits d'impôt renforcés (sujet « L'Amérique inabordable »)) ; « À la une »
+    (`une={'us': 27, 'uk': 5}`, `une_code='us'`).
+    **Fiche 28 « Les opioïdes » en ligne** (8 décembre 2026, Premium, module `fiches/opioides.py`, images
+    `etats-unis/images/opio-*.webp`, une mère tenant le portrait de son fils mort d'une overdose (SAMHSA, mai 2015) en héros ;
+    OxyContin et Purdue, héroïne puis fentanyl, « morts de désespoir », procès de Purdue et des Sackler, fentanyl et sécurité
+    nationale ; rien sur l'espérance de vie ni la source KFF de la fiche 27, ni la loi IEEPA (fiche 09)) ; « À la une »
+    (`une={'us': 28, 'uk': 6}`, `une_code='us'`).
+    **Fiche 29 « L'avortement » en ligne** (8 décembre 2026, Premium, module `fiches/avortement.py`, images
+    `etats-unis/images/avort-*.webp`, manifestation « Bans Off Our Bodies » de New York (14 mai 2022) en héros ; Roe, un droit né des
+    juges, pro-life et pro-choice, amendement Hyde, référendums depuis le Kansas, pilule abortive et téléconsultation ; Dobbs
+    seulement dans la citation d'Alito et en passant (date repère de la fiche 08), rien sur la droite religieuse (fiche 16)) ;
+    « À la une » (`une={'us': 29, 'uk': 6}`, `une_code='us'`).
+    **Fiche 30 « Les armes à feu » en ligne** (8 décembre 2026, Premium, module `fiches/armes.py`, images
+    `etats-unis/images/armes-*.webp`, foire aux armes de Houston (2007) en héros ; culture des armes, NRA devenue lobby, tueries
+    sans réforme, suicides et santé publique, arrêts Bruen et Wolford ; rien sur Heller (fiche 07), Lopez (fiche 08) ni Butler
+    (fiche 15)) ; « À la une » (`une={'us': 30, 'uk': 6}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
