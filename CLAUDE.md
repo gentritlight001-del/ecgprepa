@@ -1772,6 +1772,12 @@ propriétaire (règle « maquette d'abord », section 1).
     locataires et gel des loyers de New York, sans-abrisme des villes chères, Housing First contre « Treatment First », citation de
     Sotomayor (Grants Pass) ; rien sur Levittown ni l'accession à la propriété (fiche 17), ni la citation de Roosevelt de 1937
     (fiche 18)) ; « À la une » (`une={'us': 26, 'uk': 5}`, `une_code='us'`).
+    **Fiche 27 « Le système de santé » en ligne** (8 décembre 2026, Premium, module `fiches/sante.py`, images
+    `etats-unis/images/sante-*.webp`, marche « Medicare for All » de Seattle (24 juillet 2021) en héros ; assurance liée à l'emploi,
+    échec de l'assurance universelle (Truman, Clinton), Obamacare, coût record, prix des médicaments ; rien sur la création de
+    Medicare et Medicaid en 1965 (fiche 04), NFIB v. Sebelius (fiche 08), le 23 mars 2010 (fiche 15), les coupes de 2025 dans
+    Medicaid (fiche 18) ni la fin des crédits d'impôt renforcés (sujet « L'Amérique inabordable »)) ; « À la une »
+    (`une={'us': 27, 'uk': 5}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
