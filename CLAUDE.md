@@ -1758,6 +1758,10 @@ propriétaire (règle « maquette d'abord », section 1).
     indépendance de la Banque d'Angleterre, salaire minimum et services publics, guerre d'Irak, crise de 2008 et défaite de 2010 ; le
     Vendredi saint en une date seulement (fiche 11), rien sur la relation Bush-Blair (15), la dévolution (09, 10) ni les Lords (07).
     « À la une » (`une={'us': 24, 'uk': 4}`, `une_code='uk'`).
+    **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
+    `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
+    Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
+    (`une={'us': 25, 'uk': 4}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
