@@ -1783,6 +1783,11 @@ propriétaire (règle « maquette d'abord », section 1).
     Medicare et Medicaid en 1965 (fiche 04), NFIB v. Sebelius (fiche 08), le 23 mars 2010 (fiche 15), les coupes de 2025 dans
     Medicaid (fiche 18) ni la fin des crédits d'impôt renforcés (sujet « L'Amérique inabordable »)) ; « À la une »
     (`une={'us': 27, 'uk': 5}`, `une_code='us'`).
+    **Fiche 28 « Les opioïdes » en ligne** (8 décembre 2026, Premium, module `fiches/opioides.py`, images
+    `etats-unis/images/opio-*.webp`, une mère tenant le portrait de son fils mort d'une overdose (SAMHSA, mai 2015) en héros ;
+    OxyContin et Purdue, héroïne puis fentanyl, « morts de désespoir », procès de Purdue et des Sackler, fentanyl et sécurité
+    nationale ; rien sur l'espérance de vie ni la source KFF de la fiche 27, ni la loi IEEPA (fiche 09)) ; « À la une »
+    (`une={'us': 28, 'uk': 6}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
