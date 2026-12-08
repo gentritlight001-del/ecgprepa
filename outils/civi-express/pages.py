@@ -41,7 +41,7 @@ IMAGES_EN = IMAGES = {
            43: ACT + 'trump-climat-2026.webp', 44: ACT + 'us-vehicle-efficiency-standards-2026.webp',
            45: ACT + 'us-iraq-withdrawal-complete-2026.webp', 46: ACT + 'trump-xi-jinping-maison-blanche-2026.webp',
            47: ACT + 'bad-bunny-superbowl-2026.webp'},
-    'uk': {1: 'royaume-uni/images/monarchie-jubile-victoria-1897.webp', 2: 'royaume-uni/images/revind-coalbrookdale-nuit.webp',
+    'uk': {1: 'royaume-uni/images/monarchie-jubile-victoria-1897.webp', 2: 'royaume-uni/images/revind-coalbrookdale-nuit.webp', 3: 'royaume-uni/images/thatcher-portrait-1983.webp',
            5: 'royaume-uni/images/systeme-westminster.webp', 6: 'royaume-uni/images/monarchie-buckingham-palace.webp',
            7: 'royaume-uni/images/systeme-lords.webp', 8: ACT + 'uk-local-elections-2026.webp',
            9: 'royaume-uni/images/ecosse-royal-mile.webp', 10: 'royaume-uni/images/galles-conwy.webp',
@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal', 'la-guerre-froide', 'le-11-septembre', 'la-constitution', 'le-federalisme', 'les-pouvoirs-du-president', 'le-congres', 'la-cour-supreme', 'l-election-presidentielle-et-le-college-electoral', 'l-argent-en-politique-et-le-lobbying', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'le-reve-americain', 'la-pauvrete-et-les-inegalites', 'l-immigration', 'la-frontiere-avec-le-mexique', 'les-minorites', 'les-droits-civiques', 'l-empire-britannique', 'la-revolution-industrielle', 'black-lives-matter-et-les-violences-policieres'}  # slugs des fiches déjà écrites
+FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal', 'la-guerre-froide', 'le-11-septembre', 'la-constitution', 'le-federalisme', 'les-pouvoirs-du-president', 'le-congres', 'la-cour-supreme', 'l-election-presidentielle-et-le-college-electoral', 'l-argent-en-politique-et-le-lobbying', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'le-reve-americain', 'la-pauvrete-et-les-inegalites', 'l-immigration', 'la-frontiere-avec-le-mexique', 'les-minorites', 'les-droits-civiques', 'l-empire-britannique', 'la-revolution-industrielle', 'l-ere-thatcher', 'black-lives-matter-et-les-violences-policieres'}  # slugs des fiches déjà écrites
 
 
 def nbsp(t):
@@ -297,10 +297,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 23, 'uk': 2}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 23, 'uk': 3}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
-                   une_code='us',
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre le mouvement né de la colère contre les violences policières, et pourquoi la réforme de la police reste bloquée.',
+                   une_code='uk',
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre comment Margaret Thatcher a transformé le Royaume-Uni de 1979 à 1990 : marché, syndicats, privatisations.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
