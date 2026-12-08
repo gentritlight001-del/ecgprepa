@@ -32,7 +32,7 @@ IMAGES_EN = IMAGES = {
            14: 'etats-unis/images/vote-panneau-madison.webp', 15: 'etats-unis/images/polar-heros.webp', 16: 'etats-unis/images/relig-heros.webp',
            17: 'etats-unis/images/reve-americain-maison-tourbe.webp', 18: 'etats-unis/images/reve-americain-mere-migrante.webp',
            19: 'etats-unis/images/immigration-loi-1965.webp', 20: 'etats-unis/images/immigration-mur-tijuana.webp',
-           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-heros.webp', 23: 'etats-unis/images/blm-fresque.webp', 24: 'etats-unis/images/genre-heros.webp', 25: 'etats-unis/images/lgbt-heros.webp', 26: 'etats-unis/images/logement-heros.webp', 27: 'etats-unis/images/sante-heros.webp', 28: 'etats-unis/images/opio-heros.webp', 29: 'etats-unis/images/avort-heros.webp',
+           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-heros.webp', 23: 'etats-unis/images/blm-fresque.webp', 24: 'etats-unis/images/genre-heros.webp', 25: 'etats-unis/images/lgbt-heros.webp', 26: 'etats-unis/images/logement-heros.webp', 27: 'etats-unis/images/sante-heros.webp', 28: 'etats-unis/images/opio-heros.webp', 29: 'etats-unis/images/avort-heros.webp', 30: 'etats-unis/images/armes-heros.webp',
            29: ACT + 'abortion-usa-2026.webp',
            31: ACT + 'us-tennessee-execution-ratee-2026.webp', 32: ACT + 'us-cornell-jane-doe-2026.webp',
            34: ACT + 'pen-america-censorship.webp', 35: ACT + 'spacex-ipo-bourse-2026.webp',
@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'les-opioides', 'l-avortement', 'le-systeme-de-sante', 'le-logement-et-les-sans-abri', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-immigration', 'l-independance-et-les-peres-fondateurs', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-guerre-froide', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-segregation-jim-crow', 'le-11-septembre', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-new-deal', 'le-reve-americain', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-pouvoirs-du-president', 'la-monarchie', 'le-systeme-politique', 'new-labour-et-tony-blair'}
+FAITES = {'les-opioides', 'l-avortement', 'les-armes-a-feu', 'le-systeme-de-sante', 'le-logement-et-les-sans-abri', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-immigration', 'l-independance-et-les-peres-fondateurs', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-guerre-froide', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-segregation-jim-crow', 'le-11-septembre', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-new-deal', 'le-reve-americain', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-pouvoirs-du-president', 'la-monarchie', 'le-systeme-politique', 'new-labour-et-tony-blair'}
 
 
 def nbsp(t):
@@ -297,10 +297,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 29, 'uk': 6}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 30, 'uk': 6}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
                    une_code='us',
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre pourquoi l’avortement divise tant l’Amérique, de l’arrêt Roe à la pilule envoyée par la poste.',
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre pourquoi l’Amérique ne renonce pas à ses armes, du deuxième amendement aux tueries de masse.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
