@@ -1731,6 +1731,10 @@ propriétaire (règle « maquette d'abord », section 1).
     **Fiche 22 « Les droits civiques » en ligne** (8 décembre 2026, Premium, module `fiches/droitsciviques.py`, images
     `etats-unis/images/droits-*.webp` + `droits-civiques-washington.webp`, marcheurs du 28 août 1963 photographiés par Leffler en héros ;
     le mouvement lui-même, sa stratégie, sa scission et ses limites, sans rien reprendre de la fiche 03) ; « À la une » (`une={'us': 22}`).
+    **Fiche 23 « Black Lives Matter et les violences policières » en ligne** (8 décembre 2026, Premium, module `fiches/blm.py`,
+    images `etats-unis/images/blm-*.webp`, jeune manifestant de Washington le 2 juin 2020 en héros ; le mouvement né en 2013,
+    Ferguson, George Floyd, « Defund the police » et le retour de balancier, sans rien reprendre des fiches 02, 03, 19 et 22) ;
+    « À la une » (`une={'us': 23, 'uk': 2}`, `une_code='us'`).
     **Royaume-Uni, fiche 01 « L'Empire britannique » en ligne** (8 décembre 2026, gratuite, module `fiches/empire.py`, images
     `royaume-uni/images/empire-*.webp`, jubilé de diamant de Victoria (Gow) en héros ; faite et mise en ligne directement à la demande du
     propriétaire, « occupons-nous du Royaume-Uni ») : construction de l'Empire, Inde, force, partition, Suez ; ne reprend rien des fiches 16
