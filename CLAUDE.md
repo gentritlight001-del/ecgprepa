@@ -1768,6 +1768,12 @@ propriétaire (règle « maquette d'abord », section 1).
     gouverner (dernier veto en 1708), les trois droits de Bagehot et le discours du Trône, la couronne symbole de continuité (mort
     d'Élisabeth II), le Sovereign Grant et le Crown Estate, une légitimité qui dépend de l'opinion (Diana, sondages YouGov) ; rien
     sur les Lords (07), les royaumes du Commonwealth (16) ni la mémoire de l'Empire (17). « À la une » (`'uk': 6`, `une_code='uk'`).
+    **Royaume-Uni, fiche 07 « La Chambre des lords » en ligne** (8 décembre 2026, Premium, module `fiches/lords.py`, images
+    `royaume-uni/images/lords-*.webp`, la Chambre pendant un débat sur l'Ukraine (House of Lords, Flickr, 2022) en héros ; photos du
+    Parlement prises directement sur Flickr quand Wikimedia renvoie des erreurs 429) : Parliament Act de 1911, convention de
+    Salisbury, pairs à vie et crossbenchers, fin des héréditaires (1999, 2026), chambre de relecture (aide à mourir tombée en
+    avril 2026), réformes réussies ou échouées ; rien sur la Cour suprême ni Hailsham (05), le discours du Trône (06) ni les partis
+    (08). « À la une » (`'uk': 7`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
