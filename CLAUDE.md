@@ -1767,6 +1767,11 @@ propriétaire (règle « maquette d'abord », section 1).
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
     (`une={'us': 25, 'uk': 4}`, `une_code='us'`).
+    **Fiche 26 « Le logement et les sans-abri » en ligne** (8 décembre 2026, Premium, module `fiches/logement.py`, images
+    `etats-unis/images/logement-*.webp`, tente de Skid Row (Los Angeles, 2018) en héros ; zonage, Pruitt-Igoe et aides au loyer,
+    locataires et gel des loyers de New York, sans-abrisme des villes chères, Housing First contre « Treatment First », citation de
+    Sotomayor (Grants Pass) ; rien sur Levittown ni l'accession à la propriété (fiche 17), ni la citation de Roosevelt de 1937
+    (fiche 18)) ; « À la une » (`une={'us': 26, 'uk': 5}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
