@@ -1737,6 +1737,10 @@ propriétaire (règle « maquette d'abord », section 1).
     (Commonwealth) et 17 (mémoire de l'Empire : excuses, réparations, statues), à garder pour elles. « À la une » de la page Royaume-Uni
     (`une={'us': 22, 'uk': 1}`) et de l'index : `une_code` dans `pages.py` = pays de la dernière fiche faite (`une_texte` la décrit).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
+    **Royaume-Uni, fiche 02 « La révolution industrielle » en ligne** (8 décembre 2026, Premium, module `fiches/revolution.py`, images
+    `royaume-uni/images/revind-*.webp`, *Coalbrookdale by Night* de Loutherbourg en héros) : pourquoi le Royaume-Uni, l'usine et le coton,
+    le chemin de fer, le coût humain, la désindustrialisation (Ratcliffe-on-Soar) ; rien sur Thatcher ni la grève des mineurs (fiche 03),
+    ni sur le « net zero » (fiche 33). « À la une » (`une={'us': 22, 'uk': 2}`, `une_code='uk'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
