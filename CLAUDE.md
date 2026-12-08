@@ -1731,6 +1731,11 @@ propriétaire (règle « maquette d'abord », section 1).
     **Fiche 22 « Les droits civiques » en ligne** (8 décembre 2026, Premium, module `fiches/droitsciviques.py`, images
     `etats-unis/images/droits-*.webp` + `droits-civiques-washington.webp`, marcheurs du 28 août 1963 photographiés par Leffler en héros ;
     le mouvement lui-même, sa stratégie, sa scission et ses limites, sans rien reprendre de la fiche 03) ; « À la une » (`une={'us': 22}`).
+    **Royaume-Uni, fiche 01 « L'Empire britannique » en ligne** (8 décembre 2026, gratuite, module `fiches/empire.py`, images
+    `royaume-uni/images/empire-*.webp`, jubilé de diamant de Victoria (Gow) en héros ; faite et mise en ligne directement à la demande du
+    propriétaire, « occupons-nous du Royaume-Uni ») : construction de l'Empire, Inde, force, partition, Suez ; ne reprend rien des fiches 16
+    (Commonwealth) et 17 (mémoire de l'Empire : excuses, réparations, statues), à garder pour elles. « À la une » de la page Royaume-Uni
+    (`une={'us': 22, 'uk': 1}`) et de l'index : `une_code` dans `pages.py` = pays de la dernière fiche faite (`une_texte` la décrit).
     Après une fiche : `python3 outils/civi-express/pages.py anglais` (ne régénérer que la langue concernée).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
