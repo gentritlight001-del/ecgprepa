@@ -1749,6 +1749,10 @@ propriétaire (règle « maquette d'abord », section 1).
     `royaume-uni/images/revind-*.webp`, *Coalbrookdale by Night* de Loutherbourg en héros) : pourquoi le Royaume-Uni, l'usine et le coton,
     le chemin de fer, le coût humain, la désindustrialisation (Ratcliffe-on-Soar) ; rien sur Thatcher ni la grève des mineurs (fiche 03),
     ni sur le « net zero » (fiche 33). « À la une » (`une={'us': 22, 'uk': 2}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 03 « L'ère Thatcher » en ligne** (8 décembre 2026, Premium, module `fiches/thatcher.py`, images
+    `royaume-uni/images/thatcher-*.webp`, portrait de 1983 (Nationaal Archief, CC0) en héros) : rupture de 1979, Malouines, grève des
+    mineurs, privatisations et « capitalisme populaire », poll tax et chute ; rien sur New Labour (04), le Brexit (13), la City et le
+    Big Bang (27) ni la désindustrialisation (02). « À la une » (`une={'us': 24, 'uk': 3}`, `une_code='uk'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
