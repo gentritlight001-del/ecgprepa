@@ -1799,6 +1799,10 @@ propriétaire (règle « maquette d'abord », section 1).
     juges, pro-life et pro-choice, amendement Hyde, référendums depuis le Kansas, pilule abortive et téléconsultation ; Dobbs
     seulement dans la citation d'Alito et en passant (date repère de la fiche 08), rien sur la droite religieuse (fiche 16)) ;
     « À la une » (`une={'us': 29, 'uk': 6}`, `une_code='us'`).
+    **Fiche 30 « Les armes à feu » en ligne** (8 décembre 2026, Premium, module `fiches/armes.py`, images
+    `etats-unis/images/armes-*.webp`, foire aux armes de Houston (2007) en héros ; culture des armes, NRA devenue lobby, tueries
+    sans réforme, suicides et santé publique, arrêts Bruen et Wolford ; rien sur Heller (fiche 07), Lopez (fiche 08) ni Butler
+    (fiche 15)) ; « À la une » (`une={'us': 30, 'uk': 6}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
