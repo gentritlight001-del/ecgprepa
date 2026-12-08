@@ -32,7 +32,7 @@ IMAGES_EN = IMAGES = {
            14: 'etats-unis/images/vote-panneau-madison.webp', 15: 'etats-unis/images/polar-heros.webp', 16: 'etats-unis/images/relig-heros.webp',
            17: 'etats-unis/images/reve-americain-maison-tourbe.webp', 18: 'etats-unis/images/reve-americain-mere-migrante.webp',
            19: 'etats-unis/images/immigration-loi-1965.webp', 20: 'etats-unis/images/immigration-mur-tijuana.webp',
-           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-heros.webp', 23: 'etats-unis/images/blm-fresque.webp',
+           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-heros.webp', 23: 'etats-unis/images/blm-fresque.webp', 24: 'etats-unis/images/genre-heros.webp',
            27: 'etats-unis/images/pauvrete-medicare-1965.webp', 29: ACT + 'abortion-usa-2026.webp',
            31: ACT + 'us-tennessee-execution-ratee-2026.webp', 32: ACT + 'us-cornell-jane-doe-2026.webp',
            34: ACT + 'pen-america-censorship.webp', 35: ACT + 'spacex-ipo-bourse-2026.webp',
@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal', 'la-guerre-froide', 'le-11-septembre', 'la-constitution', 'le-federalisme', 'les-pouvoirs-du-president', 'le-congres', 'la-cour-supreme', 'l-election-presidentielle-et-le-college-electoral', 'l-argent-en-politique-et-le-lobbying', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'le-reve-americain', 'la-pauvrete-et-les-inegalites', 'l-immigration', 'la-frontiere-avec-le-mexique', 'les-minorites', 'les-droits-civiques', 'l-empire-britannique', 'la-revolution-industrielle', 'l-ere-thatcher', 'black-lives-matter-et-les-violences-policieres'}  # slugs des fiches déjà écrites
+FAITES = {'l-independance-et-les-peres-fondateurs', 'l-esclavage-et-la-guerre-de-secession', 'la-segregation-jim-crow', 'le-new-deal', 'la-guerre-froide', 'le-11-septembre', 'la-constitution', 'le-federalisme', 'les-pouvoirs-du-president', 'le-congres', 'la-cour-supreme', 'l-election-presidentielle-et-le-college-electoral', 'l-argent-en-politique-et-le-lobbying', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'le-reve-americain', 'la-pauvrete-et-les-inegalites', 'l-immigration', 'la-frontiere-avec-le-mexique', 'les-minorites', 'les-droits-civiques', 'l-empire-britannique', 'la-revolution-industrielle', 'l-ere-thatcher', 'black-lives-matter-et-les-violences-policieres', 'les-inegalites-de-genre'}  # slugs des fiches déjà écrites
 
 
 def nbsp(t):
@@ -297,7 +297,7 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 23, 'uk': 3}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 24, 'uk': 3}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
                    une_code='uk',
                    une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre comment Margaret Thatcher a transformé le Royaume-Uni de 1979 à 1990 : marché, syndicats, privatisations.',

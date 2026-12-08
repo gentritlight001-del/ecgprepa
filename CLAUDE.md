@@ -1735,6 +1735,10 @@ propriétaire (règle « maquette d'abord », section 1).
     images `etats-unis/images/blm-*.webp`, jeune manifestant de Washington le 2 juin 2020 en héros ; le mouvement né en 2013,
     Ferguson, George Floyd, « Defund the police » et le retour de balancier, sans rien reprendre des fiches 02, 03, 19 et 22) ;
     « À la une » (`une={'us': 23, 'uk': 2}`, `une_code='us'`).
+    **Fiche 24 « Les inégalités de genre » en ligne** (8 décembre 2026, Premium, module `fiches/genre.py`,
+    images `etats-unis/images/genre-*.webp`, pancartes de la Marche des femmes de Washington (21 janvier 2017) en héros ;
+    féminisme de Friedan, Title IX, pénalité de maternité, #MeToo et plafond de verre, sans le 19e amendement (fiche 07) ni
+    l'avortement (fiches 08 et 11)) ; « À la une » (`une={'us': 24, 'uk': 2}`, `une_code='us'`).
     **Royaume-Uni, fiche 01 « L'Empire britannique » en ligne** (8 décembre 2026, gratuite, module `fiches/empire.py`, images
     `royaume-uni/images/empire-*.webp`, jubilé de diamant de Victoria (Gow) en héros ; faite et mise en ligne directement à la demande du
     propriétaire, « occupons-nous du Royaume-Uni ») : construction de l'Empire, Inde, force, partition, Suez ; ne reprend rien des fiches 16
@@ -1748,7 +1752,7 @@ propriétaire (règle « maquette d'abord », section 1).
     **Royaume-Uni, fiche 03 « L'ère Thatcher » en ligne** (8 décembre 2026, Premium, module `fiches/thatcher.py`, images
     `royaume-uni/images/thatcher-*.webp`, portrait de 1983 (Nationaal Archief, CC0) en héros) : rupture de 1979, Malouines, grève des
     mineurs, privatisations et « capitalisme populaire », poll tax et chute ; rien sur New Labour (04), le Brexit (13), la City et le
-    Big Bang (27) ni la désindustrialisation (02). « À la une » (`une={'us': 23, 'uk': 3}`, `une_code='uk'`).
+    Big Bang (27) ni la désindustrialisation (02). « À la une » (`une={'us': 24, 'uk': 3}`, `une_code='uk'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
