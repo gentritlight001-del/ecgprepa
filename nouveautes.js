@@ -1,6 +1,96 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Nucléaire : Macron confirme huit EPR2 supplémentaires, soit quatorze réacteurs au total",
+"url": "actualites/fr/articles/france-conseil-politique-nucleaire-epr2-2026.html",
+"image": "actualites/fr/images/france-conseil-politique-nucleaire-epr2-2026.webp",
+"date": "2026-12-09T17:28:30+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Saxe-Anhalt : Ulrich Siegmund (AfD) élu ministre-président au second tour, avec 44 voix",
+"url": "actualites/de/articles/allemagne-siegmund-afd-ministre-president-saxe-anhalt-2026.html",
+"image": "actualites/de/images/allemagne-siegmund-afd-ministre-president-saxe-anhalt-2026.webp",
+"date": "2026-12-09T17:28:30+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Chine",
+"titre": "Chine : les exportations bondissent de 30 % en novembre, l'excédent commercial frôle son record",
+"url": "actualites/monde/articles/asie-chine-exportations-novembre-excedent-2026.html",
+"image": "actualites/monde/images/asie-chine-exportations-novembre-excedent-2026.webp",
+"date": "2026-12-09T17:27:26+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Gambie",
+"titre": "Gambie : Adama Barrow est réélu pour un troisième mandat avec 39,3 % des voix, loin de 2021",
+"url": "actualites/monde/articles/afrique-gambie-barrow-troisieme-mandat-2026.html",
+"image": "actualites/monde/images/afrique-gambie-barrow-troisieme-mandat-2026.webp",
+"date": "2026-12-09T17:27:26+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Gaza",
+"titre": "Gaza : de fortes pluies inondent ou endommagent des dizaines de milliers de tentes de déplacés",
+"url": "actualites/monde/articles/moyen-orient-gaza-pluies-tentes-deplaces-2026.html",
+"image": "actualites/monde/images/moyen-orient-gaza-pluies-tentes-deplaces-2026.webp",
+"date": "2026-12-09T17:27:26+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Budget de la Sécu : Lecornu engage le 49.3 sur le PLFSS, deux motions de censure déposées",
+"url": "actualites/fr/articles/france-lecornu-49-3-plfss-2026.html",
+"image": "actualites/fr/images/france-lecornu-49-3-plfss-2026.webp",
+"date": "2026-12-09T17:27:26+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : OpenAI accusée d'avoir ignoré des alertes avant la tuerie de Tumbler Ridge",
+"url": "actualites/en/articles/canada-openai-chatgpt-meurtre-2026.html",
+"image": "actualites/en/images/canada-openai-chatgpt-meurtre-2026.webp",
+"date": "2026-12-09T17:27:26+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : la Constitution a 48 ans, Sánchez promet un passage de relais « exemplaire » à Feijóo",
+"url": "actualites/es/articles/espagne-dia-constitucion-2026.html",
+"image": "actualites/es/images/espagne-dia-constitucion-2026.webp",
+"date": "2026-12-09T17:27:26+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : aux partielles, Carney gagne deux sièges mais perd l'ancien siège de Guilbeault",
+"url": "actualites/en/articles/canada-elections-partielles-carney-test-2026.html",
+"image": "actualites/en/images/canada-elections-partielles-carney-test-2026.webp",
+"date": "2026-12-09T17:17:42+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : Hegseth presse le Congrès de voter 1 500 milliards de dollars pour le Pentagone",
+"url": "actualites/en/articles/us-hegseth-budget-defense-1500-milliards-2026.html",
+"image": "actualites/en/images/us-hegseth-budget-defense-1500-milliards-2026.webp",
+"date": "2026-12-09T17:04:08+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Royaume-Uni",
@@ -1219,15 +1309,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-08T07:49:31+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Chine",
-"titre": "Chine : une loi sur l'Antarctique",
-"url": "actualites/monde/articles/chine-antarctique-loi-activites-2026.html",
-"image": "actualites/monde/images/chine-antarctique-loi-activites-2026.webp",
-"date": "2026-11-08T07:43:45+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1291,15 +1372,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-06T14:47:42+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Europe",
-"titre": "Europe : alertes à la bombe sur les vols",
-"url": "actualites/monde/articles/europe-alertes-bombe-vols-passagers-2026.html",
-"image": "actualites/monde/images/europe-alertes-bombe-vols-passagers-2026.webp",
-"date": "2026-11-06T14:39:35+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1307,15 +1379,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/canada-budget-federal-carney-2026.html",
 "image": "actualites/en/images/canada-budget-federal-carney-2026.webp",
 "date": "2026-11-06T14:32:29+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Singapour",
-"titre": "Singapour : la loi sur la brume durcie",
-"url": "actualites/monde/articles/singapour-loi-pollution-transfrontaliere-2026.html",
-"image": "actualites/monde/images/singapour-loi-pollution-transfrontaliere-2026.webp",
-"date": "2026-11-05T21:05:20+00:00"
 },
 {
 "t": "en",
@@ -1379,15 +1442,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/commonwealth-chogm-antigua-barbuda-2026.html",
 "image": "actualites/en/images/commonwealth-chogm-antigua-barbuda-2026.webp",
 "date": "2026-11-04T18:45:45+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Haïti",
-"titre": "Haïti : le Salvador déploie 2 000 soldats",
-"url": "actualites/es/articles/haiti-salvador-deploiement-2000-soldats-2026.html",
-"image": "actualites/es/images/haiti-salvador-deploiement-2000-soldats-2026.webp",
-"date": "2026-11-01T09:53:15+00:00"
 },
 {
 "t": "de",
@@ -1460,33 +1514,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-merz-asie-singapour-tokyo-seoul-2026.html",
 "image": "actualites/de/images/allemagne-merz-asie-singapour-tokyo-seoul-2026.webp",
 "date": "2026-10-29T09:11:33+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Colombie-Britannique : les conservateurs gagnent la majorité et mettent fin à neuf ans de NDP",
-"url": "actualites/en/articles/canada-colombie-britannique-conservateurs-elections-2026.html",
-"image": "actualites/en/images/canada-colombie-britannique-conservateurs-elections-2026.webp",
-"date": "2026-10-27T07:55:32+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "Midterms : Trump multiplie les meetings en terrain républicain, alors que les courses se resserrent",
-"url": "actualites/en/articles/us-midterms-trump-meetings-bastions-republicains-2026.html",
-"image": "actualites/en/images/us-midterms-trump-meetings-bastions-republicains-2026.webp",
-"date": "2026-10-27T07:36:42+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "Nouveau-Mexique : Meta condamné à payer 25 milliards de dollars pour avoir trompé ses utilisateurs",
-"url": "actualites/en/articles/us-meta-amende-25-milliards-nouveau-mexique-2026.html",
-"image": "actualites/en/images/us-meta-amende-25-milliards-nouveau-mexique-2026.webp",
-"date": "2026-10-27T07:23:36+00:00"
 },
 {
 "t": "de",
@@ -1983,15 +2010,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/canada-quebec-elections-pq-minoritaire-2026.html",
 "image": "actualites/fr/images/canada-quebec-elections-pq-minoritaire-2026.webp",
 "date": "2026-10-06T17:52:05+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Visite surprise de Merz à Kiev : drones, missiles et 1 milliard d'euros d'aide militaire",
-"url": "actualites/de/articles/merz-visite-surprise-kiev.html",
-"image": "actualites/de/images/merz-visite-surprise-kiev.webp",
-"date": "2026-10-05T17:40:18+00:00"
 },
 {
 "t": "cours",

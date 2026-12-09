@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HGG 2e année · Chapitre 4 · Le Moyen-Orient en questions (vidéo)</title>
+<!--
+  Vidéo de révision rapide du chapitre 4 d'HGG de 2e année (Proche et Moyen-Orient) : pour chaque partie, un récapitulatif
+  en 4 repères puis 3 questions (QCM ou question ouverte), un compte à rebours pour répondre, puis la réponse expliquée.
+  Contenu tiré du mode focus du chapitre (rien de nouveau). Moteur autonome, même interface window.VIDEO que moteur.js :
+    python3 outils/video/voix-edge.py outils/video/hgg2-chapitre4-quiz-voix.txt --dossier <scratchpad>/voix
+    python3 outils/video/generer.py outils/video/hgg2-chapitre4-quiz.html --controle --voix <scratchpad>/voix/voix.json
+    python3 outils/video/generer.py outils/video/hgg2-chapitre4-quiz.html <scratchpad>/quiz.mp4 --voix <scratchpad>/voix/voix.json
+    python3 outils/video/voix.py poser outils/video/hgg2-chapitre4-quiz.html <scratchpad>/quiz.mp4 <scratchpad>/quiz-voix.mp4 --dossier <scratchpad>/voix
+  Les écrans sont construits depuis SC (plus bas), un écran par bloc [N] du texte de la voix, dans le même ordre.
+  Une question = deux écrans : la question (data-pause : secondes du compte à rebours après la voix), puis la réponse
+  (data-cut : enchaînée sans transition). Le MP4 n'est jamais versionné.
+-->
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root {
+  --bg: #100f13; --creme: #f3eee4; --dim: #a39d92; --ligne: rgba(243,238,228,.16);
+  --c1: #5b8fe0; --c2: #ec9a45; --c3: #e45b66; --vert: #6cc98c; --c: #e9c46a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-family: 'IBM Plex Sans', sans-serif; color: var(--creme); -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: radial-gradient(ellipse at 75% 15%, #1d1a22 0%, var(--bg) 62%); }
+#logo { position: absolute; left: 80px; top: 52px; font: 700 30px 'Playfair Display', serif; z-index: 5; }
+#logo b { color: var(--c); }
+#etiq { position: absolute; right: 80px; top: 58px; font: 500 20px 'IBM Plex Mono', monospace; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--dim); z-index: 5; }
+#etiq span { color: var(--creme); }
+#parties { position: absolute; left: 80px; bottom: 46px; display: flex; gap: 40px; z-index: 5;
+  font: 500 19px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(163,157,146,.5); }
+#parties i { font-style: normal; display: inline-block; min-width: 44px; height: 32px; line-height: 30px; text-align: center;
+  border: 1.5px solid currentColor; border-radius: 16px; margin-right: 10px; font-size: 16px; padding: 0 8px; }
+#parties .on1 { color: var(--c1); } #parties .on2 { color: var(--c2); } #parties .on3 { color: var(--c3); }
+#score { position: absolute; right: 80px; bottom: 44px; font: 500 19px 'IBM Plex Mono', monospace; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim); z-index: 5; display: flex; gap: 10px; align-items: center; }
+#score b { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--dim); }
+#score b.fait { background: var(--creme); border-color: var(--creme); }
+#piste { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(243,238,228,.08); }
+#barre { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--creme); z-index: 5; }
+
+.scene { position: absolute; inset: 0; padding: 150px 120px 130px; }
+.p1 { --c: var(--c1); } .p2 { --c: var(--c2); } .p3 { --c: var(--c3); }
+.kick { font: 500 24px 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--c); margin-bottom: 26px; }
+.kick b { display: inline-block; background: var(--c); color: var(--bg); padding: 4px 14px; border-radius: 6px; margin-right: 14px; font-weight: 600; }
+h2 { font: 600 66px/1.12 'Fraunces', serif; letter-spacing: -.01em; margin-bottom: 50px; max-width: 1560px; }
+h2 em { font-style: normal; color: var(--c); }
+
+/* titre et fin */
+.centre { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 60px; }
+.centre h1 { font: 600 132px/1.02 'Fraunces', serif; letter-spacing: -.02em; margin: 14px 0 36px; }
+.centre h1 span { color: var(--c); }
+.centre .sous { font-size: 40px; color: var(--dim); max-width: 1300px; line-height: 1.35; }
+.centre .sous b { color: var(--creme); font-weight: 600; }
+
+/* problématique */
+.pb { font: 500 58px/1.22 'Fraunces', serif; max-width: 1500px; margin-bottom: 60px; }
+.pb b { color: var(--c); font-weight: 500; }
+.plan3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.plan3 div { border-top: 6px solid var(--c); background: rgba(255,255,255,.04); border-radius: 0 0 18px 18px; padding: 26px 30px 30px;
+  font-size: 34px; line-height: 1.3; font-weight: 600; }
+.plan3 small { display: block; font: 500 22px 'IBM Plex Mono'; letter-spacing: .12em; color: var(--c); margin-bottom: 12px; }
+
+/* carton de partie */
+.carton { display: grid; grid-template-columns: 300px 1fr; gap: 60px; align-items: center; padding-top: 210px; }
+.carton .n { font: 700 300px/.8 'Fraunces', serif; color: var(--c); text-align: right; }
+.carton h2 { margin-bottom: 28px; font-size: 72px; }
+.carton p { font-size: 38px; line-height: 1.4; color: var(--dim); max-width: 1250px; }
+
+/* récapitulatif */
+.tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; }
+.tuile { display: grid; grid-template-columns: 290px 1fr; gap: 30px; align-items: center; background: rgba(255,255,255,.04);
+  border-left: 6px solid var(--c); border-radius: 0 20px 20px 0; padding: 30px 34px; min-height: 196px; }
+.tuile b { font: 700 64px/1 'Fraunces', serif; color: var(--c); white-space: nowrap; }
+.tuile span { font-size: 33px; line-height: 1.35; }
+
+/* questions */
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; max-width: 1500px; }
+.opt { display: flex; gap: 26px; align-items: center; font-size: 40px; padding: 26px 32px; border-radius: 20px;
+  border: 2px solid var(--ligne); background: rgba(255,255,255,.035); --q: 0; }
+.opt i { font: 600 30px 'IBM Plex Mono'; font-style: normal; width: 58px; height: 58px; flex: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; border: 2px solid var(--c); color: var(--c); }
+.opt.bonne { border-color: rgba(108,201,140,calc(.16 + .84 * var(--q))); background: rgba(108,201,140,calc(.035 + .14 * var(--q))); }
+.opt.bonne i { background: rgba(108,201,140,var(--q)); border-color: rgb(108,201,140); color: var(--bg); }
+.ouverte { max-width: 1500px; border: 2px dashed var(--ligne); border-radius: 22px; padding: 34px 40px; font-size: 38px; color: var(--dim); }
+.ouverte b { color: var(--creme); font-weight: 600; }
+.rep { max-width: 1500px; margin-top: 34px; border-left: 6px solid var(--vert); background: rgba(108,201,140,.08);
+  border-radius: 0 20px 20px 0; padding: 26px 34px; font-size: 36px; line-height: 1.4; }
+.rep small { display: block; font: 500 22px 'IBM Plex Mono'; letter-spacing: .12em; text-transform: uppercase; color: var(--vert); margin-bottom: 8px; }
+.ring { position: absolute; right: 120px; top: 150px; width: 170px; height: 170px; opacity: 0; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 10; }
+.ring .fond { stroke: rgba(243,238,228,.12); } .ring .arc { stroke: var(--c); stroke-linecap: round; }
+.ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 600 70px 'Fraunces', serif; }
+.ring small { position: absolute; left: -40px; right: -40px; top: 182px; text-align: center; font: 500 18px 'IBM Plex Mono';
+  letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.q h2 { max-width: 1420px; }
+
+/* à retenir */
+.retenir { max-width: 1560px; font: 500 54px/1.3 'Fraunces', serif; }
+.retenir em { font-style: normal; color: var(--c); }
+.score3 { display: flex; gap: 40px; margin-top: 60px; }
+.score3 div { flex: 1; border-radius: 20px; padding: 28px 32px; background: rgba(255,255,255,.04); font-size: 32px; line-height: 1.35; }
+.score3 b { display: block; font: 700 54px 'Fraunces', serif; margin-bottom: 8px; }
+.anim { will-change: opacity, transform; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="logo">ECG <b>Prépa</b></div>
+  <div id="etiq">HGG · <span>Chapitre 4</span></div>
+  <div id="parties"><span data-p="1"><i>I</i>L'unité</span><span data-p="2"><i>II</i>Les richesses</span><span data-p="3"><i>III</i>Les puissances</span></div>
+  <div id="score"></div>
+  <div id="piste"></div><div id="barre"></div>
+</div>
+<script>
+(() => {
+  // Écrans, dans l'ordre des blocs [N] de hgg2-chapitre4-quiz-voix.txt. v = mot repère de la voix.
+  const SC = [
+    { t: 'titre' },
+    { t: 'pb' },
+    { t: 'partie', p: 1, titre: "Territoires, sociétés et cultures : la quête de l'unité",
+      idee: "Nommée et découpée de l'extérieur, la région a rêvé d'unité arabe ; ce sont les États-nations, les communautés et les régimes autoritaires qui l'ont emporté." },
+    { t: 'recap', p: 1, titre: "Partie I en <em>4 repères</em>", tuiles: [
+      ['1902', "L'expression Middle East (amiral Mahan) : une région nommée de l'extérieur", '1902'],
+      ['1916', "Sykes-Picot : Paris et Londres se partagent la région", '1916'],
+      ['1956', "Nasser triomphe à Suez, puis le panarabisme s'effondre", '1956'],
+      ['1979', "La révolution islamique en Iran creuse la fracture sunnites-chiites", '1979']] },
+    { t: 'q', p: 1, n: 1, q: "Qui fait de l'« orientalisme » un <em>discours de domination</em>, en 1978 ?",
+      opts: ['Samuel Huntington', 'Edward Said', 'Georges Mutin', 'Henry Laurens'], bon: 1,
+      expl: "Dans <b>L'Orientalisme</b> (1978), Edward Said montre que l'Europe a fabriqué un Orient figé et inférieur, qui a servi à justifier la colonisation." },
+    { t: 'q', p: 1, n: 2, q: "En 1948, combien de Palestiniens ont fui ou ont été chassés : la <em>Nakba</em> ?",
+      opts: ['75 000', '250 000', '750 000', '2 millions'], bon: 2,
+      expl: "Après la proclamation d'Israël, le 14 mai 1948, et la première guerre israélo-arabe. En 1949, Israël contrôle <b>78 %</b> de la Palestine mandataire." },
+    { t: 'q', p: 1, n: 3, q: "Pourquoi le <em>panarabisme</em> a-t-il échoué ? Donne deux raisons.", ouverte: true,
+      expl: "La <b>RAU</b> (Égypte et Syrie) éclate dès 1961 ; les <b>défaites de 1967 et 1973</b> ruinent les régimes ; la <b>paix séparée</b> de l'Égypte avec Israël (Camp David, 1978) l'achève." },
+    { t: 'partie', p: 2, titre: "Une région riche au cœur de la géoéconomie",
+      idee: "Pétrole, détroits et eau placent la région au centre de la mondialisation ; mais le développement reste rentier, inégal et peu durable." },
+    { t: 'recap', p: 2, titre: "Partie II en <em>4 repères</em>", tuiles: [
+      ['≈ 50 %', "des réserves mondiales de pétrole : une station-essence planétaire", 'moitié'],
+      ['3 verrous', "Ormuz, Bab el-Mandeb, Suez : les chokepoints du commerce mondial", 'verrous'],
+      ['3,5 M', "d'habitants à Dubaï en 2023, contre 40 000 en 1960", 'Dubaï'],
+      ['58 %', "des revenus aux 10 % les plus riches : la région la plus inégalitaire", 'inégalitaire']] },
+    { t: 'q', p: 2, n: 4, q: "Quelle part du pétrole consommé dans le monde passe par le <em>détroit d'Ormuz</em> ?",
+      opts: ['Un dixième', 'Un cinquième', 'Un tiers', 'La moitié'], bon: 1,
+      expl: "Environ <b>20 millions de barils par jour</b>, faute d'oléoducs de contournement. L'Iran a déclaré le détroit fermé le 4 mars 2026." },
+    { t: 'q', p: 2, n: 5, q: "Quelle est la part des <em>étrangers</em> dans la population du Qatar, en 2022 ?",
+      opts: ['25 %', '50 %', '70 %', '88 %'], bon: 3,
+      expl: "Des travailleurs arabes et asiatiques, dans des sociétés très stratifiées et sans intégration : le système de la <b>kafala</b>." },
+    { t: 'q', p: 2, n: 6, q: "Qu'est-ce que la <em>malédiction des ressources</em> ? Donne un exemple.", ouverte: true,
+      expl: "Des pays riches en ressources mais peu développés, car la <b>rente décourage la diversification</b>. En 2021, le pétrole fait 42 % du PIB saoudien et 91 % des recettes de l'État." },
+    { t: 'partie', p: 3, titre: "Conflits et jeu des puissances",
+      idee: "Les puissances extérieures se disputent l'influence, les puissances régionales le leadership, et le conflit israélo-palestinien reste le nœud de la région." },
+    { t: 'recap', p: 3, titre: "Partie III en <em>4 repères</em>", tuiles: [
+      ['2003', "Les États-Unis envahissent l'Irak : une puissance qui s'use", '2003'],
+      ['2015', "La Russie intervient en Syrie pour sauver Assad, tombé en 2024", '2015'],
+      ['2020', "Les accords d'Abraham : 4 pays arabes reconnaissent Israël", '2020'],
+      ['1993', "Oslo, puis l'impasse ; le 7 octobre 2023 et la guerre de Gaza", 'Oslo']] },
+    { t: 'q', p: 3, n: 7, q: "Qui parraine la réconciliation entre l'<em>Iran</em> et l'<em>Arabie saoudite</em>, le 10 mars 2023 ?",
+      opts: ['Les États-Unis', 'La Russie', 'La Chine', 'Le Qatar'], bon: 2,
+      expl: "La région fournit à la Chine <b>la moitié de son pétrole</b> : elle s'y veut médiatrice neutre, sur les nouvelles routes de la soie." },
+    { t: 'q', p: 3, n: 8, q: "Après Oslo, quelle part de la Cisjordanie reste en <em>zone C</em>, sous contrôle israélien ?",
+      opts: ['18 %', '39 %', '61 %', '80 %'], bon: 2,
+      expl: "Avec plus de <b>730 000 colons</b> en Cisjordanie et à Jérusalem-Est en 2025, la colonisation fait du territoire un archipel." },
+    { t: 'q', p: 3, n: 9, q: "Qu'est-ce que l'<em>axe de la résistance</em> ? Cite trois de ses membres.", ouverte: true,
+      expl: "Le réseau d'alliés de l'<b>Iran</b> contre Israël et les États-Unis : le <b>Hezbollah</b>, les milices irakiennes, les <b>houthis</b>, le <b>Hamas</b> (et la Syrie d'Assad jusqu'en 2024)." },
+    { t: 'retenir' },
+    { t: 'fin' },
+  ];
+  const PAUSE_QCM = 6, PAUSE_OUV = 10, NQ = 9;
+  const L = 'ABCD';
+  const stage = document.getElementById('stage');
+  const sec = (cls, part, inner, attrs = '') => `<section class="scene ${cls}${part ? ' p' + part : ''}" data-part="${part || ''}" ${attrs}>${inner}</section>`;
+  let html = '';
+  SC.forEach(s => {
+    if (s.t === 'titre') html += sec('centre', 0, `
+      <div class="kick anim" data-in=".3">HGG · 2e année · Chapitre 4</div>
+      <h1 class="anim" data-in=".8" data-a="pop" data-v="Moyen-Orient">Le <span>Moyen-Orient</span><br>en 9 questions</h1>
+      <div class="sous anim" data-in="2.2" data-v="rappel">Un rappel de chaque partie, puis <b>trois questions</b> : réponds avant la fin du compte à rebours.</div>`, 'data-dur="9"');
+    if (s.t === 'pb') html += sec('', 0, `
+      <div class="kick anim" data-in=".2">La question du chapitre</div>
+      <div class="pb anim" data-in=".6" data-v="peut-il"><b>«&nbsp;</b>Le Proche et Moyen-Orient peut-il trouver son unité, alors que ses richesses mêmes y nourrissent les rivalités&nbsp;?<b>&nbsp;»</b></div>
+      <div class="plan3">
+        <div class="anim p1" data-in="4" data-v="unité,"><small>Partie I</small>Territoires, sociétés : la quête de l'unité</div>
+        <div class="anim p2" data-in="5" data-v="richesses"><small>Partie II</small>Une région riche, au développement en question</div>
+        <div class="anim p3" data-in="6" data-v="conflits"><small>Partie III</small>Conflits et jeu des puissances</div>
+      </div>`, 'data-dur="13"');
+    if (s.t === 'partie') html += sec('carton', s.p, `
+      <div class="n anim" data-in=".2" data-a="pop">${['', 'I', 'II', 'III'][s.p]}</div>
+      <div><h2 class="anim" data-in=".7">${s.titre}</h2><p class="anim" data-in="1.8">${s.idee}</p></div>`, 'data-dur="9"');
+    if (s.t === 'recap') html += sec('', s.p, `
+      <div class="kick anim" data-in=".2">Le rappel</div><h2 class="anim" data-in=".4">${s.titre}</h2>
+      <div class="tuiles">${s.tuiles.map((u, i) => `<div class="tuile anim" data-in="${1.5 + 3 * i}" data-v="${u[2]}"><b>${u[0]}</b><span>${u[1]}</span></div>`).join('')}</div>`, 'data-dur="16"');
+    if (s.t === 'q') {
+      const tete = `<div class="kick">Question ${s.n} / ${NQ}${s.ouverte ? ' · question ouverte' : ''}</div><h2>${s.q}</h2>`;
+      const corps = (anim, bonne) => s.ouverte
+        ? `<div class="ouverte ${anim}" ${anim ? 'data-in="1.2"' : ''}><b>Réponds à voix haute</b>, ou mets sur pause pour écrire ta réponse.</div>`
+        : `<div class="opts">${s.opts.map((o, i) => `<div class="opt${bonne && i === s.bon ? ' bonne anim' : ''}${anim ? ' anim' : ''}" ${anim ? `data-in="${1.2 + i}"data-v="${o}"` : bonne && i === s.bon ? 'data-in=".3" data-a="bon" data-d=".6"' : ''}><i>${L[i]}</i>${o}</div>`).join('')}</div>`;
+      const pause = s.ouverte ? PAUSE_OUV : PAUSE_QCM;
+      html += sec('q', s.p, `<div class="kick anim" data-in=".1" data-a="fade">Question ${s.n} / ${NQ}${s.ouverte ? ' · question ouverte' : ''}</div><h2 class="anim" data-in=".3">${s.q}</h2>${corps(true, false)}
+        <div class="ring"><svg viewBox="0 0 170 170"><circle class="fond" cx="85" cy="85" r="75"/><circle class="arc" cx="85" cy="85" r="75"/></svg><span></span><small>À toi</small></div>`,
+        `data-dur="${(s.ouverte ? 8 : 9) + pause}" data-pause="${pause}" data-q="${s.n}"`);
+      html += sec('q', s.p, tete + corps(false, true) + `<div class="rep anim" data-in="${s.ouverte ? .3 : 1}"><small>${s.ouverte ? 'Ce qu\'il fallait dire' : 'Réponse ' + L[s.bon]}</small>${s.expl}</div>`,
+        `data-dur="11" data-cut="1" data-fait="${s.n}"`);
+    }
+    if (s.t === 'retenir') html += sec('', 0, `
+      <div class="kick anim" data-in=".2">La réponse du chapitre</div>
+      <div class="retenir anim" data-in=".6"><em>Pas encore.</em> Nommé et découpé de l'extérieur, le Moyen-Orient reste divisé ; ses richesses attirent les puissances et nourrissent les rivalités, autour de l'impasse israélo-palestinienne.</div>
+      <div class="score3">
+        <div class="anim" data-in="6" data-v="sept"><b style="color:var(--vert)">7 à 9</b>Tu connais ton cours : entraîne-toi aux plans.</div>
+        <div class="anim" data-in="7" data-v="quatre"><b style="color:var(--c2)">4 à 6</b>Relis le mode focus des parties où tu as hésité.</div>
+        <div class="anim" data-in="8" data-v="moins"><b style="color:var(--c3)">0 à 3</b>Reprends le chapitre partie par partie.</div>
+      </div>`, 'data-dur="15"');
+    if (s.t === 'fin') html += sec('centre', 0, `
+      <h1 class="anim" data-in=".3" data-a="pop">ECG <span>Prépa</span></h1>
+      <div class="sous anim" data-in="1.2" data-v="chapitre">Tout le chapitre, le mode focus et les études de cas sur <b>ecg-prepa.fr</b></div>`, 'data-dur="7"');
+  });
+  stage.insertAdjacentHTML('beforeend', html);
+  document.getElementById('score').innerHTML = 'Questions ' + Array.from({ length: NQ }, (_, i) => `<b data-n="${i + 1}"></b>`).join('');
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+  const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+
+  const scenes = [...document.querySelectorAll('.scene')];
+  const plans = scenes.map(el => ({
+    el, dur: +el.dataset.dur, part: el.dataset.part, pause: +(el.dataset.pause || 0), cut: !!el.dataset.cut,
+    fait: +(el.dataset.fait || 0), manque: [],
+    items: [...el.querySelectorAll('[data-in]')].map(e => ({ e, t: +e.dataset.in, a: e.dataset.a || 'up',
+      d: +(e.dataset.d || (e.dataset.a === 'pop' ? .7 : .6)) })),
+  }));
+  plans.forEach(p => { p.tc = p.dur - p.pause - .4; });
+
+  // Voix (voix-edge.py) : l'écran dure le temps de sa voix, plus le compte à rebours pour une question.
+  const DEPART = .4;
+  const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  function trouve(mots, cle, depuis) {
+    const k = norm(cle);
+    for (let j = depuis; j < mots.length; j++) {   // le repère peut couvrir jusqu'à 3 mots de la voix
+      let acc = '';
+      for (let q = j; q < Math.min(j + 3, mots.length); q++) { acc += norm(mots[q][0]); if (k && acc.startsWith(k)) return j; }
+    }
+    return -1;
+  }
+  if (window.VOIX) plans.forEach((p, i) => {
+    const voix = window.VOIX[i + 1], mots = (window.VOIX_MOTS || {})[i + 1] || [];
+    if (voix == null) return;
+    const k = (DEPART + voix) / Math.max(1, p.dur - p.pause - 1.5);
+    let curseur = 0;
+    [...p.items].sort((a, b) => a.t - b.t).forEach(it => {
+      const cle = it.e.dataset.v, j = cle ? trouve(mots, cle, curseur) : -1;
+      if (cle && j < 0) p.manque.push(cle);
+      if (j >= 0) { it.t = DEPART + mots[j][1] - .15; curseur = j; } else it.t = Math.min(it.t * k, DEPART + voix);
+    });
+    p.tc = DEPART + voix + .4;
+    p.dur = Math.max(4, DEPART + voix + .9 + (p.pause ? p.pause + .3 : 0), ...p.items.map(it => it.t + it.d + .8));
+  });
+  let debut = 0;
+  plans.forEach(p => { p.start = debut; debut += p.dur; p.el.style.display = 'none'; });
+  const DUREE = debut + .5;
+
+  const barre = document.getElementById('barre');
+  const parties = [...document.querySelectorAll('#parties [data-p]')], pastilles = [...document.querySelectorAll('#score b')];
+  const C = 2 * Math.PI * 75;
+
+  function anim(it, l) {
+    const p = clamp((l - it.t) / it.d), e = it.e;
+    if (it.a === 'bon') { e.style.setProperty('--q', easeOut(p)); return; }
+    let o = 1, tr = '';
+    if (it.a === 'up') { o = easeOut(p); tr = `translateY(${(1 - easeOut(p)) * 34}px)`; }
+    else if (it.a === 'fade') o = easeOut(p);
+    else if (it.a === 'pop') { o = clamp(p * 2.5); tr = `scale(${.82 + .18 * back(p)})`; }
+    e.style.opacity = o; e.style.transform = tr;
+  }
+
+  function render(t) {
+    barre.style.width = (100 * clamp(t / (DUREE - .5))) + '%';
+    let actif = null;
+    plans.forEach((p, i) => {
+      const l = t - p.start, der = i === plans.length - 1;
+      const vis = l >= 0 && (l < p.dur || (der && l < p.dur + 1));
+      p.el.style.display = vis ? '' : 'none';
+      if (!vis) return;
+      actif = p;
+      const suivant = plans[i + 1];
+      const fin = der || (suivant && suivant.cut) ? 1 : 1 - clamp((l - (p.dur - .4)) / .4);
+      const ent = p.cut ? 1 : clamp(l / .45);
+      p.el.style.opacity = Math.min(easeOut(ent), fin);
+      p.el.style.transform = `translateY(${(1 - easeOut(ent)) * 18 - (1 - fin) * 18}px)`;
+      p.items.forEach(it => anim(it, l));
+      if (p.pause) {
+        const ring = p.el.querySelector('.ring'), q = clamp((l - p.tc) / p.pause);
+        ring.style.opacity = easeOut(clamp((l - p.tc + .4) / .4));
+        ring.querySelector('.arc').style.strokeDasharray = C;
+        ring.querySelector('.arc').style.strokeDashoffset = C * q;
+        ring.querySelector('span').textContent = Math.max(1, Math.ceil(p.pause * (1 - q)));
+      }
+    });
+    const part = actif ? actif.part : '';
+    parties.forEach(s => s.className = s.dataset.p === part ? 'on' + part : '');
+    const fait = Math.max(0, ...plans.filter(p => p.fait && t >= p.start).map(p => p.fait));
+    pastilles.forEach(b => b.classList.toggle('fait', +b.dataset.n <= fait));
+  }
+
+  function controle() {
+    const err = [];
+    plans.forEach((p, i) => {
+      p.el.style.display = ''; p.el.style.opacity = 1;
+      p.items.forEach(it => { it.e.style.opacity = 1; it.e.style.transform = ''; });
+      const s = p.el.getBoundingClientRect();
+      p.el.querySelectorAll('*').forEach(e => {
+        const r = e.getBoundingClientRect();
+        if (r.width && (r.bottom > 1080 - 100 || r.right > 1920 - 60)) err.push(`écran ${i + 1} : « ${e.textContent.trim().slice(0, 40)} » déborde (${Math.round(r.bottom)} px)`);
+      });
+      if (p.manque.length) err.push(`écran ${i + 1} : repère(s) introuvable(s) dans la voix : ${p.manque.join(', ')}`);
+      p.el.style.display = 'none';
+    });
+    return [...new Set(err)].slice(0, 40);
+  }
+
+  window.VIDEO = { render, controle, duree: DUREE, plans: plans.map(p => ({ start: p.start, dur: p.dur })) };
+  render(0);
+})();
+</script>
+</body>
+</html>
