@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Étude de cas : la Méditerranée orientale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : une page de manuel de géographie, sérieuse mais vivante
+   IDEA la double page d'étude de cas du manuel, devenue une carte qu'on construit soi-même
+   PICTURE le schéma cartographique, redessiné couche par couche, qui se remplit au clic sur la légende
+   COLOUR papier blanc, bleu nuit #14315c, bleu #1f5fa8, orange #c25e12, violet #4b3fa0, rouge #c62839
+   TYPE Archivo (titres, légendes) + Source Serif 4 (texte)
+   LAYOUT ordinateur : carte 1,6 / légende 1 côte à côte ; téléphone : carte collée en haut, légende dessous */
+:root{color-scheme:light;--bg:#fff;--papier:#f7f4ee;--ink:#2a2722;--nuit:#14315c;--bleu:#1f5fa8;--orange:#c25e12;--violet:#4b3fa0;--rouge:#c62839;--ligne:#e2dbcd;--gris:#6b6558;--terre:#ece6d6;--mer:#d6e7ef}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+/* héros */
+.hero{background:#fff}
+.hero+.titre{padding-top:40px}
+.photo{position:relative;margin:0 auto}
+.ch-hero-media{position:relative;aspect-ratio:1240/440}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.lab{position:absolute;font:800 clamp(10px,1.4vw,17px)/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+.nord{position:absolute;top:4%;left:4%;display:flex;align-items:center;gap:6px;background:#fff;padding:5px 9px;border-radius:4px;font:800 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--nuit)}
+.doc1{position:absolute;right:0;bottom:0;width:min(480px,42%);background:#fbf8f2;padding:14px 20px 12px}
+.doc1 .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:6px}
+.doc1 p{font:500 13px/1.45 Archivo,sans-serif;color:var(--ink)}
+.doc1 .src{margin-top:5px}
+.tag{font:800 11px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:5px 8px;border-radius:4px;white-space:nowrap;flex:none}
+.titre{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding-block:36px 40px;align-items:start}
+.kick{display:flex;align-items:center;border-bottom:2px solid #e07b2c;padding-bottom:10px;margin-bottom:16px}
+.kick .n{font:900 40px/1 Archivo,sans-serif;color:#e07b2c;padding-right:14px;margin-right:14px;border-right:1px solid var(--ligne)}
+.kick .k1{display:block;font:900 14px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.kick .k2{display:block;font:700 12px/1.25 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu)}
+h1{margin:0 0 18px;font:900 clamp(30px,4.2vw,48px)/1.04 Archivo,sans-serif;letter-spacing:-.025em;color:var(--nuit)}
+.pb-l{font:800 12px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:7px}
+.pb{font:600 19px/1.45 'Source Serif 4',Georgia,serif}
+.id{margin:0}
+.id div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--ligne)}
+.id div:first-child{border-top:3px solid var(--nuit)}
+.id div:last-child{border-bottom:1px solid var(--ligne)}
+.id dt{font:800 11px/1.6 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bleu)}
+.id dd{margin:0;font:500 15px/1.4 Archivo,sans-serif}
+.id dd b{font-weight:900;color:var(--nuit);font-size:17px}
+/* la carte */
+.atelier{background:var(--papier);border-block:1px solid var(--ligne);padding-block:40px 44px;margin-top:44px}
+.at-tete{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:18px}
+.at-tete h2{margin:0 0 4px;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.at-tete p{color:var(--gris);font-size:15px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.compte{font:800 15px/1 Archivo,sans-serif;color:var(--nuit);margin-right:6px;font-variant-numeric:tabular-nums}
+.btn{font:700 14px/1 Archivo,sans-serif;border:1.5px solid var(--nuit);background:#fff;color:var(--nuit);border-radius:999px;padding:11px 16px;cursor:pointer}
+.btn:hover{background:var(--nuit);color:#fff}
+.btn:focus-visible,.it:focus-visible{outline:3px solid #e07b2c;outline-offset:2px}
+.at{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-areas:"carte leg" "info leg" "ctrl leg";grid-template-rows:auto auto 1fr;gap:14px 26px;align-items:start}
+.at .ctrl{grid-area:ctrl}
+.cadre{grid-area:carte}
+.leg{grid-area:leg}
+.at .info{grid-area:info;margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--bleu);border-radius:10px;padding:14px 18px;min-height:98px}
+.at .info .sym{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--papier)}
+.at .info b{font-size:14px;margin-bottom:4px}
+.at .info span{display:block;font-size:16px}
+.cadre{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:14px 14px 12px;}
+.cadre .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:10px}
+.dl span{font:700 15px/1.3 Archivo,sans-serif;color:#1c1a17}
+.dl .tag,.doc1 .tag{font:800 11px/1 Archivo,sans-serif;color:#fff}
+.carte{display:block;width:100%;height:auto;border:1px solid #5f5a4e;border-radius:2px;background:var(--terre)}
+.carte .ly{opacity:0;transition:opacity .45s ease,transform .45s ease;transform-box:fill-box;transform-origin:center;transform:scale(.96)}
+.carte .ly.on{opacity:1;transform:none}
+.carte .ly.flash{animation:flash 1.1s ease 2}
+@keyframes flash{50%{opacity:.25}}
+.carte text{font-family:Archivo,sans-serif}
+.carte .pays{font-size:19px;font-weight:700;letter-spacing:.18em;fill:#4a453c}
+.carte .mer{font-size:22px;font-style:italic;fill:#2b6aa8}
+.carte .eti{font-size:17.5px;font-weight:600;fill:#2a2722}
+.carte .eti.b{font-weight:800}
+.src{font:500 12px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:8px}
+.info{margin-top:12px;border-left:4px solid var(--bleu);background:#f3f6fb;border-radius:0 8px 8px 0;padding:11px 14px;min-height:66px}
+.info b{display:block;font:800 13px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:3px}
+.info span{font:400 15px/1.45 'Source Serif 4',Georgia,serif}
+.leg h3{margin:14px 0 7px;font:800 14px/1.3 Archivo,sans-serif}
+.leg h3:first-child{margin-top:0}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ligne);border-radius:9px;padding:6px 10px;margin-bottom:5px;cursor:pointer;font:500 13.5px/1.3 Archivo,sans-serif;color:var(--ink);transition:border-color .2s,background .2s}
+.it:hover{border-color:#b9b0a0}
+.it svg{display:block}
+.it .ok{width:22px;height:22px;border-radius:50%;border:1.5px solid #c9c1b2;display:grid;place-items:center;color:transparent;font-size:13px;font-weight:900}
+.it.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.it.on .ok{background:var(--c);border-color:var(--c);color:#fff}
+/* parties */
+.partie{padding-block:44px 8px}
+.p-tete{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.p-tete i{font:900 17px/1 Archivo,sans-serif;font-style:normal;color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.p-tete h2{margin:0;font:800 clamp(21px,2.6vw,27px)/1.2 Archivo,sans-serif;letter-spacing:-.01em;flex:1}
+.voir{font:700 13px/1 Archivo,sans-serif;background:none;border:1.5px solid currentColor;border-radius:999px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.voir:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.cols.large{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.txt p{font:400 17.5px/1.65 'Source Serif 4',Georgia,serif;margin-bottom:14px}
+.txt strong,.txt b{color:var(--nuit)}
+a.lien{color:var(--bleu);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.lien:hover{color:var(--nuit)}
+figure{margin:0}
+.boite{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:18px 20px}
+.boite.pleine{display:flex;flex-direction:column}
+.boite.pleine .barres{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:8px}
+.boite.pleine .barre{grid-template-columns:minmax(0,1fr);gap:7px;margin:0}
+.boite.pleine .barre i{height:30px}
+.boite .dl,.fig .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:12px}
+.lg{font:500 14px/1.5 Archivo,sans-serif;color:var(--ink);margin-top:9px}
+.lg .cr{display:block;font:500 11px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:4px}
+.barre{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font:700 14px/1.25 Archivo,sans-serif}
+.barre div{display:flex;align-items:center;gap:8px}
+.barre i{display:block;height:24px;border-radius:3px}
+.barre b{font:800 15px/1 Archivo,sans-serif;white-space:nowrap}
+.fig{display:flex;flex-direction:column}
+.fig img{display:block;width:100%;flex:1 1 0;min-height:220px;object-fit:cover;border-radius:10px}
+.enj{display:flex;flex-direction:column;gap:12px}
+.enj div{flex:1;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:15px 18px}
+.enj h3{margin:0 0 6px;font:800 12.5px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.enj p{font:400 16.5px/1.58 'Source Serif 4',Georgia,serif}
+.enj b{color:var(--nuit)}
+.droite{display:flex;flex-direction:column;gap:22px}
+.droite .fig{flex:1}
+.suez{display:flex;align-items:flex-end;gap:24px;height:120px;border-bottom:2px solid var(--ink);padding:0 6px}
+.suez div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.suez div i{display:block;width:100%;border-radius:3px 3px 0 0}
+.suez span{font:900 19px/1 Archivo,sans-serif}
+.suez p{flex:1.4;align-self:center;font:600 14px/1.4 Archivo,sans-serif}
+.ans{display:flex;gap:24px;padding:7px 6px 0;font:700 13px/1 Archivo,sans-serif;color:#4a453c}
+.ans span{flex:1;text-align:center}.ans em{flex:1.4}
+/* frise */
+.frise-b{padding-block:44px 10px}
+.frise-w{overflow-x:auto;padding-bottom:6px}
+.frise{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));border-top:3px solid var(--nuit)}
+.frise li{position:relative;padding:18px 16px 0 0;font:500 15px/1.45 Archivo,sans-serif}
+.frise li:before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--nuit);border:3px solid #fff}
+.frise li b{display:block;font:800 15.5px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:6px;white-space:nowrap}
+.frise li.cur b{color:var(--rouge)}.frise li.cur:before{background:var(--rouge)}
+/* dans une copie : simple, trois colonnes */
+.copie{background:var(--papier);border-top:1px solid var(--ligne);padding-block:40px 30px;margin-top:44px}
+.cp-tete{margin-bottom:20px}
+.cp-tete h2{margin:0;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.cp-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.3fr);gap:36px;border-top:3px solid var(--nuit);padding-top:20px}
+.cp-l{margin:0 0 10px;font:800 12px/1.3 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.cp-g p,.cp-g li{font:400 16.5px/1.55 'Source Serif 4',Georgia,serif;color:var(--ink)}
+.cp-g .idee{font-weight:600;color:var(--nuit)}
+.cp-g>div{display:flex;flex-direction:column}
+.sujets{margin:0;padding:0;list-style:none;counter-reset:s;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.sujets li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--ligne)}
+.sujets li:first-child{padding-top:0}
+.sujets li:last-child{border-bottom:0;padding-bottom:0}
+.sujets li:before{content:counter(s);font:900 15px/1.6 Archivo,sans-serif;color:var(--orange)}
+.plus{padding-block:34px 56px}
+.plus h2{margin:0 0 14px;font:800 20px/1.2 Archivo,sans-serif;color:var(--nuit)}
+.plus-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--ligne);border-radius:10px;overflow:hidden;background:#fff;transition:border-color .2s}
+.pc:hover{border-color:var(--bleu)}
+.pc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pt{display:flex;flex-direction:column}
+.pc .k{font:800 11px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding:12px 14px 4px}
+.pc b{font:700 15.5px/1.35 Archivo,sans-serif;color:var(--nuit);padding:0 14px 14px}
+@media(max-width:900px){
+ .titre{grid-template-columns:minmax(0,1fr);gap:26px}
+ .at{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "carte" "leg" "info";gap:14px}
+ .cadre{padding:8px}
+ .it{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:6px 9px;margin-bottom:5px;font-size:13px}
+ .leg h3{margin:10px 0 6px;font-size:13px}
+ .it svg{width:34px;height:19px}
+ .it .ok{display:none}
+ .cadre .dl,.cadre .src{display:none}
+ .at .info{min-height:0;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:11px 13px}
+ .at .info .sym{width:40px;height:40px}
+ .at .info span{font-size:15px}
+ .carte .pays{font-size:25px}.carte .mer{font-size:27px}.carte .eti{font-size:24px}
+ .cols,.cols.large{grid-template-columns:minmax(0,1fr);gap:24px}
+ .cp-g{grid-template-columns:minmax(0,1fr);gap:26px}
+ .plus-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:600px){
+ .doc1{position:static;width:auto;padding:12px 16px}
+ .lab.perim{display:none}
+ .nord{font-size:9px;padding:4px 6px}
+ .txt p{font-size:17px}
+ .at-tete{align-items:start}
+ .plus-g{grid-template-columns:minmax(0,1fr)}
+ .pc{flex-direction:row;align-items:stretch}
+ .pc img{width:118px;aspect-ratio:auto;flex:none}
+ .pc .k{padding:10px 12px 3px}.pc b{padding:0 12px 10px;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){.carte .ly{transition:none}.carte .ly.flash{animation:none}}
+.carte{--k:1;--k2:1}
+.chif{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:center}
+.chif div{border-top:3px solid var(--c);padding-top:8px}
+.chif b{display:block;font:900 26px/1.05 Archivo,sans-serif;color:var(--c)}
+.chif span{display:block;margin-top:4px;font:500 13.5px/1.35 Archivo,sans-serif;color:#4a453c}
+@media(max-width:900px){.carte{--k:1.45;--k2:1.2}}
+</style>
+<link rel="stylesheet" href="../../../barre-section.css">
+</head>
+<body>
+
+<nav class="sn sn-cours sn-hgg">
+  <div class="nav-left"><div class="nav-logo sn-logo"><a href="../../../index.html">ECG Prépa</a></div></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../../index.html"><span>Accueil</span></a>
+    <span class="sep">/</span>
+    <a href="../index.html"><span>HGG</span></a>
+    <span class="sep">/</span>
+    <a href="../chapitre-4-hgg.html"><span>Chapitre 4</span></a>
+    <span class="sep">/</span>
+    <span class="current">Méditerranée orientale</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<header class="hero">
+  <figure class="photo"><div class="ch-hero-media">
+    <img src="images/medo-satellite-2017.webp" alt="Image satellite de la Méditerranée orientale : l'île de Chypre au centre, la côte turque au nord, un panache de sable qui traverse la mer et des nuages sur le Levant et l'Égypte" style="object-position:50% 30%">
+    <div class="nord"><svg width="10" height="20" viewBox="0 0 12 24"><path d="M6 23V3M1 8l5-6 5 6" fill="none" stroke="#14315c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nord</div>
+    <span class="lab" style="left:48.4%;top:8.6%;transform:translate(-50%,-50%)">Turquie</span>
+    <span class="lab" style="left:44.1%;top:31.7%;transform:translate(-50%,-50%);font-size:clamp(9px,1.15vw,14px);letter-spacing:.14em">Chypre</span>
+    <span class="lab" style="left:18%;top:44.9%;transform:translate(-50%,-50%);color:#dbe8f7;font-size:clamp(9px,1.15vw,14px);letter-spacing:.14em">Mer Méditerranée</span>
+    <span class="lab" style="left:72%;top:45%;transform:translate(-50%,-50%);font-size:clamp(9px,1.05vw,13px);letter-spacing:.12em">Syrie</span>
+    <span class="lab perim" style="left:33.6%;top:55.9%;transform:translate(-50%,-50%);font-size:clamp(8px,.95vw,12px);letter-spacing:.06em;text-transform:none;color:#f3ece0">panache de sable</span>
+    <span class="lab" style="left:7.8%;top:89%;transform:translate(-50%,-50%);font-size:clamp(9px,1.05vw,13px);letter-spacing:.12em">Égypte</span>
+  </div>
+    <figcaption class="doc1"><div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 1</span><span>La Méditerranée orientale vue de l'espace</span></div><p>Image satellite du 18&nbsp;mars 2017, le nord en haut&nbsp;: Chypre au centre, la Turquie au nord&nbsp;; le Levant et le delta du Nil disparaissent sous les nuages. Les gisements dorment sous cette mer étroite, que ses riverains se partagent mal.</p><div class="src">Image&nbsp;: Antti Lipponen, données MODIS (NASA), CC BY 2.0, via Wikimedia Commons.</div></figcaption>
+  </figure>
+</header>
+
+<section class="in titre">
+  <div>
+    <div class="kick"><span class="n">05</span><span><span class="k1">Étude de cas</span><span class="k2">Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</span></span></div>
+    <h1>La Méditerranée orientale, un eldorado gazier qui rapproche et divise</h1>
+    <div class="pb-l">Problématique</div>
+    <p class="pb">Les gisements découverts sous la Méditerranée orientale sont-ils une chance de coopération entre ses riverains ou une nouvelle source de conflits&nbsp;?</p>
+  </div>
+  <dl class="id">
+    <div><dt>Gisements</dt><dd><b>Leviathan, Tamar</b> (Israël), Aphrodite (Chypre), <b>Zohr</b> (Égypte)</dd></div>
+    <div><dt>Leviathan</dt><dd><b>≈&nbsp;600&nbsp;milliards de m³</b>, découvert en 2010</dd></div>
+    <div><dt>Égypte</dt><dd>gaz produit&nbsp;: <b>68</b>&nbsp;Md&nbsp;m³ en 2021, <b style="color:var(--rouge)">47,5</b> en 2024</dd></div>
+    <div><dt>Contrat</dt><dd><b>35&nbsp;Md$</b> de gaz israélien vendus à l'Égypte (2025)</dd></div>
+    <div><dt>Acteurs</dt><dd>Israël, Égypte, Chypre, Grèce, Liban, et la Turquie, <b>isolée</b></dd></div>
+  </dl>
+</section>
+
+<section class="in partie" id="p1">
+  <div class="p-tete" style="color:#1b3668"><i style="background:#1b3668">1</i><h2>Des découvertes qui changent la donne</h2><button class="voir" type="button" data-g="1">Voir sur la carte ↓</button></div>
+  <div class="cols large">
+    <div class="txt">
+      <p>Entre 2009 et 2015, une série de découvertes révèle le potentiel gazier des fonds de la Méditerranée orientale&nbsp;: <strong>Tamar</strong> puis <strong>Leviathan</strong> au large d'Israël, <strong>Aphrodite</strong> au large de Chypre, et surtout <strong>Zohr</strong>, méga-gisement égyptien en production depuis décembre 2017. Israël, longtemps dépendant des importations, devient exportateur&nbsp;: vers la Jordanie, puis vers l'Égypte à partir de 2020. Le gazoduc qui livrait du gaz égyptien à Israël jusqu'en 2012 fonctionne désormais dans l'autre sens.</p>
+      <p>L'<strong>Égypte</strong> rêve alors de devenir un <strong>hub gazier</strong> grâce à ses usines de liquéfaction d'Idku et de Damiette. Mais Zohr s'essouffle&nbsp;: la production égyptienne chute de 68&nbsp;milliards de m³ en 2021 à 47,5 en 2024 (doc.&nbsp;2), et le pays achète du gaz naturel liquéfié en quantité record en 2025. Le Caire se tourne vers Israël&nbsp;: le 7&nbsp;août 2025, un contrat de <strong>35&nbsp;milliards de dollars</strong> prévoit la livraison de 130&nbsp;milliards de m³ de gaz de Leviathan jusqu'en 2040.</p>
+    </div>
+    <figure class="boite pleine">
+      <div class="dl"><span class="tag" style="background:#1b3668">Doc. 2</span><span>L'Égypte, du hub rêvé à l'importation</span></div>
+      <div class="barres">
+        <div class="barre"><span>2021</span><div><i style="width:100%;background:#1b3668"></i><b style="color:#1b3668">68</b></div></div>
+        <div class="barre"><span>2023</span><div><i style="width:84%;background:#5a76a6"></i><b style="color:#5a76a6">57</b></div></div>
+        <div class="barre"><span>2024</span><div><i style="width:70%;background:var(--rouge)"></i><b style="color:var(--rouge)">47,5</b></div></div>
+      </div>
+      <p class="lg">Production de gaz naturel de l'Égypte, en milliards de m³ par an&nbsp;: −30&nbsp;% en trois ans. Le déclin de Zohr oblige le pays à importer du gaz israélien et du gaz naturel liquéfié. Source&nbsp;: Energy Institute, <em>Statistical Review of World Energy</em> 2025.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="in partie" id="p2">
+  <div class="p-tete" style="color:#c1272d"><i style="background:#c1272d">2</i><h2>Des conflits de frontières ravivés</h2><button class="voir" type="button" data-g="2">Voir sur la carte ↓</button></div>
+  <div class="cols large">
+    <div class="txt">
+      <p>Les gisements dorment sous la mer, dans des <strong>zones économiques exclusives</strong> (ZEE) mal délimitées&nbsp;: la Méditerranée orientale est trop étroite pour que chaque État dispose des 200&nbsp;milles nautiques prévus par la <strong>convention de Montego Bay</strong>. La <strong>Turquie</strong>, qui n'a pas signé cette convention, conteste les zones que réclament Chypre et la Grèce autour de leurs îles, au nom de sa doctrine de la «&nbsp;Patrie bleue&nbsp;». Chypre étant divisée depuis 1974, Ankara réclame aussi une part du gaz pour les Chypriotes turcs.</p>
+      <p>Ankara multiplie les coups de force&nbsp;: navire de forage <em>Yavuz</em> dans les eaux revendiquées par Chypre en 2019 (doc.&nbsp;3), <strong>accord maritime avec la Libye</strong> en novembre 2019, crise de l'<em>Oruç Reis</em> face à la Grèce à l'été 2020. Le Parlement libyen ratifie cet accord le 20&nbsp;octobre 2026. Ailleurs, la négociation l'emporte&nbsp;: en octobre 2022, <strong>Israël et le Liban</strong>, pourtant en guerre, fixent leur frontière maritime.</p>
+    </div>
+    <figure class="fig">
+      <div class="dl"><span class="tag" style="background:#c1272d">Doc. 3</span><span>La Turquie fore dans les eaux disputées</span></div>
+      <img src="images/medo-yavuz-istanbul.webp" alt="Un grand navire de forage à coque rouge et blanche, surmonté d'un haut derrick métallique, amarré dans un port sous un ciel bleu" loading="lazy" style="object-position:50% 60%">
+      <figcaption class="lg">Le navire de forage turc <em>Yavuz</em> au port de Haydarpaşa, à Istanbul, en septembre 2021. En 2019, il fore au large de Chypre, dans des eaux que Nicosie revendique comme sa ZEE.<span class="cr">Photo&nbsp;: Vikipolimer, CC BY-SA 4.0, via Wikimedia Commons.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="in partie" id="p3">
+  <div class="p-tete" style="color:#2f5d2a"><i style="background:#2f5d2a">3</i><h2>Des alliances régionales redessinées</h2><button class="voir" type="button" data-g="3">Voir sur la carte ↓</button></div>
+  <div class="cols">
+    <div class="enj">
+      <div><h3 style="color:#2f5d2a">Une alliance sans la Turquie</h3><p>Le <b>Forum du gaz de la Méditerranée orientale</b>, lancé au Caire en 2019, réunit l'Égypte, Israël, Chypre, la Grèce, la Jordanie, l'Autorité palestinienne, l'Italie et la France, mais pas la Turquie. Le 5&nbsp;novembre 2026, à Athènes, la Grèce, Chypre et Israël déclarent l'<b>accord turco-libyen</b> nul et renforcent leur coopération militaire. L'Égypte, elle, a signé dès août 2020 avec la Grèce un accord maritime qui contredit celui d'Ankara.</p></div>
+      <div><h3 style="color:#2f5d2a">Des tuyaux qui ne se font pas</h3><p>Le gazoduc <b>EastMed</b> (Israël-Chypre-Grèce, 1&nbsp;872&nbsp;km, environ 6&nbsp;milliards d'euros) est reporté sans date. Le câble électrique <b>Great Sea Interconnector</b>, entre la Crète et Chypre, traverse des eaux revendiquées par Ankara&nbsp;: en novembre 2026, la Turquie publie des avis maritimes contre ses relevés du fond. L'accord signé au Caire avec l'Union européenne en juin 2022 mise sur une autre voie, liquéfier le gaz israélien en Égypte, mais l'Égypte en manque désormais pour elle-même.</p></div>
+      <div><h3 style="color:#2f5d2a">Un gaz sous la menace des guerres</h3><p>Les plateformes sont des cibles (doc.&nbsp;5)&nbsp;: Israël ferme <b>Tamar</b> après le 7&nbsp;octobre 2023, arrête <b>Leviathan</b> pendant la guerre de douze jours contre l'Iran, en juin 2025, puis de nouveau dès le début de la guerre de 2026. Au large de Gaza, le gisement de <b>Gaza Marine</b>, découvert en 2000, n'a jamais été exploité.</p></div>
+    </div>
+    <div class="droite">
+      <figure class="boite pleine">
+        <div class="dl"><span class="tag" style="background:#2f5d2a">Doc. 4</span><span>Le contrat du siècle, en chiffres</span></div>
+        <div class="chif">
+          <div style="--c:#1b3668"><b>35&nbsp;Md$</b><span>le plus gros contrat d'exportation de l'histoire d'Israël</span></div>
+          <div style="--c:#1b3668"><b>130&nbsp;Md&nbsp;m³</b><span>de gaz de Leviathan livrés à l'Égypte</span></div>
+          <div style="--c:#2f5d2a"><b>2040</b><span>fin prévue des livraisons</span></div>
+          <div style="--c:var(--rouge)"><b>15 à 20&nbsp;%</b><span>de la consommation égyptienne déjà couverte par Israël</span></div>
+        </div>
+        <p class="lg" style="margin-top:12px">Contrat signé le 7&nbsp;août 2025 entre les associés de Leviathan et l'égyptien Blue Ocean Energy, approuvé par le gouvernement israélien le 17&nbsp;décembre 2025.</p>
+      </figure>
+      <figure class="fig">
+        <div class="dl"><span class="tag" style="background:#2f5d2a">Doc. 5</span><span>Le gaz au large des côtes</span></div>
+        <img src="images/medo-leviathan-2019.webp" alt="Vue de la côte israélienne depuis une colline boisée : la mer bleue et, au loin, un grand navire-grue qui installe une plateforme" loading="lazy">
+        <figcaption class="lg">Septembre 2019, depuis le parc de Ramat HaNadiv, au sud du mont Carmel&nbsp;: au large, le navire-grue <em>Sleipnir</em> installe la plateforme de Leviathan, à une dizaine de kilomètres de la côte israélienne.<span class="cr">Photo&nbsp;: Deror Avi, CC BY-SA 4.0, via Wikimedia Commons.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="carte">
+  <div class="in">
+    <div class="at-tete">
+      <div><h2>Le schéma cartographique</h2><p>Clique sur chaque élément de la légende pour le placer sur le schéma.</p></div>
+    </div>
+    <div class="at">
+      <figure class="cadre">
+        <div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 6</span><span>La Méditerranée orientale, un eldorado gazier sous tension</span></div>
+        <svg class="carte" id="svg" viewBox="0 0 1000 808" role="img" aria-label="Schéma cartographique de la Méditerranée orientale, à compléter"></svg>
+        <div class="src">Situation en décembre 2026&nbsp;: le schéma peut évoluer avec l'actualité (frontières maritimes, gazoducs, guerres).</div>
+      </figure>
+      <div class="leg" id="leg"></div>
+      <div class="info" id="info"></div>
+      <div class="ctrl"><span class="compte" id="compte">0 sur 12</span><button class="btn" id="tout" type="button">Tout afficher</button><button class="btn" id="zero" type="button">Recommencer</button></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="in frise-b">
+  <div class="dl" style="display:flex;gap:9px;align-items:baseline"><span class="tag" style="background:var(--rouge)">Doc. 7</span><span>Le gaz de la Méditerranée orientale en six dates</span></div>
+  <div class="frise-w"><ol class="frise">
+    <li class="cur"><b>5 nov. 2026</b>Grèce, Chypre et Israël déclarent nul l'accord turco-libyen.</li>
+    <li><b>7 août 2025</b>Contrat de 35&nbsp;milliards de dollars entre Leviathan et l'Égypte.</li>
+    <li><b>27 oct. 2022</b>Accord maritime entre Israël et le Liban.</li>
+    <li><b>Août 2020</b>Crise de l'<em>Oruç Reis</em> entre la Turquie et la Grèce.</li>
+    <li><b>27 nov. 2019</b>Accord maritime entre la Turquie et la Libye.</li>
+    <li><b>Août 2015</b>Découverte de Zohr, au large de l'Égypte.</li>
+  </ol></div>
+</section>
+
+<section class="copie">
+ <div class="in">
+  <div class="cp-tete"><h2>Dans une copie</h2></div>
+  <div class="cp-g">
+   <div><h3 class="cp-l">Accroche</h3><p>Le 7&nbsp;août 2025, Israël signe avec l'Égypte le plus gros contrat d'exportation de son histoire&nbsp;: 35&nbsp;milliards de dollars de gaz du champ Leviathan. Le gaz de la Méditerranée orientale rapproche-t-il les États, ou les divise-t-il&nbsp;?</p></div>
+   <div><h3 class="cp-l">Idée-force</h3><p class="idee">Le gaz offshore transforme la mer en territoire&nbsp;: il rapproche Israël, l'Égypte, Chypre et la Grèce, mais isole la Turquie et réveille des frontières jamais réglées.</p></div>
+   <div><h3 class="cp-l">Sujets où la placer</h3><ol class="sujets"><li>Les mers, nouveaux territoires de la puissance</li><li>L'énergie, facteur de paix ou de conflit&nbsp;?</li><li>La Méditerranée, frontière ou trait d'union&nbsp;?</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="in">
+  <div class="plus">
+    <h2>Pour aller plus loin</h2>
+    <div class="plus-g">
+      <a class="pc" href="../chapitre-4-hgg.html"><img src="../images/mavi-vatan-carte.webp" alt="" loading="lazy"><span class="pt"><span class="k">Réviser le cours</span><b>Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</b></span></a>
+      <a class="pc" href="ormuz.html"><img src="../images/detroit-ormuz.webp" alt="" loading="lazy"><span class="pt"><span class="k">Étude de cas 02</span><b>Ormuz, l'«&nbsp;épine dorsale&nbsp;» de l'énergie mondiale prise dans la guerre</b></span></a>
+      <a class="pc" href="../../../actualites/monde/articles/chypre-deux-nouveaux-points-passage-zone-tampon-2026.html"><img src="../../../actualites/monde/images/chypre-deux-nouveaux-points-passage-zone-tampon-2026.webp" alt="" loading="lazy"><span class="pt"><span class="k">Chypre · Nov. 2026</span><b>Chypre&nbsp;: les deux dirigeants conviennent d'ouvrir deux nouveaux passages dans la zone tampon de l'ONU</b></span></a>
+      <a class="pc" href="../../../actualites/monde/articles/turquie-f35-vente-approuvee-trump-2026.html"><img src="../../../actualites/monde/images/turquie-f35-vente-approuvee-trump-2026.webp" alt="" loading="lazy"><span class="pt"><span class="k">Turquie · Déc. 2026</span><b>Turquie&nbsp;: Trump annonce que les F-35 seront livrés si Ankara se sépare de ses S-400 russes</b></span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const typo=s=>s.replace(/ ([:;!?%])/g,' $1').replace(/« /g,'« ').replace(/ »/g,' »');
+const svg=document.getElementById('svg');
+const C={bleu:'#1f5fa8',nuit:'#14315c',orange:'#c25e12',violet:'#4b3fa0',rouge:'#c62839',vert:'#2e7046',brun:'#6b4a2b'};
+const star=(x,y,r)=>`M${x},${y-r} L${x+r*.32},${y-r*.32} L${x+r},${y} L${x+r*.32},${y+r*.32} L${x},${y+r} L${x-r*.32},${y+r*.32} L${x-r},${y} L${x-r*.32},${y-r*.32}Z`;
+const tri=(x,y,s)=>`M${x},${y-s*.62} L${x+s*.6},${y+s*.42} L${x-s*.6},${y+s*.42}Z`;
+// étiquette dans un cartouche blanc : la largeur est mesurée après rendu
+const lab=(x,y,t,cl,col,anchor)=>`<g class="lb" data-a="${anchor||'start'}"><rect fill="#fff" rx="3"/><text class="eti ${cl||''}" x="${x}" y="${y}" text-anchor="${anchor||'start'}" dominant-baseline="central" ${col?`fill="${col}"`:''}>${t}</text></g>`;
+const lab2=(x,y,t1,t2,col)=>`<g class="lb" data-a="middle"><rect fill="#fff" rx="3"/><text class="eti b" x="${x}" y="${y}" text-anchor="middle" fill="${col}"><tspan x="${x}" dy="-.15em">${t1}</tspan><tspan x="${x}" dy="1.2em">${t2}</tspan></text></g>`;
+
+// fond : mer, puis zones maritimes (couche 0), terres neutres, aplats des pays (couche 1)
+const NUIT='#1b3668',RG='#c1272d',VERT='#2f5d2a',BLEU='#1d5fa6',OR='#c9601c';
+const lb=(x,y,t,o={})=>`<g class="lb" data-a="${o.a||'middle'}"><rect fill="#fff" fill-opacity=".94" rx="3"${o.st?` stroke="${o.st}" stroke-width="1.6"`:''}/><text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" dominant-baseline="central" style="font-size:calc(var(${o.k2?'--k2':'--k'}) * ${o.s||13}px);font-weight:${o.w||700};${o.i?'font-style:italic;':''}" fill="${o.c||'#2a2722'}">${t}</text></g>`;
+const P={
+ grand:'M1000 215 L925 220 L912 257 L920 311 L893 397 L864 466 L856 491 L841 555 L820 596 L803 622 L771 637 L664 626 L628 605 L528 609 L493 631 L425 663 L154 599 L69 555 L0 510 L0 808 L1000 808 Z',
+ turquie:'M286 0 L1000 0 L1000 215 L925 220 L940 164 L828 147 L700 212 L550 140 L471 199 L378 143 L300 120 Z',
+ grece:'M0 0 L120 0 L71 52 L40 110 L14 178 L0 185 Z',
+ crete:'M39 250 L236 260 L232 300 L45 292 Z',
+ chypreS:'M662 294 L674 288 L786 288 L791 306 L714 340 L671 324 Z',
+ chypreN:'M674 288 L707 272 L828 242 L786 288 Z',
+ egypte:'M154 599 L425 663 L493 631 L528 609 L628 605 L664 626 L771 637 L803 622 L855 773 L855 808 L154 808 Z',
+ israel:'M864 466 L905 463 L898 500 L896 605 L855 773 L803 622 L820 596 L841 555 L856 491 Z',
+ gaza:'M820 596 L827 600 L810 626 L803 622 Z',
+ jordanie:'M898 536 L1000 528 L1000 808 L855 808 L855 773 L896 605 Z'
+};
+const rhodes='<ellipse cx="350" cy="205" rx="10" ry="22" transform="rotate(-30 350 205)"/>',kast='<circle cx="466" cy="214" r="5"/>';
+const terre=`<rect width="1000" height="808" fill="#d6e7f0"/>`;
+const mer=`<g fill="#eee6d6">${['grand','turquie','grece','crete','chypreS','chypreN'].map(k=>`<path d="${P[k]}"/>`).join('')}${rhodes}${kast}</g>`;
+const traits=`<path d="${P.grand.replace(/ L0 808 L1000 808 Z$/,'')} M286 0 L300 120 L378 143 L471 199 L550 140 L700 212 L828 147 L940 164 L925 220 M120 0 L71 52 L40 110 L14 178 L0 185 M39 250 L236 260 L232 300 L45 292 Z M662 294 L707 272 L828 242 L786 288 L791 306 L714 340 L671 324 Z" fill="none" stroke="#5f564a" stroke-width="2" stroke-linejoin="round"/>
+<g fill="none" stroke="#5f564a">${rhodes.replace('/>',' stroke-width="1.8"/>')}${kast.replace('/>',' stroke-width="1.5"/>')}</g>
+<path d="M925 220 L1000 215 M926 334 L971 337 L914 441 L905 463 M864 466 L905 463 L898 500 L898 536 L896 605 L855 773 L855 808 M898 536 L1000 528 M803 622 L855 773 M154 599 L154 808 M674 288 L786 288" fill="none" stroke="#5f564a" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+const NC='#4a453c';
+const pays=(x,y,t,s,ls)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:calc(var(--k) * ${s}px);font-weight:800;letter-spacing:${ls}em" fill="${NC}">${t}</text>`;
+const ile=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" style="font-size:calc(var(--k2) * 11px);font-weight:600;font-style:italic" fill="${NC}">${t}</text>`;
+const noms=`${pays(670,72,'TURQUIE',20,.22)}${pays(44,84,'GRÈCE',13,.12)}${pays(724,314,'CHYPRE',12,.08)}${pays(963,282,'SYRIE',12,.06)}${pays(914,406,'LIBAN',10,.04)}${pays(874,527,'ISRAËL',10,.03)}${pays(950,664,'JORDANIE',12,.06)}${pays(530,736,'ÉGYPTE',20,.22)}${pays(80,702,'LIBYE',15,.18)}
+${ile(138,318,'Crète')}${ile(334,236,'Rhodes','end')}${ile(476,232,'Kastellorizo','start')}<text x="834" y="636" style="font-size:calc(var(--k2) * 10px);font-weight:700" fill="${NC}">Gaza</text>
+<text x="214" y="124" text-anchor="middle" style="font-size:calc(var(--k) * 14px);font-weight:600;font-style:italic" fill="#1f5a85">Mer Égée</text>
+<text x="420" y="530" text-anchor="middle" style="font-size:calc(var(--k) * 17px);font-weight:600;font-style:italic" fill="#1f5a85">Mer Méditerranée</text>`;
+const STAR4='M0,-9 L3,-3 L9,0 L3,3 L0,9 L-3,3 L-9,0 L-3,-3 Z';
+const etoile=(x,y)=>`<path d="${STAR4}" transform="translate(${x} ${y})" fill="${RG}" stroke="#fff" stroke-width="1.5"/>`;
+const nav=(x,y)=>`<path d="M${x},${y-12}L${x+13},${y+10}H${x-13}Z" fill="${RG}" stroke="#fff" stroke-width="1.5"/>`;
+const gis=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${NUIT}" stroke="#fff" stroke-width="2.5"/>`;
+const usine=(x,y)=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="#fff" stroke="#1d1d1f" stroke-width="3"/>`;
+
+const L=[
+ {id:'gisements',k:"Les gisements de gaz",g:1,c:NUIT,t:"Gisements de gaz découverts depuis 2009 : Tamar, Leviathan (environ 600 Md m³), Karish, Aphrodite, Zohr",z:4,
+  e:"Tamar (2009) puis Leviathan (2010) au large d'Israël, Aphrodite (2011) au large de Chypre, Zohr (2015) au large de l'Égypte : en quelques années, la Méditerranée orientale devient une région gazière.",
+  s:`<circle cx="22" cy="12" r="9" fill="${NUIT}" stroke="#fff" stroke-width="2"/>`,
+  d:`${gis(760,525,12)}${gis(790,505,8)}${gis(800,478,7)}${gis(733,410,8)}${gis(657,566,12)}${gis(796,583,7)}${lb(712,525,'Leviathan',{c:NUIT,s:13})}${lb(757,498,'Tamar',{c:NUIT,s:12})}${lb(773,470,'Karish',{c:NUIT,s:12})}${lb(779,410,'Aphrodite',{c:NUIT,s:12})}${lb(621,567,'Zohr',{c:NUIT,s:13})}${lb(747,584,'Gaza Marine',{c:NUIT,s:12})}`},
+ {id:'usines',k:"Les usines de gaz liquéfié",g:1,c:'#1d1d1f',t:"Usines égyptiennes de gaz liquéfié : un hub rêvé, freiné par le déclin de Zohr (68 Md m³ en 2021, 47,5 en 2024)",z:4,
+  e:"À Idku et à Damiette, l'Égypte liquéfie le gaz pour l'exporter par méthanier. Mais sa production chute de 68 à 47,5 milliards de m³ entre 2021 et 2024 (doc. 2) : le hub rêvé importe désormais.",
+  s:`<rect x="15" y="5" width="14" height="14" fill="#fff" stroke="#1d1d1f" stroke-width="3"/>`,
+  d:`${usine(521,622)}${usine(628,618)}${lb(521,640,'Idku',{s:12,w:600})}${lb(631,638,'Damiette',{s:12,w:600})}`},
+ {id:'contrat',k:"Le gaz israélien vendu à l'Égypte",g:1,c:BLEU,t:"Gaz israélien vendu à l'Égypte : contrat de 35 Md$ (août 2025), 130 Md m³ jusqu'en 2040",z:3,
+  e:"Le 7 août 2025, Leviathan signe avec l'Égypte le plus gros contrat d'exportation de l'histoire d'Israël : 130 milliards de m³ jusqu'en 2040, pour 35 milliards de dollars (doc. 4).",
+  s:`<path d="M6,12H30" stroke="${BLEU}" stroke-width="7"/><path d="M28,4L40,12L28,20Z" fill="${BLEU}"/>`,
+  d:`<path d="M752,538 L650,601" stroke="${BLEU}" stroke-width="8" stroke-linecap="round" marker-end="url(#mo-ex)"/>`},
+
+ {id:'turquie',k:"La Turquie",g:2,c:OR,t:"Turquie, qui n'a pas signé la convention de Montego Bay sur le droit de la mer",z:1,
+  e:"La Turquie n'a pas signé la convention de Montego Bay (1982), qui donne à chaque île sa zone maritime : elle refuse que les îles grecques lui ferment la mer.",
+  s:`<rect x="2" y="2" width="40" height="20" fill="#f2b27a" stroke="${OR}"/>`,
+  d:`<path d="${P.turquie}" fill="#f2b27a"/>`},
+ {id:'patrie',k:"La « Patrie bleue »",g:2,c:OR,t:"Espace maritime revendiqué par la Turquie (« Patrie bleue »), qui empiète sur les zones de la Grèce et de Chypre",z:0,
+  e:"Au nom de la doctrine de la « Patrie bleue », Ankara revendique une large part de la mer, jusqu'au large de Chypre et de la Crète : des eaux que Nicosie et Athènes tiennent pour leurs.",
+  s:`<rect x="3" y="3" width="38" height="18" fill="#f2b27a" fill-opacity=".25" stroke="${OR}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`,
+  d:`<path d="M380 145 L471 199 L550 140 L700 212 L662 294 L671 324 L560 470 L330 400 Z" fill="#f2b27a" fill-opacity=".32" stroke="${OR}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>`},
+ {id:'nord',k:"Le nord de Chypre",g:2,c:'#a3161c',t:"Nord de Chypre, occupé par la Turquie depuis 1974",z:1,
+  e:"Depuis l'intervention turque de 1974, l'île est coupée en deux. Ankara réclame une part du gaz chypriote pour les Chypriotes turcs du nord.",
+  s:`<rect x="2" y="2" width="40" height="20" fill="url(#mo-nc)" stroke="#5f564a"/>`,
+  d:`<path d="${P.chypreN}" fill="url(#mo-nc)"/>`},
+ {id:'libye',k:"L'accord turco-libyen",g:2,c:RG,t:"Zone de l'accord maritime turco-libyen (2019), qui ignore la Crète : rejeté par la Grèce, Chypre et Israël",z:0,
+  e:"Signé le 27 novembre 2019, l'accord trace une bande maritime de la Turquie à la Libye, comme si la Crète n'existait pas. Le Parlement libyen le ratifie le 20 octobre 2026 ; la Grèce, Chypre et Israël le déclarent nul.",
+  s:`<rect x="3" y="3" width="38" height="18" fill="url(#mo-tl)" stroke="${RG}" stroke-width="2" stroke-dasharray="6 4"/>`,
+  d:`<path d="M405 165 L455 190 L70 555 L15 520 Z" fill="url(#mo-tl)" stroke="${RG}" stroke-width="2.5" stroke-dasharray="9 5"/>`},
+ {id:'navires',k:"Les navires turcs",g:2,c:RG,t:"Navires turcs dans les eaux disputées : forage au large de Chypre (2019), crise de l'Oruç Reis avec la Grèce (2020)",z:4,
+  e:"En 2019, le navire de forage Yavuz fore au large de Chypre (doc. 3). À l'été 2020, l'Oruç Reis prospecte au sud de Kastellorizo, escorté par la marine turque : une frégate grecque et une frégate turque se heurtent.",
+  s:`<path d="M22,1L35,23H9Z" fill="${RG}"/>`,
+  d:`${nav(630,330)}${nav(400,250)}${lb(576,328,'<tspan font-style="italic">Yavuz</tspan>, 2019',{c:'#a3161c',s:12,w:600})}${lb(463,260,'<tspan font-style="italic">Oruç Reis</tspan>, 2020',{c:'#a3161c',s:12,w:600})}`},
+ {id:'liban',k:"La frontière Israël-Liban",g:2,c:'#2e7d32',t:"Frontière maritime fixée entre Israël et le Liban (octobre 2022)",z:2,
+  e:"Le 27 octobre 2022, Israël et le Liban, toujours en guerre, fixent leur frontière maritime par une médiation américaine : Karish revient à Israël, le champ de Cana surtout au Liban.",
+  s:`<path d="M3,12H41" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>`,
+  d:`<path d="M864 466 L730 445" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>`},
+
+ {id:'forum',k:"Le Forum du gaz",g:3,c:VERT,t:"Membres du Forum du gaz de la Méditerranée orientale (Le Caire, 2019), qui exclut la Turquie",z:1,
+  e:"Lancé au Caire en 2019, le Forum réunit l'Égypte, Israël, Chypre, la Grèce, la Jordanie, l'Autorité palestinienne, l'Italie et la France. La Turquie n'en fait pas partie.",
+  s:`<rect x="2" y="2" width="40" height="20" fill="#cfe6c3" stroke="#8fb87e"/>`,
+  d:`<g fill="#cfe6c3">${['egypte','israel','gaza','jordanie','grece','crete','chypreS'].map(k=>`<path d="${P[k]}"/>`).join('')}${rhodes}${kast}</g>`},
+ {id:'eastmed',k:"Les projets reportés",g:3,c:'#4a4640',t:"Projets reportés vers l'Europe : gazoduc EastMed et câble Great Sea Interconnector",z:2,
+  e:"Le gazoduc EastMed (1 872 km, environ 6 milliards d'euros) devait relier Israël, Chypre et la Grèce : il est reporté sans date. Le câble électrique Great Sea Interconnector suit presque le même tracé, et la Turquie conteste ses relevés.",
+  s:`<path d="M3,12H41" stroke="#4a4640" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>`,
+  d:`<path d="M760 525 L733 410 L660 360 L240 285 L40 262 L14 182" fill="none" stroke="#4a4640" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round" stroke-linejoin="round"/>${lb(470,338,'EastMed',{s:12,c:'#4a4640'})}`},
+ {id:'guerres',k:"Un gaz sous la menace des guerres",g:3,c:RG,t:"Gaz sous la menace des guerres : Tamar fermé (2023), Leviathan à l'arrêt (2025 et 2026), Gaza Marine jamais exploité",z:4,
+  e:"Après le 7 octobre 2023, Israël ferme Tamar ; il arrête Leviathan pendant la guerre de douze jours contre l'Iran (juin 2025), puis de nouveau en février 2026. Gaza Marine, découvert en 2000, n'a jamais été exploité.",
+  s:`<path d="${STAR4}" transform="translate(22 12) scale(1.15)" fill="${RG}"/>`,
+  d:`${etoile(808,513)}${etoile(781,539)}${etoile(812,577)}`}
+];
+const G={1:["1. Des découvertes qui changent la donne",NUIT],2:["2. Des conflits de frontières ravivés",RG],3:["3. Des alliances régionales redessinées",VERT]};
+
+const defs=`<defs>
+<pattern id="mo-nc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f2b27a"/><line x1="0" y1="0" x2="0" y2="8" stroke="#a3161c" stroke-width="2.6"/></pattern>
+<pattern id="mo-tl" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="${RG}" stroke-width="2.2" stroke-opacity=".55"/></pattern>
+<marker id="mo-ex" viewBox="0 0 4 4" markerWidth="3.4" markerHeight="3.4" refX="2" refY="2" orient="auto" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${BLEU}"/></marker>
+</defs>`;
+const couche=z=>L.filter(l=>l.z===z).map(l=>`<g class="ly" id="ly-${l.id}">${l.d}</g>`).join('');
+const echelle=`<g fill="#4a453c" font-family="Archivo,sans-serif" font-size="16" font-weight="700"><text x="24" y="752" text-anchor="middle">N</text><path d="M24,758 l-6,20 6,-5 6,5z"/><rect x="44" y="768" width="148" height="6" fill="none" stroke="#4a453c" stroke-width="1.5"/><rect x="44" y="768" width="74" height="6"/><text x="44" y="796" text-anchor="middle">0</text><text x="192" y="796" text-anchor="middle">≈ 200 km</text></g>`;
+svg.innerHTML=defs+terre+couche(0)+mer+couche(1)+traits+couche(2)+couche(3)+noms+couche(4)+echelle;
+
+// cartouches blancs ajustés au texte
+function cartouches(){svg.querySelectorAll('.lb').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');const b=t.getBBox();r.setAttribute('x',b.x-6);r.setAttribute('y',b.y-3);r.setAttribute('width',b.width+12);r.setAttribute('height',b.height+6)})}
+
+// légende
+const leg=document.getElementById('leg');
+leg.innerHTML=[1,2,3].map(g=>`<h3 style="color:${G[g][1]}">${G[g][0]}</h3>`+L.filter(l=>l.g===g).map(l=>`<button class="it" type="button" data-id="${l.id}" style="--c:${l.c}" aria-pressed="false"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${defs}${l.s}</svg><span>${typo(l.t)}</span><span class="ok">✓</span></button>`).join('')).join('');
+
+const on=new Set();
+const info=document.getElementById('info'),compte=document.getElementById('compte');
+function maj(){
+ L.forEach(l=>{document.getElementById('ly-'+l.id).classList.toggle('on',on.has(l.id));const b=leg.querySelector(`[data-id="${l.id}"]`);b.classList.toggle('on',on.has(l.id));b.setAttribute('aria-pressed',on.has(l.id))});
+ compte.textContent=`${on.size} sur ${L.length}`;
+ if(on.size===L.length)ecrire(C.nuit,`<svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-14" fill="none" stroke="${C.nuit}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'La carte est complète','Essaie maintenant de la refaire de mémoire sur une feuille, partie par partie.')
+}
+function ecrire(c,sym,t,e){info.style.borderLeftColor=c;info.innerHTML=`<i class="sym">${sym}</i><div><b style="color:${c}">${t}</b><span>${typo(e)}</span></div>`}
+const symb=l=>`<svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${l.s}</svg>`;
+const debut=()=>ecrire(C.bleu,symb(L[0]),'Par où commencer ?',"Par les gisements : sans eux, ni contrats, ni querelles de frontières, ni nouvelles alliances.");
+function dire(l){ecrire(l.c,symb(l),l.k,l.e)}
+function flash(id){const g=document.getElementById('ly-'+id);g.classList.remove('flash');void g.getBBox();g.classList.add('flash')}
+leg.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const l=L.find(x=>x.id===b.dataset.id);
+ if(on.has(l.id)){on.delete(l.id);maj();return}
+ on.add(l.id);maj();if(on.size<L.length)dire(l)});
+leg.addEventListener('mouseover',e=>{const b=e.target.closest('.it.on');if(b)flash(b.dataset.id)});
+document.getElementById('tout').onclick=()=>{L.forEach(l=>on.add(l.id));maj()};
+document.getElementById('zero').onclick=()=>{on.clear();maj();debut()};
+document.querySelectorAll('.voir').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;L.filter(l=>l.g===g).forEach(l=>on.add(l.id));maj();
+ ecrire(G[g][1],`<b style="font:900 22px/1 Archivo,sans-serif;color:${G[g][1]}">${g}</b>`,G[g][0],'Les éléments de cette partie sont sur la carte.');
+ document.getElementById('carte').scrollIntoView({behavior:'smooth'})});
+
+L.forEach(l=>{l.t=typo(l.t);l.e=typo(l.e)});
+debut();
+maj();
+const prets=()=>requestAnimationFrame(cartouches);
+
+document.fonts?document.fonts.ready.then(prets):prets();
+const mq=matchMedia('(max-width:900px)');mq.addEventListener?.('change',prets);
+}
+</script>
+</body>
+</html>
