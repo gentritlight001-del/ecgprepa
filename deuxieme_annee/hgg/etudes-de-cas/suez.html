@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Étude de cas : Suez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : une page de manuel de géographie, sérieuse mais vivante
+   IDEA la double page d'étude de cas du manuel, devenue une carte qu'on construit soi-même
+   PICTURE le schéma cartographique, redessiné couche par couche, qui se remplit au clic sur la légende
+   COLOUR papier blanc, bleu nuit #14315c, bleu #1f5fa8, orange #c25e12, violet #4b3fa0, rouge #c62839
+   TYPE Archivo (titres, légendes) + Source Serif 4 (texte)
+   LAYOUT ordinateur : carte 1,6 / légende 1 côte à côte ; téléphone : carte collée en haut, légende dessous */
+:root{color-scheme:light;--bg:#fff;--papier:#f7f4ee;--ink:#2a2722;--nuit:#14315c;--bleu:#1f5fa8;--orange:#c25e12;--violet:#4b3fa0;--rouge:#c62839;--ligne:#e2dbcd;--gris:#6b6558;--terre:#ece6d6;--mer:#d6e7ef}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+/* héros */
+.hero{background:#fff}
+.hero+.titre{padding-top:40px}
+.photo{position:relative;margin:0 auto}
+.ch-hero-media{position:relative;aspect-ratio:1240/440}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.lab{position:absolute;font:800 clamp(10px,1.4vw,17px)/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+.nord{position:absolute;top:4%;left:4%;display:flex;align-items:center;gap:6px;background:#fff;padding:5px 9px;border-radius:4px;font:800 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--nuit)}
+.doc1{position:absolute;right:0;bottom:0;width:min(480px,42%);background:#fbf8f2;padding:14px 20px 12px}
+.doc1 .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:6px}
+.doc1 p{font:500 13px/1.45 Archivo,sans-serif;color:var(--ink)}
+.doc1 .src{margin-top:5px}
+.tag{font:800 11px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:5px 8px;border-radius:4px;white-space:nowrap;flex:none}
+.titre{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding-block:36px 40px;align-items:start}
+.kick{display:flex;align-items:center;border-bottom:2px solid #e07b2c;padding-bottom:10px;margin-bottom:16px}
+.kick .n{font:900 40px/1 Archivo,sans-serif;color:#e07b2c;padding-right:14px;margin-right:14px;border-right:1px solid var(--ligne)}
+.kick .k1{display:block;font:900 14px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.kick .k2{display:block;font:700 12px/1.25 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu)}
+h1{margin:0 0 18px;font:900 clamp(30px,4.2vw,48px)/1.04 Archivo,sans-serif;letter-spacing:-.025em;color:var(--nuit)}
+.pb-l{font:800 12px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:7px}
+.pb{font:600 19px/1.45 'Source Serif 4',Georgia,serif}
+.id{margin:0}
+.id div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--ligne)}
+.id div:first-child{border-top:3px solid var(--nuit)}
+.id div:last-child{border-bottom:1px solid var(--ligne)}
+.id dt{font:800 11px/1.6 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bleu)}
+.id dd{margin:0;font:500 15px/1.4 Archivo,sans-serif}
+.id dd b{font-weight:900;color:var(--nuit);font-size:17px}
+/* la carte */
+.atelier{background:var(--papier);border-block:1px solid var(--ligne);padding-block:40px 44px;margin-top:44px}
+.at-tete{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:18px}
+.at-tete h2{margin:0 0 4px;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.at-tete p{color:var(--gris);font-size:15px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.compte{font:800 15px/1 Archivo,sans-serif;color:var(--nuit);margin-right:6px;font-variant-numeric:tabular-nums}
+.btn{font:700 14px/1 Archivo,sans-serif;border:1.5px solid var(--nuit);background:#fff;color:var(--nuit);border-radius:999px;padding:11px 16px;cursor:pointer}
+.btn:hover{background:var(--nuit);color:#fff}
+.btn:focus-visible,.it:focus-visible{outline:3px solid #e07b2c;outline-offset:2px}
+.at{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-areas:"carte leg" "info leg" "ctrl leg";grid-template-rows:auto auto 1fr;gap:14px 26px;align-items:start}
+.at .ctrl{grid-area:ctrl}
+.cadre{grid-area:carte}
+.leg{grid-area:leg}
+.at .info{grid-area:info;margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--bleu);border-radius:10px;padding:14px 18px;min-height:98px}
+.at .info .sym{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--papier)}
+.at .info b{font-size:14px;margin-bottom:4px}
+.at .info span{display:block;font-size:16px}
+.cadre{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:14px 14px 12px;}
+.cadre .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:10px}
+.dl span{font:700 15px/1.3 Archivo,sans-serif;color:#1c1a17}
+.dl .tag,.doc1 .tag{font:800 11px/1 Archivo,sans-serif;color:#fff}
+.carte{display:block;width:100%;height:auto;border:1px solid #5f5a4e;border-radius:2px;background:var(--terre)}
+.carte .ly{opacity:0;transition:opacity .45s ease,transform .45s ease;transform-box:fill-box;transform-origin:center;transform:scale(.96)}
+.carte .ly.on{opacity:1;transform:none}
+.carte .ly.flash{animation:flash 1.1s ease 2}
+@keyframes flash{50%{opacity:.25}}
+.carte text{font-family:Archivo,sans-serif}
+.carte .pays{font-size:19px;font-weight:700;letter-spacing:.18em;fill:#4a453c}
+.carte .mer{font-size:22px;font-style:italic;fill:#2b6aa8}
+.carte .eti{font-size:17.5px;font-weight:600;fill:#2a2722}
+.carte .eti.b{font-weight:800}
+.src{font:500 12px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:8px}
+.info{margin-top:12px;border-left:4px solid var(--bleu);background:#f3f6fb;border-radius:0 8px 8px 0;padding:11px 14px;min-height:66px}
+.info b{display:block;font:800 13px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:3px}
+.info span{font:400 15px/1.45 'Source Serif 4',Georgia,serif}
+.leg h3{margin:14px 0 7px;font:800 14px/1.3 Archivo,sans-serif}
+.leg h3:first-child{margin-top:0}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ligne);border-radius:9px;padding:6px 10px;margin-bottom:5px;cursor:pointer;font:500 13.5px/1.3 Archivo,sans-serif;color:var(--ink);transition:border-color .2s,background .2s}
+.it:hover{border-color:#b9b0a0}
+.it svg{display:block}
+.it .ok{width:22px;height:22px;border-radius:50%;border:1.5px solid #c9c1b2;display:grid;place-items:center;color:transparent;font-size:13px;font-weight:900}
+.it.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.it.on .ok{background:var(--c);border-color:var(--c);color:#fff}
+/* parties */
+.partie{padding-block:44px 8px}
+.p-tete{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.p-tete i{font:900 17px/1 Archivo,sans-serif;font-style:normal;color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.p-tete h2{margin:0;font:800 clamp(21px,2.6vw,27px)/1.2 Archivo,sans-serif;letter-spacing:-.01em;flex:1}
+.voir{font:700 13px/1 Archivo,sans-serif;background:none;border:1.5px solid currentColor;border-radius:999px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.voir:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.cols.large{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.txt p{font:400 17.5px/1.65 'Source Serif 4',Georgia,serif;margin-bottom:14px}
+.txt strong,.txt b{color:var(--nuit)}
+a.lien{color:var(--bleu);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.lien:hover{color:var(--nuit)}
+figure{margin:0}
+.boite{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:18px 20px}
+.boite.pleine{display:flex;flex-direction:column}
+.boite.pleine .barres{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:8px}
+.boite.pleine .barre{grid-template-columns:minmax(0,1fr);gap:7px;margin:0}
+.boite.pleine .barre i{height:30px}
+.boite .dl,.fig .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:12px}
+.lg{font:500 14px/1.5 Archivo,sans-serif;color:var(--ink);margin-top:9px}
+.lg .cr{display:block;font:500 11px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:4px}
+.barre{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font:700 14px/1.25 Archivo,sans-serif}
+.barre div{display:flex;align-items:center;gap:8px}
+.barre i{display:block;height:24px;border-radius:3px}
+.barre b{font:800 15px/1 Archivo,sans-serif;white-space:nowrap}
+.fig{display:flex;flex-direction:column}
+.fig img{display:block;width:100%;flex:1 1 0;min-height:220px;object-fit:cover;border-radius:10px}
+.enj{display:flex;flex-direction:column;gap:12px}
+.enj div{flex:1;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:15px 18px}
+.enj h3{margin:0 0 6px;font:800 12.5px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.enj p{font:400 16.5px/1.58 'Source Serif 4',Georgia,serif}
+.enj b{color:var(--nuit)}
+.droite{display:flex;flex-direction:column;gap:22px}
+.droite .fig{flex:1}
+.suez{display:flex;align-items:flex-end;gap:24px;height:120px;border-bottom:2px solid var(--ink);padding:0 6px}
+.suez div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.suez div i{display:block;width:100%;border-radius:3px 3px 0 0}
+.suez span{font:900 19px/1 Archivo,sans-serif}
+.suez p{flex:1.4;align-self:center;font:600 14px/1.4 Archivo,sans-serif}
+.ans{display:flex;gap:24px;padding:7px 6px 0;font:700 13px/1 Archivo,sans-serif;color:#4a453c}
+.ans span{flex:1;text-align:center}.ans em{flex:1.4}
+/* frise */
+.frise-b{padding-block:44px 10px}
+.frise-w{overflow-x:auto;padding-bottom:6px}
+.frise{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));border-top:3px solid var(--nuit)}
+.frise li{position:relative;padding:18px 16px 0 0;font:500 15px/1.45 Archivo,sans-serif}
+.frise li:before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--nuit);border:3px solid #fff}
+.frise li b{display:block;font:800 15.5px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:6px;white-space:nowrap}
+.frise li.cur b{color:var(--rouge)}.frise li.cur:before{background:var(--rouge)}
+/* dans une copie : simple, trois colonnes */
+.copie{background:var(--papier);border-top:1px solid var(--ligne);padding-block:40px 30px;margin-top:44px}
+.cp-tete{margin-bottom:20px}
+.cp-tete h2{margin:0;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.cp-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.3fr);gap:36px;border-top:3px solid var(--nuit);padding-top:20px}
+.cp-l{margin:0 0 10px;font:800 12px/1.3 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.cp-g p,.cp-g li{font:400 16.5px/1.55 'Source Serif 4',Georgia,serif;color:var(--ink)}
+.cp-g .idee{font-weight:600;color:var(--nuit)}
+.cp-g>div{display:flex;flex-direction:column}
+.sujets{margin:0;padding:0;list-style:none;counter-reset:s;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.sujets li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--ligne)}
+.sujets li:first-child{padding-top:0}
+.sujets li:last-child{border-bottom:0;padding-bottom:0}
+.sujets li:before{content:counter(s);font:900 15px/1.6 Archivo,sans-serif;color:var(--orange)}
+.plus{padding-block:34px 56px}
+.plus h2{margin:0 0 14px;font:800 20px/1.2 Archivo,sans-serif;color:var(--nuit)}
+.plus-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--ligne);border-radius:10px;overflow:hidden;background:#fff;transition:border-color .2s}
+.pc:hover{border-color:var(--bleu)}
+.pc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pt{display:flex;flex-direction:column}
+.pc .k{font:800 11px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding:12px 14px 4px}
+.pc b{font:700 15.5px/1.35 Archivo,sans-serif;color:var(--nuit);padding:0 14px 14px}
+@media(max-width:900px){
+ .titre{grid-template-columns:minmax(0,1fr);gap:26px}
+ .at{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "carte" "leg" "info";gap:14px}
+ .cadre{padding:8px}
+ .it{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:6px 9px;margin-bottom:5px;font-size:13px}
+ .leg h3{margin:10px 0 6px;font-size:13px}
+ .it svg{width:34px;height:19px}
+ .it .ok{display:none}
+ .cadre .dl,.cadre .src{display:none}
+ .at .info{min-height:0;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:11px 13px}
+ .at .info .sym{width:40px;height:40px}
+ .at .info span{font-size:15px}
+ .carte .pays{font-size:25px}.carte .mer{font-size:27px}.carte .eti{font-size:24px}
+ .cols,.cols.large{grid-template-columns:minmax(0,1fr);gap:24px}
+ .cp-g{grid-template-columns:minmax(0,1fr);gap:26px}
+ .plus-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:600px){
+ .doc1{position:static;width:auto;padding:12px 16px}
+ .lab.perim{display:none}
+ .nord{font-size:9px;padding:4px 6px}
+ .txt p{font-size:17px}
+ .at-tete{align-items:start}
+ .plus-g{grid-template-columns:minmax(0,1fr)}
+ .pc{flex-direction:row;align-items:stretch}
+ .pc img{width:118px;aspect-ratio:auto;flex:none}
+ .pc .k{padding:10px 12px 3px}.pc b{padding:0 12px 10px;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){.carte .ly{transition:none}.carte .ly.flash{animation:none}}
+</style>
+<link rel="stylesheet" href="../../../barre-section.css">
+</head>
+<body>
+
+<nav class="sn sn-cours sn-hgg">
+  <div class="nav-left"><div class="nav-logo sn-logo"><a href="../../../index.html">ECG Prépa</a></div></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../../index.html"><span>Accueil</span></a>
+    <span class="sep">/</span>
+    <a href="../index.html"><span>HGG</span></a>
+    <span class="sep">/</span>
+    <a href="../chapitre-4-hgg.html"><span>Chapitre 4</span></a>
+    <span class="sep">/</span>
+    <span class="current">Suez</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<header class="hero">
+  <figure class="photo"><div class="ch-hero-media">
+    <img src="images/suez-canal-ismailia.webp" alt="Image satellite d'une portion du canal de Suez, nord en haut : le canal descend du haut de l'image jusqu'au Grand lac Amer, bleu ; à gauche, la ville d'Ismaïlia et des terres irriguées vertes ; à droite, le désert du Sinaï" style="object-position:50% 62%">
+    <div class="nord"><svg width="10" height="20" viewBox="0 0 12 24"><path d="M6 23V3M1 8l5-6 5 6" fill="none" stroke="#14315c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nord</div>
+    <span class="lab" style="left:23.5%;top:6%;font-size:clamp(9px,1.05vw,13px);letter-spacing:.14em">Ismaïlia</span>
+    <span class="lab" style="left:5.2%;top:33%;font-size:clamp(8px,.95vw,12px);letter-spacing:.1em">Terres irriguées</span>
+    <span class="lab" style="left:34.5%;top:53%;transform:translate(-50%,-50%);color:#dbe8f7;font-size:clamp(10px,1.5vw,19px);letter-spacing:.18em">Canal de Suez</span>
+    <span class="lab perim" style="left:37.3%;top:88%;transform:translate(-50%,-50%);color:#dbe8f7;font-size:clamp(8px,.95vw,12px);letter-spacing:.1em">Grand lac Amer</span>
+    <span class="lab" style="left:66%;top:31%">Désert du Sinaï</span>
+  </div>
+    <figcaption class="doc1"><div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 1</span><span>Le canal vu de l'espace</span></div><p>Le canal entre Ismaïlia et le Grand lac Amer, en février 2016, le nord en haut. À l'ouest, les terres irriguées grâce au Nil&nbsp;; à l'est, le désert du Sinaï. Au nord du lac, les deux chenaux parallèles creusés en 2015.</p><div class="src">Image&nbsp;: Pierre Markuse, données Copernicus Sentinel, CC BY 2.0.</div></figcaption>
+  </figure>
+</header>
+
+<section class="in titre">
+  <div>
+    <div class="kick"><span class="n">03</span><span><span class="k1">Étude de cas</span><span class="k2">Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</span></span></div>
+    <h1>Le canal de Suez, raccourci de la mondialisation à l'épreuve des crises</h1>
+    <div class="pb-l">Problématique</div>
+    <p class="pb">Pourquoi un canal creusé il y a plus de 150&nbsp;ans reste-t-il un pivot de la mondialisation, et pourquoi est-il si vulnérable&nbsp;?</p>
+  </div>
+  <dl class="id">
+    <div><dt>Relie</dt><dd>la Méditerranée (Port-Saïd) à la mer Rouge (Suez)</dd></div>
+    <div><dt>Longueur</dt><dd><b>193&nbsp;km</b>, sans écluses</dd></div>
+    <div><dt>Dates</dt><dd>ouvert en <b>1869</b>, nationalisé en <b>1956</b>, doublé en partie en <b>2015</b></dd></div>
+    <div><dt>Trafic</dt><dd><b>≈&nbsp;12&nbsp;%</b> du commerce mondial avant 2023, 1&nbsp;550&nbsp;passages en novembre 2026</dd></div>
+    <div><dt>Recettes</dt><dd><b>10,25&nbsp;Md$</b> en 2023, <b style="color:var(--rouge)">3,99&nbsp;Md$</b> en 2024</dd></div>
+  </dl>
+</section>
+
+<section class="in partie" id="p1">
+  <div class="p-tete" style="color:var(--bleu)"><i style="background:var(--bleu)">1</i><h2>Un raccourci vital entre l'Europe et l'Asie</h2><button class="voir" type="button" data-g="1">Voir sur la carte ↓</button></div>
+  <div class="cols large">
+    <div class="txt">
+      <p>Percé par la compagnie de <strong>Ferdinand de Lesseps</strong> et ouvert en 1869, le canal traverse l'isthme de Suez sur 193&nbsp;km, sans écluses. Avec la vapeur et le chemin de fer, il fait partie de la <strong>révolution des transports</strong> de la première mondialisation. Il évite aux navires le détour par le cap de Bonne-Espérance&nbsp;: Rotterdam-Shanghai fait environ 10&nbsp;600&nbsp;milles nautiques par Suez, contre 13&nbsp;800 par le Cap, soit près de 6&nbsp;000&nbsp;km de moins (doc.&nbsp;2).</p>
+      <p>Avant 2023, environ <strong>12&nbsp;% du commerce mondial</strong> y passe, surtout des porte-conteneurs entre l'Asie et l'Europe. Le pétrole du Golfe emprunte aussi l'<strong>oléoduc SUMED</strong> (environ 2,5&nbsp;millions de barils par jour), qui relie Aïn Sokhna, sur la mer Rouge, à Sidi Kerir, près d'Alexandrie, sans passer par le canal.</p>
+    </div>
+    <figure class="boite pleine">
+      <div class="dl"><span class="tag" style="background:var(--bleu)">Doc. 2</span><span>Rotterdam-Shanghai&nbsp;: le raccourci de Suez</span></div>
+      <div class="barres"><div class="barre"><span>Par le canal de Suez</span><div><i style="width:77%;background:var(--bleu)"></i><b style="color:var(--nuit)">10&nbsp;600</b></div></div>
+      <div class="barre"><span>Par le cap de Bonne-Espérance</span><div><i style="width:100%;background:var(--rouge)"></i><b style="color:var(--rouge)">13&nbsp;800</b></div></div></div>
+      <p class="lg">En milles nautiques. À 16&nbsp;nœuds, il faut environ <b>27&nbsp;jours</b> par Suez et 35 par le Cap. Source&nbsp;: Port Economics, Management and Policy.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="in partie" id="p2">
+  <div class="p-tete" style="color:#b3307a"><i style="background:#b3307a">2</i><h2>Un moteur de développement pour l'Égypte</h2><button class="voir" type="button" data-g="2">Voir sur la carte ↓</button></div>
+  <div class="cols">
+    <div class="txt">
+      <p>Depuis que <strong>Nasser</strong> l'a nationalisé, le 26&nbsp;juillet 1956, pour financer le barrage d'Assouan, le canal est une <strong>rente d'État</strong>&nbsp;: un record de plus de 10&nbsp;milliards de dollars en 2023, environ 10&nbsp;% du budget et la troisième source de devises du pays (doc.&nbsp;3).</p>
+      <p>L'<strong>expédition franco-britannique</strong> de 1956, menée avec Israël, tourne au fiasco&nbsp;: sous la pression des États-Unis et de l'URSS, Paris et Londres retirent leurs troupes, et Nasser devient le héros du monde arabe. Le canal reste pourtant à la merci des guerres de la région&nbsp;: fermé après la guerre des Six Jours, en juin 1967, il ne rouvre qu'en juin 1975.</p>
+      <p>L'Égypte s'en sert pour aménager son territoire. La <strong>section doublée en 2015</strong> fluidifie le trafic&nbsp;; la <strong>zone économique du canal</strong> développe ports et zones industrielles à Port-Saïd Est, Ismaïlia et Aïn Sokhna. Elle doit desserrer l'«&nbsp;Égypte utile&nbsp;», le delta et la vallée du Nil où vit l'essentiel de la population, comme la <strong>nouvelle capitale administrative</strong>, lancée en 2015 dans le désert à l'est du Caire, sur la route de Suez, doit soulager une capitale saturée&nbsp;: un chantier d'environ 58&nbsp;milliards de dollars, où s'installent peu à peu le Parlement et les ministères (doc.&nbsp;4).</p>
+    </div>
+    <div class="droite">
+      <figure class="boite">
+        <div class="dl"><span class="tag" style="background:#b3307a">Doc. 3</span><span>Les recettes du canal, une rente en chute</span></div>
+        <div class="suez">
+          <div><span style="color:var(--nuit)">10,25</span><i style="height:86px;background:var(--bleu)"></i></div>
+          <div><span style="color:var(--rouge)">3,99</span><i style="height:33px;background:var(--rouge)"></i></div>
+          <div><span style="color:var(--nuit)">4,67</span><i style="height:39px;background:var(--bleu)"></i></div>
+          <p>En milliards de dollars. Les attaques houthies font perdre plus de la moitié des recettes.</p>
+        </div>
+        <div class="ans"><span>2023</span><span>2024</span><span>2025-2026</span><em></em></div>
+        <div class="src">Années 2023 et 2024, puis exercice budgétaire de juillet 2025 à juin 2026. Source&nbsp;: Autorité du canal de Suez.</div>
+      </figure>
+      <figure class="fig">
+        <div class="dl"><span class="tag" style="background:#b3307a">Doc. 4</span><span>La nouvelle capitale, vitrine de la rente</span></div>
+        <img src="images/suez-nouvelle-capitale.webp" alt="Allée bordée de palmiers, de bassins et de jardins entre de grands immeubles de ministères, sous un ciel bleu" loading="lazy">
+        <figcaption class="lg">Le quartier des ministères de la nouvelle capitale administrative, en plein désert à l'est du Caire (décembre 2025).<span class="cr">Photo&nbsp;: Abdelrhman 1990, CC BY-SA 4.0, via Wikimedia Commons.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="in partie" id="p3">
+  <div class="p-tete" style="color:var(--rouge)"><i style="background:var(--rouge)">3</i><h2>Un passage à la merci des crises</h2><button class="voir" type="button" data-g="3">Voir sur la carte ↓</button></div>
+  <div class="cols">
+    <div class="enj">
+      <div><h3 style="color:var(--rouge)">Un goulet qui se bouche</h3><p>Du 23 au 29&nbsp;mars 2021, l'<b>Ever Given</b> s'échoue en travers du chenal&nbsp;: 422&nbsp;navires restent bloqués six jours, et l'Autorité du canal perd 12 à 15&nbsp;millions de dollars par jour (doc.&nbsp;5). Long de 400&nbsp;mètres, le navire illustre le gigantisme des porte-conteneurs, qui rend le passage plus délicat. Un seul accident suffit à couper la route entre l'Europe et l'Asie et à désorganiser les chaînes logistiques mondiales pendant des semaines.</p></div>
+      <div><h3 style="color:var(--rouge)">L'onde de choc des houthis</h3><p>Les attaques houthies à Bab el-Mandeb, depuis novembre 2023, détournent les armateurs par le Cap (doc.&nbsp;6)&nbsp;: les recettes tombent de 10,25 à <b>3,99&nbsp;milliards de dollars</b> entre 2023 et 2024. La reprise s'amorce fin 2026&nbsp;: en novembre, 1&nbsp;550&nbsp;navires passent et les recettes doublent sur un an, mais le canal reste à environ 52&nbsp;passages par jour, contre 74 en 2023.</p></div>
+      <div><h3 style="color:var(--rouge)">Gaza, Ormuz&nbsp;: un voisinage en guerre</h3><p>La <b>bande de Gaza</b>, voisine du Sinaï, est en guerre depuis octobre 2023, sous une trêve fragile depuis octobre 2025. La fermeture d'<a class="lien" href="ormuz.html">Ormuz</a>, en 2026, change aussi les routes&nbsp;: le pétrole saoudien chargé à Yanbu remonte la mer Rouge, et Sidi Kerir dépasse les 2&nbsp;millions de barils par jour début août. Les navires de guerre américains empruntent le canal vers le Golfe.</p></div>
+    </div>
+    <div class="droite">
+      <figure class="fig">
+        <div class="dl"><span class="tag" style="background:var(--rouge)">Doc. 5</span><span>Un seul navire bloque le monde</span></div>
+        <img src="../images/ever-given-suez.webp" alt="Image satellite du canal de Suez : un très long porte-conteneurs placé en travers du chenal, entre des champs à gauche et le désert à droite" loading="lazy">
+        <figcaption class="lg">L'<i>Ever Given</i> en travers du canal, le 24&nbsp;mars 2021, vu par satellite.<span class="cr">Image&nbsp;: Pierre Markuse, données Copernicus Sentinel, CC BY 2.0.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="dl"><span class="tag" style="background:var(--rouge)">Doc. 6</span><span>Les clients du canal</span></div>
+        <img src="images/suez-porte-conteneurs.webp" alt="Un grand porte-conteneurs bleu chargé de conteneurs passe dans le canal, devant une ville aux deux minarets, avec des remorqueurs au premier plan" loading="lazy">
+        <figcaption class="lg">Un porte-conteneurs dans le canal (juin 2007)&nbsp;: ce sont ces navires que les attaques houthies détournent vers le Cap.<span class="cr">Photo&nbsp;: Vyacheslav Argenberg, CC BY 2.0, via Wikimedia Commons.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="carte">
+  <div class="in">
+    <div class="at-tete">
+      <div><h2>Le schéma cartographique</h2><p>Clique sur chaque élément de la légende pour le placer sur le schéma.</p></div>
+    </div>
+    <div class="at">
+      <figure class="cadre">
+        <div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 7</span><span>Le canal de Suez, un raccourci mondial au cœur des crises du Moyen-Orient</span></div>
+        <svg class="carte" id="svg" viewBox="0 0 1000 808" role="img" aria-label="Schéma cartographique du canal de Suez, à compléter"></svg>
+        <div class="src">Situation en décembre 2026&nbsp;: le schéma peut évoluer avec l'actualité (attaques houthies, retour des armateurs, guerre à Gaza).</div>
+      </figure>
+      <div class="leg" id="leg"></div>
+      <div class="info" id="info"></div>
+      <div class="ctrl"><span class="compte" id="compte">0 sur 12</span><button class="btn" id="tout" type="button">Tout afficher</button><button class="btn" id="zero" type="button">Recommencer</button></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="in frise-b">
+  <div class="dl" style="display:flex;gap:9px;align-items:baseline"><span class="tag" style="background:var(--rouge)">Doc. 8</span><span>Le canal de Suez en six dates</span></div>
+  <div class="frise-w"><ol class="frise">
+    <li class="cur"><b>Nov. 2026</b>Les grandes lignes reviennent&nbsp;: 780&nbsp;millions de dollars de recettes, deux fois plus qu'un an plus tôt.</li>
+    <li><b>Nov. 2023</b>Attaques houthies&nbsp;: les armateurs contournent l'Afrique.</li>
+    <li><b>Mars 2021</b>L'<i>Ever Given</i> bloque le canal six jours.</li>
+    <li><b>Août 2015</b>Le canal est élargi et doublé en partie.</li>
+    <li><b>26 juil. 1956</b>Nasser nationalise la Compagnie du canal.</li>
+    <li><b>Nov. 1869</b>Ouverture du canal.</li>
+  </ol></div>
+</section>
+
+<section class="copie">
+ <div class="in">
+  <div class="cp-tete"><h2>Dans une copie</h2></div>
+  <div class="cp-g">
+   <div><h3 class="cp-l">Accroche</h3><p>Le 23&nbsp;mars 2021, un seul porte-conteneurs, l'<i>Ever Given</i>, se met en travers du canal de Suez&nbsp;: pendant six jours, 422&nbsp;navires attendent. Comment un canal creusé il y a plus de 150&nbsp;ans peut-il encore suspendre le commerce mondial&nbsp;?</p></div>
+   <div><h3 class="cp-l">Idée-force</h3><p class="idee">Suez fait la puissance et la fragilité de l'Égypte&nbsp;: une rente de la mondialisation qui dépend de crises qu'elle ne contrôle pas.</p></div>
+   <div><h3 class="cp-l">Sujets où la placer</h3><ol class="sujets"><li>Les routes maritimes, artères de la mondialisation</li><li>La mondialisation est-elle réversible&nbsp;?</li><li>Le Moyen-Orient, carrefour des échanges mondiaux</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="in">
+  <div class="plus">
+    <h2>Pour aller plus loin</h2>
+    <div class="plus-g">
+      <a class="pc" href="../chapitre-4-hgg.html"><img src="../images/jerusalem-mur-dome-du-rocher.webp" alt="Jérusalem, le mur des Lamentations et le Dôme du Rocher" loading="lazy"><span class="pt"><span class="k">Réviser le cours</span><b>Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</b></span></a>
+      <a class="pc" href="bab-el-mandeb.html"><img src="images/bab-el-mandeb-iss.webp" alt="" loading="lazy"><span class="pt"><span class="k">Étude de cas 01</span><b>Bab el-Mandeb, la «&nbsp;porte des lamentations&nbsp;» de la mondialisation</b></span></a>
+      <a class="pc" href="ormuz.html"><img src="../images/detroit-ormuz.webp" alt="" loading="lazy"><span class="pt"><span class="k">Étude de cas 02</span><b>Ormuz, l'«&nbsp;épine dorsale&nbsp;» de l'énergie mondiale prise dans la guerre</b></span></a>
+      <a class="pc" href="../../../actualites/monde/articles/arabie-houthis-front-aggrave.html"><img src="../../../actualites/monde/images/arabie-houthis-front-aggrave.webp" alt="" loading="lazy"><span class="pt"><span class="k">Arabie saoudite · Sept. 2026</span><b>Arabie saoudite – Houthis&nbsp;: le front s'aggrave dangereusement</b></span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const typo=s=>s.replace(/ ([:;!?%])/g,' $1').replace(/« /g,'« ').replace(/ »/g,' »');
+const svg=document.getElementById('svg');
+const C={bleu:'#1f5fa8',nuit:'#14315c',orange:'#c25e12',violet:'#4b3fa0',rouge:'#c62839',vert:'#2e7046',brun:'#6b4a2b'};
+const star=(x,y,r)=>`M${x},${y-r} L${x+r*.32},${y-r*.32} L${x+r},${y} L${x+r*.32},${y+r*.32} L${x},${y+r} L${x-r*.32},${y+r*.32} L${x-r},${y} L${x-r*.32},${y-r*.32}Z`;
+const tri=(x,y,s)=>`M${x},${y-s*.62} L${x+s*.6},${y+s*.42} L${x-s*.6},${y+s*.42}Z`;
+// étiquette dans un cartouche blanc : la largeur est mesurée après rendu
+const lab=(x,y,t,cl,col,anchor)=>`<g class="lb" data-a="${anchor||'start'}"><rect fill="#fff" rx="3"/><text class="eti ${cl||''}" x="${x}" y="${y}" text-anchor="${anchor||'start'}" dominant-baseline="central" ${col?`fill="${col}"`:''}>${t}</text></g>`;
+const lab2=(x,y,t1,t2,col)=>`<g class="lb" data-a="middle"><rect fill="#fff" rx="3"/><text class="eti b" x="${x}" y="${y}" text-anchor="middle" fill="${col}"><tspan x="${x}" dy="-.15em">${t1}</tspan><tspan x="${x}" dy="1.2em">${t2}</tspan></text></g>`;
+
+// fond : terre, puis mer par-dessus (toujours visibles)
+const MAG='#b3307a',CANAL='#1f5a85',ROUTE='#7fb2de';
+const terre=`<rect width="1000" height="808" fill="#ece6d6"/>`;
+const mer=`<g fill="#d6e7ef" stroke="#5f564a" stroke-width="2" stroke-linejoin="round"><path d="M0,0 L830,0 L760,100 L686,141 L472,120 L400,78 L200,82 L129,130 L0,150 Z"/><path d="M508,329 L751,692 L851,404 L858,400 L850,660 L1000,780 L1000,808 L705,808 L686,770 L479,389 Z"/></g>`;
+const traits=`<g fill="none" stroke="#8a8374" stroke-width="1.6" stroke-dasharray="7 5"><path d="M751,113 L851,404 M858,400 L930,0 M854,440 L1000,420"/></g>
+<path d="M316,808 L320,318 M320,318 L205,88 M320,318 L398,84" fill="none" stroke="#3f88c5" stroke-width="2.2"/>
+<path d="M472,120 L468,227 L488,275 L508,329" fill="none" stroke="#6f9cc2" stroke-width="2.4" stroke-linejoin="round"/>`;
+const noms=`<text class="pays" x="190" y="560" text-anchor="middle" style="letter-spacing:.24em">ÉGYPTE</text>
+<text class="pays" x="655" y="300" text-anchor="middle">SINAÏ</text>
+<text class="pays" x="842" y="250" text-anchor="middle" style="font-size:14px;letter-spacing:.1em">ISRAËL</text>
+<text class="pays" x="944" y="300" text-anchor="middle" style="font-size:14px;letter-spacing:.08em">JORDANIE</text>
+<text class="pays" x="938" y="566" text-anchor="middle" style="font-size:14px;letter-spacing:.08em"><tspan x="938">ARABIE</tspan><tspan x="938" dy="1.2em">SAOUDITE</tspan></text>
+<text class="mer" x="230" y="44" text-anchor="middle">Mer Méditerranée</text>
+<text class="mer" x="612" y="520" text-anchor="middle" transform="rotate(56 612 520)" style="font-size:16px">Golfe de Suez</text>
+<text class="mer" x="823" y="590" text-anchor="middle" transform="rotate(-72 823 590)" style="font-size:16px">Golfe d'Aqaba</text>
+<text class="mer" x="880" y="726" text-anchor="middle">Mer Rouge</text>
+<text class="mer" x="332" y="640" style="font-size:17px;font-weight:700">Nil</text>
+${lab(436,224,'Ismaïlia',null,null,'end')}
+${lab(520,348,'Suez')}`;
+
+// couches à placer, dans l'ordre de la légende
+const L=[
+ {id:'route',k:"Route Europe–Asie",g:1,c:'#1f5fa8',t:"Route maritime Europe–Asie par le canal : environ 12 % du commerce mondial avant 2023, sans le détour de 6 000 km par le Cap",z:2,
+  e:"Avant 2023, environ 12 % du commerce mondial passe par Suez. Par le Cap, Rotterdam-Shanghai s'allonge d'environ 3 200 milles nautiques, près de 6 000 km et une semaine de mer.",
+  s:`<path d="M10,12H34" stroke="${ROUTE}" stroke-width="8" marker-start="url(#frt)" marker-end="url(#frt)"/>`,
+  d:`<path d="M472,14 L472,120 L468,227 L488,275 L508,329 L580,500 L672,650 L752,796" fill="none" stroke="${ROUTE}" stroke-opacity=".8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#frt)" marker-end="url(#frt)"/>${lab2(600,36,"Vers l'Europe","et l'Amérique",'#1f5fa8')}${lab2(545,764,"Vers Bab el-Mandeb,","l'Asie et le Golfe",'#1f5fa8')}`},
+ {id:'sumed',k:"Oléoduc SUMED",g:1,c:'#6b4a2b',t:"Oléoduc SUMED (2,5 Mb/j) : le pétrole du Golfe rejoint la Méditerranée sans passer par le canal",z:2,
+  e:"L'oléoduc SUMED relie Aïn Sokhna, sur la mer Rouge, à Sidi Kerir, près d'Alexandrie : environ 2,5 millions de barils par jour gagnent la Méditerranée sans emprunter le canal.",
+  s:`<path d="M10,12H34" stroke="#6b4a2b" stroke-width="4.5" stroke-linecap="round" marker-end="url(#fo)"/><circle cx="10" cy="12" r="5.5" fill="#6b4a2b"/>`,
+  d:`<path d="M479,389 L320,352 L118,162" fill="none" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fo)"/><circle cx="479" cy="389" r="7" fill="#6b4a2b"/>`},
+ {id:'canal',k:"Canal de Suez",g:2,c:CANAL,t:"Canal de Suez (193 km, 1869), une rente pour l'État : 10,25 Md$ en 2023, 3,99 en 2024, 4,67 sur l'exercice 2025-2026",z:3,
+  e:"Une rente d'État depuis la nationalisation de 1956 : un record de 10,25 milliards de dollars en 2023, environ 10 % du budget, avant la chute de 2024.",
+  s:`<path d="M4,12H40" stroke="${CANAL}" stroke-width="5" stroke-linecap="round"/>`,
+  d:`<path d="M472,120 L468,227 L488,275 L508,329" fill="none" stroke="${CANAL}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>${lab(530,262,'Canal de Suez','b')}`},
+ {id:'double',k:"Section doublée en 2015",g:2,c:CANAL,t:"Section doublée en 2015 pour fluidifier le trafic",z:3,
+  e:"En 2015, l'Égypte creuse un second chenal parallèle au nord du Grand lac Amer : les navires peuvent se croiser et attendent moins.",
+  s:`<path d="M4,7H40" stroke="${CANAL}" stroke-width="5" stroke-linecap="round"/><path d="M4,17H40" stroke="${CANAL}" stroke-width="3" stroke-dasharray="5 3"/>`,
+  d:`<path d="M480,200 L490,246" fill="none" stroke="${CANAL}" stroke-width="3.4" stroke-dasharray="6 4"/>`},
+ {id:'zone',k:"Zone économique du canal",g:2,c:MAG,t:"Zone économique du canal : ports et zones industrielles de Port-Saïd Est, Ismaïlia et Aïn Sokhna",z:1,
+  e:"Autour du canal, l'Égypte aménage ports, usines et entrepôts : elle veut vivre du trafic, pas seulement des péages.",
+  s:`<ellipse cx="22" cy="12" rx="18" ry="9" fill="rgba(179,48,122,.16)" stroke="${MAG}" stroke-width="2.4"/>`,
+  d:`<g fill="rgba(179,48,122,.16)" stroke="${MAG}" stroke-width="2.6"><ellipse cx="502" cy="124" rx="30" ry="15"/><ellipse cx="462" cy="222" rx="20" ry="15"/><ellipse cx="472" cy="392" rx="26" ry="15"/></g>`},
+ {id:'ports',k:"Ports et terminaux",g:2,c:'#1f5fa8',t:"Ports et terminaux pétroliers",z:4,
+  e:"Port-Saïd et Damiette sur la Méditerranée, Aïn Sokhna sur la mer Rouge, et le terminal pétrolier de Sidi Kerir, au bout de l'oléoduc SUMED.",
+  s:`<circle cx="22" cy="12" r="5.5" fill="#fff" stroke="#1f5fa8" stroke-width="2.6"/>`,
+  d:`${[[492,122],[400,82],[112,146],[473,401]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#fff" stroke="#1f5fa8" stroke-width="2.8"/>`).join('')}${lab(510,104,'Port-Saïd')}${lab(384,62,'Damiette',null,null,'middle')}${lab(12,118,'Sidi Kerir (Alexandrie)')}${lab(458,418,'Aïn Sokhna',null,null,'end')}`},
+ {id:'nil',k:"Égypte utile",g:2,c:'#4f7a3a',t:"Delta et vallée du Nil : l'Égypte utile, où vit l'essentiel de la population",z:0,
+  e:"La grande majorité des Égyptiens vit sur une étroite bande de terres irriguées, le long du Nil et dans son delta : le reste du pays est désert.",
+  s:`<rect x="5" y="3" width="34" height="18" fill="#cfe3b8" stroke="#8fb36a" stroke-width="1.5"/>`,
+  d:`<path d="M304,318 L336,318 L328,808 L302,808 Z M320,318 L150,126 L200,90 L400,86 L425,100 Z" fill="#cfe3b8"/>`},
+ {id:'capitale',k:"Le Caire et la nouvelle capitale",g:2,c:'#1c1a17',t:"Le Caire, capitale saturée, et la nouvelle capitale administrative",z:4,
+  e:"Les ministères quittent peu à peu Le Caire pour la nouvelle capitale administrative, construite en plein désert à l'est (doc. 4).",
+  s:`<rect x="9" y="6" width="12" height="12" fill="#1c1a17"/><rect x="26" y="5" width="14" height="14" fill="#fff" stroke="#1c1a17" stroke-width="3"/>`,
+  d:`<rect x="313" y="311" width="14" height="14" fill="#1c1a17"/><rect x="388" y="314" width="16" height="16" fill="#fff" stroke="#1c1a17" stroke-width="3.2"/>${lab(304,300,'Le Caire','b',null,'end')}${lab2(396,284,'Nouvelle','capitale','#2a2722')}`},
+ {id:'houthis',k:"Attaques des houthis",g:3,c:'#c62839',t:"Attaques des houthis à Bab el-Mandeb depuis novembre 2023 : les armateurs contournent l'Afrique",z:4,
+  e:"Depuis novembre 2023, les attaques houthies détournent les armateurs par le Cap. La reprise s'amorce fin 2026 : en novembre, 1 550 navires passent le canal et les recettes doublent sur un an, sans retrouver le niveau de 2023.",
+  s:`<path d="${star(22,12,10)}" fill="#c62839"/>`,
+  d:`<path d="${star(700,768,16)}" fill="#c62839" stroke="#fff" stroke-width="1.5"/>`},
+ {id:'yanbu',k:"Pétrole venu de Yanbu",g:3,c:'#6b4a2b',t:"Pétrole saoudien venu de Yanbu depuis la fermeture d'Ormuz (2026) : Sidi Kerir bat ses records",z:2,
+  e:"Ormuz fermé, l'Arabie saoudite exporte par Yanbu, sur la mer Rouge, et une partie de ce pétrole remonte vers l'oléoduc SUMED : début août 2026, Sidi Kerir charge plus de 2 millions de barils par jour, un record.",
+  s:`<path d="M4,12H34" stroke="#6b4a2b" stroke-width="3.4" stroke-dasharray="8 5" marker-end="url(#fo)"/>`,
+  d:`<path d="M992,790 L715,756 L652,660 L548,470 L500,402" fill="none" stroke="#6b4a2b" stroke-width="3.8" stroke-dasharray="10 6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fo)"/>${lab(990,770,'Depuis Yanbu','b','#6b4a2b','end')}`},
+ {id:'gaza',k:"Bande de Gaza",g:3,c:'#c62839',t:"Bande de Gaza, en guerre depuis octobre 2023, sous une trêve fragile depuis octobre 2025",z:1,
+  e:"Voisine du Sinaï, la bande de Gaza est en guerre depuis octobre 2023. La trêve d'octobre 2025 reste fragile : les frappes israéliennes continuent en décembre 2026.",
+  s:`<rect x="5" y="3" width="34" height="18" fill="url(#gzz)" stroke="#c62839" stroke-width="2"/>`,
+  d:`<path d="M751,113 L780,70 L793,79 L764,121 Z" fill="url(#gzz)" stroke="#c62839" stroke-width="2"/>${lab(744,122,'Gaza','b','#c62839','end')}`},
+ {id:'evergiven',k:"L'Ever Given",g:3,c:'#c62839',t:"Échouement de l'Ever Given (mars 2021) : six jours de blocage",z:4,
+  e:"Du 23 au 29 mars 2021, l'Ever Given bloque le canal en travers du chenal : 422 navires attendent (doc. 5).",
+  s:`<path d="M15,5 L29,19 M29,5 L15,19" stroke="#c62839" stroke-width="3.6" stroke-linecap="round"/>`,
+  d:`<path d="M492,300 L512,320 M512,300 L492,320" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M492,300 L512,320 M512,300 L492,320" stroke="#c62839" stroke-width="4" stroke-linecap="round"/>`}
+];
+const G={1:["1. Un raccourci vital entre l'Europe et l'Asie",'#1f5fa8'],2:["2. Un moteur de développement pour l'Égypte",MAG],3:["3. Un passage à la merci des crises",'#c62839']};
+
+const defs=`<defs>
+<marker id="frt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="${ROUTE}"/></marker>
+<marker id="fo" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b4a2b"/></marker>
+<pattern id="gzz" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f3d3cf"/><rect width="2.4" height="7" fill="#c62839"/></pattern>
+</defs>`;
+const couche=z=>L.filter(l=>l.z===z).map(l=>`<g class="ly" id="ly-${l.id}">${l.d}</g>`).join('');
+const echelle=`<g fill="#4a453c" font-family="Archivo,sans-serif" font-size="16" font-weight="700"><text x="24" y="752" text-anchor="middle">N</text><path d="M24,758 l-6,20 6,-5 6,5z"/><rect x="44" y="768" width="145" height="6" fill="none" stroke="#4a453c" stroke-width="1.5"/><rect x="44" y="768" width="72.5" height="6"/><text x="44" y="796" text-anchor="middle">0</text><text x="189" y="796" text-anchor="middle">≈ 100 km</text></g>`;
+svg.innerHTML=defs+terre+couche(0)+mer+traits+couche(1)+couche(2)+couche(3)+noms+couche(4)+echelle;
+
+// cartouches blancs ajustés au texte
+function cartouches(){svg.querySelectorAll('.lb').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');const b=t.getBBox();r.setAttribute('x',b.x-6);r.setAttribute('y',b.y-3);r.setAttribute('width',b.width+12);r.setAttribute('height',b.height+6)})}
+
+// légende
+const leg=document.getElementById('leg');
+leg.innerHTML=[1,2,3].map(g=>`<h3 style="color:${G[g][1]}">${G[g][0]}</h3>`+L.filter(l=>l.g===g).map(l=>`<button class="it" type="button" data-id="${l.id}" style="--c:${l.c}" aria-pressed="false"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${defs}${l.s}</svg><span>${typo(l.t)}</span><span class="ok">✓</span></button>`).join('')).join('');
+
+const on=new Set();
+const info=document.getElementById('info'),compte=document.getElementById('compte');
+function maj(){
+ L.forEach(l=>{document.getElementById('ly-'+l.id).classList.toggle('on',on.has(l.id));const b=leg.querySelector(`[data-id="${l.id}"]`);b.classList.toggle('on',on.has(l.id));b.setAttribute('aria-pressed',on.has(l.id))});
+ compte.textContent=`${on.size} sur ${L.length}`;
+ if(on.size===L.length)ecrire(C.nuit,`<svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-14" fill="none" stroke="${C.nuit}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'La carte est complète','Essaie maintenant de la refaire de mémoire sur une feuille, partie par partie.')
+}
+function ecrire(c,sym,t,e){info.style.borderLeftColor=c;info.innerHTML=`<i class="sym">${sym}</i><div><b style="color:${c}">${t}</b><span>${typo(e)}</span></div>`}
+const symb=l=>`<svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${l.s}</svg>`;
+const debut=()=>ecrire(C.bleu,symb(L[0]),'Par où commencer ?',"Par la route maritime entre l'Europe et l'Asie : c'est elle qui fait toute l'importance du canal.");
+function dire(l){ecrire(l.c,symb(l),l.k,l.e)}
+function flash(id){const g=document.getElementById('ly-'+id);g.classList.remove('flash');void g.getBBox();g.classList.add('flash')}
+leg.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const l=L.find(x=>x.id===b.dataset.id);
+ if(on.has(l.id)){on.delete(l.id);maj();return}
+ on.add(l.id);maj();if(on.size<L.length)dire(l)});
+leg.addEventListener('mouseover',e=>{const b=e.target.closest('.it.on');if(b)flash(b.dataset.id)});
+document.getElementById('tout').onclick=()=>{L.forEach(l=>on.add(l.id));maj()};
+document.getElementById('zero').onclick=()=>{on.clear();maj();debut()};
+document.querySelectorAll('.voir').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;L.filter(l=>l.g===g).forEach(l=>on.add(l.id));maj();
+ ecrire(G[g][1],`<b style="font:900 22px/1 Archivo,sans-serif;color:${G[g][1]}">${g}</b>`,G[g][0],'Les éléments de cette partie sont sur la carte.');
+ document.getElementById('carte').scrollIntoView({behavior:'smooth'})});
+
+L.forEach(l=>{l.t=typo(l.t);l.e=typo(l.e)});
+debut();
+maj();
+const prets=()=>requestAnimationFrame(cartouches);
+
+document.fonts?document.fonts.ready.then(prets):prets();
+const mq=matchMedia('(max-width:900px)');mq.addEventListener?.('change',prets);
+}
+</script>
+</body>
+</html>
