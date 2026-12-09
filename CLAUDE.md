@@ -871,8 +871,8 @@ juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement
   acceptées comme pertinentes : Kurdes, Irak État-mosaïque, Tigre-Euphrate, Golan, Qatar, Liban confessionnel, Iran,
   Sykes-Picot, Printemps arabes, prix du pétrole.
 - **Sur le site : une page web interactive par étude** (maquette validée par le propriétaire, décembre 2026 ; plus de PDF).
-  Faite : 01 Bab el-Mandeb, `deuxieme_annee/hgg/etudes-de-cas/bab-el-mandeb.html` (modèle des suivantes, une page par étude
-  dans ce dossier, images propres dans `images/`, les autres reprises des chapitres et des articles par chemin relatif).
+  Faites : 01 Bab el-Mandeb, `deuxieme_annee/hgg/etudes-de-cas/bab-el-mandeb.html` (modèle des suivantes, une page par étude
+  dans ce dossier, images propres dans `images/`, les autres reprises des chapitres et des articles par chemin relatif). 02 Ormuz, `ormuz.html` (décembre 2026 : carte de 13 éléments, flux vers l'Asie et l'Europe en une seule ligne de légende, bases occidentales gardées en partie 2 ; navires bloqués d'après l'OMI, à actualiser), lien `a.etude-lien` après la sous-partie « Le détroit d'Ormuz » du chapitre 4.
   Barre `sn sn-cours sn-hgg`, fil Accueil / HGG / Chapitre 4 / lieu. Ordre : photo du Doc. 1 en bandeau (`.ch-hero-media`,
   lu par `outils/images-partage.py`) avec étiquettes et cartouche de légende ; titre, problématique et fiche d'identité ;
   parties 1, 2, 3 en deux colonnes égales (texte, Doc. 2 à 5, bouton « Voir sur la carte ↓ ») ; **« Le schéma cartographique »** :
