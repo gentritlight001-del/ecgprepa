@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Gaza : pluies et tentes de déplacés inondées</title>
+<meta name="fiche-video" content="https://youtu.be/Ke2Pm1Q28W8" data-titre="Disaster areas declared in Gaza as flooding affects thousands of displaced Palestinans" data-chaine="BBC News">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>
+  :root {
+    --fond: #f3f4f6; --carte: #ffffff; --bord: #dfe3e8; --filet: #eef0f3;
+    --encre: #16202e; --texte: #25303e; --doux: #4f5b6b;
+    --marine: #1f3a5f;
+    /* Palette de l'article (une par article) : mauve gris de la toile mouillée */
+    --accent: #6e5566; --accent-fonce: #4f3b48; --accent-pale: #f1eaee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body.a-page { background: var(--fond); color: var(--encre); font-family: 'Figtree', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  a { color: var(--accent); }
+  strong { color: var(--encre); font-weight: 700; }
+
+  /* Barre du haut */
+  nav.a-nav { display: flex; align-items: center; gap: 16px; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 100; }
+  .nav-left { flex: 1 1 0; display: flex; align-items: center; }
+  .nav-right { flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .nav-logo { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--encre); text-decoration: none; white-space: nowrap; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--doux); flex-wrap: wrap; justify-content: center; }
+  .breadcrumb a { color: var(--doux); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: #9aa5b3; }
+  .breadcrumb .current { color: var(--encre); font-weight: 600; }
+  /* Choix de la langue : petit interrupteur FR / EN, dans le ton de la barre noire */
+  .a-langues { display: flex; gap: 2px; padding: 2px; border: 1px solid #2e2e33; border-radius: 999px; background: #161617; }
+  nav.sn .a-langues .ap-lang-btn { border: 0; border-radius: 999px; background: transparent; color: #bdbdb8; font: 500 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; padding: 0 11px; height: 30px; min-height: 0; cursor: pointer; transition: background .15s, color .15s; }
+  nav.sn .a-langues .ap-lang-btn:hover { color: #fff; }
+  nav.sn .a-langues .ap-lang-btn.active { background: #f3efe4; color: #0b0b0c; }
+  nav.sn .a-langues .ap-lang-btn:focus-visible { outline: 2px solid #f3efe4; outline-offset: 2px; }
+  .a-filet { height: 6px; background: var(--accent); }
+
+  .a-main { max-width: 1216px; margin: 0 auto; padding: 40px 32px 88px; }
+  .ap-en-section { display: none; }
+
+  /* Héros : titre à gauche, photo à droite */
+  .a-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .a-hero-texte { flex: 1 1 520px; min-width: 0; }
+  .a-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .a-tag { font-size: .82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #e6eaef; color: var(--texte); }
+  .a-tag.t0 { background: var(--encre); color: #fff; }
+  .a-tag.t1 { background: var(--accent-pale); color: var(--accent-fonce); }
+  .a-titre { font-family: 'Fraunces', Georgia, serif; font-size: 2.15rem; line-height: 1.1; font-weight: 600; color: var(--encre); }
+  .a-sous-titre { margin-top: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; line-height: 1.3; font-weight: 500; color: var(--doux); }
+  .a-meta { margin-top: 20px; font-size: .9rem; color: var(--doux); }
+  .a-hero-img { flex: 1 1 380px; min-width: 0; width: 100%; max-width: 480px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; display: block; }
+
+  /* Cartes */
+  .a-carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; }
+  .a-lab { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); margin-bottom: 16px; }
+  .a-lab.rouge { color: var(--accent); }
+
+  .a-essentiel { margin-top: 40px; padding: 28px 32px; }
+  .a-essentiel ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 32px; }
+  .a-essentiel li { display: flex; gap: 14px; }
+  .a-essentiel p { font-size: 1rem; line-height: 1.55; color: var(--texte); }
+  .a-rond { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--encre); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* Article */
+  .a-article { margin-top: 24px; padding: 48px 56px 56px; }
+  .a-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--filet); }
+  .a-chiffre { font-family: 'Fraunces', Georgia, serif; font-size: 2.5rem; font-weight: 700; line-height: 1; color: var(--encre); }
+  .a-chiffre.rouge { color: var(--accent); }
+  .a-chiffre-txt { margin-top: 8px; font-size: .9rem; line-height: 1.4; color: var(--doux); }
+  .a-chapo { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; line-height: 1.6; color: var(--encre); margin-bottom: 44px; }
+  .a-sec { margin-bottom: 44px; display: flow-root; }
+  .a-h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; line-height: 1.2; font-weight: 600; color: var(--encre); }
+  .a-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-pale); color: var(--accent-fonce); font-family: 'Figtree', sans-serif; font-size: .82rem; font-weight: 700; }
+  .a-p { font-size: 1.19rem; line-height: 1.7; color: var(--texte); margin-bottom: 16px; }
+  .a-sec .a-p:last-child, .a-analyse .a-p:last-child { margin-bottom: 0; }
+  .a-lien { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--accent); }
+
+  /* Photo dans le texte */
+  .a-photo { float: right; width: min(400px, 42%); margin: 6px 0 14px 32px; }
+  .a-photo.gauche { float: left; margin: 6px 36px 18px 0; }
+  .a-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+  .a-photo figcaption { margin-top: 8px; font-size: .82rem; line-height: 1.45; color: var(--doux); }
+
+  /* Citation : filet rouge, taille de lecture */
+  .a-citation { margin: 0 0 44px; padding: 4px 0 4px 26px; border-left: 3px solid var(--accent); max-width: 860px; }
+  .a-citation blockquote { font-family: 'Fraunces', Georgia, serif; font-size: 1.45rem; line-height: 1.4; font-weight: 500; color: var(--encre); }
+  .a-citation figcaption { margin-top: 12px; font-size: .9rem; line-height: 1.5; color: var(--doux); }
+  .a-citation figcaption b { color: var(--encre); font-weight: 700; }
+  .a-trad { display: block; margin-top: 4px; font-style: italic; }
+
+  /* Schémas */
+  .a-schema { margin: -12px 0 44px; padding: 26px 28px; background: #f5f6f8; border-radius: 14px; }
+  .a-schema-t { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; font-weight: 600; color: var(--encre); margin-bottom: 16px; }
+  .a-src { margin-top: 14px; font-size: .8rem; line-height: 1.45; color: var(--doux); }
+  .a-etapes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .a-etape { flex: 1 1 180px; min-width: 0; padding: 16px 18px; background: #fff; border: 2px solid var(--bord); border-radius: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .a-etape.non { background: var(--accent-pale); border-color: var(--accent); }
+  .a-statut { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1f6b3a; }
+  .a-etape.estime .a-statut { color: #8a5a00; }
+  .a-etape.non .a-statut { color: var(--accent-fonce); }
+  .a-val { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--encre); }
+  .a-txt { font-size: .9rem; line-height: 1.4; color: var(--texte); }
+  .a-fleche { flex: none; align-self: center; font-size: 1.4rem; color: #9aa5b3; }
+  .a-axe-bornes { display: flex; justify-content: space-between; gap: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); margin-bottom: 14px; }
+  .a-axe { list-style: none; border-top: 3px solid; border-image: linear-gradient(90deg, var(--marine), var(--accent)) 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+  .a-axe li { position: relative; padding-top: 18px; }
+  .a-point { position: absolute; top: -10px; left: 0; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #f5f6f8; }
+  .a-axe b { display: block; font-size: .95rem; color: var(--encre); }
+  .a-axe small { display: block; font-size: .8rem; color: var(--doux); }
+  .a-axe p { margin-top: 8px; font-size: .9rem; line-height: 1.45; color: var(--texte); }
+
+  /* Chronologie : frise horizontale, la plus récente à gauche */
+  .a-chrono-bloc .a-h2 { margin-bottom: 4px; }
+  .a-chrono-sous { font-size: .85rem; color: var(--doux); margin-bottom: 18px; }
+  .a-defile { overflow-x: auto; }
+  .a-chrono { list-style: none; min-width: 900px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 18px; }
+  .a-chrono li { border-top: 4px solid #c9d0d8; padding-top: 14px; }
+  .a-chrono li.recent { border-top-color: var(--accent); }
+  .a-date { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--encre); }
+  .a-chrono li.recent .a-date { color: var(--accent); }
+  .a-chrono p { margin-top: 8px; font-size: .9rem; line-height: 1.45; color: var(--texte); }
+
+  /* Analyse : page d'éditorial, filet noir, texte sur deux colonnes */
+  .a-analyse { margin-top: 8px; padding: 26px 0 30px; border-top: 3px solid var(--encre); border-bottom: 1px solid var(--bord); }
+  .a-analyse-lab { display: flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .a-analyse-lab::before { content: ""; width: 10px; height: 10px; background: var(--accent); }
+  .a-analyse-t { margin: 10px 0 22px; max-width: 820px; font-family: 'Fraunces', Georgia, serif; font-size: 2.1rem; line-height: 1.15; font-weight: 600; color: var(--encre); }
+  .a-analyse-corps { columns: 2 340px; column-gap: 48px; column-rule: 1px solid var(--filet); orphans: 1; widows: 1; }
+  .a-analyse-corps .a-p { font-size: 1.08rem; line-height: 1.7; margin-bottom: 14px; }
+  .a-analyse-corps .a-p:last-child { margin-bottom: 0; }
+  /* Dans une copie : accroche prête à l'emploi, idée-force, sujets, piège */
+  .a-copie { margin-top: 30px; padding: 24px 26px 26px; background: var(--fond); border-radius: 14px; }
+  .a-copie-t { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--encre); }
+  .a-copie-t::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--encre); }
+  .a-accroche { padding: 20px 22px 18px; background: var(--carte); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+  .a-copie h3 { margin-bottom: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .a-accroche p { font-family: 'Fraunces', Georgia, serif; font-size: 1.18rem; line-height: 1.55; color: var(--encre); }
+  .a-copie-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .a-copie-grille > div { padding: 18px 20px; background: var(--carte); border-radius: 10px; }
+  .a-copie-grille p, .a-copie-grille li { font-size: .95rem; line-height: 1.55; color: var(--texte); }
+  .a-copie-grille ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .a-copie-grille li { padding-left: 16px; position: relative; }
+  .a-copie-grille li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .a-copie-grille .a-piege { background: var(--accent-pale); }
+  .a-copie-grille .a-piege h3 { color: var(--accent-fonce); }
+  .a-analyse-corps .a-p:first-child::first-letter { float: left; margin: 6px 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 3.6rem; line-height: .8; font-weight: 700; color: var(--accent); }
+
+  /* Pour aller plus loin : le cours à réviser, les articles liés en vignettes, les sources */
+  .a-plus { margin-top: 24px; padding: 36px 36px 32px; }
+  .a-plus-t { font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; font-weight: 600; color: var(--encre); margin-bottom: 22px; }
+  .a-plus-h { display: flex; align-items: center; gap: 12px; margin: 34px 0 16px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  .a-plus-h::after { content: ""; flex: 1; height: 1px; background: var(--filet); }
+  .a-kicker { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .a-cours { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 16px; background: var(--fond); border-radius: 14px; text-decoration: none; color: var(--encre); }
+  .a-cours img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
+  .a-cours b { display: block; margin-top: 8px; font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; line-height: 1.2; font-weight: 600; }
+  .a-cours p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--texte); }
+  .a-cours-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 16px; border-radius: 999px; background: var(--encre); color: #fff; font-size: .9rem; font-weight: 700; }
+  .a-cours:hover .a-cours-btn { background: var(--accent); }
+  .a-lire { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .a-lire a { display: flex; flex-direction: column; gap: 10px; height: 100%; text-decoration: none; color: var(--encre); }
+  .a-lire img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; background: var(--filet); }
+  .a-lire b { font-family: 'Fraunces', Georgia, serif; font-size: 1.05rem; line-height: 1.3; font-weight: 600; }
+  .a-lire a:hover b { color: var(--accent); }
+  .a-lire .a-kicker { color: var(--doux); font-size: .72rem; }
+  .a-sources { list-style: none; counter-reset: src; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 40px; }
+  .a-sources li { counter-increment: src; display: grid; grid-template-columns: 28px minmax(0, 1fr); font-size: .88rem; line-height: 1.5; color: var(--doux); }
+  .a-sources li::before { content: counter(src); font-weight: 700; color: var(--accent); }
+  .a-sources b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--encre); }
+  .a-sources a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--bord); text-underline-offset: 3px; }
+  .a-sources a:hover { text-decoration-color: var(--accent); }
+
+
+  .a-fin { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .a-fin a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--encre); text-decoration: none; }
+  .a-fin a:hover { color: var(--accent); }
+  .a-partager { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 1px solid var(--bord); border-radius: 999px; background: var(--carte); color: var(--encre); font: 700 .9rem 'Figtree', sans-serif; cursor: pointer; }
+  .a-partager:hover { border-color: var(--encre); }
+
+  @media (max-width: 900px) {
+    .a-axe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; border-image: none; border-top: 0; }
+    .a-axe li { border-top: 3px solid var(--bord); }
+    .a-point { top: -10px; }
+  }
+  @media (max-width: 1000px) {
+    .a-copie-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .a-copie-grille .a-piege { grid-column: 1 / -1; }
+    .a-lire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Photo : sous 1000 px, plus de colonne de texte trop étroite à côté : elle passe au-dessus du texte */
+  @media (max-width: 1000px) {
+    .a-photo, .a-photo.gauche { float: none; width: 100%; max-width: 560px; margin: 4px auto 20px; }
+  }
+  @media (max-width: 760px) {
+    nav.a-nav { padding: 12px 16px; }
+    .breadcrumb { display: none; }
+    .a-main { padding: 24px 16px 64px; }
+    .a-hero { gap: 20px; }
+    .a-titre { font-size: 1.85rem; }
+    .a-sous-titre { font-size: 1.1rem; }
+    .a-essentiel { margin-top: 24px; padding: 22px 20px; }
+    .a-article { padding: 28px 20px 32px; }
+    .a-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .a-chiffre { font-size: 1.8rem; }
+    .a-chapo { font-size: 1.15rem; margin-bottom: 32px; }
+    .a-h2 { font-size: 1.35rem; }
+    .a-p { font-size: 1.05rem; }
+    .a-photo, .a-photo.gauche { float: none; width: 100%; margin: 0 0 18px; }
+    .a-citation { padding-left: 18px; }
+    .a-citation blockquote { font-size: 1.2rem; }
+    .a-schema { padding: 20px 18px; }
+    .a-fleche { transform: rotate(90deg); width: 100%; text-align: center; }
+    .a-axe { grid-template-columns: 1fr; }
+    .a-analyse-t { font-size: 1.55rem; }
+    .a-analyse-corps .a-p { font-size: 1.02rem; }
+    .a-copie { padding: 18px 14px 16px; margin-left: -6px; margin-right: -6px; }
+    .a-accroche p { font-size: 1.05rem; }
+    .a-copie-grille { grid-template-columns: 1fr; }
+    .a-plus { padding: 26px 20px 24px; }
+    .a-plus-t { margin-bottom: 18px; }
+    .a-cours { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+    .a-cours b { font-size: 1.35rem; }
+    .a-lire { grid-template-columns: 1fr; gap: 0; }
+    .a-lire a { flex-direction: row; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+    .a-lire li:last-child a { border-bottom: 0; }
+    .a-lire img { flex: none; width: 104px; border-radius: 8px; }
+    .a-lire b { font-size: .98rem; }
+    .a-sources { grid-template-columns: 1fr; }
+    .a-fin { justify-content: center; }
+  }
+
+
+  /* Tableau comparatif (dans un a-schema) */
+  .a-tableau { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .93rem; line-height: 1.45; }
+  .a-tableau th { padding: 12px 14px; text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); background: #fff; border-bottom: 2px solid var(--bord); vertical-align: bottom; }
+  .a-tableau th:last-child { color: var(--accent); }
+  .a-tableau td { padding: 12px 14px; border-bottom: 1px solid var(--filet); color: var(--texte); vertical-align: top; }
+  .a-tableau tr:last-child td { border-bottom: 0; }
+  .a-tableau td:first-child { font-weight: 700; color: var(--encre); }
+  .a-tableau td:last-child { background: var(--accent-pale); }
+  .a-defile-t { overflow-x: auto; border-radius: 12px; }
+  @media (max-width: 520px) { .a-tableau, .a-tableau tbody, .a-tableau tr, .a-tableau td { display: block; width: 100%; } .a-tableau thead { display: none; } .a-tableau tr { padding: 10px 0; border-bottom: 1px solid var(--bord); } .a-tableau tr:last-child { border-bottom: 0; } .a-tableau td { border: 0; padding: 3px 14px; font-size: .88rem; } .a-tableau td:first-child { font-size: .95rem; padding-top: 6px; } .a-tableau td[data-l]::before { content: attr(data-l); display: block; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); } .a-tableau td:last-child { background: var(--accent-pale); margin-top: 4px; padding-top: 6px; padding-bottom: 6px; } }
+  /* Échange : ce que chacun obtient (dans un a-schema) */
+  .a-echange { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  .a-echange > div:not(.ec-m) { background: #fff; border: 2px solid var(--bord); border-radius: 12px; padding: 14px 16px; }
+  .a-echange .ec-g { border-top: 5px solid var(--marine); }
+  .a-echange .ec-d { border-top: 5px solid var(--accent); }
+  .a-echange h4 { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); margin-bottom: 8px; }
+  .a-echange ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .a-echange li { font-size: .92rem; line-height: 1.4; color: var(--texte); padding-left: 14px; position: relative; }
+  .a-echange li::before { content: ''; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .a-echange .ec-m { align-self: center; text-align: center; font-size: 2rem; color: var(--accent); font-weight: 700; }
+  @media (max-width: 760px) { .a-echange { grid-template-columns: 1fr; } .a-echange .ec-m { transform: rotate(90deg); } }
+  .a-cours.sans-photo { grid-template-columns: 1fr; }
+  .a-barres { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .a-barres li { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 6px 18px; align-items: center; }
+  .a-barres .a-b-nom { font-size: .95rem; line-height: 1.35; color: var(--texte); }
+  .a-barres .a-b-piste { display: flex; align-items: center; gap: 12px; }
+  .a-barres .a-b-barre { height: 22px; min-width: 4px; border-radius: 5px; background: #aac8cf; }
+  .a-barres li.cur .a-b-barre { background: var(--accent); }
+  .a-barres b { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; color: var(--encre); white-space: nowrap; }
+  @media (max-width: 760px) { .a-barres li { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="../../../barre-section.css">
+<link rel="stylesheet" href="../../fiche-article.css">
+</head>
+<body class="a-page">
+<nav class="a-nav sn sn-actu">
+  <div class="nav-left"><a class="nav-logo sn-logo" href="../../../index.html">ECG Prépa</a></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../../index.html">Accueil</a><span class="sep">/</span>
+    <a href="../../actualites.html">Actualité</a><span class="sep">/</span>
+    <a href="../index-monde.html">Monde</a><span class="sep">/</span>
+    <a href="../moyen-orient.html">Moyen-Orient</a><span class="sep">/</span>
+    <span class="current">Gaza : pluies et tentes</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+<div class="a-filet"></div>
+<main class="a-main">
+<section class="a-hero">
+<div class="a-hero-texte">
+<div class="a-tags"><span class="a-tag t0">Gaza</span><span class="a-tag t1">Social</span><span class="a-tag t2">Humanitaire</span><span class="a-tag t3">Cessez-le-feu</span></div>
+<h1 class="ap-title a-titre">Gaza : de fortes pluies inondent ou endommagent des dizaines de milliers de tentes de déplacés</h1>
+<p class="a-meta">Décembre 2026 · Gaza · 5 min de lecture</p>
+</div>
+<figure class="a-hero-fig"><img class="a-hero-img" src="../images/moyen-orient-gaza-pluies-tentes-deplaces-2026.webp" alt="Dans une tente inondée de Gaza, deux enfants pieds nus et un homme tenant un seau pataugent dans une eau boueuse devant des immeubles abîmés"><figcaption class="a-hero-credit">Photo : RTL</figcaption></figure>
+</section>
+<section class="a-carte a-essentiel"><p class="a-lab rouge">L'essentiel en 30 secondes</p><ol>
+<li><span class="a-rond">1</span><p>À partir du <strong>2 décembre 2026</strong>, une deuxième tempête en moins d'un mois frappe Gaza : selon les autorités locales, environ <strong>103 600 tentes</strong> sont inondées ou endommagées en une semaine et plus de <strong>220 000 personnes</strong> touchées, des chiffres non vérifiés de façon indépendante.</p></li>
+<li><span class="a-rond">2</span><p>L'ONU compte environ <strong>1,4 million</strong> de personnes en tentes et <strong>167 300 tentes</strong> en attente hors de Gaza ; le <strong>COGAT</strong> israélien affirme en avoir laissé entrer <strong>114 000</strong> et lie la reconstruction au désarmement du Hamas.</p></li>
+<li><span class="a-rond">3</span><p>Plus d'un an après le <strong>cessez-le-feu du 10 octobre 2025</strong>, ni la reconstruction ni le désarmement ne sont réglés ; le secrétaire général Guterres juge inacceptable un quatrième hiver sans abri adéquat.</p></li>
+</ol></section>
+<article class="a-carte a-article">
+<section class="a-chiffres" aria-label="Chiffres clés">
+<div><div class="a-chiffre rouge">≈ 103 600</div><div class="a-chiffre-txt">Tentes inondées ou endommagées en une semaine, selon les autorités de Gaza (7 décembre)</div></div>
+<div><div class="a-chiffre">1,4 million</div><div class="a-chiffre-txt">Personnes vivant dans des tentes ou des abris provisoires, près des deux tiers de la population (OCHA)</div></div>
+<div><div class="a-chiffre">114 000</div><div class="a-chiffre-txt">Tentes entrées depuis le début des préparatifs d'hiver, selon le COGAT israélien</div></div>
+<div><div class="a-chiffre">167 300</div><div class="a-chiffre-txt">Tentes en attente hors de Gaza au 29 novembre, selon l'OCHA</div></div>
+</section>
+<p class="ap-intro a-chapo">Une deuxième tempête en moins d'un mois s'est abattue sur la bande de Gaza à partir du mercredi 2 décembre 2026. Selon les autorités locales de Gaza, environ 103 600 tentes ont été inondées ou endommagées en une semaine et plus de 1 000 sites de déplacés ont été déclarés zones sinistrées. Ces chiffres ne sont pas tous vérifiés de façon indépendante. Plus d'un an après le cessez-le-feu, la pluie met à nu un problème d'abris que les organisations humanitaires attribuent aux restrictions d'accès, et qu'Israël renvoie au refus du Hamas de désarmer.</p>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">01</span>Une deuxième tempête en moins d'un mois</h2>
+<p class="a-p">La pluie est revenue sur Gaza le mercredi 2 décembre 2026, moins de quatre semaines après une première tempête, survenue du 6 au 8 novembre. Dans son bilan du 8 novembre, l'OCHA, le bureau de coordination humanitaire de l'ONU, recensait, d'après les organisations de terrain, plus de 6 000 abris familiaux détruits et 17 400 autres endommagés. Cinq déplacés avaient été tués par l'effondrement d'une colline de sable sur des tentes à Al Berka, selon la Défense civile, et des responsables locaux parlaient de plus de 70 000 tentes inondées.</p>
+<p class="a-p">La seconde vague a duré plusieurs jours. Le 4 décembre, l'ONU citait une estimation locale de plus de 20 000 tentes supplémentaires inondées ou endommagées depuis le 2, en précisant qu'elle n'était pas vérifiée de façon indépendante. Le 7 décembre, selon Reuters, les autorités de Gaza chiffraient à environ 103 600 les tentes touchées en une semaine, soit plus de 220 000 personnes, et déclaraient plus de 1 000 sites de déplacés « zones sinistrées ».</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">02</span>Des chiffres qui ne se recoupent pas</h2>
+<p class="a-p">Les écarts entre sources viennent de ce qu'elles mesurent. Le comité d'urgence hivernale de Gaza, qui coordonne la réponse locale, a porté de 901 à 1 569 le nombre de sites touchés au soir du 6 décembre, dont 192 gravement : plus de 37 000 familles, environ 144 000 personnes, et plus de 31 000 tentes endommagées, rapporte The National.</p>
+<p class="a-p">L'OCHA, citée par l'ONU le 4 décembre, parle pour sa part de plus de 2 800 abris détruits ou inondés par les récentes tempêtes. Ces séries ne portent ni sur les mêmes dates ni sur les mêmes objets (tentes, abris, familles, sites), et aucune n'est recoupée de façon indépendante.</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">Qui compte quoi, et à quelle date</p><div class="a-defile-t"><table class="a-tableau"><thead><tr><th>Source</th><th>Date</th><th>Ce qu'elle compte</th><th>Chiffre</th></tr></thead><tbody><tr><td>Bureau des médias du gouvernement de Gaza</td><td data-l="Date">7 déc.</td><td data-l="Ce qu'elle compte">Tentes inondées ou endommagées en une semaine</td><td data-l="Chiffre">≈ 103 600</td></tr><tr><td>Comité d'urgence hivernale de Gaza</td><td data-l="Date">6 déc.</td><td data-l="Ce qu'elle compte">Tentes endommagées (et 37 000 familles touchées)</td><td data-l="Chiffre">> 31 000</td></tr><tr><td>ONU (OCHA)</td><td data-l="Date">4 déc.</td><td data-l="Ce qu'elle compte">Abris détruits ou inondés par les récentes tempêtes</td><td data-l="Chiffre">> 2 800</td></tr><tr><td>Estimation locale citée par l'ONU, non vérifiée</td><td data-l="Date">4 déc.</td><td data-l="Ce qu'elle compte">Tentes touchées depuis le 2 décembre</td><td data-l="Chiffre">> 20 000</td></tr></tbody></table></div><figcaption class="a-src">Sources : Reuters (7 décembre 2026), The National (7 décembre 2026), ONU (4 décembre 2026). Ces chiffres ne sont pas additionnables : ils couvrent des dates et des objets différents.</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">03</span>Pourquoi l'eau s'installe</h2>
+<p class="a-p">Les tentes sont plantées là où il reste de la place. Selon Reuters, plus de deux millions de personnes sont confinées sur environ un tiers de l'enclave, les forces israéliennes contrôlant le reste. D'après The National, des familles se sont installées dans des cuvettes conçues pour recueillir la pluie, et les réseaux d'évacuation sont endommagés. L'OCHA estime que 1,4 million de personnes, près des deux tiers de la population, vivent dans des tentes ou des abris provisoires.</p>
+<p class="a-p">À Gaza-ville, le bassin d'eaux pluviales de Cheikh Radwan dépassait 5,1 mètres après la pluie, selon la municipalité. Le maire de Jabalia al-Nazla affirme que l'armée israélienne empêche de réparer les pompes et de vider ce bassin, proche de la « ligne jaune » qui borne la zone qu'elle contrôle, selon The National.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">04</span>Malades, hôpitaux et secours</h2>
+<p class="a-p">Le bilan humain reste mal établi. Pour la tempête de novembre, l'OCHA a compté cinq morts à Al Berka, là où Reuters en rapportait quatre. En décembre, Al Jazeera signale la mort d'un garçon de cinq ans le 2, attribuée à la pluie. Le ministère de la Santé de Gaza compterait au moins 13 décès liés au temps depuis le début de l'hiver, dont dix dus au froid, selon le réseau Quds News : un seul média rapporte ce chiffre.</p>
+<p class="a-p">La Défense civile affirme avoir reçu 3 537 appels de détresse depuis le début de la tempête et en avoir traité 585,. Selon Al Jazeera, l'hôpital Nasser de Khan Younis a suspendu ses urgences et sa radiologie après une inondation. L'OCHA indique que 26 établissements de santé, risquaient de manquer de carburant en moins d'une semaine.</p>
+</div>
+<figure class="a-citation"><blockquote lang="en">"Every storm strips families of the little they have left."</blockquote><figcaption><b>Nicole Hark</b>, directrice pour la Palestine de Prosper Global (ex-Mercy Corps), citée par The National, 7 décembre 2026<span class="a-trad">Chaque tempête dépouille les familles du peu qu'il leur reste.</span></figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">05</span>Ce qui entre, ce qui attend dehors</h2>
+<p class="a-p">Selon l'OCHA, environ 167 300 tentes se trouvaient hors de Gaza au 29 novembre, alors qu'il en faudrait 200 000 si aucun autre type d'abri ne peut entrer. Les besoins d'hiver, estimés à 283 millions de dollars, n'étaient couverts qu'à 10 %. L'équipe humanitaire de l'ONU jugeait dès le 13 novembre que les conséquences des pluies auraient pu être évitées.</p>
+<p class="a-p">Le COGAT, l'organisme de l'armée israélienne qui contrôle l'aide, donne d'autres chiffres : plus de 114 000 tentes et 9 700 camions de matériel d'hiver entrés, et 67 000 tentes approuvées qui n'ont pas encore été introduites, d'après Reuters. Il dit aussi avoir approuvé des pompes portables, des générateurs, du carburant et des citernes, selon un communiqué du 4 décembre rapporté par la presse israélienne.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">06</span>Deux lectures de la pénurie</h2>
+<p class="a-p">Le désaccord porte moins sur l'existence des tentes que sur leur accès et leur qualité. Médecins sans frontières juge qu'il n'y a pas de pénurie de bâches ou de tentes, mais « a shortage of permission », une pénurie d'autorisations, d'après Al Jazeera. Des experts cités par le même média jugent que les tentes entrées protègent peu des tempêtes, et rappellent que l'acier, le ciment et les engins de chantier restent interdits comme biens « à double usage ».</p>
+<p class="a-p">Israël répond que la reconstruction ne peut commencer qu'après le désarmement complet du Hamas, rapporte Reuters. Son ministère des Affaires étrangères affirme avoir laissé entrer plus de 100 000 tentes, ce que contestent des responsables de Gaza, selon Al Jazeera. Le COGAT a aussi diffusé l'enregistrement d'un habitant censé montrer le Hamas bouchant des canalisations pour filmer des inondations, selon des médias israéliens : aucune confirmation indépendante n'a été trouvée.</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">L'accès à l'abri : ce que disent les deux camps</p><div class="a-echange"><div class="ec-g"><h4>Autorités de Gaza, ONU et organisations</h4><ul><li>Plus de 150 000 tentes attendent hors de Gaza l'autorisation d'entrer (ONU, 13 novembre).</li><li>Les tentes entrées protègent peu des tempêtes (experts cités par Al Jazeera).</li><li>L'acier, le ciment et les engins de chantier restent interdits comme biens à double usage (Al Jazeera).</li><li>L'armée empêche de réparer des pompes près de la « ligne jaune » (maire de Jabalia al-Nazla).</li></ul></div><div class="ec-m" aria-hidden="true">≠</div><div class="ec-d"><h4>Israël (COGAT, ministère des Affaires étrangères)</h4><ul><li>114 000 tentes et 9 700 camions de matériel d'hiver sont entrés ; 67 000 tentes approuvées restent à introduire (COGAT).</li><li>Plus de 100 000 tentes ont été autorisées (ministère des Affaires étrangères, 2 décembre).</li><li>La reconstruction ne peut commencer qu'après le désarmement complet du Hamas (Israël, selon Reuters).</li><li>Pompes, générateurs, carburant et citernes approuvés ; un enregistrement du COGAT met en cause le Hamas, sans confirmation indépendante.</li></ul></div></div><figcaption class="a-src">Sources : Reuters (7 décembre 2026), Al Jazeera (3 décembre 2026), The National (7 décembre 2026), ONU. Chaque affirmation est attribuée à son auteur ; aucune n'est confirmée de façon indépendante ici.</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">07</span>Un cessez-le-feu sans reconstruction</h2>
+<p class="a-p">Le cessez-le-feu du 10 octobre 2025 a mis fin aux combats les plus intenses, mais Israël et le Hamas ne se sont pas entendus sur le désarmement, les retraits israéliens et la reconstruction, note Reuters. Selon le ministère de la Santé de Gaza, cité par l'OCHA, 1 727 personnes ont été tuées et 6 230 blessées depuis la trêve, au 30 novembre.</p>
+<p class="a-p">Le 3 décembre, António Guterres s'est dit gravement préoccupé. Il a demandé aux autorités israéliennes de lever tous les obstacles, y compris en accélérant les autorisations, et de rouvrir d'autres points de passage, jugeant inacceptable un quatrième hiver sans abri adéquat.</p>
+</div>
+<section class="a-sec a-chrono-bloc"><h2 class="ap-sub a-h2">Chronologie</h2><p class="a-chrono-sous">Du plus récent au plus ancien</p><div class="a-defile"><ol class="a-chrono">
+<li class="recent"><span class="a-date">7 décembre 2026</span><p>Les autorités de Gaza déclarent plus de 1 000 sites « zones sinistrées » ; 103 600 tentes touchées.</p></li>
+<li><span class="a-date">4 décembre 2026</span><p>L'ONU cite plus de 20 000 tentes touchées depuis le 2 ; le COGAT annonce 114 000 tentes entrées.</p></li>
+<li><span class="a-date">3 décembre 2026</span><p>Guterres demande à Israël de lever les obstacles à l'aide et d'ouvrir d'autres points de passage.</p></li>
+<li><span class="a-date">2 décembre 2026</span><p>Une deuxième tempête commence ; un garçon de cinq ans meurt, selon Al Jazeera.</p></li>
+<li><span class="a-date">6 au 8 novembre 2026</span><p>Première tempête : cinq morts à Al Berka selon l'OCHA, plus de 6 000 abris détruits.</p></li>
+<li><span class="a-date">10 octobre 2025</span><p>Entrée en vigueur du cessez-le-feu à Gaza.</p></li>
+</ol></div></section>
+<aside class="a-analyse"><p class="a-analyse-lab">L'analyse</p><h2 class="a-analyse-t">Le vrai sujet n'est pas la météo</h2><div class="a-analyse-corps"><p class="a-p">La pluie révèle plus qu'elle ne provoque. Les familles vivent, selon l'OCHA, dans des abris qui protègent mal d'une tempête ordinaire. Entre les 114 000 tentes qu'Israël dit avoir laissé entrer et les 167 300 que l'ONU compte en attente, il n'y a pas forcément de contradiction : l'un cumule des entrées depuis le début des préparatifs, l'autre mesure un stock bloqué à une date donnée. Le désaccord porte sur la vitesse des autorisations, sur la qualité des tentes qui passent, et sur le ciment et les engins de chantier, qu'Israël classe comme biens à double usage.</p><p class="a-p">La question devient donc politique : l'abri est-il une obligation humanitaire à remplir sans condition, ou un élément de la négociation sur le désarmement du Hamas ? Israël lie la reconstruction à ce désarmement ; l'ONU demande que les obstacles à l'aide soient levés, en rappelant que les autorités israéliennes ont des obligations au regard du droit international. Chaque camp produit ses chiffres, et la plupart ne sont pas vérifiés de façon indépendante. Tant que la trêve ne débouche ni sur la reconstruction ni sur un accord de désarmement, chaque tempête recommencera ce constat.</p></div>
+<section class="a-copie" aria-label="Dans une copie"><p class="a-copie-t">Dans une copie</p>
+<div class="a-accroche"><h3>Accroche</h3><p>Le 7 décembre 2026, après une semaine de pluie, les autorités de Gaza déclarent plus de 1 000 sites de déplacés « zones sinistrées », tandis que l'armée israélienne affirme avoir laissé entrer 114 000 tentes et que l'ONU en compte encore environ 167 300 en attente à l'extérieur. Que vaut un cessez-le-feu qui ne permet pas de loger les civils ?</p></div>
+<div class="a-copie-grille">
+<div><h3>Idée-force</h3><p>Dans un conflit suspendu par une trêve, l'aide humanitaire devient un enjeu politique : l'accès, plus que la quantité disponible, décide qui passe l'hiver à l'abri.</p></div>
+<div><h3>Sujets où la placer</h3><ul><li>L'aide humanitaire peut-elle rester neutre dans un conflit ?</li><li>Que reste-t-il du droit international humanitaire face aux crises qui durent ?</li><li>La reconstruction d'après-guerre peut-elle être conditionnée à des exigences de sécurité ?</li></ul></div>
+<div class="a-piege"><h3>Piège à éviter</h3><p>Additionner ou opposer des chiffres qui ne mesurent pas la même chose. Les 114 000 tentes du COGAT sont un cumul entré depuis le début des préparatifs, les 167 300 de l'OCHA un stock en attente au 29 novembre, et les 103 600 des autorités de Gaza des tentes touchées en une semaine.</p></div>
+</div></section></aside>
+</article>
+<section class="a-carte a-plus"><h2 class="a-plus-t">Pour aller plus loin</h2>
+<a class="a-cours" href="../../../deuxieme_annee/hgg/chapitre-4-hgg.html"><img src="../../../deuxieme_annee/hgg/vignettes/chapitre-4.webp" alt="" loading="lazy"><div><span class="a-kicker">Réviser le cours · HGG · 2e année</span><b>Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</b><p>Une région nommée de l'extérieur et fracturée par ses communautés, placée au cœur de la mondialisation par ses ressources, et disputée par les puissances.</p><span class="a-cours-btn">Ouvrir le chapitre <span aria-hidden="true">→</span></span></div></a>
+<h3 class="a-plus-h">Lire aussi</h3><ul class="a-lire">
+<li><a href="israel-7-octobre-troisieme-anniversaire.html"><img src="../images/israel-7-octobre-troisieme-anniversaire.webp" alt="" loading="lazy"><span><span class="a-kicker">Israël / Gaza · Octobre 2026</span><b>7 octobre : trois ans après, Israël commémore entre cessez-le-feu bloqué et élections</b></span></a></li>
+<li><a href="pays-bas-red-line-amsterdam-gaza-2026.html"><img src="../images/pays-bas-red-line-amsterdam-gaza-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">Pays-Bas · Novembre 2026</span><b>Pays-Bas : plus de 200 000 manifestants à Amsterdam contre la politique israélienne à Gaza</b></span></a></li>
+<li><a href="israel-legislatives-27-octobre-2026-impasse.html"><img src="../images/israel-legislatives-27-octobre-2026-impasse.webp" alt="" loading="lazy"><span><span class="a-kicker">Israël · Octobre 2026</span><b>Israël : le bloc de Netanyahou perd sa majorité, aucun camp n'atteint les 61 sièges à la Knesset</b></span></a></li>
+<li><a href="francesca-albanese.html"><img src="../images/francesca-albanese-hero.webp" alt="" loading="lazy"><span><span class="a-kicker">Palestine / ONU · Mai 2026</span><b>Francesca Albanese, celle qui fait trembler les grandes puissances</b></span></a></li>
+</ul><h3 class="a-plus-h">Sources</h3><ol class="a-sources">
+<li><span><b>Reuters (via Devdiscourse)</b><a href="https://www.devdiscourse.com/article/international/4017849-rain-turns-1000-gaza-displacement-camps-into-disaster-areas" target="_blank" rel="noopener">« Rain turns 1,000 Gaza displacement camps into disaster areas »</a>, 7 décembre 2026.</span></li>
+<li><span><b>ONU Info</b><a href="https://news.un.org/en/story/2026/12/1168930" target="_blank" rel="noopener">« Born amid the floods of Gaza: UN calls for removal of aid barriers »</a>, 4 décembre 2026.</span></li>
+<li><span><b>OCHA (ONU)</b><a href="https://www.ochaopt.org/content/humanitarian-situation-report-heavy-rains-gaza-strip-8-november-2026" target="_blank" rel="noopener">« Humanitarian Situation Report: Heavy Rains in the Gaza Strip »</a>, 8 novembre 2026, et <a href="https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026" target="_blank" rel="noopener">« Humanitarian Situation Report »</a>, 3 décembre 2026.</span></li>
+<li><span><b>The National</b><a href="https://www.thenationalnews.com/news/mena/2026/12/07/gaza-displacement-camps-declared-disaster-zones-after-repeated-flooding/" target="_blank" rel="noopener">« Gaza displacement camps declared disaster zones after repeated flooding »</a>, 7 décembre 2026.</span></li>
+<li><span><b>Al Jazeera</b><a href="https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs" target="_blank" rel="noopener">« « Tragedy »: Rains flood tents, hospitals in Gaza amid Israeli aid curbs »</a>, 3 décembre 2026.</span></li>
+<li><span><b>VINnews</b><a href="https://vinnews.com/2026/12/04/idf-cogat-coordinate-entry-of-114000-tents-and-9700-aid-trucks-into-gaza-amid-flooding/" target="_blank" rel="noopener">« IDF, COGAT Coordinate Entry Of 114,000 Tents And 9,700 Aid Trucks Into Gaza Amid Flooding (communiqué du COGAT rapporté) »</a>, 4 décembre 2026.</span></li>
+</ol></section>
+<div class="a-fin"><a href="../tous-monde.html">← Tous les articles</a><button class="a-partager" type="button" onclick="partager(this)">Partager l'article</button><a href="../moyen-orient.html">Moyen-Orient →</a></div>
+</main>
+<script>
+function partager(btn) {
+  const url = location.href.split('#')[0], titre = document.title.replace(/^ECG Prépa — /, '');
+  const fini = t => { const v = btn.textContent; btn.textContent = t; setTimeout(() => btn.textContent = v, 2000); };
+  if (navigator.share) { navigator.share({ title: titre, url }).catch(() => {}); return; }
+  navigator.clipboard.writeText(url).then(() => fini('Lien copié'), () => {});
+}
+</script>
+<script src="../../fiche-article.js"></script>
+</body>
+</html>
