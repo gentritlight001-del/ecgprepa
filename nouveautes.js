@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "en",
 "rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : Hegseth presse le Congrès de voter 1 500 milliards de dollars pour le Pentagone",
+"url": "actualites/en/articles/us-hegseth-budget-defense-1500-milliards-2026.html",
+"image": "actualites/en/images/us-hegseth-budget-defense-1500-milliards-2026.webp",
+"date": "2026-12-09T17:04:08+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
 "meta": "Royaume-Uni",
 "titre": "Royaume-Uni : le chef du MI6 alerte sur la « guerre cognitive » russe dopée à l'IA",
 "url": "actualites/en/articles/uk-mi6-metreweli-guerre-cognitive-ia-russie-2026.html",
@@ -1478,15 +1487,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-midterms-trump-meetings-bastions-republicains-2026.html",
 "image": "actualites/en/images/us-midterms-trump-meetings-bastions-republicains-2026.webp",
 "date": "2026-10-27T07:36:42+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "Nouveau-Mexique : Meta condamné à payer 25 milliards de dollars pour avoir trompé ses utilisateurs",
-"url": "actualites/en/articles/us-meta-amende-25-milliards-nouveau-mexique-2026.html",
-"image": "actualites/en/images/us-meta-amende-25-milliards-nouveau-mexique-2026.webp",
-"date": "2026-10-27T07:23:36+00:00"
 },
 {
 "t": "de",
