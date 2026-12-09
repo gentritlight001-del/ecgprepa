@@ -24,7 +24,7 @@ async def dire(texte, mp3, debit):
     import edge_tts.communicate as ec
     ca = '/root/.ccr/ca-bundle.crt'
     if os.path.exists(ca):
-        ec._SSL_CTX = ssl.create_default_context(cafile=ca)
+        ec._SSL_CTX = ec.SSL_CTX = ssl.create_default_context(cafile=ca)  # nom selon la version d'edge-tts
     c = edge_tts.Communicate(texte, VOIX, rate=debit, boundary='WordBoundary')
     mots = []
     with open(mp3, 'wb') as f:
