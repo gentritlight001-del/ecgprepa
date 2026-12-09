@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "en",
 "rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : aux partielles, Carney gagne deux sièges mais perd l'ancien siège de Guilbeault",
+"url": "actualites/en/articles/canada-elections-partielles-carney-test-2026.html",
+"image": "actualites/en/images/canada-elections-partielles-carney-test-2026.webp",
+"date": "2026-12-09T17:17:42+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
 "meta": "États-Unis",
 "titre": "États-Unis : Hegseth presse le Congrès de voter 1 500 milliards de dollars pour le Pentagone",
 "url": "actualites/en/articles/us-hegseth-budget-defense-1500-milliards-2026.html",
@@ -1478,15 +1487,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/canada-colombie-britannique-conservateurs-elections-2026.html",
 "image": "actualites/en/images/canada-colombie-britannique-conservateurs-elections-2026.webp",
 "date": "2026-10-27T07:55:32+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "Midterms : Trump multiplie les meetings en terrain républicain, alors que les courses se resserrent",
-"url": "actualites/en/articles/us-midterms-trump-meetings-bastions-republicains-2026.html",
-"image": "actualites/en/images/us-midterms-trump-meetings-bastions-republicains-2026.webp",
-"date": "2026-10-27T07:36:42+00:00"
 },
 {
 "t": "de",
