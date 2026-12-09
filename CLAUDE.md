@@ -1776,6 +1776,11 @@ propriétaire (règle « maquette d'abord », section 1).
     Salisbury, pairs à vie et crossbenchers, fin des héréditaires (1999, 2026), chambre de relecture (aide à mourir tombée en
     avril 2026), réformes réussies ou échouées ; rien sur la Cour suprême ni Hailsham (05), le discours du Trône (06) ni les partis
     (08). « À la une » (`'uk': 7`, `une_code='uk'`).
+    **Royaume-Uni, fiche 08 « Les partis et les élections » en ligne** (9 décembre 2026, Premium, module `fiches/partis.py`, images
+    `royaume-uni/images/partis-*.webp`, panneau « Polling Station » de Hull (4 juillet 2024) en héros) : naissance du Labour, scrutin
+    majoritaire et référendum de 2011, « mur rouge » de 2019, majorité de 2024 avec un tiers des voix, fragmentation de 2026 (Reform UK,
+    Verts) ; rien sur la fusion des pouvoirs ni la chute d'un Premier ministre sans élection (05), la clause IV, 1997 ni 2010 (04), le
+    SNP (09) ni le référendum de 2016 (13). « À la une » (`'uk': 8`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
