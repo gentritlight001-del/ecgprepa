@@ -880,8 +880,10 @@ juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement
   (légende complète à droite, rien qui défile ni ne bouge, encadré « Par où commencer ? » qui explique l'élément choisi,
   « Tout afficher », « Recommencer ») ; frise Doc. 7 (6 dates, la plus récente à gauche) ; « Dans une copie » **sobre** : trois
   colonnes de même hauteur, Accroche, Idée-force, Sujets où la placer (pas de piège, de copie annotée ni de chiffres à
-  retenir : refusés) ; « Pour aller plus loin » (chapitre + 3 articles du site, kicker sur une ligne) ; bouton retour au chapitre
-  (pas de lien vers une étude qui n'existe pas encore). Crédit en ligne grise 11 px sous chaque photo (`.lg .cr`).
+  retenir : refusés) ; « Pour aller plus loin » (chapitre + 3 articles du site, kicker sur une ligne) ; **pas de
+  bouton retour au chapitre en bas** (retiré à la demande du propriétaire, décembre 2026). Bandeau photo du héros sur fond **blanc**
+  (pas de bandes sombres de chaque côté sur grand écran). Source du schéma : « Situation en <mois année> : le schéma peut évoluer
+  avec l'actualité… », **jamais « Schéma réalisé par Gentrit »** (demande du propriétaire). Crédit en ligne grise 11 px sous chaque photo (`.lg .cr`).
   Lien dans le chapitre : `a.etude-lien` (maquette I1 validée par le propriétaire, décembre 2026, toile https://claude.ai/artifact/YMXUHHEKRkG9abdxY9GNop), bande blanche pleine largeur placée juste après la sous-partie (`</section>`), sur les deux colonnes : à gauche « Étude de cas NN », titre, problématique et « Ouvrir l'étude de cas → », à droite la photo du Doc. 1 de l'étude qui s'efface sous le texte (photo au-dessus du texte sur téléphone) ; CSS dans le `<style>` du chapitre 4, rien d'autre que `a`, `img`, `span` (éditeur). Refusés : petit bouton encadré, chemises de couleur, la carte complète en image.
 - **Nouvelle étude, procédure** :
   1. Contenu : passage du cours (chapitre 4 de 2e année et chapitres de 1re année liés), articles d'actualité du site,
@@ -919,7 +921,7 @@ juste après (la capture PNG de `outils/schema-carto/verifier.js` est exactement
     Moyen-Orient » et numéro de page (01, 02… à la suite d'une étude à l'autre).
   - **Page de droite** : ligne courante « Étude de cas NN · X » / « Le schéma à savoir refaire » ; **Doc. 4** = le schéma
     cartographique du propriétaire (en attendant : cadre pointillé de 555 px « Schéma cartographique à venir »), source
-    « Schéma réalisé par Gentrit. Situation en <mois année>. », **nord et échelle discrets en bas à gauche de la carte**
+    « Situation en <mois année> : le schéma peut évoluer avec l'actualité » (sans nom d'auteur), **nord et échelle discrets en bas à gauche de la carte**
     (flèche N grise de 9 px et barre de 4 px, « ≈ N km », sans encadré ; échelle calculée sur deux ou trois distances réelles
     entre lieux de la carte, qui doivent concorder ; si la carte grossit un lieu, le dire dans la source). Puis deux colonnes :
     partie **3** et ses **3 encadrés** titrés (étiquette en capitales de couleur, 3 ou 4 lignes de Source Serif 14,5 px, sans
