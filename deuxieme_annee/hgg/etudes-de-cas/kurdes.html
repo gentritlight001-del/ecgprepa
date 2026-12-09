@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Étude de cas : les Kurdes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : une page de manuel de géographie, sérieuse mais vivante
+   IDEA la double page d'étude de cas du manuel, devenue une carte qu'on construit soi-même
+   PICTURE le schéma cartographique, redessiné couche par couche, qui se remplit au clic sur la légende
+   COLOUR papier blanc, bleu nuit #14315c, bleu #1f5fa8, orange #c25e12, violet #4b3fa0, rouge #c62839
+   TYPE Archivo (titres, légendes) + Source Serif 4 (texte)
+   LAYOUT ordinateur : carte 1,6 / légende 1 côte à côte ; téléphone : carte collée en haut, légende dessous */
+:root{color-scheme:light;--bg:#fff;--papier:#f7f4ee;--ink:#2a2722;--nuit:#14315c;--bleu:#1f5fa8;--orange:#c25e12;--violet:#4b3fa0;--rouge:#c62839;--ligne:#e2dbcd;--gris:#6b6558;--terre:#ece6d6;--mer:#d6e7ef}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+/* héros */
+.hero{background:#fff}
+.hero+.titre{padding-top:40px}
+.photo{position:relative;margin:0 auto}
+.ch-hero-media{position:relative;aspect-ratio:1240/440}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.lab{position:absolute;font:800 clamp(10px,1.4vw,17px)/1 Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+.nord{position:absolute;top:4%;left:4%;display:flex;align-items:center;gap:6px;background:#fff;padding:5px 9px;border-radius:4px;font:800 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--nuit)}
+.doc1{position:absolute;right:0;bottom:0;width:min(480px,42%);background:#fbf8f2;padding:14px 20px 12px}
+.doc1 .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:6px}
+.doc1 p{font:500 13px/1.45 Archivo,sans-serif;color:var(--ink)}
+.doc1 .src{margin-top:5px}
+.tag{font:800 11px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:5px 8px;border-radius:4px;white-space:nowrap;flex:none}
+.titre{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding-block:36px 40px;align-items:start}
+.kick{display:flex;align-items:center;border-bottom:2px solid #e07b2c;padding-bottom:10px;margin-bottom:16px}
+.kick .n{font:900 40px/1 Archivo,sans-serif;color:#e07b2c;padding-right:14px;margin-right:14px;border-right:1px solid var(--ligne)}
+.kick .k1{display:block;font:900 14px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.kick .k2{display:block;font:700 12px/1.25 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu)}
+h1{margin:0 0 18px;font:900 clamp(30px,4.2vw,48px)/1.04 Archivo,sans-serif;letter-spacing:-.025em;color:var(--nuit)}
+.pb-l{font:800 12px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:7px}
+.pb{font:600 19px/1.45 'Source Serif 4',Georgia,serif}
+.id{margin:0}
+.id div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--ligne)}
+.id div:first-child{border-top:3px solid var(--nuit)}
+.id div:last-child{border-bottom:1px solid var(--ligne)}
+.id dt{font:800 11px/1.6 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bleu)}
+.id dd{margin:0;font:500 15px/1.4 Archivo,sans-serif}
+.id dd b{font-weight:900;color:var(--nuit);font-size:17px}
+/* la carte */
+.atelier{background:var(--papier);border-block:1px solid var(--ligne);padding-block:40px 44px;margin-top:44px}
+.at-tete{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:18px}
+.at-tete h2{margin:0 0 4px;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.at-tete p{color:var(--gris);font-size:15px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.compte{font:800 15px/1 Archivo,sans-serif;color:var(--nuit);margin-right:6px;font-variant-numeric:tabular-nums}
+.btn{font:700 14px/1 Archivo,sans-serif;border:1.5px solid var(--nuit);background:#fff;color:var(--nuit);border-radius:999px;padding:11px 16px;cursor:pointer}
+.btn:hover{background:var(--nuit);color:#fff}
+.btn:focus-visible,.it:focus-visible{outline:3px solid #e07b2c;outline-offset:2px}
+.at{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);grid-template-areas:"carte leg" "info leg" "ctrl leg";grid-template-rows:auto auto 1fr;gap:14px 26px;align-items:start}
+.at .ctrl{grid-area:ctrl}
+.cadre{grid-area:carte}
+.leg{grid-area:leg}
+.at .info{grid-area:info;margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--bleu);border-radius:10px;padding:14px 18px;min-height:98px}
+.at .info .sym{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--papier)}
+.at .info b{font-size:14px;margin-bottom:4px}
+.at .info span{display:block;font-size:16px}
+.cadre{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:14px 14px 12px;}
+.cadre .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:10px}
+.dl span{font:700 15px/1.3 Archivo,sans-serif;color:#1c1a17}
+.dl .tag,.doc1 .tag{font:800 11px/1 Archivo,sans-serif;color:#fff}
+.carte{display:block;width:100%;height:auto;border:1px solid #5f5a4e;border-radius:2px;background:var(--terre)}
+.carte .ly{opacity:0;transition:opacity .45s ease,transform .45s ease;transform-box:fill-box;transform-origin:center;transform:scale(.96)}
+.carte .ly.on{opacity:1;transform:none}
+.carte .ly.flash{animation:flash 1.1s ease 2}
+@keyframes flash{50%{opacity:.25}}
+.carte text{font-family:Archivo,sans-serif}
+.carte .pays{font-size:19px;font-weight:700;letter-spacing:.18em;fill:#4a453c}
+.carte .mer{font-size:22px;font-style:italic;fill:#2b6aa8}
+.carte .eti{font-size:17.5px;font-weight:600;fill:#2a2722}
+.carte .eti.b{font-weight:800}
+.src{font:500 12px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:8px}
+.info{margin-top:12px;border-left:4px solid var(--bleu);background:#f3f6fb;border-radius:0 8px 8px 0;padding:11px 14px;min-height:66px}
+.info b{display:block;font:800 13px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:3px}
+.info span{font:400 15px/1.45 'Source Serif 4',Georgia,serif}
+.leg h3{margin:14px 0 7px;font:800 14px/1.3 Archivo,sans-serif}
+.leg h3:first-child{margin-top:0}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--ligne);border-radius:9px;padding:6px 10px;margin-bottom:5px;cursor:pointer;font:500 13.5px/1.3 Archivo,sans-serif;color:var(--ink);transition:border-color .2s,background .2s}
+.it:hover{border-color:#b9b0a0}
+.it svg{display:block}
+.it .ok{width:22px;height:22px;border-radius:50%;border:1.5px solid #c9c1b2;display:grid;place-items:center;color:transparent;font-size:13px;font-weight:900}
+.it.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.it.on .ok{background:var(--c);border-color:var(--c);color:#fff}
+/* parties */
+.partie{padding-block:44px 8px}
+.p-tete{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.p-tete i{font:900 17px/1 Archivo,sans-serif;font-style:normal;color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.p-tete h2{margin:0;font:800 clamp(21px,2.6vw,27px)/1.2 Archivo,sans-serif;letter-spacing:-.01em;flex:1}
+.voir{font:700 13px/1 Archivo,sans-serif;background:none;border:1.5px solid currentColor;border-radius:999px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.voir:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.cols.large{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.txt p{font:400 17.5px/1.65 'Source Serif 4',Georgia,serif;margin-bottom:14px}
+.txt strong,.txt b{color:var(--nuit)}
+a.lien{color:var(--bleu);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.lien:hover{color:var(--nuit)}
+figure{margin:0}
+.boite{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:18px 20px}
+.boite.pleine{display:flex;flex-direction:column}
+.boite.pleine .barres{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:8px}
+.boite.pleine .barre{grid-template-columns:minmax(0,1fr);gap:7px;margin:0}
+.boite.pleine .barre i{height:30px}
+.boite .dl,.fig .dl{display:flex;gap:9px;align-items:baseline;margin-bottom:12px}
+.lg{font:500 14px/1.5 Archivo,sans-serif;color:var(--ink);margin-top:9px}
+.lg .cr{display:block;font:500 11px/1.4 Archivo,sans-serif;color:var(--gris);margin-top:4px}
+.barre{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font:700 14px/1.25 Archivo,sans-serif}
+.barre div{display:flex;align-items:center;gap:8px}
+.barre i{display:block;height:24px;border-radius:3px}
+.barre b{font:800 15px/1 Archivo,sans-serif;white-space:nowrap}
+.fig{display:flex;flex-direction:column}
+.fig img{display:block;width:100%;flex:1 1 0;min-height:220px;object-fit:cover;border-radius:10px}
+.enj{display:flex;flex-direction:column;gap:12px}
+.enj div{flex:1;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:15px 18px}
+.enj h3{margin:0 0 6px;font:800 12.5px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.enj p{font:400 16.5px/1.58 'Source Serif 4',Georgia,serif}
+.enj b{color:var(--nuit)}
+.droite{display:flex;flex-direction:column;gap:22px}
+.droite .fig{flex:1}
+.suez{display:flex;align-items:flex-end;gap:24px;height:120px;border-bottom:2px solid var(--ink);padding:0 6px}
+.suez div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.suez div i{display:block;width:100%;border-radius:3px 3px 0 0}
+.suez span{font:900 19px/1 Archivo,sans-serif}
+.suez p{flex:1.4;align-self:center;font:600 14px/1.4 Archivo,sans-serif}
+.ans{display:flex;gap:24px;padding:7px 6px 0;font:700 13px/1 Archivo,sans-serif;color:#4a453c}
+.ans span{flex:1;text-align:center}.ans em{flex:1.4}
+/* frise */
+.frise-b{padding-block:44px 10px}
+.frise-w{overflow-x:auto;padding-bottom:6px}
+.frise{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));border-top:3px solid var(--nuit)}
+.frise li{position:relative;padding:18px 16px 0 0;font:500 15px/1.45 Archivo,sans-serif}
+.frise li:before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--nuit);border:3px solid #fff}
+.frise li b{display:block;font:800 15.5px/1.2 Archivo,sans-serif;color:var(--nuit);margin-bottom:6px;white-space:nowrap}
+.frise li.cur b{color:var(--rouge)}.frise li.cur:before{background:var(--rouge)}
+/* dans une copie : simple, trois colonnes */
+.copie{background:var(--papier);border-top:1px solid var(--ligne);padding-block:40px 30px;margin-top:44px}
+.cp-tete{margin-bottom:20px}
+.cp-tete h2{margin:0;font:900 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--nuit);letter-spacing:-.015em}
+.cp-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.3fr);gap:36px;border-top:3px solid var(--nuit);padding-top:20px}
+.cp-l{margin:0 0 10px;font:800 12px/1.3 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.cp-g p,.cp-g li{font:400 16.5px/1.55 'Source Serif 4',Georgia,serif;color:var(--ink)}
+.cp-g .idee{font-weight:600;color:var(--nuit)}
+.cp-g>div{display:flex;flex-direction:column}
+.sujets{margin:0;padding:0;list-style:none;counter-reset:s;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.sujets li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--ligne)}
+.sujets li:first-child{padding-top:0}
+.sujets li:last-child{border-bottom:0;padding-bottom:0}
+.sujets li:before{content:counter(s);font:900 15px/1.6 Archivo,sans-serif;color:var(--orange)}
+.plus{padding-block:34px 56px}
+.plus h2{margin:0 0 14px;font:800 20px/1.2 Archivo,sans-serif;color:var(--nuit)}
+.plus-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--ligne);border-radius:10px;overflow:hidden;background:#fff;transition:border-color .2s}
+.pc:hover{border-color:var(--bleu)}
+.pc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pt{display:flex;flex-direction:column}
+.pc .k{font:800 11px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding:12px 14px 4px}
+.pc b{font:700 15.5px/1.35 Archivo,sans-serif;color:var(--nuit);padding:0 14px 14px}
+@media(max-width:900px){
+ .titre{grid-template-columns:minmax(0,1fr);gap:26px}
+ .at{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "carte" "leg" "info";gap:14px}
+ .cadre{padding:8px}
+ .it{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:6px 9px;margin-bottom:5px;font-size:13px}
+ .leg h3{margin:10px 0 6px;font-size:13px}
+ .it svg{width:34px;height:19px}
+ .it .ok{display:none}
+ .cadre .dl,.cadre .src{display:none}
+ .at .info{min-height:0;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:11px 13px}
+ .at .info .sym{width:40px;height:40px}
+ .at .info span{font-size:15px}
+ .carte .pays{font-size:25px}.carte .mer{font-size:27px}.carte .eti{font-size:24px}
+ .cols,.cols.large{grid-template-columns:minmax(0,1fr);gap:24px}
+ .cp-g{grid-template-columns:minmax(0,1fr);gap:26px}
+ .plus-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:600px){
+ .doc1{position:static;width:auto;padding:12px 16px}
+ .lab.perim{display:none}
+ .nord{font-size:9px;padding:4px 6px}
+ .txt p{font-size:17px}
+ .at-tete{align-items:start}
+ .plus-g{grid-template-columns:minmax(0,1fr)}
+ .pc{flex-direction:row;align-items:stretch}
+ .pc img{width:118px;aspect-ratio:auto;flex:none}
+ .pc .k{padding:10px 12px 3px}.pc b{padding:0 12px 10px;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){.carte .ly{transition:none}.carte .ly.flash{animation:none}}
+.carte{--k:1;--k2:1}
+.est i{background:linear-gradient(90deg,var(--c) 0 var(--b),color-mix(in srgb,var(--c) 32%,#fff) var(--b) 100%)}
+.chif{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:center}
+.chif div{border-top:3px solid var(--c);padding-top:8px}
+.chif b{display:block;font:900 26px/1.05 Archivo,sans-serif;color:var(--c)}
+.chif span{display:block;margin-top:4px;font:500 13.5px/1.35 Archivo,sans-serif;color:#4a453c}
+@media(max-width:900px){.carte{--k:1.45;--k2:1.2}}
+</style>
+<link rel="stylesheet" href="../../../barre-section.css">
+</head>
+<body>
+
+<nav class="sn sn-cours sn-hgg">
+  <div class="nav-left"><div class="nav-logo sn-logo"><a href="../../../index.html">ECG Prépa</a></div></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../../index.html"><span>Accueil</span></a>
+    <span class="sep">/</span>
+    <a href="../index.html"><span>HGG</span></a>
+    <span class="sep">/</span>
+    <a href="../chapitre-4-hgg.html"><span>Chapitre 4</span></a>
+    <span class="sep">/</span>
+    <span class="current">Les Kurdes</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<header class="hero">
+  <figure class="photo"><div class="ch-hero-media">
+    <img src="images/kurdes-newroz-diyarbakir.webp" alt="Une foule fête Newroz sur une grande place de Diyarbakır : des jeunes dansent en ronde en se tenant la main, un homme frappe un tambour, des guirlandes de fanions colorés traversent le ciel gris" style="object-position:50% 62%">
+    <span class="lab" style="left:4%;top:9%">Diyarbakır</span>
+  </div>
+    <figcaption class="doc1"><div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 1</span><span>Newroz à Diyarbakır, la grande ville kurde de Turquie</span></div><p>Diyarbakır (Amed en kurde), le 21&nbsp;mars, jour de Newroz, le Nouvel An kurde&nbsp;: des jeunes dansent le halay, une danse en ronde, au son du tambour. Longtemps interdite ou surveillée, la fête est devenue une manifestation de l'identité kurde.</p><div class="src">Photo&nbsp;: Mohammed Serdar (Kushared), CC BY-SA 4.0, via Wikimedia Commons.</div></figcaption>
+  </figure>
+</header>
+
+<section class="in titre">
+  <div>
+    <div class="kick"><span class="n">01</span><span><span class="k1">Étude de cas</span><span class="k2">Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</span></span></div>
+    <h1>Les Kurdes, un peuple sans État au cœur des conflits du Moyen-Orient</h1>
+    <div class="pb-l">Problématique</div>
+    <p class="pb">Partagés entre quatre États, les Kurdes peuvent-ils obtenir plus que des autonomies fragiles, gagnées dans la guerre et reprises au gré des puissances&nbsp;?</p>
+  </div>
+  <dl class="id">
+    <div><dt>Population</dt><dd><b>≈&nbsp;35&nbsp;millions</b> (de 30 à 45 selon les estimations)</dd></div>
+    <div><dt>Répartition</dt><dd><b>Turquie</b> (près de la moitié), Iran, Irak, Syrie</dd></div>
+    <div><dt>Langue</dt><dd>le kurde, langue <b>indo-européenne</b> proche du persan</dd></div>
+    <div><dt>Autonomie</dt><dd>une seule reconnue, le <b>Kurdistan irakien</b> (2005)</dd></div>
+    <div><dt>En 2026</dt><dd>le Rojava <b style="color:var(--rouge)">intégré à la Syrie</b>, le PKK en désarmement</dd></div>
+  </dl>
+</section>
+
+<section class="in partie" id="p1">
+  <div class="p-tete" style="color:#c9601c"><i style="background:#c9601c">1</i><h2>Un peuple partagé entre quatre États</h2><button class="voir" type="button" data-g="1">Voir sur la carte ↓</button></div>
+  <div class="cols large">
+    <div class="txt">
+      <p>Les Kurdes sont environ <strong>35&nbsp;millions</strong>, sans doute le plus grand peuple sans État du monde. Ils parlent une <strong>langue indo-européenne</strong>, proche du persan, et sont surtout musulmans sunnites, avec des minorités alévie et yézidie. Leur aire de peuplement couvre, d'un seul tenant, les montagnes du Taurus et du Zagros. En 1920, le <strong>traité de Sèvres</strong> leur promet un Kurdistan&nbsp;; en 1923, le <strong>traité de Lausanne</strong>, signé avec la Turquie de Mustafa Kemal, l'abandonne. Le pays kurde est partagé entre la Turquie, l'Iran et les mandats britannique (Irak) et français (Syrie) (doc.&nbsp;2).</p>
+      <p>Chacun de ces États se construit contre eux. La Turquie nie leur existence, parle de «&nbsp;Turcs des montagnes&nbsp;» et interdit de publier en kurde de 1983 à 1991. En Iran, la <strong>république de Mahabad</strong>, proclamée en 1946, est écrasée au bout d'un an. En Syrie, un recensement prive environ 120&nbsp;000 Kurdes de leur nationalité en 1962. En Irak, Saddam Hussein lance la campagne <strong>Anfal</strong>&nbsp;: le 16&nbsp;mars 1988, son armée gaze <strong>Halabja</strong>, environ 5&nbsp;000&nbsp;morts. En 2022, la mort de <strong>Mahsa Amini</strong>, jeune Kurde de Saqqez arrêtée par la police des mœurs, lance en Iran le mouvement «&nbsp;Femme, Vie, Liberté&nbsp;».</p>
+    </div>
+    <figure class="boite pleine">
+      <div class="dl"><span class="tag" style="background:#c9601c">Doc. 2</span><span>Combien de Kurdes dans chaque État&nbsp;?</span></div>
+      <div class="barres est">
+        <div class="barre"><span>Turquie</span><div><i style="--c:#c9601c;--b:75%;width:100%"></i><b style="color:#c9601c">15 à 20</b></div></div>
+        <div class="barre"><span>Iran</span><div><i style="--c:#c9601c;--b:67%;width:60%"></i><b style="color:#c9601c">8 à 12</b></div></div>
+        <div class="barre"><span>Irak</span><div><i style="--c:#2f5d2a;--b:62%;width:40%"></i><b style="color:#2f5d2a">5 à 8</b></div></div>
+        <div class="barre"><span>Syrie</span><div><i style="--c:#c9601c;--b:67%;width:15%"></i><b style="color:#c9601c">2 à 3</b></div></div>
+      </div>
+      <p class="lg">Nombre de Kurdes, en millions. Aucun de ces États ne recense ses Kurdes&nbsp;: la partie claire de chaque barre montre l'écart entre les estimations basses et hautes. Seuls ceux d'Irak (en vert) ont une région autonome. Sources&nbsp;: Institut kurde de Paris (2017), World Population Review.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="in partie" id="p2">
+  <div class="p-tete" style="color:#2f5d2a"><i style="background:#2f5d2a">2</i><h2>Des autonomies gagnées dans la guerre</h2><button class="voir" type="button" data-g="2">Voir sur la carte ↓</button></div>
+  <div class="cols large">
+    <div class="txt">
+      <p>Les Kurdes d'Irak obtiennent les premiers une autonomie, à la faveur des guerres. Après la guerre du Golfe, une <strong>zone d'exclusion aérienne</strong> imposée par les Occidentaux les protège de Bagdad (1991)&nbsp;; la <strong>Constitution de 2005</strong> reconnaît la région du Kurdistan, avec son Parlement, son gouvernement à Erbil et ses combattants, les peshmergas. Le 25&nbsp;septembre 2017, un <strong>référendum d'indépendance</strong> obtient 92,7&nbsp;% de oui&nbsp;; trois semaines plus tard, l'armée irakienne reprend <strong>Kirkouk</strong> et son pétrole. La région dépend de Bagdad pour ses salaires et de la Turquie pour exporter son pétrole.</p>
+      <p>En Syrie, l'armée d'Assad se retire du nord-est en 2012 et laisse les Kurdes s'administrer seuls&nbsp;: c'est le <strong>Rojava</strong>. La résistance de <strong>Kobané</strong>, assiégée par Daech de septembre 2014 à janvier 2015 (doc.&nbsp;3), en fait les alliés des États-Unis&nbsp;: leurs Forces démocratiques syriennes (FDS) prennent Raqqa en 2017. Après la chute d'Assad, le nouveau pouvoir veut tout reprendre&nbsp;: en janvier 2026, son armée s'empare de Raqqa et de Deir ez-Zor, et en août l'administration kurde est <strong>intégrée à l'État syrien</strong>.</p>
+    </div>
+    <figure class="fig">
+      <div class="dl"><span class="tag" style="background:#2f5d2a">Doc. 3</span><span>Kobané sous les bombes</span></div>
+      <img src="images/kurdes-kobane-2014.webp" alt="Une ville de maisons basses sur une plaine ; au centre, une épaisse colonne de fumée grise s'élève après une explosion" loading="lazy" style="object-position:50% 45%">
+      <figcaption class="lg">Kobané, le 20&nbsp;octobre 2014, vue depuis la frontière turque&nbsp;: une explosion soulève une colonne de fumée au-dessus de la ville, assiégée par Daech depuis un mois. Les combattants kurdes, appuyés par les frappes américaines, la reprennent le 26&nbsp;janvier 2015.<span class="cr">Image&nbsp;: Voice of America (VOA), domaine public, via Wikimedia Commons.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="in partie" id="p3">
+  <div class="p-tete" style="color:#4b3f99"><i style="background:#4b3f99">3</i><h2>Un enjeu pour les puissances</h2><button class="voir" type="button" data-g="3">Voir sur la carte ↓</button></div>
+  <div class="cols">
+    <div class="enj">
+      <div><h3 style="color:#4b3f99">La Turquie face au PKK</h3><p>Fondé en 1978 par Abdullah <b>Öcalan</b>, le <b>PKK</b> prend les armes contre l'État turc en 1984 (doc.&nbsp;4)&nbsp;; dans les années 1990, l'armée vide quelque 3&nbsp;000 villages kurdes du sud-est. Ankara le traque jusque dans ses bases des <b>monts Qandil</b>, en Irak, et frappe les Kurdes de Syrie, qu'il tient pour sa branche syrienne&nbsp;: l'opération «&nbsp;Rameau d'olivier&nbsp;» prend Afrine en 2018, «&nbsp;Source de paix&nbsp;» coupe le Rojava en deux en 2019.</p></div>
+      <div><h3 style="color:#4b3f99">Une paix encore fragile</h3><p>À l'appel d'Öcalan, le PKK annonce sa <b>dissolution</b> le 12&nbsp;mai 2025&nbsp;; le 11&nbsp;juillet, trente combattants brûlent leurs armes près de Souleimaniye, puis le mouvement retire ses forces de Turquie. Le 10&nbsp;août 2026, le Parlement turc vote une <b>loi</b> qui encadre le désarmement et le retour des combattants, mais Öcalan reste en prison.</p></div>
+      <div><h3 style="color:#4b3f99">Des alliés qui s'en vont</h3><p>Les États-Unis ont armé les Kurdes contre Daech, sans jamais soutenir un État kurde (doc.&nbsp;5)&nbsp;; en 2026, ils rendent leurs bases de Syrie (avril), puis quittent Erbil (30&nbsp;septembre). Pendant la guerre de 2026, l'<b>Iran</b> bombarde les partis kurdes iraniens réfugiés en Irak. Rivaux sur tout le reste, les quatre États s'accordent sur un point&nbsp;: <b>pas de Kurdistan indépendant</b>.</p></div>
+    </div>
+    <div class="droite">
+      <figure class="boite pleine">
+        <div class="dl"><span class="tag" style="background:#4b3f99">Doc. 4</span><span>La guerre entre la Turquie et le PKK</span></div>
+        <div class="chif">
+          <div style="--c:#4b3f99"><b>1984</b><span>le PKK prend les armes contre l'État turc</span></div>
+          <div style="--c:var(--rouge)"><b>+&nbsp;de 40&nbsp;000</b><span>morts depuis 1984</span></div>
+          <div style="--c:#4b3f99"><b>1999</b><span>Öcalan capturé, emprisonné sur l'île d'İmralı</span></div>
+          <div style="--c:#2f5d2a"><b>2025</b><span>le PKK annonce sa dissolution (12&nbsp;mai)</span></div>
+        </div>
+        <p class="lg" style="margin-top:12px">Un premier processus de paix, ouvert en 2013, s'est effondré à l'été 2015&nbsp;: les combats ont repris, surtout dans les villes kurdes du sud-est de la Turquie.</p>
+      </figure>
+      <figure class="fig">
+        <div class="dl"><span class="tag" style="background:#4b3f99">Doc. 5</span><span>Les alliés américains des Kurdes de Syrie</span></div>
+        <img src="images/kurdes-patrouille-fds.webp" alt="Dans une plaine agricole, de dos, un combattant kurde en treillis et trois soldats américains casqués marchent vers des maisons en terre ; des moutons paissent au fond" loading="lazy" style="object-position:50% 40%">
+        <figcaption class="lg">Nord-est de la Syrie, 31&nbsp;octobre 2024&nbsp;: des soldats américains patrouillent avec un combattant des Forces démocratiques syriennes (à gauche). En avril 2026, les États-Unis ont quitté leurs dernières bases en Syrie.<span class="cr">Photo&nbsp;: Staff Sgt. Emma Scearce, armée américaine, domaine public, via DVIDS et Wikimedia Commons.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="carte">
+  <div class="in">
+    <div class="at-tete">
+      <div><h2>Le schéma cartographique</h2><p>Clique sur chaque élément de la légende pour le placer sur le schéma.</p></div>
+    </div>
+    <div class="at">
+      <figure class="cadre">
+        <div class="dl"><span class="tag" style="background:var(--nuit)">Doc. 6</span><span>Les Kurdes, un peuple sans État disputé par les puissances</span></div>
+        <svg class="carte" id="svg" viewBox="0 0 1000 808" role="img" aria-label="Schéma cartographique du Kurdistan, à compléter"></svg>
+        <div class="src">Situation en décembre 2026&nbsp;: le schéma peut évoluer avec l'actualité (désarmement du PKK, intégration des Kurdes de Syrie, guerres). Aire de peuplement et contour de Sèvres simplifiés.</div>
+      </figure>
+      <div class="leg" id="leg"></div>
+      <div class="info" id="info"></div>
+      <div class="ctrl"><span class="compte" id="compte">0 sur 13</span><button class="btn" id="tout" type="button">Tout afficher</button><button class="btn" id="zero" type="button">Recommencer</button></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="in frise-b">
+  <div class="dl" style="display:flex;gap:9px;align-items:baseline"><span class="tag" style="background:var(--rouge)">Doc. 7</span><span>Les Kurdes en six dates</span></div>
+  <div class="frise-w"><ol class="frise">
+    <li class="cur"><b>20 août 2026</b>L'administration kurde de Syrie est intégrée à l'État syrien.</li>
+    <li><b>12 mai 2025</b>Le PKK annonce sa dissolution.</li>
+    <li><b>25 sept. 2017</b>Référendum d'indépendance au Kurdistan irakien&nbsp;: 92,7&nbsp;% de oui.</li>
+    <li><b>26 janv. 2015</b>Les Kurdes reprennent Kobané à Daech.</li>
+    <li><b>16 mars 1988</b>L'armée irakienne gaze Halabja.</li>
+    <li><b>10 août 1920</b>Le traité de Sèvres promet un Kurdistan.</li>
+  </ol></div>
+</section>
+
+<section class="copie">
+ <div class="in">
+  <div class="cp-tete"><h2>Dans une copie</h2></div>
+  <div class="cp-g">
+   <div><h3 class="cp-l">Accroche</h3><p>Le 25&nbsp;septembre 2017, 92,7&nbsp;% des électeurs du Kurdistan irakien votent pour l'indépendance&nbsp;; trois semaines plus tard, l'armée irakienne reprend Kirkouk, et aucun État ne reconnaît le vote. Pourquoi 35&nbsp;millions de Kurdes n'ont-ils toujours pas d'État&nbsp;?</p></div>
+   <div><h3 class="cp-l">Idée-force</h3><p class="idee">Les frontières de 1923 ont fait des Kurdes une minorité dans quatre États qui s'accordent sur un seul point&nbsp;: refuser un Kurdistan. Leurs autonomies naissent des guerres et disparaissent quand les puissances changent de camp.</p></div>
+   <div><h3 class="cp-l">Sujets où la placer</h3><ol class="sujets"><li>Les frontières au Moyen-Orient, un héritage contesté</li><li>Peuples et États au Moyen-Orient</li><li>Les puissances extérieures au Moyen-Orient, arbitres ou fauteurs de troubles&nbsp;?</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="in">
+  <div class="plus">
+    <h2>Pour aller plus loin</h2>
+    <div class="plus-g">
+      <a class="pc" href="../chapitre-4-hgg.html"><img src="../images/lalish-temple-yezidi.webp" alt="" loading="lazy"><span class="pt"><span class="k">Réviser le cours</span><b>Chapitre 4 · Géopolitique du Proche et du Moyen-Orient</b></span></a>
+      <a class="pc" href="mediterranee-orientale.html"><img src="images/medo-yavuz-istanbul.webp" alt="" loading="lazy"><span class="pt"><span class="k">Étude de cas 02</span><b>La Méditerranée orientale, un eldorado gazier qui rapproche et divise</b></span></a>
+      <a class="pc" href="../../../actualites/en/articles/us-iraq-withdrawal-complete-2026.html"><img src="../../../actualites/en/images/us-iraq-withdrawal-complete-2026.webp" alt="" loading="lazy"><span class="pt"><span class="k">États-Unis · Sept. 2026</span><b>Irak&nbsp;: les derniers soldats américains ont quitté Erbil, 23 ans après l'invasion de 2003</b></span></a>
+      <a class="pc" href="../../../actualites/monde/articles/iran-ormuz.html"><img src="../../../actualites/monde/images/iran-ormuz.webp" alt="" loading="lazy"><span class="pt"><span class="k">Iran · Avr. 2026</span><b>Iran&nbsp;: la guerre de 2026, le détroit d'Ormuz et le cessez-le-feu fragile</b></span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const typo=s=>s.replace(/ ([:;!?%])/g,' $1').replace(/« /g,'« ').replace(/ »/g,' »');
+const svg=document.getElementById('svg');
+const C={bleu:'#1f5fa8',nuit:'#14315c',orange:'#c25e12',violet:'#4b3fa0',rouge:'#c62839',vert:'#2e7046',brun:'#6b4a2b'};
+const star=(x,y,r)=>`M${x},${y-r} L${x+r*.32},${y-r*.32} L${x+r},${y} L${x+r*.32},${y+r*.32} L${x},${y+r} L${x-r*.32},${y+r*.32} L${x-r},${y} L${x-r*.32},${y-r*.32}Z`;
+const tri=(x,y,s)=>`M${x},${y-s*.62} L${x+s*.6},${y+s*.42} L${x-s*.6},${y+s*.42}Z`;
+// étiquette dans un cartouche blanc : la largeur est mesurée après rendu
+const lab=(x,y,t,cl,col,anchor)=>`<g class="lb" data-a="${anchor||'start'}"><rect fill="#fff" rx="3"/><text class="eti ${cl||''}" x="${x}" y="${y}" text-anchor="${anchor||'start'}" dominant-baseline="central" ${col?`fill="${col}"`:''}>${t}</text></g>`;
+const lab2=(x,y,t1,t2,col)=>`<g class="lb" data-a="middle"><rect fill="#fff" rx="3"/><text class="eti b" x="${x}" y="${y}" text-anchor="middle" fill="${col}"><tspan x="${x}" dy="-.15em">${t1}</tspan><tspan x="${x}" dy="1.2em">${t2}</tspan></text></g>`;
+
+// fond : mer, terres, pays voisins hors sujet ; aplats des couches 0 à 4
+const OR='#c9601c',VERT='#2f5d2a',VIO='#4b3f99',RG='#c1272d',BRUN='#6b4f2a',SOMBRE='#7a1c1c';
+const lb=(x,y,t,o={})=>`<g class="lb" data-a="${o.a||'middle'}"><rect fill="#fff" fill-opacity=".94" rx="3"${o.st?` stroke="${o.st}" stroke-width="1.6"`:''}/><text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" dominant-baseline="central" style="font-size:calc(var(${o.k2?'--k2':'--k'}) * ${o.s||13}px);font-weight:${o.w||700};${o.i?'font-style:italic;':''}" fill="${o.c||'#2a2722'}">${t}</text></g>`;
+const P={
+ mer:'M0 676 L4 653 L26 606 L35 589 L27 566 L33 539 L21 507 L30 472 L35 454 L50 408 L52 381 L21 392 L0 406 Z',
+ caucase:'M593 0 L600 46 L604 83 L630 90 L690 125 L748 190 L815 194 L881 153 L933 130 L926 194 L948 222 L990 238 L1000 239 L1000 0 Z',
+ liban:'M35 589 L69 590 L81 630 L37 694 L24 715 L7 731 L0 735 L0 676 L4 653 L26 606 Z',
+ sud:'M244 706 L278 808 L0 808 L0 735 L7 731 L24 715 L33 768 L99 805 Z',
+ kurdes:'M93 421 L107 403 L178 396 L222 396 L304 400 L348 412 L393 431 L437 417 L452 449 L511 412 L570 406 L600 444 L622 500 L652 537 L681 574 L726 630 L748 667 L793 713 L837 731 L881 694 L918 620 L926 546 L904 472 L852 426 L807 375 L741 333 L704 259 L696 204 L674 148 L652 111 L600 74 L518 83 L430 97 L348 120 L274 134 L207 167 L156 222 L111 278 L81 333 L74 389 Z',
+ sevres:'M185 385 L222 278 L281 222 L378 218 L467 245 L548 278 L607 301 L648 315 L674 301 L688 356 L644 341 L593 348 L541 340 L508 360 L422 364 L341 384 L259 398 Z',
+ krg:'M508 360 L541 340 L593 348 L644 341 L688 356 L707 393 L730 435 L759 477 L789 532 L756 556 L726 542 L696 509 L674 477 L644 454 L607 440 L574 412 L548 393 L518 384 Z',
+ dispute:'M518 384 L548 393 L574 412 L607 440 L644 454 L674 477 L696 509 L726 542 L756 556 L789 532 L767 569 L741 611 L718 625 L674 583 L644 537 L615 500 L578 468 L541 444 L481 454 L452 449 L452 421 L496 398 Z',
+ rojava:'M185 385 L259 398 L341 384 L422 364 L508 360 L429 430 L407 537 L363 556 L311 509 L259 481 L207 472 L193 417 Z',
+ van:'M504 222 L548 190 L600 208 L581 241 L526 245 Z',
+ urmia:'M718 259 L756 255 L778 315 L756 361 L726 333 Z'
+};
+const terre=`<rect width="1000" height="808" fill="#eee6d6"/>`;
+const mer=`<g fill="#e4ded2"><path d="${P.caucase}"/><path d="${P.liban}"/><path d="${P.sud}"/></g><path d="${P.mer}" fill="#d6e7f0"/>`;
+const traits=`<path d="M0 676 L4 653 L26 606 L35 589 L27 566 L33 539 L21 507 L30 472 L35 454 L50 408 L52 381 L21 392 L0 406" fill="none" stroke="#5f564a" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#d6e7f0" stroke="#5f564a" stroke-width="1.8"><path d="${P.van}"/><path d="${P.urmia}"/></g>
+<path d="M31 470 L65 444 L87 440 L81 387 L119 403 L185 385 L259 398 L341 384 L422 364 L508 360 L541 340 L593 348 L644 341 L688 356 L674 301 L648 250 L663 222 L637 176 L659 144 L690 125 L630 90 L604 83 L600 46 L593 0 M690 125 L748 190 L815 194 L881 153 L933 130 L926 194 L948 222 L990 238 L1000 239 M508 360 L429 430 L407 606 L244 706 L278 808 M244 706 L99 805 L33 768 L24 715 M35 589 L69 590 L81 630 L37 694 L24 715 L7 731 M688 356 L707 393 L730 435 L759 477 L789 532 L767 569 L741 611 L759 667 L789 731 L822 755 L881 796 L893 808" fill="none" stroke="#5f564a" stroke-width="1.5" stroke-dasharray="6 4" stroke-linejoin="round"/>`;
+const NC='#4a453c';
+const pays=(x,y,t,s,ls)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:calc(var(--k) * ${s}px);font-weight:800;letter-spacing:${ls}em" fill="${NC}">${t}</text>`;
+const lac=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" style="font-size:calc(var(--k2) * 11px);font-weight:600;font-style:italic" fill="#1f5a85">${t}</text>`;
+const ville=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" style="font-size:calc(var(--k2) * 11px);font-weight:600;font-style:italic" fill="${NC}">${t}</text>`;
+const noms=`${pays(170,62,'TURQUIE',20,.22)}${pays(905,300,'IRAN',20,.24)}${pays(520,690,'IRAK',20,.24)}${pays(165,640,'SYRIE',18,.22)}${pays(795,70,'ARMÉNIE',11,.08)}${pays(150,785,'JORDANIE',11,.06)}<text x="44" y="660" text-anchor="middle" transform="rotate(-62 44 660)" style="font-size:calc(var(--k) * 9px);font-weight:800;letter-spacing:.08em" fill="${NC}">LIBAN</text>
+${lac(552,262,'Lac de Van')}${lac(788,240,"Lac d'Ourmia",'start')}${ville(350,286,'Diyarbakır')}${ville(858,616,'Kermanshah')}
+<text x="14" y="520" text-anchor="middle" transform="rotate(-90 14 520)" style="font-size:calc(var(--k2) * 12px);font-weight:600;font-style:italic" fill="#1f5a85">Méditerranée</text>`;
+const STAR4='M0,-9 L3,-3 L9,0 L3,3 L0,9 L-3,3 L-9,0 L-3,-3 Z';
+const etoile=(x,y,c)=>`<path d="${STAR4}" transform="translate(${x} ${y}) scale(1.2)" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+const croix=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="${SOMBRE}" stroke="#fff" stroke-width="2"/><path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
+const base=(x,y)=>`<path d="M${x},${y-11}L${x+12},${y+9}H${x-12}Z" fill="#fff" stroke="${VIO}" stroke-width="3" stroke-linejoin="round"/>`;
+const boum=(x,y)=>`<path d="M0,-11 L3,-4 L10,-6 L5,0 L11,5 L3,4 L1,11 L-3,4 L-10,7 L-5,0 L-11,-5 L-3,-4 Z" transform="translate(${x} ${y})" fill="#f0a020" stroke="${RG}" stroke-width="2" stroke-linejoin="round"/>`;
+const mont=(x,y)=>`<path d="M${x-14},${y+9}L${x-4},${y-9}L${x+2},${y-1}L${x+6},${y-6}L${x+15},${y+9}Z" fill="${RG}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`;
+
+const L=[
+ {id:'aire',k:"L'aire de peuplement kurde",g:1,c:OR,t:"Aire de peuplement kurde : environ 35 millions de Kurdes, sans État",z:0,
+  e:"Des monts Taurus aux monts Zagros, les Kurdes vivent sur un espace d'un seul tenant, coupé par quatre frontières : la Turquie en compte environ la moitié, puis l'Iran, l'Irak et la Syrie (doc. 2).",
+  s:`<rect x="2" y="2" width="40" height="20" fill="#f2b27a" fill-opacity=".75" stroke="${OR}"/>`,
+  d:`<path d="${P.kurdes}" fill="#f2b27a" fill-opacity=".75"/>`},
+ {id:'sevres',k:"Le Kurdistan de Sèvres",g:1,c:OR,t:"Kurdistan promis à Sèvres (1920), abandonné à Lausanne (1923)",z:2,
+  e:"Le traité de Sèvres (10 août 1920) prévoit un Kurdistan autonome, qui pourrait devenir indépendant, dans le sud-est de l'Anatolie. Mustafa Kemal le refuse : le traité de Lausanne (1923) ne le mentionne plus.",
+  s:`<rect x="4" y="4" width="36" height="16" fill="none" stroke="${OR}" stroke-width="3.4" stroke-dasharray="7 4"/>`,
+  d:`<path d="${P.sevres}" fill="none" stroke="${OR}" stroke-width="4" stroke-dasharray="11 6" stroke-linejoin="round"/>${lb(410,252,'Sèvres, 1920',{c:'#9a4512',s:12})}`},
+ {id:'repression',k:"Des répressions d'État",g:1,c:SOMBRE,t:"Répressions d'État : Halabja gazée (1988), Saqqez, ville de Mahsa Amini (2022)",z:4,
+  e:"Le 16 mars 1988, l'armée de Saddam Hussein gaze Halabja : environ 5 000 morts. En 2022, la mort de Mahsa Amini, jeune Kurde de Saqqez, lance le mouvement « Femme, Vie, Liberté », traduction d'un slogan kurde.",
+  s:`<circle cx="22" cy="12" r="9" fill="${SOMBRE}"/><path d="M18 8L26 16M26 8L18 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
+  d:`${croix(777,539)}${croix(798,440)}${lb(822,551,'Halabja, 1988',{c:SOMBRE,s:12,a:'start'})}${lb(813,446,'Saqqez, 2022',{c:SOMBRE,s:12,a:'start'})}`},
+
+ {id:'krg',k:"La région autonome du Kurdistan irakien",g:2,c:VERT,t:"Région autonome du Kurdistan irakien, reconnue en 2005 (capitale Erbil)",z:1,
+  e:"Après la guerre du Golfe, une zone d'exclusion aérienne protège les Kurdes d'Irak (1991). La Constitution de 2005 reconnaît leur région : un Parlement, un gouvernement à Erbil, des peshmergas.",
+  s:`<rect x="2" y="2" width="40" height="20" fill="#9fcd8c" stroke="${VERT}"/>`,
+  d:`<path d="${P.krg}" fill="#9fcd8c"/><rect x="623" y="438" width="14" height="14" fill="${VERT}" stroke="#fff" stroke-width="2"/>${lb(642,445,'Erbil',{c:VERT,s:13,a:'start'})}`},
+ {id:'dispute',k:"Kirkouk et les territoires disputés",g:2,c:VERT,t:"Kirkouk et territoires disputés : 92,7 % de oui en 2017, repris par Bagdad",z:0,
+  e:"Le 25 septembre 2017, le Kurdistan irakien vote à 92,7 % pour l'indépendance, Kirkouk compris. Le 16 octobre, l'armée irakienne reprend la ville et son pétrole : aucun État n'a reconnu le vote.",
+  s:`<rect x="2" y="2" width="40" height="20" fill="url(#ku-dis)" stroke="${VERT}"/>`,
+  d:`<path d="${P.dispute}" fill="url(#ku-dis)"/><circle cx="658" cy="512" r="6" fill="#fff" stroke="${VERT}" stroke-width="3"/>${lb(658,532,'Kirkouk',{c:VERT,s:13})}`},
+ {id:'rojava',k:"Le Rojava",g:2,c:VERT,t:"Rojava, administration kurde en Syrie (2012), intégrée à l'État en 2026",z:1,
+  e:"En 2012, le régime d'Assad se retire du nord-est : les Kurdes s'y administrent seuls, puis étendent leur zone en chassant Daech. En janvier 2026, l'armée syrienne reprend Raqqa et Deir ez-Zor ; en août, l'administration kurde est intégrée à l'État.",
+  s:`<rect x="3" y="3" width="38" height="18" fill="#cfe6c3" fill-opacity=".8" stroke="${VERT}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`,
+  d:`<path d="${P.rojava}" fill="#cfe6c3" fill-opacity=".8" stroke="${VERT}" stroke-width="3.5" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>${lb(330,470,'Rojava',{c:VERT,s:13})}`},
+ {id:'kobane',k:"Kobané",g:2,c:VERT,t:"Kobané, victoire kurde contre Daech (janvier 2015)",z:4,
+  e:"Assiégée par Daech de septembre 2014 à janvier 2015, Kobané tient grâce aux combattants kurdes et aux frappes américaines : la ville en ruines devient le symbole de la lutte kurde (doc. 3).",
+  s:`<path d="${STAR4}" transform="translate(22 12) scale(1.15)" fill="${VERT}"/>`,
+  d:`${etoile(212,381,VERT)}${lb(212,358,'Kobané',{c:VERT,s:13})}`},
+ {id:'oleoduc',k:"L'oléoduc Kirkouk-Ceyhan",g:2,c:BRUN,t:"Oléoduc Kirkouk-Ceyhan : le pétrole kurde d'Irak sort par la Turquie",z:3,
+  e:"Sans accès à la mer, le Kurdistan irakien exporte son pétrole par l'oléoduc qui rejoint le port turc de Ceyhan : arrêté en mars 2023, il ne rouvre qu'en septembre 2025. Ankara tient ainsi l'économie kurde.",
+  s:`<path d="M5,12H31" stroke="${BRUN}" stroke-width="5"/><circle cx="7" cy="12" r="5" fill="${BRUN}"/><path d="M30,5L40,12L30,19Z" fill="${BRUN}"/>`,
+  d:`<path d="M658 512 L612 478 L578 432 L536 380 L508 352 L430 322 L320 330 L200 330 L110 348 L40 368" fill="none" stroke="${BRUN}" stroke-width="5" stroke-linejoin="round" marker-end="url(#ku-ol)"/><circle cx="658" cy="512" r="8" fill="${BRUN}"/>${lb(26,346,'Ceyhan',{c:BRUN,s:12,a:'start'})}`},
+
+ {id:'offensives',k:"Les offensives turques en Syrie",g:3,c:RG,t:"Offensives turques en Syrie : Afrine (2018), Tell Abyad et Ras al-Aïn (2019)",z:4,
+  e:"Ankara voit dans les combattants kurdes de Syrie une branche du PKK. En 2018, l'opération « Rameau d'olivier » prend Afrine ; en 2019, « Source de paix » coupe le Rojava entre Tell Abyad et Ras al-Aïn.",
+  s:`<path d="M6,12H30" stroke="${RG}" stroke-width="6"/><path d="M28,4L40,12L28,20Z" fill="${RG}"/>`,
+  d:`<g stroke="${RG}" stroke-width="7" stroke-linecap="round" marker-end="url(#ku-of)"><path d="M120 362 L106 402"/><path d="M262 352 L272 398"/><path d="M318 344 L318 392"/></g>${lb(74,436,'Afrine, 2018',{c:RG,s:12,a:'start'})}${lb(298,428,'2019',{c:RG,s:12})}`},
+ {id:'pkk',k:"Le PKK et les monts Qandil",g:3,c:RG,t:"Monts Qandil, base du PKK : dissolution annoncée en mai 2025",z:4,
+  e:"Le PKK mène depuis 1984 une guerre contre l'État turc (plus de 40 000 morts), depuis ses bases des monts Qandil. À l'appel d'Öcalan, emprisonné depuis 1999, il annonce sa dissolution le 12 mai 2025.",
+  s:`<path d="M8,21L18,3L24,11L28,6L37,21Z" fill="${RG}"/>`,
+  d:`${mont(712,408)}${lb(712,386,'Qandil',{c:RG,s:12})}`},
+ {id:'zone',k:"Les opérations turques en Irak",g:3,c:RG,t:"Zone d'opérations et bases turques contre le PKK en Irak",z:2,
+  e:"Depuis les années 1990, l'armée turque frappe le PKK au Kurdistan irakien ; elle y tient aujourd'hui des dizaines de postes le long de la frontière, avec l'accord tacite du gouvernement d'Erbil.",
+  s:`<rect x="3" y="3" width="38" height="18" fill="url(#ku-tr)" stroke="${RG}" stroke-width="2"/>`,
+  d:`<path d="M508 360 L541 340 L593 348 L644 341 L688 356 L697 374 L640 372 L590 378 L540 372 L516 380 Z" fill="url(#ku-tr)" stroke="${RG}" stroke-width="2"/>`},
+ {id:'iran',k:"Les frappes iraniennes",g:3,c:RG,t:"Frappes iraniennes contre les Kurdes d'Iran réfugiés en Irak (2026)",z:4,
+  e:"Pendant la guerre de 2026, Téhéran tire des centaines de drones et de missiles sur les partis kurdes iraniens installés en Irak, qu'il accuse de préparer une offensive avec l'aide américaine.",
+  s:`<path d="M0,-11 L3,-4 L10,-6 L5,0 L11,5 L3,4 L1,11 L-3,4 L-10,7 L-5,0 L-11,-5 L-3,-4 Z" transform="translate(22 12)" fill="#f0a020" stroke="${RG}" stroke-width="2"/>`,
+  d:`${boum(682,470)}${boum(752,500)}`},
+ {id:'usa',k:"Le départ des Américains",g:3,c:VIO,t:"Bases américaines quittées en 2026 : Syrie (avril), Erbil (septembre)",z:4,
+  e:"Alliés des Kurdes contre Daech depuis 2014, les États-Unis rendent leurs dernières bases de Syrie à l'armée syrienne en avril 2026, puis quittent Erbil, leur dernière base d'Irak, le 30 septembre 2026.",
+  s:`<path d="M22,2L34,22H10Z" fill="#fff" stroke="${VIO}" stroke-width="3" stroke-linejoin="round"/>`,
+  d:`${base(392,404)}${base(632,472)}`}
+];
+const G={1:["1. Un peuple partagé entre quatre États",OR],2:["2. Des autonomies gagnées dans la guerre",VERT],3:["3. Un enjeu pour les puissances",VIO]};
+
+const defs=`<defs>
+<pattern id="ku-dis" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f2c9a0"/><line x1="0" y1="0" x2="0" y2="9" stroke="${VERT}" stroke-width="3"/></pattern>
+<pattern id="ku-tr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="${RG}" stroke-width="2.4" stroke-opacity=".75"/></pattern>
+<marker id="ku-ol" viewBox="0 0 4 4" markerWidth="3.6" markerHeight="3.6" refX="2" refY="2" orient="auto" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${BRUN}"/></marker>
+<marker id="ku-of" viewBox="0 0 4 4" markerWidth="2.6" markerHeight="2.6" refX="2" refY="2" orient="auto" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="${RG}"/></marker>
+</defs>`;
+const couche=z=>L.filter(l=>l.z===z).map(l=>`<g class="ly" id="ly-${l.id}">${l.d}</g>`).join('');
+const echelle=`<g fill="#4a453c" font-family="Archivo,sans-serif" font-size="16" font-weight="700"><text x="960" y="726" text-anchor="middle">N</text><path d="M960,732 l-6,20 6,-5 6,5z"/><rect x="800" y="768" width="166" height="6" fill="none" stroke="#4a453c" stroke-width="1.5"/><rect x="800" y="768" width="83" height="6"/><text x="800" y="796" text-anchor="middle">0</text><text x="966" y="796" text-anchor="middle">200 km</text></g>`;
+svg.innerHTML=defs+terre+mer+couche(0)+couche(1)+traits+couche(2)+couche(3)+noms+couche(4)+echelle;
+
+// cartouches blancs ajustés au texte
+function cartouches(){svg.querySelectorAll('.lb').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');const b=t.getBBox();r.setAttribute('x',b.x-6);r.setAttribute('y',b.y-3);r.setAttribute('width',b.width+12);r.setAttribute('height',b.height+6)})}
+
+// légende
+const leg=document.getElementById('leg');
+leg.innerHTML=[1,2,3].map(g=>`<h3 style="color:${G[g][1]}">${G[g][0]}</h3>`+L.filter(l=>l.g===g).map(l=>`<button class="it" type="button" data-id="${l.id}" style="--c:${l.c}" aria-pressed="false"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${defs}${l.s}</svg><span>${typo(l.t)}</span><span class="ok">✓</span></button>`).join('')).join('');
+
+const on=new Set();
+const info=document.getElementById('info'),compte=document.getElementById('compte');
+function maj(){
+ L.forEach(l=>{document.getElementById('ly-'+l.id).classList.toggle('on',on.has(l.id));const b=leg.querySelector(`[data-id="${l.id}"]`);b.classList.toggle('on',on.has(l.id));b.setAttribute('aria-pressed',on.has(l.id))});
+ compte.textContent=`${on.size} sur ${L.length}`;
+ if(on.size===L.length)ecrire(C.nuit,`<svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-14" fill="none" stroke="${C.nuit}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'La carte est complète','Essaie maintenant de la refaire de mémoire sur une feuille, partie par partie.')
+}
+function ecrire(c,sym,t,e){info.style.borderLeftColor=c;info.innerHTML=`<i class="sym">${sym}</i><div><b style="color:${c}">${t}</b><span>${typo(e)}</span></div>`}
+const symb=l=>`<svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">${l.s}</svg>`;
+const debut=()=>ecrire(OR,symb(L[0]),'Par où commencer ?',"Par l'aire de peuplement kurde : un seul espace, coupé par quatre frontières. Tout le reste en découle.");
+function dire(l){ecrire(l.c,symb(l),l.k,l.e)}
+function flash(id){const g=document.getElementById('ly-'+id);g.classList.remove('flash');void g.getBBox();g.classList.add('flash')}
+leg.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const l=L.find(x=>x.id===b.dataset.id);
+ if(on.has(l.id)){on.delete(l.id);maj();return}
+ on.add(l.id);maj();if(on.size<L.length)dire(l)});
+leg.addEventListener('mouseover',e=>{const b=e.target.closest('.it.on');if(b)flash(b.dataset.id)});
+document.getElementById('tout').onclick=()=>{L.forEach(l=>on.add(l.id));maj()};
+document.getElementById('zero').onclick=()=>{on.clear();maj();debut()};
+document.querySelectorAll('.voir').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;L.filter(l=>l.g===g).forEach(l=>on.add(l.id));maj();
+ ecrire(G[g][1],`<b style="font:900 22px/1 Archivo,sans-serif;color:${G[g][1]}">${g}</b>`,G[g][0],'Les éléments de cette partie sont sur la carte.');
+ document.getElementById('carte').scrollIntoView({behavior:'smooth'})});
+
+L.forEach(l=>{l.t=typo(l.t);l.e=typo(l.e)});
+debut();
+maj();
+const prets=()=>requestAnimationFrame(cartouches);
+
+document.fonts?document.fonts.ready.then(prets):prets();
+const mq=matchMedia('(max-width:900px)');mq.addEventListener?.('change',prets);
+}
+</script>
+</body>
+</html>
