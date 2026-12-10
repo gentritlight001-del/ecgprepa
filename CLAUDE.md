@@ -1786,6 +1786,11 @@ propriétaire (règle « maquette d'abord », section 1).
     1707, dévolution et Holyrood, majorité du SNP en 2011, référendum de 2014, Brexit et arrêt de la Cour suprême de 2022, sondage
     Ipsos de novembre 2026 ; rien sur la souveraineté du Parlement (05), le scrutin majoritaire (08), le pays de Galles (10),
     l'Irlande du Nord (11) ni le référendum de 2016 au-delà du vote écossais (13). « À la une » (`'uk': 9`, `une_code='uk'`).
+    **Royaume-Uni, fiche 10 « Le pays de Galles » en ligne** (10 décembre 2026, Premium, module `fiches/galles.py`, images
+    `royaume-uni/images/galles-*.webp`, marche indépendantiste de Cardiff (1er octobre 2022) en héros) : annexion de 1536-1543,
+    Tryweryn et Plaid Cymru, dévolution de 1997 au Senedd, langue galloise (loi de 1993, un million de locuteurs en 2050),
+    élection du Senedd de 2026 et indépendance ; rien sur la grève des mineurs (03), le scrutin majoritaire (08) ni les
+    référendums écossais (09). « À la une » (`'uk': 10`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
