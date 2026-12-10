@@ -1824,6 +1824,11 @@ propriétaire (règle « maquette d'abord », section 1).
     image `commonwealth-chogm-antigua-2026.webp`, capture sans licence connue, est retirée) : statut de Westminster, déclaration de
     Londres (l'Inde république), boycott d'Édimbourg (1986), Barbade république, Gabon et Togo ; rien sur l'Empire, Suez ni les
     Chagos (01), ni les excuses, réparations et le discours du roi à Antigua (17). « À la une » (`'uk': 16`, `une_code='uk'`).
+    **Royaume-Uni, fiche 17 « La mémoire de l'Empire » en ligne** (10 décembre 2026, Premium, module `fiches/memoire.py`,
+    images `royaume-uni/images/memoire-*.webp`, statue de Cecil Rhodes sur la façade d'Oriel College (Christopher Hilton, 2017) en
+    héros) : indemnités de 1833 aux propriétaires d'esclaves, Mau Mau (2013), Colston et les statues, bronzes du Bénin et loi de
+    1963, excuses sans réparations (Apia 2024, Burnham et Miliband 2026) ; rien sur Amritsar, la partition, Suez, les Chagos ni le
+    sondage de janvier 2025 (01), ni la Barbade ou la fin du sommet d'Antigua (16). « À la une » (`'uk': 17`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
