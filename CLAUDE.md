@@ -1886,6 +1886,12 @@ propriétaire (règle « maquette d'abord », section 1).
     des écoles et « droits des parents », Bud Light et recul de la « DEI », musées du Smithsonian ; rien sur la polarisation
     partisane (15), les monuments confédérés (02), les droits trans (25), Harvard (32) ni la liberté d'expression (34)) ;
     « À la une » (`une={'us': 33, 'uk': 18}`, `une_code='us'`).
+    **Fiche 34 « La liberté d'expression » en ligne** (10 décembre 2026, Premium, module `fiches/liberteexpression.py`, images
+    `etats-unis/images/parole-*.webp`, « Freedom of Speech » de Norman Rockwell en héros ; arrêt Brandenburg et discours de haine,
+    Pentagon Papers et censure préalable, drapeau brûlé (Texas v. Johnson), suspension de Jimmy Kimmel et pression du pouvoir,
+    campus et affaire Khalil ; rien sur Citizens United (13), le sondage sur le premier amendement (07), Harvard (32) ni les
+    livres retirés (33), et les réseaux sociaux, fausses informations et médias restent aux fiches 39 à 41) ; « À la une »
+    (`une={'us': 34, 'uk': 19}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
