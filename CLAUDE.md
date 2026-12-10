@@ -1819,6 +1819,11 @@ propriétaire (règle « maquette d'abord », section 1).
     guerre froide, accord nucléaire de 1958 et renseignement, Blair et le 11 septembre (« caniche »), Obama et le Brexit
     (« back of the queue »), Trump (accord de mai 2025, guerre en Iran) ; citation de Churchill à Fulton ; rien sur Suez (01),
     les Malouines (03), le vote de mars 2003 et Chilcot (04) ni AUKUS (14). « À la une » (`'uk': 15`, `une_code='uk'`).
+    **Royaume-Uni, fiche 16 « Le Commonwealth » en ligne** (10 décembre 2026, Premium, module `fiches/commonwealth.py`,
+    images `royaume-uni/images/commonwealth-*.webp`, drapeaux des pays membres sur Parliament Square (FCO, 2013) en héros ; l'ancienne
+    image `commonwealth-chogm-antigua-2026.webp`, capture sans licence connue, est retirée) : statut de Westminster, déclaration de
+    Londres (l'Inde république), boycott d'Édimbourg (1986), Barbade république, Gabon et Togo ; rien sur l'Empire, Suez ni les
+    Chagos (01), ni les excuses, réparations et le discours du roi à Antigua (17). « À la une » (`'uk': 16`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
