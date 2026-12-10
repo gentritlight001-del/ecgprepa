@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : Anand dévoile « North Star », la première grande politique étrangère depuis vingt ans",
+"url": "actualites/en/articles/canada-anand-north-star-politique-etrangere-2026.html",
+"image": "actualites/en/images/canada-anand-north-star-politique-etrangere-2026.webp",
+"date": "2026-12-10T19:06:03+00:00"
+},
+{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1487,15 +1496,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/canada-sommet-ue-montreal-2026.html",
 "image": "actualites/en/images/canada-sommet-ue-montreal-2026.webp",
 "date": "2026-11-01T09:11:31+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : la Banque du Canada relève son taux à 2,5 %, première hausse depuis juillet 2023",
-"url": "actualites/en/articles/canada-banque-du-canada-hausse-taux-2-5-2026.html",
-"image": "actualites/en/images/canada-banque-du-canada-hausse-taux-2-5-2026.webp",
-"date": "2026-10-29T12:29:32+00:00"
 },
 {
 "t": "de",
