@@ -1808,6 +1808,12 @@ propriétaire (règle « maquette d'abord », section 1).
     rejeté), accord de commerce de 2021 et retour des contrôles, regret et rapprochement (sommet de 2025, European Partnership
     Bill et ses lignes rouges) ; rien sur « Get Brexit done » ni 2019 (08), le protocole et Windsor (11), les résultats par
     nation (12) ni les accords commerciaux hors UE (14). « À la une » (`'uk': 13`, `une_code='uk'`).
+    **Royaume-Uni, fiche 14 « La « Global Britain » » en ligne** (10 décembre 2026, Premium, module `fiches/globalbritain.py`,
+    images `royaume-uni/images/global-*.webp`, porte-avions HMS Queen Elizabeth à Yokosuka (4 septembre 2021) en héros) : slogan de
+    Lancaster House (2017), basculement vers l'Indo-Pacifique et AUKUS, retour en Europe avec l'Ukraine, accords hors UE (Australie,
+    Inde, CPTPP) aux gains minimes, aide ramenée à 0,3 % ; citation d'Acheson (1962) ; rien sur le lien avec Washington ni l'accord
+    commercial avec Trump (15), le Commonwealth (16), la mémoire de l'Empire (17) ni le référendum et l'accord avec l'UE (13).
+    « À la une » (`'uk': 14`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
