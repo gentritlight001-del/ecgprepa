@@ -48,7 +48,7 @@ IMAGES_EN = IMAGES = {
            11: 'royaume-uni/images/brexit-frontiere-belleek.webp', 12: 'royaume-uni/images/anglaise-kew-road-drapeaux.webp', 13: 'royaume-uni/images/brexit-foule-31-janvier-2020.webp',
            14: 'royaume-uni/images/global-yokosuka-2021.webp', 15: 'royaume-uni/images/special-windsor-2025.webp',
            16: 'royaume-uni/images/commonwealth-drapeaux-westminster.webp', 17: 'royaume-uni/images/memoire-rhodes-oriel.webp',
-           18: 'royaume-uni/images/immigration-sunak-stop-the-boats-2024.webp', 19: 'royaume-uni/images/multiculturalisme-brick-lane.webp',
+           18: 'royaume-uni/images/asile-heros.webp', 19: 'royaume-uni/images/multiculturalisme-brick-lane.webp',
            20: 'royaume-uni/images/genre-pankhurst-arrestation-1914.webp', 22: 'royaume-uni/images/education-eton.webp',
            23: 'royaume-uni/images/pauvrete-manifestation-cout-vie-2022.webp', 24: 'royaume-uni/images/welfare-attlee-1945.webp',
            25: 'royaume-uni/images/logement-grenfell.webp', 26: 'royaume-uni/images/sante-bevan-park-hospital-1948.webp',
@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'l-education-et-les-universites', 'la-justice-penale', 'les-opioides', 'l-avortement', 'les-armes-a-feu', 'le-systeme-de-sante', 'le-logement-et-les-sans-abri', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-immigration', 'l-independance-et-les-peres-fondateurs', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-guerre-froide', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-segregation-jim-crow', 'le-11-septembre', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-new-deal', 'le-reve-americain', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-pouvoirs-du-president', 'la-special-relationship', 'le-commonwealth', 'la-memoire-de-l-empire', 'la-global-britain', 'le-brexit', 'l-identite-anglaise', 'l-irlande-du-nord-et-la-frontiere', 'le-pays-de-galles', 'l-ecosse-et-l-independance', 'les-partis-et-les-elections', 'la-chambre-des-lords', 'la-monarchie', 'le-systeme-politique', 'new-labour-et-tony-blair'}
+FAITES = {'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-avortement', 'l-ecosse-et-l-independance', 'l-education-et-les-universites', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-identite-anglaise', 'l-immigration', 'l-immigration-et-l-asile', 'l-independance-et-les-peres-fondateurs', 'l-irlande-du-nord-et-la-frontiere', 'la-chambre-des-lords', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-global-britain', 'la-guerre-froide', 'la-justice-penale', 'la-memoire-de-l-empire', 'la-monarchie', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-segregation-jim-crow', 'la-special-relationship', 'le-11-septembre', 'le-brexit', 'le-commonwealth', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-logement-et-les-sans-abri', 'le-new-deal', 'le-pays-de-galles', 'le-reve-americain', 'le-systeme-de-sante', 'le-systeme-politique', 'les-armes-a-feu', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-opioides', 'les-partis-et-les-elections', 'les-pouvoirs-du-president', 'new-labour-et-tony-blair'}
 
 
 def nbsp(t):
@@ -297,7 +297,7 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 32, 'uk': 17}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 32, 'uk': 18}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
                    une_code='us',
                    une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre l’école et l’université américaines, du financement local à la dette étudiante et à Harvard face à Trump.',

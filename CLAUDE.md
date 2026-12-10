@@ -1829,6 +1829,12 @@ propriétaire (règle « maquette d'abord », section 1).
     héros) : indemnités de 1833 aux propriétaires d'esclaves, Mau Mau (2013), Colston et les statues, bronzes du Bénin et loi de
     1963, excuses sans réparations (Apia 2024, Burnham et Miliband 2026) ; rien sur Amritsar, la partition, Suez, les Chagos ni le
     sondage de janvier 2025 (01), ni la Barbade ou la fin du sommet d'Antigua (16). « À la une » (`'uk': 17`, `une_code='uk'`).
+    **Royaume-Uni, fiche 18 « L'immigration et l'asile » en ligne** (10 décembre 2026, Premium, module `fiches/asile.py`,
+    images `royaume-uni/images/asile-*.webp` + `immigration-sunak-stop-the-boats-2024.webp`, agents de la Border Force dans le
+    détroit du Pas-de-Calais (juin 2023) en héros) : petits bateaux de la Manche, plan Rwanda, solde migratoire après le Brexit
+    (944 000 puis 77 000), hôtels et barge Bibby Stockholm, réforme Mahmood et accord « un pour un » avec la France ; citation de
+    Starmer (« island of strangers ») ; rien sur Windrush, le multiculturalisme ni les émeutes de 2024 (19), les visas BN(O) (01)
+    ni le référendum de 2016 (13). « À la une » (`'uk': 18`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
@@ -1868,7 +1874,7 @@ propriétaire (règle « maquette d'abord », section 1).
     Rodriguez), tests et choix de l'école (No Child Left Behind), université à crédit (Higher Education Act), universités d'élite et
     enfants des riches, Harvard face à Trump ; rien sur Brown (03, 22), Title IX (24), la discrimination positive (11), la prière à
     l'école (16), le GI Bill ni l'arrêt de 2023 sur la dette (17), ni les livres retirés (33)) ; « À la une »
-    (`une={'us': 32, 'uk': 17}`, `une_code='us'`).
+    (`une={'us': 32, 'uk': 18}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
