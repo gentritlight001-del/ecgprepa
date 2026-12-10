@@ -1835,6 +1835,11 @@ propriétaire (règle « maquette d'abord », section 1).
     (944 000 puis 77 000), hôtels et barge Bibby Stockholm, réforme Mahmood et accord « un pour un » avec la France ; citation de
     Starmer (« island of strangers ») ; rien sur Windrush, le multiculturalisme ni les émeutes de 2024 (19), les visas BN(O) (01)
     ni le référendum de 2016 (13). « À la une » (`'uk': 18`, `une_code='uk'`).
+    **Royaume-Uni, fiche 19 « Le racisme et le multiculturalisme » en ligne** (10 décembre 2026, Premium, module
+    `fiches/racisme.py`, images `royaume-uni/images/racisme-*.webp` + `immigration-windrush-1948.webp`, carnaval de Notting Hill
+    (David Iliff, 2006) en héros) : génération Windrush et émeutes de 1958, Powell et les lois sur les relations raciales,
+    rapport Macpherson et racisme institutionnel, discours de Munich de Cameron (2011), émeutes de l'été 2024 ; rien sur les petits
+    bateaux, le Rwanda ni le solde migratoire (18), les drapeaux de 2025 ni Southgate (12). « À la une » (`une={'us': 32, 'uk': 19}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
