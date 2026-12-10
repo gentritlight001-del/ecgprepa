@@ -1,6 +1,51 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Corée du Sud",
+"titre": "Corée du Sud : Samsung rachète Modexus pour 14,5 milliards de dollars, sa plus grosse acquisition",
+"url": "actualites/monde/articles/coree-sud-samsung-modexus-refroidissement-ia-2026.html",
+"image": "actualites/monde/images/coree-sud-samsung-modexus-refroidissement-ia-2026.webp",
+"date": "2026-12-10T19:16:29+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "Fed : malgré Trump, Warsh relève son taux à 4,00-4,25 % et défend l'indépendance de la banque",
+"url": "actualites/en/articles/us-fed-warsh-hausse-taux-4-25-2026.html",
+"image": "actualites/en/images/us-fed-warsh-hausse-taux-4-25-2026.webp",
+"date": "2026-12-10T19:16:29+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Mexique",
+"titre": "Mexique : Sheinbaum inaugure le C4 Carretero, 3 015 caméras sur 1 407 km de routes fédérales",
+"url": "actualites/es/articles/mx-sheinbaum-c4-carretero-2026.html",
+"image": "actualites/es/images/mx-sheinbaum-c4-carretero-2026.webp",
+"date": "2026-12-10T19:16:17+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Australie",
+"titre": "Australie : TikTok reçoit la première amende de la loi sur les réseaux sociaux aux moins de 16 ans",
+"url": "actualites/en/articles/australia-tiktok-sanction-esafety-moins-16-ans-2026.html",
+"image": "actualites/en/images/australia-tiktok-sanction-esafety-moins-16-ans-2026.webp",
+"date": "2026-12-10T19:16:01+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : la Chambre adopte un financement temporaire jusqu'au 19 mars, le Sénat attendu",
+"url": "actualites/en/articles/us-chambre-stopgap-shutdown-mars-2026.html",
+"image": "actualites/en/images/us-chambre-stopgap-shutdown-mars-2026.webp",
+"date": "2026-12-10T19:15:42+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1309,15 +1354,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-08T08:00:19+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Macao",
-"titre": "Macao : Au Kam San condamné pour subversion",
-"url": "actualites/monde/articles/macao-au-kam-san-condamne-subversion-2026.html",
-"image": "actualites/monde/images/macao-au-kam-san-condamne-subversion-2026.webp",
-"date": "2026-11-08T07:49:31+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1426,15 +1462,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-04T19:27:50+00:00"
 },
 {
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Chili",
-"titre": "Chili : la kétamine représente près de 90 % des saisies de drogues synthétiques en 2026",
-"url": "actualites/es/articles/chili-ketamine-saisies-drogues-synthetiques-2026.html",
-"image": "actualites/es/images/chili-ketamine-saisies-drogues-synthetiques-2026.webp",
-"date": "2026-11-04T19:09:31+00:00"
-},
-{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
@@ -1469,33 +1496,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/suisse-cassis-coree-du-nord-2026.html",
 "image": "actualites/de/images/suisse-cassis-coree-du-nord-2026.webp",
 "date": "2026-11-01T09:38:02+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Royaume-Uni : Burnham et les excuses pour la traite",
-"url": "actualites/en/articles/uk-burnham-excuses-traite-esclaves-2026.html",
-"image": "actualites/en/images/uk-burnham-excuses-traite-esclaves-2026.webp",
-"date": "2026-11-01T09:27:26+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : Ottawa investit dans Cohere",
-"url": "actualites/en/articles/canada-cohere-investissement-ia-2026.html",
-"image": "actualites/en/images/canada-cohere-investissement-ia-2026.webp",
-"date": "2026-11-01T09:19:28+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : sommet Canada-UE à Montréal",
-"url": "actualites/en/articles/canada-sommet-ue-montreal-2026.html",
-"image": "actualites/en/images/canada-sommet-ue-montreal-2026.webp",
-"date": "2026-11-01T09:11:31+00:00"
 },
 {
 "t": "de",
