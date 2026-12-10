@@ -1791,6 +1791,12 @@ propriétaire (règle « maquette d'abord », section 1).
     Tryweryn et Plaid Cymru, dévolution de 1997 au Senedd, langue galloise (loi de 1993, un million de locuteurs en 2050),
     élection du Senedd de 2026 et indépendance ; rien sur la grève des mineurs (03), le scrutin majoritaire (08) ni les
     référendums écossais (09). « À la une » (`'uk': 10`, `une_code='uk'`).
+    **Royaume-Uni, fiche 11 « L'Irlande du Nord et la frontière » en ligne** (10 décembre 2026, Premium, module
+    `fiches/irlandenord.py`, images `royaume-uni/images/irlande-nord-*.webp` + `irlande-free-derry.webp`, mur de paix de
+    Cupar Way (Belfast, 2010) en héros) : partition de 1921 et État unioniste, Bloody Sunday et Troubles, Vendredi saint
+    (partage du pouvoir, principe du consentement), protocole puis cadre de Windsor, Michelle O'Neill Première ministre et
+    crise budgétaire de 2026 ; rien sur la réunification ni le Brexit vu de Dublin (fiches de l'Irlande), ni le référendum
+    de 2016 en général (13). « À la une » (`'uk': 11`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »

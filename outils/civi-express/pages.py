@@ -77,7 +77,7 @@ SUJETS_EN = SUJETS = [
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
-FAITES = {'les-opioides', 'l-avortement', 'les-armes-a-feu', 'le-systeme-de-sante', 'le-logement-et-les-sans-abri', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-immigration', 'l-independance-et-les-peres-fondateurs', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-guerre-froide', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-segregation-jim-crow', 'le-11-septembre', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-new-deal', 'le-reve-americain', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-pouvoirs-du-president', 'le-pays-de-galles', 'l-ecosse-et-l-independance', 'les-partis-et-les-elections', 'la-chambre-des-lords', 'la-monarchie', 'le-systeme-politique', 'new-labour-et-tony-blair'}
+FAITES = {'les-opioides', 'l-avortement', 'les-armes-a-feu', 'le-systeme-de-sante', 'le-logement-et-les-sans-abri', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-immigration', 'l-independance-et-les-peres-fondateurs', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-guerre-froide', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-segregation-jim-crow', 'le-11-septembre', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-new-deal', 'le-reve-americain', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-pouvoirs-du-president', 'l-irlande-du-nord-et-la-frontiere', 'le-pays-de-galles', 'l-ecosse-et-l-independance', 'les-partis-et-les-elections', 'la-chambre-des-lords', 'la-monarchie', 'le-systeme-politique', 'new-labour-et-tony-blair'}
 
 
 def nbsp(t):
@@ -297,10 +297,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 30, 'uk': 10}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 30, 'uk': 11}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
                    une_code='uk',
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre le pays de Galles, annexé par l’Angleterre, attaché à sa langue et gouverné depuis 2026 par Plaid Cymru.',
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre l’Irlande du Nord, des Troubles à la frontière du Brexit.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
