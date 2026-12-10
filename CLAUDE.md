@@ -1839,7 +1839,7 @@ propriétaire (règle « maquette d'abord », section 1).
     `fiches/racisme.py`, images `royaume-uni/images/racisme-*.webp` + `immigration-windrush-1948.webp`, carnaval de Notting Hill
     (David Iliff, 2006) en héros) : génération Windrush et émeutes de 1958, Powell et les lois sur les relations raciales,
     rapport Macpherson et racisme institutionnel, discours de Munich de Cameron (2011), émeutes de l'été 2024 ; rien sur les petits
-    bateaux, le Rwanda ni le solde migratoire (18), les drapeaux de 2025 ni Southgate (12). « À la une » (`une={'us': 32, 'uk': 19}`, `une_code='uk'`).
+    bateaux, le Rwanda ni le solde migratoire (18), les drapeaux de 2025 ni Southgate (12). « À la une » (`une={'us': 33, 'uk': 19}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
@@ -1880,6 +1880,12 @@ propriétaire (règle « maquette d'abord », section 1).
     enfants des riches, Harvard face à Trump ; rien sur Brown (03, 22), Title IX (24), la discrimination positive (11), la prière à
     l'école (16), le GI Bill ni l'arrêt de 2023 sur la dette (17), ni les livres retirés (33)) ; « À la une »
     (`une={'us': 32, 'uk': 18}`, `une_code='us'`).
+    **Fiche 33 « La guerre culturelle » en ligne** (10 décembre 2026, Premium, module `fiches/guerreculturelle.py`, images
+    `etats-unis/images/culture-*.webp`, socle graffité de la statue de Lee à Richmond (8 septembre 2021) en héros ; valeurs plutôt
+    qu'argent (Buchanan 1992), récit national (projet 1619, commission 1776), le mot « woke » et le Stop WOKE Act, livres retirés
+    des écoles et « droits des parents », Bud Light et recul de la « DEI », musées du Smithsonian ; rien sur la polarisation
+    partisane (15), les monuments confédérés (02), les droits trans (25), Harvard (32) ni la liberté d'expression (34)) ;
+    « À la une » (`une={'us': 33, 'uk': 18}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
