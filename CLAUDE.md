@@ -1802,6 +1802,12 @@ propriétaire (règle « maquette d'abord », section 1).
     héros) : Englishness et Britishness (Euro 96), question anglaise après la dévolution, Brexit vote anglais, Southgate et
     racisme après la finale de 2021, drapeaux de l'été 2025 ; rien sur le référendum de 2016 en général (13), Windrush ni
     les émeutes de 2024 (19). « À la une » (`'uk': 12`, `une_code='uk'`).
+    **Royaume-Uni, fiche 13 « Le Brexit » en ligne** (10 décembre 2026, Premium, module `fiches/brexit.py`, images
+    `royaume-uni/images/brexit-*.webp`, foule de Parliament Square le 31 janvier 2020 (Andrew Davidson) en héros) : Européen à
+    reculons (1975, rabais, euro et Schengen), référendum de 2016 et « take back control », trois ans d'impasse (accord de May
+    rejeté), accord de commerce de 2021 et retour des contrôles, regret et rapprochement (sommet de 2025, European Partnership
+    Bill et ses lignes rouges) ; rien sur « Get Brexit done » ni 2019 (08), le protocole et Windsor (11), les résultats par
+    nation (12) ni les accords commerciaux hors UE (14). « À la une » (`'uk': 13`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
