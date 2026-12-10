@@ -1,0 +1,320 @@
+"""Fiche express Royaume-Uni n° 11 : L'Irlande du Nord et la frontière (décembre 2026).
+
+Faite le 10 décembre 2026 (Premium : seule la fiche 01 de chaque pays est gratuite). Périmètre : la partition et l'État
+unioniste (1921), les droits civiques, le Bloody Sunday et les Troubles, l'accord du Vendredi saint (partage du pouvoir,
+principe du consentement), le protocole puis le cadre de Windsor (la frontière en mer d'Irlande), la Première ministre
+nationaliste de 2024 et la crise budgétaire de 2026. Ne prend pas la place des fiches « New Labour et Tony Blair » (04 : le
+Vendredi saint n'y est qu'une date), « L'Écosse et l'indépendance » (09), « Le Brexit » (13 : le référendum en général), ni
+des fiches de l'Irlande (partition vue de Dublin, le Brexit vu de Dublin, la réunification : la réunification n'est pas
+traitée ici).
+
+Faits vérifiés le 10 décembre 2026 (recherche web, sources lues) :
+- Citation : accord du Vendredi saint (accord multipartite et accord anglo-irlandais), article 1 (vi) : « recognise the
+  birthright of all the people of Northern Ireland to identify themselves and be accepted as Irish or British, or both, as
+  they may so choose » (texte de l'accord, Yale Avalon Project).
+- James Craig, 24 avril 1934, Chambre des communes d'Irlande du Nord : « a Protestant Parliament and a Protestant State »
+  (la formule « a Protestant parliament for a Protestant people » est une citation déformée).
+- CAIN (index Sutton, 14 juillet 1969 au 31 décembre 2001) : 3 532 morts ; par responsable : républicains 2 058, loyalistes
+  1 027, forces de sécurité britanniques 366 ; par statut : 1 840 civils.
+- Bloody Sunday, 30 janvier 1972, Derry : 13 morts le jour même, un 14e mort plus tard (CAIN). Stormont suspendu le
+  30 mars 1972 (Northern Ireland (Temporary Provisions) Act, site du Parlement britannique).
+- Référendums du 22 mai 1998 (CAIN) : oui 71,12 % en Irlande du Nord (participation 80,98 %), 94,4 % en République.
+- Omagh, 15 août 1998 : voiture piégée de la Real IRA, 29 morts.
+- Paisley Premier ministre et McGuinness vice-Premier ministre le 8 mai 2007.
+- Cadre de Windsor annoncé le 27 février 2023 (adopté formellement en mars 2023), avec le « frein de Stormont ».
+- Michelle O'Neill (Sinn Féin) Première ministre le 3 février 2024, première nationaliste à ce poste, deux ans jour pour
+  jour après l'effondrement de l'exécutif provoqué par le DUP contre le protocole.
+- Recensement 2021 (NISRA, 22 septembre 2022) : origine religieuse catholique 45,7 %, protestante et autres chrétiens
+  43,5 % (53,1 % en 2001) ; identité « britannique seulement » 31,9 %, « irlandaise seulement » 29,1 %, « nord-irlandaise
+  seulement » 19,8 % ; au moins britannique 42,8 %, au moins irlandaise 33,3 %, au moins nord-irlandaise 31,5 %.
+- GOV.UK (DEFRA, 20 novembre 2026) : l'accord sanitaire et phytosanitaire s'applique à partir du 1er mars 2028 ; la plupart
+  des produits agroalimentaires venus de Grande-Bretagne ne subiront plus de contrôles de routine ; le cadre de Windsor
+  reste en place.
+- Executive Office (27 août 2026) : O'Neill et Little-Pengelly rencontrent le Premier ministre Andy Burnham et demandent un
+  financement équitable : « We are not funded on the same basis as Scotland and Wales, and that cannot continue. »
+De mémoire (non revérifié en ligne) : 1,9 million d'habitants ; partition par le Government of Ireland Act, Irlande du Nord
+créée en 1921 avec six comtés ; Stormont inauguré en 1932 ; discriminations contre les catholiques (emploi, logement,
+découpage électoral) ; l'Irlande renonce en 1998 à revendiquer le Nord dans sa Constitution ; sculpture « Hands Across the
+Divide » de Maurice Harron (1992) ; protocole en vigueur le 1er janvier 2021 ; l'IRA annonce la fin de sa lutte armée le
+28 juillet 2005 ; chute de l'exécutif de Sunningdale le 28 mai 1974 après la grève loyaliste ; Cupar Way sépare Falls et
+Shankill ; poste de Duncrue Street pour les contrôles du port de Belfast.
+Photos : voir les légendes et la réponse de mise en ligne.
+"""
+
+FICHE = {
+    'slug': 'l-irlande-du-nord-et-la-frontiere',
+    'surligne': 'rgba(255,136,62,.22)',
+    'hauteur_toile': 3820,
+    'site': {'dossier': 'deuxieme_annee/langues/anglais/royaume-uni', 'pays': 'Royaume-Uni',
+             'fil': 'L’Irlande du Nord et la frontière',
+             'titre_fr': 'L’Irlande du Nord et la frontière · Civilisation anglophone',
+             'titre_en': 'Northern Ireland and the border · Civilisation anglophone',
+             'description': ('Fiche express sur l’Irlande du Nord : la partition, les Troubles et le Bloody Sunday, '
+                             'l’accord du Vendredi saint, la frontière en mer d’Irlande après le Brexit et la première '
+                             'Première ministre nationaliste. En anglais, avec une version française.')},
+    'heros': {'img': 'heros', 'cadre': '45% 50%'},
+    'idees': [
+        {'img': 'stormont', 'cadre': '50% 30%'},
+        {'img': 'derry', 'cadre': '50% 50%'},
+        {'img': 'sculpture', 'cadre': '50% 40%'},
+        {'img': 'duncrue', 'cadre': '45% 50%'},
+        {'img': 'oneill', 'cadre': '50% 25%'},
+    ],
+    'images': {
+        'heros': 'images/irlande-nord-mur-de-paix.webp',
+        'stormont': 'images/irlande-nord-stormont.webp',
+        'derry': 'images/irlande-free-derry.webp',
+        'sculpture': 'images/irlande-nord-derry-sculpture.webp',
+        'duncrue': 'images/irlande-nord-duncrue.webp',
+        'oneill': 'images/irlande-nord-oneill.webp',
+        'article': '../../../../actualites/en/images/uk-sommet-ue-bruxelles-reset-2026.webp',
+    },
+    'mots': [
+        ('the Troubles', 'les « Troubles », le conflit nord-irlandais'),
+        ('sectarian', 'confessionnel, communautaire'),
+        ('power-sharing', 'le partage du pouvoir'),
+        ('a ceasefire', 'un cessez-le-feu'),
+        ('a paramilitary group', 'un groupe paramilitaire'),
+        ('direct rule', 'l’administration directe par Londres'),
+        ('a peace wall', 'un « mur de paix »'),
+        ('a hard border', 'une frontière physique, avec contrôles'),
+        ('the consent principle', 'le principe du consentement'),
+        ('a customs check', 'un contrôle douanier'),
+    ],
+    'article': {
+        'url': 'https://ecg-prepa.fr/actualites/en/articles/uk-sommet-ue-bruxelles-reset-2026.html',
+        'img': 'article',
+        'alt': 'Ursula von der Leyen, Andy Burnham et António Costa se serrent la main devant le panneau du sommet UE-Royaume-Uni à Bruxelles',
+        'meta': 'Royaume-Uni · novembre 2026',
+        'titre': 'Royaume-Uni : accords avec l’UE sur l’alimentation et les jeunes, frais de scolarité en suspens',
+    },
+    'sources': [
+        {'org': 'GOV.UK', 'fond': '#eceff1', 'coul': '#263238',
+         'liens': [('https://www.gov.uk/guidance/how-the-sps-agreement-affects-northern-ireland',
+                    'GOV.UK : the SPS Agreement and Northern Ireland')]},
+        {'org': 'Executive Office', 'fond': '#e4f2ef', 'coul': '#16705f',
+         'liens': [('https://www.executiveoffice-ni.gov.uk/news/first-minister-and-deputy-first-minister-meet-prime-minister-press-urgent-action-budget',
+                    'Executive Office : meeting the Prime Minister')]},
+        {'org': 'NISRA', 'fond': '#efe7f6', 'coul': '#5b2a86',
+         'liens': [('https://www.nisra.gov.uk/system/files/statistics/census-2021-main-statistics-for-northern-ireland-phase-1-statistical-bulletin-national-identity.pdf',
+                    'NISRA : Census 2021, national identity')]},
+    ],
+}
+
+TEXTE = {
+    'fr': {
+        'ligne': 'Royaume-Uni · Fiche 11 · à lire en 5 minutes',
+        'maj': '10 décembre 2026',
+        'titre_h1': 'L’Irlande du Nord<br>et la frontière',
+        'intro': ('L’Irlande du Nord, 1,9 million d’habitants, est la seule partie du Royaume-Uni qui partage une '
+                  '<strong>frontière terrestre</strong> avec un autre pays. Deux communautés y vivent côte à côte : les '
+                  '<strong>unionistes</strong>, surtout protestants, attachés au Royaume-Uni, et les '
+                  '<strong>nationalistes</strong>, surtout catholiques, qui veulent une Irlande unie. Après trente ans de '
+                  'violence, la paix tient à un compromis que le Brexit a remis en jeu.'),
+        'citation': ('« Le droit de naissance de tous les habitants d’Irlande du Nord à se définir et à être acceptés '
+                     'comme Irlandais ou Britanniques, ou les deux, selon leur <span style="white-space:nowrap">choix. »</span>'),
+        'citation_src': 'Accord du Vendredi saint, article 1 (vi), 10 avril 1998 (traduit)',
+        'heros_alt': 'Un haut mur vert surmonté d’un grillage longe une route de Belfast ; une passante marche sur le trottoir',
+        'heros_legende': ('Belfast, 22 mai 2010 : le « mur de paix » de Cupar Way, qui sépare un quartier catholique (Falls) '
+                          'd’un quartier protestant (Shankill).'),
+        'heros_credit': 'Photo : Duke Human Rights Center, CC BY 2.0',
+        'idees': [
+            {'annee': '1921', 'repere': 'La partition de l’Irlande',
+             'titre': 'L’Irlande du Nord a été taillée pour garder une majorité protestante.',
+             'texte': ('En 1921, l’Irlande est partagée : six comtés du nord-est, à <strong>majorité protestante</strong>, '
+                       'restent britanniques. Leur premier chef de gouvernement, James Craig, parle en 1934 d’un '
+                       '« <strong>Parlement protestant</strong> et d’un État protestant ». Les catholiques sont tenus à '
+                       'l’écart des emplois, des logements et du <strong>pouvoir local</strong>.'),
+             'legende': 'Belfast, 22 mai 2013 : Stormont, construit pour le Parlement d’Irlande du Nord et inauguré en 1932, aujourd’hui siège de l’Assemblée.',
+             'credit': 'Photo : Albert Bridge, CC BY-SA 2.0'},
+            {'annee': '1972', 'repere': '30 janv. · Bloody Sunday',
+             'titre': 'Les Troubles sont nés d’une révolte pour l’égalité, emportée par la violence.',
+             'texte': ('À la fin des années 1960, les catholiques réclament les <strong>droits civiques</strong> ; les '
+                       'marches tournent à l’émeute. Le 30 janvier 1972, à Derry, des parachutistes britanniques tuent '
+                       '13 manifestants : c’est le <strong>Bloody Sunday</strong>. L’IRA recrute, et Londres reprend le '
+                       'pouvoir en main <strong>deux mois plus tard</strong>.'),
+             'legende': ('Derry, quartier du Bogside : le pignon « You are now entering Free Derry », peint en 1969, ici '
+                         'repeint en jaune pour une campagne caritative ; à droite, une fresque des émeutes de 1969.'),
+             'credit': 'Photo : August Schwerdfeger, CC BY 4.0'},
+            {'annee': '1998', 'repere': '10 avril · Le Vendredi saint',
+             'titre': 'La paix repose sur un partage du pouvoir entre les deux camps, pas sur une victoire.',
+             'texte': ('L’accord du Vendredi saint oblige les deux camps à <strong>gouverner ensemble</strong>, dans un '
+                       'exécutif commun. L’Irlande du Nord reste britannique '
+                       'tant que sa population le veut : c’est le <strong>principe du consentement</strong>. En échange, '
+                       'Dublin renonce à revendiquer le Nord dans sa <strong>Constitution</strong>.'),
+             'legende': 'Derry, 26 septembre 2017 : « Hands Across the Divide », sculpture de deux hommes qui se tendent la main par-dessus un fossé.',
+             'credit': 'Photo : David Dixon, CC BY-SA 2.0'},
+            {'annee': '2021', 'repere': '1er janv. · Le protocole',
+             'titre': 'Le Brexit a déplacé la frontière en mer d’Irlande pour ne pas la rétablir sur terre.',
+             'texte': ('Pour éviter une <strong>frontière physique</strong> entre les deux Irlandes, le Nord applique encore '
+                       'les règles européennes sur les marchandises. Les contrôles se font donc dans ses ports : une '
+                       '<strong>frontière en mer d’Irlande</strong>, disent les unionistes.'),
+             'legende': ('Port de Belfast, 12 juillet 2021 : le poste de Duncrue Street, où les inspecteurs du ministère de '
+                         'l’Agriculture contrôlent les produits venus de Grande-Bretagne.'),
+             'credit': 'Photo : Whiteabbey, CC BY-SA 4.0'},
+            {'annee': '2024', 'repere': '3 févr. · Une nationaliste en tête',
+             'titre': 'Le centre de gravité bascule, mais le partage du pouvoir reste fragile.',
+             'texte': ('Après deux ans de <strong>boycott unioniste</strong> contre les contrôles du Brexit, l’exécutif '
+                       'renaît en 2024 : Michelle O’Neill, du Sinn Féin, devient la première <strong>nationaliste</strong> '
+                       'à le diriger. Mais Stormont dépend de l’argent de Londres, et la <strong>crise budgétaire</strong> '
+                       'de 2026 en montre les limites.'),
+             'legende': '17 juillet 2025 : Michelle O’Neill, Première ministre d’Irlande du Nord, lors d’une rencontre avec les ambassadeurs des États-Unis.',
+             'credit': 'Photo : ambassade des États-Unis en Irlande, domaine public'},
+        ],
+        'chiffres': [
+            {'etiquette': 'Morts des Troubles, 1969-2001', 'grand': '3 532',
+             'barres': [('Tués par les républicains', '2 058', 2058, 'r'), ('Par les loyalistes', '1 027', 1027, 'e'),
+                        ('Par l’armée et la police', '366', 366, 'e')],
+             'texte': ('Plus de la moitié des victimes sont des <strong>civils</strong> : 1 840 morts.')},
+            {'etiquette': 'Oui à l’accord, 22 mai 1998', 'grand': '71,1 %',
+             'barres': [('Irlande du Nord', '71,1 %', 71.1, 'r'), ('République d’Irlande', '94,4 %', 94.4, 'e')],
+             'texte': ('Les deux parties de l’île votent <strong>le même jour</strong> ; au Nord, la participation '
+                       'atteint <strong>81 %</strong>.')},
+            {'etiquette': 'Identité déclarée, recensement 2021', 'grand': '31,9 %',
+             'barres': [('Britannique seulement', '31,9 %', 31.9, 'r'), ('Irlandais seulement', '29,1 %', 29.1, 'e'),
+                        ('Nord-Irlandais seulement', '19,8 %', 19.8, 'e')],
+             'texte': ('Près d’un habitant sur cinq se dit seulement <strong>nord-irlandais</strong>, ni britannique ni '
+                       'irlandais.')},
+            {'etiquette': 'Origine religieuse, recensements', 'grand': '45,7 %',
+             'barres': [('Catholiques, 2021', '45,7 %', 45.7, 'r'), ('Protestants, 2021', '43,5 %', 43.5, 'e'),
+                        ('Protestants, 2001', '53,1 %', 53.1, 'e')],
+             'texte': ('En 2021, les habitants d’<strong>origine catholique</strong> dépassent pour la première fois les '
+                       'protestants.')},
+        ],
+        'dates_s': 'la plus récente en premier : quand le compromis progresse, quand la division résiste',
+        'sens': {'v': '▲ Le compromis progresse', 'r': '▼ La division résiste'},
+        'dates': [
+            {'date': '27 févr. 2023', 'sens': 'v', 'titre': 'Le cadre de Windsor',
+             'texte': ('Londres et Bruxelles allègent les contrôles et créent le « <strong>frein de Stormont</strong> ».')},
+            {'date': '8 mai 2007', 'sens': 'v', 'titre': 'Paisley et McGuinness',
+             'texte': ('Le pasteur unioniste et l’ancien commandant de l’IRA <strong>gouvernent ensemble</strong>.')},
+            {'date': '28 juil. 2005', 'sens': 'v', 'titre': 'L’IRA dépose les armes',
+             'texte': ('Elle annonce la <strong>fin de sa lutte armée</strong>, sept ans après l’accord.')},
+            {'date': '15 août 1998', 'sens': 'r', 'titre': 'L’attentat d’Omagh',
+             'texte': ('Une voiture piégée de la « Real IRA » tue <strong>29 personnes</strong>, quatre mois après '
+                       'l’accord.')},
+            {'date': '28 mai 1974', 'sens': 'r', 'titre': 'Sunningdale s’effondre',
+             'texte': ('Une grève loyaliste fait tomber le premier <strong>partage du pouvoir</strong>.')},
+        ],
+        'article_resume': ('Au sommet de Bruxelles, Londres et l’UE concluent un accord sanitaire qui doit supprimer '
+                           'l’essentiel des contrôles de la <strong>frontière en mer d’Irlande</strong>.'),
+        'sources': [
+            {'date': '20 nov. 2026',
+             'texte': ('Dès mars 2028, la plupart des produits venus de Grande-Bretagne ne seront plus '
+                       '<strong>contrôlés</strong> ; le cadre de Windsor reste en place.')},
+            {'date': '27 août 2026',
+             'texte': ('O’Neill et Little-Pengelly réclament à Londres un <strong>financement équitable</strong>, '
+                       'comme l’Écosse et le pays de Galles.')},
+            {'date': '22 sept. 2022',
+             'texte': ('<strong>42,8 %</strong> se disent britanniques, 33,3 % irlandais, 31,5 % nord-irlandais '
+                       '(plusieurs réponses possibles).')},
+        ],
+    },
+    'en': {
+        'ligne': 'United Kingdom · Fiche 11 · 5-minute read',
+        'maj': '10 December 2026',
+        'titre_h1': 'Northern Ireland<br>and the border',
+        'intro': ('Northern Ireland, home to 1.9 million people, is the only part of the UK that shares a '
+                  '<strong>land border</strong> with another country. Two communities live side by side there: '
+                  '<strong>unionists</strong>, mostly Protestant, who want to stay in the UK, and '
+                  '<strong>nationalists</strong>, mostly Catholic, who want a united Ireland. After thirty years of '
+                  'violence, peace rests on a compromise that Brexit has put back into question.'),
+        'citation': ('“The birthright of all the people of Northern Ireland to identify themselves and be accepted as '
+                     'Irish or British, or both, as they may so <span style="white-space:nowrap">choose.”</span>'),
+        'citation_src': 'Good Friday Agreement, Article 1 (vi), 10 April 1998',
+        'heros_alt': 'A tall green wall topped with fencing runs along a road in Belfast; a woman walks on the pavement',
+        'heros_legende': ('Belfast, 22 May 2010: the Cupar Way “peace wall”, which separates a Catholic district (the Falls) '
+                          'from a Protestant one (the Shankill).'),
+        'heros_credit': 'Photo: Duke Human Rights Center, CC BY 2.0',
+        'idees': [
+            {'annee': '1921', 'repere': 'The partition of Ireland',
+             'titre': 'Northern Ireland was carved out to keep a Protestant majority.',
+             'texte': ('In 1921, Ireland was partitioned: six north-eastern counties with a <strong>Protestant '
+                       'majority</strong> stayed British. Their first leader, James Craig, spoke in 1934 of “a '
+                       '<strong>Protestant Parliament</strong> and a Protestant State”. Catholics were kept out of jobs, '
+                       'housing and <strong>local power</strong>.'),
+             'legende': 'Belfast, 22 May 2013: Stormont, built for the Northern Ireland Parliament and opened in 1932, now home to the Assembly.',
+             'credit': 'Photo: Albert Bridge, CC BY-SA 2.0'},
+            {'annee': '1972', 'repere': '30 Jan. · Bloody Sunday',
+             'titre': 'The Troubles grew out of a revolt for equality, swept away by violence.',
+             'texte': ('In the late 1960s, Catholics demanded <strong>civil rights</strong>; marches turned into riots. '
+                       'On 30 January 1972, in Derry, British paratroopers shot dead 13 marchers: this was '
+                       '<strong>Bloody Sunday</strong>. The IRA gained recruits, and London imposed direct rule '
+                       '<strong>two months later</strong>.'),
+             'legende': ('Derry, the Bogside: the “You are now entering Free Derry” gable, first painted in 1969, here '
+                         'repainted yellow for a charity campaign; on the right, a mural of the 1969 riots.'),
+             'credit': 'Photo: August Schwerdfeger, CC BY 4.0'},
+            {'annee': '1998', 'repere': '10 April · Good Friday',
+             'titre': 'Peace rests on power-sharing between the two sides, not on victory.',
+             'texte': ('The Good Friday Agreement forces unionists and nationalists to <strong>govern together</strong>: '
+                       'the First Minister and the deputy come from both sides. Northern Ireland stays British as long as '
+                       'its people want it: this is the <strong>consent principle</strong>. In return, Dublin dropped its '
+                       'claim to the North from its <strong>Constitution</strong>.'),
+             'legende': 'Derry, 26 September 2017: “Hands Across the Divide”, a sculpture of two men reaching out to each other across a gap.',
+             'credit': 'Photo: David Dixon, CC BY-SA 2.0'},
+            {'annee': '2021', 'repere': '1 Jan. · The Protocol',
+             'titre': 'Brexit moved the border into the Irish Sea so as not to bring it back on land.',
+             'texte': ('To avoid a return to a <strong>hard border</strong> between the two parts of Ireland, Northern '
+                       'Ireland still follows EU rules on goods. Checks therefore take place in its ports. Unionists see '
+                       'it as a <strong>border in the Irish Sea</strong> that cuts them off from the rest of the country.'),
+             'legende': ('Port of Belfast, 12 July 2021: the Duncrue Street post, where agriculture department inspectors '
+                         'check goods arriving from Great Britain.'),
+             'credit': 'Photo: Whiteabbey, CC BY-SA 4.0'},
+            {'annee': '2024', 'repere': '3 Feb. · A nationalist in charge',
+             'titre': 'The balance is shifting, but power-sharing remains fragile.',
+             'texte': ('After a two-year <strong>unionist boycott</strong> over Brexit checks, the Executive returned in '
+                       '2024: Sinn Féin’s Michelle O’Neill became the first <strong>nationalist</strong> to lead it. But '
+                       'Stormont depends on money from London, and the 2026 <strong>budget crisis</strong> shows its '
+                       'limits.'),
+             'legende': '17 July 2025: Michelle O’Neill, First Minister of Northern Ireland, meeting the US ambassadors.',
+             'credit': 'Photo: US Embassy in Ireland, public domain'},
+        ],
+        'chiffres': [
+            {'etiquette': 'Deaths in the Troubles, 1969-2001', 'grand': '3,532',
+             'barres': [('Killed by republicans', '2,058', 2058, 'r'), ('By loyalists', '1,027', 1027, 'e'),
+                        ('By the army and police', '366', 366, 'e')],
+             'texte': ('More than half of the victims were <strong>civilians</strong>: 1,840 dead.')},
+            {'etiquette': 'Yes to the Agreement, 22 May 1998', 'grand': '71.1%',
+             'barres': [('Northern Ireland', '71.1%', 71.1, 'r'), ('Republic of Ireland', '94.4%', 94.4, 'e')],
+             'texte': ('Both parts of the island voted <strong>on the same day</strong>; in the North, turnout reached '
+                       '<strong>81%</strong>.')},
+            {'etiquette': 'National identity, 2021 census', 'grand': '31.9%',
+             'barres': [('British only', '31.9%', 31.9, 'r'), ('Irish only', '29.1%', 29.1, 'e'),
+                        ('Northern Irish only', '19.8%', 19.8, 'e')],
+             'texte': ('Almost one person in five says they are only <strong>Northern Irish</strong>, neither British nor '
+                       'Irish.')},
+            {'etiquette': 'Religious background, censuses', 'grand': '45.7%',
+             'barres': [('Catholic, 2021', '45.7%', 45.7, 'r'), ('Protestant, 2021', '43.5%', 43.5, 'e'),
+                        ('Protestant, 2001', '53.1%', 53.1, 'e')],
+             'texte': ('In 2021, people from a <strong>Catholic background</strong> outnumbered Protestants for the first '
+                       'time.')},
+        ],
+        'dates_s': 'most recent first: when compromise advances, when division holds',
+        'sens': {'v': '▲ Compromise advances', 'r': '▼ Division holds'},
+        'dates': [
+            {'date': '27 Feb. 2023', 'sens': 'v', 'titre': 'The Windsor Framework',
+             'texte': ('London and Brussels ease the checks and create the “<strong>Stormont brake</strong>”.')},
+            {'date': '8 May 2007', 'sens': 'v', 'titre': 'Paisley and McGuinness',
+             'texte': ('The unionist preacher and the former IRA commander <strong>govern together</strong>.')},
+            {'date': '28 July 2005', 'sens': 'v', 'titre': 'The IRA lays down its arms',
+             'texte': ('It announces the <strong>end of its armed campaign</strong>, seven years after the Agreement.')},
+            {'date': '15 Aug. 1998', 'sens': 'r', 'titre': 'The Omagh bombing',
+             'texte': ('A “Real IRA” car bomb kills <strong>29 people</strong>, four months after the Agreement.')},
+            {'date': '28 May 1974', 'sens': 'r', 'titre': 'Sunningdale collapses',
+             'texte': ('A loyalist strike brings down the first <strong>power-sharing</strong> government.')},
+        ],
+        'article_resume': ('At the Brussels summit, London and the EU struck a food-safety deal meant to remove most of the '
+                           'checks of the <strong>Irish Sea border</strong>.'),
+        'sources': [
+            {'date': '20 Nov. 2026',
+             'texte': ('From March 2028, most goods from Great Britain will no longer face routine '
+                       '<strong>checks</strong>; the Windsor Framework stays in place.')},
+            {'date': '27 Aug. 2026',
+             'texte': ('O’Neill and Little-Pengelly press London for <strong>fair funding</strong>, on the same basis as '
+                       'Scotland and Wales.')},
+            {'date': '22 Sept. 2022',
+             'texte': ('<strong>42.8%</strong> say they are British, 33.3% Irish, 31.5% Northern Irish (more than one '
+                       'answer allowed).')},
+        ],
+    },
+}
