@@ -1863,6 +1863,12 @@ propriétaire (règle « maquette d'abord », section 1).
     incarcération de masse, crack et inégalités raciales, plaider-coupable (Gideon), peine de mort (Gregg, Furman), First Step Act ;
     rien sur les violences policières (fiche 23), le vote des condamnés (fiche 14) ni le 13e amendement (fiche 02)) ; « À la une »
     (`une={'us': 31, 'uk': 17}`, `une_code='us'`).
+    **Fiche 32 « L'éducation et les universités » en ligne** (10 décembre 2026, Premium, module `fiches/education.py`, images
+    `etats-unis/images/educ-*.webp`, diplômés de Harvard devant Sever Gate (2015) en héros ; financement local des écoles (arrêt
+    Rodriguez), tests et choix de l'école (No Child Left Behind), université à crédit (Higher Education Act), universités d'élite et
+    enfants des riches, Harvard face à Trump ; rien sur Brown (03, 22), Title IX (24), la discrimination positive (11), la prière à
+    l'école (16), le GI Bill ni l'arrêt de 2023 sur la dette (17), ni les livres retirés (33)) ; « À la une »
+    (`une={'us': 32, 'uk': 17}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
