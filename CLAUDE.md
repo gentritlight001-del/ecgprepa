@@ -1781,6 +1781,11 @@ propriétaire (règle « maquette d'abord », section 1).
     majoritaire et référendum de 2011, « mur rouge » de 2019, majorité de 2024 avec un tiers des voix, fragmentation de 2026 (Reform UK,
     Verts) ; rien sur la fusion des pouvoirs ni la chute d'un Premier ministre sans élection (05), la clause IV, 1997 ni 2010 (04), le
     SNP (09) ni le référendum de 2016 (13). « À la une » (`'uk': 8`, `une_code='uk'`).
+    **Royaume-Uni, fiche 09 « L'Écosse et l'indépendance » en ligne** (10 décembre 2026, Premium, module `fiches/ecosse.py`, images
+    `royaume-uni/images/ecosse-*.webp`, rassemblement indépendantiste de George Square (Glasgow, 2 novembre 2019) en héros) : Union de
+    1707, dévolution et Holyrood, majorité du SNP en 2011, référendum de 2014, Brexit et arrêt de la Cour suprême de 2022, sondage
+    Ipsos de novembre 2026 ; rien sur la souveraineté du Parlement (05), le scrutin majoritaire (08), le pays de Galles (10),
+    l'Irlande du Nord (11) ni le référendum de 2016 au-delà du vote écossais (13). « À la une » (`'uk': 9`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
