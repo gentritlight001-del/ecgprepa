@@ -1858,6 +1858,11 @@ propriétaire (règle « maquette d'abord », section 1).
     `etats-unis/images/armes-*.webp`, foire aux armes de Houston (2007) en héros ; culture des armes, NRA devenue lobby, tueries
     sans réforme, suicides et santé publique, arrêts Bruen et Wolford ; rien sur Heller (fiche 07), Lopez (fiche 08) ni Butler
     (fiche 15)) ; « À la une » (`une={'us': 30, 'uk': 6}`, `une_code='us'`).
+    **Fiche 31 « La justice pénale » en ligne** (10 décembre 2026, Premium, module `fiches/justice.py`, images
+    `etats-unis/images/justice-*.webp`, galerie de cellules d'un pénitencier (2011) en héros ; guerre contre la drogue et
+    incarcération de masse, crack et inégalités raciales, plaider-coupable (Gideon), peine de mort (Gregg, Furman), First Step Act ;
+    rien sur les violences policières (fiche 23), le vote des condamnés (fiche 14) ni le 13e amendement (fiche 02)) ; « À la une »
+    (`une={'us': 31, 'uk': 17}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
