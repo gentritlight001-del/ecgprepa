@@ -1797,6 +1797,11 @@ propriétaire (règle « maquette d'abord », section 1).
     (partage du pouvoir, principe du consentement), protocole puis cadre de Windsor, Michelle O'Neill Première ministre et
     crise budgétaire de 2026 ; rien sur la réunification ni le Brexit vu de Dublin (fiches de l'Irlande), ni le référendum
     de 2016 en général (13). « À la une » (`'uk': 11`, `une_code='uk'`).
+    **Royaume-Uni, fiche 12 « L'identité anglaise » en ligne** (10 décembre 2026, Premium, module `fiches/anglaise.py`,
+    images `royaume-uni/images/anglaise-*.webp`, Union Jack et croix de Saint-Georges sur une façade de Kew Road (2025) en
+    héros) : Englishness et Britishness (Euro 96), question anglaise après la dévolution, Brexit vote anglais, Southgate et
+    racisme après la finale de 2021, drapeaux de l'été 2025 ; rien sur le référendum de 2016 en général (13), Windrush ni
+    les émeutes de 2024 (19). « À la une » (`'uk': 12`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
