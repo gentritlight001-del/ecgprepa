@@ -1875,6 +1875,12 @@ propriétaire (règle « maquette d'abord », section 1).
     enfants des riches, Harvard face à Trump ; rien sur Brown (03, 22), Title IX (24), la discrimination positive (11), la prière à
     l'école (16), le GI Bill ni l'arrêt de 2023 sur la dette (17), ni les livres retirés (33)) ; « À la une »
     (`une={'us': 32, 'uk': 18}`, `une_code='us'`).
+    **Fiche 33 « La guerre culturelle » en ligne** (10 décembre 2026, Premium, module `fiches/guerreculturelle.py`, images
+    `etats-unis/images/culture-*.webp`, socle graffité de la statue de Lee à Richmond (8 septembre 2021) en héros ; valeurs plutôt
+    qu'argent (Buchanan 1992), récit national (projet 1619, commission 1776), le mot « woke » et le Stop WOKE Act, livres retirés
+    des écoles et « droits des parents », Bud Light et recul de la « DEI », musées du Smithsonian ; rien sur la polarisation
+    partisane (15), les monuments confédérés (02), les droits trans (25), Harvard (32) ni la liberté d'expression (34)) ;
+    « À la une » (`une={'us': 33, 'uk': 18}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
