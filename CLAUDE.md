@@ -1860,6 +1860,14 @@ propriétaire (règle « maquette d'abord », section 1).
     NEET ; rien sur le financement local, les tests ni la dette étudiante américaine (fiche 32 des États-Unis), ni la citation
     d'Orwell (12). Wikimedia n'accepte plus que les vignettes aux tailles standard (500, 960, 1280 px) : jamais 640 ni
     l'original. « À la une » (`une={'us': 42, 'uk': 22}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 23 « La pauvreté et le coût de la vie » en ligne** (11 décembre 2026, Premium, module
+    `fiches/pauvreteuk.py`, images `royaume-uni/images/pauvrete-*.webp`, marcheurs de Jarrow (octobre 1936) en héros) : Booth et
+    Rowntree (la mesure de la pauvreté), promesse de Blair contre la pauvreté des enfants (Toynbee Hall, 1999), banques
+    alimentaires Trussell, travailleurs pauvres et « National Living Wage », crise du coût de la vie de 2022 ; citation de
+    Marcus Rashford (15 juin 2020) ; dates : limite des deux enfants (2017, fin le 6 avril 2026), bouclier énergétique, Child
+    Poverty Act ; carte d'article = la cyberattaque du DWP ; rien sur Beveridge, Attlee, le crédit universel ni l'austérité
+    (fiche 24), le logement (25) ni le NHS (26). Quand Wikimedia refuse les vignettes (429, « robot policy »), l'agent de
+    lecture web les récupère. « À la une » (`une={'us': 42, 'uk': 23}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »

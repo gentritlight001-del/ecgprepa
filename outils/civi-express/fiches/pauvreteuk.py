@@ -54,10 +54,10 @@ FICHE = {
                              'française.')},
     'heros': {'img': 'heros', 'cadre': '55% 50%'},
     'idees': [
-        {'img': 'booth', 'cadre': '50% 50%'},
+        {'img': 'booth', 'cadre': '40% 50%'},
         {'img': 'toynbee', 'cadre': '50% 50%'},
-        {'img': 'greve', 'cadre': '50% 40%'},
         {'img': 'banque', 'cadre': '50% 50%'},
+        {'img': 'greve', 'cadre': '50% 40%'},
         {'img': 'crise', 'cadre': '50% 40%'},
     ],
     'images': {
@@ -121,29 +121,29 @@ TEXTE = {
         'idees': [
             {'annee': '1901', 'repere': 'Rowntree enquête à York',
              'titre': 'Le Royaume-Uni a inventé la mesure de la pauvreté.',
-             'texte': ('Seebohm Rowntree calcule le budget minimum d’une famille pour se nourrir, se loger et se vêtir : '
+             'texte': ('Après Charles Booth à Londres, Seebohm Rowntree calcule le budget minimum d’une famille pour se nourrir, se loger et se vêtir : '
                        'c’est le premier <strong>seuil de pauvreté</strong>. À York, près de 28 % des habitants vivent en '
                        'dessous, souvent parce que les <strong>salaires sont trop bas</strong>, et non par paresse.'),
-             'legende': 'LEG_BOOTH', 'credit': 'CR_BOOTH'},
+             'legende': 'Londres, 2023 : exposée à Toynbee Hall, la carte de la pauvreté de Charles Booth (1889) colore chaque rue de l’East End selon la richesse de ses habitants.', 'credit': 'Photo : Nizzan Cohen, domaine public (CC0)'},
             {'annee': '1999', 'repere': '18 mars · La promesse de Blair',
              'titre': 'La pauvreté des enfants est devenue le test de chaque gouvernement.',
              'texte': ('Tony Blair promet d’y <strong>mettre fin en vingt ans</strong>. Les crédits d’impôt la font '
                        'reculer, puis elle remonte après 2010. Depuis, chaque gouvernement est jugé sur ce chiffre, et '
                        'la promesse n’a jamais été <strong>tenue</strong>.'),
              'legende': 'Londres, juillet 2020 : Toynbee Hall, centre d’action sociale de l’East End, où Tony Blair s’engage le 18 mars 1999 à en finir avec la pauvreté des enfants.', 'credit': 'Photo : Jim Osley, geograph.org.uk, CC BY-SA 2.0'},
-            {'annee': '2016', 'repere': '1er avril · Le « National Living Wage »',
-             'titre': 'Avoir un emploi ne protège plus de la pauvreté.',
-             'texte': ('Le salaire minimum monte chaque année, jusqu’à <strong>12,71 £ de l’heure</strong> en 2026. Mais '
-                       'le temps partiel, les contrats « zéro heure » et les loyers pèsent : la plupart des pauvres vivent '
-                       'dans un <strong>foyer qui travaille</strong>.'),
-             'legende': 'Londres, 4 octobre 2018 : à Leicester Square, des salariés de la restauration rapide en grève réclament de meilleurs salaires, au même taux quel que soit l’âge.', 'credit': 'Photo : Garry Knight, domaine public (CC0)'},
             {'annee': '2000', 'repere': 'Salisbury · La première banque alimentaire',
              'titre': 'Les banques alimentaires sont devenues un recours ordinaire.',
              'texte': ('Née à Salisbury, l’œuvre caritative Trussell distribue aujourd’hui ses colis dans '
                        '<strong>1 671 lieux</strong>. Ces colis d’urgence sont le signe le plus visible d’une pauvreté qui '
                        'empêche de <strong>se nourrir</strong> : là où l’aide publique ne suffit pas, la charité prend le '
                        'relais.'),
-             'legende': 'LEG_BANQUE', 'credit': 'CR_BANQUE'},
+             'legende': 'St Ives (Cornouailles), octobre 2026 : dans l’église St Ia, une caisse de dons pour la banque alimentaire, avec conserves, paquets et vêtements.', 'credit': 'Photo : Mutney, CC BY 4.0'},
+            {'annee': '2016', 'repere': '1er avril · Le « National Living Wage »',
+             'titre': 'Avoir un emploi ne protège plus de la pauvreté.',
+             'texte': ('Le salaire minimum monte chaque année, jusqu’à <strong>12,71 £ de l’heure</strong> en 2026. Mais '
+                       'le temps partiel, les contrats « zéro heure » et les loyers pèsent : la plupart des pauvres vivent '
+                       'dans un <strong>foyer qui travaille</strong>.'),
+             'legende': 'Londres, 4 octobre 2018 : à Leicester Square, des salariés de la restauration rapide en grève réclament de meilleurs salaires, au même taux quel que soit l’âge.', 'credit': 'Photo : Garry Knight, domaine public (CC0)'},
             {'annee': '2022', 'repere': 'Octobre · La flambée des prix',
              'titre': 'La crise du coût de la vie a frappé d’abord les plus pauvres.',
              'texte': ('Avec la guerre en Ukraine, l’énergie et l’alimentation flambent. Les ménages modestes, qui y '
@@ -159,7 +159,7 @@ TEXTE = {
              'barres': [('Foyer sans emploi', '28 %', 28, 'e'), ('Foyer qui travaille', '72 %', 72, 'r')],
              'texte': ('Le travail ne suffit plus : les <strong>bas salaires</strong> et le temps partiel pèsent.')},
             {'etiquette': 'Colis d’urgence de Trussell par an', 'grand': '3,1 millions',
-             'barres': [('2010-2011', '61 468', 0.061, 'e'), ('2023-2024', '3,1 millions', 3.12, 'r')],
+             'barres': [('2010-2011', '61 468', 0.061, 'e'), ('2023-2024', '3,1 M', 3.12, 'r')],
              'texte': ('Un <strong>record</strong> en 2023-2024 ; encore 2,6 millions de colis en 2025.')},
             {'etiquette': 'Inflation au plus haut (octobre 2022)', 'grand': '11,1 %',
              'barres': [('Objectif de la Banque d’Angleterre', '2 %', 2, 'e'), ('Octobre 2022', '11,1 %', 11.1, 'r')],
@@ -212,28 +212,28 @@ TEXTE = {
         'idees': [
             {'annee': '1901', 'repere': 'Rowntree surveys York',
              'titre': 'Britain invented the measurement of poverty.',
-             'texte': ('Seebohm Rowntree worked out the minimum a family needed for food, rent and clothing: the first '
+             'texte': ('After Charles Booth in London, Seebohm Rowntree worked out the minimum a family needed for food, rent and clothing: the first '
                        '<strong>poverty line</strong>. In York, nearly 28% of people lived below it, mostly because '
                        '<strong>wages were too low</strong>, not because of idleness.'),
-             'legende': 'LEG_BOOTH', 'credit': 'CR_BOOTH'},
+             'legende': 'London, 2023: on display at Toynbee Hall, Charles Booth’s poverty map (1889) colours every East End street by the wealth of its residents.', 'credit': 'Photo: Nizzan Cohen, public domain (CC0)'},
             {'annee': '1999', 'repere': '18 March · Blair’s pledge',
              'titre': 'Child poverty became the test of every government.',
              'texte': ('Tony Blair promised to <strong>end it within twenty years</strong>. Tax credits pushed it down, '
                        'then it rose again after 2010. Every government has since been judged on that figure, and the '
                        'pledge was never <strong>kept</strong>.'),
              'legende': 'London, July 2020: Toynbee Hall, a social action centre in the East End, where Tony Blair pledged on 18 March 1999 to end child poverty.', 'credit': 'Photo: Jim Osley, geograph.org.uk, CC BY-SA 2.0'},
+            {'annee': '2000', 'repere': 'Salisbury · The first food bank',
+             'titre': 'Food banks have become an everyday lifeline.',
+             'texte': ('Born in Salisbury, the charity Trussell now hands out parcels at <strong>1,671 sites</strong>. '
+                       'These emergency parcels are the most visible sign of a poverty that stops people from '
+                       '<strong>feeding themselves</strong>: where state help falls short, charity steps in.'),
+             'legende': 'St Ives (Cornwall), October 2026: in St Ia’s Church, a donation box for the food bank, with tins, packets and clothes.', 'credit': 'Photo: Mutney, CC BY 4.0'},
             {'annee': '2016', 'repere': '1 April · The National Living Wage',
              'titre': 'Having a job no longer protects you from poverty.',
              'texte': ('The minimum wage rises every year, to <strong>£12.71 an hour</strong> in 2026. But part-time work, '
                        'zero-hours contracts and rents weigh heavily: most poor people live in a <strong>working '
                        'household</strong>.'),
              'legende': 'London, 4 October 2018: striking fast-food workers in Leicester Square demand better pay, at the same rate whatever their age.', 'credit': 'Photo: Garry Knight, public domain (CC0)'},
-            {'annee': '2000', 'repere': 'Salisbury · The first food bank',
-             'titre': 'Food banks have become an everyday lifeline.',
-             'texte': ('Born in Salisbury, the charity Trussell now hands out parcels at <strong>1,671 sites</strong>. '
-                       'These emergency parcels are the most visible sign of a poverty that stops people from '
-                       '<strong>feeding themselves</strong>: where state help falls short, charity steps in.'),
-             'legende': 'LEG_BANQUE', 'credit': 'CR_BANQUE'},
             {'annee': '2022', 'repere': 'October · Prices soar',
              'titre': 'The cost-of-living crisis hit the poorest first.',
              'texte': ('With the war in Ukraine, energy and food prices soared. Low-income households, which spend a larger '
@@ -249,7 +249,7 @@ TEXTE = {
              'barres': [('Workless household', '28%', 28, 'e'), ('Working household', '72%', 72, 'r')],
              'texte': ('Work is no longer enough: <strong>low pay</strong> and part-time jobs weigh heavily.')},
             {'etiquette': 'Trussell emergency parcels a year', 'grand': '3.1 million',
-             'barres': [('2010-11', '61,468', 0.061, 'e'), ('2023-24', '3.1 million', 3.12, 'r')],
+             'barres': [('2010-11', '61,468', 0.061, 'e'), ('2023-24', '3.1 m', 3.12, 'r')],
              'texte': ('A <strong>record</strong> in 2023-24; still 2.6 million parcels in 2025.')},
             {'etiquette': 'Inflation at its peak (October 2022)', 'grand': '11.1%',
              'barres': [('Bank of England target', '2%', 2, 'e'), ('October 2022', '11.1%', 11.1, 'r')],
