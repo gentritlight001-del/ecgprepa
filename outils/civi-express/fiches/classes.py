@@ -55,7 +55,7 @@ FICHE = {
                              'les public schools et la TVA de 2025. En anglais, avec une version française.')},
     'heros': {'img': 'heros', 'cadre': '58% 50%'},
     'idees': [
-        {'img': 'butler', 'cadre': '50% 45%'},
+        {'img': 'butler', 'cadre': '50% 40%'},
         {'img': 'comprehensive', 'cadre': '50% 50%'},
         {'img': 'frais', 'cadre': '35% 30%'},
         {'img': 'ascot', 'cadre': '50% 55%'},
@@ -125,7 +125,8 @@ TEXTE = {
              'texte': ('La loi Butler rend le secondaire <strong>gratuit pour tous</strong>. Mais un examen passé à '
                        '11 ans, le <strong>« eleven-plus »</strong>, envoie une minorité en grammar school, la voie de '
                        'l’université, et la majorité en secondary modern.'),
-             'legende': 'Angleterre, 1943 : une classe d’école primaire pendant la guerre, un an avant la loi Butler.',
+             'legende': ('Enfield, 1943 : un cours d’histoire à l’Albany Senior School, vitres scotchées contre le souffle '
+                         'des bombes, un an avant la loi Butler.'),
              'credit': 'Photo : ministère de l’Information, Imperial War Museums, domaine public'},
             {'annee': '1965', 'repere': '12 juillet · La circulaire 10/65',
              'titre': 'Le collège pour tous n’a jamais effacé la sélection.',
@@ -222,7 +223,8 @@ TEXTE = {
              'texte': ('The Butler Act made secondary education <strong>free for all</strong>. But an exam taken at 11, '
                        'the <strong>eleven-plus</strong>, sent a minority to grammar schools, the road to university, '
                        'and the majority to secondary moderns.'),
-             'legende': 'England, 1943: a primary school class in wartime, a year before the Butler Act.',
+             'legende': ('Enfield, 1943: a history lesson at Albany Senior School, windows taped against bomb blast, a '
+                         'year before the Butler Act.'),
              'credit': 'Photo: Ministry of Information, Imperial War Museums, public domain'},
             {'annee': '1965', 'repere': '12 July · Circular 10/65',
              'titre': 'Schools for all never ended selection.',
