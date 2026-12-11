@@ -136,7 +136,7 @@ TEXTE = {
              'texte': ('Le salaire minimum monte chaque année, jusqu’à <strong>12,71 £ de l’heure</strong> en 2026. Mais '
                        'le temps partiel, les contrats « zéro heure » et les loyers pèsent : la plupart des pauvres vivent '
                        'dans un <strong>foyer qui travaille</strong>.'),
-             'legende': 'LEG_GREVE', 'credit': 'CR_GREVE'},
+             'legende': 'Londres, 4 octobre 2018 : à Leicester Square, des salariés de la restauration rapide en grève réclament de meilleurs salaires, au même taux quel que soit l’âge.', 'credit': 'Photo : Garry Knight, domaine public (CC0)'},
             {'annee': '2000', 'repere': 'Salisbury · La première banque alimentaire',
              'titre': 'Les banques alimentaires sont devenues un recours ordinaire.',
              'texte': ('Née à Salisbury, l’œuvre caritative Trussell distribue aujourd’hui ses colis dans '
@@ -149,7 +149,7 @@ TEXTE = {
              'texte': ('Avec la guerre en Ukraine, l’énergie et l’alimentation flambent. Les ménages modestes, qui y '
                        'consacrent une plus grande part de leur budget, doivent <strong>choisir entre manger et se '
                        'chauffer</strong>. L’hiver, des « <strong>banques chaudes</strong> » ouvrent pour les accueillir.'),
-             'legende': 'LEG_CRISE', 'credit': 'CR_CRISE'},
+             'legende': 'Londres, 12 février 2022 : des manifestants contre la vie chère défilent près de la place du Parlement derrière une banderole « Cut Energy Bills ».', 'credit': 'Photo : Alisdare Hickson, CC BY-SA 4.0'},
         ],
         'chiffres': [
             {'etiquette': 'Enfants pauvres (2024-2025)', 'grand': '27 %',
@@ -227,7 +227,7 @@ TEXTE = {
              'texte': ('The minimum wage rises every year, to <strong>£12.71 an hour</strong> in 2026. But part-time work, '
                        'zero-hours contracts and rents weigh heavily: most poor people live in a <strong>working '
                        'household</strong>.'),
-             'legende': 'LEG_GREVE', 'credit': 'CR_GREVE'},
+             'legende': 'London, 4 October 2018: striking fast-food workers in Leicester Square demand better pay, at the same rate whatever their age.', 'credit': 'Photo: Garry Knight, public domain (CC0)'},
             {'annee': '2000', 'repere': 'Salisbury · The first food bank',
              'titre': 'Food banks have become an everyday lifeline.',
              'texte': ('Born in Salisbury, the charity Trussell now hands out parcels at <strong>1,671 sites</strong>. '
@@ -239,7 +239,7 @@ TEXTE = {
              'texte': ('With the war in Ukraine, energy and food prices soared. Low-income households, which spend a larger '
                        'share of their budget on them, had to <strong>choose between eating and heating</strong>. In '
                        'winter, “<strong>warm banks</strong>” opened to take them in.'),
-             'legende': 'LEG_CRISE', 'credit': 'CR_CRISE'},
+             'legende': 'London, 12 February 2022: cost-of-living protesters march near Parliament Square behind a “Cut Energy Bills” banner.', 'credit': 'Photo: Alisdare Hickson, CC BY-SA 4.0'},
         ],
         'chiffres': [
             {'etiquette': 'Children in poverty (2024-25)', 'grand': '27%',
