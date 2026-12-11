@@ -1949,6 +1949,13 @@ propriétaire (règle « maquette d'abord », section 1).
     fin des fonds publics pour NPR et PBS ; confiance (Gallup), audiences du câble, déserts d'information ; carte d'article = la
     fin du Late Show ; rien sur la liberté de la presse, RSF, Kimmel ni l'interdiction de CNN (34), les réseaux sociaux (39), les
     fausses informations, Giuliani ni Alex Jones (40)) ; « À la une » (`une={'us': 41, 'uk': 21}`, `une_code='us'`).
+    **Fiche 42 « L'intelligence artificielle » en ligne** (11 décembre 2026, Premium, module `fiches/ia.py`, images
+    `etats-unis/images/ia-*.webp`, Sam Altman sur la scène de TED (Vancouver, 11 avril 2025) en héros, citation de J. D. Vance au
+    sommet de Paris (11 février 2025) ; course menée par les entreprises privées (ChatGPT), lois des États faute de loi fédérale
+    (Colorado), puces et Chine (choc DeepSeek), moins d'embauches de débutants, grève des scénaristes et droit d'auteur ; carte
+    d'article = Jensen Huang devant le Sénat ; rien sur la Silicon Valley, les rachats ni la taxe sur les centres de données (38),
+    les algorithmes des réseaux sociaux (39), les fausses informations (40), les droits de douane (36), l'énergie (44) ni la Chine
+    en général (46)) ; « À la une » (`une={'us': 42, 'uk': 21}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
