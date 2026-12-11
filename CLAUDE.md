@@ -1867,7 +1867,7 @@ propriétaire (règle « maquette d'abord », section 1).
     Marcus Rashford (15 juin 2020) ; dates : limite des deux enfants (2017, fin le 6 avril 2026), bouclier énergétique, Child
     Poverty Act ; carte d'article = la cyberattaque du DWP ; rien sur Beveridge, Attlee, le crédit universel ni l'austérité
     (fiche 24), le logement (25) ni le NHS (26). Quand Wikimedia refuse les vignettes (429, « robot policy »), l'agent de
-    lecture web les récupère. « À la une » (`une={'us': 42, 'uk': 23}`, `une_code='uk'`).
+    lecture web les récupère. « À la une » (`une={'us': 43, 'uk': 23}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
@@ -1972,6 +1972,12 @@ propriétaire (règle « maquette d'abord », section 1).
     d'article = Jensen Huang devant le Sénat ; rien sur la Silicon Valley, les rachats ni la taxe sur les centres de données (38),
     les algorithmes des réseaux sociaux (39), les fausses informations (40), les droits de douane (36), l'énergie (44) ni la Chine
     en général (46)) ; « À la une » (`une={'us': 42, 'uk': 21}`, `une_code='us'`).
+    **Fiche 43 « Le climat et la politique » en ligne** (11 décembre 2026, Premium, module `fiches/climat.py`, images
+    `etats-unis/images/climat-*.webp`, Marche du peuple pour le climat (New York, 21 septembre 2014) en héros, citation de Trump à
+    l'ONU (23 septembre 2025) ; consensus de 1970 (Nixon, EPA, Clean Air Act), traités refusés par le Sénat et accord de Paris quitté
+    deux fois, Massachusetts v. EPA et constat de danger abrogé en 2026, climat devenu marqueur partisan (Al Gore), subventions de l'IRA
+    plutôt que taxe carbone ; carte d'article = « Trump enterre le climat » ; rien sur la production d'énergie (44), la Cour suprême en
+    général (11) ni les fausses informations (40)) ; « À la une » (`une={'us': 43, 'uk': 22}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
