@@ -1936,6 +1936,13 @@ propriétaire (règle « maquette d'abord », section 1).
     procès de l'addiction des jeunes (Los Angeles, 2026), citation de Frances Haugen ; rien sur la désinformation (40), les
     médias (41), l'IA (42), le modèle publicitaire ni les rachats d'Instagram et de WhatsApp (38), le premier amendement (34) ni
     le 6 janvier 2021 (12)) ; « À la une » (`une={'us': 39, 'uk': 20}`, `une_code='us'`).
+    **Fiche 40 « Les fausses informations » en ligne** (11 décembre 2026, Premium, module `fiches/fausses.py`, images
+    `etats-unis/images/fausses-*.webp`, pancarte « Trump is fake news » de la Marche pour la vérité (San Francisco, 2017) en héros ;
+    presse jaune et explosion du Maine, arrêt Alvarez (le mensonge protégé, seule la diffamation punie), usine à trolls russe de 2016,
+    rumeurs sur les vaccins et site des CDC, fin de la vérification des faits chez Meta et fermeture du bureau contre la
+    désinformation étrangère ; carte d'article = le centre britannique contre la désinformation ; rien sur la section 230 ni Trump
+    banni de Twitter (39), Brandenburg ni Kimmel (34), le 6 janvier 2021 (12), les médias ni Fox News (41), l'IA (42) ni les
+    5 182 cas de rougeole (carte de la fiche 27)) ; « À la une » (`une={'us': 40, 'uk': 21}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
