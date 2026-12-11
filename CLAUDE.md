@@ -1851,7 +1851,7 @@ propriétaire (règle « maquette d'abord », section 1).
     Section 28 (1988), Gender Recognition Act (2004), autodéclaration écossaise bloquée par l'article 35 (2023), rapport Cass
     (2024), arrêt For Women Scotland (16 avril 2025) et code de l'EHRC (2026) ; carte d'article = la Hongrie et sa loi anti-LGBTQ
     (aucun article du site sur le sujet au Royaume-Uni) ; rien sur Stonewall, le sida ni 303 Creative (fiche 25 des États-Unis),
-    ni Buchanan, « woke » ou Bud Light (fiche 33), ni Holyrood en général (09). « À la une » (`une={'us': 38, 'uk': 21}`, `une_code='uk'`).
+    ni Buchanan, « woke » ou Bud Light (fiche 33), ni Holyrood en général (09). « À la une » (`une={'us': 39, 'uk': 21}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
@@ -1930,6 +1930,12 @@ propriétaire (règle « maquette d'abord », section 1).
     puissance américaine face à l'Europe ; rien sur les réseaux sociaux (39), les fausses informations (40), les médias (41),
     l'IA (42), Musk donateur (13) ni l'amende de Meta au Nouveau-Mexique (carte de la fiche 08)) ; « À la une »
     (`une={'us': 38, 'uk': 20}`, `une_code='us'`).
+    **Fiche 39 « Les réseaux sociaux » en ligne** (11 décembre 2026, Premium, module `fiches/reseaux.py`, images
+    `etats-unis/images/reseaux-*.webp`, iPhone ouvert sur ses applications (2022) en héros ; section 230 (1996), économie de
+    l'attention et algorithmes, Trump banni de Twitter (2021), loi contre TikTok (2024) et vente aux investisseurs américains,
+    procès de l'addiction des jeunes (Los Angeles, 2026), citation de Frances Haugen ; rien sur la désinformation (40), les
+    médias (41), l'IA (42), le modèle publicitaire ni les rachats d'Instagram et de WhatsApp (38), le premier amendement (34) ni
+    le 6 janvier 2021 (12)) ; « À la une » (`une={'us': 39, 'uk': 20}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
