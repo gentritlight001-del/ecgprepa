@@ -1995,6 +1995,14 @@ propriétaire (règle « maquette d'abord », section 1).
     (Three Mile Island et Microsoft) ; carte d'article = la Fed face à l'énergie chère ; rien sur l'accord de Paris, l'EPA ni l'IRA
     (43), les centres de données en eux-mêmes (42) ni Standard Oil (38)) ; « À la une » (`une={'us': 44, 'uk': 23}`,
     `une_code='us'`).
+    **Fiche 45 « La politique étrangère » en ligne** (11 décembre 2026, Premium, module `fiches/politique.py`, images
+    `etats-unis/images/monde-*.webp`, soldats américains du bataillon de l'OTAN en Pologne (2020) en héros, citation du Message
+    d'adieu de Washington (1796) ; première fiche du thème « Le monde » : repli ou engagement (Pearl Harbor), garantie de l'OTAN
+    (5 % en 2035), gendarme du monde (Tempête du désert), Amérique latine (Monroe, capture de Maduro), « America First » et
+    l'Ukraine ; le Moyen-Orient en dates (Camp David, accords d'Abraham, Charm el-Cheikh) ; carte d'article = Hegseth à Caracas
+    (édition hispanophone) ; rien sur la guerre froide (05), le 11 septembre et l'Irak (06), les pouvoirs de guerre (09), le Tonkin
+    ni Versailles (10), la guerre en Iran (fiche d'actualité), la Chine (46) ni le soft power (47) ; photo de Maduro capturé, yeux
+    bandés, écartée) ; « À la une » (`une={'us': 45, 'uk': 24}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
