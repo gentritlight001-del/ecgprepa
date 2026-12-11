@@ -130,7 +130,7 @@ TEXTE = {
              'texte': ('Tony Blair promet d’y <strong>mettre fin en vingt ans</strong>. Les crédits d’impôt la font '
                        'reculer, puis elle remonte après 2010. Depuis, chaque gouvernement est jugé sur ce chiffre, et '
                        'la promesse n’a jamais été <strong>tenue</strong>.'),
-             'legende': 'LEG_TOYNBEE', 'credit': 'CR_TOYNBEE'},
+             'legende': 'Londres, juillet 2020 : Toynbee Hall, centre d’action sociale de l’East End, où Tony Blair s’engage le 18 mars 1999 à en finir avec la pauvreté des enfants.', 'credit': 'Photo : Jim Osley, geograph.org.uk, CC BY-SA 2.0'},
             {'annee': '2016', 'repere': '1er avril · Le « National Living Wage »',
              'titre': 'Avoir un emploi ne protège plus de la pauvreté.',
              'texte': ('Le salaire minimum monte chaque année, jusqu’à <strong>12,71 £ de l’heure</strong> en 2026. Mais '
@@ -221,7 +221,7 @@ TEXTE = {
              'texte': ('Tony Blair promised to <strong>end it within twenty years</strong>. Tax credits pushed it down, '
                        'then it rose again after 2010. Every government has since been judged on that figure, and the '
                        'pledge was never <strong>kept</strong>.'),
-             'legende': 'LEG_TOYNBEE', 'credit': 'CR_TOYNBEE'},
+             'legende': 'London, July 2020: Toynbee Hall, a social action centre in the East End, where Tony Blair pledged on 18 March 1999 to end child poverty.', 'credit': 'Photo: Jim Osley, geograph.org.uk, CC BY-SA 2.0'},
             {'annee': '2016', 'repere': '1 April · The National Living Wage',
              'titre': 'Having a job no longer protects you from poverty.',
              'texte': ('The minimum wage rises every year, to <strong>£12.71 an hour</strong> in 2026. But part-time work, '
