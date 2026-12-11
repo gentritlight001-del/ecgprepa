@@ -2012,6 +2012,14 @@ propriétaire (règle « maquette d'abord », section 1).
     commerciale de 2018 (36), les puces et DeepSeek (42), les ogives chinoises (05), les dépenses militaires (45) ni le soft power
     (47) ; photo de la poignée de main Nixon-Mao écartée, attribuée à AP) ; « À la une » (`une={'us': 46, 'uk': 24}`,
     `une_code='us'`).
+    **Fiche 47 « Le soft power » en ligne** (11 décembre 2026, Premium, module `fiches/softpower.py`, images
+    `etats-unis/images/soft-*.webp`, Times Square la nuit (2019) en héros, citation de Joseph Nye (Soft Power, 2004) ; dernière
+    fiche du thème « Le monde » et de la liste des États-Unis (47 fiches faites) : le concept de Nye et le smart power, culture de
+    masse et « Tchernobyl culturel » d'Euro Disney (1992), ambassadeurs du jazz de la guerre froide (1956), loi Fulbright (1946),
+    démantèlement de l'USAID et de la Voix de l'Amérique (2025) ; chiffres : classement du soft power 2026, image des États-Unis en
+    France (Pew), part des films américains en France (CNC), programmes de l'USAID supprimés ; carte d'article = GTA VI (édition
+    mondiale) ; rien sur le plan Marshall (05), les GAFAM (38), Open Doors (32, 46), le rêve américain (17) ni la Chine en général
+    (46)) ; « À la une » (`une={'us': 47, 'uk': 24}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
