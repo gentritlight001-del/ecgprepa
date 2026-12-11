@@ -1859,7 +1859,7 @@ propriétaire (règle « maquette d'abord », section 1).
     privées (2025) ; citation de Blair (« The class war is over », 1999) ; carte d'article = le plan Burnham pour les jeunes
     NEET ; rien sur le financement local, les tests ni la dette étudiante américaine (fiche 32 des États-Unis), ni la citation
     d'Orwell (12). Wikimedia n'accepte plus que les vignettes aux tailles standard (500, 960, 1280 px) : jamais 640 ni
-    l'original. « À la une » (`une={'us': 39, 'uk': 22}`, `une_code='uk'`).
+    l'original. « À la une » (`une={'us': 42, 'uk': 22}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
@@ -1944,6 +1944,26 @@ propriétaire (règle « maquette d'abord », section 1).
     procès de l'addiction des jeunes (Los Angeles, 2026), citation de Frances Haugen ; rien sur la désinformation (40), les
     médias (41), l'IA (42), le modèle publicitaire ni les rachats d'Instagram et de WhatsApp (38), le premier amendement (34) ni
     le 6 janvier 2021 (12)) ; « À la une » (`une={'us': 39, 'uk': 20}`, `une_code='us'`).
+    **Fiche 40 « Les fausses informations » en ligne** (11 décembre 2026, Premium, module `fiches/fausses.py`, images
+    `etats-unis/images/fausses-*.webp`, pancarte « Trump is fake news » de la Marche pour la vérité (San Francisco, 2017) en héros ;
+    presse jaune et explosion du Maine, arrêt Alvarez (le mensonge protégé, seule la diffamation punie), usine à trolls russe de 2016,
+    rumeurs sur les vaccins et site des CDC, fin de la vérification des faits chez Meta et fermeture du bureau contre la
+    désinformation étrangère ; carte d'article = le centre britannique contre la désinformation ; rien sur la section 230 ni Trump
+    banni de Twitter (39), Brandenburg ni Kimmel (34), le 6 janvier 2021 (12), les médias ni Fox News (41), l'IA (42) ni les
+    5 182 cas de rougeole (carte de la fiche 27)) ; « À la une » (`une={'us': 40, 'uk': 21}`, `une_code='us'`).
+    **Fiche 41 « Les médias et la polarisation » en ligne** (11 décembre 2026, Premium, module `fiches/medias.py`, images
+    `etats-unis/images/medias-*.webp`, kiosque à journaux de Grand Central (2011) en héros, citation de Jefferson (1787) ;
+    l'époque des trois grandes chaînes et de Cronkite, fin de la doctrine d'équité et talk radio, Fox News, accord Fox-Dominion,
+    fin des fonds publics pour NPR et PBS ; confiance (Gallup), audiences du câble, déserts d'information ; carte d'article = la
+    fin du Late Show ; rien sur la liberté de la presse, RSF, Kimmel ni l'interdiction de CNN (34), les réseaux sociaux (39), les
+    fausses informations, Giuliani ni Alex Jones (40)) ; « À la une » (`une={'us': 41, 'uk': 21}`, `une_code='us'`).
+    **Fiche 42 « L'intelligence artificielle » en ligne** (11 décembre 2026, Premium, module `fiches/ia.py`, images
+    `etats-unis/images/ia-*.webp`, Sam Altman sur la scène de TED (Vancouver, 11 avril 2025) en héros, citation de J. D. Vance au
+    sommet de Paris (11 février 2025) ; course menée par les entreprises privées (ChatGPT), lois des États faute de loi fédérale
+    (Colorado), puces et Chine (choc DeepSeek), moins d'embauches de débutants, grève des scénaristes et droit d'auteur ; carte
+    d'article = Jensen Huang devant le Sénat ; rien sur la Silicon Valley, les rachats ni la taxe sur les centres de données (38),
+    les algorithmes des réseaux sociaux (39), les fausses informations (40), les droits de douane (36), l'énergie (44) ni la Chine
+    en général (46)) ; « À la une » (`une={'us': 42, 'uk': 21}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
