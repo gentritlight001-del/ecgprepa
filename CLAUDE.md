@@ -1884,7 +1884,7 @@ propriétaire (règle « maquette d'abord », section 1).
     (1er mai 2026) et objectif de 1,5 million de logements ; carte d'article = la grève générale espagnole pour le logement (aucun
     article du site sur le logement au Royaume-Uni) ; rien sur le « près d'un million » d'acheteurs ni le mot « the Right to Buy »
     (03), la « bedroom tax » (24) ni le zonage et Housing First (fiche 26 des États-Unis). Les photos de Becontree et de Grenfell
-    viennent de l'ancien chapitre ; `logement-terraced.webp`, inutile, est supprimée. « À la une » (`une={'us': 43, 'uk': 25}`, `une_code='uk'`).
+    viennent de l'ancien chapitre ; `logement-terraced.webp`, inutile, est supprimée. « À la une » (`une={'us': 47, 'uk': 25}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
@@ -1995,6 +1995,39 @@ propriétaire (règle « maquette d'abord », section 1).
     deux fois, Massachusetts v. EPA et constat de danger abrogé en 2026, climat devenu marqueur partisan (Al Gore), subventions de l'IRA
     plutôt que taxe carbone ; carte d'article = « Trump enterre le climat » ; rien sur la production d'énergie (44), la Cour suprême en
     général (11) ni les fausses informations (40)) ; « À la une » (`une={'us': 43, 'uk': 22}`, `une_code='us'`).
+    **Fiche 44 « L'énergie » en ligne** (11 décembre 2026, Premium, module `fiches/energie.py`, images
+    `etats-unis/images/energie-*.webp`, chevalet de pompage du bassin permien (Monahans, 4 mars 2026) en héros, citation de
+    George W. Bush (« America is addicted to oil », 31 janvier 2006) ; dernière fiche du thème « Économie, numérique, climat » :
+    énergie bon marché et mode de vie (puits de Drake, 1859), choc de 1973 et indépendance énergétique, révolution du schiste et
+    exportations (2019), renouvelables portées par le marché (Texas, parcs éoliens en mer), retour de la demande d'électricité
+    (Three Mile Island et Microsoft) ; carte d'article = la Fed face à l'énergie chère ; rien sur l'accord de Paris, l'EPA ni l'IRA
+    (43), les centres de données en eux-mêmes (42) ni Standard Oil (38)) ; « À la une » (`une={'us': 44, 'uk': 23}`,
+    `une_code='us'`).
+    **Fiche 45 « La politique étrangère » en ligne** (11 décembre 2026, Premium, module `fiches/politique.py`, images
+    `etats-unis/images/monde-*.webp`, soldats américains du bataillon de l'OTAN en Pologne (2020) en héros, citation du Message
+    d'adieu de Washington (1796) ; première fiche du thème « Le monde » : repli ou engagement (Pearl Harbor), garantie de l'OTAN
+    (5 % en 2035), gendarme du monde (Tempête du désert), Amérique latine (Monroe, capture de Maduro), « America First » et
+    l'Ukraine ; le Moyen-Orient en dates (Camp David, accords d'Abraham, Charm el-Cheikh) ; carte d'article = Hegseth à Caracas
+    (édition hispanophone) ; rien sur la guerre froide (05), le 11 septembre et l'Irak (06), les pouvoirs de guerre (09), le Tonkin
+    ni Versailles (10), la guerre en Iran (fiche d'actualité), la Chine (46) ni le soft power (47) ; photo de Maduro capturé, yeux
+    bandés, écartée) ; « À la une » (`une={'us': 45, 'uk': 24}`, `une_code='us'`).
+    **Fiche 46 « Les relations avec la Chine » en ligne** (11 décembre 2026, Premium, module `fiches/chine.py`, images
+    `etats-unis/images/chine-*.webp`, Nixon devant la Grande Muraille (Badaling, 24 février 1972) en héros, citation de Nixon
+    (« Asia After Viet Nam », Foreign Affairs, octobre 1967) ; deuxième fiche du thème « Le monde » : rapprochement de 1972 contre
+    l'URSS, pari de l'engagement (Deng à la Maison-Blanche, 1979), Taïwan et l'ambiguïté stratégique (Pelosi à Taipei, 2022),
+    consensus des deux partis contre Pékin (ballon abattu, 2023), rivalité gérée (trêve de Busan, sommets de 2026, piège de
+    Thucydide) ; carte d'article = la visite d'État de Trump à Pékin (mai 2026) ; rien sur l'OMC, le choc chinois ni la guerre
+    commerciale de 2018 (36), les puces et DeepSeek (42), les ogives chinoises (05), les dépenses militaires (45) ni le soft power
+    (47) ; photo de la poignée de main Nixon-Mao écartée, attribuée à AP) ; « À la une » (`une={'us': 46, 'uk': 24}`,
+    `une_code='us'`).
+    **Fiche 47 « Le soft power » en ligne** (11 décembre 2026, Premium, module `fiches/softpower.py`, images
+    `etats-unis/images/soft-*.webp`, Times Square la nuit (2019) en héros, citation de Joseph Nye (Soft Power, 2004) ; dernière
+    fiche du thème « Le monde » et de la liste des États-Unis (47 fiches faites) : le concept de Nye et le smart power, culture de
+    masse et « Tchernobyl culturel » d'Euro Disney (1992), ambassadeurs du jazz de la guerre froide (1956), loi Fulbright (1946),
+    démantèlement de l'USAID et de la Voix de l'Amérique (2025) ; chiffres : classement du soft power 2026, image des États-Unis en
+    France (Pew), part des films américains en France (CNC), programmes de l'USAID supprimés ; carte d'article = GTA VI (édition
+    mondiale) ; rien sur le plan Marshall (05), les GAFAM (38), Open Doors (32, 46), le rêve américain (17) ni la Chine en général
+    (46)) ; « À la une » (`une={'us': 47, 'uk': 24}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
