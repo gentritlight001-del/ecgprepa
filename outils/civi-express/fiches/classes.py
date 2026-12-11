@@ -71,7 +71,7 @@ FICHE = {
         'article': '../../../../actualites/en/images/uk-burnham-brexit-neet-plan-jeunes-2026.webp',
     },
     'mots': [
-        ('a public school', 'une grande école privée (« public school »)'),
+        ('a public school', 'une école privée d’élite'),
         ('a grammar school', 'un lycée public sélectif'),
         ('the eleven-plus', 'l’examen de sélection à 11 ans'),
         ('a comprehensive school', 'un établissement public non sélectif'),
@@ -199,7 +199,7 @@ TEXTE = {
             {'date': '1er sept. 2026',
              'texte': ('Plus de <strong>3 millions</strong> d’enfants ont droit aux repas scolaires gratuits.')},
             {'date': '14 juil. 2026',
-             'texte': ('L’écart des élèves défavorisés atteint <strong>19 mois</strong> au GCSE, un record.')},
+             'texte': ('L’écart des élèves défavorisés atteint <strong>19 mois</strong> au GCSE, au plus haut depuis 2013.')},
         ],
     },
     'en': {
@@ -294,7 +294,7 @@ TEXTE = {
             {'date': '1 Sept. 2026',
              'texte': ('More than <strong>3 million</strong> children are entitled to free school meals.')},
             {'date': '14 July 2026',
-             'texte': ('The gap for disadvantaged pupils reaches <strong>19 months</strong> at GCSE, a record.')},
+             'texte': ('The gap for disadvantaged pupils reaches <strong>19 months</strong> at GCSE, its widest since 2013.')},
         ],
     },
 }
