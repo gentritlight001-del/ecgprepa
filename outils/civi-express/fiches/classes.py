@@ -58,7 +58,7 @@ FICHE = {
         {'img': 'butler', 'cadre': '50% 45%'},
         {'img': 'comprehensive', 'cadre': '50% 50%'},
         {'img': 'frais', 'cadre': '35% 30%'},
-        {'img': 'ascot', 'cadre': '50% 40%'},
+        {'img': 'ascot', 'cadre': '50% 55%'},
         {'img': 'eton', 'cadre': '50% 50%'},
     ],
     'images': {
@@ -148,8 +148,8 @@ TEXTE = {
              'texte': ('Avec 161 000 réponses, la BBC et des sociologues dessinent <strong>sept classes</strong>, de '
                        'l’« élite » (6 %) au « précariat ». Elles mêlent argent, <strong>relations</strong> et goûts '
                        'culturels : l’accent, les loisirs et les sorties trahissent encore l’origine.'),
-             'legende': ('Royal Ascot, juin 2006 : chapeaux haut-de-forme et tenues de cérémonie dans l’enceinte royale '
-                         'des courses, un rendez-vous de la haute société.'),
+             'legende': ('Ascot, juin 2006 : la foule devant la grande tribune pendant Royal Ascot, les courses où la haute '
+                         'société se montre chaque année.'),
              'credit': 'Photo : Troxx, CC BY-SA 3.0'},
             {'annee': '2025', 'repere': '1er janvier · La TVA sur les écoles privées',
              'titre': 'Les « public schools » forment toujours l’élite.',
@@ -244,8 +244,8 @@ TEXTE = {
              'texte': ('With 161,000 responses, the BBC and sociologists drew up <strong>seven classes</strong>, from the '
                        '“elite” (6%) to the “precariat”. They mix money, <strong>connections</strong> and cultural '
                        'tastes: accent, hobbies and outings still betray where you come from.'),
-             'legende': ('Royal Ascot, June 2006: top hats and morning dress in the Royal Enclosure of the races, a '
-                         'fixture of high society.'),
+             'legende': ('Ascot, June 2006: the crowd in front of the grandstand during Royal Ascot, the race meeting where '
+                         'high society shows itself every year.'),
              'credit': 'Photo: Troxx, CC BY-SA 3.0'},
             {'annee': '2025', 'repere': '1 January · VAT on private schools',
              'titre': 'Public schools still train the elite.',
