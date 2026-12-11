@@ -1885,6 +1885,14 @@ propriétaire (règle « maquette d'abord », section 1).
     article du site sur le logement au Royaume-Uni) ; rien sur le « près d'un million » d'acheteurs ni le mot « the Right to Buy »
     (03), la « bedroom tax » (24) ni le zonage et Housing First (fiche 26 des États-Unis). Les photos de Becontree et de Grenfell
     viennent de l'ancien chapitre ; `logement-terraced.webp`, inutile, est supprimée. « À la une » (`une={'us': 47, 'uk': 25}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 26 « Le NHS » en ligne** (11 décembre 2026, Premium, module `fiches/nhs.py`, images
+    `royaume-uni/images/nhs-*.webp` + `sante-bevan-park-hospital-1948.webp`, annonce de presse écossaise « Your new National Health
+    Service » (mai 1948, domaine public) en héros, citation de Nigel Lawson (« the closest thing the English people have to a
+    religion », 1992)) : ouverture du 5 juillet 1948 et gratuité financée par l'impôt, forfaits de 1951-1952 et démission de
+    Bevan (9,90 £ par ordonnance en Angleterre), marché intérieur de 1990 et PFI, applaudissements du jeudi pendant le Covid,
+    listes d'attente record et grèves des internes depuis mars 2023 ; carte d'article = la méningite B du Kent (seul article du
+    site sur le NHS) ; rien sur Beveridge ni l'État-providence en général (24), ni le système de santé américain (fiche 27 des
+    États-Unis). « À la une » (`une={'us': 47, 'uk': 26}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
