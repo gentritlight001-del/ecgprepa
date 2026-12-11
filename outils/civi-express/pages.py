@@ -50,7 +50,7 @@ IMAGES_EN = IMAGES = {
            14: 'royaume-uni/images/global-yokosuka-2021.webp', 15: 'royaume-uni/images/special-windsor-2025.webp',
            16: 'royaume-uni/images/commonwealth-drapeaux-westminster.webp', 17: 'royaume-uni/images/memoire-rhodes-oriel.webp',
            18: 'royaume-uni/images/asile-heros.webp', 19: 'royaume-uni/images/racisme-carnaval.webp',
-           20: 'royaume-uni/images/genre-pankhurst-arrestation-1914.webp', 22: 'royaume-uni/images/education-eton.webp',
+           20: 'royaume-uni/images/genre-fawcett.webp', 22: 'royaume-uni/images/education-eton.webp',
            23: 'royaume-uni/images/pauvrete-manifestation-cout-vie-2022.webp', 24: 'royaume-uni/images/welfare-attlee-1945.webp',
            25: 'royaume-uni/images/logement-grenfell.webp', 26: 'royaume-uni/images/sante-bevan-park-hospital-1948.webp',
            27: 'royaume-uni/images/city-skyline.webp', 29: 'royaume-uni/images/medias-broadcasting-house.webp',
@@ -298,10 +298,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 36, 'uk': 19}, une_index=True,
+                   suj_pays={('us', k): v for k, v in SUJ_US.items()}, une={'us': 36, 'uk': 20}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
-                   une_code='us',
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre les droits de douane américains, de Hamilton à la guerre commerciale de Trump.',
+                   une_code='uk',
+                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre les inégalités de genre au Royaume-Uni, des suffragettes au Parlement record de 2024.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':

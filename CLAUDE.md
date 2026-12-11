@@ -1840,6 +1840,12 @@ propriétaire (règle « maquette d'abord », section 1).
     (David Iliff, 2006) en héros) : génération Windrush et émeutes de 1958, Powell et les lois sur les relations raciales,
     rapport Macpherson et racisme institutionnel, discours de Munich de Cameron (2011), émeutes de l'été 2024 ; rien sur les petits
     bateaux, le Rwanda ni le solde migratoire (18), les drapeaux de 2025 ni Southgate (12). « À la une » (`une={'us': 33, 'uk': 19}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 20 « Les inégalités de genre » en ligne** (11 décembre 2026, Premium, module `fiches/egalite.py`,
+    images `royaume-uni/images/genre-*.webp`, statue de Millicent Fawcett sur la place du Parlement (Anthony O'Neil, 2018) en
+    héros) : suffragettes et vote des femmes (1918, 1928), Dagenham et l'Equal Pay Act (1970), écart de salaire publié depuis
+    2017 et maternité, meurtre de Sarah Everard et violences faites aux femmes, Parlement record de 2024 ; carte d'article =
+    l'avortement aux États-Unis (aucun article du site sur les femmes au Royaume-Uni) ; rien sur Friedan, Title IX, #MeToo ni le
+    plafond de verre (fiche 24 des États-Unis), ni le scrutin de 2024 en général (08). « À la une » (`une={'us': 36, 'uk': 20}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
