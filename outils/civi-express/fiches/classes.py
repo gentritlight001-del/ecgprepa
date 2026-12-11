@@ -53,7 +53,7 @@ FICHE = {
              'description': ('Fiche express sur l’école et les classes sociales au Royaume-Uni : la loi Butler et le '
                              '« eleven-plus », les comprehensive schools, les frais d’université, la classe selon la BBC, '
                              'les public schools et la TVA de 2025. En anglais, avec une version française.')},
-    'heros': {'img': 'heros', 'cadre': '50% 50%'},
+    'heros': {'img': 'heros', 'cadre': '58% 50%'},
     'idees': [
         {'img': 'butler', 'cadre': '50% 45%'},
         {'img': 'comprehensive', 'cadre': '50% 50%'},
@@ -114,8 +114,8 @@ TEXTE = {
         'citation': ('« La lutte des classes est terminée, mais le combat pour une véritable égalité ne fait que '
                      '<span style="white-space:nowrap">commencer. »</span>'),
         'citation_src': 'Tony Blair, congrès du Parti travailliste, Bournemouth, 28 septembre 1999 (traduit)',
-        'heros_alt': ('Des élèves de Harrow en canotier et costume sombre marchent au pas en rangs, sous les ordres d’un '
-                      'sergent'),
+        'heros_alt': ('Des élèves de Harrow en canotier, veste sombre et pantalon clair marchent au pas en rangs, '
+                      'précédés d’un officier'),
         'heros_legende': ('Harrow, novembre 1927 : les élèves de la public school, coiffés de leur canotier, font '
                           'l’exercice militaire sous les ordres d’un sergent-major.'),
         'heros_credit': 'Photo : auteur inconnu, Spaarnestad Photo, domaine public',
@@ -212,7 +212,7 @@ TEXTE = {
         'citation': ('“The class war is over but the struggle for true equality has only just '
                      '<span style="white-space:nowrap">begun.”</span>'),
         'citation_src': 'Tony Blair, Labour Party conference, Bournemouth, 28 September 1999',
-        'heros_alt': 'Harrow pupils in straw boaters and dark suits march in ranks, drilled by a sergeant',
+        'heros_alt': 'Harrow pupils in straw boaters, dark jackets and light trousers march in ranks, led by an officer',
         'heros_legende': ('Harrow, November 1927: pupils of the public school, in their straw boaters, drill under a '
                           'sergeant major.'),
         'heros_credit': 'Photo: unknown author, Spaarnestad Photo, public domain',
