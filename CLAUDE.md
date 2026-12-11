@@ -1877,6 +1877,14 @@ propriétaire (règle « maquette d'abord », section 1).
     aides) ; rien sur Rowntree, la limite des deux enfants ni les banques alimentaires (23), la création du NHS et Bevan (26)
     ni le logement (25). L'ancienne image `welfare-attlee-1945.webp` (Attlee à Potsdam), devenue inutile, est supprimée.
     « À la une » (`une={'us': 43, 'uk': 24}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 25 « Le logement » en ligne** (11 décembre 2026, Premium, module `fiches/logementuk.py`, images
+    `royaume-uni/images/logement-*.webp`, tentes de sans-abri de Tottenham Court Road (Camden, 4 avril 2024) en héros, citation de
+    Lloyd George à Wolverhampton (23 novembre 1918)) : loi Addison et council houses (1919), Right to Buy vu par la fonte du parc
+    social (31 % à 16 %), buy-to-let et génération locataire (1996), incendie de Grenfell (2017), fin des expulsions sans motif
+    (1er mai 2026) et objectif de 1,5 million de logements ; carte d'article = la grève générale espagnole pour le logement (aucun
+    article du site sur le logement au Royaume-Uni) ; rien sur le « près d'un million » d'acheteurs ni le mot « the Right to Buy »
+    (03), la « bedroom tax » (24) ni le zonage et Housing First (fiche 26 des États-Unis). Les photos de Becontree et de Grenfell
+    viennent de l'ancien chapitre ; `logement-terraced.webp`, inutile, est supprimée. « À la une » (`une={'us': 47, 'uk': 25}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
