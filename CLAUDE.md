@@ -1898,6 +1898,12 @@ propriétaire (règle « maquette d'abord », section 1).
     l'actionnaire, 401(k) et retraite en Bourse, plan de sauvetage de 2008, Occupy Wall Street ; rien sur la crise de 1929 (04), la
     date du 15 septembre 2008 (17), la part du patrimoine (18), les droits de douane (36), la dette (37) ni les GAFAM (38)) ;
     « À la une » (`une={'us': 35, 'uk': 19}`, `une_code='us'`).
+    **Fiche 36 « Les droits de douane » en ligne** (11 décembre 2026, Premium, module `fiches/douane.py`, images
+    `etats-unis/images/douane-*.webp`, grues du port de Long Beach (2009) en héros ; recette fondatrice de l'État et rapport de
+    Hamilton, loi Smoot-Hawley, GATT et libre-échange d'après 1945, entrée de la Chine dans l'OMC et choc chinois, « jour de la
+    libération » et droits-sanctions (Brésil, Inde), qui paie la taxe ; rien sur l'IEEPA ni l'arrêt du 20 février 2026 (07, 09),
+    la délégation du Congrès (10), le lobbying (13), l'ALENA (20) ni les droits liés au fentanyl (28)) ; « À la une »
+    (`une={'us': 36, 'uk': 19}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
