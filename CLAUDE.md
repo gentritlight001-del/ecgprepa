@@ -1910,6 +1910,13 @@ propriétaire (règle « maquette d'abord », section 1).
     libération » et droits-sanctions (Brésil, Inde), qui paie la taxe ; rien sur l'IEEPA ni l'arrêt du 20 février 2026 (07, 09),
     la délégation du Congrès (10), le lobbying (13), l'ALENA (20) ni les droits liés au fentanyl (28)) ; « À la une »
     (`une={'us': 36, 'uk': 19}`, `une_code='us'`).
+    **Fiche 37 « La dette publique » en ligne** (11 décembre 2026, Premium, module `fiches/dette.py`, images
+    `etats-unis/images/dette-*.webp`, bâtiment du Trésor à Washington (2023) en héros ; dette fondatrice de Hamilton (reprise des
+    dettes des États, 1790), guerres et record de 106 % du PIB en 1946, déficits des deux partis depuis les derniers excédents,
+    plafond de la dette et perte du AAA en 2011, intérêts qui dépassent la défense ; citation de Hamilton à Robert Morris (1781) ;
+    rien sur les shutdowns (10), le portrait de Hamilton et les recettes de douane (36), le sauvetage de 2008 (35) ni la loi du
+    4 juillet 2025 (18, 29) ; le compteur de la dette, très panoramique, est posé sur un fond flou de la même photo) ; « À la une »
+    (`une={'us': 37, 'uk': 20}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
