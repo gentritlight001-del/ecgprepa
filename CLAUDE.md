@@ -1917,6 +1917,13 @@ propriétaire (règle « maquette d'abord », section 1).
     rien sur les shutdowns (10), le portrait de Hamilton et les recettes de douane (36), le sauvetage de 2008 (35) ni la loi du
     4 juillet 2025 (18, 29) ; le compteur de la dette, très panoramique, est posé sur un fond flou de la même photo) ; « À la une »
     (`une={'us': 37, 'uk': 20}`, `une_code='us'`).
+    **Fiche 38 « Les géants du numérique (GAFAM) » en ligne** (11 décembre 2026, Premium, module `fiches/gafam.py`, images
+    `etats-unis/images/gafam-*.webp`, panneau Google à l'entrée du Googleplex (Mountain View, 2014) en héros ; écosystème de la
+    Silicon Valley (garage HP, Pentagone, capital-risque), effets de réseau et rachats (Instagram, WhatsApp), publicité ciblée et
+    données personnelles, retour de l'antitrust (Google jugé en monopole en 2024, sans démantèlement), géants du numérique et
+    puissance américaine face à l'Europe ; rien sur les réseaux sociaux (39), les fausses informations (40), les médias (41),
+    l'IA (42), Musk donateur (13) ni l'amende de Meta au Nouveau-Mexique (carte de la fiche 08)) ; « À la une »
+    (`une={'us': 38, 'uk': 20}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
