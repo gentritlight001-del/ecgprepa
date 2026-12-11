@@ -1868,6 +1868,15 @@ propriétaire (règle « maquette d'abord », section 1).
     Poverty Act ; carte d'article = la cyberattaque du DWP ; rien sur Beveridge, Attlee, le crédit universel ni l'austérité
     (fiche 24), le logement (25) ni le NHS (26). Quand Wikimedia refuse les vignettes (429, « robot policy »), l'agent de
     lecture web les récupère. « À la une » (`une={'us': 43, 'uk': 23}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 24 « Le Welfare State et l'austérité » en ligne** (11 décembre 2026, Premium, module
+    `fiches/welfare.py`, images `royaume-uni/images/welfare-*.webp`, affiche « Demand the Beveridge Plan » (1944) en héros) :
+    rapport Beveridge et cinq géants (1942), « jour désigné » du 5 juillet 1948 et fin de la loi sur les pauvres, budget
+    d'urgence d'Osborne (2010) et gel des aides, Universal Credit (2013) et délai de cinq semaines, fronde travailliste sur le
+    PIP (1er juillet 2025) et rapport Timms (24 novembre 2026) ; citation de Beveridge (« a time for revolutions, not for
+    patching ») ; carte d'article = le plan Burnham pour les jeunes NEET (comme la fiche 22, seul article sur la réforme des
+    aides) ; rien sur Rowntree, la limite des deux enfants ni les banques alimentaires (23), la création du NHS et Bevan (26)
+    ni le logement (25). L'ancienne image `welfare-attlee-1945.webp` (Attlee à Potsdam), devenue inutile, est supprimée.
+    « À la une » (`une={'us': 43, 'uk': 24}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
