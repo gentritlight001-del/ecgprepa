@@ -2003,6 +2003,15 @@ propriétaire (règle « maquette d'abord », section 1).
     (édition hispanophone) ; rien sur la guerre froide (05), le 11 septembre et l'Irak (06), les pouvoirs de guerre (09), le Tonkin
     ni Versailles (10), la guerre en Iran (fiche d'actualité), la Chine (46) ni le soft power (47) ; photo de Maduro capturé, yeux
     bandés, écartée) ; « À la une » (`une={'us': 45, 'uk': 24}`, `une_code='us'`).
+    **Fiche 46 « Les relations avec la Chine » en ligne** (11 décembre 2026, Premium, module `fiches/chine.py`, images
+    `etats-unis/images/chine-*.webp`, Nixon devant la Grande Muraille (Badaling, 24 février 1972) en héros, citation de Nixon
+    (« Asia After Viet Nam », Foreign Affairs, octobre 1967) ; deuxième fiche du thème « Le monde » : rapprochement de 1972 contre
+    l'URSS, pari de l'engagement (Deng à la Maison-Blanche, 1979), Taïwan et l'ambiguïté stratégique (Pelosi à Taipei, 2022),
+    consensus des deux partis contre Pékin (ballon abattu, 2023), rivalité gérée (trêve de Busan, sommets de 2026, piège de
+    Thucydide) ; carte d'article = la visite d'État de Trump à Pékin (mai 2026) ; rien sur l'OMC, le choc chinois ni la guerre
+    commerciale de 2018 (36), les puces et DeepSeek (42), les ogives chinoises (05), les dépenses militaires (45) ni le soft power
+    (47) ; photo de la poignée de main Nixon-Mao écartée, attribuée à AP) ; « À la une » (`une={'us': 46, 'uk': 24}`,
+    `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
