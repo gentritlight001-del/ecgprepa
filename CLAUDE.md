@@ -1978,6 +1978,14 @@ propriétaire (règle « maquette d'abord », section 1).
     deux fois, Massachusetts v. EPA et constat de danger abrogé en 2026, climat devenu marqueur partisan (Al Gore), subventions de l'IRA
     plutôt que taxe carbone ; carte d'article = « Trump enterre le climat » ; rien sur la production d'énergie (44), la Cour suprême en
     général (11) ni les fausses informations (40)) ; « À la une » (`une={'us': 43, 'uk': 22}`, `une_code='us'`).
+    **Fiche 44 « L'énergie » en ligne** (11 décembre 2026, Premium, module `fiches/energie.py`, images
+    `etats-unis/images/energie-*.webp`, chevalet de pompage du bassin permien (Monahans, 4 mars 2026) en héros, citation de
+    George W. Bush (« America is addicted to oil », 31 janvier 2006) ; dernière fiche du thème « Économie, numérique, climat » :
+    énergie bon marché et mode de vie (puits de Drake, 1859), choc de 1973 et indépendance énergétique, révolution du schiste et
+    exportations (2019), renouvelables portées par le marché (Texas, parcs éoliens en mer), retour de la demande d'électricité
+    (Three Mile Island et Microsoft) ; carte d'article = la Fed face à l'énergie chère ; rien sur l'accord de Paris, l'EPA ni l'IRA
+    (43), les centres de données en eux-mêmes (42) ni Standard Oil (38)) ; « À la une » (`une={'us': 44, 'uk': 23}`,
+    `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
