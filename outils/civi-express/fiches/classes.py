@@ -56,10 +56,10 @@ FICHE = {
     'heros': {'img': 'heros', 'cadre': '58% 50%'},
     'idees': [
         {'img': 'butler', 'cadre': '50% 40%'},
-        {'img': 'comprehensive', 'cadre': '50% 50%'},
+        {'img': 'comprehensive', 'cadre': '45% 40%'},
         {'img': 'frais', 'cadre': '35% 30%'},
         {'img': 'ascot', 'cadre': '50% 55%'},
-        {'img': 'eton', 'cadre': '50% 50%'},
+        {'img': 'eton', 'cadre': '45% 35%'},
     ],
     'images': {
         'heros': 'images/classes-harrow-1927.webp',
@@ -133,8 +133,9 @@ TEXTE = {
              'texte': ('Les travaillistes demandent aux comtés d’ouvrir des <strong>comprehensive schools</strong>, sans '
                        'examen d’entrée. Ils ne l’imposent pas : 163 grammar schools survivent, et les familles aisées '
                        'achètent près des bonnes écoles, une <strong>sélection par l’adresse</strong>.'),
-             'legende': 'Mansfield : une comprehensive school, l’établissement public ouvert à tous les élèves.',
-             'credit': 'Photo : geograph.org.uk, CC BY-SA 2.0'},
+             'legende': ('Mansfield, février 2006 : la Sherwood Hall Comprehensive School, un établissement public ouvert '
+                         'à tous les élèves du quartier.'),
+             'credit': 'Photo : Geoff Dunn, geograph.org.uk, CC BY-SA 2.0'},
             {'annee': '2010', 'repere': '9 décembre · Les frais triplés',
              'titre': 'L’université s’est ouverte au plus grand nombre, mais à crédit.',
              'texte': ('Malgré des manifestations violentes, les députés portent les frais d’inscription à '
@@ -157,7 +158,8 @@ TEXTE = {
              'texte': ('Eton a formé <strong>20 Premiers ministres</strong>. Pour financer l’école publique, le '
                        'gouvernement Starmer impose une TVA de 20 % sur les frais du privé : les écoles privées ont '
                        'perdu environ <strong>30 000 élèves</strong> en un an.'),
-             'legende': 'Eton : la chapelle du collège fondé en 1440 par Henri VI, la plus célèbre des public schools.',
+             'legende': ('Eton, juillet 2009 : la chapelle du collège fondé en 1440 par Henri VI, la plus célèbre des '
+                         'public schools.'),
              'credit': 'Photo : Elliott Brown, CC BY 2.0'},
         ],
         'chiffres': [
@@ -231,8 +233,9 @@ TEXTE = {
              'texte': ('Labour asked councils to open <strong>comprehensive schools</strong>, with no entrance exam. It did '
                        'not force them: 163 grammar schools survive, and wealthy families buy homes near good schools, '
                        '<strong>selection by postcode</strong>.'),
-             'legende': 'Mansfield: a comprehensive school, the state school open to all pupils.',
-             'credit': 'Photo: geograph.org.uk, CC BY-SA 2.0'},
+             'legende': ('Mansfield, February 2006: Sherwood Hall Comprehensive School, a state school open to every '
+                         'pupil in the area.'),
+             'credit': 'Photo: Geoff Dunn, geograph.org.uk, CC BY-SA 2.0'},
             {'annee': '2010', 'repere': '9 December · Fees tripled',
              'titre': 'University opened up to the many, but on credit.',
              'texte': ('Despite violent protests, MPs raised tuition fees to <strong>£9,000 a year</strong>. Students pay '
@@ -254,7 +257,8 @@ TEXTE = {
              'texte': ('Eton has produced <strong>20 prime ministers</strong>. To fund state schools, the Starmer '
                        'government put 20% VAT on private school fees: private schools lost about <strong>30,000 '
                        'pupils</strong> in a year.'),
-             'legende': 'Eton: the chapel of the college founded in 1440 by Henry VI, the most famous public school.',
+             'legende': ('Eton, July 2009: the chapel of the college founded in 1440 by Henry VI, the most famous public '
+                         'school.'),
              'credit': 'Photo: Elliott Brown, CC BY 2.0'},
         ],
         'chiffres': [

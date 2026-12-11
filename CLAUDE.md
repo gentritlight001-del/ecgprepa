@@ -1852,6 +1852,14 @@ propriétaire (règle « maquette d'abord », section 1).
     (2024), arrêt For Women Scotland (16 avril 2025) et code de l'EHRC (2026) ; carte d'article = la Hongrie et sa loi anti-LGBTQ
     (aucun article du site sur le sujet au Royaume-Uni) ; rien sur Stonewall, le sida ni 303 Creative (fiche 25 des États-Unis),
     ni Buchanan, « woke » ou Bud Light (fiche 33), ni Holyrood en général (09). « À la une » (`une={'us': 39, 'uk': 21}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 22 « L'éducation et le système de classes » en ligne** (11 décembre 2026, Premium, module
+    `fiches/classes.py`, images `royaume-uni/images/classes-*.webp`, élèves de Harrow à l'exercice militaire (novembre 1927,
+    Spaarnestad, domaine public) en héros) : loi Butler et « eleven-plus » (1944), circulaire 10/65 et comprehensive schools,
+    frais d'université triplés (9 décembre 2010), grande enquête de la BBC sur les sept classes (2013), TVA sur les écoles
+    privées (2025) ; citation de Blair (« The class war is over », 1999) ; carte d'article = le plan Burnham pour les jeunes
+    NEET ; rien sur le financement local, les tests ni la dette étudiante américaine (fiche 32 des États-Unis), ni la citation
+    d'Orwell (12). Wikimedia n'accepte plus que les vignettes aux tailles standard (500, 960, 1280 px) : jamais 640 ni
+    l'original. « À la une » (`une={'us': 39, 'uk': 22}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
