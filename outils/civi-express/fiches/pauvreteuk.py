@@ -52,7 +52,7 @@ FICHE = {
                              'pauvreté des enfants, les travailleurs pauvres, les banques alimentaires, la crise du coût '
                              'de la vie de 2022 et la fin de la limite des deux enfants. En anglais, avec une version '
                              'française.')},
-    'heros': {'img': 'heros', 'cadre': '50% 50%'},
+    'heros': {'img': 'heros', 'cadre': '55% 50%'},
     'idees': [
         {'img': 'booth', 'cadre': '50% 50%'},
         {'img': 'toynbee', 'cadre': '50% 50%'},
@@ -113,9 +113,11 @@ TEXTE = {
         'citation': ('« Il ne s’agit pas de politique ; il s’agit '
                      '<span style="white-space:nowrap">d’humanité. »</span>'),
         'citation_src': 'Marcus Rashford, lettre ouverte aux députés sur les repas scolaires, 15 juin 2020 (traduit)',
-        'heros_alt': 'HEROS_ALT',
-        'heros_legende': 'HEROS_LEGENDE',
-        'heros_credit': 'HEROS_CREDIT',
+        'heros_alt': ('Une douzaine d’hommes en casquette et costume de travail, insigne au revers, marchent sur une '
+                      'route de campagne avec un chien en laisse'),
+        'heros_legende': ('Octobre 1936 : des chômeurs de Jarrow, ville des chantiers navals du nord-est de l’Angleterre, '
+                          'marchent jusqu’à Londres pour réclamer du travail.'),
+        'heros_credit': 'Photo : auteur inconnu, National Media Museum, sans restriction de droits connue',
         'idees': [
             {'annee': '1901', 'repere': 'Rowntree enquête à York',
              'titre': 'Le Royaume-Uni a inventé la mesure de la pauvreté.',
@@ -203,9 +205,10 @@ TEXTE = {
         'citation': ('“This is not about politics; this is about '
                      '<span style="white-space:nowrap">humanity.”</span>'),
         'citation_src': 'Marcus Rashford, open letter to MPs on free school meals, 15 June 2020',
-        'heros_alt': 'HEROS_ALT',
-        'heros_legende': 'HEROS_LEGENDE',
-        'heros_credit': 'HEROS_CREDIT',
+        'heros_alt': 'A dozen men in flat caps and working suits, badges on their lapels, walk along a country road with a dog on a lead',
+        'heros_legende': ('October 1936: unemployed men from Jarrow, a shipbuilding town in north-east England, march to '
+                          'London to demand work.'),
+        'heros_credit': 'Photo: unknown author, National Media Museum, no known copyright restrictions',
         'idees': [
             {'annee': '1901', 'repere': 'Rowntree surveys York',
              'titre': 'Britain invented the measurement of poverty.',
