@@ -1943,6 +1943,12 @@ propriétaire (règle « maquette d'abord », section 1).
     désinformation étrangère ; carte d'article = le centre britannique contre la désinformation ; rien sur la section 230 ni Trump
     banni de Twitter (39), Brandenburg ni Kimmel (34), le 6 janvier 2021 (12), les médias ni Fox News (41), l'IA (42) ni les
     5 182 cas de rougeole (carte de la fiche 27)) ; « À la une » (`une={'us': 40, 'uk': 21}`, `une_code='us'`).
+    **Fiche 41 « Les médias et la polarisation » en ligne** (11 décembre 2026, Premium, module `fiches/medias.py`, images
+    `etats-unis/images/medias-*.webp`, kiosque à journaux de Grand Central (2011) en héros, citation de Jefferson (1787) ;
+    l'époque des trois grandes chaînes et de Cronkite, fin de la doctrine d'équité et talk radio, Fox News, accord Fox-Dominion,
+    fin des fonds publics pour NPR et PBS ; confiance (Gallup), audiences du câble, déserts d'information ; carte d'article = la
+    fin du Late Show ; rien sur la liberté de la presse, RSF, Kimmel ni l'interdiction de CNN (34), les réseaux sociaux (39), les
+    fausses informations, Giuliani ni Alex Jones (40)) ; « À la une » (`une={'us': 41, 'uk': 21}`, `une_code='us'`).
   - **Épreuves du concours (anglais, 6 décembre 2026)** : le sujet « 25 years after 9/11 » (résumé analytique comparatif, essai, thème, 5 documents
     TIME / Guardian / Le Monde / 2 dessins de cagle.com), fourni par le propriétaire et remis au propre, est **dans la fiche « 25 ans après le
     11-Septembre »** (carte « Teste-toi sur un sujet de concours » avant « Pour aller plus loin », maquette V1 validée, EN et FR) : PDF en libre accès
