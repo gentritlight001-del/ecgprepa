@@ -832,6 +832,37 @@ Playwright (1440 et 390 px, `auth.js` et `editeur.js` remplacés par un script v
     1re année (1er décembre 2026, Tangui Pennec, palette sépia et cobalt). **Chapitre 2** : toile commencée
     (https://claude.ai/artifact/77DqNZFhRPnrU4dxoq9E4U) puis **arrêtée par le propriétaire** : rien n'est en ligne, repartir de ces règles
     (surtout le point 4) et lui demander quelles images il fournit.
+    **Chapitre 4 de 2e année** (Proche et Moyen-Orient, Tangui Pennec) : fait sur la toile
+    https://claude.ai/artifact/Y3ZK1TvMYsieK3Ag2ngjXL puis mis en ligne (décembre 2026) ; leçons au point 17.
+17. **Leçons du chapitre 4 de 2e année (décembre 2026), valables pour tous les chapitres** :
+    - **Rien en ligne pendant le travail sur la toile** : on retouche la toile, commentaire par commentaire, et on ne met le chapitre
+      (ou une retouche) en ligne que quand le propriétaire le dit (« mets en ligne »). Ici, la règle de la section 2 (« mettre en ligne
+      après chaque modification ») ne s'applique pas : il l'a rappelé (« arrête de mettre en ligne tant que je t'ai pas dit »).
+      Enregistrer sur la branche de travail sans PR en attendant.
+    - **Proposer avant de faire** quand la demande laisse un choix (un sujet, un film, une image, une forme) : proposer 3 ou 4 options
+      précises, recommander la meilleure, **attendre sa validation**, puis seulement rédiger. Ne rien deviner (un titre mal tapé :
+      demander, avec les candidats probables).
+    - **Aucune fiche ni encadré qui redit le texte** (rappel du point 12, le reproche le plus fréquent) : avant de publier, relire
+      chaque carte de la colonne de côté, chaque fiche de penseur et chaque encadré face au paragraphe voisin ; s'il le répète, le
+      supprimer ou le remplacer par du neuf (photo, chiffre absent du texte, schéma, citation). Une fiche de chiffres ne reprend
+      jamais un chiffre déjà écrit dans le paragraphe à côté.
+    - **Pour combler un vide de la colonne** : d'abord ajouter un chiffre neuf et sourcé à une fiche `.stats` existante (un 3e chiffre
+      sur toute la largeur : `<div style="grid-column:1/-1">`), une photo ou une fiche utile ; une feuille trombone seulement dans les
+      cas du point 4. Remesurer la sous-partie (`bal`) après chaque ajout dans le texte, encadrés compris.
+    - **Ne pas faire dire à un auteur ce qu'il n'a pas dit** : un géographe qui **définit** une notion n'a pas pour autant jugé un cas
+      (« On parle de nettoyage ethnique ; tel que le définit Stéphane Rosière, il vise un territoire… », et non « Pour Rosière, ces
+      violences relèvent du nettoyage ethnique »). Dans une fiche de penseur, ne pas laisser croire qu'une idée vient d'un livre plus
+      ancien que celui où elle figure (Filiu : « Rien » vient d'*Un historien à Gaza*, 2025, pas de l'*Histoire de Gaza* de 2012).
+    - **« À voir · Cinéma »** : un **simple encadré** `div.film-lien` dans le texte, comme celui de *Valse avec Bachir* (scotch, affiche
+      en vignette, une phrase qui dit en quoi le film éclaire le passage), lien vers la fiche cinéma de L'Humanité
+      (`humanite/cinema/<slug>.html`, même si elle n'existe pas encore). **Jamais une grande fiche** façon fiche de penseur (refusée
+      pour *NAZA*). Placé juste sous le passage concerné.
+    - Les chiffres de « L'essentiel » tiennent sur une ligne (`.st b{white-space:nowrap}`), les légendes de photo sur 2 lignes au plus.
+    - **Corrigé de dissertation de « Mes révisions »** : un sujet **transversal**, qui mobilise **tout** le chapitre (les trois parties),
+      problématisé et original plutôt qu'un intitulé plat (« X, théâtre ou acteur ? » a été jugé trop banal) ; proposer d'abord
+      4 sujets avec leur angle, attendre le choix. Faits et chiffres repris du cours seulement. Chapitre 4 de 2e année : « Le Golfe,
+      nouveau centre de gravité du Moyen-Orient ? » (objet `ESSAY`, même format que l'ancien : analyse, problématique, `alts`, plan
+      en 3 parties de 3 sous-parties, introduction, conclusion).
 
 **Corrigé de dissertation (chapitre 8 seulement, novembre 2026)** : l'onglet « Sujets » de « Mes révisions » ne montre plus que le **« Corrigé détaillé de A à Z »** du sujet « La puissance se mesure-t-elle encore à la force militaire ? » (le propriétaire a fait supprimer, le 29 novembre 2026, l'atelier en 5 étapes, la boîte à outils et les cases à remplir : ne pas les remettre sans demande). Contenu : analyse du sujet, problématique, plan, introduction rédigée, développement rédigé (chapeaux de partie, paragraphes en prose avec connecteurs, transitions fusionnées I vers II puis II vers III, pas de transition vers la conclusion), conclusion ; titres de parties = tous les mots importants du sujet ; à droite de chaque paragraphe « Lire ce paragraphe, geste par geste » (colonne étirée à la hauteur du texte, pas collante, couleurs éteintes par défaut et activables paragraphe par paragraphe) ; en revanche les encadrés violets « Pourquoi ça marche » de l'introduction et de la conclusion se **réduisent à leur texte** (pas étirés : demande du propriétaire) ; boutons « Télécharger le PDF » (téléchargement direct, sans passer par l'impression : `atDownloadPdf` fabrique le PDF avec jsPDF, `vendor/jspdf.umd.min.js`, chargé au clic ; PDF sobre en noir et blanc, police Times 11,5 pt, texte justifié avec alinéa, **sans analyse, plan ni couleur** ; mise en page choisie par le propriétaire : en-tête épuré (« ECG PRÉPA » en petites capitales espacées et centré, sujet en gros sur 2 lignes, « Sujet de dissertation · HGG, chapitre 8 » en italique, petit filet centré ; pas de barre épaisse ni de texte à droite : refusé), titres INTRODUCTION / DÉVELOPPEMENT / CONCLUSION **centrés** (largeur calculée avec l'espacement des lettres, sinon ils paraissent décalés), introduction en **3 alinéas** (accroche ; définition des termes avec le contexte ; problématique et annonce du plan), parties I, II, III en gras, sous-parties A, B, C en italique gras, transitions en paragraphes, signature de fin (« Corrigé rédigé · Chapitre 8, <titre du chapitre> », « ECG-PREPA.FR »), pied de page « ECG Prépa · HGG 1re année · Chapitre 8 » et « n / N » ; en-tête compact pour que la page 1 soit pleine, jamais de ligne seule en haut ou en bas de page, un titre jamais seul en bas de page. Contrôle : télécharger le PDF avec Playwright (`acceptDownloads`), `pdftoppm`, regarder les pages ; `atBlocks()` donne le contenu, `atDownloadPdf()` la mise en page) et « Copier le corrigé ». Données dans le script de la page : `ESSAY`, `AT_SUBS`, `AT_RS`, `AT_PARTS`, `AT_PROBS`, `AT_INTRO_NOTES`, `AT_INTRO_FULL`, `AT_CONCL_FULL` ; code : bloc « Atelier dissertation » et CSS `.at-*`. Pour un autre sujet : remplacer ces constantes. Les autres chapitres gardent l'ancien onglet ; ne pas l'étendre sans demande.
 
