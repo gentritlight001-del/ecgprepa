@@ -90,23 +90,24 @@ class Rendu:
     def idees(self):
         p, L = self.p, self.L
         cours = 'cours' in self.T['idees'][0]
-        H = self.F.get('hauteur_idees', 580) if cours else 452
+        H = (self.T.get('hauteur_idees') or self.F.get('hauteur_idees', 580)) if cours else 452
         out = (f'<div style="position:relative;{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["idees"]}</h2>'
                f'<span style="font-size:13px;color:#5b6372">{L["idees_c"] if cours else L["idees_s"]}</span></div>')
-        out += ''.join(f'<input type="radio" name="{p}" id="{p}{k}" style="position:absolute;opacity:0;pointer-events:none"{" checked" if k == 0 else ""}>' for k in range(5))
+        out += ''.join(f'<input type="radio" name="{p}" id="{p}{k}" style="position:fixed;top:0;left:0;opacity:0;pointer-events:none"{" checked" if k == 0 else ""}>' for k in range(5))
         out += '<div class="st" style="margin:18px 0 0;border-radius:22px;overflow:hidden;border:1px solid #e4e0d6;display:flex">'
         for k, (fi, ti) in enumerate(zip(self.F['idees'], self.T['idees'])):
             src = self.i(fi['img'])
             if cours:
-                out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:{H}px">\n'
-                        f'<div style="position:relative;background:{ENC};height:{H}px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
+                out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:{H}px">\n'
+                        f'<div style="position:relative;background:{ENC};min-height:{H}px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
                         f'<div style="position:absolute;left:0;right:0;bottom:0;padding:50px 24px 18px;background:linear-gradient(transparent,rgba(10,14,28,.85));color:#fff;font-size:13px">{self.n(ti["legende"])} '
                         f'<span style="color:#cdd3e0;font-size:11.5px">{self.n(ti["credit"])}</span></div>\n'
                         f'<label for="{p}{(k - 1) % 5}" style="{FLECHE.format(c="left")}">←</label><label for="{p}{(k + 1) % 5}" style="{FLECHE.format(c="right")}">→</label></div>\n'
-                        f'<div style="position:relative;overflow:hidden;padding:28px 34px;background:#fff;height:{H}px">\n'
+                        f'<div style="position:relative;overflow:hidden;padding:28px 34px;background:#fff;min-height:{H}px">\n'
                         f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ROUGE}">{L["idee"].format(n=k + 1)}</div>'
                         f'<b style="font:700 46px/.85 Fraunces,serif;color:{ENC}">{ti["annee"]}</b></div>\n'
-                        f'<div style="border-top:1.5px solid {ENC};margin-top:14px"></div>\n'
+                        f'<div style="margin-top:6px;text-align:right;font:600 11.5px/1.4 {self.police};letter-spacing:.1em;text-transform:uppercase;color:{ROUGE}">{self.n(ti["repere"])}</div>\n'
+                        f'<div style="border-top:1.5px solid {ENC};margin-top:12px"></div>\n'
                         f'<h2 style="font:700 26px/1.15 Fraunces,serif;margin:14px 0 0">{self.n(ti["titre"])}</h2>\n'
                         + ''.join(f'<p style="font-size:16px;line-height:1.62;color:#2c3550;margin:{12 if j == 0 else 10}px 0 0">{self.n(par)}</p>' for j, par in enumerate(ti['cours']))
                         + '\n</div></div>')

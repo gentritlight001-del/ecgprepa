@@ -1599,8 +1599,13 @@ propriétaire (règle « maquette d'abord », section 1).
   Royaume-Uni, L'immigration et l'asile, `fiches/asile.py`) : chaque idée du carrousel reçoit un champ `cours` = **deux paragraphes**
   (l'explication, puis les exemples racontés dans la phrase, expliqués pour un élève qui ne les connaît pas : « Stop the boats »,
   « one in, one out », la barge Bibby Stockholm…), exemples en rouge gras `<b class="exm">…</b>` (`.f .exm` de `fiche.py`), gras
-  surligné `<strong>` gardé. Diapositive : photo à gauche (0,9 fr), texte à droite (1,1 fr), 580 px de haut (`hauteur_idees` dans
-  `FICHE` si besoin ; mesurer qu'aucun texte ne dépasse, en FR et en EN), plus de ligne « repère » ni de `texte`. **Les nombres des
+  surligné `<strong>` gardé. Diapositive : photo à gauche (0,9 fr), texte à droite (1,1 fr), « Idée N sur 5 », l'année et **sa ligne « repère »** dessous
+  (remise à la demande du propriétaire), puis titre et cours ; plus de `texte`. **Hauteur par langue** : `'hauteur_idees'` dans
+  `TEXTE['fr']` et `TEXTE['en']` (hauteur minimale, `min-height` : un texte plus long agrandit la diapositive au lieu d'être coupé),
+  réglée sur la diapositive la plus longue de la langue, mesurée avec Playwright (bas du dernier paragraphe) ; viser au plus une ligne
+  de vide sous les autres, sinon ajouter une phrase vérifiée (« pas de vide », demande du propriétaire). Les boutons radio du carrousel
+  sont en `position:fixed` (en `absolute`, le clic sur une vignette ou une flèche faisait remonter la page jusqu'à eux : corrigé pour
+  toutes les fiches le 12 décembre 2026). **Les nombres des
   « 4 chiffres » ne se répètent pas dans le cours et les « 5 dates » n'y figurent pas** (dates neuves). Ligne du héros : « à lire en
   10 minutes » / « 10-minute read ». Les autres fiches gardent l'ancien affichage tant qu'elles ne sont pas réécrites : à reprendre
   une à une quand le propriétaire le demande.

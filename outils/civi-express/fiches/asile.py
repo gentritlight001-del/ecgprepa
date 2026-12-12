@@ -114,6 +114,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
+        'hauteur_idees': 570,
         'ligne': 'Royaume-Uni · Fiche 18 · à lire en 10 minutes',
         'maj': '12 décembre 2026',
         'titre_h1': 'L’immigration<br>et l’asile',
@@ -167,7 +168,7 @@ TEXTE = {
              'legende': 'Portland, juillet 2023 : la barge Bibby Stockholm, amarrée dans le port pour loger des demandeurs d’asile.',
              'credit': 'Photo : Ashley Smith, CC BY-SA 4.0',
              'cours': ['Tant que leur dossier n’est pas tranché, l’État doit loger les demandeurs d’asile sans ressources. Comme les dossiers s’accumulent, il loue des <strong>hôtels</strong>, puis cherche des solutions moins chères.',
-                       'La plus célèbre est <b class="exm">la barge Bibby Stockholm</b>, amarrée à Portland en 2023 : quatre jours après l’arrivée des premiers occupants, des traces de légionelle obligent à évacuer 39 personnes. À <b class="exm">Epping</b>, près de Londres, l’été 2025 montre que l’hébergement peut enflammer une ville : un demandeur d’asile logé au Bell Hotel est inculpé d’agression sexuelle sur une adolescente, et les manifestations devant l’hôtel gagnent d’autres villes. Le gouvernement promet de <strong>fermer tous les hôtels</strong>.']},
+                       'La plus célèbre est <b class="exm">la barge Bibby Stockholm</b>, amarrée à Portland en 2023 : quatre jours après l’arrivée des premiers occupants, des traces de légionelle obligent à évacuer 39 personnes. Les hôtels coûtent alors <strong>8 millions de livres par jour</strong>, et ces sites censés être moins chers devaient finalement coûter 46 millions de plus. À <b class="exm">Epping</b>, près de Londres, l’été 2025 montre que l’hébergement peut enflammer une ville : un demandeur d’asile logé au Bell Hotel est inculpé d’agression sexuelle sur une adolescente, et les manifestations devant l’hôtel gagnent d’autres villes. Le gouvernement promet de <strong>fermer tous les hôtels</strong>.']},
             {'annee': '2025', 'repere': '17 nov. · La réforme Mahmood',
              'titre': 'Sous la pression de Reform UK, la gauche au pouvoir durcit l’asile à son tour.',
              'texte': ('Sur le modèle danois, le <strong>statut de réfugié</strong> devient temporaire : réexaminé tous '
@@ -221,6 +222,7 @@ TEXTE = {
         ],
     },
     'en': {
+        'hauteur_idees': 515,
         'ligne': 'United Kingdom · Fiche 18 · 10-minute read',
         'maj': '12 December 2026',
         'titre_h1': 'Immigration<br>and asylum',
@@ -270,7 +272,7 @@ TEXTE = {
              'legende': 'Portland, July 2023: the Bibby Stockholm barge, moored in the port to house asylum seekers.',
              'credit': 'Photo: Ashley Smith, CC BY-SA 4.0',
              'cours': ['Until their claim is decided, the state must house asylum seekers who have no means of support. As cases piled up, it rented <strong>hotels</strong>, then looked for cheaper options.',
-                       'The best known was <b class="exm">the Bibby Stockholm barge</b>, moored in Portland in 2023: four days after the first residents arrived, traces of legionella forced 39 people off. In <b class="exm">Epping</b>, near London, the summer of 2025 showed that housing can set a town alight: an asylum seeker living at the Bell Hotel was charged with sexually assaulting a teenage girl, and protests outside the hotel spread to other towns. The government has promised to <strong>close every hotel</strong>.']},
+                       'The best known was <b class="exm">the Bibby Stockholm barge</b>, moored in Portland in 2023: four days after the first residents arrived, traces of legionella forced 39 people off. Hotels then cost <strong>£8 million a day</strong>, and these sites, meant to be cheaper, were set to cost £46 million more. In <b class="exm">Epping</b>, near London, the summer of 2025 showed that housing can set a town alight: an asylum seeker living at the Bell Hotel was charged with sexually assaulting a teenage girl, and protests outside the hotel spread to other towns. The government has promised to <strong>close every hotel</strong>.']},
             {'annee': '2025', 'repere': '17 Nov. · The Mahmood reform',
              'titre': 'Under pressure from Reform UK, the left in power tightens asylum in turn.',
              'texte': ('On the Danish model, <strong>refugee status</strong> becomes temporary: reviewed every 30 months, '
