@@ -1098,6 +1098,38 @@ window.ECG_FC_CATALOGUE = [
   "v": "99dfc60ec8"
  },
  {
+  "id": "hgg2-ch5",
+  "matiere": "hgg",
+  "annee": 2,
+  "num": 5,
+  "type": "cours",
+  "titre": "La construction des territoires africains",
+  "court": "Chapitre 5",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "deuxieme_annee/hgg/chapitre-5-hgg.html",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Des territoires inventés, puis appropriés",
+    "n": 28
+   },
+   {
+    "id": "II",
+    "nom": "II · Des sociétés plurielles",
+    "n": 22
+   },
+   {
+    "id": "III",
+    "nom": "III · Pouvoir, gouvernance et démocratie",
+    "n": 25
+   }
+  ],
+  "n": 75,
+  "v": "47bc3de18c"
+ },
+ {
   "id": "humanite-cours1",
   "matiere": "humanite",
   "annee": 0,
