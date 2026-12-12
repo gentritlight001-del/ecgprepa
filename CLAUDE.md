@@ -1594,6 +1594,16 @@ propriétaire (règle « maquette d'abord », section 1).
   trois parties qui renvoie aux éléments de la fiche : **à reprendre plus tard**), tout ce qui est écrit en trop. Principes de ses
   retours : peu de texte, chiffres réels comparés en barres, cartes blanches propres, des images à la place des aplats de couleur, des
   choix proposés à chaque étape et un seul retouché à la fois.
+- **Idées écrites « comme un cours », avec des exemples** (maquette K validée par le propriétaire le 12 décembre 2026, toile
+  « Civi express : où placer les exemples », https://claude.ai/artifact/KfgZdqfjh9B5vBCk1Yc4Q9 ; faite sur la fiche 18 du
+  Royaume-Uni, L'immigration et l'asile, `fiches/asile.py`) : chaque idée du carrousel reçoit un champ `cours` = **deux paragraphes**
+  (l'explication, puis les exemples racontés dans la phrase, expliqués pour un élève qui ne les connaît pas : « Stop the boats »,
+  « one in, one out », la barge Bibby Stockholm…), exemples en rouge gras `<b class="exm">…</b>` (`.f .exm` de `fiche.py`), gras
+  surligné `<strong>` gardé. Diapositive : photo à gauche (0,9 fr), texte à droite (1,1 fr), 580 px de haut (`hauteur_idees` dans
+  `FICHE` si besoin ; mesurer qu'aucun texte ne dépasse, en FR et en EN), plus de ligne « repère » ni de `texte`. **Les nombres des
+  « 4 chiffres » ne se répètent pas dans le cours et les « 5 dates » n'y figurent pas** (dates neuves). Ligne du héros : « à lire en
+  10 minutes » / « 10-minute read ». Les autres fiches gardent l'ancien affichage tant qu'elles ne sont pas réécrites : à reprendre
+  une à une quand le propriétaire le demande.
 - **Consignes valables pour TOUTES les fiches express** (propriétaire, 6 décembre 2026 : « ça vaut pour chaque fiche ») : des **idées claires, efficaces, utiles,
   réutilisables facilement dans une copie** (chaque idée = une thèse en titre, qu'on peut recopier comme argument, puis 2 ou 3 phrases courtes) ; **peu de chiffres, seulement
   les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; **jamais « selon Brookings », « d'après Gallup », « (NPR) » dans les idées, les chiffres ni les dates** (« ça ne sert à rien de retenir ça » : les sources ne sont citées que dans « Sources to cite ») ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;

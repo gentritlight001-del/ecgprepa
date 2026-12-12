@@ -35,6 +35,20 @@ contrôles renforcés dans les ports et le tunnel qui ont poussé les passeurs v
 aides à domicile de venir avec leur famille (2024) ; la date de l'accord avec le Rwanda (14 avril 2022) et du premier vol
 annulé (14 juin 2022) ; « dead and buried » le 6 juillet 2024.
 Photos : voir les légendes et la réponse de mise en ligne.
+
+12 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`, maquette K validée par le propriétaire sur la
+toile « Civi express : où placer les exemples ») : l'explication, puis les exemples racontés dans le texte, en rouge (`exm`).
+Les nombres déjà montrés par « 4 chiffres » ne sont pas répétés dans le cours ; les 5 dates sont neuves (aucune n'est dans le
+cours). Vérifié le 12 décembre 2026 : naufrage du 24 novembre 2021 (27 morts, le plus meurtrier de la Manche) ; cinq priorités de
+Sunak, 4 janvier 2023 ; Illegal Migration Act promulgué le 20 juillet 2023 ; Safety of Rwanda Act, 25 avril 2024 ; interdiction
+des proches pour les aides-soignants, 11 mars 2024 (100 000 demandes de visas d'aides-soignants et 120 000 de leurs proches
+l'année précédente) ; Bibby Stockholm : premiers occupants le 7 août 2023, 39 évacués le 11 août (légionelle) ; Epping :
+inculpation d'un résident pour agression sexuelle sur une adolescente de 14 ans, Cour d'appel le 29 août 2025 (138 demandeurs
+d'asile autorisés à rester, PBS) ; commandement de la sécurité des frontières (Martin Hewitt, septembre 2024) ; premier renvoi
+« one in, one out » le 18 septembre 2025 ; fin du visa d'aide-soignant pour les demandes venues de l'étranger le 22 juillet 2025
+(gov.uk) ; Border Security, Asylum and Immigration Act promulgué le 2 décembre 2025, qui abroge le Safety of Rwanda Act (Free
+Movement, Wikipédia : abrogation à confirmer sur legislation.gov.uk).
+De mémoire : les camions et le tunnel avant les canots ; l'obligation de loger les demandeurs d'asile sans ressources.
 """
 
 FICHE = {
@@ -100,8 +114,8 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'Royaume-Uni · Fiche 18 · à lire en 5 minutes',
-        'maj': '10 décembre 2026',
+        'ligne': 'Royaume-Uni · Fiche 18 · à lire en 10 minutes',
+        'maj': '12 décembre 2026',
         'titre_h1': 'L’immigration<br>et l’asile',
         'intro': ('Le Royaume-Uni est une île, et ses dirigeants ont longtemps cru pouvoir choisir qui y entre. Les '
                   '<strong>petits bateaux</strong> qui traversent la Manche ont brisé cette illusion, au moment même où '
@@ -121,7 +135,9 @@ TEXTE = {
                        'passe à un <strong>record de 45 774</strong> en 2022. La plupart demandent l’asile dès leur '
                        'arrivée.'),
              'legende': 'Nord de la France, février 2025 : Yvette Cooper et Bruno Retailleau devant un canot pneumatique saisi aux passeurs.',
-             'credit': 'Photo : Jonathan Chen / Home Office, CC BY 2.0'},
+             'credit': 'Photo : Jonathan Chen / Home Office, CC BY 2.0',
+             'cours': ['Pendant longtemps, les migrants qui voulaient rejoindre l’Angleterre se cachaient dans des camions ou tentaient le tunnel sous la Manche. Quand ces contrôles se renforcent, les <strong>passeurs</strong> se tournent vers des canots pneumatiques surchargés, lancés depuis les plages du Nord de la France. Les traversées se comptent bientôt par <strong>dizaines de milliers</strong> chaque année.',
+                       'Le danger est extrême : le 24 novembre 2021, <b class="exm">un canot coule au large de Calais</b> et 27 personnes meurent, le pire naufrage jamais recensé dans la Manche. Le drame ne freine pourtant rien, et le sujet devient politique : en janvier 2023, le Premier ministre Rishi Sunak fait de <b class="exm">« Stop the boats »</b> (« arrêter les bateaux ») l’une de ses <strong>cinq priorités</strong>. Les canots deviennent le test de crédibilité du gouvernement.']},
             {'annee': '2022', 'repere': 'Avril · L’accord avec le Rwanda',
              'titre': 'Envoyer les demandeurs d’asile à l’étranger : une idée coûteuse qui a échoué.',
              'texte': ('Pour <strong>dissuader</strong> les traversées, Londres veut envoyer les demandeurs d’asile au '
@@ -129,7 +145,9 @@ TEXTE = {
                        'il a coûté <strong>700 millions de livres</strong> pour quatre départs, tous volontaires.'),
              'legende': ('Londres, 22 avril 2024 : Rishi Sunak défend le plan Rwanda derrière un pupitre « Stop the '
                          'boats ».'),
-             'credit': 'Photo : Simon Walker / No 10 Downing Street, OGL 3'},
+             'credit': 'Photo : Simon Walker / No 10 Downing Street, OGL 3',
+             'cours': ['Pour <strong>dissuader</strong> les traversées, les conservateurs veulent que le voyage ne serve à rien. En 2022, Londres signe un accord avec le Rwanda : les demandeurs d’asile arrivés en canot y seraient envoyés, sans espoir de revenir.',
+                       'En 2023, <b class="exm">l’Illegal Migration Act</b> va plus loin : toute personne arrivée par bateau ne peut plus demander l’asile au Royaume-Uni. Mais les juges bloquent les vols, et la <strong>Cour suprême</strong> juge en novembre 2023 que le Rwanda n’est pas un pays sûr. Le gouvernement répond par <b class="exm">une loi qui déclare le Rwanda sûr</b>, contre l’avis des juges (le Safety of Rwanda Act, avril 2024). Résultat : quatre départs, tous volontaires, pour <strong>700 millions de livres</strong>. Keir Starmer abandonne le plan dès son arrivée au pouvoir, en juillet 2024.']},
             {'annee': '2023', 'repere': 'Mars · Le solde migratoire au plus haut',
              'titre': 'Après le Brexit, l’immigration légale a explosé avant d’être brutalement freinée.',
              'texte': ('La fin de la libre circulation devait réduire l’immigration. Mais les <strong>visas de '
@@ -137,7 +155,9 @@ TEXTE = {
                        'migratoire atteint <strong>944 000</strong>. Conservateurs puis travaillistes serrent la vis, et '
                        'il retombe.'),
              'legende': 'Aéroport de Heathrow, avril 2018 : l’entrée du contrôle des passeports de la UK Border.',
-             'credit': 'Photo : Eric Fischer, CC BY 2.0'},
+             'credit': 'Photo : Eric Fischer, CC BY 2.0',
+             'cours': ['Le Brexit promettait de « reprendre le contrôle » des frontières. Paradoxe : l’immigration ne baisse pas, elle change d’origine.',
+                       'Depuis le 1er janvier 2021, un Européen doit obtenir un visa comme n’importe quel étranger : c’est <b class="exm">le système à points</b>, qui récompense une offre d’emploi, un salaire, la maîtrise de l’anglais. Les <strong>visas de travail</strong> et d’études attirent alors des Indiens, des Nigérians, et surtout des <b class="exm">aides-soignants</b>, dont les maisons de retraite manquent : en un an, 100 000 visas sont demandés pour eux, et 120 000 pour leurs proches. Le solde migratoire bat <strong>tous les records</strong>. Les gouvernements serrent alors la vis : depuis mars 2024, un aide-soignant étranger ne peut plus venir avec sa famille, et le solde retombe.']},
             {'annee': '2025', 'repere': 'Juillet · Les manifestations d’Epping',
              'titre': 'Loger les demandeurs d’asile est devenu une question locale explosive.',
              'texte': ('Les dossiers s’accumulent et l’État loge les demandeurs d’asile dans des <strong>hôtels</strong>, '
@@ -145,14 +165,18 @@ TEXTE = {
                        'gouvernement promet de <strong>fermer tous les hôtels</strong> : ils sont deux fois moins occupés '
                        'en 2026.'),
              'legende': 'Portland, juillet 2023 : la barge Bibby Stockholm, amarrée dans le port pour loger des demandeurs d’asile.',
-             'credit': 'Photo : Ashley Smith, CC BY-SA 4.0'},
+             'credit': 'Photo : Ashley Smith, CC BY-SA 4.0',
+             'cours': ['Tant que leur dossier n’est pas tranché, l’État doit loger les demandeurs d’asile sans ressources. Comme les dossiers s’accumulent, il loue des <strong>hôtels</strong>, puis cherche des solutions moins chères.',
+                       'La plus célèbre est <b class="exm">la barge Bibby Stockholm</b>, amarrée à Portland en 2023 : quatre jours après l’arrivée des premiers occupants, des traces de légionelle obligent à évacuer 39 personnes. À <b class="exm">Epping</b>, près de Londres, l’été 2025 montre que l’hébergement peut enflammer une ville : un demandeur d’asile logé au Bell Hotel est inculpé d’agression sexuelle sur une adolescente, et les manifestations devant l’hôtel gagnent d’autres villes. Le gouvernement promet de <strong>fermer tous les hôtels</strong>.']},
             {'annee': '2025', 'repere': '17 nov. · La réforme Mahmood',
              'titre': 'Sous la pression de Reform UK, la gauche au pouvoir durcit l’asile à son tour.',
              'texte': ('Sur le modèle danois, le <strong>statut de réfugié</strong> devient temporaire : réexaminé tous '
                        'les 30 mois, il ne permet de s’installer qu’après <strong>20 ans</strong>. Londres négocie aussi '
                        'des renvois avec la France, mais l’accord ne touche qu’une infime part des arrivées.'),
              'legende': 'Londres, 5 septembre 2025 : Shabana Mahmood arrive au Home Office, le jour de sa nomination comme ministre de l’Intérieur.',
-             'credit': 'Photo : Jonathan Chen / Home Office, CC BY 4.0'},
+             'credit': 'Photo : Jonathan Chen / Home Office, CC BY 4.0',
+             'cours': ['Les travaillistes jugeaient le plan Rwanda cher et inutile. Keir Starmer promet plutôt de <b class="exm">« smash the gangs »</b>, briser les réseaux de passeurs, et crée en 2024 un commandement de la sécurité des frontières. Mais les arrivées restent hautes et <strong>Reform UK</strong>, le parti de Nigel Farage, progresse.',
+                       'Le gouvernement durcit donc le ton. Avec la France, il signe l’accord <b class="exm">« one in, one out »</b> (« un qui entre, un qui sort ») : pour chaque migrant renvoyé en France, Londres accueille un réfugié venu par une voie légale. Le premier renvoi a lieu en septembre 2025, mais l’accord ne touche qu’une <strong>infime partie</strong> des arrivées. En novembre 2025, la ministre de l’Intérieur Shabana Mahmood copie <b class="exm">le modèle danois</b> : le statut de réfugié devient temporaire, réexaminé tous les 30 mois.']},
         ],
         'chiffres': [
             {'etiquette': 'Arrivées en petits bateaux (2022)', 'grand': '45 774',
@@ -173,16 +197,15 @@ TEXTE = {
         'sens': {'v': '▲ Le durcissement freiné', 'r': '▼ Le durcissement'},
         'dates': [
             {'date': '4 sept. 2026', 'sens': 'r', 'titre': 'Le pacte Farage-Bardella',
-             'texte': ('Reform UK et le Rassemblement national promettent d’<strong>empêcher tous les départs</strong> '
-                       'de France.')},
-            {'date': '6 juil. 2024', 'sens': 'v', 'titre': 'Le plan Rwanda abandonné',
-             'texte': ('Tout juste élu, Keir Starmer le déclare « <strong>mort et enterré</strong> ».')},
-            {'date': '15 nov. 2023', 'sens': 'v', 'titre': 'La Cour suprême dit non',
-             'texte': ('Le Rwanda n’est pas un <strong>pays sûr</strong> : le plan est jugé illégal.')},
-            {'date': '14 juin 2022', 'sens': 'v', 'titre': 'Le premier vol cloué au sol',
-             'texte': ('La Cour européenne des droits de l’homme bloque le départ <strong>à la dernière minute</strong>.')},
-            {'date': '1er janv. 2021', 'sens': 'r', 'titre': 'Fin de la libre circulation',
-             'texte': ('Les Européens ont besoin d’un <strong>visa</strong>, comme le reste du monde.')},
+             'texte': ('Reform UK et le Rassemblement national promettent d’<strong>empêcher tous les départs</strong> de France.')},
+            {'date': '2 mars 2026', 'sens': 'r', 'titre': 'La protection temporaire en vigueur',
+             'texte': ('Une demande d’asile déposée à partir de ce jour ne mène plus à une <strong>installation définitive</strong> avant vingt ans.')},
+            {'date': '2 déc. 2025', 'sens': 'v', 'titre': 'La loi sur le Rwanda abrogée',
+             'texte': ('La loi sur la sécurité des frontières <strong>abroge</strong> le Safety of Rwanda Act : le plan est enterré dans la loi.')},
+            {'date': '29 août 2025', 'sens': 'v', 'titre': 'L’hôtel d’Epping reste ouvert',
+             'texte': ('La Cour d’appel annule la décision qui obligeait ses <strong>138 occupants</strong> à partir.')},
+            {'date': '22 juil. 2025', 'sens': 'r', 'titre': 'Plus d’aides-soignants recrutés à l’étranger',
+             'texte': ('Le visa d’aide-soignant est <strong>fermé</strong> aux nouvelles demandes venues de l’étranger.')},
         ],
         'article_resume': ('À Birmingham, Nigel Farage et Jordan Bardella signent un <strong>protocole contre les '
                            'traversées</strong> de la Manche, qu’ils promettent d’appliquer s’ils arrivent au pouvoir.'),
@@ -198,8 +221,8 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United Kingdom · Fiche 18 · 5-minute read',
-        'maj': '10 December 2026',
+        'ligne': 'United Kingdom · Fiche 18 · 10-minute read',
+        'maj': '12 December 2026',
         'titre_h1': 'Immigration<br>and asylum',
         'intro': ('Britain is an island, and its leaders long believed they could choose who comes in. The '
                   '<strong>small boats</strong> crossing the Channel shattered that illusion, just as legal immigration was '
@@ -218,35 +241,45 @@ TEXTE = {
                        'inflatable boats. From a few hundred people in 2018, crossings rose to a <strong>record '
                        '45,774</strong> in 2022. Most claim asylum as soon as they arrive.'),
              'legende': 'Northern France, February 2025: Yvette Cooper and Bruno Retailleau beside an inflatable boat seized from smugglers.',
-             'credit': 'Photo: Jonathan Chen / Home Office, CC BY 2.0'},
+             'credit': 'Photo: Jonathan Chen / Home Office, CC BY 2.0',
+             'cours': ['For years, migrants trying to reach England hid in lorries or attempted the Channel Tunnel. As those checks tightened, <strong>smugglers</strong> switched to overcrowded inflatable boats launched from the beaches of northern France. Crossings soon ran into the <strong>tens of thousands</strong> a year.',
+                       'The danger is extreme: on 24 November 2021, <b class="exm">a dinghy sank off Calais</b> and 27 people died, the deadliest shipwreck ever recorded in the Channel. Yet the tragedy changed nothing, and the issue became political: in January 2023, Prime Minister Rishi Sunak made <b class="exm">“Stop the boats”</b> one of his <strong>five priorities</strong>. The small boats became the test of the government’s credibility.']},
             {'annee': '2022', 'repere': 'April · The Rwanda deal',
              'titre': 'Sending asylum seekers abroad: a costly idea that failed.',
              'texte': ('To <strong>deter</strong> crossings, London planned to send asylum seekers to Rwanda. Judges '
                        'blocked the flights, then the Supreme Court ruled the plan unlawful. Scrapped in 2024, it cost '
                        '<strong>£700 million</strong> for four departures, all voluntary.'),
              'legende': 'London, 22 April 2024: Rishi Sunak defends the Rwanda plan behind a “Stop the boats” lectern.',
-             'credit': 'Photo: Simon Walker / No 10 Downing Street, OGL 3'},
+             'credit': 'Photo: Simon Walker / No 10 Downing Street, OGL 3',
+             'cours': ['To <strong>deter</strong> crossings, the Conservatives wanted the journey to be pointless. In 2022, London signed a deal with Rwanda: asylum seekers who arrived by dinghy would be sent there, with no hope of coming back.',
+                       'In 2023, <b class="exm">the Illegal Migration Act</b> went further: anyone arriving by boat could no longer claim asylum in the UK. But judges blocked the flights, and in November 2023 the <strong>Supreme Court</strong> ruled that Rwanda was not a safe country. The government replied with <b class="exm">a law declaring Rwanda safe</b>, overriding the judges (the Safety of Rwanda Act, April 2024). The result: four departures, all voluntary, for <strong>£700 million</strong>. Keir Starmer scrapped the plan as soon as he took office, in July 2024.']},
             {'annee': '2023', 'repere': 'March · Net migration at its peak',
              'titre': 'After Brexit, legal immigration soared before being sharply curbed.',
              'texte': ('The end of free movement was meant to cut immigration. But <strong>work visas</strong> and student '
                        'visas drew Indians, Nigerians and care workers: net migration reached <strong>944,000</strong>. '
                        'First the Conservatives, then Labour tightened the rules, and it fell back.'),
              'legende': 'Heathrow Airport, April 2018: the entrance to UK Border passport control.',
-             'credit': 'Photo: Eric Fischer, CC BY 2.0'},
+             'credit': 'Photo: Eric Fischer, CC BY 2.0',
+             'cours': ['Brexit promised to “take back control” of the borders. The paradox: immigration did not fall, it changed origin.',
+                       'Since 1 January 2021, Europeans have needed a visa like everyone else: this is <b class="exm">the points-based system</b>, which rewards a job offer, a salary and English. <strong>Work visas</strong> and student visas then drew Indians, Nigerians and, above all, <b class="exm">care workers</b>, whom care homes badly needed: in one year, 100,000 visas were requested for them and 120,000 for their families. Net migration broke <strong>every record</strong>. Governments then tightened the rules: since March 2024, foreign care workers can no longer bring their families, and the figure has fallen.']},
             {'annee': '2025', 'repere': 'July · The Epping protests',
              'titre': 'Housing asylum seekers has become an explosive local issue.',
              'texte': ('As cases piled up, the state housed asylum seekers in <strong>hotels</strong>, barracks and even '
                        'a barge. In Epping, in 2025, residents protested outside a hotel. The government promised to '
                        '<strong>close every hotel</strong>: by 2026 they held half as many people.'),
              'legende': 'Portland, July 2023: the Bibby Stockholm barge, moored in the port to house asylum seekers.',
-             'credit': 'Photo: Ashley Smith, CC BY-SA 4.0'},
+             'credit': 'Photo: Ashley Smith, CC BY-SA 4.0',
+             'cours': ['Until their claim is decided, the state must house asylum seekers who have no means of support. As cases piled up, it rented <strong>hotels</strong>, then looked for cheaper options.',
+                       'The best known was <b class="exm">the Bibby Stockholm barge</b>, moored in Portland in 2023: four days after the first residents arrived, traces of legionella forced 39 people off. In <b class="exm">Epping</b>, near London, the summer of 2025 showed that housing can set a town alight: an asylum seeker living at the Bell Hotel was charged with sexually assaulting a teenage girl, and protests outside the hotel spread to other towns. The government has promised to <strong>close every hotel</strong>.']},
             {'annee': '2025', 'repere': '17 Nov. · The Mahmood reform',
              'titre': 'Under pressure from Reform UK, the left in power tightens asylum in turn.',
              'texte': ('On the Danish model, <strong>refugee status</strong> becomes temporary: reviewed every 30 months, '
                        'it only leads to settlement after <strong>20 years</strong>. London also agreed returns with '
                        'France, but the deal covered only a tiny share of arrivals.'),
              'legende': 'London, 5 September 2025: Shabana Mahmood arrives at the Home Office on the day she was appointed Home Secretary.',
-             'credit': 'Photo: Jonathan Chen / Home Office, CC BY 4.0'},
+             'credit': 'Photo: Jonathan Chen / Home Office, CC BY 4.0',
+             'cours': ['Labour saw the Rwanda plan as costly and useless. Keir Starmer promised instead to <b class="exm">“smash the gangs”</b> of smugglers and created a Border Security Command in 2024. But arrivals stayed high and <strong>Reform UK</strong>, Nigel Farage’s party, kept rising.',
+                       'So the government toughened its stance. With France, it signed the <b class="exm">“one in, one out”</b> deal: for every migrant returned to France, London takes in a refugee who applied through a legal route. The first return took place in September 2025, but the deal covered only a <strong>tiny share</strong> of arrivals. In November 2025, Home Secretary Shabana Mahmood copied <b class="exm">the Danish model</b>: refugee status became temporary, reviewed every 30 months.']},
         ],
         'chiffres': [
             {'etiquette': 'Small boat arrivals (2022)', 'grand': '45,774',
@@ -268,14 +301,14 @@ TEXTE = {
         'dates': [
             {'date': '4 Sept. 2026', 'sens': 'r', 'titre': 'The Farage-Bardella pact',
              'texte': ('Reform UK and the National Rally pledge to <strong>stop all departures</strong> from France.')},
-            {'date': '6 July 2024', 'sens': 'v', 'titre': 'The Rwanda plan scrapped',
-             'texte': ('Just elected, Keir Starmer declares it “<strong>dead and buried</strong>”.')},
-            {'date': '15 Nov. 2023', 'sens': 'v', 'titre': 'The Supreme Court says no',
-             'texte': ('Rwanda is not a <strong>safe country</strong>: the plan is ruled unlawful.')},
-            {'date': '14 June 2022', 'sens': 'v', 'titre': 'The first flight grounded',
-             'texte': ('The European Court of Human Rights blocks the departure <strong>at the last minute</strong>.')},
-            {'date': '1 Jan. 2021', 'sens': 'r', 'titre': 'The end of free movement',
-             'texte': ('Europeans now need a <strong>visa</strong>, like the rest of the world.')},
+            {'date': '2 March 2026', 'sens': 'r', 'titre': 'Temporary protection comes in',
+             'texte': ('An asylum claim lodged from this day no longer leads to <strong>settlement</strong> before twenty years.')},
+            {'date': '2 Dec. 2025', 'sens': 'v', 'titre': 'The Rwanda law repealed',
+             'texte': ('The Border Security Act <strong>repeals</strong> the Safety of Rwanda Act: the plan is buried in law.')},
+            {'date': '29 Aug. 2025', 'sens': 'v', 'titre': 'The Epping hotel stays open',
+             'texte': ('The Court of Appeal overturns the ruling that forced its <strong>138 residents</strong> to leave.')},
+            {'date': '22 July 2025', 'sens': 'r', 'titre': 'No more care workers recruited abroad',
+             'texte': ('The care worker visa is <strong>closed</strong> to new applications from abroad.')},
         ],
         'article_resume': ('In Birmingham, Nigel Farage and Jordan Bardella sign a <strong>pact against Channel '
                            'crossings</strong>, which they promise to apply if they come to power.'),
