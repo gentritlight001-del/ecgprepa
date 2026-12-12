@@ -1903,6 +1903,15 @@ propriétaire (règle « maquette d'abord », section 1).
     économique du site sur le Royaume-Uni) ; rien sur l'indépendance de la Banque en 1997, Northern Rock ni le sauvetage de 2008
     (04), les privatisations (03), le référendum (13) ni l'inflation de 2022 (23), et l'écart entre Londres et les régions reste à
     la fiche 28. « À la une » (`une={'us': 47, 'uk': 27}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 28 « Le « levelling up » » en ligne** (12 décembre 2026, Premium, module `fiches/levelling.py`, images
+    `royaume-uni/images/levelling-*.webp`, l'Ange du Nord (Gateshead, août 2010) en héros, citation de Boris Johnson à Coventry
+    (15 juillet 2021)) : loi sur les Special Areas (1934, Team Valley), « Northern Powerhouse » d'Osborne (2014), livre blanc de 2022
+    et ses 12 missions, HS2 coupée au nord de Birmingham (2023), mot retiré en 2024 et plan « Pride in Place » (2025) ; chiffres :
+    PIB par habitant Londres / Nord-Est (ONS), fonds annoncés et dépensés (NAO), missions jugées solides (IfG), écoles et inclusion
+    (Ofsted) ; dates : agences régionales (1999, 2010), référendum du Nord-Est (2004), maires de métropole (2017), livre blanc sur la
+    décentralisation (2024) ; carte d'article = les élections locales de mai 2026 ; rien sur la désindustrialisation (02), les
+    mineurs (03), le « mur rouge » (08) ni la City (27). Wikimedia refuse les vignettes à la session (« robot policy ») : l'agent de
+    lecture web les récupère. « À la une » (`une={'us': 47, 'uk': 28}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
