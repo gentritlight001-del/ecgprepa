@@ -1893,6 +1893,16 @@ propriétaire (règle « maquette d'abord », section 1).
     listes d'attente record et grèves des internes depuis mars 2023 ; carte d'article = la méningite B du Kent (seul article du
     site sur le NHS) ; rien sur Beveridge ni l'État-providence en général (24), ni le système de santé américain (fiche 27 des
     États-Unis). « À la une » (`une={'us': 47, 'uk': 26}`, `une_code='uk'`).
+    **Royaume-Uni, fiche 27 « La City et l'économie » en ligne** (12 décembre 2026, Premium, module `fiches/city.py`, images
+    `royaume-uni/images/city-*.webp` (gherkin-eglise, banque-1797, lloyds-2024, canary-tamise, euronext-amsterdam,
+    truss-demission), église St Andrew Undershaft au pied du « cornichon » (Aurelien Guichard) en héros, citation de Gordon Brown
+    à Mansion House (« a new golden age for the City of London », 20 juin 2007)) : Banque d'Angleterre née pour financer la guerre
+    (1694), Big Bang (1986), scandale du Libor (2012), perte du passeport européen (2021), mini-budget de Liz Truss (2022) ;
+    chiffres : poids de la finance (11 % de la production), excédent commercial des services financiers, sociétés cotées à
+    Londres (2 429 puis 1 534), classement GFCI 40 ; carte d'article = les futurs billets de la Banque d'Angleterre (seul article
+    économique du site sur le Royaume-Uni) ; rien sur l'indépendance de la Banque en 1997, Northern Rock ni le sauvetage de 2008
+    (04), les privatisations (03), le référendum (13) ni l'inflation de 2022 (23), et l'écart entre Londres et les régions reste à
+    la fiche 28. « À la une » (`une={'us': 47, 'uk': 27}`, `une_code='uk'`).
     **Fiche 25 « Les droits LGBTQ+ » en ligne** (8 décembre 2026, Premium, module `fiches/lgbt.py`, images
     `etats-unis/images/lgbt-*.webp`, marche des fiertés de New York (25 juin 2023) en héros ; Stonewall, sida, Respect for Marriage
     Act, 303 Creative, personnes trans, sans Obergefell (fiche 11) ni le Massachusetts (fiche 08)) ; « À la une »
