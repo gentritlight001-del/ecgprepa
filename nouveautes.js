@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "cours",
+"rubrique": "Cours",
+"meta": "HGG 2e année · chapitre 5",
+"titre": "La construction des territoires africains",
+"url": "deuxieme_annee/hgg/chapitre-5-hgg.html",
+"image": "deuxieme_annee/hgg/images/afr-djenne.webp",
+"date": "2026-12-12T13:54:02+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Corée du Sud",
@@ -2378,15 +2387,6 @@ window.ECG_NOUVEAUTES = [
 "titre": "L'Europe face à la bipolarisation en 1945",
 "url": "premiere_annee/hgg/chapitre-4/chapitre-4-hgg.html",
 "image": "premiere_annee/hgg/chapitre-4/images/reichstag-berlin-1945.webp",
-"date": "2026-09-11T19:03:33+00:00"
-},
-{
-"t": "cours",
-"rubrique": "Cours",
-"meta": "HGG 1re année · chapitre 5",
-"titre": "Géopolitique de la guerre froide",
-"url": "premiere_annee/hgg/chapitre-5/chapitre-5-hgg.html",
-"image": "premiere_annee/hgg/chapitre-5/images/checkpoint-charlie-1961.webp",
 "date": "2026-09-11T19:03:33+00:00"
 }
 ];
