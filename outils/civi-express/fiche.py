@@ -24,12 +24,12 @@ FLECHE = ('cursor:pointer;position:absolute;{c}:16px;top:50%;margin-top:-24px;wi
           'display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.3)')
 
 LIB = {
-    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idee': 'Idée {n} sur 5',
+    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idees_c': 'chacune expliquée, les exemples en rouge', 'idee': 'Idée {n} sur 5',
            'chiffres': '4 chiffres', 'chiffres_s': 'ce que mesure chaque nombre', 'dates': '5 dates',
            'mots': '10 mots pour ta copie', 'mots_s': '＋ ajoute un mot à tes flashcards', 'plus': 'Pour aller plus loin',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Lire l’article →', 'photo': 'Photo',
            'maj': 'Mise à jour le', 'lire5': 'à lire en 5 minutes'},
-    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idee': 'Idea {n} of 5',
+    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idees_c': 'each one explained, examples in red', 'idee': 'Idea {n} of 5',
            'chiffres': '4 figures', 'chiffres_s': 'what each number measures', 'dates': '5 dates',
            'mots': '10 words for your essay', 'mots_s': '＋ adds a word to your flashcards', 'plus': 'To go further',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Read the article →', 'photo': 'Photo',
@@ -89,12 +89,28 @@ class Rendu:
     # 2. Les 5 idées
     def idees(self):
         p, L = self.p, self.L
+        cours = 'cours' in self.T['idees'][0]
+        H = self.F.get('hauteur_idees', 580) if cours else 452
         out = (f'<div style="position:relative;{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["idees"]}</h2>'
-               f'<span style="font-size:13px;color:#5b6372">{L["idees_s"]}</span></div>')
+               f'<span style="font-size:13px;color:#5b6372">{L["idees_c"] if cours else L["idees_s"]}</span></div>')
         out += ''.join(f'<input type="radio" name="{p}" id="{p}{k}" style="position:absolute;opacity:0;pointer-events:none"{" checked" if k == 0 else ""}>' for k in range(5))
         out += '<div class="st" style="margin:18px 0 0;border-radius:22px;overflow:hidden;border:1px solid #e4e0d6;display:flex">'
         for k, (fi, ti) in enumerate(zip(self.F['idees'], self.T['idees'])):
             src = self.i(fi['img'])
+            if cours:
+                out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:{H}px">\n'
+                        f'<div style="position:relative;background:{ENC};height:{H}px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
+                        f'<div style="position:absolute;left:0;right:0;bottom:0;padding:50px 24px 18px;background:linear-gradient(transparent,rgba(10,14,28,.85));color:#fff;font-size:13px">{self.n(ti["legende"])} '
+                        f'<span style="color:#cdd3e0;font-size:11.5px">{self.n(ti["credit"])}</span></div>\n'
+                        f'<label for="{p}{(k - 1) % 5}" style="{FLECHE.format(c="left")}">←</label><label for="{p}{(k + 1) % 5}" style="{FLECHE.format(c="right")}">→</label></div>\n'
+                        f'<div style="position:relative;overflow:hidden;padding:28px 34px;background:#fff;height:{H}px">\n'
+                        f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ROUGE}">{L["idee"].format(n=k + 1)}</div>'
+                        f'<b style="font:700 46px/.85 Fraunces,serif;color:{ENC}">{ti["annee"]}</b></div>\n'
+                        f'<div style="border-top:1.5px solid {ENC};margin-top:14px"></div>\n'
+                        f'<h2 style="font:700 26px/1.15 Fraunces,serif;margin:14px 0 0">{self.n(ti["titre"])}</h2>\n'
+                        + ''.join(f'<p style="font-size:16px;line-height:1.62;color:#2c3550;margin:{12 if j == 0 else 10}px 0 0">{self.n(par)}</p>' for j, par in enumerate(ti['cours']))
+                        + '\n</div></div>')
+                continue
             out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:452px">\n'
                     f'<div style="position:relative;background:{ENC};height:452px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
                     f'<div style="position:absolute;left:0;right:0;bottom:0;padding:50px 24px 18px;background:linear-gradient(transparent,rgba(10,14,28,.85));color:#fff;font-size:13px">{self.n(ti["legende"])} '
@@ -200,7 +216,8 @@ def css_commun(prefixes, surligne):
           '.fcw .fa,.fcw .fd{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:99px;cursor:pointer;font:600 15px/1 Inter,sans-serif;box-sizing:border-box}'
           '.fcw .fa{border:1px solid #d6d1c3;color:#9aa0ae;background:#fff}.fcw .fd{display:none;background:#e3f1e8;border:1px solid #bcdcc7;color:#1f6b4a;font-size:13px}'
           '.fcw input:checked~.fa{display:none}.fcw input:checked~.fd{display:inline-flex}.fcw:hover .fa{border-color:#1f4e96;color:#1f4e96;background:#e6edf9}'
-          f'.f strong{{font-weight:700;color:#14213d;background:linear-gradient(transparent 50%,{surligne} 50%)}}\n')
+          f'.f strong{{font-weight:700;color:#14213d;background:linear-gradient(transparent 50%,{surligne} 50%)}}'
+          '.f .exm{color:#b3282d;font-weight:700}\n')
     return c
 
 
