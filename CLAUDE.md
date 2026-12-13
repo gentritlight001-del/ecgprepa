@@ -1665,6 +1665,12 @@ propriétaire (règle « maquette d'abord », section 1).
   sous la fiche (« inutile »). Chaque panneau doit tenir dans la diapositive : mesurer avec Playwright (`hauteur_idees` par
   langue, relevée si besoin : FR 593, EN 537 pour l'asile). Sur téléphone (`gabarit-fiche.html`, moins de 860 px), le panneau
   monte du bas de l'écran et reste ouvert tant qu'on ne touche pas ailleurs.
+  **Étendu à toutes les fiches du Royaume-Uni, par lots de 4** (demande du propriétaire, 13 décembre 2026 : « pas nécessaire 2
+  exemples par idée, faut juste que ce soit logique », donc 1 ou 2 exemples par idée). Lot 1 en ligne : Empire (01), révolution
+  industrielle (02), Thatcher (03), New Labour (04), un sous-agent par fiche avec les consignes communes, puis relecture et contrôle
+  (marges des panneaux, vide sous le texte, 390 px). Portraits `<préfixe>-portrait-<nom>.webp`. Attention : `fiche.py --site` efface
+  les balises `og:`/`twitter:` de la page (description et canonical restent) : les remettre depuis `git show HEAD:<page>` ou relancer
+  `outils/images-partage.py`. Lot suivant : fiches 05 à 08 (système politique, monarchie, Lords, partis).
 - **Consignes valables pour TOUTES les fiches express** (propriétaire, 6 décembre 2026 : « ça vaut pour chaque fiche ») : des **idées claires, efficaces, utiles,
   réutilisables facilement dans une copie** (chaque idée = une thèse en titre, qu'on peut recopier comme argument, puis 2 ou 3 phrases courtes) ; **peu de chiffres, seulement
   les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; **jamais « selon Brookings », « d'après Gallup », « (NPR) » dans les idées, les chiffres ni les dates** (« ça ne sert à rien de retenir ça » : les sources ne sont citées que dans « Sources to cite ») ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;
