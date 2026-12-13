@@ -32,6 +32,50 @@ Photos : Coalbrookdale by Night (Loutherbourg, 1801, Science Museum, domaine pub
 Hisgett, 2010, CC BY 2.0) ; tissage mécanique en 1835 (gravure d'après Thomas Allom, domaine public) ; vue coloriée de la ligne
 Liverpool-Manchester, 1831 (S. G. Hughes et H. Pyall d'après T. T. Bury, domaine public) ; Over London by Rail (Gustave Doré,
 1872, domaine public) ; Ratcliffe-on-Soar, 21 janvier 2011 (Malcolm Neal, Geograph, CC BY-SA 2.0).
+
+13 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`, maquette K), exemples en rouge (`exm`) et
+personnes en bleu (`prs`) expliqués au survol (maquette R1, modèle : asile.py). Aucun nombre des « 4 chiffres » ni aucune des
+« 5 dates » n'est dans le cours (les 5 dates sont gardées telles quelles). Vérifié le 13 décembre 2026 (recherche web) :
+- Newcomen : machine de Dudley (Conygree), 1712, généralement tenue pour la première réussie, pour pomper l'eau des mines de
+  charbon (Wikipédia, ASME ; priorité discutée : peut-être Wolverhampton).
+- Boulton & Watt : association de 1775 à Birmingham (Soho) ; 496 machines de 1775 à 1800 ; redevance d'un tiers de l'économie
+  de charbon par rapport à une machine de Newcomen (Smiles, Grace's Guide) ; billet de 50 £ du 2 novembre 2011 (Banque
+  d'Angleterre). Watt : maquette de Newcomen de l'université de Glasgow (1763-1764), idée du condenseur séparé en mai 1765.
+- Arkwright : né à Preston le 23 décembre 1732, mort à Cromford le 3 août 1792, barbier et perruquier, brevet de 1769,
+  chevalier en 1786, fortune de 500 000 £, filature de Cromford (1771), seconde en 1776, New Lanark ; deux équipes par jour,
+  cloche et grilles fermées, enfants dès 7 ans, près des deux tiers des 1 150 salariés à la fin (Wikipédia) ; logements et
+  école (Cromford Mill, Atlas Obscura).
+- Famine du coton : environ 80 % du coton brut importé venait des États-Unis ; blocus des ports du Sud ; réunion des ouvriers au
+  Free Trade Hall de Manchester le 31 décembre 1862 ; lettre de Lincoln du 19 janvier 1863 ; coton cultivé en Inde et en Égypte
+  (Wikipédia, Lancashire Cotton Famine).
+- Liverpool-Manchester : Rainhill, 6-14 octobre 1829, victoire de la Rocket ; mort de William Huskisson le 15 septembre 1830,
+  renversé par la Rocket, accident raconté dans le monde entier ; Chat Moss, voie « flottée » sur la tourbière (Wikipédia).
+- Stephenson : né à Wylam le 9 juin 1781, mort le 12 août 1848 ; père chauffeur de la pompe de la mine de Wylam ; illettré
+  jusqu'à 18 ans, cours du soir ; première locomotive en 1814 (Blücher, Killingworth) ; Locomotion, 27 septembre 1825 ;
+  écartement de 4 pieds 8 pouces et demi devenu la norme (Wikipédia, Network Rail, ICE).
+- Heure des chemins de fer : Great Western, novembre 1840 ; London and North Western et Caledonian, 1er décembre 1847 ; loi du
+  2 août 1880 ; horloge de la Bourse aux grains de Bristol à deux aiguilles des minutes, environ 10 minutes d'écart (Wikipédia,
+  Atlas Obscura).
+- Loi sur les usines de 1833 : pas d'enfant de moins de 9 ans (sauf soieries), 9 heures par jour et 48 par semaine avant 13 ans,
+  deux heures d'école par jour, quatre inspecteurs (Parlement britannique, National Archives).
+- Rapport Chadwick (1842) : publié à ses frais, le gouvernement refusant de le patronner, jusqu'à 20 000 exemplaires vendus ou
+  distribués (Encyclopedia.com ; 30 000 selon The Peel Web) ; mène à la loi de santé publique de 1848.
+- Engels : envoyé à Manchester en 1842 dans l'entreprise textile de son père, livre publié en allemand en 1845 ; Little Ireland,
+  « horrid little slum » (Wikipédia).
+- MG Rover : faillite le 8 avril 2005 après l'échec de l'accord avec SAIC, près de 6 000 emplois perdus à Longbridge (NAO),
+  quelque 25 000 chez les fournisseurs ; Rover vendu 10 £ par BMW au consortium Phoenix le 9 mai 2000 (Eurofound) ; actifs
+  rachetés par Nanjing Automobile.
+- Ratcliffe-on-Soar : mise en service en 1967-1968, dernière livraison de charbon le 28 juin 2024, fermeture le 30 septembre
+  2024, premier pays du G7 (Uniper, ITV) ; charbon : 39,2 % de l'électricité en 2012 (DUKES), environ 1 % en 2023 ; première
+  centrale au charbon : Holborn Viaduct (Edison), Londres, janvier 1882.
+De mémoire (non revérifié en ligne) : Boulton « fabricant de boutons et de boucles » ; Rover propriété de BMW (rachat de 1994) ;
+la marque MG rachetée par un groupe chinois (Nanjing, puis SAIC) ; Chadwick partisan de la théorie des miasmes ; lois sur le
+travail des enfants antérieures à 1833 (1802, 1819) ; « des milliers d'usines » en 1833 ; le choléra à plusieurs reprises ;
+concurrence de l'Allemagne, du Japon puis de l'Asie ; la ligne Liverpool-Manchester « première ligne entièrement exploitée à la
+vapeur » (phrase anglaise du panneau).
+Portraits (Wikimedia Commons, domaine public) : Watt par Carl Fredrik von Breda, 1792 (Science Museum) ; Arkwright par Joseph
+Wright of Derby, vers 1790 (Derby Museum) ; Stephenson, gravure d'après John Lucas, publiée en 1873 (Duyckinck, Portrait
+Gallery) ; Engels, photographie anonyme de 1864 (Historisches Zentrum Wuppertal).
 """
 
 FICHE = {
@@ -268,7 +312,7 @@ TEXTE = {
                        '2024.'),
              'legende': 'Near Ratcliffe-on-Soar, Nottinghamshire, 21 January 2011: the cooling towers of the country’s last coal-fired power station.',
              'credit': 'Photo: Malcolm Neal, CC BY-SA 2.0',
-             'cours': ['Industry employed <strong>one worker in three</strong> in 1970; fewer than one in ten today. Undercut by Germany, Japan and then Asia, the mines, shipyards, steelworks and car plants of the North, the Midlands, Wales and Scotland closed one after another. Britain now lives mainly off <strong>services</strong>, and its old <strong>industrial heartlands</strong> have never fully recovered.', 'In 2005, <b class="exm">the collapse of MG Rover</b>, the last big British-owned carmaker, emptied the vast Longbridge plant near Birmingham. The strongest symbol came from energy: the country that launched the age of coal closed <b class="exm">Ratcliffe-on-Soar</b>, its last coal-fired power station, in 2024, <strong>142 years</strong> after the first, opened by Edison in London in 1882.']},
+             'cours': ['Industry employed <strong>one worker in three</strong> in 1970; fewer than one in ten today. Undercut by Germany, Japan and then Asia, the mines, shipyards, steelworks and car plants of the North, the Midlands, Wales and Scotland closed one after another. Britain now lives mainly off <strong>services</strong>, and its old <strong>industrial heartlands</strong> have never fully recovered: towns built around the pit, the mill or the car plant lost their jobs and, with them, their sense of purpose.', 'In 2005, <b class="exm">the collapse of MG Rover</b>, the last big British-owned carmaker, emptied the vast Longbridge plant near Birmingham. The strongest symbol came from energy: the country that launched the age of coal closed <b class="exm">Ratcliffe-on-Soar</b>, its last coal-fired power station, in 2024, <strong>142 years</strong> after the first, opened by Edison in London in 1882.']},
         ],
         'chiffres': [
             {'etiquette': 'Share of world manufacturing output', 'grand': '22.9%',
