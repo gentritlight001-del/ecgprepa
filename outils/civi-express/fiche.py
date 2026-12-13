@@ -24,12 +24,12 @@ FLECHE = ('cursor:pointer;position:absolute;{c}:16px;top:50%;margin-top:-24px;wi
           'display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.3)')
 
 LIB = {
-    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idees_c': 'chacune expliquée, les exemples en rouge', 'idees_x': 'survole un exemple en rouge pour le comprendre', 'phrase_copie': 'Une phrase pour ta copie', 'idee': 'Idée {n} sur 5',
+    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idees_c': 'chacune expliquée, les exemples en rouge', 'idees_x': 'survole un exemple en rouge pour le comprendre', 'phrase_copie': 'Une phrase pour ta copie', 'debat': 'Le débat', 'debat_s': 'les arguments des deux camps, chacun avec son exemple', 'commun': 'Ce qui les rapproche', 'dissert': 'Un sujet, pas à pas', 'dissert_s': 'de la problématique à l’introduction', 'sujet': 'Le sujet', 'pb': 'La problématique', 'plan': 'Le plan', 'utiliser': 'À utiliser', 'intro': 'L’introduction, prête à écrire', 'partie': 'Partie', 'idee': 'Idée {n} sur 5',
            'chiffres': '4 chiffres', 'chiffres_s': 'ce que mesure chaque nombre', 'dates': '5 dates',
            'mots': '10 mots pour ta copie', 'mots_s': '＋ ajoute un mot à tes flashcards', 'plus': 'Pour aller plus loin',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Lire l’article →', 'photo': 'Photo',
            'maj': 'Mise à jour le', 'lire5': 'à lire en 5 minutes'},
-    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idees_c': 'each one explained, examples in red', 'idees_x': 'hover over an example in red to understand it', 'phrase_copie': 'A sentence for your essay', 'idee': 'Idea {n} of 5',
+    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idees_c': 'each one explained, examples in red', 'idees_x': 'hover over an example in red to understand it', 'phrase_copie': 'A sentence for your essay', 'debat': 'The debate', 'debat_s': 'both sides’ arguments, each with an example', 'commun': 'Where they agree', 'dissert': 'An essay, step by step', 'dissert_s': 'from the question to the introduction', 'sujet': 'The question', 'pb': 'The issue', 'plan': 'The outline', 'utiliser': 'Use', 'intro': 'The introduction, ready to write', 'partie': 'Part', 'idee': 'Idea {n} of 5',
            'chiffres': '4 figures', 'chiffres_s': 'what each number measures', 'dates': '5 dates',
            'mots': '10 words for your essay', 'mots_s': '＋ adds a word to your flashcards', 'plus': 'To go further',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Read the article →', 'photo': 'Photo',
@@ -135,6 +135,19 @@ class Rendu:
                 f'<span style="display:block;font:700 10.5px {self.police};letter-spacing:.14em;text-transform:uppercase;color:#ffb3b5">{self.L["phrase_copie"]}</span>'
                 f'<span lang="en" style="display:block;font:500 14px/1.5 {self.police};color:#fff;margin-top:4px">{e["en"]}</span></span></div>')
 
+    def panneau_pers(self, e, cle):
+        img = (f'<img src="{self.i(e["img"])}" alt="" style="width:76px;height:76px;border-radius:99px;object-fit:cover;object-position:{e.get("cadre", "50% 30%")};border:3px solid #7fa3dc;flex:none">'
+               if e.get('img') else '')
+        return (f'<div class="pan {cle}" style="position:absolute;inset:0;background:#0e162a;display:flex;flex-direction:column;justify-content:center;padding:26px 30px">'
+                f'<span style="display:flex;align-items:center;gap:16px">{img}<span>'
+                f'<span style="display:block;font:700 11px {self.police};letter-spacing:.12em;text-transform:uppercase;color:#9db4de">{self.n(e["role"])}</span>'
+                f'<span style="display:block;font:700 25px/1.15 Fraunces,serif;color:#fff;margin-top:4px">{self.n(e["nom"])}</span></span></span>'
+                + self.visuel(e.get('visuel', []))
+                + f'<span style="display:block;font-size:14.5px;line-height:1.6;color:#e3e7f0;margin-top:14px">{self.n(e["recit"])}</span>'
+                f'<span style="display:block;margin-top:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 14px">'
+                f'<span style="display:block;font:700 10.5px {self.police};letter-spacing:.14em;text-transform:uppercase;color:#9db4de">{self.L["phrase_copie"]}</span>'
+                f'<span lang="en" style="display:block;font:500 14px/1.5 {self.police};color:#fff;margin-top:4px">{e["en"]}</span></span></div>')
+
     def idees(self):
         p, L = self.p, self.L
         cours = 'cours' in self.T['idees'][0]
@@ -155,10 +168,19 @@ class Rendu:
                         return mo.group(0)
                     return f'<span class="ex {p}x{k}{j}" tabindex="0">{mo.group(0)}<i class="ex-i">i</i></span>'
                 paras = [re.sub(r'<b class="exm">.*?</b>', marque, par) for par in ti['cours']]
-                pans = ''
-                if ex:
-                    pans = (''
-                            + ''.join(self.panneau(e, f'{p}p{k}{j}') for j, e in enumerate(ex)))
+                pers = self.T.get('personnes', {})
+                cles = list(pers)
+                vus = []
+                def marque_p(mo, k=k):
+                    c = mo.group(1)
+                    if c not in pers:
+                        return mo.group(2)
+                    if c not in vus:
+                        vus.append(c)
+                    return f'<span class="ps {p}y{k}{cles.index(c)}" tabindex="0"><b class="prs">{mo.group(2)}</b><i class="ps-i">i</i></span>'
+                paras = [re.sub(r'<b class="prs" data-p="(\w+)">(.*?)</b>', marque_p, par) for par in paras]
+                pans = ''.join(self.panneau(e, f'{p}p{k}{j}') for j, e in enumerate(ex))
+                pans += ''.join(self.panneau_pers(pers[c], f'{p}q{k}{cles.index(c)}') for c in vus)
                 out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:{H}px">\n'
                         f'<div style="position:relative;background:{ENC};min-height:{H}px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
                         f'<div style="position:absolute;left:0;right:0;bottom:0;padding:50px 24px 18px;background:linear-gradient(transparent,rgba(10,14,28,.85));color:#fff;font-size:13px">{self.n(ti["legende"])} '
@@ -191,6 +213,64 @@ class Rendu:
                     f'<img src="{self.i(fi["img"])}" style="width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="">'
                     f'<b style="position:absolute;left:8px;top:6px;background:#0b0b0c;color:#fff;border-radius:99px;font:700 13px {self.police};padding:2px 9px">{k + 1}</b></label>')
         return out + '</div></div>\n'
+
+    # Le débat : deux camps, des arguments appuyés sur les exemples de la fiche
+    def debat(self):
+        D = self.T.get('debat')
+        if not D:
+            return ''
+        L = self.L
+        def camp(c, coul, fond):
+            out = (f'<div style="background:{fond};border-radius:16px;padding:20px 22px">'
+                   f'<div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{coul}">{self.n(c["qui"])}</div>'
+                   f'<div style="font:700 22px/1.2 Fraunces,serif;margin-top:6px">{self.n(c["titre"])}</div>')
+            for i, (th, ex) in enumerate(c['args']):
+                out += (f'<div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(20,33,61,.1)">'
+                        f'<b style="font:700 20px/1 Fraunces,serif;color:{coul}">{i + 1}</b>'
+                        f'<div><div style="font-weight:700;font-size:16px;line-height:1.4">{self.n(th)}</div>'
+                        f'<div style="font-size:15px;line-height:1.55;color:#2c3550;margin-top:3px">{self.n(ex)}</div></div></div>')
+            return out + '</div>'
+        return (f'<div style="{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["debat"]}</h2>'
+                f'<span style="font-size:13px;color:#5b6372">{L["debat_s"]}</span></div>'
+                f'<div style="font:600 30px/1.2 Fraunces,serif;margin-top:14px">{self.n(D["question"])}</div>'
+                f'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px">'
+                + camp(D['a'], ROUGE, '#fbf1f1') + camp(D['b'], VERT, '#eef6f1') + '</div>'
+                f'<div style="margin-top:18px;border-left:4px solid {BLEU};background:#f1f4fa;border-radius:0 12px 12px 0;padding:14px 18px">'
+                f'<div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{BLEU}">{L["commun"]}</div>'
+                f'<div style="font-size:16px;line-height:1.55;margin-top:4px">{self.n(D["commun"])}</div></div></div>\n')
+
+    # Un sujet, pas à pas : sujet, problématique, plan relié à la fiche, introduction rédigée
+    def dissert(self):
+        S = self.T.get('dissert')
+        if not S:
+            return ''
+        L = self.L
+        plan = ''
+        for i, pt in enumerate(S['plan']):
+            plan += (f'<div style="background:#fafaf7;border:1px solid #e4e0d6;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column">'
+                     f'<div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ROUGE}">{L["partie"]} {"I" * (i + 1) if i < 3 else i + 1}</div>'
+                     f'<div lang="en" style="font:700 19px/1.25 Fraunces,serif;margin-top:6px">{pt["titre"]}</div>'
+                     f'<div style="font-size:15px;line-height:1.55;color:#2c3550;margin-top:8px">{self.n(pt["texte"])}</div>'
+                     f'<div style="margin-top:auto;padding-top:12px;font:700 10.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:#5b6372">{L["utiliser"]}</div>'
+                     f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'
+                     + ''.join(f'<span style="background:#fff;border:1px solid #d6d1c3;border-radius:99px;padding:4px 10px;font-size:13px;color:{ENC}">{self.n(x)}</span>' for x in pt['outils'])
+                     + '</div></div>')
+        intro = ''.join(f'<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid #e4e0d6">'
+                        f'<div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{BLEU};padding-top:3px">{self.n(t)}</div>'
+                        f'<p lang="en" style="font:400 17px/1.65 Fraunces,serif;color:{ENC}">{x}</p></div>' for t, x in S['intro'])
+        return (f'<div style="{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["dissert"]}</h2>'
+                f'<span style="font-size:13px;color:#5b6372">{L["dissert_s"]}</span></div>'
+                f'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;margin-top:16px;align-items:start">'
+                f'<div><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ROUGE}">{L["sujet"]}</div>'
+                f'<div lang="en" style="font:700 32px/1.15 Fraunces,serif;margin-top:6px">{S["sujet"]}</div>'
+                f'<div style="font-size:14px;color:#5b6372;margin-top:6px">{self.n(S["sujet_fr"])}</div></div>'
+                f'<div style="background:#f1f4fa;border-radius:14px;padding:16px 20px"><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{BLEU}">{L["pb"]}</div>'
+                f'<div style="font:600 19px/1.4 Fraunces,serif;margin-top:6px">{self.n(S["pb"])}</div>'
+                f'<div style="font-size:14.5px;line-height:1.55;color:#2c3550;margin-top:8px">{self.n(S["pb_pourquoi"])}</div></div></div>'
+                f'<div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ENC};margin-top:24px">{L["plan"]}</div>'
+                f'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px">{plan}</div>'
+                f'<div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ENC};margin-top:24px">{L["intro"]}</div>'
+                f'<div style="margin-top:10px;border-bottom:1px solid #e4e0d6">{intro}</div></div>\n')
 
     # 3. Les 4 chiffres
     def chiffres(self):
@@ -265,7 +345,7 @@ class Rendu:
         return out + '</ul></div>\n</div></div>\n'
 
     def corps(self):
-        return self.heros() + self.idees() + self.chiffres() + self.dates() + self.mots() + self.plus()
+        return self.heros() + self.idees() + self.chiffres() + self.dates() + self.debat() + self.mots() + self.dissert() + self.plus()
 
 
 def css_commun(prefixes, surligne):
@@ -286,8 +366,13 @@ def css_commun(prefixes, surligne):
           '.f .ex-i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:99px;background:#b3282d;color:#fff;font:700 10px/1 Inter,sans-serif;font-style:normal;margin-left:3px;vertical-align:2px}'
           '.f .pan{opacity:0;visibility:hidden;transition:opacity .2s;z-index:3}.f .pan b{color:#fff}.f .fl{transition:opacity .2s}'
           '.sl:has(.ex:hover,.ex:focus) .fl{opacity:0;pointer-events:none}')
+    c += ('.f .prs{color:#1f4e96;font-weight:700;border-bottom:1.5px dotted #1f4e96;transition:background .15s}.f .ps{cursor:pointer;outline:none;white-space:nowrap}'
+          '.f .ps:hover .prs,.f .ps:focus .prs{background:#e6edf9;border-bottom-style:solid}'
+          '.f .ps-i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:99px;background:#1f4e96;color:#fff;font:700 10px/1 Inter,sans-serif;font-style:normal;margin-left:3px;vertical-align:2px}'
+          '.sl:has(.ps:hover,.ps:focus) .fl{opacity:0;pointer-events:none}')
     for p in prefixes:
         c += ''.join(f'.sl:has(.{p}x{k}{j}:hover,.{p}x{k}{j}:focus) .{p}p{k}{j}{{opacity:1;visibility:visible}}' for k in range(5) for j in range(5))
+        c += ''.join(f'.sl:has(.{p}y{k}{j}:hover,.{p}y{k}{j}:focus) .{p}q{k}{j}{{opacity:1;visibility:visible}}' for k in range(5) for j in range(8))
     return c + '\n'
 
 

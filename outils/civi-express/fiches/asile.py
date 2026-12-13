@@ -54,7 +54,7 @@ De mémoire : les camions et le tunnel avant les canots ; l'obligation de loger 
 FICHE = {
     'slug': 'l-immigration-et-l-asile',
     'surligne': 'rgba(60,140,190,.2)',
-    'hauteur_toile': 3820,
+    'hauteur_toile': 5770,
     'site': {'dossier': 'deuxieme_annee/langues/anglais/royaume-uni', 'pays': 'Royaume-Uni', 'fil': 'L’immigration et l’asile',
              'titre_fr': 'L’immigration et l’asile · Civilisation anglophone',
              'titre_en': 'Immigration and asylum · Civilisation anglophone',
@@ -76,6 +76,8 @@ FICHE = {
         'visas': 'images/asile-heathrow.webp',
         'barge': 'images/asile-bibby-stockholm.webp',
         'mahmood': 'images/asile-mahmood.webp',
+        'p_sunak': 'images/asile-portrait-sunak.webp', 'p_starmer': 'images/asile-portrait-starmer.webp',
+        'p_farage': 'images/asile-portrait-farage.webp', 'p_mahmood': 'images/asile-portrait-mahmood.webp',
         'article': '../../../../actualites/en/images/uk-reformuk-rn-farage-bardella-2026.webp',
     },
     'mots': [
@@ -138,7 +140,7 @@ TEXTE = {
              'legende': 'Nord de la France, février 2025 : Yvette Cooper et Bruno Retailleau devant un canot pneumatique saisi aux passeurs.',
              'credit': 'Photo : Jonathan Chen / Home Office, CC BY 2.0',
              'cours': ['Pendant longtemps, les migrants qui voulaient rejoindre l’Angleterre se cachaient dans des camions ou tentaient le tunnel sous la Manche. Quand ces contrôles se renforcent, les <strong>passeurs</strong> se tournent vers des canots pneumatiques surchargés, lancés depuis les plages du Nord de la France. Les traversées se comptent bientôt par <strong>dizaines de milliers</strong> chaque année.',
-                       'Le danger est extrême : le 24 novembre 2021, <b class="exm">un canot coule au large de Calais</b> et 27 personnes meurent, le pire naufrage jamais recensé dans la Manche. Le drame ne freine pourtant rien, et le sujet devient politique : en janvier 2023, le Premier ministre Rishi Sunak fait de <b class="exm">« Stop the boats »</b> (« arrêter les bateaux ») l’une de ses <strong>cinq priorités</strong>. Les canots deviennent le test de crédibilité du gouvernement.']},
+                       'Le danger est extrême : le 24 novembre 2021, <b class="exm">un canot coule au large de Calais</b> et 27 personnes meurent, le pire naufrage jamais recensé dans la Manche. Le drame ne freine pourtant rien, et le sujet devient politique : en janvier 2023, le Premier ministre <b class="prs" data-p="sunak">Rishi Sunak</b> fait de <b class="exm">« Stop the boats »</b> (« arrêter les bateaux ») l’une de ses <strong>cinq priorités</strong>. Les canots deviennent le test de crédibilité du gouvernement.']},
             {'annee': '2022', 'repere': 'Avril · L’accord avec le Rwanda',
              'titre': 'Envoyer les demandeurs d’asile à l’étranger : une idée coûteuse qui a échoué.',
              'texte': ('Pour <strong>dissuader</strong> les traversées, Londres veut envoyer les demandeurs d’asile au '
@@ -148,7 +150,7 @@ TEXTE = {
                          'boats ».'),
              'credit': 'Photo : Simon Walker / No 10 Downing Street, OGL 3',
              'cours': ['Pour <strong>dissuader</strong> les traversées, les conservateurs veulent que le voyage ne serve à rien. En 2022, Londres signe un accord avec le Rwanda : les demandeurs d’asile arrivés en canot y seraient envoyés, sans espoir de revenir.',
-                       'En 2023, <b class="exm">l’Illegal Migration Act</b> va plus loin : toute personne arrivée par bateau ne peut plus demander l’asile au Royaume-Uni. Mais les juges bloquent les vols, et la <strong>Cour suprême</strong> juge en novembre 2023 que le Rwanda n’est pas un pays sûr. Le gouvernement répond par <b class="exm">une loi qui déclare le Rwanda sûr</b>, contre l’avis des juges (le Safety of Rwanda Act, avril 2024). Résultat : quatre départs, tous volontaires, pour <strong>700 millions de livres</strong>. Keir Starmer abandonne le plan dès son arrivée au pouvoir, en juillet 2024.']},
+                       'En 2023, <b class="exm">l’Illegal Migration Act</b> va plus loin : toute personne arrivée par bateau ne peut plus demander l’asile au Royaume-Uni. Mais les juges bloquent les vols, et la <strong>Cour suprême</strong> juge en novembre 2023 que le Rwanda n’est pas un pays sûr. Le gouvernement répond par <b class="exm">une loi qui déclare le Rwanda sûr</b>, contre l’avis des juges (le Safety of Rwanda Act, avril 2024). Résultat : quatre départs, tous volontaires, pour <strong>700 millions de livres</strong>. <b class="prs" data-p="starmer">Keir Starmer</b> abandonne le plan dès son arrivée au pouvoir, en juillet 2024.']},
             {'annee': '2023', 'repere': 'Mars · Le solde migratoire au plus haut',
              'titre': 'Après le Brexit, l’immigration légale a explosé avant d’être brutalement freinée.',
              'texte': ('La fin de la libre circulation devait réduire l’immigration. Mais les <strong>visas de '
@@ -176,8 +178,8 @@ TEXTE = {
                        'des renvois avec la France, mais l’accord ne touche qu’une infime part des arrivées.'),
              'legende': 'Londres, 5 septembre 2025 : Shabana Mahmood arrive au Home Office, le jour de sa nomination comme ministre de l’Intérieur.',
              'credit': 'Photo : Jonathan Chen / Home Office, CC BY 4.0',
-             'cours': ['Les travaillistes jugeaient le plan Rwanda cher et inutile. Keir Starmer promet plutôt de <b class="exm">« smash the gangs »</b>, briser les réseaux de passeurs, et crée en 2024 un commandement de la sécurité des frontières. Mais les arrivées restent hautes et <strong>Reform UK</strong>, le parti de Nigel Farage, progresse.',
-                       'Le gouvernement durcit donc le ton. Avec la France, il signe l’accord <b class="exm">« one in, one out »</b> (« un qui entre, un qui sort ») : pour chaque migrant renvoyé en France, Londres accueille un réfugié venu par une voie légale. Le premier renvoi a lieu en septembre 2025, mais l’accord ne touche qu’une <strong>infime partie</strong> des arrivées. En novembre 2025, la ministre de l’Intérieur Shabana Mahmood copie <b class="exm">le modèle danois</b> : le statut de réfugié devient temporaire, réexaminé tous les 30 mois.']},
+             'cours': ['Les travaillistes jugeaient le plan Rwanda cher et inutile. <b class="prs" data-p="starmer">Keir Starmer</b> promet plutôt de <b class="exm">« smash the gangs »</b>, briser les réseaux de passeurs, et crée en 2024 un commandement de la sécurité des frontières. Mais les arrivées restent hautes et <strong>Reform UK</strong>, le parti de <b class="prs" data-p="farage">Nigel Farage</b>, progresse.',
+                       'Le gouvernement durcit donc le ton. Avec la France, il signe l’accord <b class="exm">« one in, one out »</b> (« un qui entre, un qui sort ») : pour chaque migrant renvoyé en France, Londres accueille un réfugié venu par une voie légale. Le premier renvoi a lieu en septembre 2025, mais l’accord ne touche qu’une <strong>infime partie</strong> des arrivées, et Londres y met fin en septembre 2026. En novembre 2025, la ministre de l’Intérieur <b class="prs" data-p="mahmood">Shabana Mahmood</b> copie <b class="exm">le modèle danois</b> : le statut de réfugié devient temporaire, réexaminé tous les 30 mois.']},
         ],
         'chiffres': [
             {'etiquette': 'Arrivées en petits bateaux (2022)', 'grand': '45 774',
@@ -378,7 +380,7 @@ EXPL_FR = [
         'Keir Starmer promised to “smash the gangs” behind the crossings and to treat people smugglers like terrorists.'),
      _e('Signé en juillet 2025 · premier renvoi le 18 septembre', 'L’accord « un pour un » avec la France',
         [('echange', 'Royaume-Uni', 'France', '1 migrant arrivé en canot, renvoyé', '1 demandeur d’asile, venu légalement')],
-        'Depuis le Brexit, Londres ne peut plus renvoyer de migrants vers l’Union européenne : il lui faut un <b>accord avec Paris</b>. L’idée est de rendre la traversée inutile, puisqu’elle peut finir par un retour en France, tout en ouvrant une <b>voie légale</b>. Mais quelques centaines de cas pèsent peu face à des dizaines de milliers d’arrivées.',
+        'Depuis le Brexit, Londres ne peut plus renvoyer de migrants vers l’Union européenne : il lui faut un <b>accord avec Paris</b>. L’idée est de rendre la traversée inutile, puisqu’elle peut finir par un retour en France, tout en ouvrant une <b>voie légale</b>. Mais les renvois restent trop rares pour dissuader, et Londres annonce la fin de l’accord le 30 septembre 2026.',
         'Under the “one in, one out” deal signed with France in 2025, each migrant returned is matched by a refugee admitted through a legal route.'),
      _e('Réforme Mahmood · 17 novembre 2025', 'Le modèle danois',
         [('duo', ('Danemark', 'Titres de séjour d’un ou deux ans, retour poussé dès que le pays d’origine est jugé sûr.'),
@@ -388,3 +390,56 @@ EXPL_FR = [
 ]
 for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
     _ti['expl'] = _ex
+
+# Les personnes du cours (nom en bleu, survol = qui est-ce), marquées <b class="prs" data-p="..."> dans le cours.
+TEXTE['fr']['personnes'] = {
+    'sunak': {'nom': 'Rishi Sunak', 'role': 'Premier ministre conservateur · 2022-2024', 'img': 'p_sunak', 'cadre': '50% 35%',
+              'visuel': [('chiffres', [('2022-2024', 'à Downing Street', False), ('121', 'sièges conservateurs en 2024, leur pire score', True)])],
+              'recit': 'Ministre des Finances pendant le Covid, il devient Premier ministre en octobre 2022, après la chute de Liz Truss. Il fait des petits bateaux sa <b>priorité</b> : plan Rwanda, Illegal Migration Act, slogan « Stop the boats ». En juillet 2024, il conduit les conservateurs à la <b>pire défaite</b> de leur histoire, puis laisse la tête du parti à Kemi Badenoch.',
+              'en': 'Rishi Sunak staked his premiership on stopping the boats, and led the Conservatives to their worst defeat in 2024.'},
+    'starmer': {'nom': 'Keir Starmer', 'role': 'Premier ministre travailliste · 2024-2026', 'img': 'p_starmer', 'cadre': '45% 30%',
+                'visuel': [('chiffres', [('411', 'sièges travaillistes en 2024', False), ('22 juin 2026', 'il annonce sa démission', True)])],
+                'recit': 'Ancien chef du parquet d’Angleterre, il prend la tête du Labour en 2020 et gagne largement les élections de juillet 2024. Il enterre aussitôt le plan Rwanda, puis <b>durcit le ton</b> face à Reform UK : en mai 2025, il dit craindre que le pays devienne « une île d’étrangers ». Lâché par ses députés, il démissionne en 2026 ; <b>Andy Burnham</b> lui succède le 20 juillet.',
+                'en': 'Keir Starmer scrapped the Rwanda plan, then hardened his tone on immigration as Reform UK rose in the polls.'},
+    'farage': {'nom': 'Nigel Farage', 'role': 'Chef de Reform UK · député depuis 2024', 'img': 'p_farage', 'cadre': '50% 30%',
+               'visuel': [('chiffres', [('14 %', 'des voix pour Reform UK en 2024', False), ('5', 'députés, dont lui', True)])],
+               'recit': 'Figure du Brexit avec UKIP puis le Brexit Party, il fait de l’immigration son <b>thème central</b>. En 2024, il est enfin élu député, à Clacton. Depuis, Reform UK progresse et pousse les autres partis à durcir leur politique. En septembre 2026, il signe avec Jordan Bardella un <b>pacte</b> contre les traversées de la Manche.',
+               'en': 'Nigel Farage’s Reform UK has made immigration the issue that shapes British politics.'},
+    'mahmood': {'nom': 'Shabana Mahmood', 'role': 'Ministre de l’Intérieur · nommée en 2025', 'img': 'p_mahmood', 'cadre': '50% 30%',
+                'visuel': [('frise', [('17 novembre 2025', 'Elle présente sa réforme de l’asile.', True), ('5 septembre 2025', 'Ministre de l’Intérieur.', False),
+                                      ('Juillet 2024', 'Ministre de la Justice.', False), ('2010', 'Élue députée de Birmingham Ladywood.', False)])],
+                'recit': 'Avocate, fille d’immigrés venus du Pakistan, elle incarne l’aile du Labour qui veut <b>reprendre le contrôle</b> de l’immigration pour couper l’herbe sous le pied de Reform UK.',
+                'en': 'Shabana Mahmood, herself the daughter of Pakistani immigrants, led Labour’s hardening of asylum policy in 2025.'},
+}
+
+TEXTE['fr']['debat'] = {
+    'question': 'Faut-il fermer davantage les frontières ?',
+    'a': {'qui': 'Conservateurs, Reform UK, une partie du Labour', 'titre': 'Oui, il faut reprendre le contrôle', 'args': [
+        ('Le Brexit l’avait promis.', '« Reprendre le contrôle » a gagné le référendum de 2016 ; un solde migratoire de 944 000 en 2023 a été vécu comme une promesse trahie.'),
+        ('Dissuader sauve des vies.', 'Si la traversée ne mène plus à l’asile, les passeurs perdent leurs clients, et les naufrages comme celui de novembre 2021 cessent.'),
+        ('L’accueil coûte cher.', 'Les hôtels, à 8 millions de livres par jour, nourrissent l’idée d’un système hors de prix, au détriment des services publics.'),
+        ('Les électeurs le demandent.', 'La poussée de Reform UK montre que l’immigration pèse désormais sur chaque élection.')]},
+    'b': {'qui': 'Associations, libéraux-démocrates, Verts, une partie du Labour', 'titre': 'Non, il faut accueillir autrement', 'args': [
+        ('La fermeté a échoué.', 'Le plan Rwanda a coûté 700 millions de livres pour quatre départs volontaires, et l’Illegal Migration Act n’a jamais été appliqué.'),
+        ('Fermer pousse vers le danger.', 'Ce sont les contrôles des camions et du tunnel qui ont conduit les migrants vers les canots.'),
+        ('Le pays a besoin des migrants.', 'Le visa des aides-soignants montre que les maisons de retraite ne tournent pas sans eux.'),
+        ('L’asile est un droit.', 'Le Royaume-Uni a signé la convention de Genève de 1951 : ouvrir des voies légales prive mieux les passeurs de clients que les murs.')]},
+    'commun': 'Les deux camps veulent <strong>frapper les passeurs</strong>. Ils se séparent sur le reste : faut-il dissuader les migrants de venir, ou leur ouvrir des <strong>voies légales</strong> ?',
+}
+
+TEXTE['fr']['dissert'] = {
+    'sujet': 'Has Britain lost control of its borders?',
+    'sujet_fr': 'Le Royaume-Uni a-t-il perdu le contrôle de ses frontières ?',
+    'pb': 'Le Royaume-Uni a-t-il vraiment perdu le contrôle de ses frontières, ou surtout la bataille politique de l’immigration ?',
+    'pb_pourquoi': 'Le sujet reprend le slogan du Brexit, « take back control ». Il faut distinguer deux choses : la capacité de l’État à décider qui entre, et la confiance des électeurs.',
+    'plan': [
+        {'titre': 'Yes: the small boats exposed the limits of border control', 'texte': 'Les canots ont contourné les contrôles, et les réponses les plus dures, le Rwanda ou l’Illegal Migration Act, n’ont rien changé.', 'outils': ['Idée 1', 'Idée 2', '45 774 en 2022', 'Le naufrage de 2021', 'Le plan Rwanda']},
+        {'titre': 'But the state still decides who comes legally', 'texte': 'Le système à points montre que l’État choisit : il a ouvert les visas, puis les a fermés, et le solde migratoire a suivi.', 'outils': ['Idée 3', '944 000 puis 77 000', 'Le visa des aides-soignants']},
+        {'titre': 'The real loss is political: public trust', 'texte': 'Ce qui se perd, c’est la confiance : les hôtels enflamment les villes, Reform UK progresse, et la gauche durcit l’asile à son tour.', 'outils': ['Idée 4', 'Idée 5', 'Epping', 'Le modèle danois', 'Le pacte Farage-Bardella']},
+    ],
+    'intro': [
+        ('Accroche', 'In 2016, Brexit campaigners promised to “take back control” of Britain’s borders. Ten years later, dinghies are still crossing the Channel, and Reform UK has made immigration the defining issue of British politics.'),
+        ('Les termes du sujet', 'Controlling borders means deciding who may enter, who may stay and on what terms. On illegal crossings, successive governments have failed; on legal migration, they have shown that they can open and close the door.'),
+        ('Problématique et plan', 'Has Britain really lost control of its borders, or has it mainly lost the political battle over immigration? We will first see how the small boats exposed the limits of border enforcement, then show that the state still steers legal migration, before arguing that the deepest loss is one of public trust.'),
+    ],
+}
