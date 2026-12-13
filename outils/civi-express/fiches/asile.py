@@ -114,7 +114,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 570,
+        'hauteur_idees': 593,
         'ligne': 'Royaume-Uni · Fiche 18 · à lire en 10 minutes',
         'maj': '12 décembre 2026',
         'titre_h1': 'L’immigration<br>et l’asile',
@@ -326,3 +326,65 @@ TEXTE = {
         ],
     },
 }
+
+
+# Exemples expliqués (maquette R1, décembre 2026) : une entrée par <b class="exm"> du cours, dans l'ordre.
+# Chaque explication : où et quand, titre, un visuel propre à l'exemple, le récit (qui ne redit pas le visuel)
+# et une phrase en anglais à réutiliser dans une copie.
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+EXPL_FR = [
+    [_e('Au large de Calais · 24 novembre 2021', 'Le naufrage du 24 novembre 2021',
+        [('chiffres', [('≈ 30', 'personnes à bord', False), ('27', 'morts', True), ('2', 'survivants', False)])],
+        'Sans visa, impossible de prendre le ferry : les migrants paient des <b>passeurs</b>, qui les entassent la nuit dans des canots pneumatiques bon marché. Ce soir-là, l’un d’eux se dégonfle en pleine mer ; parmi les morts, 16 Kurdes d’Irak. Le drame montre qu’en fermant les camions et le tunnel, on a rendu la traversée <b>plus dangereuse</b>, sans l’arrêter.',
+        'The Channel tragedy of 24 November 2021 showed that tighter borders push migrants onto ever more dangerous routes.'),
+     _e('Londres · 4 janvier 2023', '« Stop the boats », la promesse de Rishi Sunak',
+        [('liste', 'Les cinq promesses de Rishi Sunak', ['Diviser l’inflation par deux', 'Relancer la croissance', 'Faire baisser la dette', 'Raccourcir l’attente à l’hôpital', 'Arrêter les bateaux'], 4)],
+        'Début 2023, les conservateurs sont au pouvoir depuis treize ans et loin derrière les travaillistes dans les sondages. Sunak choisit des promesses <b>mesurables</b>, pour être jugé sur des résultats, et fait imprimer le slogan sur son pupitre. Mais les traversées dépendent des passeurs autant que de Londres : elles remontent en 2024, et il <b>perd les élections</b> de juillet.',
+        'By making “Stop the boats” one of his five pledges, Rishi Sunak turned the Channel crossings into a test of his own credibility.')],
+    [_e('Promulgué le 20 juillet 2023', 'L’Illegal Migration Act',
+        [('duo', ('Ce que dit la loi', 'Toute personne arrivée en canot est expulsée, sans asile, sans séjour, sans nationalité, pour toujours.'),
+                 ('Ce qui se passe', 'Personne n’est expulsé à ce titre : l’obligation n’entre jamais en vigueur.'))],
+        'La loi veut rendre la traversée <b>inutile</b> : si arriver en canot ne mène jamais à l’asile, plus personne ne paiera un passeur. Mais elle repose sur une condition qu’elle ne peut pas remplir seule, trouver des pays prêts à reprendre les migrants. Les travaillistes en abrogent l’essentiel en 2025 : une loi qui <b>affiche la fermeté</b> sans pouvoir l’appliquer.',
+        'The 2023 Illegal Migration Act barred small-boat arrivals from claiming asylum, yet its duty to remove them never came into force.'),
+     _e('Promulgué le 25 avril 2024', 'Le Safety of Rwanda Act',
+        [('frise', [('15 novembre 2023', 'La Cour suprême juge le plan illégal.', False), ('Décembre 2023', 'Londres signe un traité avec le Rwanda.', False),
+                    ('25 avril 2024', 'La loi déclare le Rwanda sûr, contre l’avis des juges.', True), ('Juillet 2024', 'Aucun vol forcé : Keir Starmer enterre le plan.', False)])],
+        'Le Royaume-Uni n’a pas de Constitution écrite au-dessus des lois : le <b>Parlement est souverain</b>, il peut voter une loi qui efface une décision de justice. La loi ne rend pas le Rwanda plus sûr, elle interdit seulement aux juges de dire le contraire. L’épisode oppose cette souveraineté à l’<b>État de droit</b>.',
+        'When the Supreme Court ruled the Rwanda plan unlawful, Parliament simply passed a law declaring Rwanda safe.')],
+    [_e('Depuis le 1er janvier 2021', 'Le système d’immigration à points',
+        [('duo', ('Avant 2021', 'Un Européen vient vivre et travailler sans visa : c’est la libre circulation.'),
+                 ('Depuis 2021', 'Européens et non-Européens passent par les mêmes critères.'))],
+        'On gagne des points avec une offre d’un <b>employeur agréé</b>, un poste qualifié, un bon anglais et un salaire assez élevé. Il n’y a <b>pas de quota</b> : tant que les entreprises recrutent, les visas suivent. Le Brexit change donc l’origine des migrants plus que leur nombre : moins de Polonais et de Roumains, beaucoup plus d’Indiens et de Nigérians.',
+        'Since 2021, a points-based system has applied to EU and non-EU migrants alike, so Brexit changed where migrants come from, not how many come.'),
+     _e('Ouvert le 15 février 2022', 'Le visa des aides-soignants',
+        [('frise', [('15 février 2022', 'Le visa de travail s’ouvre aux aides-soignants.', False), ('2022-2025', 'De faux postes vendus aux candidats : plus de 170 employeurs perdent leur agrément.', False),
+                    ('22 juillet 2025', 'Fin du recrutement à l’étranger.', True)])],
+        'Le métier est dur, mal payé, et depuis le Brexit les Européens qui l’occupaient ne viennent plus : les <b>maisons de retraite</b> manquent de bras. Le visa attire des candidats d’Inde, du Nigeria ou du Zimbabwe. C’est la contradiction britannique : le pays veut <b>moins d’immigration</b>, mais ses services en dépendent.',
+        'Britain wants less immigration, yet its care homes depend on foreign workers recruited through the care worker visa.')],
+    [_e('Port de Portland (Dorset) · 2023-2024', 'La barge Bibby Stockholm',
+        [('chiffres', [('3', 'étages', False), ('500', 'hommes au plus', False), ('+ 20 M£', 'dépensés', True)])],
+        'Les hôtels coûtent cher et fâchent les villes qui les accueillent : le gouvernement veut prouver qu’on peut loger les demandeurs d’asile <b>autrement</b>. Mais la légionelle, puis la mort d’un demandeur d’asile albanais à bord en décembre 2023, font de la barge un <b>symbole</b>. Les travaillistes la vident fin 2024.',
+        'The Bibby Stockholm barge became the symbol of a deterrence policy that proved both controversial and costly.'),
+     _e('Essex · été 2025', 'Les manifestations d’Epping',
+        [('frise', [('Juillet 2025', 'Un demandeur d’asile logé au Bell Hotel agresse une adolescente de 14 ans.', False), ('Été 2025', 'Manifestations devant l’hôtel, puis dans d’autres villes.', True),
+                    ('Septembre 2025', 'Il est condamné à un an de prison.', False), ('Octobre 2025', 'Libéré par erreur, retrouvé, puis expulsé en Éthiopie.', False)])],
+        'Epping est une petite ville au nord-est de Londres. L’affaire la dépasse vite : les manifestations gagnent d’autres villes, et la libération par erreur de l’agresseur donne l’impression que l’État a <b>perdu le contrôle</b>. Un fait divers local devient une <b>crise nationale</b>.',
+        'The Epping protests of summer 2025 showed how a single local crime could turn asylum housing into a national crisis.')],
+    [_e('La promesse de Keir Starmer · 2024', '« Smash the gangs », briser les réseaux',
+        [('chiffres', [('Sept. 2024', 'création du commandement des frontières', False), ('150 M£', 'sur deux ans', True)])],
+        'Pour les travaillistes, le plan Rwanda punissait les migrants au lieu de viser ceux qui organisent les traversées et encaissent l’argent : les <b>passeurs</b>. Starmer promet de les traiter comme des terroristes et confie le nouveau commandement à l’ancien policier Martin Hewitt. Une loi de décembre 2025 permet même de <b>saisir les téléphones</b> des migrants pour remonter les filières.',
+        'Keir Starmer promised to “smash the gangs” behind the crossings and to treat people smugglers like terrorists.'),
+     _e('Signé en juillet 2025 · premier renvoi le 18 septembre', 'L’accord « un pour un » avec la France',
+        [('echange', 'Royaume-Uni', 'France', '1 migrant arrivé en canot, renvoyé', '1 demandeur d’asile, venu légalement')],
+        'Depuis le Brexit, Londres ne peut plus renvoyer de migrants vers l’Union européenne : il lui faut un <b>accord avec Paris</b>. L’idée est de rendre la traversée inutile, puisqu’elle peut finir par un retour en France, tout en ouvrant une <b>voie légale</b>. Mais quelques centaines de cas pèsent peu face à des dizaines de milliers d’arrivées.',
+        'Under the “one in, one out” deal signed with France in 2025, each migrant returned is matched by a refugee admitted through a legal route.'),
+     _e('Réforme Mahmood · 17 novembre 2025', 'Le modèle danois',
+        [('duo', ('Danemark', 'Titres de séjour d’un ou deux ans, retour poussé dès que le pays d’origine est jugé sûr.'),
+                 ('Royaume-Uni', 'Statut de réfugié temporaire, installation définitive après 20 ans.'))],
+        'Au Danemark, ce n’est pas l’extrême droite mais la <b>gauche au pouvoir</b>, les sociaux-démocrates de Mette Frederiksen, qui a rendu l’asile parmi les plus durs d’Europe. En copiant ce modèle, Shabana Mahmood fait un pari : être ferme sur l’asile pour reprendre à <b>Reform UK</b> les électeurs inquiets.',
+        'Shabana Mahmood’s 2025 reform copied the Danish model, making refugee status temporary rather than a path to settlement.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex

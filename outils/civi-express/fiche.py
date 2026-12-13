@@ -24,12 +24,12 @@ FLECHE = ('cursor:pointer;position:absolute;{c}:16px;top:50%;margin-top:-24px;wi
           'display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.3)')
 
 LIB = {
-    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idees_c': 'chacune expliquée, les exemples en rouge', 'idee': 'Idée {n} sur 5',
+    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idees_c': 'chacune expliquée, les exemples en rouge', 'idees_x': 'survole un exemple en rouge pour le comprendre', 'astuce': 'Survole un exemple en rouge', 'phrase_copie': 'Une phrase pour ta copie', 'idee': 'Idée {n} sur 5',
            'chiffres': '4 chiffres', 'chiffres_s': 'ce que mesure chaque nombre', 'dates': '5 dates',
            'mots': '10 mots pour ta copie', 'mots_s': '＋ ajoute un mot à tes flashcards', 'plus': 'Pour aller plus loin',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Lire l’article →', 'photo': 'Photo',
            'maj': 'Mise à jour le', 'lire5': 'à lire en 5 minutes'},
-    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idees_c': 'each one explained, examples in red', 'idee': 'Idea {n} of 5',
+    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idees_c': 'each one explained, examples in red', 'idees_x': 'hover over an example in red to understand it', 'astuce': 'Hover over an example in red', 'phrase_copie': 'A sentence for your essay', 'idee': 'Idea {n} of 5',
            'chiffres': '4 figures', 'chiffres_s': 'what each number measures', 'dates': '5 dates',
            'mots': '10 words for your essay', 'mots_s': '＋ adds a word to your flashcards', 'plus': 'To go further',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Read the article →', 'photo': 'Photo',
@@ -87,29 +87,91 @@ class Rendu:
                 f'<span style="color:#cdd3e0;font-size:11.5px">{self.n(T["heros_credit"])}</span></div></div></div></div>\n')
 
     # 2. Les 5 idées
+    # Exemples expliqués (maquette R1, décembre 2026) : chaque <b class="exm"> du cours qui a son entrée dans `expl`
+    # devient survolable ; son explication (visuel propre à l'exemple, récit, phrase en anglais) recouvre la photo.
+    def visuel(self, blocs):
+        C = 'border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.06)'
+        out = ''
+        for b in blocs:
+            t = b[0]
+            if t == 'chiffres':
+                out += (f'<span style="display:grid;grid-template-columns:repeat({len(b[1])},1fr);gap:10px;margin-top:14px">'
+                        + ''.join(f'<span style="display:block;{C};padding:11px 8px;text-align:center"><span style="display:block;font:700 27px/1 Fraunces,serif;color:{"#ffb3b5" if r else "#fff"};white-space:nowrap">{self.n(v)}</span>'
+                                  f'<span style="display:block;font-size:12.5px;line-height:1.35;color:#cdd3e0;margin-top:6px">{self.n(l)}</span></span>' for v, l, r in b[1])
+                        + '</span>')
+            elif t == 'liste':
+                out += f'<span style="display:block;margin-top:14px;{C};padding:11px 16px"><span style="display:block;font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9db4de">{self.n(b[1])}</span>'
+                for i, x in enumerate(b[2]):
+                    on = i == b[3]
+                    out += (f'<span style="display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:14.5px;color:{"#fff" if on else "#cdd3e0"};font-weight:{700 if on else 400}">'
+                            f'<span style="font:700 13px Inter,sans-serif;color:{"#ffb3b5" if on else "#9db4de"}">{i + 1}</span>{self.n(x)}</span>')
+                out += '</span>'
+            elif t == 'frise':
+                out += '<span style="display:block;margin-top:14px;margin-left:5px;border-left:2px solid rgba(255,255,255,.3);padding-left:16px">'
+                for d, x, r in b[1]:
+                    c = '#ffb3b5' if r else '#9db4de'
+                    out += (f'<span style="display:block;position:relative;margin-top:8px"><span style="position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:99px;background:{c}"></span>'
+                            f'<span style="display:block;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:{c}">{self.n(d)}</span>'
+                            f'<span style="display:block;font-size:14px;line-height:1.45;color:#e3e7f0">{self.n(x)}</span></span>')
+                out += '</span>'
+            elif t == 'duo':
+                col = lambda h, x, c: (f'<span style="display:block;{C};padding:11px 14px"><span style="display:block;font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{c}">{self.n(h)}</span>'
+                                       f'<span style="display:block;font-size:14px;line-height:1.45;color:#e3e7f0;margin-top:5px">{self.n(x)}</span></span>')
+                out += f'<span style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">{col(*b[1], "#9db4de")}{col(*b[2], "#ffb3b5")}</span>'
+            elif t == 'echange':
+                pays = lambda x: f'<span style="display:block;{C};padding:13px 6px;text-align:center;font:700 15px Fraunces,serif;color:#fff">{self.n(x)}</span>'
+                fl = lambda x, f: f'<span style="display:block;text-align:center;font-size:13px;line-height:1.35;color:#e3e7f0"><span style="display:block;font:700 20px/1 Inter,sans-serif;color:#ffb3b5">{f}</span>{self.n(x)}</span>'
+                out += (f'<span style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;align-items:center;margin-top:14px">{pays(b[1])}'
+                        f'<span style="display:grid;gap:10px">{fl(b[3], "→")}{fl(b[4], "←")}</span>{pays(b[2])}</span>')
+        return out
+
+    def panneau(self, e, cle):
+        return (f'<div class="pan {cle}" style="position:absolute;inset:0;background:#0e162a;display:flex;flex-direction:column;justify-content:center;padding:26px 30px">'
+                f'<span style="display:block;font:700 11px {self.police};letter-spacing:.12em;text-transform:uppercase;color:#ffb3b5">{self.n(e["quand"])}</span>'
+                f'<span style="display:block;font:700 23px/1.18 Fraunces,serif;color:#fff;margin-top:5px">{self.n(e["titre"])}</span>'
+                + self.visuel(e['visuel'])
+                + f'<span style="display:block;font-size:14.5px;line-height:1.6;color:#e3e7f0;margin-top:14px">{self.n(e["recit"])}</span>'
+                f'<span style="display:block;margin-top:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:11px 14px">'
+                f'<span style="display:block;font:700 10.5px {self.police};letter-spacing:.14em;text-transform:uppercase;color:#ffb3b5">{self.L["phrase_copie"]}</span>'
+                f'<span lang="en" style="display:block;font:500 14px/1.5 {self.police};color:#fff;margin-top:4px">{e["en"]}</span></span></div>')
+
     def idees(self):
         p, L = self.p, self.L
         cours = 'cours' in self.T['idees'][0]
+        expl = cours and any('expl' in ti for ti in self.T['idees'])
         H = (self.T.get('hauteur_idees') or self.F.get('hauteur_idees', 580)) if cours else 452
         out = (f'<div style="position:relative;{CARTE}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{L["idees"]}</h2>'
-               f'<span style="font-size:13px;color:#5b6372">{L["idees_c"] if cours else L["idees_s"]}</span></div>')
+               f'<span style="font-size:13px;color:#5b6372">{(L["idees_x"] if expl else L["idees_c"]) if cours else L["idees_s"]}</span></div>')
         out += ''.join(f'<input type="radio" name="{p}" id="{p}{k}" style="position:fixed;top:0;left:0;opacity:0;pointer-events:none"{" checked" if k == 0 else ""}>' for k in range(5))
         out += '<div class="st" style="margin:18px 0 0;border-radius:22px;overflow:hidden;border:1px solid #e4e0d6;display:flex">'
         for k, (fi, ti) in enumerate(zip(self.F['idees'], self.T['idees'])):
             src = self.i(fi['img'])
             if cours:
+                ex = ti.get('expl', [])
+                cpt = [0]
+                def marque(mo, k=k, ex=ex):
+                    j = cpt[0]; cpt[0] += 1
+                    if j >= len(ex):
+                        return mo.group(0)
+                    return f'<span class="ex {p}x{k}{j}" tabindex="0">{mo.group(0)}<i class="ex-i">i</i></span>'
+                paras = [re.sub(r'<b class="exm">.*?</b>', marque, par) for par in ti['cours']]
+                pans = ''
+                if ex:
+                    pans = (f'<div class="astuce" style="position:absolute;left:18px;top:18px;background:rgba(255,255,255,.94);color:{ENC};border-radius:99px;padding:6px 12px;font:600 12.5px {self.police};box-shadow:0 2px 10px rgba(0,0,0,.2)">'
+                            f'<span style="color:{ROUGE}">●</span> {L["astuce"]}</div>'
+                            + ''.join(self.panneau(e, f'{p}p{k}{j}') for j, e in enumerate(ex)))
                 out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:{H}px">\n'
                         f'<div style="position:relative;background:{ENC};min-height:{H}px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
                         f'<div style="position:absolute;left:0;right:0;bottom:0;padding:50px 24px 18px;background:linear-gradient(transparent,rgba(10,14,28,.85));color:#fff;font-size:13px">{self.n(ti["legende"])} '
                         f'<span style="color:#cdd3e0;font-size:11.5px">{self.n(ti["credit"])}</span></div>\n'
-                        f'<label for="{p}{(k - 1) % 5}" style="{FLECHE.format(c="left")}">←</label><label for="{p}{(k + 1) % 5}" style="{FLECHE.format(c="right")}">→</label></div>\n'
+                        f'<label class="fl" for="{p}{(k - 1) % 5}" style="{FLECHE.format(c="left")}">←</label><label class="fl" for="{p}{(k + 1) % 5}" style="{FLECHE.format(c="right")}">→</label>{pans}</div>\n'
                         f'<div style="position:relative;overflow:hidden;padding:28px 34px;background:#fff;min-height:{H}px">\n'
                         f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font:700 11.5px {self.police};letter-spacing:.12em;text-transform:uppercase;color:{ROUGE}">{L["idee"].format(n=k + 1)}</div>'
                         f'<b style="font:700 46px/.85 Fraunces,serif;color:{ENC}">{ti["annee"]}</b></div>\n'
                         f'<div style="margin-top:6px;text-align:right;font:600 11.5px/1.4 {self.police};letter-spacing:.1em;text-transform:uppercase;color:{ROUGE}">{self.n(ti["repere"])}</div>\n'
                         f'<div style="border-top:1.5px solid {ENC};margin-top:12px"></div>\n'
                         f'<h2 style="font:700 26px/1.15 Fraunces,serif;margin:14px 0 0">{self.n(ti["titre"])}</h2>\n'
-                        + ''.join(f'<p style="font-size:16px;line-height:1.62;color:#2c3550;margin:{12 if j == 0 else 10}px 0 0">{self.n(par)}</p>' for j, par in enumerate(ti['cours']))
+                        + ''.join(f'<p style="font-size:16px;line-height:1.62;color:#2c3550;margin:{12 if j == 0 else 10}px 0 0">{self.n(par)}</p>' for j, par in enumerate(paras))
                         + '\n</div></div>')
                 continue
             out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:452px">\n'
@@ -219,7 +281,15 @@ def css_commun(prefixes, surligne):
           '.fcw input:checked~.fa{display:none}.fcw input:checked~.fd{display:inline-flex}.fcw:hover .fa{border-color:#1f4e96;color:#1f4e96;background:#e6edf9}'
           f'.f strong{{font-weight:700;color:#14213d;background:linear-gradient(transparent 50%,{surligne} 50%)}}'
           '.f .exm{color:#b3282d;font-weight:700}\n')
-    return c
+    # exemples expliqués : survol (ou toucher) d'un exemple = son panneau sur la photo
+    c += ('.f .ex{cursor:pointer;outline:none}.f .ex .exm{border-bottom:1.5px dotted #b3282d;transition:background .15s}'
+          '.f .ex:hover .exm,.f .ex:focus .exm{background:#fbe9ea;border-bottom-style:solid}'
+          '.f .ex-i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:99px;background:#b3282d;color:#fff;font:700 10px/1 Inter,sans-serif;font-style:normal;margin-left:3px;vertical-align:2px}'
+          '.f .pan{opacity:0;visibility:hidden;transition:opacity .2s;z-index:3}.f .pan b{color:#fff}.f .astuce,.f .fl{transition:opacity .2s}'
+          '.sl:has(.ex:hover,.ex:focus) .astuce,.sl:has(.ex:hover,.ex:focus) .fl{opacity:0;pointer-events:none}')
+    for p in prefixes:
+        c += ''.join(f'.sl:has(.{p}x{k}{j}:hover,.{p}x{k}{j}:focus) .{p}p{k}{j}{{opacity:1;visibility:visible}}' for k in range(5) for j in range(5))
+    return c + '\n'
 
 
 def toile(m, l, sortie, blobs):
