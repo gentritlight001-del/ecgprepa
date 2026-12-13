@@ -1288,7 +1288,7 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-29"] = {
       ]
     },
     {
-      "fr": "« Adieu, ((pour l'instant)). Je reviendrai, je le promets, quand le Costa Rica redeviendra libre », a-t-elle écrit sur le [[réseau social]] X, peu avant de [[s'envoler pour]] le Mexique.",
+      "fr": "« Adieu, ((pour l'instant)). Je reviendrai, je le promets, quand le Costa Rica redeviendra libre », a-t-elle écrit sur le réseau social X, peu avant de [[s'envoler pour]] le Mexique.",
       "cartes": [
         {
           "id": "e64bd1705c",
@@ -1298,10 +1298,6 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-29"] = {
         }
       ],
       "aides": [
-        {
-          "fr": "un réseau social",
-          "en": "a social network"
-        },
         {
           "fr": "s'envoler pour",
           "en": "to fly to"
