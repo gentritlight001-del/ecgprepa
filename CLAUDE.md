@@ -2220,6 +2220,19 @@ du jour). L'ancienne adresse `premiere_annee/langues/flashcards/index.html` renv
   ici ou avec le bouton de sa page ; un paquet de langue ajouté depuis la bibliothèque n'a que le texte le plus récent coché ;
   conversion des anciens réglages dans `ECGFlashSync.migrer`), liste des cartes avec leur date de
   retour) et **la révision** (grande carte de 1 100 px sur ordinateur, question en très gros).
+- **Refonte de décembre 2026** (maquettes « B2 · Par matière », « Un paquet », « La séance » et « Un paquet de langue » validées par le
+  propriétaire, toile https://claude.ai/artifact/WESGEpYfjtARV7zGkrRUdw) : feuille `flashcards/flashcards-2.css`, chargée après
+  `flashcards.css`. **Accueil en trois colonnes** : menu des matières (nombre de cartes du jour, clic = filtre de la colonne du milieu) ;
+  « Aujourd'hui » (cartes à revoir et nouvelles, durée, « Enchaîner mes N paquets » : chaque paquet reste une séance à part, le bilan
+  propose le suivant), « À réviser aujourd'hui » du plus en retard au moins en retard, « À jour » ; à droite cartes acquises et semaine,
+  thème du jour de la première langue choisie, « Les 7 prochains jours », « Mon rythme ». **Page d'un paquet** : photo du chapitre en
+  bandeau (champs `img` = vignette `.ci-vig` de l'index de la matière et `photo` = photo du héros, écrits dans le catalogue par
+  `outils/flashcards.py`), « Ce que je révise » (un interrupteur par partie), « Mes points faibles » (cartes oubliées, `srs.l`), « Toutes
+  les cartes » en grille avec filtres. **Bilan de séance** : sues, hésitées, ratées, « À retravailler », demain, « Paquet suivant ».
+  **Langues : un seul paquet par langue.** Les cartes gardées après un thème (paquet perso `theme-<langue>`, rempli par `theme.js`, avec
+  `f` = ce que l'élève avait écrit, `ty` = type de faute, `th` = date du thème) sont montrées et révisées avec le paquet de la langue
+  (« D'où viennent mes cartes » : « Mes textes du jour » et « Mes thèmes », chaque thème à cocher), jamais comme un paquet à part
+  (`#paquet/theme-<langue>` renvoie vers `#paquet/<langue>`) ; au verso d'une faute, « Tu avais écrit ~~…~~ ».
 - **Les cartes qui reviennent** : trois réponses, chacune dit ce qui va se passer. « Je ne savais pas » : la carte revient
   dans la même séance, 4 cartes plus loin, jusqu'à ce qu'elle soit sue. « J'ai hésité » : elle revient demain. « Je
   savais » : son délai s'allonge (3 jours pour une carte sue du premier coup, puis 7, 16, 37…, 365 au plus). « Acquise » =
@@ -2345,8 +2358,8 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   **les premières doivent se suffire à elles-mêmes** (la phrase 1 pose le sujet).
 - Côté élève : une seule correction ; réponses et note dans `D.prefs.themes["anglais/<date>"]`
   (synchronisé avec le compte) ; « Et maintenant » : **l'élève coche** les mots nouveaux et les cartes de ses fautes à garder
-  (rien n'est ajouté d'office), rangées dans le paquet perso « Mes thèmes d'anglais » (`theme-anglais`), celles des fautes à
-  revoir dès le lendemain.
+  (rien n'est ajouté d'office), rangées dans le paquet perso « Mes thèmes d'anglais » (`theme-anglais`, montré et révisé avec le paquet de la langue depuis décembre
+  2026), celles des fautes à revoir dès le lendemain.
 
 ### L'HGG au quotidien
 
