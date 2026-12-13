@@ -26,6 +26,38 @@ De mémoire (non revérifié en ligne) : Magna Carta de 1215 ; Bill of Rights, d
 the Law of the Constitution, 1885 ; Human Rights Act en vigueur le 2 octobre 2000 ; motion de censure du 28 mars 1979 (311 voix
 contre 310, chute du gouvernement Callaghan) ; trois Premiers ministres en 2022 (Johnson, Truss, Sunak) ; cinq des six derniers
 Premiers ministres arrivés sans élection générale (May, Johnson, Truss, Sunak, Burnham).
+Réécrite le 13 décembre 2026 « comme un cours » (maquette K) avec exemples et personnes expliqués au survol (maquette R1),
+sur le modèle de la fiche 18 (asile.py). Aucun nombre des « 4 chiffres » ni aucune des « 5 dates » n'est repris dans le cours
+(dates inchangées). Vérifié le 13 décembre 2026 (recherche web) : Grande Charte acceptée le 15 juin 1215, annulée par Innocent III
+le 24 août 1215, version de 1225, statut du 12 octobre 1297 ; trois articles (1, 9 et 29 du statut de 1297) toujours en vigueur
+(legislation.gov.uk, Wikipédia) ; Fixed-term Parliaments Act, sanction royale le 15 septembre 2011, né de l'accord de coalition
+de 2010, deux tiers des députés pour une élection anticipée ; trois motions de Johnson rejetées en 2019, Early Parliamentary
+General Election Act (31 octobre 2019) ; Dissolution and Calling of Parliament Act, 24 mars 2022 ; Septennial Act, mai 1716, de
+trois à sept ans, appliqué au Parlement en place (« this present parliament », History of Parliament), prochaine élection en
+1722 ; Burmah Oil v Lord Advocate, Chambre des lords, 21 avril 1964, 3 voix contre 2 ; installations détruites en 1942 devant
+l'avance japonaise ; War Damage Act 1965, rétroactif ; Pincher démissionne le 30 juin 2022 ; amende de Johnson le 12 avril 2022 ;
+vote de défiance du 6 juin 2022 (211 contre 148) ; Sunak et Javid démissionnent le 5 juillet, Johnson annonce son départ le
+7 juillet ; Truss Première ministre le 6 septembre 2022 ; Hobhouse crédité de l'expression « His Majesty's Opposition » (1826) ;
+Ministers of the Crown Act 1937 : 2 000 £ au chef de l'opposition ; PMQs chaque mercredi à midi, 30 minutes depuis le 21 mai 1997
+(Blair), six questions au chef de l'opposition, deux créneaux de 15 minutes sous Macmillan, auparavant après les questions aux
+autres ministres ; Communes télévisées depuis le 21 novembre 1989 ; Hailsham (9 octobre 1907 - 12 octobre 2001), Lord Chancellor
+1970-1974 et 1979-1987, conférence du 9 octobre 1976 qui réclame une Constitution écrite, gouvernements travaillistes à majorité
+mince (LSE) ; prorogation annoncée le 28 août 2019 jusqu'au 14 octobre, Cour de session d'Édimbourg contre la High Court de
+Londres, arrêt du 24 septembre 2019, reprise le 25 ; Gina Miller née le 19 avril 1965 en Guyane britannique, en Angleterre vers
+dix ans, SCM Direct cofondée avec son mari en 2009, insultes racistes et menaces de mort (condamnation de Rhodri Philipps),
+arrêt Miller de 2017 (vote du Parlement avant l'article 50) ; Dicey (1835-1922), professeur à Oxford 1882-1909, livre en trois
+parties (souveraineté, règne du droit, conventions), adversaire du Home Rule ; Johnson maire de Londres 2008-2016, premier
+Premier ministre sanctionné pour avoir enfreint la loi, rapport de la commission des privilèges du 15 juin 2023, démission de
+son siège juste avant.
+De mémoire (à vérifier) : le roi Jean vaincu en France (Bouvines, 1214) et les barons qui prennent Londres en 1215 ; l'article
+le plus célèbre de la Grande Charte (39 en 1215) sur l'emprisonnement sans jugement ; la convention qui veut que le Premier
+ministre siège aux Communes ; les jours réservés à l'opposition (« Opposition days ») ; le gouvernement assis à droite du
+Speaker ; whigs et crainte des tories et des jacobites en 1716 (History of Parliament : « Toryism and the Pretender's
+Interest ») ; Hailsham n'a pas fait adopter de Constitution écrite une fois au pouvoir (constat, pas une citation) ; Downing
+Street qui dit d'abord ignorer les accusations contre Pincher puis admet que Johnson était informé.
+Portraits : Dicey et Johnson recadrés sur des photos déjà sur le site (systeme-dicey.webp, domaine public ; partis-johnson-2019.webp,
+gouvernement britannique, OGL 3.0) ; Hailsham, Allan Warren, 1987, CC BY-SA 3.0 (Commons) ; Gina Miller, Keith Edkins,
+17 septembre 2018, CC BY-SA 4.0 (Commons).
 Photos : Palais de Westminster depuis la rive est de la Tamise, 17 novembre 2023 (Julian Herzog, CC BY 4.0) ; Grande Charte de
 1215, British Library, Cotton MS Augustus II.106 (domaine public) ; A. V. Dicey, photographie d'avant 1922, Harvard Law School
 Library (domaine public) ; porte du 10 Downing Street, 15 juin 2020 (UK Government, Open Government Licence 3.0) ; questions au
@@ -96,7 +128,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 593,
+        'hauteur_idees': 619,
         'ligne': 'Royaume-Uni · Fiche 05 · à lire en 10 minutes',
         'maj': '13 décembre 2026',
         'titre_h1': 'Le système<br>politique',
@@ -120,7 +152,7 @@ TEXTE = {
              'legende': 'Londres, British Library : l’un des quatre exemplaires originaux de la Grande Charte de 1215, écrit en latin.',
              'credit': 'Photo : British Library, domaine public',
              'cours': ['Contrairement à la France ou aux États-Unis, le Royaume-Uni n’a jamais rassemblé ses règles politiques dans un <strong>texte unique</strong>. Sa Constitution s’est accumulée au fil des siècles : des lois votées par le Parlement, des décisions de justice et des <strong>conventions</strong>, des usages non écrits que tout le monde respecte, comme celui qui veut que le Premier ministre siège aux Communes. Aucune de ces règles n’est protégée : une <strong>loi ordinaire</strong> suffit à les changer.',
-                       'Les plus anciennes remontent au Moyen Âge. <b class="exm">La Grande Charte</b>, imposée au roi Jean par ses barons en 1215, pose l’idée que le roi lui-même doit respecter la loi ; trois de ses articles sont toujours en vigueur. La souplesse du système se voit dans <b class="exm">la loi sur les législatures à durée fixe</b> : votée en 2011 pour fixer d’avance la date des élections, elle est abrogée en 2022 par une simple loi, qui rend au Premier ministre le choix du moment. Dans un pays doté d’une Constitution écrite, il aurait fallu une <strong>révision constitutionnelle</strong>.']},
+                       'Les plus anciennes remontent au Moyen Âge. <b class="exm">La Grande Charte</b>, imposée au roi Jean par ses barons en 1215, pose l’idée que le roi lui-même doit respecter la loi ; trois de ses articles sont toujours en vigueur. La souplesse du système se voit dans <b class="exm">la loi sur les législatures à durée fixe</b> : votée en 2011 pour fixer d’avance la date des élections, elle est abrogée en 2022 par une simple loi, qui rend au Premier ministre le choix du moment. Ailleurs, il aurait fallu réviser la <strong>Constitution</strong>.']},
             {'annee': '1885', 'repere': 'Dicey · Le Parlement souverain',
              'titre': 'Le Parlement est souverain : il peut faire ou défaire n’importe quelle loi.',
              'texte': ('Le juriste Albert Venn Dicey résume le principe : aucune règle n’est au-dessus du '
@@ -130,7 +162,7 @@ TEXTE = {
              'legende': 'Photographie d’avant 1922 : Albert Venn Dicey, professeur de droit à Oxford, théoricien de la souveraineté du Parlement.',
              'credit': 'Photo : Harvard Law School Library, domaine public',
              'cours': ['En 1885, le juriste <b class="prs" data-p="dicey">Albert Venn Dicey</b> résume la règle centrale du système : le Parlement peut faire ou défaire <strong>n’importe quelle loi</strong>, et aucun juge ne peut écarter une loi votée. Il en tire une conséquence : un Parlement ne peut pas <strong>lier ses successeurs</strong>. Ce qu’une majorité a fait, la suivante peut le défaire, et aucune loi n’est plus difficile à changer qu’une autre.',
-                       'L’histoire montre jusqu’où va ce pouvoir. En 1716, par <b class="exm">le Septennial Act</b>, les députés allongent la durée maximale d’une législature de trois à sept ans, et se l’appliquent à eux-mêmes. En 1965, <b class="exm">le War Damage Act</b> efface une décision de justice : les juges avaient accordé à la compagnie Burmah Oil une indemnité pour ses installations pétrolières de Birmanie, détruites par l’armée britannique en 1942 ; le Parlement vote une loi <strong>rétroactive</strong> qui supprime ce droit. Le seul vrai frein reste <strong>politique</strong> : les élections et l’opinion.']},
+                       'L’histoire montre jusqu’où va ce pouvoir. En 1716, par <b class="exm">le Septennial Act</b>, les députés allongent la durée maximale d’une législature de trois à sept ans, et se l’appliquent à eux-mêmes ; la loi ne sera abrogée qu’en 2011. En 1965, <b class="exm">le War Damage Act</b> efface une décision de justice : les juges avaient accordé à la compagnie Burmah Oil une indemnité pour ses installations pétrolières de Birmanie, détruites par l’armée britannique en 1942 ; le Parlement vote une loi <strong>rétroactive</strong> qui supprime ce droit. Le seul vrai frein reste <strong>politique</strong> : les élections et l’opinion.']},
             {'annee': '2022', 'repere': 'Oct. · Trois Premiers ministres en un an',
              'titre': 'Le gouvernement sort des Communes : un Premier ministre peut tomber sans élection.',
              'texte': ('Le Premier ministre est le chef du parti qui a la <strong>majorité</strong> aux Communes, et ses '
@@ -139,7 +171,7 @@ TEXTE = {
              'legende': 'Londres, 15 juin 2020 : la porte du 10 Downing Street, résidence et bureau du Premier ministre.',
              'credit': 'Photo : UK Government, Open Government Licence',
              'cours': ['Au Royaume-Uni, les électeurs ne choisissent pas le Premier ministre : ils élisent leurs <strong>députés</strong>. Le chef du parti qui a la majorité aux Communes forme le gouvernement, et ses ministres sont eux-mêmes des parlementaires : c’est la <strong>fusion des pouvoirs</strong>. Le Premier ministre ne tient donc que tant que sa majorité le soutient. Si ses députés le lâchent, le parti se choisit un autre chef, qui entre à Downing Street <strong>sans élection générale</strong>.',
-                       'L’été 2022 en donne l’exemple. Après des mois de scandales, dont des fêtes organisées à Downing Street pendant le confinement, <b class="prs" data-p="johnson">Boris Johnson</b> est emporté par <b class="exm">la démission en cascade de ses ministres</b> : le chancelier Rishi Sunak et le ministre de la Santé Sajid Javid partent le même soir, et des dizaines d’autres les suivent en deux jours. Il doit annoncer son départ. Liz Truss, qui lui succède, ne tient que sept semaines : le pays change deux fois de chef du <strong>gouvernement</strong> sans voter.']},
+                       'L’été 2022 en donne l’exemple. Après des mois de scandales, dont des fêtes organisées à Downing Street pendant le confinement, <b class="prs" data-p="johnson">Boris Johnson</b> est emporté par <b class="exm">la démission en cascade de ses ministres</b> : le chancelier Rishi Sunak et le ministre de la Santé Sajid Javid partent le même soir, et des dizaines d’autres les suivent en deux jours. Liz Truss, qui lui succède, ne tient que sept semaines : le pays change deux fois de chef du <strong>gouvernement</strong> sans voter.']},
             {'annee': '1961', 'repere': 'Juil. · Les premières questions au Premier ministre',
              'titre': 'L’opposition fait partie du système : elle contrôle le gouvernement chaque semaine.',
              'texte': ('Le deuxième parti forme l’<strong>opposition officielle</strong>, avec un cabinet fantôme prêt à '
@@ -211,7 +243,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 537,
+        'hauteur_idees': 619,
         'ligne': 'United Kingdom · Fiche 05 · 10-minute read',
         'maj': '13 December 2026',
         'titre_h1': 'The political<br>system',
@@ -243,8 +275,8 @@ TEXTE = {
                        'majority does, another can <strong>undo</strong>.'),
              'legende': 'Photograph taken before 1922: Albert Venn Dicey, Oxford law professor and theorist of parliamentary sovereignty.',
              'credit': 'Photo: Harvard Law School Library, public domain',
-             'cours': ['In 1885, the jurist <b class="prs" data-p="dicey">Albert Venn Dicey</b> summed up the core rule of the system: Parliament can make or unmake <strong>any law whatever</strong>, and no judge can set aside an Act. He drew a consequence from it: no Parliament can <strong>bind its successors</strong>. What one majority has done, the next can undo, and no law is harder to change than any other.',
-                       'History shows how far this power goes. In 1716, with <b class="exm">the Septennial Act</b>, MPs extended the maximum length of a Parliament from three to seven years, and applied it to themselves. In 1965, <b class="exm">the War Damage Act</b> wiped out a court ruling: judges had awarded the Burmah Oil company compensation for its oil installations in Burma, destroyed by the British army in 1942; Parliament passed a <strong>retrospective</strong> law abolishing that right. The only real limit is <strong>political</strong>: elections and public opinion.']},
+             'cours': ['In 1885, the jurist <b class="prs" data-p="dicey">Albert Venn Dicey</b> summed up the core rule of the system: Parliament can make or unmake <strong>any law whatever</strong>, and no judge can set aside an Act. He drew a consequence from it: no Parliament can <strong>bind its successors</strong>. What one majority has done, the next can undo, and no law is harder to change than any other. Judges apply Acts of Parliament; they do not sit in judgment on them.',
+                       'History shows how far this power goes. In 1716, with <b class="exm">the Septennial Act</b>, MPs extended the maximum length of a Parliament from three to seven years, and applied it to themselves; the Act was not repealed until 2011. In 1965, <b class="exm">the War Damage Act</b> wiped out a court ruling: judges had awarded the Burmah Oil company compensation for its oil installations in Burma, destroyed by the British army in 1942; Parliament passed a <strong>retrospective</strong> law abolishing that right. The only real limit is <strong>political</strong>: elections and public opinion.']},
             {'annee': '2022', 'repere': 'Oct · Three Prime Ministers in a year',
              'titre': 'The government comes out of the Commons: a Prime Minister can fall without an election.',
              'texte': ('The Prime Minister is the leader of the party with a <strong>majority</strong> in the Commons, and '
@@ -322,4 +354,141 @@ TEXTE = {
                        '<strong>general election</strong>.')},
         ],
     },
+}
+
+
+# Exemples expliqués (maquette R1, décembre 2026) : une entrée par <b class="exm"> du cours, dans l'ordre.
+# Chaque explication : où et quand, titre, un visuel propre à l'exemple, le récit (qui ne redit pas le visuel)
+# et une phrase en anglais à réutiliser dans une copie.
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+EXPL_FR = [
+    [_e('Runnymede, près de Windsor · 15 juin 1215', 'La Grande Charte',
+        [('frise', [('12 octobre 1297', 'Édouard Ier la fait entrer dans la loi.', True), ('1225', 'Henri III en publie la version définitive.', False),
+                    ('24 août 1215', 'Le pape Innocent III la déclare nulle.', False), ('15 juin 1215', 'Le roi Jean l’accepte à Runnymede.', False)])],
+        'Vaincu en France, le roi Jean a multiplié les impôts pour payer ses guerres : en 1215, ses <b>barons</b> se révoltent et prennent Londres. Pour les apaiser, il accepte une charte qui limite son pouvoir. Son article le plus célèbre interdit d’emprisonner un homme libre sans <b>jugement</b> légal. Pour les Britanniques, c’est le texte fondateur de leurs libertés.',
+        'Magna Carta (1215) established the principle that even the King must obey the law.'),
+     _e('Westminster · 2011-2022', 'La loi sur les législatures à durée fixe',
+        [('duo', ('Avant 2011, et depuis 2022', 'Le Premier ministre choisit la date des élections, dans la limite de cinq ans.'),
+                 ('De 2011 à 2022', 'Élections le premier jeudi de mai, tous les cinq ans ; une élection anticipée exige deux tiers des députés.'))],
+        'La loi naît de la <b>coalition</b> de 2010 entre conservateurs et libéraux-démocrates : chacun des deux partenaires craint que l’autre provoque une élection au moment qui l’arrange. En 2019, Boris Johnson veut une élection anticipée, mais l’opposition refuse trois fois de voter avec lui. Il passe alors par une <b>loi spéciale</b>, votée à la majorité simple : la règle de 2011 n’engageait personne.',
+        'The Fixed-term Parliaments Act of 2011 was repealed by a simple Act in 2022: the British constitution can be changed like any other law.')],
+    [_e('Westminster · mai 1716', 'Le Septennial Act',
+        [('chiffres', [('1715', 'élection de la Chambre', False), ('1718', 'fin prévue de son mandat', False), ('1722', 'élection suivante', True)])],
+        'George Ier, venu de Hanovre, règne depuis 1714 et les <b>whigs</b> dominent la Chambre. Ils craignent qu’une élection rapide profite aux tories et aux partisans des Stuarts, chassés du trône. Officiellement, il s’agit d’éviter des élections trop coûteuses et trop agitées. La loi montre qu’un Parlement peut décider jusqu’à la <b>durée de son propre mandat</b>.',
+        'With the Septennial Act of 1716, MPs extended their own term of office: nothing limits a sovereign Parliament.'),
+     _e('Westminster · 1965', 'Le War Damage Act',
+        [('duo', ('Avril 1964 · les juges', 'La destruction était légale, mais l’État doit indemniser la compagnie.'),
+                 ('1965 · le Parlement', 'Une loi supprime ce droit à indemnité, y compris pour le passé.'))],
+        'En 1942, l’armée japonaise avance en Birmanie, alors colonie britannique. Pour ne pas lui laisser le pétrole, les Britanniques font <b>sauter</b> les installations de la compagnie. Celle-ci demande à être indemnisée et gagne devant la plus haute juridiction du pays, à trois juges contre deux. Le gouvernement juge la décision erronée et fait voter une loi qui l’<b>efface</b>.',
+        'In 1965, Parliament passed a retrospective Act, the War Damage Act, to overturn a ruling by the highest court in the land.')],
+    [_e('Londres · 5-7 juillet 2022', 'La démission en cascade des ministres',
+        [('frise', [('7 juillet 2022', 'Johnson annonce son départ.', True), ('30 juin 2022', 'Chris Pincher, chargé de la discipline des députés, démissionne après une accusation d’attouchements.', False),
+                    ('6 juin 2022', 'Johnson survit à un vote de défiance de ses députés.', False), ('12 avril 2022', 'Il reçoit une amende de la police pour une fête à Downing Street.', False)])],
+        'L’affaire Pincher fait déborder le vase : Downing Street dit d’abord ignorer les accusations passées contre lui, puis admet que Johnson en avait été informé. Pour un ministre, démissionner est la façon de dire qu’il ne soutient plus son chef. Comme les ministres sont aussi des <b>députés</b>, le gouvernement se vide et Johnson ne peut plus gouverner : il tombe sans avoir perdu d’<b>élection</b>.',
+        'In July 2022, Boris Johnson fell not at the ballot box but because his own ministers resigned en masse.')],
+    [_e('Chambre des communes · 1826', '« L’opposition de Sa Majesté »',
+        [('duo', ('À droite du Speaker', 'Le gouvernement de Sa Majesté : le Premier ministre et ses ministres.'),
+                 ('Sur les bancs d’en face', 'L’opposition de Sa Majesté : son chef et le cabinet fantôme.'))],
+        'Au début du XIXe siècle, s’opposer au gouvernement du roi peut encore passer pour de la <b>déloyauté</b>. L’expression de Hobhouse s’impose et change le regard : l’opposition n’est pas un ennemi, c’est un <b>gouvernement de rechange</b>. En 1937, une loi accorde même à son chef un salaire de 2 000 livres par an.',
+        'In Britain, the opposition is “His Majesty’s Opposition”: loyal to the country, but ready to replace the government.'),
+     _e('Chambre des communes · chaque mercredi', 'Les questions au Premier ministre',
+        [('chiffres', [('12 h', 'chaque mercredi', False), ('30 min', 'de questions', False), ('6', 'questions pour le chef de l’opposition', True)])],
+        'Avant 1961, les questions au Premier ministre passaient après celles des autres ministres, sans horaire garanti. Harold Macmillan accepte de leur réserver deux créneaux par semaine ; Tony Blair les réunit en une seule séance en 1997. Un Premier ministre qui sort malmené de l’échange perd de son <b>autorité</b>, jusque chez ses propres députés.',
+        'Every Wednesday, Prime Minister’s Questions force the head of government to defend their record face to face with the opposition.')],
+    [_e('Cour suprême, Londres · 24 septembre 2019', 'La prorogation de 2019',
+        [('frise', [('24 septembre 2019', 'La Cour suprême déclare la suspension « nulle et sans effet ».', True), ('Septembre 2019', 'Les juges d’Édimbourg la jugent illégale ; ceux de Londres refusent de trancher.', False),
+                    ('28 août 2019', 'Johnson annonce que le Parlement sera suspendu jusqu’au 14 octobre.', False)])],
+        'Suspendre le Parlement entre deux sessions est un acte banal, décidé par le souverain sur le conseil du Premier ministre. Mais cette fois, la suspension tombe quelques semaines avant la date prévue du Brexit, et ses adversaires y voient une manœuvre pour <b>faire taire les députés</b>. Les juges affirment qu’ils peuvent contrôler ce pouvoir, ce qui était loin d’aller de soi.',
+        'In 2019, the Supreme Court ruled that the Prime Minister could not suspend Parliament to stop it from holding the government to account.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+# Les personnes du cours (nom en bleu, survol = qui est-ce), marquées <b class="prs" data-p="..."> dans le cours.
+TEXTE['fr']['personnes'] = {
+    'dicey': {'nom': 'Albert Venn Dicey', 'role': 'Juriste · 1835-1922', 'img': 'p_dicey', 'cadre': '50% 45%',
+              'visuel': [('liste', 'Les trois parties de son livre de 1885', ['La souveraineté du Parlement', 'Le règne du droit', 'Les conventions de la Constitution'], 0)],
+              'recit': 'Professeur de droit anglais à Oxford de 1882 à 1909, il écrit le livre qui reste la référence des étudiants en droit constitutionnel. Il y décrit une Constitution sans texte unique, mais tenue par le droit : personne, pas même un ministre, n’échappe aux <b>tribunaux ordinaires</b>. Défenseur acharné de l’Union, il combat aussi l’autonomie de l’<b>Irlande</b>.',
+              'en': 'For A. V. Dicey, Parliament can make or unmake any law, and no court can set an Act of Parliament aside.'},
+    'johnson': {'nom': 'Boris Johnson', 'role': 'Premier ministre conservateur · 2019-2022', 'img': 'p_johnson', 'cadre': '50% 40%',
+                'visuel': [('chiffres', [('2008-2016', 'maire de Londres', False), ('2019-2022', 'à Downing Street', True)])],
+                'recit': 'Ancien journaliste, figure de la campagne pour le Brexit, il entre à Downing Street en juillet 2019. Son passage est marqué par des affrontements avec le Parlement et par des <b>scandales</b> : il est le premier Premier ministre sanctionné pour avoir enfreint la loi pendant son mandat. En juin 2023, une commission des Communes conclut qu’il a <b>délibérément trompé</b> les députés ; il avait démissionné de son siège juste avant.',
+                'en': 'Boris Johnson was brought down by his own ministers, then found to have deliberately misled the House of Commons.'},
+    'hailsham': {'nom': 'Lord Hailsham', 'role': 'Juriste et homme politique conservateur · 1907-2001', 'img': 'p_hailsham', 'cadre': '50% 35%',
+                 'visuel': [('frise', [('1979-1987', 'Lord Chancellor de Margaret Thatcher.', False), ('9 octobre 1976', 'Conférence « Elective Dictatorship » à la BBC.', True),
+                                       ('1970-1974', 'Lord Chancellor d’Edward Heath.', False)])],
+                 'recit': 'Quintin Hogg, devenu Lord Hailsham, parle quand les conservateurs sont dans l’opposition, face à des gouvernements travaillistes qui font voter de grandes réformes avec une <b>majorité très mince</b>. Revenu au pouvoir avec Margaret Thatcher, il ne fait pas adopter la Constitution écrite qu’il réclamait. Son expression, elle, sert encore à critiquer tout gouvernement <b>trop puissant</b>.',
+                 'en': 'Lord Hailsham warned in 1976 that a government with a majority in the Commons could become an “elective dictatorship”.'},
+    'miller': {'nom': 'Gina Miller', 'role': 'Femme d’affaires et militante · née en 1965', 'img': 'p_miller', 'cadre': '50% 40%',
+               'visuel': [('duo', ('2017', 'Le gouvernement ne peut pas lancer la sortie de l’UE sans un vote du Parlement.'),
+                                  ('2019', 'La suspension du Parlement est annulée.'))],
+               'recit': 'Née en Guyane britannique, arrivée en Angleterre vers l’âge de dix ans, elle dirige une société de gestion de placements fondée avec son mari. Ses procès font d’elle une cible : elle reçoit des insultes racistes et des <b>menaces de mort</b>, et plusieurs personnes sont poursuivies. Elle montre qu’une simple citoyenne peut forcer le gouvernement à respecter les <b>droits du Parlement</b>.',
+               'en': 'Gina Miller twice took the government to court to defend the rights of Parliament.'},
+}
+
+
+EXPL_EN = [
+    [_e('Runnymede, near Windsor · 15 June 1215', 'Magna Carta',
+        [('frise', [('12 October 1297', 'Edward I writes it into statute law.', True), ('1225', 'Henry III issues the definitive version.', False),
+                    ('24 August 1215', 'Pope Innocent III declares it null and void.', False), ('15 June 1215', 'King John accepts it at Runnymede.', False)])],
+        'Defeated in France, King John had raised tax after tax to pay for his wars: in 1215, his <b>barons</b> rebelled and seized London. To appease them, he accepted a charter limiting his power. Its most famous clause forbids imprisoning a free man without lawful <b>judgment</b>. For the British, it is the founding text of their liberties.',
+        'Magna Carta (1215) established the principle that even the King must obey the law.'),
+     _e('Westminster · 2011-2022', 'The Fixed-term Parliaments Act',
+        [('duo', ('Before 2011, and since 2022', 'The Prime Minister chooses the date of the election, within a five-year limit.'),
+                 ('From 2011 to 2022', 'Elections on the first Thursday in May, every five years; an early election needs two thirds of MPs.'))],
+        'The Act was born of the 2010 <b>coalition</b> between the Conservatives and the Liberal Democrats: each partner feared the other would trigger an election at a time that suited it. In 2019, Boris Johnson wanted an early election, but the opposition refused three times to vote with him. He then used a <b>one-off Act</b>, passed by a simple majority: the 2011 rule bound no one.',
+        'The Fixed-term Parliaments Act of 2011 was repealed by a simple Act in 2022: the British constitution can be changed like any other law.')],
+    [_e('Westminster · May 1716', 'The Septennial Act',
+        [('chiffres', [('1715', 'the House is elected', False), ('1718', 'its term was due to end', False), ('1722', 'the next election', True)])],
+        'George I, who came from Hanover, had reigned since 1714, and the <b>Whigs</b> dominated the House. They feared an early election would help the Tories and the supporters of the Stuarts, driven from the throne. Officially, the aim was to avoid elections that were too costly and too turbulent. The Act shows that Parliament can even decide the <b>length of its own term</b>.',
+        'With the Septennial Act of 1716, MPs extended their own term of office: nothing limits a sovereign Parliament.'),
+     _e('Westminster · 1965', 'The War Damage Act',
+        [('duo', ('April 1964 · the judges', 'The destruction was lawful, but the state must compensate the company.'),
+                 ('1965 · Parliament', 'An Act abolishes that right to compensation, including for the past.'))],
+        'In 1942, the Japanese army was advancing through Burma, then a British colony. To deny it the oil, British forces <b>blew up</b> the company’s installations. The company sought compensation and won before the highest court in the land, by three judges to two. The government considered the ruling wrong and had Parliament pass an Act to <b>wipe it out</b>.',
+        'In 1965, Parliament passed a retrospective Act, the War Damage Act, to overturn a ruling by the highest court in the land.')],
+    [_e('London · 5-7 July 2022', 'The mass resignation of ministers',
+        [('frise', [('7 July 2022', 'Johnson announces his departure.', True), ('30 June 2022', 'Chris Pincher, in charge of MPs’ discipline, resigns after a groping allegation.', False),
+                    ('6 June 2022', 'Johnson survives a confidence vote of his MPs.', False), ('12 April 2022', 'He is fined by the police over a party in Downing Street.', False)])],
+        'The Pincher affair was the last straw: Downing Street first said it knew nothing of past allegations against him, then admitted Johnson had been told. For a minister, resigning is the way to say they no longer back their leader. Since ministers are also <b>MPs</b>, the government emptied and Johnson could no longer govern: he fell without losing an <b>election</b>.',
+        'In July 2022, Boris Johnson fell not at the ballot box but because his own ministers resigned en masse.')],
+    [_e('House of Commons · 1826', '“His Majesty’s Opposition”',
+        [('duo', ('To the Speaker’s right', 'His Majesty’s Government: the Prime Minister and ministers.'),
+                 ('On the benches opposite', 'His Majesty’s Opposition: its leader and the shadow cabinet.'))],
+        'In the early nineteenth century, opposing the King’s government could still look like <b>disloyalty</b>. Hobhouse’s phrase caught on and changed the way people saw it: the opposition is not an enemy, but a <b>government in waiting</b>. In 1937, an Act even gave its leader a salary of £2,000 a year.',
+        'In Britain, the opposition is “His Majesty’s Opposition”: loyal to the country, but ready to replace the government.'),
+     _e('House of Commons · every Wednesday', 'Prime Minister’s Questions',
+        [('chiffres', [('12 noon', 'every Wednesday', False), ('30 min', 'of questions', False), ('6', 'questions for the Leader of the Opposition', True)])],
+        'Before 1961, questions to the Prime Minister came after those to other ministers, with no guaranteed time. Harold Macmillan agreed to set aside two slots a week for them; Tony Blair merged them into a single session in 1997. A Prime Minister who comes off badly in the exchange loses <b>authority</b>, even among their own MPs.',
+        'Every Wednesday, Prime Minister’s Questions force the head of government to defend their record face to face with the opposition.')],
+    [_e('Supreme Court, London · 24 September 2019', 'The 2019 prorogation',
+        [('frise', [('24 September 2019', 'The Supreme Court declares the suspension “null and of no effect”.', True), ('September 2019', 'Judges in Edinburgh rule it unlawful; judges in London refuse to decide.', False),
+                    ('28 August 2019', 'Johnson announces that Parliament will be suspended until 14 October.', False)])],
+        'Suspending Parliament between two sessions is routine, decided by the monarch on the Prime Minister’s advice. But this time, the suspension came a few weeks before the planned Brexit date, and opponents saw it as a ploy to <b>silence MPs</b>. The judges asserted that they could review this power, which was far from obvious.',
+        'In 2019, the Supreme Court ruled that the Prime Minister could not suspend Parliament to stop it from holding the government to account.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'dicey': {'nom': 'Albert Venn Dicey', 'role': 'Jurist · 1835-1922', 'img': 'p_dicey', 'cadre': '50% 45%',
+              'visuel': [('liste', 'The three parts of his 1885 book', ['The sovereignty of Parliament', 'The rule of law', 'The conventions of the constitution'], 0)],
+              'recit': 'Professor of English law at Oxford from 1882 to 1909, he wrote the book that remains the reference for students of constitutional law. In it he describes a constitution with no single text, but held together by law: no one, not even a minister, escapes the <b>ordinary courts</b>. A fierce defender of the Union, he also fought Home Rule for <b>Ireland</b>.',
+              'en': 'For A. V. Dicey, Parliament can make or unmake any law, and no court can set an Act of Parliament aside.'},
+    'johnson': {'nom': 'Boris Johnson', 'role': 'Conservative Prime Minister · 2019-2022', 'img': 'p_johnson', 'cadre': '50% 40%',
+                'visuel': [('chiffres', [('2008-2016', 'Mayor of London', False), ('2019-2022', 'in Downing Street', True)])],
+                'recit': 'A former journalist and a leading figure of the Brexit campaign, he entered Downing Street in July 2019. His time in office was marked by clashes with Parliament and by <b>scandals</b>: he was the first Prime Minister sanctioned for breaking the law while in office. In June 2023, a Commons committee concluded that he had <b>deliberately misled</b> MPs; he had resigned his seat just before.',
+                'en': 'Boris Johnson was brought down by his own ministers, then found to have deliberately misled the House of Commons.'},
+    'hailsham': {'nom': 'Lord Hailsham', 'role': 'Conservative lawyer and politician · 1907-2001', 'img': 'p_hailsham', 'cadre': '50% 35%',
+                 'visuel': [('frise', [('1979-1987', 'Lord Chancellor under Margaret Thatcher.', False), ('9 October 1976', '“Elective Dictatorship” lecture on the BBC.', True),
+                                       ('1970-1974', 'Lord Chancellor under Edward Heath.', False)])],
+                 'recit': 'Quintin Hogg, later Lord Hailsham, spoke while the Conservatives were in opposition, facing Labour governments that passed major reforms with a <b>wafer-thin majority</b>. Back in power with Margaret Thatcher, he did not bring in the written constitution he had called for. His phrase, though, is still used to criticise any government that grows <b>too powerful</b>.',
+                 'en': 'Lord Hailsham warned in 1976 that a government with a majority in the Commons could become an “elective dictatorship”.'},
+    'miller': {'nom': 'Gina Miller', 'role': 'Businesswoman and campaigner · born 1965', 'img': 'p_miller', 'cadre': '50% 40%',
+               'visuel': [('duo', ('2017', 'The government cannot start leaving the EU without a vote in Parliament.'),
+                                  ('2019', 'The suspension of Parliament is quashed.'))],
+               'recit': 'Born in British Guiana and sent to school in England at around the age of ten, she runs an investment firm founded with her husband. Her court cases made her a target: she received racist abuse and <b>death threats</b>, and several people were prosecuted. She showed that an ordinary citizen can force the government to respect the <b>rights of Parliament</b>.',
+               'en': 'Gina Miller twice took the government to court to defend the rights of Parliament.'},
 }

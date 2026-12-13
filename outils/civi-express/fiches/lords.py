@@ -97,7 +97,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 300,
+        'hauteur_idees': 619,
         'ligne': 'Royaume-Uni · Fiche 07 · à lire en 10 minutes',
         'maj': '13 décembre 2026',
         'titre_h1': 'La Chambre<br>des lords',
@@ -142,8 +142,8 @@ TEXTE = {
                        '<strong>crossbenchers</strong> apportent une <strong>expertise</strong> rare.'),
              'legende': 'Londres, Chambre des lords, 25 février 2022 : Lord Stirrup, ancien chef d’état-major des armées, prend la parole dans un débat sur l’Ukraine.',
              'credit': 'Photo : House of Lords, CC BY 2.0',
-             'cours': ['Jusqu’en 1958, on entre aux Lords presque uniquement par la <strong>naissance</strong>. Le Life Peerages Act permet alors au Premier ministre de faire nommer des <strong>pairs à vie</strong>, dont le titre meurt avec eux, et les premières femmes entrent à la Chambre. On y trouve d’anciens ministres, juges, médecins ou généraux. Près d’un membre sur quatre ne suit aucun parti : ces <strong>crossbenchers</strong>, choisis depuis 2000 par une commission indépendante, apportent une <strong>expertise</strong> rare, comme la championne paralympique <b class="prs" data-p="greythompson">Tanni Grey-Thompson</b>, qui y défend les personnes handicapées.',
-                       'Mais nommer, c’est aussi <strong>récompenser</strong> : chaque Premier ministre y fait entrer des fidèles, parfois des donateurs de son parti. En 2006 éclate <b class="exm">l’affaire de l’argent contre les honneurs</b> : des hommes d’affaires qui avaient prêté des millions au Labour, par des prêts non déclarés, avaient été proposés pour la Chambre. Tony Blair est interrogé comme témoin ; personne n’est poursuivi, mais le soupçon de <strong>sièges achetés</strong> reste attaché aux nominations.']},
+             'cours': ['Jusqu’en 1958, on entre aux Lords presque uniquement par la <strong>naissance</strong>. Le Life Peerages Act permet alors au Premier ministre de faire nommer des <strong>pairs à vie</strong>, au titre non héréditaire, et les premières femmes entrent à la Chambre. On y trouve d’anciens ministres, juges, médecins ou généraux. Près d’un membre sur quatre ne suit aucun parti : ces <strong>crossbenchers</strong>, choisis depuis 2000 par une commission indépendante, apportent une <strong>expertise</strong> rare, comme la championne paralympique <b class="prs" data-p="greythompson">Tanni Grey-Thompson</b>, qui y défend les personnes handicapées.',
+                       'Mais nommer, c’est aussi <strong>récompenser</strong> : chaque Premier ministre y fait entrer des fidèles, parfois des donateurs de son parti. En 2006 éclate <b class="exm">l’affaire de l’argent contre les honneurs</b> : des hommes d’affaires qui avaient prêté des millions au Labour, par des prêts non déclarés, avaient été proposés pour la Chambre. Tony Blair est interrogé comme témoin ; personne n’est poursuivi, mais le soupçon de <strong>sièges achetés</strong> demeure.']},
             {'annee': '1999', 'repere': 'Novembre · La fin des héréditaires',
              'titre': 'La naissance ne donne plus le droit de faire la loi, mais l’élection n’a pas pris sa place.',
              'texte': ('En 1999, le gouvernement Blair exclut la plupart des <strong>pairs héréditaires</strong>, qui '
@@ -153,7 +153,7 @@ TEXTE = {
              'legende': 'Lithographie en couleurs, 11 février 1911 : pairs en robe d’hermine et pairesses dans l’antichambre des Lords, avant l’ouverture du Parlement.',
              'credit': 'Image : auteur inconnu, domaine public',
              'cours': ['Pendant des siècles, le fils aîné d’un lord hérite de son <strong>siège</strong> en même temps que de son titre. En 1999, les héréditaires sont encore la majorité des membres et la plupart votent conservateur : la droite y garde la majorité, quelles que soient les élections. Le gouvernement Blair veut les exclure, mais doit négocier pour que sa loi ne soit pas bloquée : c’est <b class="exm">le compromis Weatherill</b>, qui en laisse siéger une petite partie « en attendant » une <strong>seconde étape</strong> de la réforme.',
-                       'L’attente dure vingt-sept ans. Quand l’un d’eux meurt, les héréditaires élisent son successeur entre eux : en 2016, <b class="exm">une élection à trois électeurs</b> fait entrer le vicomte Thurso, et devient le symbole d’un système <strong>absurde</strong>. Une loi de 2026 supprime enfin ces sièges. Mais la chambre élue n’est jamais venue : dès 2003, les députés avaient rejeté toutes les formules proposées. Une chambre élue pourrait <strong>rivaliser</strong> avec les Communes, et aucun gouvernement ne le souhaite vraiment.']},
+                       'L’attente dure vingt-sept ans. Quand l’un d’eux meurt, les héréditaires élisent son successeur entre eux : en 2016, <b class="exm">une élection à trois électeurs</b> fait entrer le vicomte Thurso, et devient le symbole d’un système <strong>absurde</strong>. Une loi de 2026 supprime enfin ces sièges. Mais la chambre élue n’est jamais venue : dès 2003, les députés avaient rejeté toutes les formules proposées. Une chambre élue pourrait <strong>rivaliser</strong> avec les Communes, ce qu’aucun gouvernement ne souhaite.']},
             {'annee': '2026', 'repere': 'Avril · L’aide à mourir enlisée',
              'titre': 'Chambre de relecture, elle pèse plus qu’il n’y paraît : elle amende et ralentit.',
              'texte': ('Les Lords examinent chaque texte et renvoient leurs <strong>amendements</strong> aux '
@@ -163,7 +163,7 @@ TEXTE = {
              'legende': 'Londres, 7 novembre 2014 : Lord Falconer, ancien ministre de la Justice, interviewé devant un rassemblement pour l’aide à mourir, près du Parlement.',
              'credit': 'Photo : Dignity in Dying, CC BY 2.0',
              'cours': ['Les Lords ne peuvent plus empêcher une loi, mais ils la relisent <strong>ligne à ligne</strong>, souvent de plus près que les Communes, où le gouvernement tient sa majorité. Leurs <strong>amendements</strong> repartent chez les députés, qui les acceptent ou les renvoient, dans un va-et-vient appelé « ping-pong ». En janvier 2026, un amendement des Lords voté par 261 voix contre 150, pour interdire les réseaux sociaux aux moins de 16 ans, pousse ainsi le gouvernement à agir. Pour sauver l’essentiel d’un texte, le gouvernement finit souvent par céder sur un point : la chambre pèse par la <strong>négociation</strong> et par le <strong>temps</strong>.',
-                       '<b class="exm">La loi sur l’aide à mourir</b> le montre en 2026. Votée par les députés en juin 2025, elle arrive aux Lords, défendue par <b class="prs" data-p="falconer">Lord Falconer</b>, ancien ministre de la Justice. Ses adversaires, dont <b class="prs" data-p="greythompson">Tanni Grey-Thompson</b>, déposent des centaines d’amendements pour la rendre, disent-ils, « plus sûre ». Le 24 avril 2026, à la fin de la session, l’examen n’est pas fini et le texte tombe. Ses partisans dénoncent l’<strong>obstruction</strong> d’une chambre non élue.']},
+                       '<b class="exm">La loi sur l’aide à mourir</b> le montre en 2026. Votée par les députés en juin 2025, elle arrive aux Lords, défendue par <b class="prs" data-p="falconer">Lord Falconer</b>, ancien ministre de la Justice. Ses adversaires, dont <b class="prs" data-p="greythompson">Tanni Grey-Thompson</b>, déposent des centaines d’amendements. Le 24 avril 2026, la session s’achève avant la fin de l’examen : le texte tombe. Ses partisans dénoncent l’<strong>obstruction</strong> d’une chambre non élue.']},
         ],
         'chiffres': [
             {'etiquette': 'Membres, novembre 2026', 'grand': '≈ 800',
@@ -217,7 +217,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 300,
+        'hauteur_idees': 619,
         'ligne': 'United Kingdom · Fiche 07 · 10-minute read',
         'maj': '13 December 2026',
         'titre_h1': 'The House<br>of Lords',
@@ -272,7 +272,7 @@ TEXTE = {
              'legende': 'Colour lithograph, 11 February 1911: peers in ermine robes and peeresses in the Lords’ anteroom before the State Opening of Parliament.',
              'credit': 'Image: unknown artist, public domain',
              'cours': ['For centuries, a lord’s eldest son inherited his <strong>seat</strong> along with his title. In 1999, hereditary peers were still a majority of members and most voted Conservative: the right kept its majority there, whatever the voters decided. The Blair government wanted them out, but had to negotiate so that its bill would not be blocked: this was <b class="exm">the Weatherill compromise</b>, which let a small number stay on “for now”, until a <strong>second stage</strong> of reform.',
-                       'The wait lasted twenty-seven years. When one of them died, the hereditary peers elected his successor among themselves: in 2016, <b class="exm">an election with three voters</b> brought in Viscount Thurso and became the symbol of an <strong>absurd</strong> system. A 2026 Act finally abolished these seats. But an elected chamber never came: as early as 2003, MPs had rejected every option put to them. An elected chamber could <strong>rival</strong> the Commons, and no government really wants that.']},
+                       'The wait lasted twenty-seven years. When one of them died, the hereditary peers elected his successor among themselves: in 2016, <b class="exm">an election with three voters</b> brought in Viscount Thurso and became the symbol of an <strong>absurd</strong> system. A 2026 Act finally abolished these seats. But an elected chamber never came: as early as 2003, MPs had rejected every option put to them. An elected chamber could <strong>rival</strong> the Commons, which no government wants.']},
             {'annee': '2026', 'repere': 'April · Assisted dying stalls',
              'titre': 'A revising chamber, it weighs more than it seems: it amends and slows things down.',
              'texte': ('The Lords scrutinise every bill and send their <strong>amendments</strong> back to the '
@@ -282,7 +282,7 @@ TEXTE = {
              'legende': 'London, 7 November 2014: Lord Falconer, a former Lord Chancellor, interviewed in front of a rally for assisted dying, near Parliament.',
              'credit': 'Photo: Dignity in Dying, CC BY 2.0',
              'cours': ['The Lords can no longer stop a bill, but they scrutinise it <strong>line by line</strong>, often more closely than the Commons, where the government has its majority. Their <strong>amendments</strong> go back to MPs, who accept them or send them back, in a back-and-forth known as “ping-pong”. In January 2026, a Lords amendment to ban social media for under-16s, passed by 261 votes to 150, pushed the government to act. To save the core of a bill, ministers often give way on one point: the chamber’s weight lies in <strong>bargaining</strong> and in <strong>time</strong>.',
-                       '<b class="exm">The assisted dying bill</b> showed this in 2026. Passed by MPs in June 2025, it reached the Lords, led there by <b class="prs" data-p="falconer">Lord Falconer</b>, a former Justice Secretary. Its opponents, among them <b class="prs" data-p="greythompson">Tanni Grey-Thompson</b>, tabled hundreds of amendments to make it, they said, “safer”. On 24 April 2026, at the end of the session, scrutiny was unfinished and the bill fell. Its supporters denounced the <strong>obstruction</strong> of an unelected chamber.']},
+                       '<b class="exm">The assisted dying bill</b> showed this in 2026. Passed by MPs in June 2025, it reached the Lords, led there by <b class="prs" data-p="falconer">Lord Falconer</b>, a former Justice Secretary. Its opponents, among them <b class="prs" data-p="greythompson">Tanni Grey-Thompson</b>, tabled hundreds of amendments. On 24 April 2026, the session ended before scrutiny was complete: the bill fell. Its supporters denounced the <strong>obstruction</strong> of an unelected chamber.']},
         ],
         'chiffres': [
             {'etiquette': 'Members, November 2026', 'grand': '≈ 800',
