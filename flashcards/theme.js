@@ -18,7 +18,9 @@
   var LISTE = window.ECG_THEMES || {};
   var app = document.getElementById('app');
   var LANGUES = {
-    anglais: { nom: 'anglais', Nom: 'Anglais', titrePerso: 'Mes thèmes d’anglais', lecons: '../premiere_annee/langues/anglais/', lang: 'en' }
+    anglais: { nom: 'anglais', Nom: 'Anglais', titrePerso: 'Mes thèmes d’anglais', lecons: '../premiere_annee/langues/anglais/', lang: 'en' },
+    espagnol: { nom: 'espagnol', Nom: 'Espagnol', titrePerso: 'Mes thèmes d’espagnol', lecons: '../premiere_annee/langues/espagnol/', lang: 'es' },
+    allemand: { nom: 'allemand', Nom: 'Allemand', titrePerso: 'Mes thèmes d’allemand', lecons: '../premiere_annee/langues/allemand/', lang: 'de' }
   };
   var TYPES = {
     grammaire: 'Grammaire', 'faux-sens': 'Faux-sens', contresens: 'Contresens', gallicisme: 'Gallicisme',
@@ -86,6 +88,7 @@
   function route() {
     var h0 = decodeURIComponent(location.hash.replace(/^#/, '')), p = h0.split('/');
     var langue = LANGUES[p[0]] ? p[0] : 'anglais';
+    app.className = 't2 t2-th l-' + langue;
     var liste = LISTE[langue] || [];
     var date = p[1] || (liste[0] && liste[0].date);
     D = donnees();
@@ -482,7 +485,7 @@
   function precedents() {
     var l = LISTE[courant.langue] || [];
     var faits = l.filter(function (x) { var R = D.prefs.themes[courant.langue + '/' + x.date]; return R && R.r; }).length;
-    return '<a class="t2-vers" href="themes.html"><span><b>' + t('Mes thèmes d\'anglais') + '</b><small>' +
+    return '<a class="t2-vers" href="themes.html#' + courant.langue + '"><span><b>' + t((LANGUES[courant.langue] || LANGUES.anglais).titrePerso) + '</b><small>' +
       t(pl(l.length, 'thème', 'thèmes') + ' · ' + pl(faits, 'fait', 'faits') + ' · ta moyenne et ce que tu rates le plus') + '</small></span><span aria-hidden="true">→</span></a>';
   }
 
