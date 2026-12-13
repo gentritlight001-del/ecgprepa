@@ -2232,21 +2232,43 @@ du jour). L'ancienne adresse `premiere_annee/langues/flashcards/index.html` renv
 ### Thème du jour (flashcards, anglais)
 
 Un thème journalistique à traduire chaque jour, corrigé et noté sur 20 automatiquement, **sans IA ni coût** (choix du
-propriétaire, novembre 2026, maquette validée) : `flashcards/theme.html` (`theme.js`, `theme.css`), moteur de correction
+propriétaire, novembre 2026, maquette validée) : `flashcards/theme.html` (`theme.js`, `themes-2.css`), moteur de correction
 `flashcards/theme-correcteur.js`, données `flashcards/themes/liste.js` (une entrée par thème, **en tête**, avec le même titre,
 les identifiants des cartes employées et le nombre de mots nouveaux) et `flashcards/themes/anglais/<AAAA-MM-JJ>.js` (copier le
 dernier). Carte « Thème du jour » sur l'accueil des flashcards (`carteTheme` de `flashcards.js`). Demande type : « Fais le
 thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
-- **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html`, `themes-espace.js`, CSS `.ts-*` de `theme.css` ; maquette validée,
-  novembre 2026) : le thème du jour, « Ta progression » (moyenne, thèmes faits, évolution sur les 3 derniers, barres des 12
-  derniers thèmes, pointillés = pas fait), « Ce que tu rates le plus » (3 groupes de fautes, par leçon ou par type, recalculés
-  depuis les thèmes corrigés) et « Tous les thèmes » (date, titre, note ou « À faire » / « Pas fait » ; un ancien thème reste
-  faisable). Entrées : carte « Le thème du jour » sous « Le texte du jour » dans `premiere_annee/langues/anglais/quotidien/index.html`
+- **Nouvelle formule (décembre 2026, maquettes « Mes thèmes · version retenue » et « Thème du jour · version retenue » validées
+  par le propriétaire, toile https://claude.ai/artifact/74z6V4LjEws17wTxYZ7aP8)** : feuille `flashcards/themes-2.css` pour les deux
+  pages (`theme.css` ne sert plus qu'à la carte de l'accueil des flashcards). **Tous les anciens thèmes ont été supprimés le
+  13 décembre 2026** à la demande du propriétaire : seul reste celui d'Albanese (`2026-11-29.js`), raccourci, qui sert de modèle.
+- **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html`, `themes-espace.js`) : en-tête avec les onglets « Le texte du jour ·
+  Mes thèmes · Mes flashcards » ; le thème du jour (sa première phrase, mots de cartes en vert, mots nouveaux en pointillés, source,
+  choix du nombre de phrases, « Faire le thème » ou « Voir ma correction ») et « Ma moyenne » (courbe des 8 derniers thèmes, pastilles
+  vertes à partir de 15, bleues de 12 à 15, orange en dessous, thèmes faits, meilleure note) ; « Ce que je rate le plus » (une ligne
+  par type de faute, à sa couleur, avec le dernier exemple, et la leçon à travailler en premier) et la carte bleue « Gardés dans mes
+  flashcards » ; « Tous les thèmes » (recherche, les 5 derniers par mois, « Voir les N thèmes précédents ») et le calendrier à droite
+  (mêmes couleurs, encadré jaune = à faire). Pas de « Mes dernières fautes » (refusé : « ça prend de l'espace pour rien »).
+  Entrées : carte « Le thème du jour » sous « Le texte du jour » dans `premiere_annee/langues/anglais/quotidien/index.html`
   (`#theme-jour`, `.theme-jour` de `quotidien.css`) et pastille « Le thème du jour » (`#cc-theme`) dans l'index d'anglais, toutes
   deux remplies par un petit script qui lit `liste.js` : **rien à mettre à jour à la main** chaque jour.
+- **Page du thème** (`theme.html`, `theme.js`) : en-tête avec la **photo de l'article** à droite (champ `image` du thème :
+  `{ src (depuis la racine du site), alt, legende, credit }`, photo d'un article du site quand il y en a une, sinon demander au
+  propriétaire), puis « Pendant le thème » : choix du nombre de phrases, le texte sur une feuille claire, une carte par phrase
+  (la phrase et ses mots nouveaux à gauche, « Ta traduction » à droite, coche verte quand elle est écrite). **Le corrigé est une
+  copie annotée** : note entourée de rouge, légende des types de faute présents (nombre et points perdus), chaque faute
+  **soulignée en vagues à la couleur de son type** et numérotée, et dans la marge, au même numéro : type, points, la forme de
+  l'élève barrée → la bonne, la règle, « Pourquoi ? » à déplier (pourquoi, exemple), la leçon. Couleurs : grammaire orange,
+  gallicisme violet, faux-sens et contresens rose, barbarisme turquoise, oubli sable, orthographe gris, passage faux rouge.
+  « La proposition » se déplie sous chaque phrase. **« Et maintenant ? »** : à gauche « Les mots utiles du texte » (aides et
+  cartes, « ✓ dans tes cartes » pour celles que l'élève connaît déjà), à droite « Les mots où tu t'es trompé » : **seulement le
+  vocabulaire** (faux-sens, contresens, gallicismes, barbarismes, chacun à sa couleur), jamais la grammaire ni la conjugaison
+  (choix du propriétaire, décembre 2026 : elles restent expliquées dans la copie) ; l'élève coche ce qu'il garde.
+- **Chaque phrase tient sur 1 à 3 lignes** (200 caractères au plus, contrôlé par `outils/theme-controle.py`) : une phrase plus
+  longue est raccourcie ou coupée en deux (phrase 1 d'Albanese, 301 caractères, coupée en deux le 13 décembre 2026, et la plus
+  courte retirée pour rester à 5).
 - **Les phrases viennent du propriétaire** (choix du 28 novembre 2026 : plus de thème tiré des articles du site) : il pioche
   des phrases dans des journaux et les envoie. **Les garder telles qu'il les donne** (sans les réécrire, sauf faute de frappe
-  évidente, signalée dans la réponse), dans son ordre ; journal et date de chaque phrase cités en tête du fichier quand il
+  évidente, signalée dans la réponse, ou phrase de plus de 3 lignes, à couper en le disant), dans son ordre ; journal et date de chaque phrase cités en tête du fichier quand il
   les donne. Titre de presse en français, sur 2 lignes, écrit d'après le sujet des phrases. Phrases venant de journaux
   différents : le titre annonce le thème commun, ou « Revue de presse » s'il n'y en a pas. **Toujours 5 phrases** : s'il en
   envoie moins, le lui dire avant de faire le thème ; s'il en envoie plus, prendre les 5 premières et le dire. Une phrase

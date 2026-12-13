@@ -5,6 +5,8 @@
 
 Une ligne ✅/❌ par règle, code de sortie 1 s'il reste un ❌ (comme quotidien-controle.py). Vérifie que :
 - chaque phrase vaut 4 points (total 20), autant de ((…)) que de cartes et de [[…]] que d'aides ;
+- chaque phrase tient sur 3 lignes au plus (200 caractères, choix du propriétaire, décembre 2026) ;
+- la photo de l'en-tête (champ image), s'il y en a une, existe sur le site ;
 - les cartes existent dans le paquet de la langue (flashcards/donnees/<langue>.js) ;
 - la proposition, les « autres » et les « tests » (traductions justes mais différentes) ont tous 4 / 4 :
   aucun motif de faute ne touche une traduction juste, aucune bonne tournure ne manque ;
@@ -31,12 +33,12 @@ require(fichier);
 const C = require(path.join(racine, 'flashcards/theme-correcteur.js'));
 const cle = Object.keys(window.ECG_THEMES_DONNEES)[0];
 const T = window.ECG_THEMES_DONNEES[cle];
-const out = { cle, titre: T.titre, langue: T.langue, date: T.date, phrases: [], liste: (window.ECG_THEMES_TOUS || window.ECG_THEMES || {})[T.langue] || [] };
+const out = { cle, image: T.image || null, titre: T.titre, langue: T.langue, date: T.date, phrases: [], liste: (window.ECG_THEMES_TOUS || window.ECG_THEMES || {})[T.langue] || [] };
 try { require(path.join(racine, 'flashcards/donnees/' + T.langue + '.js')); } catch (e) {}
 const paquet = (window.ECG_FC_CARTES || {})[T.langue] || [];
 const ids = new Set(paquet.map(c => c.i));
 T.phrases.forEach((p, i) => {
-  const r = { n: i + 1, total: p.morceaux.reduce((a, m) => a + m.pts, 0), erreurs: [], marqueurs: [], cartesInconnues: [], fautes: 0, tests: 0, lecons: [], sansPourquoi: [] };
+  const r = { n: i + 1, long: p.fr.replace(/\(\(|\)\)|\[\[|\]\]/g, '').length, total: p.morceaux.reduce((a, m) => a + m.pts, 0), erreurs: [], marqueurs: [], cartesInconnues: [], fautes: 0, tests: 0, lecons: [], sansPourquoi: [] };
   p.morceaux.forEach((m, k) => { if (!m.pourquoi || m.pourquoi.length < 30) r.sansPourquoi.push(`morceau ${k + 1} « ${m.fr} »`); });
   const nc = (p.fr.match(/\(\(/g) || []).length, na = (p.fr.match(/\[\[/g) || []).length;
   if (nc !== (p.cartes || []).length) r.marqueurs.push(`${nc} mots ((…)) pour ${(p.cartes || []).length} cartes`);
@@ -97,6 +99,12 @@ def main():
           'Cinq phrases de 4 points (total 20)',
           f'Barème : {len(ph)} phrases, total {total} (attendu : 5 phrases de 4 points)',
           [f"phrase {p['n']} : {p['total']} points" for p in ph if p['total'] != 4])
+    ligne(all(p['long'] <= 200 for p in ph), 'Chaque phrase tient sur 3 lignes au plus (200 caractères)', None,
+          [f"phrase {p['n']} : {p['long']} caractères, à raccourcir ou à couper en deux" for p in ph if p['long'] > 200])
+    im = d.get('image')
+    ligne(not im or (im.get('src') and os.path.exists(os.path.join(RACINE, im['src'])) and im.get('alt')),
+          'Photo de l\'en-tête présente sur le site, avec son texte alternatif' if im else 'Pas de photo dans l\'en-tête (champ image facultatif)',
+          'Photo de l\'en-tête introuvable ou sans texte alternatif', [str(im)])
     ligne(not any(p['marqueurs'] for p in ph), 'Repères ((…)) et [[…]] en accord avec cartes et aides', None,
           [f"phrase {p['n']} : {m}" for p in ph for m in p['marqueurs']])
     ligne(not any(p['cartesInconnues'] for p in ph), 'Cartes présentes dans le paquet de la langue', None,
