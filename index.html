@@ -848,10 +848,11 @@ try {
   .nx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
   .nx-head h2 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 2rem; color: var(--text); }
   .nx-head span { font-family: 'DM Mono', monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #a9a79f; }
-  .nx-lead { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--surface2); color: var(--text); text-decoration: none; }
-  .nx-lead img { width: 260px; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
+  .nx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .nx-lead { display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--surface2); color: var(--text); text-decoration: none; }
+  .nx-lead img { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
   .nx-lead img.portrait { width: 110px; aspect-ratio: 2 / 3; }
-  .nx-lead-txt { flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px; }
+  .nx-lead-txt { display: flex; flex-direction: column; gap: 8px; }
   .nx-kind { font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
   .nx-lead-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.5rem; line-height: 1.2; transition: color .2s; }
   .nx-lead:hover .nx-lead-title, .nx-row:hover .nx-row-title { color: var(--accent); }
@@ -863,6 +864,7 @@ try {
   .nx-all:hover { border-color: var(--accent); }
   @media (max-width: 768px) {
     .nx { margin-top: 64px; }
+    .nx-cols { grid-template-columns: 1fr; }
     .site-footer { padding: 24px 20px; }
     .nx-row { flex-wrap: wrap; gap: 6px 12px; }
     .nx-row-title { flex-basis: calc(100% - 20px); order: 2; padding-left: 20px; }
@@ -998,17 +1000,18 @@ document.write('<script src="nouveautes.js?v=' + Math.floor(Date.now() / 60000) 
     if (n < 7) return 'il y a ' + n + ' jours';
     return d.toLocaleDateString('fr-FR', { day:'numeric', month:'long' });
   }
-  var lead = items[0], h = '';
+  var lead = items[0], h = '<div class="nx-cols"><div>';
   h += '<a class="nx-lead" href="' + esc(lead.url) + '">' +
     (lead.image ? '<img src="' + esc(lead.image) + '" alt="" loading="lazy"' + (lead.portrait ? ' class="portrait"' : '') + '>' : '') +
     '<span class="nx-lead-txt"><span class="nx-kind" style="color:' + COULEUR[lead.t] + '">' +
     esc(lead.rubrique + ' · ' + lead.meta + ' · ' + quand(lead.date)) + '</span>' +
-    '<span class="nx-lead-title">' + esc(lead.titre) + '</span></span></a>';
+    '<span class="nx-lead-title">' + esc(lead.titre) + '</span></span></a></div><div>';
   items.slice(1).forEach(function(e){
     h += '<a class="nx-row" href="' + esc(e.url) + '"><span class="nx-dot" style="background:' + COULEUR[e.t] + '"></span>' +
       '<span class="nx-row-title">' + esc(e.titre) + '</span>' +
       '<span class="nx-kind" style="color:' + COULEUR[e.t] + '">' + esc(e.rubrique) + '</span></a>';
   });
+  h += '</div></div>';
   document.getElementById('nx-liste').innerHTML = h;
   document.getElementById('nx-maj').textContent = 'Mis à jour ' + quand(lead.date);
   document.getElementById('nouveautes').hidden = false;
