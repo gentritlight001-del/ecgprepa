@@ -95,7 +95,7 @@
     if (!date) { app.innerHTML = '<p class="t2-vide">' + t('Pas encore de thème pour cette langue.') + '</p>'; return; }
     app.innerHTML = '<p class="fc-vide">Chargement du thème…</p>';
     charger(langue, date).then(function (T) {
-      courant = { T: T, langue: langue, cle: langue + '/' + date };
+      courant = { T: T, langue: langue, date: date, cle: langue + '/' + date };
       rendre();
     }, function () {
       app.innerHTML = '<p class="fc-vide">' + t('Ce thème n’a pas pu être chargé. Vérifie ta connexion, puis recharge la page.') + '</p>';
@@ -423,10 +423,10 @@
   }
   var choix = {};
   function apres(res, L) {
-    var R = D.prefs.themes[courant.cle], c = candidats(res), lien = 'index.html#paquet/theme-' + courant.langue;
+    var R = D.prefs.themes[courant.cle], c = candidats(res), lien = 'index.html#paquet/' + courant.langue;
     if (R.aj) {
       return '<section class="t2-carte t2-apres" aria-label="Et maintenant"><h2>Et maintenant&nbsp;?</h2><p>' +
-        t(R.aj > 0 ? pl(R.aj, 'carte ajoutée', 'cartes ajoutées') + ' au paquet « ' + L.titrePerso + ' » de tes flashcards. Les cartes de tes fautes reviennent dès demain.' : 'Aucune carte ajoutée cette fois.') +
+        t(R.aj > 0 ? pl(R.aj, 'carte ajoutée', 'cartes ajoutées') + ' à ton paquet « ' + L.Nom + ' » de flashcards, avec le vocabulaire de tes textes du jour. Les cartes de tes fautes reviennent dès demain.' : 'Aucune carte ajoutée cette fois.') +
         '</p><div class="t2-boutons"><a class="t2-btn" href="' + lien + '">' + t('Réviser mes flashcards →') + '</a></div></section>';
     }
     var tous = c.mots.concat(c.fautes);
@@ -468,10 +468,11 @@
       var q = persoDe(courant.langue), demain = new Date(); demain.setHours(0, 0, 0, 0); demain.setDate(demain.getDate() + 1);
       if (!q) { q = { id: 'theme-' + courant.langue, titre: L.titrePerso, cree: Date.now(), cartes: [] }; D.perso.push(q); }
       if (D.mes.indexOf(q.id) === -1) D.mes.push(q.id);
+      if (D.mes.indexOf(courant.langue) === -1) D.mes.push(courant.langue);   // les cartes des thèmes vivent dans le paquet de la langue
       tous.forEach(function (x, k) {
         if (x.deja || x.carte || sel[k] === false) return;
         var i = 'th-' + courant.cle.replace(/[^a-z0-9]/gi, '') + '-' + k;
-        q.cartes.push({ i: i, r: x.r, v: x.v, x: x.x });
+        q.cartes.push(x.faute ? { i: i, r: x.r, v: x.v, x: x.x, f: x.f.faux, ty: x.type, th: courant.date } : { i: i, r: x.r, v: x.v, x: x.x, th: courant.date });
         if (x.faute) D.srs[q.id + '/' + i] = { s: 2, p: 0, i: 1, e: 230, n: 1, l: 0, d: demain.getTime() };
         n++;
       });

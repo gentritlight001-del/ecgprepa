@@ -13,6 +13,8 @@ window.ECG_FC_CATALOGUE = [
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
   "maj": "2026-11-29",
+  "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp",
+  "photo": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp",
   "parties": [
    {
     "id": "2026-11-29",
@@ -37,6 +39,8 @@ window.ECG_FC_CATALOGUE = [
   "lien": "premiere_annee/langues/espagnol/quotidien/index.html",
   "revoir": "ecg-espagnol-quotidien-a-revoir",
   "maj": "2026-10-27",
+  "img": "actualites/es/images/argentine-marche-universitaire-2026.webp",
+  "photo": "actualites/es/images/argentine-marche-universitaire-2026.webp",
   "parties": [
    {
     "id": "2026-10-27",
@@ -61,6 +65,8 @@ window.ECG_FC_CATALOGUE = [
   "lien": "premiere_annee/langues/allemand/quotidien/index.html",
   "revoir": "ecg-allemand-quotidien-a-revoir",
   "maj": "2026-10-27",
+  "img": "actualites/de/images/ouverture-oktoberfest-munich.webp",
+  "photo": "actualites/de/images/ouverture-oktoberfest-munich.webp",
   "parties": [
    {
     "id": "2026-10-27",
@@ -84,6 +90,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-1/chapitre-1-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-1.webp",
+  "photo": "premiere_annee/hgg/chapitre-1/images/eurasie-satellite.webp",
   "parties": [
    {
     "id": "I",
@@ -116,6 +124,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-2/chapitre-2-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-2.webp",
+  "photo": "premiere_annee/hgg/chapitre-2/images/port-hambourg-1890.webp",
   "parties": [
    {
     "id": "I",
@@ -148,6 +158,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-3/chapitre-3-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-3.webp",
+  "photo": "premiere_annee/hgg/chapitre-3/images/wielun-1939.webp",
   "parties": [
    {
     "id": "I",
@@ -180,6 +192,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-4/chapitre-4-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-4.webp",
+  "photo": "premiere_annee/hgg/chapitre-4/images/reichstag-berlin-1945.webp",
   "parties": [
    {
     "id": "I",
@@ -212,6 +226,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-5/chapitre-5-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-5.webp",
+  "photo": "premiere_annee/hgg/chapitre-5/images/checkpoint-charlie-1961.webp",
   "parties": [
    {
     "id": "I",
@@ -244,6 +260,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-6/chapitre-6-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-6.webp",
+  "photo": "premiere_annee/hgg/chapitre-6/images/conference-bandung-1955.webp",
   "parties": [
    {
     "id": "I",
@@ -276,6 +294,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-7/chapitre-7-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-7.webp",
+  "photo": "premiere_annee/hgg/chapitre-7/images/tempete-du-desert-1991.webp",
   "parties": [
    {
     "id": "I",
@@ -308,6 +328,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-8/chapitre-8-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-8.webp",
+  "photo": "premiere_annee/hgg/chapitre-8/images/bakhmout-2023.webp",
   "parties": [
    {
     "id": "I",
@@ -335,6 +357,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-9/chapitre-9-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-9.webp",
+  "photo": "premiere_annee/hgg/chapitre-9/images/onu-new-york.webp",
   "parties": [
    {
     "id": "I",
@@ -367,6 +391,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-10/chapitre-10-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-10.webp",
+  "photo": "premiere_annee/hgg/chapitre-10/images/pudong-shanghai.webp",
   "parties": [
    {
     "id": "I",
@@ -399,6 +425,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-11/chapitre-11-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-11.webp",
+  "photo": "premiere_annee/hgg/chapitre-11/images/diamond-princess-yokohama.webp",
   "parties": [
    {
     "id": "I",
@@ -431,6 +459,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-12/chapitre-12-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-12.webp",
+  "photo": "premiere_annee/hgg/chapitre-12/images/la-defense.webp",
   "parties": [
    {
     "id": "I",
@@ -463,6 +493,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-13/chapitre-13-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-13.webp",
+  "photo": "premiere_annee/hgg/chapitre-13/images/tijuana-frontiere.webp",
   "parties": [
    {
     "id": "I",
@@ -495,6 +527,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-14/chapitre-14-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-14.webp",
+  "photo": "premiere_annee/hgg/chapitre-14/images/mer-de-glace.webp",
   "parties": [
    {
     "id": "I",
@@ -527,6 +561,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-15/chapitre-15-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-15.webp",
+  "photo": "premiere_annee/hgg/chapitre-15/images/mine-chuquicamata.webp",
   "parties": [
    {
     "id": "I",
@@ -559,6 +595,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-16/chapitre-16-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-16.webp",
+  "photo": "premiere_annee/hgg/chapitre-16/images/paris-la-defense.webp",
   "parties": [
    {
     "id": "I",
@@ -591,6 +629,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-1-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-1.webp",
+  "photo": "deuxieme_annee/hgg/images/ameriques-mediterranee-americaine.webp",
   "parties": [
    {
     "id": "I",
@@ -623,6 +663,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-2-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-2.webp",
+  "photo": "deuxieme_annee/hgg/images/monument-valley-route.webp",
   "parties": [
    {
     "id": "I",
@@ -655,6 +697,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-3-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-3.webp",
+  "photo": "deuxieme_annee/hgg/images/avenida-paulista-sao-paulo.webp",
   "parties": [
    {
     "id": "I",
@@ -687,6 +731,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-4-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-4.webp",
+  "photo": "deuxieme_annee/hgg/images/jerusalem-mur-dome-du-rocher.webp",
   "parties": [
    {
     "id": "I",
@@ -719,6 +765,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-5-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-5.webp",
+  "photo": "deuxieme_annee/hgg/images/afr-djenne.webp",
   "parties": [
    {
     "id": "I",
@@ -751,6 +799,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "humanite/cours-humanite/Cours/cours1.html",
+  "img": "",
+  "photo": "humanite/cours-humanite/Cours/images/ecole-d-athenes.webp",
   "parties": [
    {
     "id": "I",
@@ -792,12 +842,14 @@ window.ECG_FC_CATALOGUE = [
   "annee": 1,
   "num": 4,
   "type": "cours",
-  "titre": "Philosophie · L'essor technologique et l'idée de progrès",
+  "titre": "L'essor technologique et l'idée de progrès",
   "court": "Chapitre 4",
   "sous": "",
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/philosophie/chapitre4.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-4.webp",
+  "photo": "premiere_annee/philosophie/images/turner-pluie-vapeur-vitesse.webp",
   "parties": [
    {
     "id": "I",
@@ -834,12 +886,14 @@ window.ECG_FC_CATALOGUE = [
   "annee": 2,
   "num": 6,
   "type": "cours",
-  "titre": "Philosophie · Notion 6 : La Liberté",
+  "titre": "Notion 6 : La Liberté",
   "court": "Chapitre 6",
   "sous": "",
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/philosophie/notion-6-liberte.html",
+  "img": "deuxieme_annee/philosophie/vignettes/chapitre-6.webp",
+  "photo": "deuxieme_annee/philosophie/vignettes/chapitre-6.webp",
   "parties": [
    {
     "id": "D",

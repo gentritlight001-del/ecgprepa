@@ -204,7 +204,7 @@
     D.perso.forEach(function (x) { if (x.id === 'theme-' + LANGUE) q = x; });
     var n = q ? (q.cartes || []).length : 0, fin = new Date(); fin.setHours(23, 59, 59, 999);
     var dues = q ? (q.cartes || []).filter(function (c) { var st = D.srs[q.id + '/' + c.i]; return !st || !st.d || st.d <= fin.getTime(); }).length : 0;
-    return '<a class="t2-garde" href="' + (n ? 'index.html#paquet/theme-' + LANGUE : 'index.html') + '"><div class="t2-lab">' + t('Gardés dans mes flashcards') + '</div><b>' + n + '</b>' +
+    return '<a class="t2-garde" href="' + (n ? 'index.html#paquet/' + LANGUE : 'index.html') + '"><div class="t2-lab">' + t('Gardés dans mes flashcards') + '</div><b>' + n + '</b>' +
       '<span>' + t(n ? (n > 1 ? 'mots et fautes' : 'mot ou faute') + ' de mes thèmes, dans le paquet « Mes thèmes ' + LANGUES[LANGUE].de + ' »' : 'Après chaque correction, tu choisis les mots et les fautes à garder : ils arrivent ici.') + '</span>' +
       (n ? '<small>' + t(dues ? 'dont ' + dues + ' à revoir aujourd\'hui' : 'rien à revoir aujourd\'hui') + '</small>' : '') +
       '<em>' + t(n ? 'Réviser →' : 'Mes flashcards →') + '</em></a>';
