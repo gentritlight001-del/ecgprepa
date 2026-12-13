@@ -1361,6 +1361,25 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   dans l'adresse ; titres des leçons et sens des cartes dans `LANGUES`). Nouvelle langue : l'ajouter à
   `LANGUES` de `quotidien.js` et à `LANGUES` de `outils/flashcards.py`, copier l'index d'une
   langue existante, ajouter le bouton et la carte « Le texte du jour » à l'index de la langue.
+- **Anglais : nouvelle formule (décembre 2026, maquettes « Jour A4 » et « Espace » validées par le propriétaire, toile
+  https://claude.ai/artifact/ACKH8NwL1yypHdKa16dMFp)**. Code : `premiere_annee/langues/commun/quotidien-2.js` et
+  `quotidien-2.css` (chargée après `quotidien.css`, qui garde la barre, les listes de vocabulaire, les cartes de traduction et
+  l'ajout aux flashcards) ; l'espagnol et l'allemand restent sur `quotidien.js` tant que le propriétaire ne demande pas le
+  changement. **Tous les anciens jours d'anglais ont été supprimés le 13 décembre 2026** à la demande du propriétaire (avec leurs
+  images de partage et leurs cartes de flashcards) : seul reste Huawei, renuméroté **jour 1** (`jour-2026-11-29.html`), qui sert
+  de **modèle** (`modele: 2` dans les données). Page du jour : héros photo ; 1 « Lire le texte » (repères `[n|…]` surlignés à la
+  couleur du point, mots `{…|…}` traduits au survol, et dans la marge **une note de 2 lignes par point** : `court` (« Keep + V-ing »)
+  et `memo` (« « continuer à » + verbe »), un clic ouvre le point ; sur téléphone la note passe sous son paragraphe) ;
+  2 « Comprendre la grammaire » : **une rangée de 6 onglets, un seul point affiché** (titre, règle, phrase du texte, **schéma**,
+  du français à l'anglais morceau par morceau, pas à pas, cas, fautes, à retenir, bouton « Point suivant »), puis « Et aussi dans
+  le texte » ; 3 vocabulaire **comme avant** (deux listes, cadre flashcards) ; 4 « Traduire » **comme avant** (onglets Version /
+  Thème, phrase, « Votre traduction », « Voir la proposition ») mais la proposition est **expliquée passage par passage** ;
+  5 bilan, « J'ai terminé ce jour ». Index de l'espace : en haut le jour en cours (progression, « Commencer », « Reprendre ·
+  N min restantes » ou « Relire ») et « Ma régularité » (anneau, série, record), puis la grammaire des textes (leçons les plus
+  vues), le thème du jour, les flashcards ; en bas « Les derniers jours » (dès 2 jours), « Tous les jours » (recherche, liste par
+  mois, statut) et le calendrier. Tout est calculé par `quotidien-2.js` depuis `window.QUOTIDIEN_JOURS` (bloc
+  `<script id="jours">` de l'index) ; seule la carte `<a class="une q2-une" href="jour-<date>.html" data-date="<date>">` est
+  écrite à la main (`auth.js` y lit le jour gratuit). L'espace flashcards et le thème du jour seront refaits plus tard.
 - Dans les données, les champs `en` désignent toujours **la langue étudiée** (mot, phrase de
   version, traduction du thème), quelle que soit la langue.
 - Habillage « noir et gris », choisi par le propriétaire sur maquette (`quotidien.css`, un seul accent
@@ -1399,11 +1418,15 @@ jusqu'à la mise en ligne :
 3. Numéro = numéro du dernier jour + 1. Copier la page du dernier jour, réécrire `<title>`, le champ `image` (photo de l’article choisi),
    description, « Jour N » du fil d'Ariane et tout le bloc de données (règles ci-dessous).
    **Supprimer de la copie les balises `og:`, `twitter:` et `canonical`** de la veille : les
-   scripts de l'étape 5 les recréent pour la nouvelle page.
+   scripts de l'étape 5 les recréent pour la nouvelle page. `<title>` court : son titre doit tenir sur 3 lignes dans l'image de
+   partage (« Daily English, jour N : <sujet en 4 à 6 mots> »).
 4. `index.html` de la langue : la carte `.une` pointe sur le nouveau jour (lien, image de
    l'article `../../../../actualites/<code>/images/<image>` et un `aria-label` qui décrit ce que la
    photo montre vraiment, « Jour N · <Jour> <date> », titre) ; nouvelle carte en tête de
    `jours-grid`. Carte « Le texte du jour » de `premiere_annee/langues/<langue>/index.html` mise à jour.
+   **Anglais (nouvelle formule)** : la carte `.une q2-une` (lien, `data-date`, image, `aria-label`, « Le texte du jour · Jour N ·
+   <Jour> <date> », titre, chapeau) et une entrée **en tête** de `QUOTIDIEN_JOURS` (`date`, `numero`, `titre`, `image`,
+   `lecons` = numéros des leçons des points du jour, dans l'ordre, `mots` = nombre de mots des deux listes) ; pas de `jours-grid`.
 5. Scripts de la mise en ligne (étape 0, dont `outils/flashcards.py`), puis
    `python3 outils/quotidien-controle.py premiere_annee/langues/<langue>/quotidien/jour-<date>.html` :
    corriger jusqu'à ce que tout soit ✅.
@@ -1411,7 +1434,7 @@ jusqu'à la mise en ligne :
 7. **Pas de thème du jour dans la routine** (choix du propriétaire, 28 novembre 2026) : le thème d'anglais se fait seulement
    quand le propriétaire envoie ses phrases (voir « Thème du jour » dans « Espace flashcards »).
 
-Contenu d'un jour (modèle : le jour 30 d'anglais, `premiere_annee/langues/anglais/quotidien/jour-2026-11-23.html`, à relire
+Contenu d'un jour (modèle : le jour 1 d'anglais, `premiere_annee/langues/anglais/quotidien/jour-2026-11-29.html` (Huawei), à relire
 en entier avant d'écrire la grammaire ; pour l'espagnol et l'allemand, le dernier jour de la langue) :
 - **Texte** : l'article choisi à l'étape 2, dans la langue étudiée (section du tableau). Extrait
   de 250 à 350 mots en 4 à 6 paragraphes, légèrement adapté pour qu'il se lise seul. Balises :
@@ -1447,6 +1470,14 @@ en entier avant d'écrire la grammaire ; pour l'espagnol et l'allemand, le derni
     la phrase fausse telle qu'un élève l'écrirait, la bonne, et **pourquoi** en une ou deux phrases (« Since se met devant un
     point de départ, jamais devant une durée »). Au moins un des deux pièges porte sur la phrase du texte.
   - `retenir` : la formule à mémoriser, en une ligne (« since + date, for + durée, in + durée après first ou un superlatif »).
+  - **Anglais, en plus (nouvelle formule)** : `court` (nom du point en 2 à 4 mots, note de la marge et onglet) et `memo` (la
+    formule en quelques mots, 2e ligne de la note) ; `declic.morceaux` = `[[français, anglais], …]` (2 à 4 morceaux qui se
+    répondent) ; `schema` = le schéma du point, **choisi pour ce point** : `frise` (repères dans le temps : `points` avec `x` en %,
+    `date`, `txt`, `style` plein / creux / auj, `liens` entre points), `colonnes` (deux familles qui s'opposent : `cols` avec
+    `titre`, `mots`, `ex`, `fort`), `branches` (une forme française, plusieurs traductions : `source`, `branches`), `barres`
+    (comparaison : `lignes` avec `label`, `val`, `fort`/`egal`, `cas`), `intensite` (`lignes`, `conclusion`), `remplace`
+    (un mot remplace un autre : `avant`, `nom`, `milieu`, `par`, `cas`), ou `html` libre ; `titre` = ce que montre le schéma, plus
+    `note` si besoin. Un nouveau type = une fonction dans `SCHEMAS` de `quotidien-2.js` et son CSS.
   - Tout est vérifié (grammaire de référence, leçon du site) ; rien d'approximatif présenté comme une règle. **Pas d'exercice** (choix du propriétaire : `quotidien.js` n'affiche plus les
   `exercice` des anciens jours, ne pas en écrire). Une carte qui traite deux points renvoie vers deux sections avec
   `liens: [{ lecon, ancre, libelle }, …]`. Puis `aussi` (« Et aussi dans le texte ») : 4 à 8 points courts, **une ligne
@@ -1466,12 +1497,22 @@ en entier avant d'écrire la grammaire ; pour l'espagnol et l'allemand, le derni
   chacune avec traduction proposée et 2 ou 3 remarques. **Quand la phrase admet vraiment plusieurs bonnes traductions**
   (autre construction, autre mot aussi juste), ajouter `autres: ["…"]` (1 ou 2 traductions, même langue que la
   proposition), affichées sous « Aussi juste » ; jamais une variante fausse, bancale ou à un mot près.
+  **Le thème ne ressemble pas à la version** (règle du propriétaire, décembre 2026 : sinon c'est trop simple) : ni la même
+  phrase retournée, ni les mêmes tournures ou le même passage du texte ; d'autres faits, d'autres mots, la même grammaire du jour
+  (`quotidien-controle.py` refuse un thème trop proche d'une phrase de version).
+  **Anglais (nouvelle formule)** : plus de `notes` ; chaque phrase de version et de thème a `passages` (**2 ou 3**), qui
+  expliquent la proposition passage par passage : `src` et `trad` (listes : les morceaux de la phrase de départ et de la
+  proposition, repris **mot pour mot**, surlignés de la même couleur et numérotés), `type` (`Temps`, `Construction`, `Mot` ou
+  `Faux ami`), `pourquoi` (1 ou 2 phrases claires : pourquoi cette traduction, quel piège évité) et `lien` (`{ point: n }` quand le
+  passage applique un point du jour, il prend alors sa couleur ; sinon `{ lecon, ancre }`).
 - **Durées** : une par étape dans `DUREES` (`quotidien.js`) ; le total en tête est leur somme
   (30 min, chiffre rond à garder).
 - **Chapeau** (`chapo`) : une phrase qui dit le sujet, sans annoncer la grammaire.
 - **Bilan** : 4 ou 5 phrases, sans liens vers les leçons (ils sont déjà dans la grammaire).
 - Pas de questions de compréhension.
-- Vérifier avec `outils/quotidien-controle.py` (aucune erreur JS, listes à jour, renvois valides…). Typographie française gérée par `quotidien.js` pour les champs en français.
+- Vérifier avec `outils/quotidien-controle.py` (aucune erreur JS, listes à jour, renvois valides, et pour l'anglais `court`,
+  `memo`, schéma, passages, thème différent de la version…). Typographie française gérée par `quotidien.js` / `quotidien-2.js`
+  pour les champs en français.
 
 ### Cours de civilisation (langues, 2e année) : gabarit « Manuel »
 
