@@ -6,7 +6,7 @@
 window.ECG_THEMES = {
   anglais: [
     { date: "2026-11-29", titre: "Refoulée par le Costa Rica, Francesca Albanese part pour le Mexique", phrases: 5, media: "Le Monde",
-      cartes: ["e64bd1705c"], aides: 8 }
+      cartes: ["e64bd1705c"], aides: 7 }
   ]
 };
 

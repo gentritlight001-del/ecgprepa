@@ -2242,7 +2242,7 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   pages (`theme.css` ne sert plus qu'à la carte de l'accueil des flashcards). **Tous les anciens thèmes ont été supprimés le
   13 décembre 2026** à la demande du propriétaire : seul reste celui d'Albanese (`2026-11-29.js`), raccourci, qui sert de modèle.
 - **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html`, `themes-espace.js`) : en-tête avec les onglets « Le texte du jour ·
-  Mes thèmes · Mes flashcards » ; le thème du jour (sa première phrase, mots de cartes en vert, mots nouveaux en pointillés, source,
+  Mes thèmes · Mes flashcards » ; le thème du jour (sa première phrase, mots de cartes en vert, mots et expressions difficiles en pointillés (une aide, pas des « mots nouveaux » : choix du propriétaire), source,
   choix du nombre de phrases, « Faire le thème » ou « Voir ma correction ») et « Ma moyenne » (courbe des 8 derniers thèmes, pastilles
   vertes à partir de 15, bleues de 12 à 15, orange en dessous, thèmes faits, meilleure note) ; « Ce que je rate le plus » (une ligne
   par type de faute, à sa couleur, avec le dernier exemple, et la leçon à travailler en premier) et la carte bleue « Gardés dans mes
