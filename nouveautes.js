@@ -1,15 +1,6 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
-"t": "cours",
-"rubrique": "Cours",
-"meta": "Maths 2e année · chapitre 4",
-"titre": "Variables aléatoires discrètes",
-"url": "deuxieme_annee/maths/chapitre4.html",
-"image": "",
-"date": "2026-12-13T19:55:00+00:00"
-},
-{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Serbie",
@@ -657,15 +648,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-united-fidelity-bank-faillite-2026.html",
 "image": "actualites/en/images/us-united-fidelity-bank-faillite-2026.webp",
 "date": "2026-11-29T12:24:54+00:00"
-},
-{
-"t": "cours",
-"rubrique": "Cours",
-"meta": "Maths 2e année · chapitre 3",
-"titre": "Variables aléatoires à densité",
-"url": "deuxieme_annee/maths/chapitre3.html",
-"image": "",
-"date": "2026-11-29T07:22:00+00:00"
 },
 {
 "t": "en",
@@ -1417,15 +1399,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-08T17:22:06+00:00"
 },
 {
-"t": "cours",
-"rubrique": "Cours",
-"meta": "Maths 2e année · chapitre 2",
-"titre": "Algèbre bilinéaire, produit scalaire et espaces euclidiens",
-"url": "deuxieme_annee/maths/chapitre2.html",
-"image": "",
-"date": "2026-11-08T16:39:44+00:00"
-},
-{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "Belgique",
@@ -2122,15 +2095,6 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "cours",
 "rubrique": "Cours",
-"meta": "Maths 2e année · chapitre 1",
-"titre": "Réduction des endomorphismes et des matrices carrées",
-"url": "deuxieme_annee/maths/chapitre1.html",
-"image": "",
-"date": "2026-09-11T19:03:33+00:00"
-},
-{
-"t": "cours",
-"rubrique": "Cours",
 "meta": "Philosophie 2e année · notion 1",
 "titre": "La Morale",
 "url": "deuxieme_annee/philosophie/notion-1-morale.html",
@@ -2405,6 +2369,42 @@ window.ECG_NOUVEAUTES = [
 "titre": "L'Europe et le monde fracturés en 1939",
 "url": "premiere_annee/hgg/chapitre-3/chapitre-3-hgg.html",
 "image": "premiere_annee/hgg/chapitre-3/images/wielun-1939.webp",
+"date": "2026-09-11T19:03:33+00:00"
+},
+{
+"t": "cours",
+"rubrique": "Cours",
+"meta": "HGG 1re année · chapitre 4",
+"titre": "L'Europe face à la bipolarisation en 1945",
+"url": "premiere_annee/hgg/chapitre-4/chapitre-4-hgg.html",
+"image": "premiere_annee/hgg/chapitre-4/images/reichstag-berlin-1945.webp",
+"date": "2026-09-11T19:03:33+00:00"
+},
+{
+"t": "cours",
+"rubrique": "Cours",
+"meta": "HGG 1re année · chapitre 5",
+"titre": "Géopolitique de la guerre froide",
+"url": "premiere_annee/hgg/chapitre-5/chapitre-5-hgg.html",
+"image": "premiere_annee/hgg/chapitre-5/images/checkpoint-charlie-1961.webp",
+"date": "2026-09-11T19:03:33+00:00"
+},
+{
+"t": "cours",
+"rubrique": "Cours",
+"meta": "HGG 1re année · chapitre 6",
+"titre": "Décolonisations et Tiers-Monde",
+"url": "premiere_annee/hgg/chapitre-6/chapitre-6-hgg.html",
+"image": "premiere_annee/hgg/chapitre-6/images/conference-bandung-1955.webp",
+"date": "2026-09-11T19:03:33+00:00"
+},
+{
+"t": "cours",
+"rubrique": "Cours",
+"meta": "HGG 1re année · chapitre 7",
+"titre": "Le monde dans les années 1990",
+"url": "premiere_annee/hgg/chapitre-7/chapitre-7-hgg.html",
+"image": "premiere_annee/hgg/chapitre-7/images/tempete-du-desert-1991.webp",
 "date": "2026-09-11T19:03:33+00:00"
 }
 ];

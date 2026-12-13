@@ -7,7 +7,7 @@
 « Les nouveautés ») et par la page `nouveautes.html` (fil complet).
 
 Contenus suivis : articles d'actualité des cinq éditions (listes ACTU_DATA), fiches et cours de l'Humanité (cinéma, littérature, cours) et chapitres de cours
-(chapitres et notions de philosophie, 1re et 2e année), dossiers thématiques de langues
+(HGG, ESH, notions de philosophie, 1re et 2e année ; jamais les maths), dossiers thématiques de langues
 (2e année, DS/*.html).
 
 La date de mise en ligne d'une page est retenue une fois pour toutes dans
@@ -22,8 +22,8 @@ SORTIE = RACINE + 'nouveautes.js'
 PAR_TYPE = 40  # entrées gardées par type dans nouveautes.js
 
 EDITIONS = {'monde': 'Monde', 'fr': 'Français', 'en': 'Anglais', 'es': 'Espagnol', 'de': 'Allemand'}
-MATIERES = {'hgg': 'HGG', 'esh': 'ESH', 'maths': 'Maths', 'mathematiques': 'Maths',
-            'philosophie': 'Philosophie'}
+# Pas de maths : le propriétaire ne veut pas les chapitres de maths dans les nouveautés (13 décembre 2026).
+MATIERES = {'hgg': 'HGG', 'esh': 'ESH', 'philosophie': 'Philosophie'}
 ANNEES = {'premiere_annee': '1re année', 'deuxieme_annee': '2e année'}
 
 
