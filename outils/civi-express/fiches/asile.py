@@ -54,7 +54,7 @@ De mémoire : les camions et le tunnel avant les canots ; l'obligation de loger 
 FICHE = {
     'slug': 'l-immigration-et-l-asile',
     'surligne': 'rgba(60,140,190,.2)',
-    'hauteur_toile': 5770,
+    'hauteur_toile': 3820,
     'site': {'dossier': 'deuxieme_annee/langues/anglais/royaume-uni', 'pays': 'Royaume-Uni', 'fil': 'L’immigration et l’asile',
              'titre_fr': 'L’immigration et l’asile · Civilisation anglophone',
              'titre_en': 'Immigration and asylum · Civilisation anglophone',
@@ -410,36 +410,4 @@ TEXTE['fr']['personnes'] = {
                                       ('Juillet 2024', 'Ministre de la Justice.', False), ('2010', 'Élue députée de Birmingham Ladywood.', False)])],
                 'recit': 'Avocate, fille d’immigrés venus du Pakistan, elle incarne l’aile du Labour qui veut <b>reprendre le contrôle</b> de l’immigration pour couper l’herbe sous le pied de Reform UK.',
                 'en': 'Shabana Mahmood, herself the daughter of Pakistani immigrants, led Labour’s hardening of asylum policy in 2025.'},
-}
-
-TEXTE['fr']['debat'] = {
-    'question': 'Faut-il fermer davantage les frontières ?',
-    'a': {'qui': 'Conservateurs, Reform UK, une partie du Labour', 'titre': 'Oui, il faut reprendre le contrôle', 'args': [
-        ('Le Brexit l’avait promis.', '« Reprendre le contrôle » a gagné le référendum de 2016 ; un solde migratoire de 944 000 en 2023 a été vécu comme une promesse trahie.'),
-        ('Dissuader sauve des vies.', 'Si la traversée ne mène plus à l’asile, les passeurs perdent leurs clients, et les naufrages comme celui de novembre 2021 cessent.'),
-        ('L’accueil coûte cher.', 'Les hôtels, à 8 millions de livres par jour, nourrissent l’idée d’un système hors de prix, au détriment des services publics.'),
-        ('Les électeurs le demandent.', 'La poussée de Reform UK montre que l’immigration pèse désormais sur chaque élection.')]},
-    'b': {'qui': 'Associations, libéraux-démocrates, Verts, une partie du Labour', 'titre': 'Non, il faut accueillir autrement', 'args': [
-        ('La fermeté a échoué.', 'Le plan Rwanda a coûté 700 millions de livres pour quatre départs volontaires, et l’Illegal Migration Act n’a jamais été appliqué.'),
-        ('Fermer pousse vers le danger.', 'Ce sont les contrôles des camions et du tunnel qui ont conduit les migrants vers les canots.'),
-        ('Le pays a besoin des migrants.', 'Le visa des aides-soignants montre que les maisons de retraite ne tournent pas sans eux.'),
-        ('L’asile est un droit.', 'Le Royaume-Uni a signé la convention de Genève de 1951 : ouvrir des voies légales prive mieux les passeurs de clients que les murs.')]},
-    'commun': 'Les deux camps veulent <strong>frapper les passeurs</strong>. Ils se séparent sur le reste : faut-il dissuader les migrants de venir, ou leur ouvrir des <strong>voies légales</strong> ?',
-}
-
-TEXTE['fr']['dissert'] = {
-    'sujet': 'Has Britain lost control of its borders?',
-    'sujet_fr': 'Le Royaume-Uni a-t-il perdu le contrôle de ses frontières ?',
-    'pb': 'Le Royaume-Uni a-t-il vraiment perdu le contrôle de ses frontières, ou surtout la bataille politique de l’immigration ?',
-    'pb_pourquoi': 'Le sujet reprend le slogan du Brexit, « take back control ». Il faut distinguer deux choses : la capacité de l’État à décider qui entre, et la confiance des électeurs.',
-    'plan': [
-        {'titre': 'Yes: the small boats exposed the limits of border control', 'texte': 'Les canots ont contourné les contrôles, et les réponses les plus dures, le Rwanda ou l’Illegal Migration Act, n’ont rien changé.', 'outils': ['Idée 1', 'Idée 2', '45 774 en 2022', 'Le naufrage de 2021', 'Le plan Rwanda']},
-        {'titre': 'But the state still decides who comes legally', 'texte': 'Le système à points montre que l’État choisit : il a ouvert les visas, puis les a fermés, et le solde migratoire a suivi.', 'outils': ['Idée 3', '944 000 puis 77 000', 'Le visa des aides-soignants']},
-        {'titre': 'The real loss is political: public trust', 'texte': 'Ce qui se perd, c’est la confiance : les hôtels enflamment les villes, Reform UK progresse, et la gauche durcit l’asile à son tour.', 'outils': ['Idée 4', 'Idée 5', 'Epping', 'Le modèle danois', 'Le pacte Farage-Bardella']},
-    ],
-    'intro': [
-        ('Accroche', 'In 2016, Brexit campaigners promised to “take back control” of Britain’s borders. Ten years later, dinghies are still crossing the Channel, and Reform UK has made immigration the defining issue of British politics.'),
-        ('Les termes du sujet', 'Controlling borders means deciding who may enter, who may stay and on what terms. On illegal crossings, successive governments have failed; on legal migration, they have shown that they can open and close the door.'),
-        ('Problématique et plan', 'Has Britain really lost control of its borders, or has it mainly lost the political battle over immigration? We will first see how the small boats exposed the limits of border enforcement, then show that the state still steers legal migration, before arguing that the deepest loss is one of public trust.'),
-    ],
 }
