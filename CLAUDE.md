@@ -1609,6 +1609,21 @@ propriétaire (règle « maquette d'abord », section 1).
   « 4 chiffres » ne se répètent pas dans le cours et les « 5 dates » n'y figurent pas** (dates neuves). Ligne du héros : « à lire en
   10 minutes » / « 10-minute read ». Les autres fiches gardent l'ancien affichage tant qu'elles ne sont pas réécrites : à reprendre
   une à une quand le propriétaire le demande.
+- **Exemples et personnes expliqués au survol** (maquette R1 validée le 13 décembre 2026, toile « Civi express : où placer les
+  exemples », planche `FicheAsile.dc.html` ; fait pour la fiche 18 du Royaume-Uni, `fiches/asile.py`) : on survole (ou touche) un
+  exemple en rouge (`<b class="exm">`) ou un nom en bleu (`<b class="prs" data-p="<clé>">Nom</b>`, petit « i » bleu) et un
+  panneau sombre recouvre la photo de la diapositive. **Exemple** : liste `expl` dans chaque idée de `TEXTE[langue]`, une entrée
+  par `exm` dans l'ordre (`quand`, `titre`, `visuel`, `recit`, `en`) ; **personne** : dictionnaire `TEXTE[langue]['personnes']`
+  (`nom`, `role`, `img` = portrait carré `asile-portrait-<nom>.webp` dans `FICHE['images']`, `visuel`, `recit`, `en`). Le
+  `visuel` prend la forme qui va à l'exemple, jamais la même d'office : `('chiffres', [(valeur, libellé, rouge)])`,
+  `('liste', titre, [éléments], n° surligné)`, `('frise', [(date, texte, récent)])`, `('duo', (titre, texte), (titre, texte))`,
+  `('echange', pays A, pays B, aller, retour)`. Le **récit** (un paragraphe, mots clés en `<b>`) explique l'exemple pour un élève
+  qui ne le connaît pas et **ne redit pas le visuel** ; puis « Une phrase pour ta copie » (en anglais dans les deux versions).
+  **Refusés** : intertitres « Le contexte / Ce qui s'est passé / Pourquoi c'est important » (« ça fait IA »), « Dans une copie »
+  dans le panneau, la pastille « Survole un exemple en rouge » sur la photo, le débat en deux colonnes et le « sujet pas à pas »
+  sous la fiche (« inutile »). Chaque panneau doit tenir dans la diapositive : mesurer avec Playwright (`hauteur_idees` par
+  langue, relevée si besoin : FR 593, EN 537 pour l'asile). Sur téléphone (`gabarit-fiche.html`, moins de 860 px), le panneau
+  monte du bas de l'écran et reste ouvert tant qu'on ne touche pas ailleurs.
 - **Consignes valables pour TOUTES les fiches express** (propriétaire, 6 décembre 2026 : « ça vaut pour chaque fiche ») : des **idées claires, efficaces, utiles,
   réutilisables facilement dans une copie** (chaque idée = une thèse en titre, qu'on peut recopier comme argument, puis 2 ou 3 phrases courtes) ; **peu de chiffres, seulement
   les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; **jamais « selon Brookings », « d'après Gallup », « (NPR) » dans les idées, les chiffres ni les dates** (« ça ne sert à rien de retenir ça » : les sources ne sont citées que dans « Sources to cite ») ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;

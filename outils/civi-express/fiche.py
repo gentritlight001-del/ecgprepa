@@ -126,7 +126,7 @@ class Rendu:
         return out
 
     def panneau(self, e, cle):
-        return (f'<div class="pan {cle}" style="position:absolute;inset:0;background:#0e162a;display:flex;flex-direction:column;justify-content:center;padding:26px 30px">'
+        return (f'<div class="pan {cle}" tabindex="-1" style="position:absolute;inset:0;background:#0e162a;display:flex;flex-direction:column;justify-content:center;padding:26px 30px">'
                 f'<span style="display:block;font:700 11px {self.police};letter-spacing:.12em;text-transform:uppercase;color:#ffb3b5">{self.n(e["quand"])}</span>'
                 f'<span style="display:block;font:700 23px/1.18 Fraunces,serif;color:#fff;margin-top:5px">{self.n(e["titre"])}</span>'
                 + self.visuel(e['visuel'])
@@ -138,7 +138,7 @@ class Rendu:
     def panneau_pers(self, e, cle):
         img = (f'<img src="{self.i(e["img"])}" alt="" style="width:76px;height:76px;border-radius:99px;object-fit:cover;object-position:{e.get("cadre", "50% 30%")};border:3px solid #7fa3dc;flex:none">'
                if e.get('img') else '')
-        return (f'<div class="pan {cle}" style="position:absolute;inset:0;background:#0e162a;display:flex;flex-direction:column;justify-content:center;padding:26px 30px">'
+        return (f'<div class="pan {cle}" tabindex="-1" style="position:absolute;inset:0;background:#0e162a;display:flex;flex-direction:column;justify-content:center;padding:26px 30px">'
                 f'<span style="display:flex;align-items:center;gap:16px">{img}<span>'
                 f'<span style="display:block;font:700 11px {self.police};letter-spacing:.12em;text-transform:uppercase;color:#9db4de">{self.n(e["role"])}</span>'
                 f'<span style="display:block;font:700 25px/1.15 Fraunces,serif;color:#fff;margin-top:4px">{self.n(e["nom"])}</span></span></span>'
