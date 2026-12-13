@@ -97,7 +97,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 560,
+        'hauteur_idees': 567,
         'ligne': 'Royaume-Uni · Fiche 02 · à lire en 10 minutes',
         'maj': '13 décembre 2026',
         'titre_h1': 'La révolution<br>industrielle',
@@ -158,7 +158,7 @@ TEXTE = {
                        'en 2024.'),
              'legende': 'Près de Ratcliffe-on-Soar (Nottinghamshire), 21 janvier 2011 : les tours de refroidissement de la dernière centrale à charbon du pays.',
              'credit': 'Photo : Malcolm Neal, CC BY-SA 2.0',
-             'cours': ['L’industrie employait <strong>un actif sur trois</strong> en 1970, moins d’un sur dix aujourd’hui. Concurrencés par l’Allemagne, le Japon puis l’Asie, les mines, les chantiers navals, les aciéries et les usines automobiles du Nord, des Midlands, du pays de Galles et de l’Écosse ferment les uns après les autres. Le pays vit désormais surtout des <strong>services</strong>, et les anciennes <strong>régions industrielles</strong> ne s’en sont jamais tout à fait remises.', 'En 2005, <b class="exm">la chute de MG Rover</b>, dernier grand constructeur automobile aux mains de Britanniques, vide l’immense usine de Longbridge, près de Birmingham. Le symbole le plus fort vient de l’énergie : le pays qui a lancé l’âge du charbon ferme en 2024 <b class="exm">la centrale de Ratcliffe-on-Soar</b>, sa dernière centrale à charbon, <strong>142 ans</strong> après la première.']},
+             'cours': ['L’industrie employait <strong>un actif sur trois</strong> en 1970, moins d’un sur dix aujourd’hui. Concurrencés par l’Allemagne, le Japon puis l’Asie, les mines, les chantiers navals, les aciéries et les usines automobiles du Nord, des Midlands, du pays de Galles et de l’Écosse ferment les uns après les autres. Le pays vit désormais surtout des <strong>services</strong>, et les anciennes <strong>régions industrielles</strong> ne s’en sont jamais tout à fait remises.', 'En 2005, <b class="exm">la chute de MG Rover</b>, dernier grand constructeur automobile aux mains de Britanniques, vide l’immense usine de Longbridge, près de Birmingham. Le symbole le plus fort vient de l’énergie : le pays qui a lancé l’âge du charbon ferme en 2024 <b class="exm">la centrale de Ratcliffe-on-Soar</b>, sa dernière centrale à charbon, <strong>142 ans</strong> après la première, ouverte par Edison à Londres en 1882.']},
         ],
         'chiffres': [
             {'etiquette': 'Part de la production industrielle mondiale', 'grand': '22,9 %',
@@ -213,7 +213,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 520,
+        'hauteur_idees': 541,
         'ligne': 'United Kingdom · Fiche 02 · 10-minute read',
         'maj': '13 December 2026',
         'titre_h1': 'The Industrial<br>Revolution',
@@ -268,7 +268,7 @@ TEXTE = {
                        '2024.'),
              'legende': 'Near Ratcliffe-on-Soar, Nottinghamshire, 21 January 2011: the cooling towers of the country’s last coal-fired power station.',
              'credit': 'Photo: Malcolm Neal, CC BY-SA 2.0',
-             'cours': ['Industry employed <strong>one worker in three</strong> in 1970; fewer than one in ten today. Undercut by Germany, Japan and then Asia, the mines, shipyards, steelworks and car plants of the North, the Midlands, Wales and Scotland closed one after another. Britain now lives mainly off <strong>services</strong>, and its old <strong>industrial heartlands</strong> have never fully recovered.', 'In 2005, <b class="exm">the collapse of MG Rover</b>, the last big British-owned carmaker, emptied the vast Longbridge plant near Birmingham. The strongest symbol came from energy: the country that launched the age of coal closed <b class="exm">Ratcliffe-on-Soar</b>, its last coal-fired power station, in 2024, <strong>142 years</strong> after the first.']},
+             'cours': ['Industry employed <strong>one worker in three</strong> in 1970; fewer than one in ten today. Undercut by Germany, Japan and then Asia, the mines, shipyards, steelworks and car plants of the North, the Midlands, Wales and Scotland closed one after another. Britain now lives mainly off <strong>services</strong>, and its old <strong>industrial heartlands</strong> have never fully recovered.', 'In 2005, <b class="exm">the collapse of MG Rover</b>, the last big British-owned carmaker, emptied the vast Longbridge plant near Birmingham. The strongest symbol came from energy: the country that launched the age of coal closed <b class="exm">Ratcliffe-on-Soar</b>, its last coal-fired power station, in 2024, <strong>142 years</strong> after the first, opened by Edison in London in 1882.']},
         ],
         'chiffres': [
             {'etiquette': 'Share of world manufacturing output', 'grand': '22.9%',

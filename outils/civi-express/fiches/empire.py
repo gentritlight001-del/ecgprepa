@@ -29,6 +29,36 @@ solennelle de Lord Curzon à Delhi pour le durbar de 1903 (Roderick MacKenzie, 1
 impacts de balles de Jallianwala Bagh (Adam Jones, 2014, CC BY-SA 2.0) ; colonnes de réfugiés près de Baloke, septembre
 1947 (Photo Division du gouvernement indien, domaine public en Inde) ; paras et commandos à Port Said, novembre 1956
 (Imperial War Museum HU 4163, domaine public) ; héros : jubilé de diamant, 22 juin 1897 (Andrew Carrick Gow, domaine public).
+13 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`, maquette K) avec ses exemples en rouge (`exm`)
+expliqués au survol (maquette R1, EXPL_FR / EXPL_EN) et quatre personnes en bleu (Victoria, Gandhi, Nasser, Eden ; portraits
+`empire-portrait-*.webp`). Le « vent du changement » passe dans le cours : dans les 5 dates, il est remplacé par l'indépendance
+du Ghana (6 mars 1957). Vérifié le 13 décembre 2026 (recherche web) : Plassey, 23 juin 1757, trahison de Mir Jafar, diwani de
+1765 (National Army Museum) ; destruction de l'opium à Humen en juin 1839, traité de Nankin du 29 août 1842, Hong Kong et cinq
+ports (Wikipédia, MIT Visualizing Cultures) ; révolte de Meerut le 10 mai 1857, cartouches du fusil Enfield, 85 cipayes
+condamnés, Government of India Act du 2 août 1858 (NAM, EBSCO) ; Royal Titles Act 1876, durbar de Delhi du 1er janvier 1877 en
+l'absence de Victoria (Open University) ; « The White Man's Burden », McClure's et le Times, février 1899, adressé aux
+États-Unis et aux Philippines, parodies dès 1899 (UCLA, Pitt) ; Amritsar : Baisakhi, tir sans sommation, commission Hunter
+(14 octobre 1919), « monstrous » de Churchill et vote des Communes de juillet 1920, 247 contre 37 (History Today, Wikipédia) ;
+ligne Radcliffe : arrivée le 8 juillet 1947, jamais venu en Inde, tracé publié le 17 août, honoraires refusés, départ le
+18 août (Wikipédia, Al Jazeera) ; annonce d'Attlee du 20 février 1947 (juin 1948 au plus tard) avancée par Mountbatten ;
+Cachemire : acte de rattachement du 26 octobre 1947 après l'invasion de combattants tribaux, cessez-le-feu de l'ONU (EBSCO,
+Wikipédia) ; Suez : nationalisation à Alexandrie le 26 juillet 1956 après le retrait du financement d'Assouan, protocole de
+Sèvres, pression américaine sur la livre et le FMI, démission d'Eden le 9 janvier 1957 (IWM, Office of the Historian, gov.uk,
+document de travail du FMI) ; discours du Cap du 3 février 1960 (SAHO) ; dévaluation du 18 novembre 1967 et annonce de Wilson
+du 16 janvier 1968, retrait achevé fin 1971 (Hansard, Cambridge) ; Ghana indépendant le 6 mars 1957 (EBSCO, CVCE).
+De mémoire (non revérifié en ligne, faits classiques) : Siraj-ud-Daulah allié des Français ; la Chine qui n'achète presque
+rien en échange du thé ; les révoltés de Meerut qui marchent sur Delhi ; « mi-démons, mi-enfants » (« half devil and half
+child », vers du poème) ; Kipling né à Bombay ; Gandhi qui soutient l'effort de guerre britannique, formé au droit à Londres,
+satyagraha en Afrique du Sud, rouet, marche du sel de 24 jours (12 mars - 6 avril 1930, vérifiée), assassinat du 30 janvier
+1948 par un extrémiste hindou ; Quit India (8 août 1942, vérifié) ; Victoria montée sur le trône à 18 ans, 63 ans de règne ;
+plus de 500 États princiers ; Radcliffe choisi pour sa neutralité supposée ; Nasser parmi les officiers qui renversent le roi
+Farouk en 1952, dirigeant de 1954 à 1970 ; Eden démissionnaire en 1938 contre la politique envers Mussolini, ministre des
+Affaires étrangères pendant la guerre ; Aden et Singapour, entrée dans la CEE en 1973 ; indépendances du Nigeria (1960), du
+Tanganyika (1961), de l'Ouganda (1962), du Kenya (1963), de la Zambie et du Malawi (1964).
+Portraits : Victoria par Alexander Bassano (1882, domaine public) ; Gandhi, studio Elliott & Fry, Londres, 1931 (domaine
+public) ; Eden par Walter Stoneman (1941-1942, domaine public, Commons « Anthony Eden (retouched).jpg ») ; Nasser recadré de
+la photo de Mansourah, 1960, déjà sur le site (deuxieme_annee/hgg/images/nasser-mansourah-1960.webp, Commons « Nasser in
+Mansoura, 1960.jpg »).
 """
 
 FICHE = {

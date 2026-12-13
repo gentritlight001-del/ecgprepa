@@ -28,6 +28,37 @@ Photos : Tony Blair à Noordwijk, 23 mai 1997 (Communautés européennes, CC BY 
 2014 (Colin, CC BY-SA 4.0) ; Banque d'Angleterre, 2015 (Diliff, CC BY-SA 3.0) ; Gordon Brown au congrès du CBI, 28 novembre 2006
 (Mark Hillary, CC BY 2.0) ; manifestation du 15 février 2003 depuis Hungerford Bridge (Simon Rutherford, CC BY 2.0) ; file
 devant Northern Rock à Brighton, 14 septembre 2007 (Dominic Alves, CC BY 2.0).
+13 décembre 2026 : idées réécrites « comme un cours » (champ `cours`, maquette K), exemples en rouge (`exm`) et personnes en
+bleu (`prs`) expliqués au survol (maquette R1, modèle asile.py). Dates « 6 juil. 2016 » (Chilcot, devenu un exemple),
+« 6 mai 2010 » et « 21 juil. 1994 » remplacées par 8 mai 2009, 6 oct. 2007 et 7 juin 2001.
+Vérifié le 13 décembre 2026 (recherche web) : clause IV de 1918 (« common ownership of the means of production, distribution
+and exchange », imprimée sur les cartes d'adhérent ; tentative de Gaitskell en 1959) et conférence spéciale du 29 avril 1995
+(« dynamic economy, serving the public interest ») ; Giddens, The Third Way (1998), directeur de la LSE 1997-2003, devise « no
+rights without responsibilities », nie avoir été conseiller de Blair ; carte des cinq promesses de 1997 (Channel 4 FactCheck) ;
+indépendance de la Banque d'Angleterre annoncée le 6 mai 1997, gouverneur prévenu le lundi férié, MPC de 9 membres, cible de
+2,5 % ; salaire minimum (1er avril 1999, Low Pay Commission, craintes de pertes jusqu'à deux millions d'emplois, emploi en
+hausse) et National Living Wage d'Osborne (avril 2016, plus de 25 ans) ; « Education, education, education », Blackpool 1996 ;
+IFS : dépense par élève +5 à 6 % par an en termes réels de 1997 à 2010 ; dossier du 24 septembre 2002 (préface de Blair, 45
+minutes, armes de champ de bataille, « Brits 45 mins from doom » du Sun, réserves du renseignement) ; Robin Cook, démission et
+discours du 17 mars 2003 (ovation, « Iraq probably has no weapons of mass destruction in the commonly understood sense »),
+« ethical dimension » (mai 1997), mort le 6 août 2005 à 59 ans ; rapport Chilcot (6 juillet 2016, plus de sept ans, 2,6
+millions de mots, pas de menace imminente, après-guerre « wholly inadequate ») ; 179 morts britanniques (MoD) ; Northern Rock
+(14 septembre 2007, première panique depuis 1866, garantie des dépôts le 17 septembre, nationalisée le 22 février 2008) ; plan
+du 8 octobre 2008 (50 Md£ de recapitalisation, RBS à 84 % public au plus haut, coût net de 33 Md£ selon l'OBR en 2021, plan
+américain du 14 octobre) ; lapsus « we not only saved the world » (10 décembre 2008) ; Mandelson (« intensely relaxed about
+people getting filthy rich », démissions de 1998 et 2001, renvoyé de Washington en septembre 2025, quitte le Labour et les Lords
+début février 2026, enquête de la Met) ; Blair à 43 ans, le plus jeune depuis 1812, élu chef le 21 juillet 1994 ; élection du
+7 juin 2001 (majorité de 167, participation 59,4 %) ; Brown renonce aux élections anticipées le 6 octobre 2007 ; notes de frais
+révélées par le Daily Telegraph à partir du 8 mai 2009.
+De mémoire (à vérifier) : Mandelson producteur de télévision qui refait l'image du Labour dans les années 1980 ; « gonflé »
+(« sexed up ») attribué à un journaliste de la BBC (Andrew Gilligan, 2003) ; Brown docteur en histoire, élu député en 1983,
+« prudence », envoyé spécial de l'ONU pour l'éducation, départ de Downing Street le 11 mai 2010 ; Blair avocat, député depuis
+1983, record de durée pour un travailliste, institut de conseil ; Northern Rock basée à Newcastle ; enquête Chilcot commandée
+par Brown en 2009 ; Cook « Leader of the House » en 2001 ; Giddens « l'État qui investit dans les personnes » (chapitre « The
+Social Investment State ») ; Lehman Brothers ; David Cameron.
+Portraits : Blair, 28 mai 2002 (Paul Morse, Maison-Blanche, domaine public) ; Brown, Davos, 25 janvier 2008 (Remy Steinegger /
+World Economic Forum, CC BY-SA 2.0) ; Mandelson, 8 février 2025 (FCDO, CC BY 2.0 / OGL) ; Robin Cook, portrait officiel, 2000
+(Foreign & Commonwealth Office, attribution exigée) ; Giddens, Budapest, octobre 2004 (Szusi, CC BY-SA 3.0 / GFDL).
 """
 
 FICHE = {
@@ -203,7 +234,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 537,
+        'hauteur_idees': 567,
         'ligne': 'United Kingdom · Fiche 04 · 10-minute read',
         'maj': '13 December 2026',
         'titre_h1': 'New Labour<br>and Tony Blair',
@@ -224,7 +255,7 @@ TEXTE = {
                        'return to nationalisation, no market without rules, but a <strong>Third Way</strong>.'),
              'legende': 'Westminster, 2014: the Great Hall of Methodist Central Hall, where Labour adopted its new Clause IV in April 1995.',
              'credit': 'Photo: Colin, CC BY-SA 4.0',
-             'cours': ['Between 1979 and 1992, Labour lost <strong>four elections</strong> in a row to the Conservatives: many voters saw it as a prisoner of the unions and of nationalisation. Once party leader, <b class="prs" data-p="blair">Tony Blair</b> drew the lesson: to win power again, the left had to accept the market economy inherited from Thatcher, while making it <strong>fairer</strong>. In 1998, the sociologist <b class="prs" data-p="giddens">Anthony Giddens</b> gave the project its theory: the <strong>Third Way</strong>, between old socialism and the pure free market.', 'The founding gesture was <b class="exm">the rewriting of Clause IV</b>. Since 1918, this article of the party’s rules had promised “<strong>common ownership</strong> of the means of production”, and it was printed on the back of every membership card. In April 1995, Blair replaced it with praise for “a dynamic economy”, in which the market and competition are joined with co-operation. He now spoke of <strong>New Labour</strong>: the name itself marked the break with the old left.']},
+             'cours': ['Between 1979 and 1992, Labour lost <strong>four elections</strong> in a row: voters saw it as a prisoner of the unions. Once leader, <b class="prs" data-p="blair">Tony Blair</b> drew the lesson: the left had to accept the market economy inherited from Thatcher, while making it <strong>fairer</strong>. In 1998, the sociologist <b class="prs" data-p="giddens">Anthony Giddens</b> gave the project its theory: the <strong>Third Way</strong>, between old socialism and the pure free market.', 'The founding gesture was <b class="exm">the rewriting of Clause IV</b>. Since 1918, this article of the party’s rules had promised “<strong>common ownership</strong> of the means of production”, printed on every membership card. In April 1995, Blair replaced it with praise for “a dynamic economy”, in which the market and competition are joined with co-operation. He now spoke of <strong>New Labour</strong>: the name itself marked the break with the old left.']},
             {'annee': '1997', 'repere': '1 May · The landslide',
              'titre': 'The 1997 landslide opened thirteen years in power, and the left set out to reassure the markets.',
              'texte': ('Labour won with a majority of <strong>179 seats</strong>, its biggest ever victory. Five days later, Gordon '
@@ -456,7 +487,7 @@ TEXTE['en']['personnes'] = {
     'brown': {'nom': 'Gordon Brown', 'role': 'Chancellor 1997-2007 · Prime Minister 2007-2010', 'img': 'p_brown', 'cadre': '50% 35%',
               'visuel': [('frise', [('11 May 2010', 'He leaves Downing Street.', True), ('27 June 2007', 'He succeeds Tony Blair.', False),
                                     ('2 May 1997', 'Chancellor of the Exchequer.', False), ('1983', 'Elected MP in Scotland.', False)])],
-              'recit': 'A Scot with a doctorate in history, he formed with Blair the <b>double act</b> that invented New Labour, then became his rival, waiting ten years for his turn. At the Treasury, he preached “prudence” while funding a rise in social spending. Prime Minister in the middle of the crisis, he saved the banks but lost the 2010 election. He then became UN Special Envoy for Global <b>Education</b>.',
+              'recit': 'A Scot, he formed with Blair the <b>double act</b> that invented New Labour, then became his rival. At the Treasury, he preached “prudence” while funding higher social spending. Prime Minister in the middle of the crisis, he saved the banks but lost the 2010 election. He then became UN Special Envoy for Global <b>Education</b>.',
               'en': 'As Chancellor, Gordon Brown made Labour credible on the economy; as Prime Minister, he steered Britain through the 2008 crash but lost power in 2010.'},
     'cook': {'nom': 'Robin Cook', 'role': 'Foreign Secretary · 1997-2001', 'img': 'p_cook', 'cadre': '50% 30%',
              'visuel': [('chiffres', [('17 March 2003', 'his resignation, on the eve of the vote', True), ('59', 'his age when he died, in 2005', False)])],
