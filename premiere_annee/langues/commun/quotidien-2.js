@@ -166,7 +166,7 @@
 
   /* ═══════════ Page du jour ═══════════ */
   function construireJour(J) {
-    document.body.classList.add('q2');
+    document.body.classList.add('q2', 'l-' + LANGUE);
     var G = J.grammaire, nbG = G.length;
     var date = dateLongue(J.date);
 
@@ -463,7 +463,7 @@
 
   /* ═══════════ Index de l'espace ═══════════ */
   function construireIndex() {
-    document.body.classList.add('q2');
+    document.body.classList.add('q2', 'l-' + LANGUE);
     var JOURS = (window.QUOTIDIEN_JOURS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var faits = lireFaits(), etapes = lire(CLE_ETAPES, {}) || {};
     function statut(d) { return faits.indexOf(d) !== -1 || etapes[d] >= 5 ? 'fait' : etapes[d] ? 'encours' : 'afaire'; }
@@ -500,7 +500,7 @@
       if (suite.length && JOURS.length && Math.round((Date.parse(JOURS[0].date + 'T12:00:00Z') - prec) / 86400000) > 1) serie = 0;
       var tot = JOURS.length || 1, r = 64, per = 2 * Math.PI * r, part = Math.min(1, nFaits / tot);
       reg.innerHTML = '<div class="q2-lab">Ma régularité</div><div class="q2-anneau"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#24252c" stroke-width="12"></circle>' +
-        (part > 0 ? '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#3b5bdb" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (per * part).toFixed(1) + ' ' + per.toFixed(1) + '" transform="rotate(-90 80 80)"></circle>' : '') + '</svg>' +
+        (part > 0 ? '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (per * part).toFixed(1) + ' ' + per.toFixed(1) + '" transform="rotate(-90 80 80)"></circle>' : '') + '</svg>' +
         '<div><b>' + nFaits + '</b><span>jour' + (nFaits > 1 ? 's' : '') + ' sur ' + JOURS.length + '</span></div></div>' +
         '<div class="q2-reg-chiffres"><div><b>' + serie + '</b><span>' + (serie > 1 ? 'jours de suite' : 'jour de suite') + '</span></div><div><b>' + record + '</b><span>record</span></div></div>' + semaine();
     }
@@ -566,7 +566,7 @@
         } catch (er) { R = null; }
         tj.innerHTML = '<div class="q2-lab">Le thème du jour</div><div class="q2-tj-titre">' + fr(x.titre) + '</div>' +
           (R && R.r ? '<div class="q2-tj-note">Ta note <b>' + String(R.n || 0).replace('.', ',') + ' / 20</b></div>' : '<p class="q2-tj-p">De 1 à 5 phrases à traduire, corrigées et notées sur 20.</p>') +
-          '<div class="q2-tj-act"><a class="q2-tj-btn" href="' + RACINE + 'flashcards/theme.html#' + LANGUE + '/' + x.date + '">' + (R && R.r ? 'Voir la correction' : 'Faire le thème') + '</a><a href="' + RACINE + 'flashcards/themes.html">Tous mes thèmes →</a></div>';
+          '<div class="q2-tj-act"><a class="q2-tj-btn" href="' + RACINE + 'flashcards/theme.html#' + LANGUE + '/' + x.date + '">' + (R && R.r ? 'Voir la correction' : 'Faire le thème') + '</a><a href="' + RACINE + 'flashcards/themes.html#' + LANGUE + '">Tous mes thèmes →</a></div>';
         tj.hidden = false;
       };
       document.head.appendChild(s);

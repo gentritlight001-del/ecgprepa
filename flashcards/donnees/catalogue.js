@@ -40,103 +40,13 @@ window.ECG_FC_CATALOGUE = [
   "parties": [
    {
     "id": "2026-10-27",
-    "nom": "Jour 16 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
+    "nom": "Jour 1 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
     "n": 32,
     "date": "2026-10-27"
-   },
-   {
-    "id": "2026-10-26",
-    "nom": "Jour 15 · Venezuela: la diáspora se moviliza y exige una fecha electoral",
-    "n": 28,
-    "date": "2026-10-26"
-   },
-   {
-    "id": "2026-10-25",
-    "nom": "Jour 14 · España: la DANA Adam inunda la Safor y la Marina Alta",
-    "n": 28,
-    "date": "2026-10-25"
-   },
-   {
-    "id": "2026-10-23",
-    "nom": "Jour 13 · Chile: siete años después del estallido, miles marchan contra Kast",
-    "n": 30,
-    "date": "2026-10-23"
-   },
-   {
-    "id": "2026-10-22",
-    "nom": "Jour 12 · España: Milei agita en Madrid la campaña del 29-N",
-    "n": 30,
-    "date": "2026-10-22"
-   },
-   {
-    "id": "2026-10-21",
-    "nom": "Jour 11 · EE. UU. y Cuba: Florida ordena el arresto de Raúl Castro",
-    "n": 30,
-    "date": "2026-10-21"
-   },
-   {
-    "id": "2026-10-20",
-    "nom": "Jour 10 · Colombia: De la Espriella retira treinta obras del Museo Nacional",
-    "n": 30,
-    "date": "2026-10-20"
-   },
-   {
-    "id": "2026-10-19",
-    "nom": "Jour 9 · Costa Rica y El Salvador: un acuerdo contra el crimen transnacional",
-    "n": 30,
-    "date": "2026-10-19"
-   },
-   {
-    "id": "2026-10-18",
-    "nom": "Jour 8 · Chile y Bolivia: Kast en La Paz, primera visita oficial en 71 años",
-    "n": 32,
-    "date": "2026-10-18"
-   },
-   {
-    "id": "2026-10-17",
-    "nom": "Jour 7 · Venezuela: Delcy Rodríguez lleva a la FAO el plan «Venezuela Alimenta»",
-    "n": 30,
-    "date": "2026-10-17"
-   },
-   {
-    "id": "2026-10-16",
-    "nom": "Jour 6 · España: Felipe VI y Letizia, una visita histórica a Ceuta",
-    "n": 30,
-    "date": "2026-10-16"
-   },
-   {
-    "id": "2026-10-15",
-    "nom": "Jour 5 · Costa Rica: el CACCO, una megacárcel al estilo Bukele",
-    "n": 30,
-    "date": "2026-10-15"
-   },
-   {
-    "id": "2026-10-13",
-    "nom": "Jour 4 · España: Puigdemont ya puede volver sin ser detenido",
-    "n": 30,
-    "date": "2026-10-13"
-   },
-   {
-    "id": "2026-10-12",
-    "nom": "Jour 3 · España: Maricarmen, símbolo de la crisis de la vivienda",
-    "n": 30,
-    "date": "2026-10-12"
-   },
-   {
-    "id": "2026-10-11",
-    "nom": "Jour 2 · Panamá: un terremoto de magnitud 7,7 sacude el país",
-    "n": 30,
-    "date": "2026-10-11"
-   },
-   {
-    "id": "2026-10-10",
-    "nom": "Jour 1 · México: las madres buscadoras, certificadas",
-    "n": 30,
-    "date": "2026-10-10"
    }
   ],
-  "n": 432,
-  "v": "8bdd78d3fa"
+  "n": 32,
+  "v": "244c5ef72b"
  },
  {
   "id": "allemand",
@@ -154,103 +64,13 @@ window.ECG_FC_CATALOGUE = [
   "parties": [
    {
     "id": "2026-10-27",
-    "nom": "Jour 16 · Zwei Schläge zum Auftakt der Wiesn",
+    "nom": "Jour 1 · Zwei Schläge zum Auftakt der Wiesn",
     "n": 30,
     "date": "2026-10-27"
-   },
-   {
-    "id": "2026-10-26",
-    "nom": "Jour 15 · AfD vorn in Schwerin, Linke vorn in Berlin",
-    "n": 30,
-    "date": "2026-10-26"
-   },
-   {
-    "id": "2026-10-25",
-    "nom": "Jour 14 · Die Unionsfraktion stellt sich hinter Merz",
-    "n": 30,
-    "date": "2026-10-25"
-   },
-   {
-    "id": "2026-10-23",
-    "nom": "Jour 13 · Berlin zieht seine Olympia-Bewerbung zurück",
-    "n": 30,
-    "date": "2026-10-23"
-   },
-   {
-    "id": "2026-10-22",
-    "nom": "Jour 12 · Die Schweiz sagt Nein zur Neutralitätsinitiative",
-    "n": 30,
-    "date": "2026-10-22"
-   },
-   {
-    "id": "2026-10-21",
-    "nom": "Jour 11 · Berlin wirbt um Investoren",
-    "n": 30,
-    "date": "2026-10-21"
-   },
-   {
-    "id": "2026-10-20",
-    "nom": "Jour 10 · Der Bundestag beschließt die Notfallreform",
-    "n": 30,
-    "date": "2026-10-20"
-   },
-   {
-    "id": "2026-10-19",
-    "nom": "Jour 9 · Merz und Macron lockern das Verbrenner-Aus",
-    "n": 30,
-    "date": "2026-10-19"
-   },
-   {
-    "id": "2026-10-18",
-    "nom": "Jour 8 · BioNTech schließt drei Standorte",
-    "n": 32,
-    "date": "2026-10-18"
-   },
-   {
-    "id": "2026-10-17",
-    "nom": "Jour 7 · Ein Extremjahr für die Gletscher",
-    "n": 32,
-    "date": "2026-10-17"
-   },
-   {
-    "id": "2026-10-16",
-    "nom": "Jour 6 · Bremen feiert die Deutsche Einheit",
-    "n": 30,
-    "date": "2026-10-16"
-   },
-   {
-    "id": "2026-10-15",
-    "nom": "Jour 5 · Schweitzer folgt auf Bärbel Bas",
-    "n": 30,
-    "date": "2026-10-15"
-   },
-   {
-    "id": "2026-10-13",
-    "nom": "Jour 4 · Überraschungsbesuch in Kiew",
-    "n": 30,
-    "date": "2026-10-13"
-   },
-   {
-    "id": "2026-10-12",
-    "nom": "Jour 3 · Ein AfD-Politiker an der Spitze des Landtags",
-    "n": 30,
-    "date": "2026-10-12"
-   },
-   {
-    "id": "2026-10-11",
-    "nom": "Jour 2 · Die deutsche Wirtschaft wächst wieder",
-    "n": 30,
-    "date": "2026-10-11"
-   },
-   {
-    "id": "2026-10-10",
-    "nom": "Jour 1 · Deutschland schrumpft, aber nicht überall",
-    "n": 30,
-    "date": "2026-10-10"
    }
   ],
-  "n": 448,
-  "v": "05f4e4c45c"
+  "n": 30,
+  "v": "c4d0b36245"
  },
  {
   "id": "hgg1-ch1",

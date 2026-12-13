@@ -82,7 +82,7 @@ def main():
     # Contenu
     g = J['grammaire']
     regle(5 <= len(g) <= 6, '5 ou 6 cartes de grammaire', str(len(g)))
-    if langue == 'anglais' and date >= '2026-11-23':
+    if (langue == 'anglais' and date >= '2026-11-23') or J.get('modele') == 2:
         # Format complet de la grammaire (refonte du 23 novembre 2026 ; jour 30 = modèle)
         def complet(c):
             d = c.get('declic') or {}
@@ -102,11 +102,13 @@ def main():
                         and all(pa.get('src') and pa.get('trad') and pa.get('type') and pa.get('pourquoi') for pa in x['passages']))]
         regle(not sans, 'Traduction : 2 ou 3 passages expliqués par phrase (src, trad, type, pourquoi)', ', '.join(sans))
         # Le thème ne doit pas ressembler à la version (sinon il est trop simple)
-        vides = set('the a an of to in on and or for with by at from it its is are was were has have had be been this that their his her they he she as not but will would can could which who'.split())
+        vides = set(('the a an of to in on and or for with by at from it its is are was were has have had be been this that their his her they he she as not but will would can could which who '
+                     'el la los las un una unos unas del al de que y en por con para se su sus lo le les es son fue era más '
+                     'der die das den dem des ein eine einen einem einer und in im zu zur zum mit von vor nach auf für sich er sie es ist war wurde hat hatte').split())
         def mots(t):
-            return {m for m in re.findall(r"[a-z']+", t.lower().replace('’', "'")) if m not in vides and len(m) > 2}
+            return {m for m in re.findall(r"[^\W\d_]+", t.lower().replace('’', "'")) if m not in vides and len(m) > 2}
         def ngrammes(t, n=3):
-            l = re.findall(r"[a-z']+", t.lower().replace('’', "'"))
+            l = re.findall(r"[^\W\d_]+", t.lower().replace('’', "'"))
             return {' '.join(l[i:i + n]) for i in range(len(l) - n + 1)}
         proches = []
         for i, th in enumerate(J['theme']):
