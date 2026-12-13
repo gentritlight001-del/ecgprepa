@@ -24,12 +24,12 @@ FLECHE = ('cursor:pointer;position:absolute;{c}:16px;top:50%;margin-top:-24px;wi
           'display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.3)')
 
 LIB = {
-    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idees_c': 'chacune expliquée, les exemples en rouge', 'idees_x': 'survole un exemple en rouge pour le comprendre', 'astuce': 'Survole un exemple en rouge', 'phrase_copie': 'Une phrase pour ta copie', 'idee': 'Idée {n} sur 5',
+    'fr': {'idees': '5 idées à retenir', 'idees_s': 'une par une, chacune avec sa date repère', 'idees_c': 'chacune expliquée, les exemples en rouge', 'idees_x': 'survole un exemple en rouge pour le comprendre', 'phrase_copie': 'Une phrase pour ta copie', 'idee': 'Idée {n} sur 5',
            'chiffres': '4 chiffres', 'chiffres_s': 'ce que mesure chaque nombre', 'dates': '5 dates',
            'mots': '10 mots pour ta copie', 'mots_s': '＋ ajoute un mot à tes flashcards', 'plus': 'Pour aller plus loin',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Lire l’article →', 'photo': 'Photo',
            'maj': 'Mise à jour le', 'lire5': 'à lire en 5 minutes'},
-    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idees_c': 'each one explained, examples in red', 'idees_x': 'hover over an example in red to understand it', 'astuce': 'Hover over an example in red', 'phrase_copie': 'A sentence for your essay', 'idee': 'Idea {n} of 5',
+    'en': {'idees': '5 ideas to remember', 'idees_s': 'one by one, each with its key date', 'idees_c': 'each one explained, examples in red', 'idees_x': 'hover over an example in red to understand it', 'phrase_copie': 'A sentence for your essay', 'idee': 'Idea {n} of 5',
            'chiffres': '4 figures', 'chiffres_s': 'what each number measures', 'dates': '5 dates',
            'mots': '10 words for your essay', 'mots_s': '＋ adds a word to your flashcards', 'plus': 'To go further',
            'plus_k': 'Actualité du sujet', 'sources': 'Sources', 'lire': 'Read the article →', 'photo': 'Photo',
@@ -157,8 +157,7 @@ class Rendu:
                 paras = [re.sub(r'<b class="exm">.*?</b>', marque, par) for par in ti['cours']]
                 pans = ''
                 if ex:
-                    pans = (f'<div class="astuce" style="position:absolute;left:18px;top:18px;background:rgba(255,255,255,.94);color:{ENC};border-radius:99px;padding:6px 12px;font:600 12.5px {self.police};box-shadow:0 2px 10px rgba(0,0,0,.2)">'
-                            f'<span style="color:{ROUGE}">●</span> {L["astuce"]}</div>'
+                    pans = (''
                             + ''.join(self.panneau(e, f'{p}p{k}{j}') for j, e in enumerate(ex)))
                 out += (f'<div class="sl s{k}" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:{H}px">\n'
                         f'<div style="position:relative;background:{ENC};min-height:{H}px"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{fi.get("cadre", "50% 50%")}" alt="{escape(re.sub("<[^>]+>", "", ti["legende"]))}">\n'
@@ -285,8 +284,8 @@ def css_commun(prefixes, surligne):
     c += ('.f .ex{cursor:pointer;outline:none}.f .ex .exm{border-bottom:1.5px dotted #b3282d;transition:background .15s}'
           '.f .ex:hover .exm,.f .ex:focus .exm{background:#fbe9ea;border-bottom-style:solid}'
           '.f .ex-i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:99px;background:#b3282d;color:#fff;font:700 10px/1 Inter,sans-serif;font-style:normal;margin-left:3px;vertical-align:2px}'
-          '.f .pan{opacity:0;visibility:hidden;transition:opacity .2s;z-index:3}.f .pan b{color:#fff}.f .astuce,.f .fl{transition:opacity .2s}'
-          '.sl:has(.ex:hover,.ex:focus) .astuce,.sl:has(.ex:hover,.ex:focus) .fl{opacity:0;pointer-events:none}')
+          '.f .pan{opacity:0;visibility:hidden;transition:opacity .2s;z-index:3}.f .pan b{color:#fff}.f .fl{transition:opacity .2s}'
+          '.sl:has(.ex:hover,.ex:focus) .fl{opacity:0;pointer-events:none}')
     for p in prefixes:
         c += ''.join(f'.sl:has(.{p}x{k}{j}:hover,.{p}x{k}{j}:focus) .{p}p{k}{j}{{opacity:1;visibility:visible}}' for k in range(5) for j in range(5))
     return c + '\n'
