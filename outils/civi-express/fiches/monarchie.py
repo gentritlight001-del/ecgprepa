@@ -27,6 +27,48 @@ De mémoire (non revérifié en ligne) : exécution de Charles Ier le 30 janvier
 2 juin 1953, retransmis à la télévision ; abdication d'Édouard VIII le 11 décembre 1936 ; annonce du « Megxit » le
 8 janvier 2020 ; couronnement de Charles III le 6 mai 2023 ; une couronne transmise « depuis plus de mille ans ».
 Photos : voir les légendes et la réponse de mise en ligne.
+
+13 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`, maquette K) avec ses exemples en rouge (`exm`)
+expliqués au survol (maquette R1, listes `EXPL_FR` / `EXPL_EN`) et quatre personnes en bleu (`prs`) : Bagehot, Charles III,
+Élisabeth II, Diana. Les nombres des « 4 chiffres » ne sont pas répétés dans le cours, et aucune des « 5 dates » n'y figure
+(elles restent donc inchangées).
+Vérifié le 13 décembre 2026 (recherche web) :
+- Veto de la reine Anne, 11 mars 1708, sur le conseil de ses ministres, par crainte d'une milice déloyale ; tentative de
+  débarquement de Jacques Stuart dans le Firth of Forth le 23 mars 1708 (Wikipédia, Scottish Militia Bill).
+- Liz Truss nommée à Balmoral le 6 septembre 2022, première nomination du règne hors de Buckingham ; élue cheffe la veille
+  (Al Jazeera, LBC) ; mort de la reine le 8 septembre.
+- Bagehot, The English Constitution (Project Gutenberg) : « three rights--the right to be consulted, the right to encourage, the
+  right to warn » ; « Its mystery is its life. We must not let in daylight upon magic. » ; rédacteur en chef de The Economist à
+  partir de 1861, 1826-1877.
+- Audience hebdomadaire et privée avec le Premier ministre (royal.uk).
+- Discours du Trône du 7 novembre 2023 (texte sur GOV.UK) : « My Government… », loi sur les permis pétroliers et gaziers annuels,
+  génération sans tabac, clubs de football ; protestations de Greenpeace.
+- « Black spider memos » : 27 lettres (septembre 2004-avril 2005), Cour suprême le 26 mars 2015, publication le 13 mai 2015,
+  procédure de dix ans du Guardian (Wikipédia, Press Gazette).
+- « We will meet again », 5 avril 2020, Windsor, chanson de Vera Lynn, rappel du discours de 1940 avec sa sœur ; 24 millions de
+  téléspectateurs (Tellymix, Yahoo).
+- Chapelle ardente du 14 septembre (17 h) au 19 septembre (6 h 30) 2022, bracelets numérotés, attente jusqu'à 24 heures, David
+  Beckham plus de 12 heures (GOV.UK, ITV, CBS) ; environ 250 000 personnes.
+- George III et le Civil List Act de 1760 (Crown Estate, Wikipédia).
+- Incendie de Windsor, 20 novembre 1992, parti de la chapelle privée, 115 pièces touchées, château non assuré ; impôt sur le
+  revenu annoncé le 26 novembre 1992 ; Buckingham ouvert aux visiteurs en 1993 ; « annus horribilis », 24 novembre 1992 (RCT,
+  royal.uk, MoneyWeek).
+- Royal Trustees, 20 juillet 2023 : part passée de 25 % à 12 % à cause des bénéfices de l'éolien en mer (plus d'un milliard de
+  livres prévus), le roi ayant demandé que l'aubaine serve au bien public ; la dotation ne peut pas baisser (GOV.UK, Fortune).
+- Mort de Diana le 31 août 1997 ; allocution du 5 septembre 1997 « as your Queen and as a grandmother » ; drapeau en berne sur
+  Buckingham pour la première fois (royal.uk) ; Panorama le 20 novembre 1995 ; divorce le 28 août 1996 ; « People's Princess »,
+  Tony Blair, 31 août 1997 (Wikipédia).
+- Interview d'Andrew à Newsnight (Emily Maitlis) diffusée le 16 novembre 2019 ; retrait annoncé le 20 novembre 2019 (royal.uk,
+  ITV) ; alibi de la pizzeria de Woking.
+- Cancer de Charles III annoncé le 5 février 2024 (PBS).
+De mémoire (non revérifié en ligne) : Charles, héritier le plus longtemps en attente du trône ; naissance en 1948 et investiture
+de prince de Galles en 1969 ; origine du surnom « black spider » (écriture en pattes d'araignée) ; duché de Lancastre, revenu
+privé du roi ; mariages brisés de trois enfants de la reine en 1992 ; protocole du drapeau de Buckingham avant 1997 ; combats de
+Diana (sida, mines antipersonnel) ; Élisabeth II, plus long règne britannique ; l'abdication d'Édouard VIII fait de son père le
+roi ; Epstein condamné pour crimes sexuels (2008).
+Portraits (Wikimedia Commons) : Walter Bagehot, gravure de Popular Science Monthly, vol. 12, 1877-1878, auteur inconnu, domaine
+public ; Charles III, juillet 2023, photo de la Maison-Blanche, domaine public ; Élisabeth II, 20 mars 2015, Joel Rouse / Ministry
+of Defence, Open Government Licence 3.0 ; Diana, Washington, 17 juin 1997, John Mathew Smith (celebrity-photos.com), CC BY-SA 2.0.
 """
 
 FICHE = {
