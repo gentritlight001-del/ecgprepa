@@ -1,10 +1,14 @@
-/* Thème du jour (flashcards/theme.html) : un texte de presse en français à traduire, écrit chaque nuit avec les
-   mots des paquets de langue, puis corrigé et noté sur 20 dans le navigateur (theme-correcteur.js).
+/* Thème du jour (flashcards/theme.html) : 5 phrases de presse en français à traduire, choisies par le propriétaire,
+   puis corrigées et notées sur 20 dans le navigateur (theme-correcteur.js). Nouvelle formule (décembre 2026, maquette
+   « Thème du jour · version retenue » validée par le propriétaire, CSS themes-2.css) : photo de l'article dans
+   l'en-tête (champ image du thème), feuille du texte, une carte par phrase ; corrigé en copie annotée, chaque faute
+   soulignée à la couleur de son type et expliquée dans la marge ; « Et maintenant ? » : les mots utiles du texte à
+   gauche, les seules fautes de vocabulaire à droite.
 
    Adresse : theme.html#anglais (le plus récent) ou #anglais/AAAA-MM-JJ.
    Données : themes/liste.js (ECG_THEMES, chargé par la page) et themes/<langue>/<date>.js (chargé ici).
    S'adapte à l'élève à partir de ses flashcards (synchro.js) : un mot dont il a déjà vu la carte est souligné en
-   vert, sans aide ; les mots nouveaux pour lui ont une traduction cachée, à révéler. Une seule correction par
+   vert, sans aide ; les mots et expressions difficiles ont une traduction cachée, à révéler. Une seule correction par
    thème : réponses et note sont gardées dans D.prefs.themes["<langue>/<date>"], donc
    synchronisés avec le compte ; l'historique et la progression sont dans themes.html (themes-espace.js). Les cartes choisies après la correction vont dans un paquet perso
    « Mes thèmes d'<langue> » (id theme-<langue>) ; celles des fautes reviennent dès le lendemain. */
@@ -20,7 +24,6 @@
     grammaire: 'Grammaire', 'faux-sens': 'Faux-sens', contresens: 'Contresens', gallicisme: 'Gallicisme',
     barbarisme: 'Barbarisme', oubli: 'Oubli', orthographe: 'Orthographe'
   };
-  var GRAVES = { grammaire: 1, 'faux-sens': 1, contresens: 1 };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
@@ -35,6 +38,7 @@
   function h(s) { return String(s || '').split(/(<[^>]+>)/).map(function (x) { return x.charAt(0) === '<' ? x : typo(x); }).join(''); }
   function note(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
   function pl(n, un, plusieurs) { return n + ' ' + (n > 1 ? (plusieurs || un + 's') : un); }
+  function dateCourte(d) { return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); }
   function dateLongue(d) {
     var x = new Date(d + 'T12:00:00');
     return x.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, function (c) { return c.toUpperCase(); });
@@ -85,7 +89,7 @@
     var liste = LISTE[langue] || [];
     var date = p[1] || (liste[0] && liste[0].date);
     D = donnees();
-    if (!date) { app.innerHTML = '<p class="fc-vide">' + t('Pas encore de thème pour cette langue.') + '</p>'; return; }
+    if (!date) { app.innerHTML = '<p class="t2-vide">' + t('Pas encore de thème pour cette langue.') + '</p>'; return; }
     app.innerHTML = '<p class="fc-vide">Chargement du thème…</p>';
     charger(langue, date).then(function (T) {
       courant = { T: T, langue: langue, cle: langue + '/' + date };
@@ -108,16 +112,32 @@
     if (garderDefilement) window.scrollTo(0, y);
   }
 
+  /* ─── En-tête (photo de l'article à droite, si le thème en a une) ─── */
+  function enTete(T, sur, sous) {
+    var I = T.image;
+    return '<div class="t2-th-tete' + (I ? '' : ' sans-photo') + '"><header><div class="t2-lab bleu">' + t(sur) + '</div><h1>' + t(T.titre) + '</h1>' +
+      (sous ? '<p>' + t(sous) + '</p>' : '') + ligneSource(T) + '</header>' +
+      (I ? '<figure><img src="../' + esc(I.src) + '" alt="' + t(I.alt || '') + '" loading="eager">' +
+        (I.legende || I.credit ? '<figcaption>' + t((I.legende || '') + (I.credit ? ' Photo : ' + I.credit : '')) + '</figcaption>' : '') + '</figure>' : '') + '</div>';
+  }
+  function separateur(s) { return '<div class="t2-sep"><span>' + t(s) + '</span><i></i></div>'; }
+  /* Source des phrases (thème fait à partir d'un article de presse) : titre de l'article en lien */
+  function ligneSource(T) {
+    var S = T.source;
+    if (!S || !S.url) return '';
+    return '<p class="t2-source">' + t('Source : ' + S.media + ', ') + '<a href="' + esc(S.url) + '" target="_blank" rel="noopener">' +
+      t('« ' + S.titre + ' »') + '</a>' + (S.date ? t(', ' + S.date) : '') + '</p>';
+  }
+
   /* ─── Le thème à traduire ─── */
   function texteFr(p, langue) {
-    var k = 0, a = 0;
+    var k = 0;
     return typo(esc(p.fr)).replace(/\(\((.+?)\)\)|\[\[(.+?)\]\]/g, function (x, carte, aide) {
       if (carte != null) {
         var c = (p.cartes || [])[k++];
-        return '<span class="' + (c && connue(langue, c.id) ? 'th-connu' : 'th-nouveau') + '">' + carte + '</span>';
+        return '<span class="' + (c && connue(langue, c.id) ? 't2-connu' : 't2-nouveau') + '">' + carte + '</span>';
       }
-      a++;
-      return '<span class="th-nouveau">' + aide + '</span>';
+      return '<span class="t2-nouveau">' + aide + '</span>';
     });
   }
   function aidesDe(p, langue) {
@@ -132,47 +152,58 @@
   }
   function nbDe(R) { return Math.max(1, Math.min(courant.T.phrases.length, +R.nb || R.r.length || courant.T.phrases.length)); }
   function minutes(nb) { return nb * 3; }
+  function aide(a, id, rev, L) {
+    return rev[id] ? '<span class="t2-aide vue">' + t(a.fr) + ' <b lang="' + L.lang + '">' + esc(a.en) + '</b></span>'
+      : '<button type="button" class="t2-aide" data-a="reveler" data-id="' + id + '">' + t(a.fr) + ' · <span>voir en ' + L.nom + '</span></button>';
+  }
+  function compteEcrites() {
+    var z = app.querySelectorAll('.t2-ph textarea'), n = 0;
+    z.forEach(function (x) { var e = !!x.value.trim(); if (e) n++; x.closest('.t2-ph').classList.toggle('ecrite', e); });
+    var s = document.getElementById('t2-ecrites');
+    if (s) s.textContent = typo((n > 1 ? n + ' phrases écrites' : n + ' phrase écrite') + ' sur ' + z.length + ' · tu peux corriger quand tu veux');
+  }
   function pageTheme() {
     var T = courant.T, L = LANGUES[courant.langue], brouillon = lire('ecg-theme-brouillon:' + courant.cle) || [];
     var nb = nbChoisi(), choix = '';
     for (var c = 1; c <= T.phrases.length; c++) choix += '<button type="button" data-a="nb" data-v="' + c + '" class="' + (c === nb ? 'actif' : '') + '" aria-pressed="' + (c === nb) + '">' + c + '</button>';
     var rev = reveles[courant.cle] = reveles[courant.cle] || {};
-    var aConnus = false;
-    T.phrases.forEach(function (p) { (p.cartes || []).forEach(function (c) { if (connue(courant.langue, c.id)) aConnus = true; }); });
-    fil('Thème du jour');
+    var aConnus = false, aNouveaux = false;
+    T.phrases.forEach(function (p) {
+      (p.cartes || []).forEach(function (c) { if (connue(courant.langue, c.id)) aConnus = true; else aNouveaux = true; });
+      if ((p.aides || []).length) aNouveaux = true;
+    });
+    fil('Thème du ' + dateCourte(T.date));
     document.title = 'ECG Prépa — Thème : ' + sansReperes(T.titre);
-    var html = '<header class="th-tete"><div class="sur">' + t('Thème du jour · ' + L.Nom + ' · ' + dateLongue(T.date)) + '</div>' +
-      '<h1>' + t(T.titre) + '</h1>' +
-      '<p class="hero-txt">' + t((nb > 1 ? nb + ' phrases' : 'Une phrase') + ' à traduire en ' + L.nom + ', ' + (T.source ? (nb > 1 ? 'tirées' : 'tirée') + ' de la presse' : (nb > 1 ? 'écrites' : 'écrite') + ' avec les mots de tes flashcards et la grammaire de tes derniers jours') + '. Compte environ ' + minutes(nb) + ' minutes.') + '</p>' + ligneSource(T) +
-      '<div class="th-nb"><span>' + t('Combien de phrases aujourd\'hui ?') + '</span><div class="choix" role="group" aria-label="Nombre de phrases à traduire">' + choix + '</div>' +
-      '<span class="th-nb-note">' + t('La note reste sur 20, quel que soit le nombre de phrases.') + '</span></div></header>' +
-      '<section class="th-papier" aria-label="Le texte">' +
-        '<div class="th-legende">' + (aConnus ? '<span><i class="l-connu"></i>Dans tes flashcards</span>' : '') +
-        '<span><i class="l-nouveau"></i>' + t('Mot nouveau : traduction cachée, à révéler si besoin') + '</span></div>' +
-        '<p class="th-texte">' + T.phrases.map(function (p, i) { return '<span class="' + (i < nb ? 'th-a-faire' : 'th-hors') + '"><b class="th-n">' + (i + 1) + '</b>' + texteFr(p, courant.langue) + '</span>'; }).join(' ') + '</p>' +
-        (nb < T.phrases.length ? '<p class="th-hors-note">' + t('Les phrases en gris complètent l\'article : tu ne les traduis pas aujourd\'hui.') + '</p>' : '') +
-      '</section>' +
-      '<section class="th-trad" aria-label="Ta traduction"><h2>Ta traduction</h2>' +
+    var sur = 'Thème du jour · ' + L.Nom + ' · ' + dateLongue(T.date) + ' · ' + (nb > 1 ? nb + ' phrases' : '1 phrase') + ' · ' + minutes(nb) + ' min';
+    var sous = (nb > 1 ? nb + ' phrases' : 'Une phrase') + (T.source ? ' de presse' : '') + ' à traduire, ' + (nb > 1 ? 'corrigées et notées' : 'corrigée et notée') + ' sur 20.';
+    var S = T.source;
+    var html = enTete(T, sur, sous) + separateur('1 · Pendant le thème') +
+      '<div class="t2-nb-ligne"><div class="t2-nb"><span>' + t('Combien de phrases aujourd\'hui ?') + '</span><div class="choix" role="group" aria-label="Nombre de phrases à traduire">' + choix + '</div></div>' +
+      '<small>' + t('La note reste sur 20, quel que soit le nombre de phrases.') + '</small></div>' +
+      '<section class="t2-feuille" aria-label="Le texte"><div class="t2-lab">' + t('Le texte' + (S ? ' · ' + S.media + (S.date ? ', ' + S.date : '') : '')) + '</div>' +
+      '<p>' + T.phrases.map(function (p, i) { return '<span' + (i < nb ? '' : ' class="hors"') + '><b class="n">' + (i + 1) + '</b>' + texteFr(p, courant.langue) + '</span>'; }).join(' ') + '</p>' +
+      (nb < T.phrases.length ? '<small>' + t('Les phrases en gris complètent l\'article : tu ne les traduis pas aujourd\'hui.') + '</small>' : '') + '</section>' +
+      '<div class="t2-legende">' + (aConnus ? '<span><span class="t2-connu">' + t('souligné en vert') + '</span>' + t(' : un mot de tes flashcards') + '</span>' : '') +
+      (aNouveaux ? '<span><span class="t2-nouveau">' + t('en pointillés') + '</span>' + t(' : un mot ou une expression difficile, sa traduction se découvre') + '</span>' : '') + '</div>' +
+      '<h2 class="t2-h2">Ta traduction</h2>' +
       T.phrases.slice(0, nb).map(function (p, i) {
-        var aides = aidesDe(p, courant.langue);
-        return '<div class="th-ligne"><div class="th-fr"><b>' + (i + 1) + '</b>' + t(sansReperes(p.fr)) + '</div>' +
-          (aides.length ? '<div class="th-aides">' + aides.map(function (a, k) {
-            var id = i + '-' + k;
-            return rev[id] ? '<span class="th-aide vue"><span>' + t(a.fr) + '\u00a0: <span lang="' + L.lang + '">' + esc(a.en) + '</span></span></span>'
-              : '<button type="button" class="th-aide" data-a="reveler" data-id="' + id + '">' + t(a.fr) + ' · Voir en ' + L.nom + '</button>';
-          }).join('') + '</div>' : '') +
-          '<label class="sr" for="th-r' + i + '">' + t('Traduction de la phrase ' + (i + 1)) + '</label>' +
-          '<textarea id="th-r' + i + '" data-i="' + i + '" rows="3" lang="' + L.lang + '" spellcheck="false" autocomplete="off" autocapitalize="sentences" placeholder="Écris ta traduction…">' + esc(brouillon[i] || '') + '</textarea></div>';
+        var aides = aidesDe(p, courant.langue), pts = p.morceaux.reduce(function (s, m) { return s + m.pts; }, 0);
+        return '<div class="t2-ph' + ((brouillon[i] || '').trim() ? ' ecrite' : '') + '"><div class="t2-ph-g"><div class="t2-ph-n"><b aria-hidden="true">' + (i + 1) + '</b>' + t('Phrase ' + (i + 1) + ' · ' + note(pts) + ' points') + '</div>' +
+          '<p class="t2-ph-fr">' + texteFr(p, courant.langue) + '</p>' +
+          (aides.length ? '<div class="t2-aides">' + aides.map(function (a, k) { return aide(a, i + '-' + k, rev, L); }).join('') + '</div>' : '') + '</div>' +
+          '<label for="th-r' + i + '">' + t('Ta traduction') + '<textarea id="th-r' + i + '" data-i="' + i + '" rows="4" lang="' + L.lang + '" spellcheck="false" autocomplete="off" autocapitalize="sentences" placeholder="Écris ta traduction…">' + esc(brouillon[i] || '') + '</textarea></label></div>';
       }).join('') +
-      '<div class="th-envoi"><button type="button" class="btn plein gros" data-a="corriger">Corriger mon thème</button>' +
-      '<span>' + t('Une seule correction : relis-toi avant. Ta note est gardée ' + (connecte() ? 'dans ton compte.' : 'dans ce navigateur.')) + '</span></div></section>' +
+      '<div class="t2-envoi"><span id="t2-ecrites"></span><button type="button" class="t2-btn" data-a="corriger">Corriger mon thème</button></div>' +
+      '<p class="t2-vide" style="font-size:13px;margin-top:-10px">' + t('Une seule correction : relis-toi avant. Ta note est gardée ' + (connecte() ? 'dans ton compte.' : 'dans ce navigateur.')) + '</p>' +
       precedents();
     app.innerHTML = html;
+    compteEcrites();
     app.querySelectorAll('textarea').forEach(function (z) {
       z.addEventListener('input', function () {
         var b = lire('ecg-theme-brouillon:' + courant.cle) || [];
         b[+z.getAttribute('data-i')] = z.value;
         ecrire('ecg-theme-brouillon:' + courant.cle, b);
+        compteEcrites();
       });
     });
   }
@@ -204,30 +235,39 @@
     return C.arrondi(pts / sur * 20);
   }
 
+  /* La traduction de l'élève, chaque faute soulignée à la couleur de son type et numérotée comme dans la marge.
+     zones : { passage, c (type, ou « bien » pour une carte remployée), n (numéro, facultatif) } */
   function surligner(brut, zones) {
-    var mots = String(brut || '').split(/(\s+)/), idx = [], k = 0;
-    mots.forEach(function (m, i) { if (m && !/^\s+$/.test(m)) idx.push(i); });
-    var classe = {};
-    zones.forEach(function (z) {
+    var mots = String(brut || '').split(/(\s+)/), zoneDe = {};
+    zones.forEach(function (z, k) {
       var r = C.situer(brut, z.passage);
       if (!r) return;
-      for (var a = r[0]; a <= r[1]; a++) if (!classe[a] || z.c === 'faux') classe[a] = z.c;
+      for (var a = r[0]; a <= r[1]; a++) if (zoneDe[a] == null || zones[zoneDe[a]].c === 'bien') zoneDe[a] = k;
     });
-    var out = '', ouvert = null;
-    k = 0;
+    var out = '', ouvert = null, k = 0;
+    function fermer() {
+      if (ouvert == null) return;
+      var z = zones[ouvert], espace = /\u0001$/.test(out);
+      if (espace) out = out.slice(0, -1);
+      out += '</mark>' + (z.n ? '<sup>' + z.n + '</sup>' : '') + '</span>' + (espace ? ' ' : '');
+      ouvert = null;
+    }
     mots.forEach(function (m) {
       if (!m) return;
-      if (/^\s+$/.test(m)) { out += ' '; return; }
-      var c = classe[k++] || null;
-      if (c !== ouvert) { if (ouvert) out += '</mark>'; if (c) out += '<mark class="s-' + c + '">'; ouvert = c; }
+      if (/^\s+$/.test(m)) { if (ouvert == null) out += ' '; else out += '\u0001'; return; }
+      var z = zoneDe[k++];
+      if (z !== ouvert) {
+        fermer();
+        if (z != null) { var c = zones[z].c; out += '<span class="c-' + esc(c) + '"><mark' + (c === 'bien' ? ' class="bien"' : '') + '>'; ouvert = z; }
+      }
       out += esc(m);
     });
-    if (ouvert) out += '</mark>';
-    return out.replace(/ <\/mark>/g, '</mark> ');
+    fermer();
+    return out.replace(/\u0001/g, ' ');
   }
   function lienLecon(L, l) {
     if (!l) return '';
-    return '<a class="th-lecon" href="' + esc(L.lecons + 'lecon' + l.n + '.html' + (l.ancre ? '#' + l.ancre : '')) + '">' + t('Revoir : Leçon ' + l.n + ' · ' + l.titre) + ' →</a>';
+    return '<a href="' + esc(L.lecons + 'lecon' + l.n + '.html' + (l.ancre ? '#' + l.ancre : '')) + '">' + t('Leçon ' + l.n + ' · ' + l.titre) + ' →</a>';
   }
   /* Les mots mêmes de l'élève qui ont déclenché la faute (sinon la forme fautive prévue) */
   function motsEleve(brut, passage, f) {
@@ -236,76 +276,54 @@
     var mots = String(brut || '').split(/\s+/).filter(Boolean).slice(r[0], r[1] + 1).join(' ');
     return mots.replace(/^[«"“(]+|[,;:.!?»"”)]+$/g, '') || f.faux;
   }
-  function carteFaute(L, f, brut, passage) {
-    var lourd = GRAVES[f.type], faux = brut == null ? f.faux : motsEleve(brut, passage, f);
-    return '<li class="th-faute"><div class="th-f-tete"><span class="th-badge' + (lourd ? ' grave' : '') + '">' + t((TYPES[f.type] || f.type) + ' · −' + note(f.pts)) + '</span>' +
-      '<span class="th-f-corr"><s lang="' + L.lang + '">' + esc(faux) + '</s> → <b lang="' + L.lang + '">' + esc(f.juste) + '</b></span></div>' +
-      '<p><b>Pourquoi c’est faux.</b> ' + h(f.pourquoi) + '</p>' +
-      '<p><b>La règle.</b> ' + h(f.regle) + '</p>' +
-      '<p class="th-ex"><b>Exemple.</b> <span lang="' + L.lang + '">' + esc(f.ex) + '</span> <span class="th-exfr">(' + t(f.exfr) + ')</span></p>' +
-      lienLecon(L, f.lecon) + '</li>';
+  function noteMarge(L, n, type, nom, pts, corr, regle, pourquoi, lien) {
+    return '<div class="t2-note c-' + esc(type) + '"><div class="t2-note-t"><b>' + n + '</b><strong>' + t(nom) + '</strong><span>' + t('−' + note(pts)) + '</span></div>' +
+      '<div class="t2-note-c">' + corr + '</div>' + (regle ? '<p>' + regle + '</p>' : '') +
+      (pourquoi ? '<details><summary>Pourquoi ?</summary>' + pourquoi + '</details>' : '') + (lien || '') + '</div>';
   }
+  /* Où sont passés les points : nombre de fautes et points perdus par type */
+  function parTypes(res) {
+    var T = courant.T, ty = {};
+    function aj(c, pts) { var x = ty[c] = ty[c] || { n: 0, pts: 0 }; x.n++; x.pts += pts; }
+    res.forEach(function (r, i) {
+      var p = T.phrases[i];
+      r.morceaux.forEach(function (m, k) {
+        if (m.etat === 'inconnu') aj('faux', p.morceaux[k].pts);
+        if (m.etat === 'faute') {
+          var perdu = p.morceaux[k].pts - m.pts, tot = m.fautes.reduce(function (a, f) { return a + f.pts; }, 0) || 1;
+          m.fautes.forEach(function (f) { aj(f.type, perdu * f.pts / tot); });
+        }
+      });
+      r.ortho.forEach(function () { aj('orthographe', C.FRAPPE); });
+    });
+    return ty;
+  }
+  var NOMS = { faux: 'Passage faux', orthographe: 'Orthographe' };
+  function nomType(c) { return NOMS[c] || TYPES[c] || c; }
   function pageCorrige(R) {
     var T = courant.T, L = LANGUES[courant.langue], res = resultats(R), n = total(res);
     if (R.n !== n) { R.n = n; sauver(); }
-    fil('Thème du jour · Corrigé');
+    fil('Thème du ' + dateCourte(T.date) + ' · Corrigé');
     document.title = 'ECG Prépa — Corrigé : ' + sansReperes(T.titre);
-    /* Bilan */
-    var parType = {}, nFautes = 0, perteType = {}, connus = 0, remployes = 0, faux = 0;
-    res.forEach(function (r, i) {
-      var p = T.phrases[i];
-      r.morceaux.forEach(function (m, k) {
-        if (m.etat === 'inconnu') { faux++; parType.faux = (parType.faux || 0) + 1; perteType.faux = (perteType.faux || 0) + p.morceaux[k].pts; }
-        m.fautes.forEach(function (f) { nFautes++; parType[f.type] = (parType[f.type] || 0) + 1; perteType[f.type] = (perteType[f.type] || 0) + f.pts; });
-      });
-      if (r.ortho.length) { parType.orthographe = (parType.orthographe || 0) + r.ortho.length; perteType.orthographe = (perteType.orthographe || 0) + C.FRAPPE * r.ortho.length; }
-      (p.cartes || []).forEach(function (c) { if (connue(courant.langue, c.id)) { connus++; if (r.cartes.indexOf(c.id) !== -1) remployes++; } });
-    });
-    var pire = Object.keys(perteType).sort(function (a, b) { return perteType[b] - perteType[a]; })[0];
+    var ty = parTypes(res), ramene = 20 / (res.reduce(function (s, r) { return s + r.total; }, 0) || 20);
+    var ordre = Object.keys(ty).sort(function (a, b) { return ty[b].pts - ty[a].pts; });
+    var nFautes = ordre.reduce(function (a, c) { return a + ty[c].n; }, 0), vides = res.filter(function (r) { return r.vide; }).length;
     var phrase = n >= 17 ? 'Excellent thème.' : n >= 14 ? 'Très bon thème.' : n >= 11 ? 'Bon thème.' : n >= 8 ? 'Thème correct, avec des points à reprendre.' : 'Thème difficile : reprends les explications une à une, elles sont faites pour ça.';
-    if (pire) phrase += ' Ce qui te coûte le plus de points : ' + (pire === 'orthographe' ? 'l’orthographe' : pire === 'grammaire' ? 'la grammaire' : pire === 'faux' ? 'les passages mal traduits' : 'les ' + (TYPES[pire] || pire).toLowerCase() + 's') + '.';
-    if (connus && remployes === connus) phrase += ' Les mots de tes flashcards sont tous en place.';
-    /* Où sont passés les 20 points : perte réelle de chaque morceau, répartie entre ses fautes */
-    var GROUPE = { grammaire: 'grammaire', 'faux-sens': 'sens', contresens: 'sens', oubli: 'sens', gallicisme: 'forme', barbarisme: 'forme' };
-    var CAT = [
-      ['grammaire', 'Grammaire', 'faute', 'fautes'], ['sens', 'Faux-sens et contresens', 'faute', 'fautes'],
-      ['forme', 'Gallicismes et barbarismes', 'faute', 'fautes'], ['faux', 'Passages mal traduits', 'passage', 'passages'],
-      ['frappe', 'Fautes de frappe', 'faute', 'fautes'], ['vide', 'Phrases pas traduites', 'phrase', 'phrases']
-    ];
-    var perte = {}, nb = {};
-    var ramene = 20 / (res.reduce(function (s, r) { return s + r.total; }, 0) || 20);   // points ramenés sur 20
-    function compter(c, x, k) { perte[c] = (perte[c] || 0) + x * ramene; nb[c] = (nb[c] || 0) + (k == null ? 1 : k); }
-    res.forEach(function (r, i) {
-      var p = T.phrases[i];
-      if (r.vide) { compter('vide', r.total); return; }
-      r.morceaux.forEach(function (m, k) {
-        var mc = p.morceaux[k], perdu = mc.pts - m.pts;
-        if (m.etat === 'inconnu') compter('faux', mc.pts);
-        else if (m.etat === 'faute') {
-          var tot = m.fautes.reduce(function (a, f) { return a + f.pts; }, 0) || 1;
-          m.fautes.forEach(function (f) { compter(GROUPE[f.type] || 'sens', perdu * f.pts / tot); });
-        }
-      });
-      if (r.ortho.length) compter('frappe', C.FRAPPE * r.ortho.length, r.ortho.length);
-    });
-    var perdu = 20 - n, somme = Object.keys(perte).reduce(function (a, k) { return a + perte[k]; }, 0), ech = somme > perdu && somme ? perdu / somme : 1;
-    var segs = '<i class="nb-ok" style="flex:' + n + '"></i>', leg = '';
-    CAT.forEach(function (c) {
-      var x = (perte[c[0]] || 0) * ech;
-      if (x <= 0) return;
-      segs += '<i class="nb-' + c[0] + '" style="flex:' + x + '"></i>';
-      leg += '<li><span class="pt nb-' + c[0] + '"></span><span class="lg">' + t(c[1]) + '</span><span class="nbf">' + t(pl(nb[c[0]], c[2], c[3])) + '</span><b>−' + note(C.arrondi(x)) + '</b></li>';
-    });
-
-    var html = '<header class="th-tete"><div class="sur">' + t('Thème du jour · Corrigé · ' + dateLongue(T.date) + ' · ' + (res.length > 1 ? res.length + ' phrases' : '1 phrase')) + '</div><h1>' + t(T.titre) + '</h1>' + ligneSource(T) + '</header>' +
-      '<section class="th-note" aria-label="Ta note">' +
-        '<div class="th-note-haut"><div class="th-sur20"><b>' + note(n) + '</b><span>/ 20</span></div><p>' + t(phrase) + '</p></div>' +
-        '<div class="th-points"><div class="th-barre" role="img" aria-label="' + t(note(n) + ' points gagnés sur 20') + '">' + segs + '</div>' +
-          '<ul class="th-legende-pts"><li class="ok"><span class="pt nb-ok"></span><span class="lg">Points gagnés</span><span class="nbf"></span><b>' + note(n) + '</b></li>' + leg + '</ul>' +
-          (connus ? '<p class="th-remploi">' + t('Mots de tes flashcards remployés : ') + '<b class="' + (remployes === connus ? 'vert' : 'or') + '">' + remployes + ' sur ' + connus + '</b></p>' : '') +
-        '</div></section>' +
-      '<section class="th-phrases" aria-label="Phrase par phrase"><h2>Phrase par phrase</h2>' +
-      res.map(function (r, i) { return articlePhrase(T.phrases[i], r, i, R, L); }).join('') + '</section>' +
+    if (nFautes) phrase += ' Tu perds ' + note(C.arrondi((20 - n))) + ' point' + (20 - n > 1 ? 's' : '') + ' sur ' + pl(nFautes, 'faute') + (vides ? ' et ' + pl(vides, 'phrase non traduite', 'phrases non traduites') : '') +
+      ', surtout ' + ({ grammaire: 'en grammaire', faux: 'sur des passages mal traduits', orthographe: 'en orthographe', 'faux-sens': 'en faux-sens', contresens: 'en contresens', gallicisme: 'en gallicismes', barbarisme: 'en barbarismes', oubli: 'en oublis' }[ordre[0]] || '') + '.';
+    else if (vides) phrase += ' Tu perds ' + note(C.arrondi(20 - n)) + ' points sur ' + pl(vides, 'phrase non traduite', 'phrases non traduites') + '.';
+    else phrase += ' Aucune faute : rien à reprendre.';
+    var legende = ordre.map(function (c) {
+      return '<span class="c-' + esc(c) + '"><i style="background:var(--c)"></i><b style="color:var(--c)">' + t(nomType(c)) + '</b>' + t(ty[c].n + ' · −' + note(C.arrondi(ty[c].pts * ramene))) + '</span>';
+    }).join('');
+    var num = 0;
+    var rangs = res.map(function (r, i) { var o = rang(T.phrases[i], r, i, R, L, num); num = o.num; return o.html; }).join('');
+    var html = enTete(T, 'Thème du jour · Corrigé · ' + dateLongue(T.date) + ' · ' + (res.length > 1 ? res.length + ' phrases' : '1 phrase'), '') +
+      separateur('Le corrigé : ta copie annotée') +
+      '<section class="t2-copie" aria-label="Ta copie corrigée"><div class="t2-copie-haut"><div><div class="t2-lab">' + t('Ta copie, corrigée') + '</div><p>' + t(phrase) + '</p>' +
+      (legende ? '<div class="t2-types">' + legende + '</div>' : '') + '</div>' +
+      '<div class="t2-tampon" role="img" aria-label="' + t('Note : ' + note(n) + ' sur 20') + '"><b>' + note(n) + '</b><span>/ 20</span></div></div>' +
+      '<div class="t2-cols"><span></span><div class="t2-lab">Ta traduction</div><div class="t2-lab">' + t('Dans la marge, le correcteur') + '</div></div>' + rangs + '</section>' +
       apres(res, L) + precedents();
     app.innerHTML = html;
   }
@@ -325,110 +343,130 @@
     return t(abs.length > 1 ? 'Absents de ta traduction : ' : 'Absent de ta traduction : ') +
       abs.map(function (w) { return '<b lang="' + L.lang + '">' + esc(w) + '</b>'; }).join(', ') + '.';
   }
-  /* Source des phrases (thème fait à partir d'un article de presse) : titre de l'article en lien */
-  function ligneSource(T) {
-    var S = T.source;
-    if (!S || !S.url) return '';
-    return '<p class="th-source">' + t('Source : ' + S.media + ', ') + '<a href="' + esc(S.url) + '" target="_blank" rel="noopener">' +
-      t('« ' + S.titre + ' »') + '</a>' + (S.date ? t(', ' + S.date) : '') + '</p>';
-  }
-  function articlePhrase(p, r, i, R, L) {
-    var brut = R.r[i] || '', zones = [], items = [];
-    r.morceaux.forEach(function (m, k) {
-      if (m.etat === 'faute') m.passages.forEach(function (x) { zones.push({ passage: x, c: 'faux' }); });
-    });
-    r.ortho.forEach(function (o) { zones.push({ passage: o.juste, c: 'faux' }); });
-    (r.passagesCartes || []).forEach(function (x, k) { if (connue(courant.langue, r.cartes[k])) zones.push({ passage: x, c: 'bien' }); });
+  function rang(p, r, i, R, L, num) {
+    var brut = R.r[i] || '', zones = [], notes = [];
     r.morceaux.forEach(function (m, k) {
       var mc = p.morceaux[k];
-      if (m.etat === 'faute') m.fautes.forEach(function (f, j) { items.push(carteFaute(L, f, brut, m.passages[j])); });
-      else if (m.etat === 'inconnu') {
-        items.push('<li class="th-faute"><div class="th-f-tete"><span class="th-badge grave">' + t('Faux · −' + note(mc.pts)) + '</span>' +
-          '<span class="th-f-corr">' + t('« ' + mc.fr + ' »') + ' → <b lang="' + L.lang + '">' + esc(mc.en) + '</b></span></div>' +
-          '<p>' + manquants(mc.en, brut, L) + '</p>' +
-          (mc.pourquoi ? '<p><b>' + t('Pourquoi cette traduction.') + '</b> ' + h(mc.pourquoi) + '</p>' : '') + '</li>');
+      if (m.etat === 'faute') {
+        m.fautes.forEach(function (f, j) {
+        num++;
+        zones.push({ passage: m.passages[j], c: f.type, n: num });
+        notes.push(noteMarge(L, num, f.type, nomType(f.type), f.pts,
+          '<s lang="' + L.lang + '">' + esc(motsEleve(brut, m.passages[j], f)) + '</s> → <em lang="' + L.lang + '">' + esc(f.juste) + '</em>',
+          h(f.regle),
+          '<p>' + h(f.pourquoi) + '</p>' + (f.ex ? '<p><span class="ex" lang="' + L.lang + '">' + esc(f.ex) + '</span> (' + t(f.exfr) + ')</p>' : ''),
+          lienLecon(L, f.lecon)));
+        });
+      } else if (m.etat === 'inconnu' && !r.vide) {
+        num++;
+        notes.push(noteMarge(L, num, 'faux', nomType('faux'), mc.pts,
+          t('« ' + mc.fr + ' »') + ' → <em lang="' + L.lang + '">' + esc(mc.en) + '</em>', manquants(mc.en, brut, L),
+          mc.pourquoi ? '<p>' + h(mc.pourquoi) + '</p>' : '', ''));
       }
     });
     r.ortho.forEach(function (o) {
-      items.push('<li class="th-faute"><div class="th-f-tete"><span class="th-badge">' + t('Orthographe · −' + note(C.FRAPPE)) + '</span>' +
-        '<span class="th-f-corr"><s lang="' + L.lang + '">' + esc(o.faux) + '</s> → <b lang="' + L.lang + '">' + esc(o.juste) + '</b></span></div>' +
-        '<p>' + t('Une lettre de trop, de moins ou inversée : « ' + o.faux + ' » s’écrit « ' + o.juste + ' ». Le correcteur d’un concours la compte comme une faute d’orthographe.') + '</p></li>');
+      num++;
+      zones.push({ passage: o.juste, c: 'orthographe', n: num });
+      notes.push(noteMarge(L, num, 'orthographe', nomType('orthographe'), C.FRAPPE,
+        '<s lang="' + L.lang + '">' + esc(o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.juste) + '</em>',
+        t('Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.'), '', ''));
     });
-    (p.cartes || []).forEach(function (c) {
-      if (connue(courant.langue, c.id) && r.cartes.indexOf(c.id) !== -1) items.push('<li class="th-bien"><span class="th-badge vert">Bien vu</span><span><b lang="' + L.lang + '">' + esc(c.en) + '</b> ' + t(': la carte de tes flashcards est bien remployée.') + '</span></li>');
+    (r.passagesCartes || []).forEach(function (x, k) {
+      if (!connue(courant.langue, r.cartes[k])) return;
+      zones.push({ passage: x, c: 'bien' });
+      var c = (p.cartes || []).filter(function (y) { return y.id === r.cartes[k]; })[0];
+      if (c) notes.push('<div class="t2-note bienvu"><span><strong>Bien vu</strong> · <b lang="' + L.lang + '">' + esc(c.en) + '</b>' + t(' : la carte de tes flashcards est bien remployée.') + '</span></div>');
     });
-    var parfait = r.pts === r.total;
-    var score = r.vide ? 'rouge' : parfait ? 'vert' : r.pts >= r.total / 2 ? 'or' : 'rouge';
-    return '<article class="th-art"><div class="th-art-tete"><div class="th-fr"><b>' + (i + 1) + '</b>' + t(sansReperes(p.fr)) + '</div>' +
-      '<div class="th-score ' + score + '">' + note(r.pts) + ' / ' + note(r.total) + '</div></div>' +
-      (r.vide ? '<p class="th-vide">' + t('Pas traduite.') + '</p>' : '<p class="th-eleve" lang="' + L.lang + '">' + surligner(brut, zones) + '</p>') +
-      (parfait && !r.ortho.length ? '<p class="th-parfait"><span class="th-badge vert">Parfait</span>' + t(' Rien à reprendre dans cette phrase.') + '</p>' : '') +
-      (items.length ? '<ol class="th-items">' + items.join('') + '</ol>' : '') +
-      '<div class="th-prop"><span>Proposition</span><p lang="' + L.lang + '">' + esc(p.proposition) + '</p>' +
-      ((p.autres || []).length ? '<span>Aussi juste</span>' + p.autres.map(function (a) { return '<p lang="' + L.lang + '">' + esc(a) + '</p>'; }).join('') : '') + '</div></article>';
+    var parfait = !r.vide && r.pts === r.total && !r.ortho.length;
+    if (r.vide) notes.unshift('<div class="t2-note c-faux"><div class="t2-note-t"><strong>' + t('Pas traduite') + '</strong><span>' + t('−' + note(r.total)) + '</span></div></div>');
+    else if (parfait) notes.unshift('<div class="t2-note ok">' + t('Parfait, rien à reprendre.') + '</div>');
+    return {
+      num: num,
+      html: '<div class="t2-rang"><div class="t2-score"><b' + (parfait ? ' class="plein"' : '') + '>' + note(r.pts) + '</b><span>' + t('/ ' + note(r.total)) + '</span></div>' +
+        '<div class="t2-rang-txt"><small>' + (i + 1) + ' · ' + t(sansReperes(p.fr)) + '</small>' +
+        (r.vide ? '<p class="t2-eleve vide">' + t('Pas traduite.') + '</p>' : '<p class="t2-eleve" lang="' + L.lang + '">' + surligner(brut, zones) + '</p>') +
+        '<details class="t2-prop"' + (i === 0 ? ' open' : '') + '><summary>La proposition</summary><p lang="' + L.lang + '">' + esc(p.proposition) + '</p>' +
+        ((p.autres || []).length ? p.autres.map(function (a) { return '<p class="aussi">' + t('Aussi juste : ') + '<span lang="' + L.lang + '">' + esc(a) + '</span></p>'; }).join('') : '') + '</details></div>' +
+        '<div class="t2-marge">' + notes.join('') + '</div></div>'
+    };
   }
 
-  /* ─── Et maintenant : cartes à garder ─── */
+  /* ─── Et maintenant : à gauche les mots utiles du texte, à droite seulement les fautes de vocabulaire
+     (choix du propriétaire, décembre 2026 : pas de grammaire ni de conjugaison, elles restent expliquées dans la copie) ─── */
+  var VOCAB = { 'faux-sens': 1, contresens: 1, gallicisme: 1, barbarisme: 1 };
   function candidats(res) {
-    var T = courant.T, q = persoDe(courant.langue), deja = {}, vus = {}, nouveaux = [], fautes = [];
+    var T = courant.T, q = persoDe(courant.langue), deja = {}, vus = {}, mots = [], fautes = [];
     (q ? q.cartes : []).forEach(function (c) { deja[norme(c.v)] = 1; });
-    T.phrases.slice(0, res.length).forEach(function (p) {
-      (p.aides || []).forEach(function (a) {
-        var k = norme(a.en);
-        if (!vus[k]) { vus[k] = 1; nouveaux.push({ r: a.fr, v: a.en, x: '', faute: false, deja: !!deja[k] }); }
-      });
-    });
-    res.forEach(function (r, i) {
-      r.morceaux.forEach(function (m, k) {
-        if (m.etat === 'inconnu') {
-          var mc = T.phrases[i].morceaux[k], kk = norme(mc.en);
-          if (!vus[kk]) { vus[kk] = 1; fautes.push({ r: mc.fr, v: mc.en, x: '', faute: true, deja: !!deja[kk] }); }
-        }
+    res.forEach(function (r) {
+      r.morceaux.forEach(function (m) {
         m.fautes.forEach(function (f) {
-          if (!f.carte) return;
+          if (!f.carte || !VOCAB[f.type]) return;
           var k = norme(f.carte.en);
-          if (!vus[k]) { vus[k] = 1; fautes.push({ r: f.carte.fr, v: f.carte.en, x: f.ex || '', faute: true, deja: !!deja[k] }); }
+          if (!vus[k]) { vus[k] = 1; fautes.push({ r: f.carte.fr, v: f.carte.en, x: f.ex || '', faute: true, type: f.type, f: f, deja: !!deja[k] }); }
         });
       });
     });
-    return { nouveaux: nouveaux, fautes: fautes };
+    T.phrases.slice(0, res.length).forEach(function (p) {
+      (p.cartes || []).forEach(function (c) {
+        var k = norme(c.en);
+        if (!vus[k]) { vus[k] = 1; mots.push({ r: c.fr, v: c.en, x: '', faute: false, carte: connue(courant.langue, c.id), deja: !!deja[k] }); }
+      });
+      (p.aides || []).forEach(function (a) {
+        var k = norme(a.en);
+        if (!vus[k]) { vus[k] = 1; mots.push({ r: a.fr, v: a.en, x: '', faute: false, deja: !!deja[k] }); }
+      });
+    });
+    return { mots: mots, fautes: fautes };
   }
   var choix = {};
   function apres(res, L) {
     var R = D.prefs.themes[courant.cle], c = candidats(res), lien = 'index.html#paquet/theme-' + courant.langue;
     if (R.aj) {
-      return '<section class="th-apres" aria-label="Et maintenant"><h2>Et maintenant</h2><p>' +
+      return '<section class="t2-carte t2-apres" aria-label="Et maintenant"><h2>Et maintenant&nbsp;?</h2><p>' +
         t(R.aj > 0 ? pl(R.aj, 'carte ajoutée', 'cartes ajoutées') + ' au paquet « ' + L.titrePerso + ' » de tes flashcards. Les cartes de tes fautes reviennent dès demain.' : 'Aucune carte ajoutée cette fois.') +
-        '</p><div class="th-boutons"><a class="btn plein" href="' + lien + '">' + t('Réviser mes flashcards →') + '</a></div></section>';
+        '</p><div class="t2-boutons"><a class="t2-btn" href="' + lien + '">' + t('Réviser mes flashcards →') + '</a></div></section>';
     }
-    var tous = c.nouveaux.concat(c.fautes);
+    var tous = c.mots.concat(c.fautes);
     if (!tous.length) return '';
     var sel = choix[courant.cle] = choix[courant.cle] || {};
-    function puce(x, k) {
-      var coche = x.deja ? false : sel[k] !== false;
-      return '<label class="th-puce' + (x.faute ? ' faute' : '') + (coche ? ' coche' : '') + (x.deja ? ' deja' : '') + '">' +
-        '<input type="checkbox" data-a="choisir" data-k="' + k + '"' + (coche ? ' checked' : '') + (x.deja ? ' disabled' : '') + '>' +
-        '<span>' + t(x.r) + '\u00a0: <span lang="' + L.lang + '">' + esc(x.v) + '</span>' + (x.deja ? t(' (déjà dans tes flashcards)') : '') + '</span></label>';
+    function coche(x, k) {
+      return '<input type="checkbox" class="t2-coche" data-a="choisir" data-k="' + k + '"' + (sel[k] !== false ? ' checked' : '') + ' aria-label="' + t('Garder « ' + x.r + ' »') + '">';
     }
-    var nb = tous.filter(function (x, k) { return !x.deja && sel[k] !== false; }).length;
-    return '<section class="th-apres" aria-label="Et maintenant"><h2>Et maintenant</h2>' +
-      '<p>' + t('Coche les cartes que tu veux garder : rien n’entre dans tes flashcards sans ton accord.') + '</p>' +
-      '<div class="th-groupes">' +
-      (c.nouveaux.length ? '<fieldset><legend>Les mots nouveaux du thème</legend><div class="th-puces">' + c.nouveaux.map(function (x, k) { return puce(x, k); }).join('') + '</div></fieldset>' : '') +
-      (c.fautes.length ? '<fieldset><legend>' + t('Tes fautes, à revoir dès demain') + '</legend><div class="th-puces">' + c.fautes.map(function (x, k) { return puce(x, c.nouveaux.length + k); }).join('') + '</div></fieldset>' : '') +
-      '</div><div class="th-boutons"><button type="button" class="btn plein" data-a="ajouter"' + (nb ? '' : ' disabled') + '>' +
-      (nb ? 'Ajouter ' + (nb > 1 ? 'les ' + nb + ' cartes cochées' : 'la carte cochée') : 'Aucune carte cochée') + '</button>' +
-      '<button type="button" class="lien" data-a="rien">Ne rien ajouter</button></div></section>';
+    var gauche = c.mots.map(function (x, k) {
+      var fin = x.carte ? '<span class="t2-deja">' + t('✓ dans tes cartes') + '</span>' : x.deja ? '<span class="t2-deja">' + t('✓ déjà gardé') + '</span>' : coche(x, k);
+      return '<label class="t2-mot"><span><b lang="' + L.lang + '">' + esc(x.v) + '</b><small>' + t(x.r) + '</small></span>' + fin + '</label>';
+    }).join('');
+    var droite = c.fautes.map(function (x, j) {
+      var k = c.mots.length + j;
+      return '<label class="t2-fv c-' + esc(x.type) + '"><span class="t2-fv-t"><span class="t2-pill">' + t(TYPES[x.type] || x.type) + '</span>' +
+        (x.deja ? '<span class="t2-deja">' + t('✓ déjà gardé') + '</span>' : coche(x, k)) + '</span>' +
+        '<small>' + t(x.r) + '</small><span class="t2-fv-c" lang="' + L.lang + '"><s>' + esc(x.f.faux) + '</s> <span style="color:#6b6f7c">→</span> <em>' + esc(x.v) + '</em></span></label>';
+    }).join('');
+    var nb = nbCoches(c);
+    return '<section class="t2-carte t2-apres" aria-label="Et maintenant"><h2>Et maintenant&nbsp;?</h2>' +
+      '<p>' + t('Garde les mots du texte dans tes flashcards : décoche ceux que tu connais déjà. Rien n’entre sans ton accord.') + '</p>' +
+      '<div class="t2-apres-g"><div><div class="t2-lab">' + t('Les mots utiles du texte · ' + c.mots.length) + '</div><div class="t2-mots">' + gauche + '</div></div>' +
+      '<div><div class="t2-lab rouge">' + t('Les mots où tu t’es trompé · ' + c.fautes.length) + '</div>' +
+      (droite || '<p class="t2-vide" style="font-size:14px">' + t('Aucune faute de vocabulaire : bravo.') + '</p>') +
+      '<p class="note">' + t('Seulement le vocabulaire : les fautes de grammaire et de conjugaison restent expliquées dans ta copie, plus haut.') + '</p></div></div>' +
+      '<div class="t2-boutons"><button type="button" class="t2-btn" data-a="ajouter"' + (nb ? '' : ' disabled') + '>' + libelle(nb) + '</button>' +
+      '<button type="button" class="t2-lien" data-a="rien">Ne rien ajouter</button></div></section>';
   }
+  function gardables(c) { return c.mots.concat(c.fautes).map(function (x) { return !x.deja && !x.carte; }); }
+  function nbCoches(c) {
+    var sel = choix[courant.cle] || {};
+    return gardables(c).filter(function (g, k) { return g && sel[k] !== false; }).length;
+  }
+  function libelle(nb) { return nb ? 'Garder ' + (nb > 1 ? 'les ' + nb + ' cartes cochées' : 'la carte cochée') : 'Aucune carte cochée'; }
   function ajouter(rien) {
-    var R = D.prefs.themes[courant.cle], res = resultats(R), c = candidats(res), tous = c.nouveaux.concat(c.fautes);
+    var R = D.prefs.themes[courant.cle], res = resultats(R), c = candidats(res), tous = c.mots.concat(c.fautes);
     var sel = choix[courant.cle] || {}, L = LANGUES[courant.langue], n = 0;
     if (!rien) {
       var q = persoDe(courant.langue), demain = new Date(); demain.setHours(0, 0, 0, 0); demain.setDate(demain.getDate() + 1);
       if (!q) { q = { id: 'theme-' + courant.langue, titre: L.titrePerso, cree: Date.now(), cartes: [] }; D.perso.push(q); }
       if (D.mes.indexOf(q.id) === -1) D.mes.push(q.id);
       tous.forEach(function (x, k) {
-        if (x.deja || sel[k] === false) return;
+        if (x.deja || x.carte || sel[k] === false) return;
         var i = 'th-' + courant.cle.replace(/[^a-z0-9]/gi, '') + '-' + k;
         q.cartes.push({ i: i, r: x.r, v: x.v, x: x.x });
         if (x.faute) D.srs[q.id + '/' + i] = { s: 2, p: 0, i: 1, e: 230, n: 1, l: 0, d: demain.getTime() };
@@ -440,14 +478,13 @@
     rendre(true);
   }
 
-  /* ─── Thèmes précédents ─── */
+  /* ─── Vers l'espace des thèmes ─── */
   function precedents() {
     var l = LISTE[courant.langue] || [];
     var faits = l.filter(function (x) { var R = D.prefs.themes[courant.langue + '/' + x.date]; return R && R.r; }).length;
-    return '<a class="th-vers-espace" href="themes.html"><span><b>' + t('Tous mes thèmes') + '</b>' +
-      t(pl(l.length, 'thème', 'thèmes') + ' · ' + pl(faits, 'fait', 'faits') + ' · ta progression et tes fautes les plus fréquentes') + '</span><span aria-hidden="true">→</span></a>';
+    return '<a class="t2-vers" href="themes.html"><span><b>' + t('Mes thèmes d\'anglais') + '</b><small>' +
+      t(pl(l.length, 'thème', 'thèmes') + ' · ' + pl(faits, 'fait', 'faits') + ' · ta moyenne et ce que tu rates le plus') + '</small></span><span aria-hidden="true">→</span></a>';
   }
-
 
   /* ─── Actions ─── */
   app.addEventListener('click', function (e) {
@@ -456,12 +493,11 @@
     var a = b.getAttribute('data-a');
     if (a === 'reveler') {
       reveles[courant.cle][b.getAttribute('data-id')] = 1;
-      var lang = LANGUES[courant.langue].lang, id = b.getAttribute('data-id').split('-');
+      var L = LANGUES[courant.langue], id = b.getAttribute('data-id').split('-');
       var x = aidesDe(courant.T.phrases[+id[0]], courant.langue)[+id[1]];
       var s = document.createElement('span');
-      s.className = 'th-aide vue';
-      s.innerHTML = '<span>' + t(x.fr) + '\u00a0: <span lang="' + lang + '">' + esc(x.en) + '</span></span>';
-      b.replaceWith(s);
+      s.innerHTML = aide(x, 'v', { v: 1 }, L);
+      b.replaceWith(s.firstChild);
     } else if (a === 'corriger') corriger();
     else if (a === 'nb') {
       D.prefs.themeNb = +b.getAttribute('data-v');
@@ -476,9 +512,8 @@
     if (i.getAttribute('data-a') !== 'choisir') return;
     var sel = choix[courant.cle] = choix[courant.cle] || {};
     sel[i.getAttribute('data-k')] = i.checked;
-    i.closest('.th-puce').classList.toggle('coche', i.checked);
-    var nb = app.querySelectorAll('.th-puce input:checked').length, bt = app.querySelector('[data-a="ajouter"]');
-    if (bt) { bt.disabled = !nb; bt.textContent = nb ? 'Ajouter ' + (nb > 1 ? 'les ' + nb + ' cartes cochées' : 'la carte cochée') : 'Aucune carte cochée'; }
+    var c = candidats(resultats(D.prefs.themes[courant.cle])), nb = nbCoches(c), bt = app.querySelector('[data-a="ajouter"]');
+    if (bt) { bt.disabled = !nb; bt.textContent = libelle(nb); }
   });
 
   route();

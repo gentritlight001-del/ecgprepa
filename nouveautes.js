@@ -1,6 +1,87 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Serbie",
+"titre": "Serbie : explosions à l'usine d'explosifs Prva Iskra de Barič, près de Belgrade, au moins 11 morts",
+"url": "actualites/monde/articles/serbie-baric-prva-iskra-explosions-usine-explosifs-2026.html",
+"image": "actualites/monde/images/serbie-baric-prva-iskra-explosions-usine-explosifs-2026.webp",
+"date": "2026-12-13T09:56:15+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Israël",
+"titre": "Israël : Eisenkot obtient la confiance de la Knesset (58 voix contre 50), fin de l'ère Netanyahou",
+"url": "actualites/monde/articles/israel-eisenkot-confiance-knesset-fin-ere-netanyahou-2026.html",
+"image": "actualites/monde/images/israel-eisenkot-confiance-knesset-fin-ere-netanyahou-2026.webp",
+"date": "2026-12-13T09:56:15+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "Belgique",
+"titre": "Belgique : le gouvernement De Wever tombe, le roi accepte la démission après l'échec du budget",
+"url": "actualites/fr/articles/belgique-de-wever-demission-gouvernement-budget-2026.html",
+"image": "actualites/fr/images/belgique-de-wever-demission-gouvernement-budget-2026.webp",
+"date": "2026-12-13T09:56:15+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Défense : Macron appelle l'armée à un « effort existentiel » face au « cinquième âge de la guerre »",
+"url": "actualites/fr/articles/france-macron-ecole-de-guerre-cinquieme-age-guerre-ia-2026.html",
+"image": "actualites/fr/images/france-macron-ecole-de-guerre-cinquieme-age-guerre-ia-2026.webp",
+"date": "2026-12-13T09:46:54+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Manifestations anti-AfD : plus de 130 000 personnes selon les organisateurs dans 40 villes",
+"url": "actualites/de/articles/allemagne-manifestations-afd-saxe-anhalt-130000-2026.html",
+"image": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp",
+"date": "2026-12-13T09:35:05+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : Carney annonce la création du premier service de renseignement extérieur du pays",
+"url": "actualites/en/articles/canada-carney-service-renseignement-exterieur-2026.html",
+"image": "actualites/en/images/canada-carney-service-renseignement-exterieur-2026.webp",
+"date": "2026-12-13T09:32:28+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Australie",
+"titre": "Australie : cyberattaques en série contre Woolworths, Australia Post et Bunnings, l'IA en cause",
+"url": "actualites/en/articles/australia-cyberattaques-vague-ia-woolworths-bunnings-2026.html",
+"image": "actualites/en/images/australia-cyberattaques-vague-ia-woolworths-bunnings-2026.webp",
+"date": "2026-12-13T09:31:45+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : Puigdemont rentre en Catalogne après neuf ans d'exil, acclamé à la Ciutadella",
+"url": "actualites/es/articles/espagne-retour-puigdemont-catalogne-ciutadella-2026.html",
+"image": "actualites/es/images/espagne-retour-puigdemont-catalogne-ciutadella-2026.webp",
+"date": "2026-12-13T09:30:21+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : Carney et Modi concluent un accord de libre-échange, trois ans après la crise diplomatique",
+"url": "actualites/en/articles/canada-inde-modi-ottawa-accord-libre-echange-2026.html",
+"image": "actualites/en/images/canada-inde-modi-ottawa-accord-libre-echange-2026.webp",
+"date": "2026-12-13T09:18:20+00:00"
+},
+{
 "t": "cours",
 "rubrique": "Cours",
 "meta": "HGG 2e année · chapitre 5",
@@ -1336,24 +1417,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-08T16:39:44+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Bourse : le krach des valeurs tech et IA, né des midterms, secoue les marchés du monde entier",
-"url": "actualites/monde/articles/bourse-krach-tech-ia-midterms-2026.html",
-"image": "actualites/monde/images/bourse-krach-tech-ia-midterms-2026.webp",
-"date": "2026-11-08T08:24:13+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Nouvelle-Zélande",
-"titre": "Nouvelle-Zélande : élections au coude-à-coude, tout dépend des votes spéciaux et d'Opportunity",
-"url": "actualites/monde/articles/nouvelle-zelande-elections-generales-2026.html",
-"image": "actualites/monde/images/nouvelle-zelande-elections-generales-2026.webp",
-"date": "2026-11-08T08:16:21+00:00"
-},
-{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "Belgique",
@@ -1435,15 +1498,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-06T14:32:29+00:00"
 },
 {
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Royaume-Uni : la cocaïne dépasse l'héroïne dans les décès",
-"url": "actualites/en/articles/uk-cocaine-heroine-deces-ons-2026.html",
-"image": "actualites/en/images/uk-cocaine-heroine-deces-ons-2026.webp",
-"date": "2026-11-05T20:45:17+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1453,24 +1507,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-05T20:29:37+00:00"
 },
 {
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Pérou",
-"titre": "Pérou : stérilisations forcées, l'affaire classée",
-"url": "actualites/es/articles/perou-sterilisations-forcees-classement-2026.html",
-"image": "actualites/es/images/perou-sterilisations-forcees-classement-2026.webp",
-"date": "2026-11-05T20:21:06+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "Midterms : les démocrates reprennent le Congrès et infligent un revers majeur à Trump",
-"url": "actualites/en/articles/us-midterms-democrats-congress-2026.html",
-"image": "actualites/en/images/us-midterms-democrats-congress-2026.webp",
-"date": "2026-11-04T19:27:50+00:00"
-},
-{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
@@ -1478,15 +1514,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-digital-gipfel-berlin-ia-2026.html",
 "image": "actualites/de/images/allemagne-digital-gipfel-berlin-ia-2026.webp",
 "date": "2026-11-04T18:55:11+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Antigua-et-Barbuda",
-"titre": "Commonwealth : au sommet d'Antigua, le roi exprime sa « tristesse » sur la traite, sans excuses",
-"url": "actualites/en/articles/commonwealth-chogm-antigua-barbuda-2026.html",
-"image": "actualites/en/images/commonwealth-chogm-antigua-barbuda-2026.webp",
-"date": "2026-11-04T18:45:45+00:00"
 },
 {
 "t": "de",
@@ -2001,15 +2028,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/demografische-lage-nation-2045.html",
 "image": "actualites/de/images/demografische-lage-nation-2045.webp",
 "date": "2026-10-07T06:48:15+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Saxe-Anhalt : Tobias Rausch (AfD) élu président du Landtag, une première en Allemagne",
-"url": "actualites/de/articles/saxe-anhalt-rausch-president-landtag.html",
-"image": "actualites/de/images/saxe-anhalt-rausch-president-landtag.webp",
-"date": "2026-10-07T06:43:41+00:00"
 },
 {
 "t": "fr",
