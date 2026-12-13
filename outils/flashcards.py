@@ -77,6 +77,7 @@ def lire_jour(chemin):
         'date': champ(d, 'date'),
         'titre': champ(d, 'titre'),
         'page': os.path.basename(chemin),
+        'img': image_site(chemin, champ(d, 'image')),
         'essentiels': mots(voc[e:t]),
         'theme': {'titre': champ(voc[t:], 'titre'), 'mots': mots(voc[t:fin if fin > 0 else None])},
     }
@@ -188,7 +189,7 @@ def paquets_langues():
             'recto': 'Français', 'verso': nom,
             'lien': 'premiere_annee/langues/%s/quotidien/index.html' % langue,
             'revoir': 'ecg-%s-quotidien-a-revoir' % langue,
-            'maj': jours[0]['date'], 'parties': parties, 'cartes': cartes,
+            'maj': jours[0]['date'], 'img': jours[0]['img'], 'photo': jours[0]['img'], 'parties': parties, 'cartes': cartes,
         })
     return paquets
 
@@ -293,6 +294,41 @@ def titre_page(texte):
     return re.sub(r'^ECG Prépa\s*[—-]\s*', '', t).strip()
 
 
+def image_site(chemin_page, src):
+    """Chemin d'une image depuis la racine du site (src relatif à la page), ou '' si le fichier n'existe pas."""
+    if not src or src.startswith(('http:', 'https:', 'data:', '/')):
+        return ''
+    vrai = os.path.normpath(os.path.join(os.path.dirname(chemin_page), src.split('?')[0]))
+    return os.path.relpath(vrai, RACINE) if os.path.isfile(vrai) else ''
+
+
+def image_cours(chemin, texte):
+    """Image d'un paquet de chapitre (pour l'espace flashcards) : la vignette de l'index de la matière (.ci-vig),
+    sinon la photo du héros du chapitre."""
+    dossier = os.path.dirname(chemin)
+    for idx in (os.path.join(dossier, 'index.html'), os.path.join(os.path.dirname(dossier), 'index.html')):
+        if not os.path.isfile(idx):
+            continue
+        t = open(idx, encoding='utf-8').read()
+        for m in re.finditer(r'<a[^>]+href="([^"#?]+)"[^>]*>\s*<span class="ci-vig"><img src="([^"]+)"', t):
+            if os.path.normpath(os.path.join(os.path.dirname(idx), m.group(1))) == os.path.normpath(chemin):
+                img = image_site(idx, m.group(2))
+                if img:
+                    return img
+    return ''
+
+
+def photo_cours(chemin, texte):
+    """Grande photo du chapitre (héros), pour l'en-tête du paquet dans l'espace flashcards."""
+    for motif in (r'class="ch-hero-media[^"]*"[^>]*>.*?<img[^>]+src="([^"]+)"', r'class="t-photo[^"]*"[^>]*><img[^>]+src="([^"]+)"'):
+        m = re.search(motif, texte, re.S)
+        if m:
+            img = image_site(chemin, m.group(1))
+            if img:
+                return img
+    return ''
+
+
 def paquet_chapitre(chemin):
     texte = open(chemin, encoding='utf-8').read()
     deck = litteral(texte, 'DECK')
@@ -314,6 +350,7 @@ def paquet_chapitre(chemin):
         matiere = MATIERES.get(morceaux[1], morceaux[1])
         court = 'Chapitre %d' % num
         titre = re.sub(r'^[A-Za-zÀ-ÿ]+ Chapitre \d+\s*:\s*', '', titre)
+        titre = re.sub(r'^(Philosophie|ESH|Maths|Mathématiques)\s*·\s*', '', titre)
         pid = '%s%d-ch%d' % (matiere, annee, num)
     cartes, vus = [], set()
     for c in deck:
@@ -334,7 +371,8 @@ def paquet_chapitre(chemin):
     return {
         'id': pid, 'matiere': matiere, 'annee': annee, 'num': num, 'type': 'cours',
         'titre': titre, 'court': court, 'sous': '',
-        'recto': 'Question', 'verso': 'Réponse', 'lien': rel,
+        'recto': 'Question', 'verso': 'Réponse', 'lien': rel, 'img': image_cours(chemin, texte),
+        'photo': photo_cours(chemin, texte) or image_cours(chemin, texte),
         'parties': parties, 'cartes': cartes,
     }
 

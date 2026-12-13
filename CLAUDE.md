@@ -530,7 +530,12 @@ page pays ou région :
   Ajouter un chapitre = copier une ligne `chapter-item` de `.ci-liste` et mettre à jour le compteur
   `.ci-compte`. Sous-titre (`.ci-intro`) : une phrase de présentation de 2 lignes au plus, sans énumérer les cours ni « Les N chapitres… » (modèle : celui de l'HGG). Titre
   sur 2 lignes au plus (`ci-titre long` réduit la taille si besoin). Les cartes « fiche du jour » /
-  « texte du jour » (`colles-card`) sont une pastille d'une ligne dans l'en-tête et gardent leur balisage.
+  « texte du jour » (`colles-card`) sont une pastille d'une ligne dans l'en-tête et gardent leur balisage. **Index de langues de 1re année**
+  (anglais, espagnol, allemand ; maquette I validée par le propriétaire le 13 décembre 2026, toile https://claude.ai/artifact/5oHL8PwBqWZQE35ZjTQhyT) :
+  même habillage, mais dans le héros seulement deux boutons, « Voir les N leçons » (`ci-btn plein`, vers `#lecons`) et « Mes flashcards » ;
+  sous le héros, une section `section.ci-zone.ci-quot` « Au quotidien » (lien « Tout l'espace au quotidien → ») avec deux cartes discrètes
+  `a.ci-jour` (vignette, étiquette, titre, ligne grise) : le texte du jour (écrite à la main, voir « Procédure d'un nouveau jour ») et le thème
+  du jour (`#ci-theme`, rempli par le script de la page depuis `flashcards/themes/`, caché s'il n'y en a pas). Liste des leçons inchangée (pas de familles : refusé).
   Index d'HGG (1re et 2e année), d'ESH (1re année) et de philo (1re et 2e année) : liste à vignettes (`body.ci-vignettes`,
   `.ci-vig`) : chaque ligne montre une vignette (`vignettes/chapitre-N.webp`, 360 px, WebP), à créer pour tout nouveau
   chapitre : l'image du héros en HGG, une photo ou un tableau libre de droits (Commons) qui évoque le chapitre en ESH et en philo.
@@ -1361,11 +1366,29 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   dans l'adresse ; titres des leçons et sens des cartes dans `LANGUES`). Nouvelle langue : l'ajouter à
   `LANGUES` de `quotidien.js` et à `LANGUES` de `outils/flashcards.py`, copier l'index d'une
   langue existante, ajouter le bouton et la carte « Le texte du jour » à l'index de la langue.
+- **Page commune et trois langues (13 décembre 2026, maquette « Hub A » validée par le propriétaire, toile
+  https://claude.ai/artifact/KoXFVbo3TmnDQMoUSmxhSj)**. `premiere_annee/langues/quotidien/index.html` (« Les langues au quotidien »,
+  `commun/quotidien-commun.js` et `.css`) : une colonne par langue (texte du jour, thème du jour, flashcards, lien vers l'espace),
+  « Ma régularité » (7 jours, une ligne par langue), « Mes thèmes », « Les derniers jours » ; tout est lu dans les `QUOTIDIEN_JOURS`
+  des trois index et dans `flashcards/themes/liste.js` : **rien à écrire à la main**. Liée depuis `premiere_annee/langues/index.html`
+  (ligne « Au quotidien ») et par « ← Les langues au quotidien » en haut de chaque espace (`a.q2-retour`). **Mes langues** :
+  l'élève choisit ses langues (en général deux) au premier passage (« Quelles langues étudies-tu ? », bouton « Modifier » ensuite) ;
+  le choix est gardé avec le compte (`D.prefs.langues`, synchronisé par `flashcards/synchro.js`, sinon `localStorage`
+  `ecg-mes-langues`) et les autres langues disparaissent de la page commune et de l'espace commun des thèmes
+  (`commun/mes-langues.js`, `ECGMesLangues`). **Une couleur par langue** (choix du propriétaire) : anglais bleu `#6c8cff`,
+  espagnol rouge `#ef5a5f` (`#c2333a` pour les fonds), allemand jaune `#e8b931` (texte foncé `#14120a` dessus) ; dans les espaces
+  et les pages du jour, `quotidien-2.js` pose `l-<langue>` sur le `<body>` et les variables `--acc`, `--acc2`, `--accl` de
+  `quotidien-2.css` font le reste (les 6 couleurs des points de grammaire ne changent pas). **Espagnol et allemand repartis de
+  zéro le 13 décembre 2026** (choix du propriétaire) : anciens jours supprimés (avec leurs images de partage et leurs cartes) ; le
+  dernier, `jour-2026-10-27.html` (Marche fédérale universitaire en Argentine ; ouverture de l'Oktoberfest), refait au format
+  complet (`modele: 2`) et renuméroté **jour 1**, sert de modèle à sa langue. Mêmes règles qu'en anglais pour un nouveau jour
+  (`court`, `memo`, schéma, `declic.morceaux`, `passages`, thème différent de la version : `quotidien-controle.py` le vérifie pour
+  les trois langues).
 - **Anglais : nouvelle formule (décembre 2026, maquettes « Jour A4 » et « Espace » validées par le propriétaire, toile
   https://claude.ai/artifact/ACKH8NwL1yypHdKa16dMFp)**. Code : `premiere_annee/langues/commun/quotidien-2.js` et
   `quotidien-2.css` (chargée après `quotidien.css`, qui garde la barre, les listes de vocabulaire, les cartes de traduction et
-  l'ajout aux flashcards) ; l'espagnol et l'allemand restent sur `quotidien.js` tant que le propriétaire ne demande pas le
-  changement. **Tous les anciens jours d'anglais ont été supprimés le 13 décembre 2026** à la demande du propriétaire (avec leurs
+  l'ajout aux flashcards). **Étendue à l'espagnol et à l'allemand le 13 décembre 2026** (voir « Page commune et trois langues »
+  juste après) : les trois langues sont sur `quotidien-2.js`. **Tous les anciens jours d'anglais ont été supprimés le 13 décembre 2026** à la demande du propriétaire (avec leurs
   images de partage et leurs cartes de flashcards) : seul reste Huawei, renuméroté **jour 1** (`jour-2026-11-29.html`), qui sert
   de **modèle** (`modele: 2` dans les données). Page du jour : héros photo ; 1 « Lire le texte » (repères `[n|…]` surlignés à la
   couleur du point, mots `{…|…}` traduits au survol, et dans la marge **une note de 2 lignes par point** : `court` (« Keep + V-ing »)
@@ -1423,8 +1446,9 @@ jusqu'à la mise en ligne :
 4. `index.html` de la langue : la carte `.une` pointe sur le nouveau jour (lien, image de
    l'article `../../../../actualites/<code>/images/<image>` et un `aria-label` qui décrit ce que la
    photo montre vraiment, « Jour N · <Jour> <date> », titre) ; nouvelle carte en tête de
-   `jours-grid`. Carte « Le texte du jour » de `premiere_annee/langues/<langue>/index.html` mise à jour.
-   **Anglais (nouvelle formule)** : la carte `.une q2-une` (lien, `data-date`, image, `aria-label`, « Le texte du jour · Jour N ·
+   `jours-grid`. Carte « Le texte du jour » de `premiere_annee/langues/<langue>/index.html` mise à jour (`a.ci-jour` de la section « Au quotidien » : lien,
+   image `../../../actualites/<code>/images/<image>`, « Le texte du jour · Jour N », titre, « <Jour> <date> · lire, comprendre, traduire »).
+   **Nouvelle formule (anglais, espagnol, allemand)** : la carte `.une q2-une` (lien, `data-date`, image, `aria-label`, « Le texte du jour · Jour N ·
    <Jour> <date> », titre, chapeau) et une entrée **en tête** de `QUOTIDIEN_JOURS` (`date`, `numero`, `titre`, `image`,
    `lecons` = numéros des leçons des points du jour, dans l'ordre, `mots` = nombre de mots des deux listes) ; pas de `jours-grid`.
 5. Scripts de la mise en ligne (étape 0, dont `outils/flashcards.py`), puis
@@ -2202,6 +2226,19 @@ du jour). L'ancienne adresse `premiere_annee/langues/flashcards/index.html` renv
   ici ou avec le bouton de sa page ; un paquet de langue ajouté depuis la bibliothèque n'a que le texte le plus récent coché ;
   conversion des anciens réglages dans `ECGFlashSync.migrer`), liste des cartes avec leur date de
   retour) et **la révision** (grande carte de 1 100 px sur ordinateur, question en très gros).
+- **Refonte de décembre 2026** (maquettes « B2 · Par matière », « Un paquet », « La séance » et « Un paquet de langue » validées par le
+  propriétaire, toile https://claude.ai/artifact/WESGEpYfjtARV7zGkrRUdw) : feuille `flashcards/flashcards-2.css`, chargée après
+  `flashcards.css`. **Accueil en trois colonnes** : menu des matières (nombre de cartes du jour, clic = filtre de la colonne du milieu) ;
+  « Aujourd'hui » (cartes à revoir et nouvelles, durée, « Enchaîner mes N paquets » : chaque paquet reste une séance à part, le bilan
+  propose le suivant), « À réviser aujourd'hui » du plus en retard au moins en retard, « À jour » ; à droite cartes acquises et semaine,
+  thème du jour de la première langue choisie, « Les 7 prochains jours », « Mon rythme ». **Page d'un paquet** : photo du chapitre en
+  bandeau (champs `img` = vignette `.ci-vig` de l'index de la matière et `photo` = photo du héros, écrits dans le catalogue par
+  `outils/flashcards.py`), « Ce que je révise » (un interrupteur par partie), « Mes points faibles » (cartes oubliées, `srs.l`), « Toutes
+  les cartes » en grille avec filtres. **Bilan de séance** : sues, hésitées, ratées, « À retravailler », demain, « Paquet suivant ».
+  **Langues : un seul paquet par langue.** Les cartes gardées après un thème (paquet perso `theme-<langue>`, rempli par `theme.js`, avec
+  `f` = ce que l'élève avait écrit, `ty` = type de faute, `th` = date du thème) sont montrées et révisées avec le paquet de la langue
+  (« D'où viennent mes cartes » : « Mes textes du jour » et « Mes thèmes », chaque thème à cocher), jamais comme un paquet à part
+  (`#paquet/theme-<langue>` renvoie vers `#paquet/<langue>`) ; au verso d'une faute, « Tu avais écrit ~~…~~ ».
 - **Les cartes qui reviennent** : trois réponses, chacune dit ce qui va se passer. « Je ne savais pas » : la carte revient
   dans la même séance, 4 cartes plus loin, jusqu'à ce qu'elle soit sue. « J'ai hésité » : elle revient demain. « Je
   savais » : son délai s'allonge (3 jours pour une carte sue du premier coup, puis 7, 16, 37…, 365 au plus). « Acquise » =
@@ -2247,7 +2284,15 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   par le propriétaire, toile https://claude.ai/artifact/74z6V4LjEws17wTxYZ7aP8)** : feuille `flashcards/themes-2.css` pour les deux
   pages (`theme.css` ne sert plus qu'à la carte de l'accueil des flashcards). **Tous les anciens thèmes ont été supprimés le
   13 décembre 2026** à la demande du propriétaire : seul reste celui d'Albanese (`2026-11-29.js`), raccourci, qui sert de modèle.
-- **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html`, `themes-espace.js`) : en-tête avec les onglets « Le texte du jour ·
+- **Espace commun et espaces par langue (13 décembre 2026, planche « ThemesHub » de la toile https://claude.ai/artifact/KoXFVbo3TmnDQMoUSmxhSj)** :
+  **chaque langue a ses propres thèmes** (choix du propriétaire : pas un texte commun traduit dans trois langues),
+  `flashcards/themes/<langue>/<date>.js` et `ECG_THEMES[<langue>]` dans `liste.js`. `flashcards/themes.html` **sans ancre** = espace
+  commun « Mes thèmes de langues » (une colonne par langue choisie : thème du jour, moyenne, fautes les plus fréquentes ; « Ma semaine
+  de thèmes », « En tout », « Tous les thèmes » avec filtre par langue, calendrier à un point par langue) ; `themes.html#<langue>` =
+  l'espace d'une langue décrit ci-dessous, à sa couleur, avec « ← Mes thèmes de langues ». Lien depuis un espace de langue :
+  toujours `themes.html#<langue>`. Les thèmes d'espagnol et d'allemand n'existent pas encore : il faut les phrases du propriétaire,
+  et `theme-correcteur.js` (équivalences, nombres en lettres) est fait pour l'anglais : l'adapter au premier thème d'une autre langue.
+- **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html#anglais`, `themes-espace.js`) : en-tête avec les onglets « Le texte du jour ·
   Mes thèmes · Mes flashcards » ; le thème du jour (sa première phrase, mots de cartes en vert, mots et expressions difficiles en pointillés (une aide, pas des « mots nouveaux » : choix du propriétaire), source,
   choix du nombre de phrases, « Faire le thème » ou « Voir ma correction ») et « Ma moyenne » (courbe des 8 derniers thèmes, pastilles
   vertes à partir de 15, bleues de 12 à 15, orange en dessous, thèmes faits, meilleure note) ; « Ce que je rate le plus » (une ligne
@@ -2255,7 +2300,7 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   flashcards » ; « Tous les thèmes » (recherche, les 5 derniers par mois, « Voir les N thèmes précédents ») et le calendrier à droite
   (mêmes couleurs, encadré jaune = à faire). Pas de « Mes dernières fautes » (refusé : « ça prend de l'espace pour rien »).
   Entrées : carte « Le thème du jour » sous « Le texte du jour » dans `premiere_annee/langues/anglais/quotidien/index.html`
-  (`#theme-jour`, `.theme-jour` de `quotidien.css`) et pastille « Le thème du jour » (`#cc-theme`) dans l'index d'anglais, toutes
+  (`#theme-jour`, `.theme-jour` de `quotidien.css`) et carte « Le thème du jour » (`#ci-theme`) dans l'index de chaque langue, toutes
   deux remplies par un petit script qui lit `liste.js` : **rien à mettre à jour à la main** chaque jour.
 - **Page du thème** (`theme.html`, `theme.js`) : en-tête avec la **photo de l'article** à droite (champ `image` du thème :
   `{ src (depuis la racine du site), alt, legende, credit }`, photo d'un article du site quand il y en a une, sinon demander au
@@ -2319,8 +2364,8 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   **les premières doivent se suffire à elles-mêmes** (la phrase 1 pose le sujet).
 - Côté élève : une seule correction ; réponses et note dans `D.prefs.themes["anglais/<date>"]`
   (synchronisé avec le compte) ; « Et maintenant » : **l'élève coche** les mots nouveaux et les cartes de ses fautes à garder
-  (rien n'est ajouté d'office), rangées dans le paquet perso « Mes thèmes d'anglais » (`theme-anglais`), celles des fautes à
-  revoir dès le lendemain.
+  (rien n'est ajouté d'office), rangées dans le paquet perso « Mes thèmes d'anglais » (`theme-anglais`, montré et révisé avec le paquet de la langue depuis décembre
+  2026), celles des fautes à revoir dès le lendemain.
 
 ### L'HGG au quotidien
 

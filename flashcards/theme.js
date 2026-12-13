@@ -18,7 +18,9 @@
   var LISTE = window.ECG_THEMES || {};
   var app = document.getElementById('app');
   var LANGUES = {
-    anglais: { nom: 'anglais', Nom: 'Anglais', titrePerso: 'Mes thèmes d’anglais', lecons: '../premiere_annee/langues/anglais/', lang: 'en' }
+    anglais: { nom: 'anglais', Nom: 'Anglais', titrePerso: 'Mes thèmes d’anglais', lecons: '../premiere_annee/langues/anglais/', lang: 'en' },
+    espagnol: { nom: 'espagnol', Nom: 'Espagnol', titrePerso: 'Mes thèmes d’espagnol', lecons: '../premiere_annee/langues/espagnol/', lang: 'es' },
+    allemand: { nom: 'allemand', Nom: 'Allemand', titrePerso: 'Mes thèmes d’allemand', lecons: '../premiere_annee/langues/allemand/', lang: 'de' }
   };
   var TYPES = {
     grammaire: 'Grammaire', 'faux-sens': 'Faux-sens', contresens: 'Contresens', gallicisme: 'Gallicisme',
@@ -86,13 +88,14 @@
   function route() {
     var h0 = decodeURIComponent(location.hash.replace(/^#/, '')), p = h0.split('/');
     var langue = LANGUES[p[0]] ? p[0] : 'anglais';
+    app.className = 't2 t2-th l-' + langue;
     var liste = LISTE[langue] || [];
     var date = p[1] || (liste[0] && liste[0].date);
     D = donnees();
     if (!date) { app.innerHTML = '<p class="t2-vide">' + t('Pas encore de thème pour cette langue.') + '</p>'; return; }
     app.innerHTML = '<p class="fc-vide">Chargement du thème…</p>';
     charger(langue, date).then(function (T) {
-      courant = { T: T, langue: langue, cle: langue + '/' + date };
+      courant = { T: T, langue: langue, date: date, cle: langue + '/' + date };
       rendre();
     }, function () {
       app.innerHTML = '<p class="fc-vide">' + t('Ce thème n’a pas pu être chargé. Vérifie ta connexion, puis recharge la page.') + '</p>';
@@ -420,10 +423,10 @@
   }
   var choix = {};
   function apres(res, L) {
-    var R = D.prefs.themes[courant.cle], c = candidats(res), lien = 'index.html#paquet/theme-' + courant.langue;
+    var R = D.prefs.themes[courant.cle], c = candidats(res), lien = 'index.html#paquet/' + courant.langue;
     if (R.aj) {
       return '<section class="t2-carte t2-apres" aria-label="Et maintenant"><h2>Et maintenant&nbsp;?</h2><p>' +
-        t(R.aj > 0 ? pl(R.aj, 'carte ajoutée', 'cartes ajoutées') + ' au paquet « ' + L.titrePerso + ' » de tes flashcards. Les cartes de tes fautes reviennent dès demain.' : 'Aucune carte ajoutée cette fois.') +
+        t(R.aj > 0 ? pl(R.aj, 'carte ajoutée', 'cartes ajoutées') + ' à ton paquet « ' + L.Nom + ' » de flashcards, avec le vocabulaire de tes textes du jour. Les cartes de tes fautes reviennent dès demain.' : 'Aucune carte ajoutée cette fois.') +
         '</p><div class="t2-boutons"><a class="t2-btn" href="' + lien + '">' + t('Réviser mes flashcards →') + '</a></div></section>';
     }
     var tous = c.mots.concat(c.fautes);
@@ -465,10 +468,11 @@
       var q = persoDe(courant.langue), demain = new Date(); demain.setHours(0, 0, 0, 0); demain.setDate(demain.getDate() + 1);
       if (!q) { q = { id: 'theme-' + courant.langue, titre: L.titrePerso, cree: Date.now(), cartes: [] }; D.perso.push(q); }
       if (D.mes.indexOf(q.id) === -1) D.mes.push(q.id);
+      if (D.mes.indexOf(courant.langue) === -1) D.mes.push(courant.langue);   // les cartes des thèmes vivent dans le paquet de la langue
       tous.forEach(function (x, k) {
         if (x.deja || x.carte || sel[k] === false) return;
         var i = 'th-' + courant.cle.replace(/[^a-z0-9]/gi, '') + '-' + k;
-        q.cartes.push({ i: i, r: x.r, v: x.v, x: x.x });
+        q.cartes.push(x.faute ? { i: i, r: x.r, v: x.v, x: x.x, f: x.f.faux, ty: x.type, th: courant.date } : { i: i, r: x.r, v: x.v, x: x.x, th: courant.date });
         if (x.faute) D.srs[q.id + '/' + i] = { s: 2, p: 0, i: 1, e: 230, n: 1, l: 0, d: demain.getTime() };
         n++;
       });
@@ -482,7 +486,7 @@
   function precedents() {
     var l = LISTE[courant.langue] || [];
     var faits = l.filter(function (x) { var R = D.prefs.themes[courant.langue + '/' + x.date]; return R && R.r; }).length;
-    return '<a class="t2-vers" href="themes.html"><span><b>' + t('Mes thèmes d\'anglais') + '</b><small>' +
+    return '<a class="t2-vers" href="themes.html#' + courant.langue + '"><span><b>' + t((LANGUES[courant.langue] || LANGUES.anglais).titrePerso) + '</b><small>' +
       t(pl(l.length, 'thème', 'thèmes') + ' · ' + pl(faits, 'fait', 'faits') + ' · ta moyenne et ce que tu rates le plus') + '</small></span><span aria-hidden="true">→</span></a>';
   }
 

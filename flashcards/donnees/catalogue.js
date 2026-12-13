@@ -13,6 +13,8 @@ window.ECG_FC_CATALOGUE = [
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
   "maj": "2026-11-29",
+  "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp",
+  "photo": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp",
   "parties": [
    {
     "id": "2026-11-29",
@@ -37,106 +39,18 @@ window.ECG_FC_CATALOGUE = [
   "lien": "premiere_annee/langues/espagnol/quotidien/index.html",
   "revoir": "ecg-espagnol-quotidien-a-revoir",
   "maj": "2026-10-27",
+  "img": "actualites/es/images/argentine-marche-universitaire-2026.webp",
+  "photo": "actualites/es/images/argentine-marche-universitaire-2026.webp",
   "parties": [
    {
     "id": "2026-10-27",
-    "nom": "Jour 16 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
+    "nom": "Jour 1 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
     "n": 32,
     "date": "2026-10-27"
-   },
-   {
-    "id": "2026-10-26",
-    "nom": "Jour 15 · Venezuela: la diáspora se moviliza y exige una fecha electoral",
-    "n": 28,
-    "date": "2026-10-26"
-   },
-   {
-    "id": "2026-10-25",
-    "nom": "Jour 14 · España: la DANA Adam inunda la Safor y la Marina Alta",
-    "n": 28,
-    "date": "2026-10-25"
-   },
-   {
-    "id": "2026-10-23",
-    "nom": "Jour 13 · Chile: siete años después del estallido, miles marchan contra Kast",
-    "n": 30,
-    "date": "2026-10-23"
-   },
-   {
-    "id": "2026-10-22",
-    "nom": "Jour 12 · España: Milei agita en Madrid la campaña del 29-N",
-    "n": 30,
-    "date": "2026-10-22"
-   },
-   {
-    "id": "2026-10-21",
-    "nom": "Jour 11 · EE. UU. y Cuba: Florida ordena el arresto de Raúl Castro",
-    "n": 30,
-    "date": "2026-10-21"
-   },
-   {
-    "id": "2026-10-20",
-    "nom": "Jour 10 · Colombia: De la Espriella retira treinta obras del Museo Nacional",
-    "n": 30,
-    "date": "2026-10-20"
-   },
-   {
-    "id": "2026-10-19",
-    "nom": "Jour 9 · Costa Rica y El Salvador: un acuerdo contra el crimen transnacional",
-    "n": 30,
-    "date": "2026-10-19"
-   },
-   {
-    "id": "2026-10-18",
-    "nom": "Jour 8 · Chile y Bolivia: Kast en La Paz, primera visita oficial en 71 años",
-    "n": 32,
-    "date": "2026-10-18"
-   },
-   {
-    "id": "2026-10-17",
-    "nom": "Jour 7 · Venezuela: Delcy Rodríguez lleva a la FAO el plan «Venezuela Alimenta»",
-    "n": 30,
-    "date": "2026-10-17"
-   },
-   {
-    "id": "2026-10-16",
-    "nom": "Jour 6 · España: Felipe VI y Letizia, una visita histórica a Ceuta",
-    "n": 30,
-    "date": "2026-10-16"
-   },
-   {
-    "id": "2026-10-15",
-    "nom": "Jour 5 · Costa Rica: el CACCO, una megacárcel al estilo Bukele",
-    "n": 30,
-    "date": "2026-10-15"
-   },
-   {
-    "id": "2026-10-13",
-    "nom": "Jour 4 · España: Puigdemont ya puede volver sin ser detenido",
-    "n": 30,
-    "date": "2026-10-13"
-   },
-   {
-    "id": "2026-10-12",
-    "nom": "Jour 3 · España: Maricarmen, símbolo de la crisis de la vivienda",
-    "n": 30,
-    "date": "2026-10-12"
-   },
-   {
-    "id": "2026-10-11",
-    "nom": "Jour 2 · Panamá: un terremoto de magnitud 7,7 sacude el país",
-    "n": 30,
-    "date": "2026-10-11"
-   },
-   {
-    "id": "2026-10-10",
-    "nom": "Jour 1 · México: las madres buscadoras, certificadas",
-    "n": 30,
-    "date": "2026-10-10"
    }
   ],
-  "n": 432,
-  "v": "8bdd78d3fa"
+  "n": 32,
+  "v": "244c5ef72b"
  },
  {
   "id": "allemand",
@@ -151,106 +65,18 @@ window.ECG_FC_CATALOGUE = [
   "lien": "premiere_annee/langues/allemand/quotidien/index.html",
   "revoir": "ecg-allemand-quotidien-a-revoir",
   "maj": "2026-10-27",
+  "img": "actualites/de/images/ouverture-oktoberfest-munich.webp",
+  "photo": "actualites/de/images/ouverture-oktoberfest-munich.webp",
   "parties": [
    {
     "id": "2026-10-27",
-    "nom": "Jour 16 · Zwei Schläge zum Auftakt der Wiesn",
+    "nom": "Jour 1 · Zwei Schläge zum Auftakt der Wiesn",
     "n": 30,
     "date": "2026-10-27"
-   },
-   {
-    "id": "2026-10-26",
-    "nom": "Jour 15 · AfD vorn in Schwerin, Linke vorn in Berlin",
-    "n": 30,
-    "date": "2026-10-26"
-   },
-   {
-    "id": "2026-10-25",
-    "nom": "Jour 14 · Die Unionsfraktion stellt sich hinter Merz",
-    "n": 30,
-    "date": "2026-10-25"
-   },
-   {
-    "id": "2026-10-23",
-    "nom": "Jour 13 · Berlin zieht seine Olympia-Bewerbung zurück",
-    "n": 30,
-    "date": "2026-10-23"
-   },
-   {
-    "id": "2026-10-22",
-    "nom": "Jour 12 · Die Schweiz sagt Nein zur Neutralitätsinitiative",
-    "n": 30,
-    "date": "2026-10-22"
-   },
-   {
-    "id": "2026-10-21",
-    "nom": "Jour 11 · Berlin wirbt um Investoren",
-    "n": 30,
-    "date": "2026-10-21"
-   },
-   {
-    "id": "2026-10-20",
-    "nom": "Jour 10 · Der Bundestag beschließt die Notfallreform",
-    "n": 30,
-    "date": "2026-10-20"
-   },
-   {
-    "id": "2026-10-19",
-    "nom": "Jour 9 · Merz und Macron lockern das Verbrenner-Aus",
-    "n": 30,
-    "date": "2026-10-19"
-   },
-   {
-    "id": "2026-10-18",
-    "nom": "Jour 8 · BioNTech schließt drei Standorte",
-    "n": 32,
-    "date": "2026-10-18"
-   },
-   {
-    "id": "2026-10-17",
-    "nom": "Jour 7 · Ein Extremjahr für die Gletscher",
-    "n": 32,
-    "date": "2026-10-17"
-   },
-   {
-    "id": "2026-10-16",
-    "nom": "Jour 6 · Bremen feiert die Deutsche Einheit",
-    "n": 30,
-    "date": "2026-10-16"
-   },
-   {
-    "id": "2026-10-15",
-    "nom": "Jour 5 · Schweitzer folgt auf Bärbel Bas",
-    "n": 30,
-    "date": "2026-10-15"
-   },
-   {
-    "id": "2026-10-13",
-    "nom": "Jour 4 · Überraschungsbesuch in Kiew",
-    "n": 30,
-    "date": "2026-10-13"
-   },
-   {
-    "id": "2026-10-12",
-    "nom": "Jour 3 · Ein AfD-Politiker an der Spitze des Landtags",
-    "n": 30,
-    "date": "2026-10-12"
-   },
-   {
-    "id": "2026-10-11",
-    "nom": "Jour 2 · Die deutsche Wirtschaft wächst wieder",
-    "n": 30,
-    "date": "2026-10-11"
-   },
-   {
-    "id": "2026-10-10",
-    "nom": "Jour 1 · Deutschland schrumpft, aber nicht überall",
-    "n": 30,
-    "date": "2026-10-10"
    }
   ],
-  "n": 448,
-  "v": "05f4e4c45c"
+  "n": 30,
+  "v": "c4d0b36245"
  },
  {
   "id": "hgg1-ch1",
@@ -264,6 +90,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-1/chapitre-1-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-1.webp",
+  "photo": "premiere_annee/hgg/chapitre-1/images/eurasie-satellite.webp",
   "parties": [
    {
     "id": "I",
@@ -296,6 +124,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-2/chapitre-2-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-2.webp",
+  "photo": "premiere_annee/hgg/chapitre-2/images/port-hambourg-1890.webp",
   "parties": [
    {
     "id": "I",
@@ -328,6 +158,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-3/chapitre-3-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-3.webp",
+  "photo": "premiere_annee/hgg/chapitre-3/images/wielun-1939.webp",
   "parties": [
    {
     "id": "I",
@@ -360,6 +192,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-4/chapitre-4-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-4.webp",
+  "photo": "premiere_annee/hgg/chapitre-4/images/reichstag-berlin-1945.webp",
   "parties": [
    {
     "id": "I",
@@ -392,6 +226,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-5/chapitre-5-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-5.webp",
+  "photo": "premiere_annee/hgg/chapitre-5/images/checkpoint-charlie-1961.webp",
   "parties": [
    {
     "id": "I",
@@ -424,6 +260,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-6/chapitre-6-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-6.webp",
+  "photo": "premiere_annee/hgg/chapitre-6/images/conference-bandung-1955.webp",
   "parties": [
    {
     "id": "I",
@@ -456,6 +294,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-7/chapitre-7-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-7.webp",
+  "photo": "premiere_annee/hgg/chapitre-7/images/tempete-du-desert-1991.webp",
   "parties": [
    {
     "id": "I",
@@ -488,6 +328,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-8/chapitre-8-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-8.webp",
+  "photo": "premiere_annee/hgg/chapitre-8/images/bakhmout-2023.webp",
   "parties": [
    {
     "id": "I",
@@ -515,6 +357,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-9/chapitre-9-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-9.webp",
+  "photo": "premiere_annee/hgg/chapitre-9/images/onu-new-york.webp",
   "parties": [
    {
     "id": "I",
@@ -547,6 +391,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-10/chapitre-10-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-10.webp",
+  "photo": "premiere_annee/hgg/chapitre-10/images/pudong-shanghai.webp",
   "parties": [
    {
     "id": "I",
@@ -579,6 +425,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-11/chapitre-11-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-11.webp",
+  "photo": "premiere_annee/hgg/chapitre-11/images/diamond-princess-yokohama.webp",
   "parties": [
    {
     "id": "I",
@@ -611,6 +459,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-12/chapitre-12-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-12.webp",
+  "photo": "premiere_annee/hgg/chapitre-12/images/la-defense.webp",
   "parties": [
    {
     "id": "I",
@@ -643,6 +493,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-13/chapitre-13-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-13.webp",
+  "photo": "premiere_annee/hgg/chapitre-13/images/tijuana-frontiere.webp",
   "parties": [
    {
     "id": "I",
@@ -675,6 +527,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-14/chapitre-14-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-14.webp",
+  "photo": "premiere_annee/hgg/chapitre-14/images/mer-de-glace.webp",
   "parties": [
    {
     "id": "I",
@@ -707,6 +561,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-15/chapitre-15-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-15.webp",
+  "photo": "premiere_annee/hgg/chapitre-15/images/mine-chuquicamata.webp",
   "parties": [
    {
     "id": "I",
@@ -739,6 +595,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-16/chapitre-16-hgg.html",
+  "img": "premiere_annee/hgg/vignettes/chapitre-16.webp",
+  "photo": "premiere_annee/hgg/chapitre-16/images/paris-la-defense.webp",
   "parties": [
    {
     "id": "I",
@@ -771,6 +629,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-1-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-1.webp",
+  "photo": "deuxieme_annee/hgg/images/ameriques-mediterranee-americaine.webp",
   "parties": [
    {
     "id": "I",
@@ -803,6 +663,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-2-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-2.webp",
+  "photo": "deuxieme_annee/hgg/images/monument-valley-route.webp",
   "parties": [
    {
     "id": "I",
@@ -835,6 +697,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-3-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-3.webp",
+  "photo": "deuxieme_annee/hgg/images/avenida-paulista-sao-paulo.webp",
   "parties": [
    {
     "id": "I",
@@ -867,6 +731,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-4-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-4.webp",
+  "photo": "deuxieme_annee/hgg/images/jerusalem-mur-dome-du-rocher.webp",
   "parties": [
    {
     "id": "I",
@@ -899,6 +765,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/hgg/chapitre-5-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-5.webp",
+  "photo": "deuxieme_annee/hgg/images/afr-djenne.webp",
   "parties": [
    {
     "id": "I",
@@ -931,6 +799,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "humanite/cours-humanite/Cours/cours1.html",
+  "img": "",
+  "photo": "humanite/cours-humanite/Cours/images/ecole-d-athenes.webp",
   "parties": [
    {
     "id": "I",
@@ -972,12 +842,14 @@ window.ECG_FC_CATALOGUE = [
   "annee": 1,
   "num": 4,
   "type": "cours",
-  "titre": "Philosophie · L'essor technologique et l'idée de progrès",
+  "titre": "L'essor technologique et l'idée de progrès",
   "court": "Chapitre 4",
   "sous": "",
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/philosophie/chapitre4.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-4.webp",
+  "photo": "premiere_annee/philosophie/images/turner-pluie-vapeur-vitesse.webp",
   "parties": [
    {
     "id": "I",
@@ -1014,12 +886,14 @@ window.ECG_FC_CATALOGUE = [
   "annee": 2,
   "num": 6,
   "type": "cours",
-  "titre": "Philosophie · Notion 6 : La Liberté",
+  "titre": "Notion 6 : La Liberté",
   "court": "Chapitre 6",
   "sous": "",
   "recto": "Question",
   "verso": "Réponse",
   "lien": "deuxieme_annee/philosophie/notion-6-liberte.html",
+  "img": "deuxieme_annee/philosophie/vignettes/chapitre-6.webp",
+  "photo": "deuxieme_annee/philosophie/vignettes/chapitre-6.webp",
   "parties": [
    {
     "id": "D",
