@@ -8,7 +8,7 @@
    Adresse : theme.html#anglais (le plus récent) ou #anglais/AAAA-MM-JJ.
    Données : themes/liste.js (ECG_THEMES, chargé par la page) et themes/<langue>/<date>.js (chargé ici).
    S'adapte à l'élève à partir de ses flashcards (synchro.js) : un mot dont il a déjà vu la carte est souligné en
-   vert, sans aide ; les mots nouveaux pour lui ont une traduction cachée, à révéler. Une seule correction par
+   vert, sans aide ; les mots et expressions difficiles ont une traduction cachée, à révéler. Une seule correction par
    thème : réponses et note sont gardées dans D.prefs.themes["<langue>/<date>"], donc
    synchronisés avec le compte ; l'historique et la progression sont dans themes.html (themes-espace.js). Les cartes choisies après la correction vont dans un paquet perso
    « Mes thèmes d'<langue> » (id theme-<langue>) ; celles des fautes reviennent dès le lendemain. */
@@ -183,8 +183,8 @@
       '<section class="t2-feuille" aria-label="Le texte"><div class="t2-lab">' + t('Le texte' + (S ? ' · ' + S.media + (S.date ? ', ' + S.date : '') : '')) + '</div>' +
       '<p>' + T.phrases.map(function (p, i) { return '<span' + (i < nb ? '' : ' class="hors"') + '><b class="n">' + (i + 1) + '</b>' + texteFr(p, courant.langue) + '</span>'; }).join(' ') + '</p>' +
       (nb < T.phrases.length ? '<small>' + t('Les phrases en gris complètent l\'article : tu ne les traduis pas aujourd\'hui.') + '</small>' : '') + '</section>' +
-      '<div class="t2-legende">' + (aConnus ? '<span><span class="t2-connu">' + t('souligné en vert') + '</span>' + t(' : un mot de tes flashcards, à retrouver seul') + '</span>' : '') +
-      (aNouveaux ? '<span><span class="t2-nouveau">' + t('en pointillés') + '</span>' + t(' : un mot nouveau, sa traduction se découvre') + '</span>' : '') + '</div>' +
+      '<div class="t2-legende">' + (aConnus ? '<span><span class="t2-connu">' + t('souligné en vert') + '</span>' + t(' : un mot de tes flashcards') + '</span>' : '') +
+      (aNouveaux ? '<span><span class="t2-nouveau">' + t('en pointillés') + '</span>' + t(' : un mot ou une expression difficile, sa traduction se découvre') + '</span>' : '') + '</div>' +
       '<h2 class="t2-h2">Ta traduction</h2>' +
       T.phrases.slice(0, nb).map(function (p, i) {
         var aides = aidesDe(p, courant.langue), pts = p.morceaux.reduce(function (s, m) { return s + m.pts; }, 0);
