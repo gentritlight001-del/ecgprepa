@@ -1,6 +1,42 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Manifestations anti-AfD : plus de 130 000 personnes selon les organisateurs dans 40 villes",
+"url": "actualites/de/articles/allemagne-manifestations-afd-saxe-anhalt-130000-2026.html",
+"image": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp",
+"date": "2026-12-13T09:35:05+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : Carney annonce la création du premier service de renseignement extérieur du pays",
+"url": "actualites/en/articles/canada-carney-service-renseignement-exterieur-2026.html",
+"image": "actualites/en/images/canada-carney-service-renseignement-exterieur-2026.webp",
+"date": "2026-12-13T09:32:28+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Australie",
+"titre": "Australie : cyberattaques en série contre Woolworths, Australia Post et Bunnings, l'IA en cause",
+"url": "actualites/en/articles/australia-cyberattaques-vague-ia-woolworths-bunnings-2026.html",
+"image": "actualites/en/images/australia-cyberattaques-vague-ia-woolworths-bunnings-2026.webp",
+"date": "2026-12-13T09:31:45+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : Puigdemont rentre en Catalogne après neuf ans d'exil, acclamé à la Ciutadella",
+"url": "actualites/es/articles/espagne-retour-puigdemont-catalogne-ciutadella-2026.html",
+"image": "actualites/es/images/espagne-retour-puigdemont-catalogne-ciutadella-2026.webp",
+"date": "2026-12-13T09:30:21+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Canada",
@@ -1444,15 +1480,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-06T14:32:29+00:00"
 },
 {
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Royaume-Uni : la cocaïne dépasse l'héroïne dans les décès",
-"url": "actualites/en/articles/uk-cocaine-heroine-deces-ons-2026.html",
-"image": "actualites/en/images/uk-cocaine-heroine-deces-ons-2026.webp",
-"date": "2026-11-05T20:45:17+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1460,24 +1487,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/espagne-cumbre-iberoamericana-madrid-ouverture-2026.html",
 "image": "actualites/es/images/espagne-cumbre-iberoamericana-madrid-ouverture-2026.webp",
 "date": "2026-11-05T20:29:37+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Pérou",
-"titre": "Pérou : stérilisations forcées, l'affaire classée",
-"url": "actualites/es/articles/perou-sterilisations-forcees-classement-2026.html",
-"image": "actualites/es/images/perou-sterilisations-forcees-classement-2026.webp",
-"date": "2026-11-05T20:21:06+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "Midterms : les démocrates reprennent le Congrès et infligent un revers majeur à Trump",
-"url": "actualites/en/articles/us-midterms-democrats-congress-2026.html",
-"image": "actualites/en/images/us-midterms-democrats-congress-2026.webp",
-"date": "2026-11-04T19:27:50+00:00"
 },
 {
 "t": "de",
@@ -2001,15 +2010,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/demografische-lage-nation-2045.html",
 "image": "actualites/de/images/demografische-lage-nation-2045.webp",
 "date": "2026-10-07T06:48:15+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Saxe-Anhalt : Tobias Rausch (AfD) élu président du Landtag, une première en Allemagne",
-"url": "actualites/de/articles/saxe-anhalt-rausch-president-landtag.html",
-"image": "actualites/de/images/saxe-anhalt-rausch-president-landtag.webp",
-"date": "2026-10-07T06:43:41+00:00"
 },
 {
 "t": "fr",
