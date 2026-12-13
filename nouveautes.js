@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : Carney et Modi concluent un accord de libre-échange, trois ans après la crise diplomatique",
+"url": "actualites/en/articles/canada-inde-modi-ottawa-accord-libre-echange-2026.html",
+"image": "actualites/en/images/canada-inde-modi-ottawa-accord-libre-echange-2026.webp",
+"date": "2026-12-13T09:18:20+00:00"
+},
+{
 "t": "cours",
 "rubrique": "Cours",
 "meta": "HGG 2e année · chapitre 5",
@@ -1478,15 +1487,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-digital-gipfel-berlin-ia-2026.html",
 "image": "actualites/de/images/allemagne-digital-gipfel-berlin-ia-2026.webp",
 "date": "2026-11-04T18:55:11+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Antigua-et-Barbuda",
-"titre": "Commonwealth : au sommet d'Antigua, le roi exprime sa « tristesse » sur la traite, sans excuses",
-"url": "actualites/en/articles/commonwealth-chogm-antigua-barbuda-2026.html",
-"image": "actualites/en/images/commonwealth-chogm-antigua-barbuda-2026.webp",
-"date": "2026-11-04T18:45:45+00:00"
 },
 {
 "t": "de",
