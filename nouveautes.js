@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "cours",
+"rubrique": "Cours",
+"meta": "Maths 2e année · chapitre 4",
+"titre": "Variables aléatoires discrètes",
+"url": "deuxieme_annee/maths/chapitre4.html",
+"image": "",
+"date": "2026-12-13T19:55:00+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Serbie",
@@ -2396,15 +2405,6 @@ window.ECG_NOUVEAUTES = [
 "titre": "L'Europe et le monde fracturés en 1939",
 "url": "premiere_annee/hgg/chapitre-3/chapitre-3-hgg.html",
 "image": "premiere_annee/hgg/chapitre-3/images/wielun-1939.webp",
-"date": "2026-09-11T19:03:33+00:00"
-},
-{
-"t": "cours",
-"rubrique": "Cours",
-"meta": "HGG 1re année · chapitre 4",
-"titre": "L'Europe face à la bipolarisation en 1945",
-"url": "premiere_annee/hgg/chapitre-4/chapitre-4-hgg.html",
-"image": "premiere_annee/hgg/chapitre-4/images/reichstag-berlin-1945.webp",
 "date": "2026-09-11T19:03:33+00:00"
 }
 ];
