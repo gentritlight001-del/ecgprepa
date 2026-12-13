@@ -54,6 +54,9 @@ FICHE = {
         'brown': 'images/newlabour-brown-cbi-2006.webp',
         'marche': 'images/newlabour-marche-irak-2003.webp',
         'rock': 'images/newlabour-northern-rock-2007.webp',
+        'p_blair': 'images/newlabour-portrait-blair.webp', 'p_brown': 'images/newlabour-portrait-brown.webp',
+        'p_mandelson': 'images/newlabour-portrait-mandelson.webp', 'p_cook': 'images/newlabour-portrait-cook.webp',
+        'p_giddens': 'images/newlabour-portrait-giddens.webp',
         'article': '../../../../actualites/en/images/uk-starmer-resignation-2026.webp',
     },
     'mots': [
@@ -90,8 +93,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'Royaume-Uni · Fiche 04 · à lire en 5 minutes',
-        'maj': '8 décembre 2026',
+        'hauteur_idees': 593,
+        'ligne': 'Royaume-Uni · Fiche 04 · à lire en 10 minutes',
+        'maj': '13 décembre 2026',
         'titre_h1': 'New Labour<br>et Tony Blair',
         'intro': ('<strong>New Labour</strong> est le nom que Tony Blair donne au Parti travailliste dans les années 1990 : une '
                   'gauche qui accepte le <strong>marché</strong> hérité de Thatcher, mais veut le rendre plus juste. Avec Tony '
@@ -111,21 +115,24 @@ TEXTE = {
                        'Labour</strong> : ni retour aux nationalisations, ni marché sans règles, mais une <strong>troisième '
                        'voie</strong>.'),
              'legende': 'Westminster, 2014 : la grande salle du Methodist Central Hall, où le Labour adopte sa nouvelle clause IV en avril 1995.',
-             'credit': 'Photo : Colin, CC BY-SA 4.0'},
+             'credit': 'Photo : Colin, CC BY-SA 4.0',
+             'cours': ['Entre 1979 et 1992, le Labour perd <strong>quatre élections</strong> de suite face aux conservateurs : beaucoup d’électeurs le jugent prisonnier des syndicats et des nationalisations. Devenu chef du parti, <b class="prs" data-p="blair">Tony Blair</b> en tire une leçon : pour revenir au pouvoir, la gauche doit accepter l’économie de marché héritée de Thatcher, tout en la rendant <strong>plus juste</strong>. Le sociologue <b class="prs" data-p="giddens">Anthony Giddens</b> théorise ce projet en 1998 : c’est la <strong>troisième voie</strong>, entre le vieux socialisme et le libéralisme pur.', 'Le geste fondateur est <b class="exm">la réécriture de la clause IV</b>. Depuis 1918, cet article des statuts promettait la « <strong>propriété collective</strong> des moyens de production » et figurait au dos de la carte de chaque adhérent. En avril 1995, Blair le remplace par l’éloge d’une « économie dynamique », où le marché et la concurrence s’allient à la coopération. Il parle désormais de <strong>New Labour</strong> : le nom lui-même dit la rupture avec la gauche d’avant.']},
             {'annee': '1997', 'repere': '1er mai · Le raz-de-marée',
              'titre': 'Le raz-de-marée de 1997 ouvre treize ans de pouvoir, et la gauche veut rassurer les marchés.',
              'texte': ('Le Labour gagne avec une majorité de <strong>179 sièges</strong>, sa plus large victoire. Cinq jours plus '
                        'tard, Gordon Brown rend la <strong>Banque d’Angleterre</strong> indépendante : le gouvernement ne fixe '
                        'plus les taux d’intérêt. Le message : la gauche sait gérer l’<strong>économie</strong>.'),
              'legende': 'Londres, 2015 : la Banque d’Angleterre, qui fixe seule ses taux d’intérêt depuis 1997.',
-             'credit': 'Photo : Diliff, CC BY-SA 3.0'},
+             'credit': 'Photo : Diliff, CC BY-SA 3.0',
+             'cours': ['Le 1er mai 1997, après dix-huit ans d’opposition, le Labour remporte la plus large victoire de son histoire. Pour rassurer les classes moyennes, la campagne a été réglée au mot près par <b class="prs" data-p="mandelson">Peter Mandelson</b>, maître de la communication politique, le <strong>« spin »</strong>. Le programme tient sur <b class="exm">une carte de cinq promesses</b>, modestes et chiffrées : la gauche ne promet plus de tout changer, elle promet d’être <strong>sérieuse</strong>.', 'Une fois au pouvoir, le chancelier de l’Échiquier <b class="prs" data-p="brown">Gordon Brown</b> frappe fort : quatre jours après sa nomination, il annonce <b class="exm">l’indépendance de la Banque d’Angleterre</b>. Ce n’est plus le gouvernement mais un comité d’experts qui fixe les <strong>taux d’intérêt</strong>, avec un objectif d’inflation. La gauche, qu’on accusait de mal gérer l’argent, se lie elle-même les mains pour gagner la <strong>confiance des marchés</strong>.']},
             {'annee': '1999', 'repere': '1er avril · Le salaire minimum',
              'titre': 'New Labour garde le marché, mais le corrige : salaire minimum et services publics.',
              'texte': ('Le pays se dote de son premier <strong>salaire minimum</strong> national. Des crédits d’impôt aident les '
                        'familles modestes, et la croissance finance écoles et hôpitaux. Mais le gouvernement garde les '
                        '<strong>privatisations</strong> de Thatcher et fait appel au <strong>privé</strong> pour construire.'),
              'legende': 'Londres, 28 novembre 2006 : Gordon Brown, chancelier de l’Échiquier, devant le congrès du patronat (CBI).',
-             'credit': 'Photo : Mark Hillary, CC BY 2.0'},
+             'credit': 'Photo : Mark Hillary, CC BY 2.0',
+             'cours': ['New Labour garde les <strong>privatisations</strong> de Thatcher et laisse le marché libre, mais veut en corriger les effets. Gordon Brown crée des <strong>crédits d’impôt</strong> pour les familles modestes qui travaillent, et la croissance des années 2000 finance une forte hausse des dépenses pour les écoles et les hôpitaux. L’idée est simple : le marché crée la richesse, l’État en redistribue une partie et prépare chacun à <strong>travailler</strong>.', 'Le symbole en est <b class="exm">le salaire minimum national</b>, une première au Royaume-Uni : les conservateurs l’avaient combattu, et beaucoup d’économistes craignaient qu’il ne détruise des emplois par centaines de milliers. L’emploi a pourtant continué de progresser. L’école est l’autre priorité : dès 1996, Blair résume son programme par <b class="exm">« Education, education, education »</b>, et la dépense par élève augmente <strong>chaque année</strong> pendant treize ans.']},
             {'annee': '2003', 'repere': '18 mars · Les députés votent la guerre',
              'titre': 'La guerre d’Irak brise la confiance des Britanniques envers Tony Blair.',
              'texte': ('Blair engage le pays aux côtés des États-Unis contre l’Irak, accusé de cacher des <strong>armes de '
@@ -133,14 +140,16 @@ TEXTE = {
                        '</strong> de son histoire. Aucune arme n’est trouvée : Blair perd la <strong>confiance</strong> du '
                        'pays.'),
              'legende': 'Londres, 15 février 2003 : la marche contre la guerre en Irak sur les quais de la Tamise, vue de Hungerford Bridge.',
-             'credit': 'Photo : Simon Rutherford, CC BY 2.0'},
+             'credit': 'Photo : Simon Rutherford, CC BY 2.0',
+             'cours': ['Après le 11 septembre 2001, Blair choisit de suivre les États-Unis contre l’Irak de Saddam Hussein, accusé de cacher des <strong>armes de destruction massive</strong>. Pour convaincre un pays sceptique, Downing Street publie en septembre 2002 <b class="exm">le dossier des « 45 minutes »</b>. Rien n’y fait : le 15 février 2003, Londres connaît la plus grande <strong>manifestation</strong> de son histoire. À la veille du vote, <b class="prs" data-p="cook">Robin Cook</b>, ancien ministre des Affaires étrangères, quitte le gouvernement.', 'La guerre est vite gagnée, mais aucune arme n’est trouvée et l’occupation tourne au chaos. L’image de <b class="prs" data-p="blair">Tony Blair</b> ne s’en remet pas : beaucoup de Britanniques estiment avoir été <strong>trompés</strong>. Treize ans plus tard, <b class="exm">le rapport Chilcot</b> confirme que la guerre a été lancée sur des renseignements mal fondés et sans plan sérieux pour l’après-guerre. Pour une partie de la gauche, l’Irak efface tout le reste du <strong>bilan</strong>.']},
             {'annee': '2008', 'repere': 'Oct. · L’État sauve les banques',
              'titre': 'La crise de 2008 met fin au modèle New Labour et ramène la droite au pouvoir.',
              'texte': ('Gordon Brown succède à Blair en 2007. Un an plus tard, la <strong>crise financière</strong> frappe : l’État '
                        'injecte 37 milliards de livres dans les <strong>banques</strong>. La croissance qui finançait les '
                        'services publics s’effondre, et le Labour perd le pouvoir en <strong>2010</strong>.'),
              'legende': 'Brighton, 14 septembre 2007 : des épargnants font la queue devant une agence de la banque Northern Rock.',
-             'credit': 'Photo : Dominic Alves, CC BY 2.0'},
+             'credit': 'Photo : Dominic Alves, CC BY 2.0',
+             'cours': ['<b class="prs" data-p="brown">Gordon Brown</b> succède à Blair en juin 2007. Le modèle New Labour reposait sur une croissance tirée par la <strong>finance</strong> et le crédit, dont les impôts payaient les écoles et les hôpitaux. Trois mois plus tard, <b class="exm">la panique de Northern Rock</b> montre sa fragilité : des épargnants font la queue pour retirer leur argent d’une banque de Newcastle, une scène que le pays n’avait plus vue depuis le <strong>XIXe siècle</strong>.', 'En octobre 2008, après la faillite de Lehman Brothers à New York, Brown lance <b class="exm">le plan de sauvetage des banques</b> : l’État entre au capital des plus fragiles, comme RBS et Lloyds, pour éviter l’effondrement du système. Le plan est copié à l’étranger, mais la <strong>récession</strong> frappe et la <strong>dette publique</strong> s’envole. En 2010, les électeurs renvoient le Labour dans l’opposition, face aux conservateurs de David Cameron.']},
         ],
         'chiffres': [
             {'etiquette': 'Sièges aux Communes en 1997', 'grand': '418',
@@ -163,19 +172,20 @@ TEXTE = {
         'dates_s': 'la plus récente en premier : les succès et les revers de New Labour',
         'sens': {'v': '▲ Un succès pour New Labour', 'r': '▼ Un revers pour New Labour'},
         'dates': [
-            {'date': '6 juil. 2016', 'sens': 'r', 'titre': 'Le rapport Chilcot',
-             'texte': ('L’enquête officielle conclut que la guerre d’Irak n’était <strong>pas le dernier recours</strong> : les '
-                       'moyens pacifiques n’avaient pas été épuisés.')},
-            {'date': '6 mai 2010', 'sens': 'r', 'titre': 'La défaite',
-             'texte': ('Sans majorité au Parlement, le Labour quitte le pouvoir : les conservateurs forment une '
-                       '<strong>coalition</strong> avec les libéraux-démocrates.')},
+            {'date': '8 mai 2009', 'sens': 'r', 'titre': 'Le scandale des notes de frais',
+             'texte': ('Le Daily Telegraph révèle les <strong>dépenses abusives</strong> de députés de tous les partis, payées '
+                       'par le contribuable.')},
+            {'date': '6 oct. 2007', 'sens': 'r', 'titre': 'L’élection qui n’a pas eu lieu',
+             'texte': ('Après des semaines de rumeurs, Gordon Brown renonce à des <strong>élections anticipées</strong> : on '
+                       'l’accuse d’avoir eu peur de perdre.')},
             {'date': '5 mai 2005', 'sens': 'v', 'titre': 'Une troisième victoire',
              'texte': ('Pour la première fois, le Labour gagne <strong>trois élections</strong> de suite, avec 66 sièges de '
                        'majorité.')},
+            {'date': '7 juin 2001', 'sens': 'v', 'titre': 'Un deuxième raz-de-marée',
+             'texte': ('Le Labour est réélu avec <strong>167 sièges</strong> de majorité, mais à peine six électeurs sur dix '
+                       'votent.')},
             {'date': '10 avr. 1998', 'sens': 'v', 'titre': 'L’accord du Vendredi saint',
              'texte': ('Blair conclut la <strong>paix en Irlande du Nord</strong> avec Dublin et les partis nord-irlandais.')},
-            {'date': '21 juil. 1994', 'sens': 'v', 'titre': 'Blair à la tête du Labour',
-             'texte': ('À 41 ans, Tony Blair prend la tête d’un parti battu à <strong>quatre élections</strong> de suite.')},
         ],
         'article_resume': ('Le 22 juin 2026, <strong>Keir Starmer</strong> démissionne sous la pression de ses députés après une '
                            'série de revers électoraux ; Andy Burnham, ancien maire du Grand Manchester, fait figure de '
@@ -193,8 +203,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United Kingdom · Fiche 04 · 5-minute read',
-        'maj': '8 December 2026',
+        'hauteur_idees': 537,
+        'ligne': 'United Kingdom · Fiche 04 · 10-minute read',
+        'maj': '13 December 2026',
         'titre_h1': 'New Labour<br>and Tony Blair',
         'intro': ('<strong>New Labour</strong> is the name Tony Blair gave the Labour Party in the 1990s: a left that accepted the '
                   '<strong>market</strong> inherited from Thatcher, but wanted to make it fairer. Under Tony Blair and then '
@@ -212,35 +223,40 @@ TEXTE = {
                        '1918 had promised common ownership of the economy. The party became <strong>New Labour</strong>: no '
                        'return to nationalisation, no market without rules, but a <strong>Third Way</strong>.'),
              'legende': 'Westminster, 2014: the Great Hall of Methodist Central Hall, where Labour adopted its new Clause IV in April 1995.',
-             'credit': 'Photo: Colin, CC BY-SA 4.0'},
+             'credit': 'Photo: Colin, CC BY-SA 4.0',
+             'cours': ['Between 1979 and 1992, Labour lost <strong>four elections</strong> in a row to the Conservatives: many voters saw it as a prisoner of the unions and of nationalisation. Once party leader, <b class="prs" data-p="blair">Tony Blair</b> drew the lesson: to win power again, the left had to accept the market economy inherited from Thatcher, while making it <strong>fairer</strong>. In 1998, the sociologist <b class="prs" data-p="giddens">Anthony Giddens</b> gave the project its theory: the <strong>Third Way</strong>, between old socialism and the pure free market.', 'The founding gesture was <b class="exm">the rewriting of Clause IV</b>. Since 1918, this article of the party’s rules had promised “<strong>common ownership</strong> of the means of production”, and it was printed on the back of every membership card. In April 1995, Blair replaced it with praise for “a dynamic economy”, in which the market and competition are joined with co-operation. He now spoke of <strong>New Labour</strong>: the name itself marked the break with the old left.']},
             {'annee': '1997', 'repere': '1 May · The landslide',
              'titre': 'The 1997 landslide opened thirteen years in power, and the left set out to reassure the markets.',
              'texte': ('Labour won with a majority of <strong>179 seats</strong>, its biggest ever victory. Five days later, Gordon '
                        'Brown made the <strong>Bank of England</strong> independent: the government no longer set interest '
                        'rates. The message: the left could run the <strong>economy</strong>.'),
              'legende': 'London, 2015: the Bank of England, which has set interest rates on its own since 1997.',
-             'credit': 'Photo: Diliff, CC BY-SA 3.0'},
+             'credit': 'Photo: Diliff, CC BY-SA 3.0',
+             'cours': ['On 1 May 1997, after eighteen years in opposition, Labour won the biggest victory in its history. To reassure middle-class voters, the campaign had been scripted word for word by <b class="prs" data-p="mandelson">Peter Mandelson</b>, the master of political communication, or <strong>“spin”</strong>. The programme fitted on <b class="exm">a card of five pledges</b>, modest and costed: the left no longer promised to change everything, it promised to be <strong>serious</strong>.', 'Once in office, the Chancellor of the Exchequer, <b class="prs" data-p="brown">Gordon Brown</b>, made a bold move: four days after his appointment, he announced <b class="exm">the independence of the Bank of England</b>. From then on, a committee of experts, not the government, set <strong>interest rates</strong>, with an inflation target. The left, long accused of mismanaging money, tied its own hands to win the <strong>markets’ trust</strong>.']},
             {'annee': '1999', 'repere': '1 April · The minimum wage',
              'titre': 'New Labour kept the market, but corrected it: a minimum wage and public services.',
              'texte': ('Britain got its first national <strong>minimum wage</strong>. Tax credits helped low-income families, and '
                        'growth paid for schools and hospitals. But the government kept Thatcher’s <strong>privatisations'
                        '</strong> and turned to the <strong>private sector</strong> to build.'),
              'legende': 'London, 28 November 2006: Gordon Brown, Chancellor of the Exchequer, at the employers’ conference (CBI).',
-             'credit': 'Photo: Mark Hillary, CC BY 2.0'},
+             'credit': 'Photo: Mark Hillary, CC BY 2.0',
+             'cours': ['New Labour kept Thatcher’s <strong>privatisations</strong> and left the market free, but set out to correct its effects. Gordon Brown created <strong>tax credits</strong> for low-income working families, and the growth of the 2000s paid for a sharp rise in spending on schools and hospitals. The idea was simple: the market creates wealth, and the state redistributes part of it and prepares everyone for <strong>work</strong>.', 'Its symbol was <b class="exm">the national minimum wage</b>, a first for Britain: the Conservatives had fought it, and many economists feared it would destroy hundreds of thousands of jobs. Yet employment kept rising. Schools were the other priority: as early as 1996, Blair summed up his programme as <b class="exm">“Education, education, education”</b>, and spending per pupil rose <strong>every year</strong> for thirteen years.']},
             {'annee': '2003', 'repere': '18 March · MPs vote for war',
              'titre': 'The Iraq War destroyed the British public’s trust in Tony Blair.',
              'texte': ('Blair took Britain to war alongside the United States against Iraq, accused of hiding <strong>weapons of '
                        'mass destruction</strong>. On 15 February, London saw the biggest <strong>protest</strong> in its '
                        'history. No weapons were found: Blair lost the country’s <strong>trust</strong>.'),
              'legende': 'London, 15 February 2003: the march against the Iraq War along the Thames, seen from Hungerford Bridge.',
-             'credit': 'Photo: Simon Rutherford, CC BY 2.0'},
+             'credit': 'Photo: Simon Rutherford, CC BY 2.0',
+             'cours': ['After 11 September 2001, Blair chose to follow the United States against Saddam Hussein’s Iraq, accused of hiding <strong>weapons of mass destruction</strong>. To win over a sceptical country, Downing Street published <b class="exm">the “45 minutes” dossier</b> in September 2002. It was not enough: on 15 February 2003, London saw the biggest <strong>protest</strong> in its history. On the eve of the vote, <b class="prs" data-p="cook">Robin Cook</b>, a former Foreign Secretary, resigned from the government.', 'The war was quickly won, but no weapons were found and the occupation descended into chaos. <b class="prs" data-p="blair">Tony Blair</b>’s image never recovered: many Britons felt they had been <strong>misled</strong>. Thirteen years later, <b class="exm">the Chilcot report</b> confirmed that the war had been launched on flawed intelligence and with no serious plan for its aftermath. For part of the left, Iraq wiped out the rest of his <strong>record</strong>.']},
             {'annee': '2008', 'repere': 'Oct · The state rescues the banks',
              'titre': 'The 2008 crisis ended the New Labour model and brought the right back to power.',
              'texte': ('Gordon Brown took over from Blair in 2007. A year later, the <strong>financial crisis</strong> struck: the '
                        'state put £37 billion into the <strong>banks</strong>. The growth that had funded public services '
                        'collapsed, and Labour lost power in <strong>2010</strong>.'),
              'legende': 'Brighton, 14 September 2007: savers queue outside a branch of the Northern Rock bank.',
-             'credit': 'Photo: Dominic Alves, CC BY 2.0'},
+             'credit': 'Photo: Dominic Alves, CC BY 2.0',
+             'cours': ['<b class="prs" data-p="brown">Gordon Brown</b> took over from Blair in June 2007. The New Labour model rested on growth driven by <strong>finance</strong> and credit, whose taxes paid for schools and hospitals. Three months later, <b class="exm">the run on Northern Rock</b> exposed its fragility: savers queued to withdraw their money from a Newcastle bank, a scene the country had not seen since the <strong>nineteenth century</strong>.', 'In October 2008, after the collapse of Lehman Brothers in New York, Brown launched <b class="exm">the bank rescue plan</b>: the state bought stakes in the weakest banks, such as RBS and Lloyds, to stop the system from collapsing. The plan was copied abroad, but <strong>recession</strong> struck and <strong>public debt</strong> soared. In 2010, voters sent Labour back into opposition, facing David Cameron’s Conservatives.']},
         ],
         'chiffres': [
             {'etiquette': 'Seats in the Commons in 1997', 'grand': '418',
@@ -263,19 +279,20 @@ TEXTE = {
         'dates_s': 'the most recent first: New Labour’s successes and setbacks',
         'sens': {'v': '▲ A success for New Labour', 'r': '▼ A setback for New Labour'},
         'dates': [
-            {'date': '6 July 2016', 'sens': 'r', 'titre': 'The Chilcot report',
-             'texte': ('The official inquiry concludes that the Iraq War was <strong>not the last resort</strong>: peaceful options '
-                       'had not been exhausted.')},
-            {'date': '6 May 2010', 'sens': 'r', 'titre': 'Defeat',
-             'texte': ('With no majority in Parliament, Labour leaves power: the Conservatives form a <strong>coalition</strong> '
-                       'with the Liberal Democrats.')},
+            {'date': '8 May 2009', 'sens': 'r', 'titre': 'The expenses scandal',
+             'texte': ('The Daily Telegraph reveals the <strong>abusive expense claims</strong> of MPs from every party, paid for '
+                       'by the taxpayer.')},
+            {'date': '6 Oct 2007', 'sens': 'r', 'titre': 'The election that never was',
+             'texte': ('After weeks of speculation, Gordon Brown rules out an <strong>early election</strong>: critics say he was '
+                       'afraid of losing.')},
             {'date': '5 May 2005', 'sens': 'v', 'titre': 'A third victory',
              'texte': ('For the first time, Labour wins <strong>three elections</strong> in a row, with a majority of 66 '
                        'seats.')},
+            {'date': '7 June 2001', 'sens': 'v', 'titre': 'A second landslide',
+             'texte': ('Labour is re-elected with a majority of <strong>167 seats</strong>, but barely six voters in ten turn '
+                       'out.')},
             {'date': '10 Apr 1998', 'sens': 'v', 'titre': 'The Good Friday Agreement',
              'texte': ('Blair seals <strong>peace in Northern Ireland</strong> with Dublin and the Northern Irish parties.')},
-            {'date': '21 July 1994', 'sens': 'v', 'titre': 'Blair leads Labour',
-             'texte': ('At 41, Tony Blair takes over a party that has lost <strong>four elections</strong> in a row.')},
         ],
         'article_resume': ('On 22 June 2026, <strong>Keir Starmer</strong> resigned under pressure from his own MPs after a string '
                            'of electoral setbacks; Andy Burnham, former Mayor of Greater Manchester, was the clear '
@@ -292,4 +309,157 @@ TEXTE = {
                        'the <strong>Iraq War</strong>.')},
         ],
     },
+}
+
+
+# Exemples expliqués (maquette R1, décembre 2026) : une entrée par <b class="exm"> du cours, dans l'ordre.
+# Chaque explication : où et quand, titre, un visuel propre à l'exemple, le récit (qui ne redit pas le visuel)
+# et une phrase en anglais à réutiliser dans une copie.
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+EXPL_FR = [
+    [_e('Londres · 29 avril 1995', 'La réécriture de la clause IV',
+        [('duo', ('La clause de 1918', 'La « propriété collective des moyens de production, de distribution et d’échange ».'),
+                 ('La clause de 1995', 'Une « économie dynamique, au service de l’intérêt général », où le marché s’allie à la coopération.'))],
+        'Pour la vieille gauche, ce texte rédigé par les Webb était <b>sacré</b> : en 1959, le chef du parti Hugh Gaitskell avait déjà tenté de le retirer, et il avait dû reculer. Blair réussit là où il avait échoué, après des mois de débat. Le message aux électeurs est clair : le Labour ne veut plus <b>nationaliser</b> l’économie, il accepte le marché.',
+        'By rewriting Clause IV in 1995, Tony Blair ended Labour’s commitment to common ownership and accepted the market economy.')],
+    [_e('Campagne électorale · printemps 1997', 'La carte des cinq promesses',
+        [('liste', 'Les cinq promesses de la carte', ['Des classes de 30 élèves au plus pour les 5-7 ans', 'Des sanctions plus rapides pour les jeunes délinquants récidivistes', '100 000 patients de plus soignés pour réduire l’attente', '250 000 jeunes de moins de 25 ans sortis des allocations, mis au travail', 'Des règles strictes pour la dépense et l’emprunt, une inflation basse'], 4)],
+        'Le Labour sort de quatre défaites, et les conservateurs l’accusent de vouloir dépenser sans compter. La carte répond par des promesses <b>petites, précises et financées</b> : chacune dit d’où viendra l’argent, comme une taxe exceptionnelle sur les profits des entreprises privatisées pour l’emploi des jeunes. Elle permet aussi aux électeurs de <b>vérifier</b> ensuite si le gouvernement a tenu parole.',
+        'Labour’s 1997 pledge card offered five small, costed promises designed to show voters that the party could be trusted with their money.'),
+     _e('Londres · 6 mai 1997', 'L’indépendance de la Banque d’Angleterre',
+        [('duo', ('Avant', 'Le chancelier de l’Échiquier décide des taux d’intérêt, parfois avec un œil sur les élections.'),
+                 ('Après', 'Un comité de neuf membres, à la Banque, fixe les taux pour tenir une inflation de 2,5 %.'))],
+        'Brown prend tout le monde de court, jusqu’au gouverneur de la Banque, prévenu la veille, un jour férié. Il retire aux ministres la tentation de baisser les taux avant un scrutin pour doper l’économie. Pour un gouvernement de gauche, le geste est fort : il confie la monnaie à des <b>experts indépendants</b>. Brown parle de la réforme la plus <b>radicale</b> de la Banque depuis sa création.',
+        'Days after the 1997 election, Gordon Brown gave the Bank of England control of interest rates to prove that Labour could be trusted with the economy.')],
+    [_e('Royaume-Uni · 1er avril 1999', 'Le salaire minimum national',
+        [('frise', [('Avril 2016', 'Les conservateurs le relèvent pour les plus de 25 ans et le rebaptisent « National Living Wage ».', False),
+                    ('1er avril 1999', 'Premier salaire minimum national, revu chaque année sur avis d’une commission indépendante.', True),
+                    ('1998', 'La loi est votée, malgré l’opposition des conservateurs.', False)])],
+        'Avant 1999, aucun salaire minimum ne s’appliquait à tout le pays : dans le nettoyage, la restauration ou la sécurité, rien n’empêchait des salaires de misère. Beaucoup d’économistes craignaient jusqu’à <b>deux millions d’emplois</b> perdus. Il n’en a rien été. La mesure est devenue un <b>consensus</b>, au point que la droite l’a reprise à son compte.',
+        'The national minimum wage, introduced in 1999 against warnings of mass job losses, has since become a cross-party consensus.'),
+     _e('Congrès travailliste de Blackpool · 1996', '« Education, education, education »',
+        [('chiffres', [('3 fois', 'le même mot pour une seule priorité', False), ('5 à 6 %', 'de hausse par an de la dépense par élève, inflation déduite (1997-2010)', True)])],
+        'En répétant trois fois le même mot, Blair fait de l’école la <b>priorité absolue</b> de son futur gouvernement, et la salle l’acclame. Pour la troisième voie, l’éducation est la meilleure politique sociale : plutôt que de verser des aides, l’État doit donner à chacun les moyens de <b>trouver un emploi</b> dans une économie mondialisée.',
+        'Blair’s pledge of “education, education, education” reflected the Third Way belief that the state should invest in people rather than simply support them.')],
+    [_e('Londres · 24 septembre 2002', 'Le dossier des « 45 minutes »',
+        [('duo', ('Ce que dit le dossier', 'Certaines armes chimiques ou biologiques de l’Irak peuvent être prêtes « en 45 minutes ».'),
+                 ('Ce qu’on apprend ensuite', 'L’information visait des armes de champ de bataille à courte portée, et aucune arme n’est trouvée.'))],
+        'Le document s’ouvre sur une préface signée de Blair, et la presse populaire s’en empare : « Les Britanniques à 45 minutes de l’apocalypse », titre le Sun. Des experts du renseignement jugeaient pourtant certaines affirmations <b>exagérées</b>. En 2003, un journaliste de la BBC accuse Downing Street d’avoir « gonflé » le dossier : le mot <b>« sexed up »</b> reste attaché à l’affaire.',
+        'The September 2002 dossier, with its claim that Iraq could deploy weapons within 45 minutes, came to symbolise how the case for war was oversold.'),
+     _e('Londres · 6 juillet 2016', 'Le rapport Chilcot',
+        [('chiffres', [('7 ans', 'd’enquête', False), ('2,6 M', 'de mots', False), ('179', 'militaires britanniques morts en Irak', True)])],
+        'Commandée par Gordon Brown en 2009, l’enquête de Sir John Chilcot conclut que Saddam Hussein ne présentait <b>aucune menace imminente</b> en mars 2003, que les moyens pacifiques n’avaient pas été épuisés et que l’après-guerre avait été préparé de façon « totalement insuffisante ». Blair répond qu’il n’a ni menti ni falsifié les renseignements, mais il ne retrouve jamais la <b>confiance</b> du pays.',
+        'The 2016 Chilcot report found that Britain went to war in Iraq before peaceful options had been exhausted.')],
+    [_e('Newcastle et tout le pays · septembre 2007', 'La panique de Northern Rock',
+        [('chiffres', [('1866', 'la dernière panique bancaire comparable', False), ('Févr. 2008', 'la banque passe sous le contrôle de l’État', True)])],
+        'Northern Rock prêtait beaucoup pour l’immobilier en empruntant elle-même chaque jour sur les marchés. Quand la crise des <b>subprimes</b> américains gèle ces marchés à l’été 2007, elle ne trouve plus d’argent et appelle la Banque d’Angleterre à l’aide. L’annonce sème la panique, jusqu’à ce que l’État garantisse les dépôts. Faute de repreneur, le gouvernement finit par la <b>nationaliser</b>.',
+        'The run on Northern Rock in 2007, the first in Britain since 1866, revealed how fragile a growth model built on credit had become.'),
+     _e('Londres · 8 octobre 2008', 'Le plan de sauvetage des banques',
+        [('chiffres', [('50 Md£', 'pour renflouer les banques', False), ('84 %', 'de RBS aux mains de l’État, au plus haut', True), ('33 Md£', 'de coût net final (estimation de 2021)', False)])],
+        'Plutôt que de seulement prêter aux banques, Brown et son chancelier Alistair Darling choisissent d’<b>entrer à leur capital</b> : l’État devient actionnaire, et les banques retrouvent de quoi prêter. Washington et les capitales européennes suivent l’exemple. Brown en est si fier qu’en décembre, aux Communes, il lâche « nous avons sauvé le monde », avant de se reprendre sous les rires : « les banques ».',
+        'In October 2008, Gordon Brown’s government recapitalised Britain’s banks, a model soon copied across Europe and in the United States.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+# Les personnes du cours (nom en bleu, survol = qui est-ce), marquées <b class="prs" data-p="..."> dans le cours.
+TEXTE['fr']['personnes'] = {
+    'blair': {'nom': 'Tony Blair', 'role': 'Premier ministre travailliste · 1997-2007', 'img': 'p_blair', 'cadre': '50% 35%',
+              'visuel': [('chiffres', [('43 ans', 'à son arrivée, le plus jeune depuis 1812', False), ('10 ans', 'à Downing Street, un record pour un travailliste', True)])],
+              'recit': 'Avocat, élu député en 1983, il prend la tête du Labour en 1994, après la mort brutale de John Smith. Il transforme le parti, le ramène au pouvoir et quitte Downing Street en 2007. Admiré pour son <b>talent politique</b>, il reste <b>contesté</b> pour la guerre d’Irak. Depuis, il conseille des gouvernements étrangers à travers son institut.',
+              'en': 'Tony Blair, Labour’s longest-serving Prime Minister, modernised his party but saw his legacy overshadowed by the Iraq War.'},
+    'giddens': {'nom': 'Anthony Giddens', 'role': 'Sociologue · directeur de la LSE, 1997-2003', 'img': 'p_giddens', 'cadre': '50% 30%',
+                'visuel': [('liste', 'Trois voies selon Giddens', ['La vieille social-démocratie : l’État possède et dirige', 'Le néolibéralisme : le marché décide seul', 'La troisième voie : un État qui investit dans les personnes'], 2)],
+                'recit': 'Sociologue de renom, il publie en 1998 « La Troisième Voie », sous-titré « le renouveau de la social-démocratie ». Pour lui, la mondialisation interdit le retour aux nationalisations : la gauche doit plutôt donner aux individus les moyens de s’adapter. Sa devise résume l’esprit de New Labour : « <b>pas de droits sans responsabilités</b> ». Il se défend pourtant d’avoir été le conseiller de Blair.',
+                'en': 'Anthony Giddens’s The Third Way (1998) gave New Labour its motto: “no rights without responsibilities”.'},
+    'mandelson': {'nom': 'Peter Mandelson', 'role': 'Stratège de New Labour, ministre · 1997-2010', 'img': 'p_mandelson', 'cadre': '50% 30%',
+                  'visuel': [('frise', [('Février 2026', 'Il quitte le Labour et les Lords après des révélations sur Jeffrey Epstein ; enquête de police.', True),
+                                        ('Septembre 2025', 'Renvoyé de son poste d’ambassadeur à Washington.', False),
+                                        ('1998 et 2001', 'Deux démissions du gouvernement Blair, pour un prêt caché puis une affaire de passeports.', False)])],
+                  'recit': 'Ancien producteur de télévision, il refait l’image du Labour dès les années 1980, puis organise la victoire de 1997 : messages simples, journalistes tenus de près, c’est le <b>« spin »</b>. En 1998, il se dit « intensément détendu » face à ceux qui deviennent « immensément riches », pourvu qu’ils paient leurs impôts : une phrase qui résume, pour ses critiques, la <b>dérive</b> de New Labour.',
+                  'en': 'Peter Mandelson, the master of spin, said New Labour was “intensely relaxed about people getting filthy rich”, as long as they paid their taxes.'},
+    'brown': {'nom': 'Gordon Brown', 'role': 'Chancelier 1997-2007 · Premier ministre 2007-2010', 'img': 'p_brown', 'cadre': '50% 35%',
+              'visuel': [('frise', [('11 mai 2010', 'Il quitte Downing Street.', True), ('27 juin 2007', 'Il succède à Tony Blair.', False),
+                                    ('2 mai 1997', 'Chancelier de l’Échiquier.', False), ('1983', 'Élu député en Écosse.', False)])],
+              'recit': 'Écossais, docteur en histoire, il forme avec Blair le <b>tandem</b> qui invente New Labour, puis devient son rival : il attend dix ans son tour. Aux Finances, il vante la « prudence » tout en finançant la hausse des dépenses sociales. Premier ministre en pleine crise, il sauve les banques mais perd les élections de 2010. Il devient ensuite envoyé spécial de l’ONU pour l’<b>éducation</b>.',
+              'en': 'As Chancellor, Gordon Brown made Labour credible on the economy; as Prime Minister, he steered Britain through the 2008 crash but lost power in 2010.'},
+    'cook': {'nom': 'Robin Cook', 'role': 'Ministre des Affaires étrangères · 1997-2001', 'img': 'p_cook', 'cadre': '50% 30%',
+             'visuel': [('chiffres', [('17 mars 2003', 'sa démission, la veille du vote', True), ('59 ans', 'son âge à sa mort, en 2005', False)])],
+             'recit': 'Figure de l’aile gauche du parti, il promet en 1997 une politique étrangère dotée d’une « <b>dimension éthique</b> ». Chargé en 2001 des relations du gouvernement avec les Communes, il démissionne pour ne pas voter la guerre. Dans un discours salué debout par les députés, il affirme que l’Irak n’a « probablement pas d’armes de destruction massive » : les faits lui donnent <b>raison</b>.',
+             'en': 'Robin Cook resigned from the Cabinet on the eve of the Iraq vote, warning that Iraq probably had no weapons of mass destruction.'},
+}
+
+
+EXPL_EN = [
+    [_e('London · 29 April 1995', 'The rewriting of Clause IV',
+        [('duo', ('The 1918 clause', '“Common ownership of the means of production, distribution and exchange”.'),
+                 ('The 1995 clause', '“A dynamic economy, serving the public interest”, in which the market is joined with co-operation.'))],
+        'For the old left, this text drafted by the Webbs was <b>sacred</b>: in 1959, the party leader Hugh Gaitskell had already tried to drop it, and had been forced to back down. Blair succeeded where he had failed, after months of debate. The message to voters was clear: Labour no longer wanted to <b>nationalise</b> the economy; it accepted the market.',
+        'By rewriting Clause IV in 1995, Tony Blair ended Labour’s commitment to common ownership and accepted the market economy.')],
+    [_e('Election campaign · spring 1997', 'The pledge card',
+        [('liste', 'The five pledges on the card', ['Class sizes of 30 or under for 5 to 7 year olds', 'Fast-track punishment for persistent young offenders', 'An extra 100,000 patients treated to cut waiting lists', '250,000 under-25s off benefit and into work', 'Tough rules on spending and borrowing, low inflation'], 4)],
+        'Labour had lost four elections in a row, and the Conservatives accused it of wanting to spend without limit. The card answered with <b>small, precise, costed</b> promises: each said where the money would come from, such as a windfall levy on the privatised utilities to fund jobs for the young. It also let voters <b>check</b> later whether the government had kept its word.',
+        'Labour’s 1997 pledge card offered five small, costed promises designed to show voters that the party could be trusted with their money.'),
+     _e('London · 6 May 1997', 'The independence of the Bank of England',
+        [('duo', ('Before', 'The Chancellor of the Exchequer set interest rates, sometimes with one eye on the next election.'),
+                 ('After', 'A nine-member committee at the Bank sets rates to keep inflation at 2.5%.'))],
+        'Brown took everyone by surprise, even the Governor of the Bank, told only the day before, a bank holiday. He removed ministers’ temptation to cut rates before a vote to boost the economy. For a left-wing government, it was a bold gesture: it handed monetary policy to <b>independent experts</b>. Brown called it the most <b>radical</b> reform of the Bank since its foundation.',
+        'Days after the 1997 election, Gordon Brown gave the Bank of England control of interest rates to prove that Labour could be trusted with the economy.')],
+    [_e('United Kingdom · 1 April 1999', 'The national minimum wage',
+        [('frise', [('April 2016', 'The Conservatives raise it for over-25s and rename it the “National Living Wage”.', False),
+                    ('1 April 1999', 'The first national minimum wage, reviewed every year on the advice of an independent commission.', True),
+                    ('1998', 'The law is passed, despite Conservative opposition.', False)])],
+        'Before 1999, no minimum wage applied across the whole country: in cleaning, catering or security, nothing prevented poverty pay. Many economists feared that up to <b>two million jobs</b> would be lost. Nothing of the kind happened. The measure became a <b>consensus</b>, to the point that the right made it its own.',
+        'The national minimum wage, introduced in 1999 against warnings of mass job losses, has since become a cross-party consensus.'),
+     _e('Labour conference in Blackpool · 1996', '“Education, education, education”',
+        [('chiffres', [('3 times', 'the same word for a single priority', False), ('5-6%', 'real-terms rise per year in spending per pupil (1997-2010)', True)])],
+        'By repeating the same word three times, Blair made schools the <b>top priority</b> of his future government, and the hall roared its approval. For the Third Way, education was the best social policy: rather than handing out benefits, the state should give everyone the means to <b>find work</b> in a globalised economy.',
+        'Blair’s pledge of “education, education, education” reflected the Third Way belief that the state should invest in people rather than simply support them.')],
+    [_e('London · 24 September 2002', 'The “45 minutes” dossier',
+        [('duo', ('What the dossier says', 'Some of Iraq’s chemical or biological weapons could be ready “within 45 minutes”.'),
+                 ('What we learn later', 'The claim referred to short-range battlefield weapons, and no weapons are found.'))],
+        'The document opened with a foreword signed by Blair, and the tabloids seized on it: “Brits 45 mins from doom”, ran the Sun. Yet intelligence experts had judged some of its claims <b>overstated</b>. In 2003, a BBC journalist accused Downing Street of having “sexed up” the dossier: the phrase <b>“sexed up”</b> has stuck to the affair ever since.',
+        'The September 2002 dossier, with its claim that Iraq could deploy weapons within 45 minutes, came to symbolise how the case for war was oversold.'),
+     _e('London · 6 July 2016', 'The Chilcot report',
+        [('chiffres', [('7 years', 'of inquiry', False), ('2.6m', 'words', False), ('179', 'British service personnel killed in Iraq', True)])],
+        'Commissioned by Gordon Brown in 2009, Sir John Chilcot’s inquiry concluded that Saddam Hussein posed <b>no imminent threat</b> in March 2003, that peaceful options had not been exhausted and that planning for the aftermath had been “wholly inadequate”. Blair replied that he had neither lied nor falsified intelligence, but he never regained the country’s <b>trust</b>.',
+        'The 2016 Chilcot report found that Britain went to war in Iraq before peaceful options had been exhausted.')],
+    [_e('Newcastle and the whole country · September 2007', 'The run on Northern Rock',
+        [('chiffres', [('1866', 'the last comparable bank run', False), ('Feb 2008', 'the bank is taken into public ownership', True)])],
+        'Northern Rock lent heavily for mortgages while borrowing money itself every day on the markets. When the US <b>subprime</b> crisis froze those markets in the summer of 2007, it could no longer raise funds and turned to the Bank of England for help. The news sparked panic until the state guaranteed deposits. With no buyer found, the government finally <b>nationalised</b> it.',
+        'The run on Northern Rock in 2007, the first in Britain since 1866, revealed how fragile a growth model built on credit had become.'),
+     _e('London · 8 October 2008', 'The bank rescue plan',
+        [('chiffres', [('£50bn', 'to recapitalise the banks', False), ('84%', 'of RBS owned by the state at its peak', True), ('£33bn', 'final net cost (2021 estimate)', False)])],
+        'Rather than simply lending to the banks, Brown and his Chancellor Alistair Darling chose to <b>buy stakes</b> in them: the state became a shareholder, and the banks could lend again. Washington and European capitals followed suit. Brown was so proud that in December, in the Commons, he blurted out “we not only saved the world”, before correcting himself amid laughter: “the banks”.',
+        'In October 2008, Gordon Brown’s government recapitalised Britain’s banks, a model soon copied across Europe and in the United States.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'blair': {'nom': 'Tony Blair', 'role': 'Labour Prime Minister · 1997-2007', 'img': 'p_blair', 'cadre': '50% 35%',
+              'visuel': [('chiffres', [('43', 'his age on taking office, the youngest since 1812', False), ('10 years', 'in Downing Street, a Labour record', True)])],
+              'recit': 'A barrister elected MP in 1983, he became Labour leader in 1994, after the sudden death of John Smith. He transformed the party, brought it back to power and left Downing Street in 2007. Admired for his <b>political skill</b>, he remains <b>controversial</b> over the Iraq War. Since then, he has advised foreign governments through his institute.',
+              'en': 'Tony Blair, Labour’s longest-serving Prime Minister, modernised his party but saw his legacy overshadowed by the Iraq War.'},
+    'giddens': {'nom': 'Anthony Giddens', 'role': 'Sociologist · Director of the LSE, 1997-2003', 'img': 'p_giddens', 'cadre': '50% 30%',
+                'visuel': [('liste', 'Three ways according to Giddens', ['Old social democracy: the state owns and runs', 'Neoliberalism: the market alone decides', 'The Third Way: a state that invests in people'], 2)],
+                'recit': 'A leading sociologist, he published “The Third Way” in 1998, subtitled “The Renewal of Social Democracy”. In his view, globalisation ruled out a return to nationalisation: the left should instead give individuals the means to adapt. His motto sums up the spirit of New Labour: “<b>no rights without responsibilities</b>”. Yet he denies ever having been Blair’s adviser.',
+                'en': 'Anthony Giddens’s The Third Way (1998) gave New Labour its motto: “no rights without responsibilities”.'},
+    'mandelson': {'nom': 'Peter Mandelson', 'role': 'New Labour strategist, minister · 1997-2010', 'img': 'p_mandelson', 'cadre': '50% 30%',
+                  'visuel': [('frise', [('February 2026', 'He leaves Labour and the Lords after revelations about Jeffrey Epstein; police inquiry.', True),
+                                        ('September 2025', 'Sacked as ambassador in Washington.', False),
+                                        ('1998 and 2001', 'Two resignations from Blair’s government, over a hidden loan, then a passport affair.', False)])],
+                  'recit': 'A former television producer, he remade Labour’s image from the 1980s, then masterminded the 1997 victory: simple messages, journalists kept on a tight rein, in a word <b>“spin”</b>. In 1998, he said he was “intensely relaxed about people getting filthy rich”, as long as they paid their taxes: for his critics, a phrase that sums up how New Labour <b>lost its way</b>.',
+                  'en': 'Peter Mandelson, the master of spin, said New Labour was “intensely relaxed about people getting filthy rich”, as long as they paid their taxes.'},
+    'brown': {'nom': 'Gordon Brown', 'role': 'Chancellor 1997-2007 · Prime Minister 2007-2010', 'img': 'p_brown', 'cadre': '50% 35%',
+              'visuel': [('frise', [('11 May 2010', 'He leaves Downing Street.', True), ('27 June 2007', 'He succeeds Tony Blair.', False),
+                                    ('2 May 1997', 'Chancellor of the Exchequer.', False), ('1983', 'Elected MP in Scotland.', False)])],
+              'recit': 'A Scot with a doctorate in history, he formed with Blair the <b>double act</b> that invented New Labour, then became his rival, waiting ten years for his turn. At the Treasury, he preached “prudence” while funding a rise in social spending. Prime Minister in the middle of the crisis, he saved the banks but lost the 2010 election. He then became UN Special Envoy for Global <b>Education</b>.',
+              'en': 'As Chancellor, Gordon Brown made Labour credible on the economy; as Prime Minister, he steered Britain through the 2008 crash but lost power in 2010.'},
+    'cook': {'nom': 'Robin Cook', 'role': 'Foreign Secretary · 1997-2001', 'img': 'p_cook', 'cadre': '50% 30%',
+             'visuel': [('chiffres', [('17 March 2003', 'his resignation, on the eve of the vote', True), ('59', 'his age when he died, in 2005', False)])],
+             'recit': 'A leading figure on the left of the party, he promised in 1997 a foreign policy with an “<b>ethical dimension</b>”. Made Leader of the House of Commons in 2001, he resigned rather than vote for war. In a speech that won a standing ovation from MPs, he said Iraq “probably has no weapons of mass destruction”: events proved him <b>right</b>.',
+             'en': 'Robin Cook resigned from the Cabinet on the eve of the Iraq vote, warning that Iraq probably had no weapons of mass destruction.'},
 }
