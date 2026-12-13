@@ -67,7 +67,9 @@ def main():
             if largeur == 1280:
                 J = pg.evaluate('window.JOUR')
                 regle(not erreurs, 'Aucune erreur JavaScript', '; '.join(erreurs[:3]))
-                reperes = pg.evaluate("[...new Set([...document.querySelectorAll('.texte .g')].map(g => +g.dataset.g))]")
+                sel = "'.q2-lire .q2-m'" if J.get('modele') == 2 else "'.texte .g'"
+                cle = 'p' if J.get('modele') == 2 else 'g'
+                reperes = pg.evaluate("[...new Set([...document.querySelectorAll(%s)].map(g => +g.dataset.%s))]" % (sel, cle))
                 attendus = list(range(1, len(J['grammaire']) + 1))
                 regle(sorted(reperes) == attendus, 'Un repère [n|…] dans le texte pour chaque carte de grammaire',
                       'repères %s, cartes %s' % (sorted(reperes), attendus))
@@ -90,6 +92,30 @@ def main():
         incomplets = [c.get('titre', '?') for c in g if not complet(c)]
         regle(not incomplets, 'Grammaire au format complet (regle, blocs, declic, 3 etapes, cas, 2 pieges, retenir)',
               ', '.join(incomplets))
+    if J.get('modele') == 2:
+        # Nouvelle page du jour (quotidien-2.js, décembre 2026 ; jour 1 d'anglais = modèle)
+        sans = [c.get('titre', '?') for c in g
+                if not (c.get('court') and c.get('memo') and (c.get('schema') or {}).get('type'))]
+        regle(not sans, 'Chaque point a « court », « memo » et un schéma (note de la marge et schéma du point)', ', '.join(sans))
+        sans = ['%s %d' % (n, i + 1) for n in ('version', 'theme') for i, x in enumerate(J[n])
+                if not (2 <= len(x.get('passages') or []) <= 3
+                        and all(pa.get('src') and pa.get('trad') and pa.get('type') and pa.get('pourquoi') for pa in x['passages']))]
+        regle(not sans, 'Traduction : 2 ou 3 passages expliqués par phrase (src, trad, type, pourquoi)', ', '.join(sans))
+        # Le thème ne doit pas ressembler à la version (sinon il est trop simple)
+        vides = set('the a an of to in on and or for with by at from it its is are was were has have had be been this that their his her they he she as not but will would can could which who'.split())
+        def mots(t):
+            return {m for m in re.findall(r"[a-z']+", t.lower().replace('’', "'")) if m not in vides and len(m) > 2}
+        def ngrammes(t, n=3):
+            l = re.findall(r"[a-z']+", t.lower().replace('’', "'"))
+            return {' '.join(l[i:i + n]) for i in range(len(l) - n + 1)}
+        proches = []
+        for i, th in enumerate(J['theme']):
+            for j, v in enumerate(J['version']):
+                a_, b_ = mots(th['en']), mots(v['en'])
+                commun = len(a_ & b_) / max(1, min(len(a_), len(b_)))
+                if commun > 0.4 or ngrammes(th['en']) & ngrammes(v['en']):
+                    proches.append('thème %d ≈ version %d' % (i + 1, j + 1))
+        regle(not proches, 'Le thème ne ressemble pas à la version (ni mêmes mots, ni mêmes tournures)', ', '.join(proches))
     regle(4 <= len(J.get('aussi', [])) <= 8, '4 à 8 points dans « Et aussi »', str(len(J.get('aussi', []))))
     ess, th = J['vocabulaire']['essentiels'], J['vocabulaire']['theme']['mots']
     regle(12 <= len(ess) <= 14 and len(ess) % 2 == 0, '12 à 14 essentiels, nombre pair', str(len(ess)))
@@ -125,6 +151,13 @@ def main():
             absents += [(l['lecon'], l.get('ancre'))]
     for a in J.get('aussi', []):
         absents += [(a.get('lecon'), a.get('ancre'))]
+    for x in J['version'] + J['theme']:
+        for pa in x.get('passages') or []:
+            l = pa.get('lien') or {}
+            if l.get('lecon'):
+                absents += [(l['lecon'], l.get('ancre'))]
+            if l.get('point'):
+                assert 1 <= l['point'] <= len(g), 'passage qui renvoie au point %s' % l['point']
     manquants = []
     for n, ancre in absents:
         f = langue_dir / ('lecon%s.html' % n)
@@ -137,9 +170,15 @@ def main():
     une = re.search(r'<a class="une[^"]*" href="([^"]+)"', index)
     regle(bool(une) and une.group(1) == page.name, 'Carte « Le texte du jour » de l\'index sur ce jour',
           une.group(1) if une else 'carte introuvable')
-    premiere = re.search(r'<a class="jour-card[^"]*" href="([^"]+)" data-date="([^"]+)"', index)
-    regle(bool(premiere) and premiere.group(1) == page.name and premiere.group(2) == date,
-          'Ce jour en tête de la grille « Tous les jours »', premiere.group(0) if premiere else 'grille vide')
+    if 'QUOTIDIEN_JOURS' in index:
+        premiere = re.search(r"QUOTIDIEN_JOURS = \[\s*\{ date: '([^']+)', numero: (\d+)", index)
+        regle(bool(premiere) and premiere.group(1) == date and int(premiere.group(2)) == J.get('numero'),
+              'Ce jour en tête de QUOTIDIEN_JOURS (index), avec le bon numéro', premiere.group(0) if premiere else 'liste vide')
+        regle(('data-date="%s"' % date) in index, 'La carte « Le texte du jour » porte data-date="%s"' % date)
+    else:
+        premiere = re.search(r'<a class="jour-card[^"]*" href="([^"]+)" data-date="([^"]+)"', index)
+        regle(bool(premiere) and premiere.group(1) == page.name and premiere.group(2) == date,
+              'Ce jour en tête de la grille « Tous les jours »', premiere.group(0) if premiere else 'grille vide')
     accueil = (langue_dir / 'index.html').read_text(encoding='utf-8')
     regle(('quotidien/' + page.name) in accueil, 'Carte « Le texte du jour » de la page %s à jour' % langue)
     flash = RACINE / 'flashcards/donnees/catalogue.js'
