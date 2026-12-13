@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Défense : Macron appelle l'armée à un « effort existentiel » face au « cinquième âge de la guerre »",
+"url": "actualites/fr/articles/france-macron-ecole-de-guerre-cinquieme-age-guerre-ia-2026.html",
+"image": "actualites/fr/images/france-macron-ecole-de-guerre-cinquieme-age-guerre-ia-2026.webp",
+"date": "2026-12-13T09:46:54+00:00"
+},
+{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
