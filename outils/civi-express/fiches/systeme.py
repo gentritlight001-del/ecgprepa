@@ -58,6 +58,8 @@ FICHE = {
         'porte': 'images/systeme-downing-street.webp',
         'pmqs': 'images/systeme-pmqs.webp',
         'cour': 'images/systeme-cour-supreme.webp',
+        'p_dicey': 'images/systeme-portrait-dicey.webp', 'p_johnson': 'images/systeme-portrait-johnson.webp',
+        'p_hailsham': 'images/systeme-portrait-hailsham.webp', 'p_miller': 'images/systeme-portrait-miller.webp',
         'article': '../../../../actualites/en/images/uk-starmer-resignation-2026.webp',
     },
     'mots': [
@@ -94,8 +96,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'Royaume-Uni · Fiche 05 · à lire en 5 minutes',
-        'maj': '8 décembre 2026',
+        'hauteur_idees': 593,
+        'ligne': 'Royaume-Uni · Fiche 05 · à lire en 10 minutes',
+        'maj': '13 décembre 2026',
         'titre_h1': 'Le système<br>politique',
         'intro': ('Le Royaume-Uni est une <strong>monarchie parlementaire</strong> : le roi règne, mais c’est le '
                   '<strong>Parlement de Westminster</strong> qui fait la loi et le Premier ministre qui gouverne. Ce système, '
@@ -198,8 +201,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United Kingdom · Fiche 05 · 5-minute read',
-        'maj': '8 December 2026',
+        'hauteur_idees': 537,
+        'ligne': 'United Kingdom · Fiche 05 · 10-minute read',
+        'maj': '13 December 2026',
         'titre_h1': 'The political<br>system',
         'intro': ('The United Kingdom is a <strong>parliamentary monarchy</strong>: the King reigns, but it is the '
                   '<strong>Westminster Parliament</strong> that makes the law and the Prime Minister who governs. Copied all '
