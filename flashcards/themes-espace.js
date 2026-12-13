@@ -49,7 +49,7 @@
     return CHARGES[cle];
   }
 
-  /* Phrase française du thème, avec les mots de cartes (vert si l'élève les connaît) et les mots nouveaux (pointillés) */
+  /* Phrase française du thème, avec les mots de cartes (vert si l'élève les connaît) et les mots ou expressions difficiles (pointillés) */
   function phraseFr(D, p) {
     var k = 0;
     return typo(esc(p.fr)).replace(/\(\((.+?)\)\)|\[\[(.+?)\]\]/g, function (x, carte, aide) {
@@ -106,7 +106,7 @@
     if (T) T.phrases.forEach(function (p) { (p.cartes || []).forEach(function (c) { if (connue(D, c.id)) connus++; else nouveaux++; }); nouveaux += (p.aides || []).length; });
     var leg = [];
     if (connus) leg.push('<span><span class="t2-connu">' + t('souligné en vert') + '</span>' + t(' : ' + pl(connus, 'mot') + ' de tes flashcards') + '</span>');
-    if (nouveaux) leg.push('<span><span class="t2-nouveau">' + t('en pointillés') + '</span>' + t(' : ' + pl(nouveaux, 'mot nouveau', 'mots nouveaux') + ', avec leur traduction') + '</span>');
+    if (nouveaux) leg.push('<span><span class="t2-nouveau">' + t('en pointillés') + '</span>' + t(' : ' + (nouveaux > 1 ? nouveaux + ' mots ou expressions difficiles' : 'un mot ou une expression difficile') + ', avec leur traduction') + '</span>');
     if (T && T.source) leg.push('<span>' + t('Source : ' + T.source.media + (T.source.date ? ', ' + T.source.date : '')) + '</span>');
     var bas = R
       ? '<div class="t2-une-fait">' + t('Tu as fait ce thème : ') + '<b>' + t(note(R.n || 0) + ' / 20') + '</b><a class="t2-btn" href="' + lien + '">Voir ma correction</a></div>'
