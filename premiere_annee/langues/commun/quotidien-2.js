@@ -502,7 +502,21 @@
       reg.innerHTML = '<div class="q2-lab">Ma régularité</div><div class="q2-anneau"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#24252c" stroke-width="12"></circle>' +
         (part > 0 ? '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#3b5bdb" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (per * part).toFixed(1) + ' ' + per.toFixed(1) + '" transform="rotate(-90 80 80)"></circle>' : '') + '</svg>' +
         '<div><b>' + nFaits + '</b><span>jour' + (nFaits > 1 ? 's' : '') + ' sur ' + JOURS.length + '</span></div></div>' +
-        '<div class="q2-reg-chiffres"><div><b>' + serie + '</b><span>' + (serie > 1 ? 'jours de suite' : 'jour de suite') + '</span></div><div><b>' + record + '</b><span>record</span></div></div>';
+        '<div class="q2-reg-chiffres"><div><b>' + serie + '</b><span>' + (serie > 1 ? 'jours de suite' : 'jour de suite') + '</span></div><div><b>' + record + '</b><span>record</span></div></div>' + semaine();
+    }
+
+    /* Les 7 derniers jours : fait, à faire (texte en ligne) ou pas de texte */
+    function semaine() {
+      var dispo = {}, h = '', auj = new Date();
+      JOURS.forEach(function (j) { dispo[j.date] = 1; });
+      for (var k = 6; k >= 0; k--) {
+        var d = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - k);
+        var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        var st = dispo[iso] ? statut(iso) : 'vide';
+        var lettre = 'DLMMJVS'.charAt(d.getDay());
+        h += (dispo[iso] ? '<a href="jour-' + iso + '.html"' : '<span') + ' class="q2-rs ' + st + (k === 0 ? ' auj' : '') + '" title="' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '"><i></i><span>' + lettre + '</span>' + (dispo[iso] ? '</a>' : '</span>');
+      }
+      return '<div class="q2-reg-sem"><div class="q2-lab">Les 7 derniers jours</div><div class="q2-rs-l">' + h + '</div></div>';
     }
 
     /* Les points de grammaire des textes : les leçons qui reviennent le plus */
