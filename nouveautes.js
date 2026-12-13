@@ -1,6 +1,33 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Serbie",
+"titre": "Serbie : explosions à l'usine d'explosifs Prva Iskra de Barič, près de Belgrade, au moins 11 morts",
+"url": "actualites/monde/articles/serbie-baric-prva-iskra-explosions-usine-explosifs-2026.html",
+"image": "actualites/monde/images/serbie-baric-prva-iskra-explosions-usine-explosifs-2026.webp",
+"date": "2026-12-13T09:56:15+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Israël",
+"titre": "Israël : Eisenkot obtient la confiance de la Knesset (58 voix contre 50), fin de l'ère Netanyahou",
+"url": "actualites/monde/articles/israel-eisenkot-confiance-knesset-fin-ere-netanyahou-2026.html",
+"image": "actualites/monde/images/israel-eisenkot-confiance-knesset-fin-ere-netanyahou-2026.webp",
+"date": "2026-12-13T09:56:15+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "Belgique",
+"titre": "Belgique : le gouvernement De Wever tombe, le roi accepte la démission après l'échec du budget",
+"url": "actualites/fr/articles/belgique-de-wever-demission-gouvernement-budget-2026.html",
+"image": "actualites/fr/images/belgique-de-wever-demission-gouvernement-budget-2026.webp",
+"date": "2026-12-13T09:56:15+00:00"
+},
+{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1388,24 +1415,6 @@ window.ECG_NOUVEAUTES = [
 "url": "deuxieme_annee/maths/chapitre2.html",
 "image": "",
 "date": "2026-11-08T16:39:44+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Bourse : le krach des valeurs tech et IA, né des midterms, secoue les marchés du monde entier",
-"url": "actualites/monde/articles/bourse-krach-tech-ia-midterms-2026.html",
-"image": "actualites/monde/images/bourse-krach-tech-ia-midterms-2026.webp",
-"date": "2026-11-08T08:24:13+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Nouvelle-Zélande",
-"titre": "Nouvelle-Zélande : élections au coude-à-coude, tout dépend des votes spéciaux et d'Opportunity",
-"url": "actualites/monde/articles/nouvelle-zelande-elections-generales-2026.html",
-"image": "actualites/monde/images/nouvelle-zelande-elections-generales-2026.webp",
-"date": "2026-11-08T08:16:21+00:00"
 },
 {
 "t": "fr",
