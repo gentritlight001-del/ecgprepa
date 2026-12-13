@@ -1670,7 +1670,7 @@ propriétaire (règle « maquette d'abord », section 1).
   industrielle (02), Thatcher (03), New Labour (04), un sous-agent par fiche avec les consignes communes, puis relecture et contrôle
   (marges des panneaux, vide sous le texte, 390 px). Portraits `<préfixe>-portrait-<nom>.webp`. Attention : `fiche.py --site` efface
   les balises `og:`/`twitter:` de la page (description et canonical restent) : les remettre depuis `git show HEAD:<page>` ou relancer
-  `outils/images-partage.py`. Lot suivant : fiches 05 à 08 (système politique, monarchie, Lords, partis).
+  `outils/images-partage.py`. Lot 2 en ligne (13 décembre 2026) : système politique (05), monarchie (06), Lords (07), partis (08) ; une personne déjà présentée dans une fiche voisine (Boris Johnson, Starmer, Farage) peut revenir, mais son récit ne répète pas celui de l'autre fiche. Lot suivant : fiches 09 à 12 (Écosse, pays de Galles, Irlande du Nord, identité anglaise).
 - **Consignes valables pour TOUTES les fiches express** (propriétaire, 6 décembre 2026 : « ça vaut pour chaque fiche ») : des **idées claires, efficaces, utiles,
   réutilisables facilement dans une copie** (chaque idée = une thèse en titre, qu'on peut recopier comme argument, puis 2 ou 3 phrases courtes) ; **peu de chiffres, seulement
   les pertinents** (un par idée au plus, pas de noms propres inutiles : noms de sénateurs, etc.) ; **jamais « selon Brookings », « d'après Gallup », « (NPR) » dans les idées, les chiffres ni les dates** (« ça ne sert à rien de retenir ça » : les sources ne sont citées que dans « Sources to cite ») ; l'introduction **parle du sujet lui-même** et ne résume pas les 5 idées ;

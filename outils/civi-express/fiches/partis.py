@@ -66,7 +66,7 @@ ne sont pas répétés dans le cours ; aucune des 5 dates n'y figure. Vérifié 
 De mémoire : Hardie au travail dans les mines dès l'enfance ; la Taff Vale Railway qui transportait le charbon gallois ; les
 députés ouvriers « lib-lab » d'avant 1900 ; Roy Jenkins ancien ministre travailliste ; l'impopularité de Clegg après son entrée
 au gouvernement ; Liz Truss députée de South West Norfolk depuis 2010 ; Hackney longtemps tenu par le Labour ; les positions
-de Polanski sur les loyers et l'impôt sur les grandes fortunes ; Farage ancien courtier ; le partygate ; Starmer qui ramène le
+de Polanski sur les loyers et l'impôt sur les grandes fortunes ; Farage ancien courtier ; Starmer qui ramène le
 Labour au centre ; l'impopularité rapide du gouvernement Starmer.
 """
 
@@ -434,7 +434,7 @@ TEXTE['fr']['personnes'] = {
     'johnson': {'nom': 'Boris Johnson', 'role': 'Premier ministre conservateur · 2019-2022', 'img': 'p_johnson', 'cadre': '50% 30%',
                 'visuel': [('frise', [('12 déc. 2019', 'Victoire écrasante aux élections.', True), ('24 juillet 2019', 'Premier ministre.', False),
                                       ('2008-2016', 'Maire de Londres.', False)])],
-                'recit': 'Ancien journaliste, il est l’une des figures de la campagne pour le Brexit. Son style, fait de formules et de provocations, séduit des électeurs qui n’avaient jamais voté conservateur. Mais le « <b>partygate</b> », les fêtes organisées à Downing Street pendant le confinement, use sa popularité : <b>lâché</b> par son parti, il quitte le pouvoir en 2022.',
+                'recit': 'Ancien journaliste, il est l’une des figures de la campagne pour le Brexit. Son style, fait de formules et de provocations, séduit des électeurs qui n’avaient jamais voté conservateur. Mais cette coalition tient surtout à <b>sa personne</b> et au Brexit : une fois le Brexit fait, ces électeurs se détournent vite des conservateurs, comme le montre <b>2024</b>.',
                 'en': 'Boris Johnson’s promise to “get Brexit done” brought working-class voters to the Conservatives.'},
     'starmer': {'nom': 'Keir Starmer', 'role': 'Premier ministre travailliste · 2024-2026', 'img': 'p_starmer', 'cadre': '45% 30%',
                 'visuel': [('frise', [('5 juillet 2024', 'Premier ministre.', True), ('4 avril 2020', 'Chef du Labour.', False),
@@ -511,7 +511,7 @@ TEXTE['en']['personnes'] = {
     'johnson': {'nom': 'Boris Johnson', 'role': 'Conservative Prime Minister · 2019-2022', 'img': 'p_johnson', 'cadre': '50% 30%',
                 'visuel': [('frise', [('12 Dec. 2019', 'A crushing election victory.', True), ('24 July 2019', 'Prime Minister.', False),
                                       ('2008-2016', 'Mayor of London.', False)])],
-                'recit': 'A former journalist, he was one of the leading figures of the campaign for Brexit. His style, full of one-liners and provocations, won over voters who had never voted Conservative. But “<b>partygate</b>”, the parties held in Downing Street during lockdown, wore down his popularity: <b>abandoned</b> by his party, he left office in 2022.',
+                'recit': 'A former journalist, he was one of the leading figures of the campaign for Brexit. His style, full of one-liners and provocations, won over voters who had never voted Conservative. But that coalition rested largely on <b>his own appeal</b> and on Brexit: once Brexit was done, those voters soon turned away from the Conservatives, as <b>2024</b> showed.',
                 'en': 'Boris Johnson’s promise to “get Brexit done” brought working-class voters to the Conservatives.'},
     'starmer': {'nom': 'Keir Starmer', 'role': 'Labour Prime Minister · 2024-2026', 'img': 'p_starmer', 'cadre': '45% 30%',
                 'visuel': [('frise', [('5 July 2024', 'Prime Minister.', True), ('4 April 2020', 'Labour leader.', False),
