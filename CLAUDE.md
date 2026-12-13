@@ -530,7 +530,12 @@ page pays ou région :
   Ajouter un chapitre = copier une ligne `chapter-item` de `.ci-liste` et mettre à jour le compteur
   `.ci-compte`. Sous-titre (`.ci-intro`) : une phrase de présentation de 2 lignes au plus, sans énumérer les cours ni « Les N chapitres… » (modèle : celui de l'HGG). Titre
   sur 2 lignes au plus (`ci-titre long` réduit la taille si besoin). Les cartes « fiche du jour » /
-  « texte du jour » (`colles-card`) sont une pastille d'une ligne dans l'en-tête et gardent leur balisage.
+  « texte du jour » (`colles-card`) sont une pastille d'une ligne dans l'en-tête et gardent leur balisage. **Index de langues de 1re année**
+  (anglais, espagnol, allemand ; maquette I validée par le propriétaire le 13 décembre 2026, toile https://claude.ai/artifact/5oHL8PwBqWZQE35ZjTQhyT) :
+  même habillage, mais dans le héros seulement deux boutons, « Voir les N leçons » (`ci-btn plein`, vers `#lecons`) et « Mes flashcards » ;
+  sous le héros, une section `section.ci-zone.ci-quot` « Au quotidien » (lien « Tout l'espace au quotidien → ») avec deux cartes discrètes
+  `a.ci-jour` (vignette, étiquette, titre, ligne grise) : le texte du jour (écrite à la main, voir « Procédure d'un nouveau jour ») et le thème
+  du jour (`#ci-theme`, rempli par le script de la page depuis `flashcards/themes/`, caché s'il n'y en a pas). Liste des leçons inchangée (pas de familles : refusé).
   Index d'HGG (1re et 2e année), d'ESH (1re année) et de philo (1re et 2e année) : liste à vignettes (`body.ci-vignettes`,
   `.ci-vig`) : chaque ligne montre une vignette (`vignettes/chapitre-N.webp`, 360 px, WebP), à créer pour tout nouveau
   chapitre : l'image du héros en HGG, une photo ou un tableau libre de droits (Commons) qui évoque le chapitre en ESH et en philo.
@@ -1441,7 +1446,8 @@ jusqu'à la mise en ligne :
 4. `index.html` de la langue : la carte `.une` pointe sur le nouveau jour (lien, image de
    l'article `../../../../actualites/<code>/images/<image>` et un `aria-label` qui décrit ce que la
    photo montre vraiment, « Jour N · <Jour> <date> », titre) ; nouvelle carte en tête de
-   `jours-grid`. Carte « Le texte du jour » de `premiere_annee/langues/<langue>/index.html` mise à jour.
+   `jours-grid`. Carte « Le texte du jour » de `premiere_annee/langues/<langue>/index.html` mise à jour (`a.ci-jour` de la section « Au quotidien » : lien,
+   image `../../../actualites/<code>/images/<image>`, « Le texte du jour · Jour N », titre, « <Jour> <date> · lire, comprendre, traduire »).
    **Nouvelle formule (anglais, espagnol, allemand)** : la carte `.une q2-une` (lien, `data-date`, image, `aria-label`, « Le texte du jour · Jour N ·
    <Jour> <date> », titre, chapeau) et une entrée **en tête** de `QUOTIDIEN_JOURS` (`date`, `numero`, `titre`, `image`,
    `lecons` = numéros des leçons des points du jour, dans l'ordre, `mots` = nombre de mots des deux listes) ; pas de `jours-grid`.
@@ -2294,7 +2300,7 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   flashcards » ; « Tous les thèmes » (recherche, les 5 derniers par mois, « Voir les N thèmes précédents ») et le calendrier à droite
   (mêmes couleurs, encadré jaune = à faire). Pas de « Mes dernières fautes » (refusé : « ça prend de l'espace pour rien »).
   Entrées : carte « Le thème du jour » sous « Le texte du jour » dans `premiere_annee/langues/anglais/quotidien/index.html`
-  (`#theme-jour`, `.theme-jour` de `quotidien.css`) et pastille « Le thème du jour » (`#cc-theme`) dans l'index d'anglais, toutes
+  (`#theme-jour`, `.theme-jour` de `quotidien.css`) et carte « Le thème du jour » (`#ci-theme`) dans l'index de chaque langue, toutes
   deux remplies par un petit script qui lit `liste.js` : **rien à mettre à jour à la main** chaque jour.
 - **Page du thème** (`theme.html`, `theme.js`) : en-tête avec la **photo de l'article** à droite (champ `image` du thème :
   `{ src (depuis la racine du site), alt, legende, credit }`, photo d'un article du site quand il y en a une, sinon demander au
