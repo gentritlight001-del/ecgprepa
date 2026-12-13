@@ -32,6 +32,40 @@ renonciation de Tony Benn en juillet 1963 ; abandon de la réforme de Harold Wil
 août 2012 ; House of Lords Reform Act de mai 2014 (démission possible) ; Lord Stirrup, ancien chef d'état-major des armées,
 crossbencher ; Lord Falconer, porteur du texte sur l'aide à mourir aux Lords.
 Photos : voir les légendes et la réponse de mise en ligne.
+
+Réécrite le 13 décembre 2026 (maquettes K et R1, comme la fiche 18) : un champ `cours` de deux paragraphes par idée, exemples en
+rouge expliqués au survol (EXPL_FR, EXPL_EN), personnes en bleu (`personnes`). Exemples : le « budget du peuple » (1909-1910) et
+l'interdiction de la chasse au renard (2004) ; l'accord Salisbury-Addison (1945) et la baisse des crédits d'impôt (2015) ; l'affaire
+de l'argent contre les honneurs (2006-2007) ; le compromis Weatherill (1999) et l'élection de Thurso (2016) ; la loi sur l'aide à
+mourir (2024-2026). Personnes : Lloyd George, le 5e marquis de Salisbury, Tanni Grey-Thompson, Lord Falconer. Les « 4 chiffres »
+et les « 5 dates » ne sont pas repris dans les cours. Faits vérifiés le 13 décembre 2026 (recherche web) :
+- Budget du peuple : présenté le 29 avril 1909, rejeté par les Lords le 30 novembre 1909, élections de janvier 1910, voté en
+  avril 1910 ; retraites de 1908 et cuirassés ; impôt sur la plus-value foncière ; discours de Limehouse du 30 juillet 1909 ;
+  George V accepte de créer des pairs ; Parliament Act voté aux Lords par 131 voix contre 114 (août 1911).
+- Hunting Act : sanction royale le 18 novembre 2004 par les Parliament Acts ; arrêt Jackson (2005) ; Parliament Acts utilisés
+  quatre fois seulement depuis 1990 (Institute for Government).
+- Salisbury-Addison (Cranborne et Addison) ; crédits d'impôt : vote du 26 octobre 2015 (289 contre 272) sur un décret, mesure
+  absente du programme, 4,4 Md£ ; recul d'Osborne le 25 novembre 2015 ; rapport Strathclyde du 17 décembre 2015.
+- Argent contre les honneurs : arrestation de Lord Levy (juillet 2006), Blair entendu comme témoin le 14 décembre 2006 (premier
+  Premier ministre en exercice interrogé), aucune poursuite (20 juillet 2007) ; loi de 1925 contre la vente des honneurs.
+- Compromis Weatherill négocié par Lord Cranborne, révélé aux questions au Premier ministre du 2 décembre 1998 ; élection de
+  Thurso du 19 avril 2016 : 3 électeurs, 7 candidats, après la mort de Lord Avebury (février 2016) ; Communes qui rejettent
+  toutes les options de réforme le 4 février 2003.
+- Aide à mourir : texte de Kim Leadbeater, 2e lecture le 29 novembre 2024 (330 contre 275), 3e lecture le 20 juin 2025 ; commission
+  des Lords à partir du 14 novembre 2025 ; texte tombé le 24 avril 2026 ; redéposé par Lauren Edwards ; Lord Falconer évoque les
+  Parliament Acts.
+- Tanni Grey-Thompson : pair à vie crossbencher depuis le 23 mars 2010 (nommée par la commission des nominations), 11 médailles d'or
+  paralympiques, 6 marathons de Londres gagnés, 131 amendements déposés au texte, pas opposée par principe.
+- Lord Falconer : pair à vie en 1997, Lord chancelier de 2003 à 2007, premier ministre de la Justice ; texte de 2014 aux Lords.
+- 5e marquis de Salisbury (« Bobbety ») : chef des conservateurs aux Lords de 1942 à 1957, démission en mars 1957 (Makarios).
+De mémoire (non revérifié en ligne) : délai ramené à un an en 1949 ; commission des nominations créée en 2000 ; héréditaires
+majoritairement conservateurs en 1999 ; Cranborne renvoyé par Hague ; Weatherill ancien président des Communes ; rapport
+Strathclyde jamais appliqué ; crainte de l'abolition chez Cranborne (lecture) ; Lloyd George fils d'instituteur, avocat, chancelier
+en 1908, Premier ministre de 1916 à 1922 ; Salisbury petit-fils du Premier ministre ; Grey-Thompson galloise, née avec un spina
+bifida ; Falconer avocat d'affaires, proche de Blair ; nationalisations et NHS d'Attlee.
+Portraits ajoutés : Lloyd George (Bain News Service, Library of Congress, domaine public) ; Salisbury (recadré de
+lords-salisbury-1927.webp, Bassano, 1927, domaine public) ; Grey-Thompson et Falconer (portraits officiels du Parlement, Roger
+Harris, CC BY 3.0).
 """
 
 FICHE = {
