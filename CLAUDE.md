@@ -1108,7 +1108,8 @@ minutes**. Un schéma, pas une carte.
   3 cartes (vignette, matière, titre, « Ouvert hier ») des 3 derniers chapitres ouverts (`localStorage` `ecg-cours-reprendre`,
   noté par `auth.js` sur toute page de maths, ESH, HGG, philo des deux années hors index, colles, quotidien et études de cas ;
   seules les pages listées comme `chapter-item` dans l'index de la matière sont gardées ; **les leçons de langues de 1re année et
-  les fiches de civilisation comptent aussi** (carte de la fiche `a.cx-carte` lue dans la page du pays : « Anglais · États-Unis · fiche 4 ») ;
+  les fiches de civilisation comptent aussi** (carte de la fiche `a.cx-carte` lue dans la page du pays : « Anglais · USA · fiche 4 », noms de pays raccourcis par `COURT` pour que
+  l'étiquette tienne sur une ligne), ainsi que les grands sujets de l'année (`sujets/`, carte `a.cx-sujet` de l'index : « Anglais · sujet de l'année ») ;
   dernières cartes gardées dans `ecg-cours-reprise-vue` pour s'afficher sans attendre), et sans historique **« Par où commencer ? »** (chapitre 1 d'HGG, d'ESH et de philo
   de 1re année, écrits dans la page) ; en bas, deux cartes identiques côte à côte : **L'Humanité** (`humanite.html`) et
   **Mes flashcards** (nombre de cartes à revoir aujourd'hui, même calcul que la pastille du menu). **Plus de « Derniers

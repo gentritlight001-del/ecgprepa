@@ -3075,7 +3075,7 @@
         !/\/index$|\/(colles|quotidien|etudes-de-cas)\//.test(p)) ||
       /^\/premiere_annee\/langues\/(anglais|espagnol|allemand)\/lecon\d+$/.test(p) ||
       (/^\/deuxieme_annee\/langues\/(anglais|espagnol|allemand)\/[^\/]+\/[^\/]+$/.test(p) &&
-        !/\/(sujets|concours|commun|images)\/|\/index$/.test(p));
+        !/\/(concours|commun|images)\/|\/index$/.test(p));
     if (!ok) return;
     var cle = 'ecg-cours-reprendre', l = [];
     try { l = JSON.parse(localStorage.getItem(cle) || '[]') || []; } catch (e) { l = []; }
