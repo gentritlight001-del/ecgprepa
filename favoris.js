@@ -259,8 +259,12 @@
   function joli(x) { x = String(x || '').replace(/-/g, ' '); return x.charAt(0).toUpperCase() + x.slice(1); }
   function nettoyer(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
   function titrePage() {
-    var h = document.querySelector('.a-titre, .ap-title, .ch-hero h1, .fx-tete h1, main h1, h1');
-    var t = h ? nettoyer(h.textContent) : '';
+    /* Premier titre visible (les fiches de civilisation ont un titre par langue) ;
+       un saut de ligne <br> compte comme une espace. */
+    var l = document.querySelectorAll('.a-titre, .ap-title, .ch-hero h1, .fx-tete h1, main h1, h1'), h = null;
+    for (var i = 0; i < l.length && !h; i++) if (l[i].getClientRects().length) h = l[i];
+    h = h || l[0];
+    var t = h ? nettoyer(h.innerText || h.textContent) : '';
     if (!t) t = nettoyer(document.title.split(/ [—·|] /)[0]);
     return t.length > 140 ? t.slice(0, 137) + '…' : t;
   }
