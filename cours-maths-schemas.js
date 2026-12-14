@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════
    Schémas interactifs des chapitres de maths (cours-maths.css).
    Moteur repris de cours-particuliers/schema.js (fiche « La dérivation »).
-   <div class="fig" data-schema="secante|reference|trigo|pascal|telescope|produit|transposee|suites|toile|integrale|primitive|gauss|droites|venn|fleches|arbre|binomiale|racines|taylor|plan|coordonnees|repartition|densites" data-titre="…"></div>
+   <div class="fig" data-schema="secante|reference|trigo|pascal|telescope|produit|transposee|suites|toile|integrale|primitive|gauss|droites|venn|fleches|arbre|binomiale|racines|taylor|plan|coordonnees|repartition|densites|escalier" data-titre="…"></div>
    Le script construit le dessin (SVG), les curseurs, les boutons et les
    valeurs lues. Toutes les écritures mathématiques sont en KaTeX (dans le
    SVG par <foreignObject>). Les couleurs viennent du CSS (classes .fig …).
@@ -1470,6 +1470,64 @@
   }
 
 
+  /* ─── 42. loi discrète : diagramme en bâtons et fonction de répartition en escalier ─── */
+  var ESC = {
+    ber: { q: 'p', min: 0.1, max: 0.9, step: 0.05, v0: 0.3, xr: [-1.6, 2.6], x0: 0.5,
+           loi: function (a) { return [[0, 1 - a], [1, a]]; },
+           tex: function (a) { return 'X \\hookrightarrow \\mathscr{B}(' + nbT(a, 2) + ')'; },
+           note: 'Deux valeurs, donc deux sauts : \\(1 - p\\) en \\(0\\), puis \\(p\\) en \\(1\\).' },
+    de:  { xr: [-0.6, 7.6], x0: 3.5,
+           loi: function () { var L = []; for (var k = 1; k <= 6; k++) L.push([k, 1 / 6]); return L; },
+           tex: function () { return 'X \\hookrightarrow \\mathscr{U}([\\![1, 6]\\!])'; },
+           note: 'Le dé équilibré : six marches de même hauteur \\(\\frac{1}{6}\\).' },
+    bin: { q: 'p', min: 0.1, max: 0.9, step: 0.05, v0: 0.5, xr: [-0.8, 8.8], x0: 3.5,
+           loi: function (a) { var L = []; for (var k = 0; k <= 8; k++) L.push([k, binom(8, k) * Math.pow(a, k) * Math.pow(1 - a, 8 - k)]); return L; },
+           tex: function (a) { return 'X \\hookrightarrow \\mathscr{B}(8, ' + nbT(a, 2) + ')'; },
+           note: 'Les marches les plus hautes sont autour de \\(np\\), là où la loi est la plus chargée.' },
+    geo: { q: 'p', min: 0.1, max: 0.9, step: 0.05, v0: 0.3, xr: [-0.6, 12.6], x0: 3.5,
+           loi: function (a) { var L = []; for (var k = 1; k <= 12; k++) L.push([k, Math.pow(1 - a, k - 1) * a]); return L; },
+           tex: function (a) { return 'X \\hookrightarrow \\mathscr{G}(' + nbT(a, 2) + ')'; },
+           note: 'Une infinité de marches de plus en plus petites : \\(F_X(n) = 1 - (1-p)^n\\) s\'approche de \\(1\\) sans jamais l\'atteindre (affiché jusqu\'à \\(12\\)).' }
+  };
+  var ESC_CHOIX = [['ber', '\\mathscr{B}(p)'], ['de', '\\mathscr{U}([\\![1, 6]\\!])'], ['bin', '\\mathscr{B}(8, p)'], ['geo', '\\mathscr{G}(p)']];
+  function escalier(S) {
+    var E = ESC[S.l], L = E.loi(S.a), x = S.x, pm = 0, F = 0, i;
+    for (i = 0; i < L.length; i++) { pm = Math.max(pm, L[i][1]); if (L[i][0] <= x + 1e-6) F += L[i][1]; }
+    var r1 = repere([60, 20, 930, 220], E.xr, [0, pm * 1.2]);
+    var r2 = repere([60, 300, 930, 500], E.xr, [-0.06, 1.12]);
+    var g = '<defs>' + clip(r2) + '</defs>', w = Math.min(26, (r1.X(1) - r1.X(0)) * 0.35);
+    for (i = 0; i < L.length; i++) {
+      var k = L[i][0], y = r1.Y(L[i][1]);
+      g += '<rect class="bi-b' + (k <= x + 1e-6 ? '' : ' off') + '" x="' + (r1.X(k) - w / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (r1.Y(0) - y).toFixed(1) + '"/>';
+    }
+    g += trait(r1, x, 0, x, pm * 1.2, 'gd') + axes(r1);
+    g += '<g clip-path="url(#' + r2.cx + ')">' + trait(r2, E.xr[0], 1, E.xr[1], 1, 'as');
+    var c = 0, bords = [E.xr[0]].concat(L.map(function (v) { return v[0]; })).concat([E.xr[1]]), hauts = [0];
+    for (i = 0; i < L.length; i++) { c += L[i][1]; hauts.push(c); }
+    for (i = 0; i < bords.length - 1; i++) g += trait(r2, bords[i], hauts[i], bords[i + 1], hauts[i], 'cv d2');
+    for (i = 0; i < L.length; i++) {
+      g += trait(r2, L[i][0], hauts[i], L[i][0], hauts[i + 1], 'as');
+      g += '<circle class="pt-v" cx="' + r2.X(L[i][0]).toFixed(1) + '" cy="' + r2.Y(hauts[i]).toFixed(1) + '" r="6"/>';
+      g += '<circle class="pt-t" cx="' + r2.X(L[i][0]).toFixed(1) + '" cy="' + r2.Y(hauts[i + 1]).toFixed(1) + '" r="6"/>';
+    }
+    g += trait(r2, x, -0.06, x, F, 'gd') + point(r2, x, F, 'pt') + '</g>' + axes(r2) + graduer(r2, 1);
+    g += lbl(r1.x1 - 4, r1.y0 + 14, '\\mathbb{P}(X = k)', { an: 'end', cls: 'b sm', w: 200, h: 36 });
+    g += lbl(r2.x1 - 4, r2.Y(1) + 22, 'F_X', { an: 'end', cls: 'tgt', w: 80, h: 36 });
+    g += lbl(r2.X(0) - 10, r2.Y(1) - 16, '1', { an: 'end', cls: 'g sm', w: 30, h: 30 });
+    var saut = null;
+    for (i = 0; i < L.length; i++) if (Math.abs(x - L[i][0]) < 1e-6) saut = L[i];
+    return {
+      svg: g, hauteur: 540,
+      infos: [
+        { lab: 'La loi', tex: E.tex(S.a), cls: '' },
+        { lab: 'Les bâtons à gauche de \\(x\\)', tex: 'F_X(' + nbC(x) + ') = \\sum_{k \\leq x} \\mathbb{P}(X = k) \\approx ' + nbT(F, 3), cls: 'tgt' },
+        saut ? { lab: 'Saut en \\(' + saut[0] + '\\)', tex: '\\mathbb{P}(X = ' + saut[0] + ') \\approx ' + nbT(saut[1], 3), cls: 'o' }
+             : { lab: 'Entre deux valeurs', tex: 'F_X \\text{ est constante}', cls: 'o' }
+      ],
+      note: 'Fais glisser \\(x\\) : \\(F_X(x)\\) additionne les bâtons placés à gauche de \\(x\\) (en couleur). La courbe est un escalier : elle saute de \\(\\mathbb{P}(X = k)\\) en chaque valeur \\(k\\) (point plein, continuité à droite) et reste plate entre deux valeurs. ' + E.note
+    };
+  }
+
   /* ─── 39. les lois à densité usuelles : allure, espérance et écart-type ─── */
   function simpson(f, a, b, n) { n = n || 400; var h = (b - a) / n, s = f(a) + f(b); for (var i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; }
   var DEN = {
@@ -1818,6 +1876,16 @@
                 { k: 'x', t: 'range', tex: 'x', min: L.xr[0] + 0.2, max: L.xr[1] - 0.2, step: 0.01, aimant: L.coins }];
       },
       draw: repartition, hauteur: 540
+    },
+    escalier: {
+      etat: function () { return { l: 'de', a: 0.3, x: ESC.de.x0 }; },
+      ctl: function (S) {
+        var E = ESC[S.l], c = [{ t: 'choix', k: 'l', q: 'Choisis une loi', opts: ESC_CHOIX, apres: function () { S.a = ESC[S.l].v0 || 0.3; S.x = ESC[S.l].x0; return true; } }];
+        if (E.q) c.push({ k: 'a', t: 'range', tex: E.q, min: E.min, max: E.max, step: E.step });
+        c.push({ k: 'x', t: 'range', tex: 'x', min: E.xr[0] + 0.1, max: E.xr[1] - 0.1, step: 0.05 });
+        return c;
+      },
+      draw: escalier, hauteur: 540
     },
     densites: {
       etat: function () { return { l: 'exp', p: 1 }; },
