@@ -36,6 +36,42 @@ De mémoire (non revérifié en ligne) : charte de l'Atlantique publiée le 14 a
 UKUSA de 1946 ; missiles Trident fournis par les États-Unis ; lettre d'invitation du roi remise par Starmer en février 2025 ;
 Blair a suivi Washington en Afghanistan (2001) puis en Irak (2003) ; « caniche » appliqué aussi à Blair dans la presse.
 Photos : voir les légendes et la réponse de mise en ligne.
+
+13 décembre 2026 (fait le 14) : chaque idée est réécrite « comme un cours » (champ `cours`, maquette K), exemples en rouge
+(`exm`) et personnes en bleu (`prs`) expliqués au survol (maquette R1). Les nombres de « 4 chiffres » ne sont pas répétés dans
+le cours ; aucune des 5 dates n'y est racontée (liste inchangée). Vérifié le 14 décembre 2026 (recherche web) :
+- UKUSA signé le 5 mars 1946, textes rendus publics par la NSA et GCHQ le 24 juin 2010 (NSA, GCHQ, National Archives).
+- Juillet 1948 : Attlee accepte le déploiement de B-29 américains, capables de porter la bombe, en Angleterre (EUCOM, US Air
+  Force) ; blocus de Berlin du 24 juin 1948 au 12 mai 1949 (Département d'État).
+- Fulton : discours jugé provocateur aux États-Unis (Claude Pepper, « garant de l'impérialisme britannique ») ; Truman ne
+  l'endosse pas publiquement (International Churchill Society, JSTOR Daily).
+- Nassau, 18-21 décembre 1962, accord le 21 après l'abandon du Skybolt ; Blue Streak déjà abandonné ; Polaris Sales Agreement
+  signé le 6 avril 1963 ; échange de notes du 19 octobre 1982 pour le Trident II (UCSB, US Navy SSP, traités du FCDO).
+- 11 septembre 2001 : 67 Britanniques tués (GOV.UK, ITV) ; 20 septembre 2001, Blair au Congrès, « America has no truer friend
+  than Great Britain » (UCSB, House History).
+- Afghanistan : arrivée dans le Helmand en 2006, 2009 année la plus meurtrière (NAM), fin des combats le 26 octobre 2014 (remise
+  de Camp Bastion), 453 morts selon les tableaux du MoD au 31 octobre 2014 (456-457 avec les décès ultérieurs).
+- « Yo, Blair » : G8 de Saint-Pétersbourg, 17 juillet 2006, micro ouvert ; le « Yo » est contesté ; députés qui crient « Yo ! »
+  aux Communes le 19 juillet (Reuters, NPR, Al Jazeera).
+- Buste de Churchill : prêté par le gouvernement britannique en 2001, retiré par Obama en 2009 (remplacé par Martin Luther King),
+  remis par Trump en 2017, retiré par Biden en 2021, réinstallé par Trump en 2025 ; tribune de Boris Johnson dans The Sun (avril
+  2016, « part-Kenyan », « ancestral dislike ») jugée raciste par John McDonnell (Press Gazette, Irish Times).
+- Obama et le « free rider », Cameron « distracted » sur la Libye (The Atlantic, mars 2016, via Time et Irish Times).
+- 27 février 2025 : Starmer remet à Trump la lettre du roi (« private and confidential »), « unprecedented » second state visit.
+- Economic Prosperity Deal (8 mai 2025) : 100 000 voitures à 10 % au lieu de 27,5 %, 13 000 t de bœuf et 1,4 milliard de
+  litres d'éthanol sans droits pour les États-Unis, droit de base de 10 % maintenu (Maison-Blanche, USTR, GOV.UK).
+- Churchill citoyen d'honneur des États-Unis le 9 avril 1963, premier à l'être (National Churchill Museum) ; mère, Jennie
+  Jerome, de New York. Macmillan : mère née dans l'Indiana (Spencer) ; mot sur les « Grecs » de l'empire américain rapporté
+  par Crossman (Sunday Telegraph, 9 février 1964, cité par D. R. Thorpe). Mère de Trump née à Tong (île de Lewis), partie en
+  1930 ; Trump à Turnberry le 24 juin 2016, « a great thing » (Fortune, NPR).
+De mémoire (non revérifié en ligne) : Macmillan ministre résident auprès d'Eisenhower en Afrique du Nord (1942-1945) et date
+exacte du mot sur les « Grecs » (1943 ou 1944) ; Bletchley Park et le partage des codes pendant la guerre ; Blair poussant
+Clinton à envisager des troupes au sol au Kosovo (1999) ; Blair et l'idée du « pont » entre l'Amérique et l'Europe ; les
+attaques de Trump contre Sadiq Khan ; la riposte du Canada aux droits de douane en 2025 ; la prise de Kaboul par les talibans
+en 2021 ; le « pivot » vers l'Asie daté de 2011 ; « queue » mot britannique soupçonné d'avoir été soufflé par Downing Street.
+Portraits : Churchill repris de premiere_annee/hgg/chapitre-3 (photo NYWT&S, Library of Congress, domaine public à confirmer) ;
+Macmillan, Anefo / Nationaal Archief, 7 octobre 1959, CC0 (une rayure du négatif atténuée) ; Obama, Pete Souza / Maison-Blanche,
+2012, domaine public ; Trump, portrait officiel de 2025 (Maison-Blanche), domaine public ; Blair repris de newlabour.py.
 """
 
 FICHE = {
