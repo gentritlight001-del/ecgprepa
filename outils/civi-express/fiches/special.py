@@ -219,7 +219,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 563,
+        'hauteur_idees': 567,
         'ligne': 'United Kingdom · Fiche 15 · 10-minute read',
         'maj': '13 December 2026',
         'titre_h1': 'The Special<br>Relationship',
