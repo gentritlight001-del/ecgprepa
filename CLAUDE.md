@@ -37,10 +37,25 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   chaque mois » dès qu'il ouvre un contenu gratuit (juste après l'arrivée, une fois par visite, « Continuer sans compte » la cache 7 jours), et
   sur un contenu Premium l'écran « Crée ton compte et débloque » (plus de renvoi vers `tarifs.html`). Membre sans abonnement :
   sur un contenu Premium, le nombre de déblocages et « Débloquer ce contenu » ; à chaque connexion (ou au 1er du mois),
-  l'encadré « N contenus Premium à débloquer » sous le compte. **Premium payant pas encore ouvert** (choix du propriétaire,
+  le point doré sur l'avatar et l'encadré « N contenus Premium à débloquer » en haut du menu du compte (clic = la carte des déblocages ; plus de fenêtre qui s'ouvre seule, décembre 2026). **Premium payant pas encore ouvert** (choix du propriétaire,
   novembre 2026 : site en version bêta) : les écrans disent « Premium n'est pas encore disponible » et renvoient vers
   `contact.html` ; Stripe viendra plus tard (`MONETISATION.md`). Avantages d'un compte annoncés : seulement les vrais
   (3 contenus Premium par mois, flashcards et favoris sur tous les appareils, « Newsletters et Actualités »).
+- **Menu du compte, Mes favoris, Nouveautés, connexion (14 décembre 2026, maquettes validées par le propriétaire, toile
+  https://claude.ai/artifact/ApDKmyMm7VgiyNFpakpwen)**. **Menu** (`monterBadge` de `auth.js`, aides `item()` et `mesLangues()`) : en-tête
+  (initiales, nom, « Compte gratuit » / « ✦ Premium » / « Administrateur »), encadré doré des déblocages, puis « Mes révisions » (Mes
+  flashcards avec « N à revoir », Mes favoris avec leur nombre, Mes langues avec les langues choisies, « Mes cours de maths » pour les seuls
+  élèves autorisés), « Administration » (admin), « Mon compte » (Newsletters, Abonnement, Contact), Se déconnecter. **Favoris** : `favoris.js`
+  est chargé par `auth.js` sur toutes les pages ; une **étoile dans la barre du haut** (à gauche de la loupe, `#ecg-fav-page`) sur chaque
+  contenu (articles, chapitres, études de cas, leçons et fiches de langues, sujets de l'année, fiches de l'Humanité ; `pageItem()` donne
+  l'étiquette, « Anglais · USA »…) ; les dossiers de CG gardent leur bouton « Favori ». Les favoris sont **synchronisés avec le compte** par
+  `flashcards/synchro.js` (`D.prefs.favoris`, une clé par favori ; la liste locale `ecg_favoris:<e-mail>` n'est qu'un miroir).
+  `favoris.html` : pastilles par rubrique, recherche, le dernier ajouté en grand et « Ajoutés récemment », puis une rangée par rubrique.
+  `nouveautes.html` : « N cette semaine », « N depuis ta visite » (`ecg-nouveautes-vue`), filtres, « Seulement mes langues », le plus
+  récent en grand, puis jour par jour (7 jours, « Voir les jours précédents »). `login.html` : photo de *L'École d'Athènes* et les 3 vrais
+  avantages d'un compte à gauche ; onglet « Créer un compte » d'office (« Se connecter » si ce navigateur a déjà servi à un compte, avec
+  `?next=` ou `#connexion`), plus de confirmation du mot de passe, « Mot de passe oublié ? » (lien Supabase par e-mail, retour sur
+  `login.html` où `auth.js` affiche le formulaire du nouveau mot de passe). À venir, accepté par le propriétaire : « Continuer avec Google ».
 - Pages réservées à l'administrateur : `PAGES_ADMIN` dans `auth.js` (`admin.html`,
   `idees-articles.html`, `mes-newsletters.html`, `mon-planning.html`). Exception : `mes-eleves.html`, fermée par
   `pageParticuliers` au seul propriétaire (voir « Espace de cours particuliers »). `mon-planning.html` : agenda

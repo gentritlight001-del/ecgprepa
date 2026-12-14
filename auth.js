@@ -69,6 +69,15 @@
     (document.head || document.documentElement).appendChild(scriptRecherche);
   } catch (e) {}
 
+  /* ─── Favoris (favoris.js) : étoile dans la barre du haut de chaque contenu,
+     favoris synchronisés avec le compte. Le script ne se lance qu'une fois. */
+  try {
+    var scriptFavoris = document.createElement('script');
+    scriptFavoris.src = BASE + 'favoris.js';
+    scriptFavoris.async = true;
+    (document.head || document.documentElement).appendChild(scriptFavoris);
+  } catch (e) {}
+
   /* ─── Drapeaux emoji sous Windows ────────────────────────────
      La police d'emoji de Windows n'a pas de drapeaux : Chrome, Edge,
      Opera y affichent « GB » à la place de 🇬🇧. Dans ce cas seulement,
@@ -2606,10 +2615,10 @@
     }
 
     /* ─── Encadré de connexion (membre sans abonnement) ─── */
-    function carteConnexion() {
+    function carteConnexion(forcer) {
       if (document.getElementById('ecg-refus') || document.getElementById('ecg-deb-carte')) return;
       var cle = (lire(K_SID) || 'session') + '|' + new Date().toISOString().slice(0, 7);
-      if (lire(K_CARTE) === cle) return;
+      if (!forcer && lire(K_CARTE) === cle) return;
       statutPremium().then(function (st) {
         if (st && st.premium) return;
         return etat().then(function (e) {
@@ -2836,13 +2845,12 @@
     function poser(oui) {
       var b = wrap.querySelector('#ecg-cp');
       if (oui && !b) {
-        b = document.createElement('button');
-        b.type = 'button'; b.id = 'ecg-cp'; b.setAttribute('role', 'menuitem');
-        if (admin) b.className = 'admin';
-        b.textContent = admin ? 'Mes élèves' : 'Mes cours de maths';
+        var t = document.createElement('div');
+        t.innerHTML = item('ecg-cp', 'maths', admin ? 'Mes élèves' : 'Mes cours de maths', admin ? '' : 'Cours particuliers');
+        b = t.firstChild;
         b.addEventListener('click', function () { location.href = BASE + (admin ? 'mes-eleves.html' : 'cours-particuliers.html'); });
-        var ref = admin ? wrap.querySelector('#ecg-planning') : wrap.querySelector('#ecg-favoris');
-        if (admin) ref.parentNode.insertBefore(b, ref.nextSibling); else ref.parentNode.insertBefore(b, ref);
+        var ref = admin ? wrap.querySelector('#ecg-admin') : wrap.querySelector('#ecg-langues');
+        ref.parentNode.insertBefore(b, ref.nextSibling);
       } else if (!oui && b) b.parentNode.removeChild(b);
     }
     poser(lire(cle) === '1');
@@ -2864,10 +2872,40 @@
     } else monterBadge(profil);
   }
 
+  /* Menu du compte (maquette validée, décembre 2026) : icône, libellé, ligne d'aide, pastille. */
+  var ICONES_MENU = {
+    fc: '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+    fav: '<path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.5l-5.2 2.8 1-5.9L3.5 9.3l5.9-.9z"/>',
+    lan: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    maths: '<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/>',
+    nl: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    ab: '<path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18"/>',
+    ct: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    adm: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+    idee: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    out: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>'
+  };
+  function item(id, ic, texte, aide, apres, cls) {
+    return '<button type="button" class="it' + (cls ? ' ' + cls : '') + '" id="' + id + '" role="menuitem">' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES_MENU[ic] + '</svg>' +
+      '<span class="tx">' + texte + (aide ? '<small>' + aide + '</small>' : '') + '</span>' + (apres || '') + '</button>';
+  }
+  function mesLangues() {
+    var NOMS = { anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand' }, l = null;
+    try {
+      var u = Auth.current && Auth.current(), d = u && JSON.parse(localStorage.getItem('ecg-flashcards:v1:' + u.email) || 'null');
+      if (d && d.prefs && Array.isArray(d.prefs.langues)) l = d.prefs.langues;
+    } catch (e) {}
+    if (!l) try { l = JSON.parse(localStorage.getItem('ecg-mes-langues') || 'null'); } catch (e) {}
+    l = Array.isArray(l) ? l.filter(function (x) { return NOMS[x]; }).map(function (x) { return NOMS[x]; }) : [];
+    if (!l.length) return 'Choisir mes langues';
+    return l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1].toLowerCase();
+  }
+
   function monterBadge(s) {
     if (!s || document.getElementById('ecg-account-badge')) return;
     var admin = s.role === 'admin';
-    if (!admin) setTimeout(function () { Deblocages.carteConnexion(); }, 2500);
 
     var css = document.createElement('style');
     css.textContent =
@@ -2886,28 +2924,37 @@
       'transition:transform .2s,border-color .2s,box-shadow .2s;padding:0;position:relative}' +
       '#ecg-avatar:hover{transform:scale(1.06);border-color:#c8a96e;box-shadow:0 6px 22px rgba(0,0,0,.45)}' +
       '#ecg-avatar:focus-visible{outline:2px solid #c8a96e;outline-offset:3px}' +
+      '#ecg-avatar.deb::after{content:"";position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:#e2b866;border:2px solid #16161a}' +
       '#ecg-avatar.admin::after{content:"";position:absolute;top:-1px;right:-1px;width:9px;height:9px;' +
       'border-radius:50%;background:#9ecba0;border:2px solid #16161a}' +
-      '#ecg-menu{position:absolute;top:48px;right:0;width:300px;max-width:calc(100vw - 20px);background:#16161a;' +
-      'border:1px solid #2a2a35;border-radius:16px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.55);' +
+      '#ecg-menu{position:absolute;top:48px;right:0;width:340px;max-width:calc(100vw - 20px);max-height:calc(100vh - 80px);overflow-y:auto;background:#141416;' +
+      'border:1px solid #2a2a2f;border-radius:18px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.6);' +
       'opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}' +
       '#ecg-menu.open{opacity:1;visibility:visible;transform:translateY(0)}' +
-      '#ecg-menu .ecg-who{display:block;padding:12px 14px 14px;border-bottom:1px solid #2a2a35;margin-bottom:6px}' +
-      '#ecg-menu .ecg-who b{display:block;color:#e8e6e0;font-size:.95rem;font-weight:500}' +
-      '#ecg-menu .ecg-who span{display:block;color:#8a8880;font-size:.78rem;margin-top:3px;word-break:break-all}' +
-      '#ecg-menu .ecg-who i{display:inline-block;font-style:normal;margin-top:7px;font-family:"DM Mono",monospace;' +
-      'font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#7c9ec9;' +
-      'background:rgba(124,158,201,.14);padding:2px 8px;border-radius:20px}' +
-      '#ecg-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#e8e6e0;' +
-      'font-family:inherit;font-size:.9rem;padding:12px 14px;min-height:44px;border-radius:10px;cursor:pointer;transition:background .15s,color .15s}' +
-      '#ecg-menu button:hover{background:#1e1e24;color:#c8a96e}' +
-      '#ecg-menu button.danger{color:#e08a8a}' +
-      '#ecg-menu button.danger:hover{color:#e08a8a}' +
-      '#ecg-menu button.admin{color:#7c9ec9}' +
-      '#ecg-menu .sep{height:1px;background:#2a2a35;margin:6px 0}' +
-      '#ecg-menu .titre-admin{padding:6px 14px 2px;font-family:"DM Mono",monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#7c9ec9}' +
-      '#ecg-fav-count,#ecg-fc-count{display:none;margin-left:8px;background:rgba(200,169,110,.16);color:#c8a96e;' +
-      'font-family:"DM Mono",monospace;font-size:.66rem;padding:2px 7px;border-radius:20px;vertical-align:1px}' +
+      '#ecg-menu .ecg-who{display:flex;align-items:center;gap:12px;padding:10px 12px 10px}' +
+      '#ecg-menu .ecg-who .av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e2b866;color:#16130b;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}' +
+      '#ecg-menu .ecg-who.admin .av{background:#c97c9e}' +
+      '#ecg-menu .ecg-who b{display:block;color:#ecebe6;font-size:.95rem;font-weight:600}' +
+      '#ecg-menu .ecg-who .st{display:block;color:#8b8a84;font-size:.8rem;margin-top:1px}' +
+      '#ecg-menu .ecg-who .st.prem{color:#e2b866}' +
+      '#ecg-menu .ecg-deb{display:none;align-items:center;gap:12px;width:100%;margin:4px 0 6px;padding:12px 14px;border-radius:12px;text-align:left;cursor:pointer;' +
+      'background:rgba(226,184,102,.1);border:1px solid rgba(226,184,102,.35);color:#ecebe6;font-family:inherit}' +
+      '#ecg-menu .ecg-deb.on{display:flex}' +
+      '#ecg-menu .ecg-deb:hover{background:rgba(226,184,102,.16)}' +
+      '#ecg-menu .ecg-deb > b{font-family:Fraunces,Georgia,serif;font-size:1.65rem;color:#e2b866;line-height:1;font-weight:600}' +
+      '#ecg-menu .ecg-deb span{font-size:.84rem;line-height:1.35}#ecg-menu .ecg-deb span b{display:block;font-weight:600}#ecg-menu .ecg-deb span i{font-style:normal;color:#a9a8a1}' +
+      '#ecg-menu .titre{padding:12px 12px 4px;font-family:"IBM Plex Mono","DM Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#6f6e68}' +
+      '#ecg-menu .titre.admin{color:#c97c9e}' +
+      '#ecg-menu button.it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#ecebe6;' +
+      'font-family:inherit;font-size:.9rem;font-weight:500;padding:9px 12px;min-height:44px;border-radius:10px;cursor:pointer;transition:background .15s}' +
+      '#ecg-menu button.it:hover{background:#1e1e23}' +
+      '#ecg-menu button.it svg{flex:0 0 18px;stroke:#a9a8a1}' +
+      '#ecg-menu button.it .tx{flex:1;min-width:0}' +
+      '#ecg-menu button.it small{display:block;font-size:.75rem;color:#8b8a84;font-weight:400;margin-top:1px}' +
+      '#ecg-menu button.it.danger{color:#e8877c}#ecg-menu button.it.danger svg{stroke:#e8877c}' +
+      '#ecg-menu .sep{height:1px;background:#25252a;margin:8px 4px}' +
+      '#ecg-fav-count,#ecg-fc-count,#ecg-menu .pas{display:none;flex:0 0 auto;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;background:#2a2924;color:#cfcdc6}' +
+      '#ecg-fc-count{background:#e2b866;color:#16130b}' +
       '@media (max-width:640px){#ecg-account-badge{top:10px;right:10px;gap:6px}#ecg-avatar,#ecg-loupe{width:34px;height:34px;font-size:.72rem}}' +
       '@media (prefers-reduced-motion:reduce){#ecg-avatar,#ecg-loupe,#ecg-menu{transition:none}}';
     document.head.appendChild(css);
@@ -2919,20 +2966,23 @@
       '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>' +
       '<button id="ecg-avatar" class="' + (admin ? 'admin' : '') + '" aria-haspopup="true" aria-expanded="false" title="Mon compte">' + initiales(s) + '</button>' +
       '<div id="ecg-menu" role="menu">' +
-      '<div class="ecg-who"><b></b><span></span>' + (admin ? '<i>Administrateur</i>' : '') + '</div>' +
-      '<button type="button" id="ecg-favoris" role="menuitem">Mes favoris<span id="ecg-fav-count"></span></button>' +
-      '<button type="button" id="ecg-flashcards" role="menuitem">Mes flashcards<span id="ecg-fc-count" title="Cartes à réviser aujourd\'hui"></span></button>' +
-      '<button type="button" id="ecg-newsletter" role="menuitem">Ma newsletter</button>' +
-      '<button type="button" id="ecg-abonnement" role="menuitem">Mon abonnement</button>' +
-      '<button type="button" id="ecg-contact" role="menuitem">Contact</button>' +
-      (admin ? '<div class="sep"></div><div class="titre-admin">Administration</div>' : '') +
-      (admin ? '<button type="button" id="ecg-admin" class="admin" role="menuitem">Espace administrateur</button>' : '') +
-      (admin ? '<button type="button" id="ecg-idees" class="admin" role="menuitem">Idées pour le site</button>' : '') +
-      (admin ? '<button type="button" id="ecg-mes-nl" class="admin" role="menuitem">Mes newsletters</button>' : '') +
-      (admin ? '<button type="button" id="ecg-planning" class="admin" role="menuitem">Mon planning</button>' : '') +
+      '<div class="ecg-who' + (admin ? ' admin' : '') + '"><span class="av">' + initiales(s) + '</span><span><b></b><span class="st">' + (admin ? 'Administrateur' : 'Compte gratuit') + '</span></span></div>' +
+      (admin ? '' : '<button type="button" class="ecg-deb" id="ecg-deb" role="menuitem"><b></b><span><b></b><i></i></span></button>') +
+      '<div class="titre">Mes révisions</div>' +
+      item('ecg-flashcards', 'fc', 'Mes flashcards', '', '<span id="ecg-fc-count" title="Cartes à réviser aujourd\'hui"></span>') +
+      item('ecg-favoris', 'fav', 'Mes favoris', '', '<span id="ecg-fav-count"></span>') +
+      item('ecg-langues', 'lan', 'Mes langues', mesLangues()) +
+      (admin ? '<div class="titre admin">Administration</div>' +
+        item('ecg-admin', 'adm', 'Espace administrateur') +
+        item('ecg-idees', 'idee', 'Idées pour le site') +
+        item('ecg-mes-nl', 'nl', 'Mes newsletters') +
+        item('ecg-planning', 'cal', 'Mon planning') : '') +
+      '<div class="titre">Mon compte</div>' +
+      item('ecg-newsletter', 'nl', 'Ma newsletter') +
+      item('ecg-abonnement', 'ab', 'Mon abonnement', admin ? '' : 'Gratuit · Premium bientôt') +
+      item('ecg-contact', 'ct', 'Contact') +
       '<div class="sep"></div>' +
-      '<button type="button" id="ecg-home" role="menuitem">Retour à l\'accueil</button>' +
-      '<button type="button" id="ecg-logout" class="danger" role="menuitem">Se déconnecter</button>' +
+      item('ecg-logout', 'out', 'Se déconnecter', '', '', 'danger') +
       '</div>';
 
     var navRight = document.querySelector('nav .nav-right');
@@ -2947,8 +2997,8 @@
       document.body.appendChild(wrap);
     }
 
-    wrap.querySelector('.ecg-who b').textContent = ((s.prenom || '') + ' ' + (s.nom || '')).trim();
-    wrap.querySelector('.ecg-who span').textContent = s.email;
+    wrap.querySelector('.ecg-who b').textContent = ((s.prenom || '') + ' ' + (s.nom || '')).trim() || s.email;
+    wrap.querySelector('.ecg-who').title = s.email;
 
     var btn = wrap.querySelector('#ecg-avatar');
     var menu = wrap.querySelector('#ecg-menu');
@@ -2966,7 +3016,7 @@
       basculer(false);
       if (window.ECGRecherche) window.ECGRecherche.ouvrir();
     });
-    wrap.querySelector('#ecg-home').addEventListener('click', function () { location.href = ACCUEIL_URL; });
+    wrap.querySelector('#ecg-langues').addEventListener('click', function () { location.href = BASE + 'premiere_annee/langues/index.html'; });
     wrap.querySelector('#ecg-favoris').addEventListener('click', function () { location.href = BASE + 'favoris.html'; });
     wrap.querySelector('#ecg-flashcards').addEventListener('click', function () { location.href = BASE + 'flashcards/index.html'; });
     wrap.querySelector('#ecg-newsletter').addEventListener('click', function () { location.href = BASE + 'newsletter.html'; });
@@ -2975,20 +3025,29 @@
     /* Pastille « Premium » sous le nom, d'après le dernier statut
        connu, puis confirmée par la base. */
     function pastillePremium(st) {
-      var qui = wrap.querySelector('.ecg-who');
-      var deja = qui.querySelector('i.premium');
-      if (st && st.premium && !deja) {
-        var i = document.createElement('i');
-        i.className = 'premium';
-        i.textContent = '✦ Premium';
-        i.style.cssText = 'color:#c8a96e;background:rgba(200,169,110,.14)' + (qui.querySelector('i') ? ';margin-left:6px' : '');
-        qui.appendChild(i);
-      } else if ((!st || !st.premium) && deja) {
-        deja.parentNode.removeChild(deja);
-      }
+      var p = !!(st && st.premium), stEl = wrap.querySelector('.ecg-who .st'), ab = wrap.querySelector('#ecg-abonnement small');
+      if (!admin) { stEl.textContent = p ? '✦ Premium' : 'Compte gratuit'; stEl.classList.toggle('prem', p); }
+      if (ab) ab.textContent = p ? 'Premium' : 'Gratuit · Premium bientôt';
+      if (p) { var dbt = wrap.querySelector('#ecg-deb'); if (dbt) dbt.classList.remove('on'); }
     }
     pastillePremium(premiumLocal());
-    statutPremium().then(pastillePremium);
+    statutPremium().then(function (st) {
+      pastillePremium(st);
+      var dbt = wrap.querySelector('#ecg-deb');
+      if (!dbt || (st && st.premium)) return;
+      /* Déblocages du mois : en haut du menu (au lieu de l'encadré qui s'ouvrait à la connexion). */
+      Deblocages.etat().then(function (e) {
+        var n = e && e.disponibles;
+        if (!(n > 0)) return;
+        dbt.querySelector(':scope > b').textContent = n;
+        dbt.querySelector('span b').textContent = 'contenu' + (n > 1 ? 's' : '') + ' Premium à débloquer';
+        dbt.querySelector('span i').textContent = 'ce mois-ci · voir le détail';
+        dbt.classList.add('on');
+        var nb = wrap.querySelector('#ecg-avatar');
+        nb.classList.add('deb');
+      }).catch(function () {});
+      dbt.addEventListener('click', function () { basculer(false); Deblocages.carteConnexion(true); });
+    });
     wrap.querySelector('#ecg-contact').addEventListener('click', function () { location.href = BASE + 'contact.html'; });
     if (admin) wrap.querySelector('#ecg-admin').addEventListener('click', function () { location.href = ADMIN_URL; });
     if (admin) wrap.querySelector('#ecg-idees').addEventListener('click', function () { location.href = BASE + 'idees-articles.html'; });
@@ -3024,7 +3083,7 @@
           });
         }
       } catch (e) {}
-      pastilleFc.textContent = n ? String(n) : '';
+      pastilleFc.textContent = n ? n + ' à revoir' : '';
       pastilleFc.style.display = n ? 'inline-block' : 'none';
     }
     aReviser();

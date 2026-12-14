@@ -1,10 +1,14 @@
 /* ══════════════════════════════════════════════════════════
    ECG Prépa — Favoris
-   Ajoute une étoile sur chaque carte (Culture Générale + Actualité).
-   Les favoris sont enregistrés par compte utilisateur.
+   Ajoute une étoile sur chaque carte (Culture Générale + Actualité)
+   et, dans la barre du haut, sur chaque contenu (cours, leçons et fiches
+   de langues, L'Humanité, articles). Chargé sur toutes les pages par auth.js.
+   Les favoris sont enregistrés par compte et synchronisés entre appareils
+   avec les flashcards (flashcards/synchro.js, D.prefs.favoris).
    ══════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
+  if (window.ECGFav) return;
 
   var BASE = '';
   try {
@@ -25,11 +29,56 @@
     if (!k) return [];
     try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; }
   }
-  function save(list) {
+  function ecrireLocal(list) {
     var k = storeKey();
     if (!k) return;
     try { localStorage.setItem(k, JSON.stringify(list)); } catch (e) {}
     document.dispatchEvent(new CustomEvent('ecg:favoris', { detail: { count: list.length } }));
+  }
+  function save(list) {
+    ecrireLocal(list);
+    var S = window.ECGFlashSync;
+    if (!S || !currentUser()) return;
+    try {
+      var D = S.charger() || S.neuf(), o = {};
+      if (!D.prefs) D.prefs = {};
+      list.forEach(function (f) { o[f.id] = f; });
+      D.prefs.favoris = o;
+      D.prefs.favMig = 1;
+      S.enregistrer(D);
+    } catch (e) {}
+  }
+  function depuisCompte(D) {
+    var o = D && D.prefs && D.prefs.favoris, l = [];
+    if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (o[k] && o[k].id) l.push(o[k]); });
+    return l.sort(function (a, b) { return (a.ajoute || 0) - (b.ajoute || 0); });
+  }
+  /* Synchronisation : les favoris de ce navigateur rejoignent ceux du compte (une fois), puis le compte fait foi. */
+  function brancherSynchro() {
+    var S = window.ECGFlashSync;
+    if (!S || !currentUser()) return;
+    try {
+      var D = S.charger() || S.neuf();
+      if (!D.prefs) D.prefs = {};
+      if (!D.prefs.favMig) {
+        var o = D.prefs.favoris && typeof D.prefs.favoris === 'object' ? D.prefs.favoris : {};
+        load().forEach(function (f) { if (f && f.id && !o[f.id]) o[f.id] = f; });
+        D.prefs.favoris = o;
+        D.prefs.favMig = 1;
+        S.enregistrer(D);
+      }
+      ecrireLocal(depuisCompte(D));
+      S.surChangement(function (D2) { ecrireLocal(depuisCompte(D2)); syncPageStar(); });
+      S.synchroniser();
+    } catch (e) {}
+  }
+  function chargerSynchro() {
+    if (!currentUser()) return;
+    if (window.ECGFlashSync) return brancherSynchro();
+    var sc = document.createElement('script');
+    sc.src = BASE + 'flashcards/synchro.js';
+    sc.onload = brancherSynchro;
+    (document.head || document.documentElement).appendChild(sc);
   }
 
   /* ─── Chemins relatifs à la racine du site ─── */
@@ -122,7 +171,13 @@
       '.ecg-fav-btn:focus-visible{outline:2px solid #c8a96e;outline-offset:2px}' +
       '.ecg-fav-btn.on{color:#c8a96e;border-color:rgba(200,169,110,.55);background:rgba(200,169,110,.14)}' +
       '.ecg-fav-btn.on svg{fill:currentColor}' +
-      '.ecg-fav-btn.pop{animation:ecgFavPop .35s ease}' +
+      '.ecg-fav-btn.pop,#ecg-fav-page.pop{animation:ecgFavPop .35s ease}' +
+      '#ecg-fav-page{width:38px;height:38px;border-radius:50%;border:1px solid #2a2a35;background:rgba(22,22,26,.92);color:#c8a96e;' +
+      'display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .2s,border-color .2s}' +
+      '#ecg-fav-page svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}' +
+      '#ecg-fav-page:hover{transform:scale(1.06);border-color:#c8a96e}' +
+      '#ecg-fav-page.on{border-color:rgba(226,184,102,.6);background:rgba(226,184,102,.14);color:#e2b866}#ecg-fav-page.on svg{fill:currentColor}' +
+      '@media (max-width:640px){#ecg-fav-page{width:34px;height:34px}}' +
       '@keyframes ecgFavPop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}' +
       '#ecg-fav-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);z-index:99998;' +
       'background:#16161a;border:1px solid #2a2a35;border-left:2px solid #c8a96e;border-radius:10px;' +
@@ -196,16 +251,111 @@
     }
   }
 
+  /* ─── Étoile de la page (barre du haut) ─── */
+  var MATIERES = { maths: 'Maths', mathematiques: 'Maths', hgg: 'HGG', esh: 'ESH', philosophie: 'Philo' };
+  var LANGUES = { anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand' };
+  var PAYS_COURTS = { 'etats-unis': 'USA', 'royaume-uni': 'UK', 'republique-dominicaine': 'Rép. dom.' };
+  var RUB_HUM = { litterature: 'Littérature', cinema: 'Cinéma', art: 'Art', musique: 'Musique' };
+  function joli(x) { x = String(x || '').replace(/-/g, ' '); return x.charAt(0).toUpperCase() + x.slice(1); }
+  function nettoyer(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+  function titrePage() {
+    /* Premier titre visible (les fiches de civilisation ont un titre par langue) ;
+       un saut de ligne <br> compte comme une espace. */
+    var l = document.querySelectorAll('.a-titre, .ap-title, .ch-hero h1, .fx-tete h1, main h1, h1'), h = null;
+    for (var i = 0; i < l.length && !h; i++) if (l[i].getClientRects().length) h = l[i];
+    h = h || l[0];
+    var t = h ? nettoyer(h.innerText || h.textContent) : '';
+    if (!t) t = nettoyer(document.title.split(/ [—·|] /)[0]);
+    return t.length > 140 ? t.slice(0, 137) + '…' : t;
+  }
+  function imagePage() {
+    var sel = '.a-hero-img, .ch-hero-media img, .t-photo img, .hero img, .ch-hero img, header img, main img, article img, img';
+    var l = document.querySelectorAll(sel);
+    for (var i = 0; i < l.length; i++) {
+      var im = l[i];
+      if (im.closest('nav, #ecg-account-badge')) continue;
+      var src = im.currentSrc || im.getAttribute('src');
+      if (!src || /^data:|\.svg(\?|$)/.test(src)) continue;
+      if ((im.naturalWidth || im.width || 0) < 240) continue;
+      return toRoot(src);
+    }
+    var og = document.querySelector('meta[property="og:image"]');
+    return og ? og.getAttribute('content') : '';
+  }
+  function pageItem() {
+    var p = decodeURIComponent(location.pathname).replace(/^\/+/, '').replace(/\.html$/, ''), m, meta, section;
+    var nom = p.split('/').pop(), dossier = p.split('/').slice(-2, -1)[0] || '';
+    if (/^Culture-Generale\//.test(p)) return null;                         // bouton « Favori » dans la page
+    if (nom === 'index' || nom === dossier) return null;                   // pages d'index
+    if ((m = p.match(/^actualites\/[a-z]+\/articles\/(.+)$/))) {
+      var tag = document.querySelector('.a-tag.t0, .ap-tag');
+      section = 'actu'; meta = tag ? nettoyer(tag.textContent) : 'Actualité';
+      return { id: 'actu:' + m[1], section: section, meta: meta, theme: 'Actualité' };
+    }
+    if ((m = p.match(/^(premiere|deuxieme)_annee\/(maths|mathematiques|hgg|esh|philosophie)\/(.+)$/))) {
+      if (/(^|\/)(colles|quotidien|vignettes|images)\//.test(m[3])) return null;
+      var n = (nom.match(/(\d+)/) || [])[1];
+      meta = MATIERES[m[2]] + ' · ' + (m[1] === 'premiere' ? '1re' : '2e') + ' année' + (n && !/etudes-de-cas/.test(m[3]) ? ' · chapitre ' + parseInt(n, 10) : '');
+      if (/etudes-de-cas\//.test(m[3])) meta = 'HGG · étude de cas';
+      return { id: 'cours:' + p, section: 'cours', meta: meta, theme: 'Cours' };
+    }
+    if ((m = p.match(/^premiere_annee\/langues\/(anglais|espagnol|allemand)\/lecon(\d+)$/)))
+      return { id: 'langues:' + p, section: 'langues', meta: LANGUES[m[1]] + ' · leçon ' + parseInt(m[2], 10), theme: 'Langues' };
+    if ((m = p.match(/^deuxieme_annee\/langues\/(anglais|espagnol|allemand)\/([^\/]+)\/([^\/]+)$/))) {
+      if (/^(concours|commun|images)$/.test(m[2])) return null;
+      meta = LANGUES[m[1]] + ' · ' + (m[2] === 'sujets' ? 'sujet de l’année' : (PAYS_COURTS[m[2].toLowerCase()] || joli(m[2])));
+      return { id: 'langues:' + p, section: 'langues', meta: meta, theme: 'Langues' };
+    }
+    if ((m = p.match(/^humanite\/(litterature|cinema|art|musique)\/([^\/]+)$/)))
+      return { id: 'hum:' + p, section: 'hum', meta: 'L’Humanité · ' + RUB_HUM[m[1]], theme: 'L’Humanité' };
+    if (/^humanite\/cours-humanite\/Fiches auteurs\/[^\/]+$/.test(p) && nom !== 'fiches-auteurs')
+      return { id: 'hum:' + p, section: 'hum', meta: 'L’Humanité · fiche auteur', theme: 'L’Humanité' };
+    if ((m = p.match(/^humanite\/cours-humanite\/Cours\/cours(\d+)$/)))
+      return { id: 'hum:' + p, section: 'hum', meta: 'L’Humanité · cours ' + m[1], theme: 'L’Humanité' };
+    return null;
+  }
+  var pageInfo = null;
+  function syncPageStar() {
+    var b = document.getElementById('ecg-fav-page');
+    if (b && pageInfo) sync(b, Fav.has(pageInfo.id));
+  }
+  function placePageStar() {
+    if (document.getElementById('ecg-fav-page') || !currentUser()) return;
+    var badge = document.getElementById('ecg-account-badge'), loupe = badge && badge.querySelector('#ecg-loupe');
+    if (!loupe) return;
+    if (pageInfo === null) pageInfo = pageItem() || false;
+    if (!pageInfo) return;
+    injectStyles();
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'ecg-fav-page';
+    b.innerHTML = STAR;
+    sync(b, Fav.has(pageInfo.id));
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var it = { id: pageInfo.id, titre: titrePage(), url: toRoot(location.pathname), image: imagePage(),
+                 theme: pageInfo.theme, meta: pageInfo.meta, section: pageInfo.section };
+      var on = Fav.toggle(it);
+      sync(b, on);
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      toast(on ? 'Ajouté à tes favoris' : 'Retiré de tes favoris');
+    });
+    badge.insertBefore(b, loupe);
+  }
+  document.addEventListener('ecg:favoris', syncPageStar);
+
   /* ─── Redécore après chaque filtre / recherche ─── */
   var pending = false;
   function schedule() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(function () { pending = false; decorate(); });
+    requestAnimationFrame(function () { pending = false; decorate(); placePageStar(); });
   }
 
   function start() {
+    chargerSynchro();
     decorate();
+    placePageStar();
     var obs = new MutationObserver(schedule);
     obs.observe(document.body, { childList: true, subtree: true });
   }
