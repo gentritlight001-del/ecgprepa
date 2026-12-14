@@ -3062,3 +3062,21 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', noter); else noter();
   } catch (e) { /* stockage indisponible */ }
 })();
+
+/* « Reprendre où j'en étais » de l'index des cours (cours-ecg.html) : note les dernières pages ouvertes dans les
+   dossiers de maths, d'ESH, d'HGG et de philosophie des deux années, dans localStorage « ecg-cours-reprendre ».
+   cours-ecg.html ne garde que celles qui sont des chapitres de l'index de la matière. */
+(function () {
+  'use strict';
+  try {
+    var p = decodeURIComponent(location.pathname).replace(/\.html$/, '');
+    if (!/^\/(premiere|deuxieme)_annee\/(mathematiques|maths|esh|hgg|philosophie)\/./.test(p)) return;
+    if (/\/index$|\/(colles|quotidien|etudes-de-cas)\//.test(p)) return;
+    var cle = 'ecg-cours-reprendre', l = [];
+    try { l = JSON.parse(localStorage.getItem(cle) || '[]') || []; } catch (e) { l = []; }
+    if (!Array.isArray(l)) l = [];
+    l = l.filter(function (x) { return x && x.u !== p; });
+    l.unshift({ u: p, d: Date.now() });
+    localStorage.setItem(cle, JSON.stringify(l.slice(0, 12)));
+  } catch (e) { /* stockage indisponible */ }
+})();
