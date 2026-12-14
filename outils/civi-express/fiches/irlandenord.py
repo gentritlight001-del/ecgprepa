@@ -39,6 +39,50 @@ Divide » de Maurice Harron (1992) ; protocole en vigueur le 1er janvier 2021 ; 
 28 juillet 2005 ; chute de l'exécutif de Sunningdale le 28 mai 1974 après la grève loyaliste ; Cupar Way sépare Falls et
 Shankill ; poste de Duncrue Street pour les contrôles du port de Belfast.
 Photos : voir les légendes et la réponse de mise en ligne.
+
+13 décembre 2026 : réécriture « comme un cours » (maquette K, exemples et personnes au survol). Chaque idée a un champ
+`cours` de deux paragraphes, deux exemples en rouge (EXPL_FR, EXPL_EN) et des personnes en bleu (Craig, Hume, Adams, Paisley,
+O'Neill). Les dates du 27 février 2023 (Windsor) et du 8 mai 2007 (Paisley et McGuinness), désormais racontées dans le cours,
+sont remplacées par le 11 janvier 2020 (« New Decade, New Approach ») et le 9 janvier 2017 (démission de McGuinness).
+Vérifié le 13 décembre 2026 (recherche web) :
+- Covenant d'Ulster, 28 septembre 1912 : 237 368 hommes signent le Covenant, 234 046 femmes la Déclaration (nidirect, PRONI) ;
+  Carson signe le premier, Craig organise la journée. Craig Premier ministre du 7 juin 1921 à sa mort, le 24 novembre 1940.
+- Derry : le South Ward, plus de 10 000 électeurs (10 047 catholiques selon le rapport Cameron, 1969), élit 8 conseillers sur
+  20 ; les deux autres quartiers en élisent 12 (CAIN).
+- 5 octobre 1968 : marche interdite par William Craig, charge de la police dans Duke Street, Gerry Fitt blessé, au moins
+  30 blessés, images de la RTÉ, deux jours d'émeutes (CAIN, RTÉ).
+- Bloody Sunday : rapport Widgery (1972) ; rapport Saville le 15 juin 2010, « unjustified and unjustifiable », excuses de
+  David Cameron ; le « soldat F », seul poursuivi, acquitté le 23 octobre 2025 à Belfast.
+- John Hume : cofondateur du SDLP, prix Nobel de la paix 1998 avec David Trimble, surnommé « le Martin Luther King irlandais ».
+- Ian Paisley, 23 novembre 1985, hôtel de ville de Belfast : « Never, never, never! » contre l'accord anglo-irlandais (au moins
+  100 000 personnes).
+- Gerry Adams président du Sinn Féin en 1983 et député de Belfast-Ouest en 1983 ; la formule « ballot paper in one hand and an
+  Armalite in the other » est de Danny Morrison (1981).
+- 428 prisonniers libérés avant terme en vertu de l'accord, les derniers le 28 juillet 2000 ; prison du Maze fermée en 2000.
+- Boris Johnson au congrès du DUP, 24 novembre 2018 : « no British Conservative government could or should sign up to any such
+  arrangement ».
+- « Safeguarding the Union », 31 janvier 2024 : la voie verte devient le « UK internal market system », la voie rouge reste ;
+  l'exécutif est rétabli le 3 février 2024 avec Emma Little-Pengelly (DUP) vice-Première ministre ; O'Neill « First Minister
+  for all », née le 10 janvier 1977, vice-Première ministre depuis l'accord « New Decade, New Approach » du 11 janvier 2020.
+- Démission de McGuinness le 9 janvier 2017 (scandale RHI), qui fait tomber l'exécutif pour trois ans.
+- Crise budgétaire de 2026 (Irish Times, 10 décembre 2026) : pas de budget neuf mois après le début de l'exercice, dépenses
+  limitées à 95 % du budget précédent, Londres propose 1,5 milliard de livres sur trois ans contre 600 millions de recettes
+  nouvelles (droits d'inscription, impôts locaux, transports), refus du ministre des Finances John O'Dowd (Sinn Féin).
+De mémoire (non revérifié en ligne) : le Covenant jure de résister « par tous les moyens » et des milliers d'hommes s'entraînent
+ensuite en milice (UVF, 1913) ; vote local réservé aux propriétaires et locataires en titre jusqu'en 1969 (« one man, one
+vote ») ; mouvement des droits civiques inspiré des Noirs américains ; armée envoyée en 1969, d'abord bien accueillie dans les
+quartiers catholiques ; le Bloody Sunday visait une marche contre l'internement ; rapport Widgery publié en avril 1972 ;
+institutions communes Nord-Sud (accord de 1998) ; fonction conjointe de Premier ministre et vice-Premier ministre ; votes
+intercommunautaires à l'Assemblée ; SDLP fondé en 1970, dialogue Hume-Adams à partir de 1988 ; DUP fondé en 1971 par Paisley ;
+Paisley Premier ministre jusqu'en 2008, à plus de 80 ans ; Adams refuse de siéger à Westminster, nie avoir appartenu à l'IRA,
+quitte la présidence du Sinn Féin en 2018 ; soutien du DUP au gouvernement minoritaire de Theresa May (2017-2019) ; accord de
+Johnson en octobre 2019 et élections de décembre 2019 ; détails du cadre de Windsor (tri par destination, frein de Stormont,
+Sunak et von der Leyen) ; le DUP quitte l'exécutif en février 2022 ; Sinn Féin 27 sièges contre 25 au DUP en 2022 ; Jeffrey
+Donaldson chef du DUP en janvier 2024 ; « Safeguarding the Union » réaffirme la place du Nord dans le Royaume-Uni ; O'Neill
+née dans le comté de Tyrone ; Stormont vit d'une dotation de Londres.
+Portraits (Wikimedia Commons) : Craig, Agence Rol, 1924, domaine public ; Hume, Mark Renders (Commission européenne), 1998,
+CC BY 4.0 ; Paisley, Parlement européen, 1994, licence du Parlement européen (« © European Union - EP ») ; Adams, Sinn Féin,
+2018, CC BY 2.0 ; O'Neill, recadré de la photo de l'idée 5 (ambassade des États-Unis, domaine public).
 """
 
 FICHE = {
@@ -410,7 +454,7 @@ TEXTE['fr']['personnes'] = {
                                  ('Après 1994', 'Cessez-le-feu de l’IRA, négociation, puis l’accord de 1998.'))],
               'recit': 'Élu député de Belfast-Ouest en 1983, il refuse de siéger à Westminster, comme tout le Sinn Féin, pour ne pas prêter serment à la Couronne. Il a toujours nié avoir appartenu à l’IRA. Sa stratégie, « le bulletin de vote dans une main, le fusil dans l’autre », selon la formule d’un proche, glisse peu à peu vers la seule <b>voie politique</b> : c’est elle qui rend l’accord possible.',
               'en': 'Gerry Adams steered Sinn Féin away from backing the IRA’s armed campaign and towards a purely political strategy.'},
-    'paisley': {'nom': 'Ian Paisley', 'role': 'Fondateur du DUP · Premier ministre 2007-2008', 'img': 'p_paisley', 'cadre': '50% 35%',
+    'paisley': {'nom': 'Ian Paisley', 'role': 'Fondateur du DUP · Premier ministre en 2007', 'img': 'p_paisley', 'cadre': '50% 35%',
                 'visuel': [('frise', [('2007', 'Premier ministre avec Martin McGuinness.', True),
                                       ('1998', 'Rejette l’accord du Vendredi saint.', False),
                                       ('1985', '« Never, never, never! » contre l’accord anglo-irlandais.', False),
@@ -494,7 +538,7 @@ TEXTE['en']['personnes'] = {
                                  ('After 1994', 'IRA ceasefire, talks, then the 1998 Agreement.'))],
               'recit': 'Elected MP for West Belfast in 1983, he refused to sit at Westminster, like all of Sinn Féin, so as not to swear allegiance to the Crown. He has always denied being in the IRA. His strategy, “a ballot paper in one hand and an Armalite in the other”, in the words of an ally, slowly shifted to the <b>political path</b> alone: that is what made the Agreement possible.',
               'en': 'Gerry Adams steered Sinn Féin away from backing the IRA’s armed campaign and towards a purely political strategy.'},
-    'paisley': {'nom': 'Ian Paisley', 'role': 'Founder of the DUP · First Minister 2007-2008', 'img': 'p_paisley', 'cadre': '50% 35%',
+    'paisley': {'nom': 'Ian Paisley', 'role': 'DUP founder · First Minister in 2007', 'img': 'p_paisley', 'cadre': '50% 35%',
                 'visuel': [('frise', [('2007', 'First Minister with Martin McGuinness.', True),
                                       ('1998', 'Rejects the Good Friday Agreement.', False),
                                       ('1985', '“Never, never, never!” against the Anglo-Irish Agreement.', False),
