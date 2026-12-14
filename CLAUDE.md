@@ -1098,8 +1098,15 @@ minutes**. Un schéma, pas une carte.
 - Habillage « atlas nocturne » des index de matières, choisi par le propriétaire sur maquette : héros (titre,
   sous-titre de **2 lignes au plus**, dessin au trait à droite : un livre ouvert aux marque-pages des couleurs des
   matières ; **pas de légende de couleurs**), les deux années côte à côte, **sans compteur ni mention sous le nom de
-  l'année** (une ligne cliquable par matière, à sa couleur), derniers chapitres, accès aux flashcards.
-  **Pas de section « Aujourd'hui »** (retirée à la demande du propriétaire).
+  l'année** (une ligne cliquable par matière, à sa couleur). **Retouche du 14 décembre 2026, maquette A validée** (toile
+  https://claude.ai/artifact/XmmQZd4oUTFYB3wm485fWN) : héros resserré ; au-dessus des années, **« Reprendre où j'en étais »**,
+  3 cartes (vignette, matière, titre, « Ouvert hier ») des 3 derniers chapitres ouverts (`localStorage` `ecg-cours-reprendre`,
+  noté par `auth.js` sur toute page de maths, ESH, HGG, philo des deux années hors index, colles, quotidien et études de cas ;
+  seules les pages listées comme `chapter-item` dans l'index de la matière sont gardées ; les leçons et fiches de langues
+  viennent de `ecg-langues-reprendre`), et sans historique **« Par où commencer ? »** (chapitre 1 d'HGG, d'ESH et de philo
+  de 1re année, écrits dans la page) ; en bas, deux cartes identiques côte à côte : **L'Humanité** (`humanite.html`) et
+  **Mes flashcards** (nombre de cartes à revoir aujourd'hui, même calcul que la pastille du menu). **Plus de « Derniers
+  chapitres »** (jugé inutile une fois tout le programme en ligne) ni de section « Aujourd'hui ».
 - **Langues** : une seule ligne par année, sans pastilles de langue ; elle mène à la page « Mes langues »,
   `premiere_annee/langues/index.html` (grammaire) ou `deuxieme_annee/langues/index.html` (civilisation). **Refaites le
   14 décembre 2026 sur la maquette D2 « Mon bureau de langues »** validée par le propriétaire (toile
