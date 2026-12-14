@@ -31,6 +31,45 @@ Royaume-Uni) ; l'Écosse garde après 1707 son droit, son Église presbytérienn
 réservées (défense, diplomatie, monnaie) ; la formule « une fois par génération » ; les travaillistes voyaient dans la
 dévolution un moyen de désamorcer le nationalisme ; le scrutin mixte de Holyrood conçu pour éviter les majorités absolues.
 Photos : voir les légendes et la réponse de mise en ligne.
+
+13 décembre 2026 : idées réécrites « comme un cours » (champ `cours`, maquette K), exemples en rouge (`exm`) et personnes en
+bleu (`prs`) expliqués au survol (`expl`, `personnes`) ; ligne du héros « à lire en 10 minutes » ; la date de l'accord
+d'Édimbourg (15 octobre 2012, racontée dans le cours) est remplacée par le refus de Boris Johnson (14 janvier 2020).
+Faits vérifiés le 13-14 décembre 2026 (recherche web) :
+- Darién : première expédition partie de Leith le 14 juillet 1698 ; environ un quart des liquidités de l'Écosse perdues
+  (estimation, NMS, NLS) ; environ 2 000 morts (NMS) ; « l'Équivalent » de 398 085 £ 10 s (article 15 du traité).
+- « Not proven » aboli par le Victims, Witnesses, and Justice Reform (Scotland) Act 2025 (sanction royale le 30 octobre 2025).
+- « It's Scotland's oil » : slogan du SNP des années 1970 ; octobre 1974 : 11 députés, un peu plus de 30 % des voix en
+  Écosse ; rapport McCrone (1974), rendu public en 2005 grâce à la loi sur la liberté de l'information.
+- Claim of Right : signé le 30 mars 1989 au General Assembly Hall (le Mound), par la plupart des députés écossais (dont
+  Gordon Brown), « the sovereign right of the Scottish people to determine the form of Government best suited to their
+  needs » ; aucune force légale.
+- Scotland Act 1998 (sanction royale le 19 novembre 1998) ; Dewar Premier ministre du 13 mai 1999 à sa mort, le 11 octobre 2000.
+- 2007 : SNP 47 sièges, Labour 46 ; Salmond élu Premier ministre le 16 mai 2007. Pierre des frais de scolarité (promesse de
+  mars 2011, pierre dévoilée à Heriot-Watt en novembre 2014, retirée ensuite par l'université). Livre blanc « Scotland's
+  Future » : 26 novembre 2013, Glasgow, 650 questions, environ 650 pages.
+- Vote à 16 et 17 ans : Scottish Independence Referendum (Franchise) Act 2013 (sanction royale le 7 août 2013).
+- Osborne à Édimbourg, 13 février 2014 : pas d'union monétaire, avec Ed Balls et Danny Alexander. « The Vow » : une du Daily
+  Record, 16 septembre 2014 ; commission Smith, 27 novembre 2014 ; Scotland Act 2016, sanction royale le 23 mars 2016.
+- Gordon Brown : Loanhead, 8 septembre 2014 ; discours de Maryhill, 17 septembre 2014.
+- Salmond : chef du SNP 1990-2000 et 2004-2014, Premier ministre 2007-2014, acquitté en 2020, parti Alba en 2021, mort à
+  Ohrid le 12 octobre 2024.
+- Sturgeon : 28 juin 2022, référendum prévu le 19 octobre 2023 et saisine de la Cour suprême ; Première ministre du
+  20 novembre 2014 au 28 mars 2023, la plus longue durée.
+- Swinney : chef du SNP 2000-2004, Premier ministre depuis le 7 mai 2024 ; manifeste de 2026 (seule une majorité SNP
+  garantit un référendum) ; motion pour une ordonnance de la section 30 adoptée par 72 voix contre 55 le 26 mai 2026 ;
+  les Verts (15 sièges) l'ont aussi promise ; « moving the goalposts » (The Scotsman).
+- Johnson refuse un second référendum par lettre du 14 janvier 2020 (« once in a generation »).
+De mémoire (13 décembre 2026, à vérifier) : même roi depuis 1603 ; accès aux marchés coloniaux en échange de l'Union ;
+Thatcher gouvernant une Écosse qui n'avait pas voté conservateur ; le SNP hors de la Convention constitutionnelle ; contenu
+du rapport McCrone (une Écosse indépendante très riche) ; promesses du livre blanc (livre, reine, UE, armes nucléaires de la
+Clyde) ; « Better Together » ; un sondage donnant le oui en tête à la fin de la campagne ; Salmond disant que Londres bluffe ;
+frais de scolarité anglais triplés en 2012 ; Dewar avocat, ministre de l'Écosse en 1997, « père de la nation », la dévolution
+pour renforcer l'Union ; Salmond économiste de formation ; Sturgeon avocate, élue en 1999 ; Swinney ministre de 2007 à 2023 ;
+le « référendum de fait » jamais appliqué.
+Portraits : Dewar, Strasbourg, 9 février 1999 (© Communautés européennes, attribution) ; Salmond, 11 juin 2007 (gouvernement
+écossais, OGL v1.0) ; Sturgeon, 9 juin 2015 (département américain de l'Éducation, domaine public) ; Swinney, 10 mai 2024
+(gouvernement écossais, CC BY 2.0) ; Brown : portrait de la fiche New Labour.
 """
 
 FICHE = {
@@ -130,7 +169,7 @@ TEXTE = {
              'legende': 'Édimbourg, 4 mai 2015 : l’hémicycle du Parlement écossais, dans le quartier de Holyrood.',
              'credit': 'Photo : Mball93, CC BY-SA 4.0',
              'cours': ['La <strong>dévolution</strong> ne coupe pas le lien avec Londres : Westminster confie une partie de ses pouvoirs à un Parlement écossais, sans renoncer aux siens. Holyrood vote les lois sur la santé, l’école, la justice et une partie des impôts ; la défense, la diplomatie et la monnaie restent des <strong>compétences réservées</strong>. Pour les travaillistes, c’était le moyen de satisfaire l’Écosse sans rompre l’Union.',
-                       'La revendication est montée en deux temps. Dans les années 1970, le pétrole de la mer du Nord donne au SNP un slogan, <b class="exm">« It’s Scotland’s oil »</b> (« c’est le pétrole de l’Écosse »), et onze députés aux Communes en octobre 1974. Puis, sous Thatcher, gouvernée par des conservateurs pour lesquels elle n’a pas voté, l’Écosse se rassemble : la plupart de ses députés signent <b class="exm">le Claim of Right</b>, qui affirme le droit des Écossais à choisir leur gouvernement. Revenu au pouvoir, le Labour charge <b class="prs" data-p="dewar">Donald Dewar</b> de rendre un <strong>Parlement</strong> à l’Écosse.']},
+                       'La revendication est montée en deux temps. Dans les années 1970, le pétrole de la mer du Nord donne au SNP un slogan, <b class="exm">« It’s Scotland’s oil »</b> (« c’est le pétrole de l’Écosse »). Puis, sous Thatcher, gouvernée par des conservateurs pour lesquels elle n’a pas voté, l’Écosse se rassemble : la plupart de ses députés signent <b class="exm">le Claim of Right</b>, qui affirme le droit des Écossais à choisir leur gouvernement. Revenu au pouvoir, le Labour charge <b class="prs" data-p="dewar">Donald Dewar</b> de rendre un <strong>Parlement</strong> à l’Écosse.']},
             {'annee': '2011', 'repere': '5 mai · Majorité absolue du SNP',
              'titre': 'Le SNP a fait de l’indépendance un programme de gouvernement.',
              'texte': ('Le Parti national écossais (<strong>SNP</strong>) gouverne l’Écosse depuis 2007. En 2011, il '
@@ -148,8 +187,8 @@ TEXTE = {
                        'SNP, qui remporte 56 des 59 sièges écossais aux <strong>Communes</strong> en 2015.'),
              'legende': 'Perth, 17 septembre 2014, veille du vote : le panneau d’une église affiche côte à côte « Yes » et « No Thanks ».',
              'credit': 'Photo : Ninian Reid, CC BY 2.0',
-             'cours': ['La campagne dure deux ans et passionne le pays : réunions publiques, débats télévisés, affiches aux fenêtres. Pour la première fois, les <strong>jeunes de 16 et 17 ans</strong> votent. Le oui promet une Écosse plus juste, maîtresse de ses ressources ; le non, réuni dans « Better Together », insiste sur les <strong>risques</strong> pour les retraites, l’emploi et la place dans l’Union européenne.',
-                       'Deux épisodes pèsent sur l’issue. D’abord <b class="exm">la question de la monnaie</b> : Londres refuse que l’Écosse indépendante garde la livre dans une union monétaire, et le oui n’a pas de plan B convaincant. Puis, quand un sondage donne le oui en tête à la fin de la campagne, les chefs des trois partis britanniques promettent dans <b class="exm">« The Vow »</b> de nouveaux pouvoirs pour Holyrood, et l’ancien Premier ministre <b class="prs" data-p="brown">Gordon Brown</b> se jette dans la bataille. Le non l’emporte, mais l’Union doit se <strong>renégocier</strong>.']},
+             'cours': ['La campagne dure deux ans et passionne le pays : réunions publiques, débats télévisés, affiches aux fenêtres. Pour la première fois, les <strong>jeunes de 16 et 17 ans</strong> votent, et la question tient en une ligne : « L’Écosse doit-elle être un pays indépendant ? » Le oui promet une Écosse plus juste, maîtresse de ses ressources ; le non, réuni dans « Better Together », insiste sur les <strong>risques</strong> pour les retraites, l’emploi et la place dans l’Union européenne.',
+                       'Deux épisodes pèsent sur l’issue. D’abord <b class="exm">la question de la monnaie</b> : Londres refuse que l’Écosse indépendante garde la livre dans une union monétaire. Puis, quand un sondage donne le oui en tête à la fin de la campagne, les chefs des trois partis britanniques promettent dans <b class="exm">« The Vow »</b> de nouveaux pouvoirs pour Holyrood, et l’ancien Premier ministre <b class="prs" data-p="brown">Gordon Brown</b> se jette dans la bataille. Le non l’emporte, mais l’Union doit se <strong>renégocier</strong>.']},
             {'annee': '2022', 'repere': '23 nov. · Le non de la Cour suprême',
              'titre': 'Le Brexit a relancé la question, mais c’est Londres qui détient la clé.',
              'texte': ('Sortie de l’Union européenne contre son vote, l’Écosse réclame un <strong>second '
@@ -208,7 +247,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 537,
+        'hauteur_idees': 545,
         'ligne': 'United Kingdom · Fiche 09 · 10-minute read',
         'maj': '13 December 2026',
         'titre_h1': 'Scotland<br>and independence',
@@ -240,7 +279,7 @@ TEXTE = {
              'legende': 'Edinburgh, 4 May 2015: the debating chamber of the Scottish Parliament, at Holyrood.',
              'credit': 'Photo: Mball93, CC BY-SA 4.0',
              'cours': ['<strong>Devolution</strong> does not cut the tie with London: Westminster hands part of its powers to a Scottish Parliament without giving up its own. Holyrood makes laws on health, schools, justice and some taxes; defence, foreign affairs and the currency remain <strong>reserved matters</strong>. For Labour, it was a way to satisfy Scotland without breaking up the Union.',
-                       'The demand grew in two stages. In the 1970s, North Sea oil gave the SNP a slogan, <b class="exm">“It’s Scotland’s oil”</b>, and eleven MPs in the Commons in October 1974. Then, under Thatcher, ruled by Conservatives it had not voted for, Scotland came together: most of its MPs signed <b class="exm">the Claim of Right</b>, which asserted the right of Scots to choose their own government. Back in power, Labour put <b class="prs" data-p="dewar">Donald Dewar</b> in charge of giving Scotland back a <strong>Parliament</strong>.']},
+                       'The demand grew in two stages. In the 1970s, North Sea oil gave the SNP a slogan, <b class="exm">“It’s Scotland’s oil”</b>, the promise of a rich independent country. Then, under Thatcher, ruled by Conservatives it had not voted for, Scotland came together: most of its MPs signed <b class="exm">the Claim of Right</b>, which asserted the right of Scots to choose their own government. Back in power, Labour put <b class="prs" data-p="dewar">Donald Dewar</b> in charge of giving Scotland back a <strong>Parliament</strong>.']},
             {'annee': '2011', 'repere': '5 May · An SNP majority',
              'titre': 'The SNP turned independence into a programme for government.',
              'texte': ('The Scottish National Party (<strong>SNP</strong>) has governed Scotland since 2007. In 2011, it won '
@@ -257,8 +296,8 @@ TEXTE = {
                        'Scotland’s 59 seats in the <strong>Commons</strong> in 2015.'),
              'legende': 'Perth, 17 September 2014, the day before the vote: a church notice board shows “Yes” and “No Thanks” side by side.',
              'credit': 'Photo: Ninian Reid, CC BY 2.0',
-             'cours': ['The campaign lasted two years and gripped the country: public meetings, TV debates, posters in windows. For the first time, <strong>16- and 17-year-olds</strong> could vote. Yes promised a fairer Scotland in control of its resources; No, under the “Better Together” banner, stressed the <strong>risks</strong> to pensions, jobs and Scotland’s place in the European Union.',
-                       'Two episodes shaped the outcome. First, <b class="exm">the currency question</b>: London refused to let an independent Scotland keep the pound in a currency union, and Yes had no convincing plan B. Then, when a poll put Yes ahead late in the campaign, the leaders of the three British parties promised new powers for Holyrood in <b class="exm">“The Vow”</b>, and former Prime Minister <b class="prs" data-p="brown">Gordon Brown</b> threw himself into the fight. No won, but the Union had to be <strong>renegotiated</strong>.']},
+             'cours': ['The campaign lasted two years and gripped the country: public meetings, TV debates, posters in windows. For the first time, <strong>16- and 17-year-olds</strong> could vote, and the question fitted on one line: “Should Scotland be an independent country?” Yes promised a fairer Scotland in control of its resources; No, under the “Better Together” banner, stressed the <strong>risks</strong> to pensions, jobs and Scotland’s place in the European Union.',
+                       'Two episodes shaped the outcome. First, <b class="exm">the currency question</b>: London refused to let an independent Scotland keep the pound in a currency union. Then, when a poll put Yes ahead late in the campaign, the leaders of the three British parties promised new powers for Holyrood in <b class="exm">“The Vow”</b>, and former Prime Minister <b class="prs" data-p="brown">Gordon Brown</b> threw himself into the fight. No won, but the Union had to be <strong>renegotiated</strong>.']},
             {'annee': '2022', 'repere': '23 Nov. · The Supreme Court says no',
              'titre': 'Brexit revived the question, but London holds the key.',
              'texte': ('Taken out of the European Union against its vote, Scotland calls for a <strong>second '
@@ -389,7 +428,7 @@ TEXTE['fr']['personnes'] = {
                                       ('2021', 'Il fonde un parti rival, Alba.', False), ('12 octobre 2024', 'Il meurt à Ohrid, en Macédoine du Nord.', True)])],
                 'recit': 'Économiste de formation, il dirige le SNP pendant vingt ans, en deux fois, et le transforme en <b>parti de gouvernement</b>. Il démissionne au lendemain de la défaite de 2014. Accusé d’agressions sexuelles, il est <b>acquitté</b> en 2020, mais se brouille avec Nicola Sturgeon, qu’il accuse de l’avoir laissé tomber.',
                 'en': 'Alex Salmond turned the SNP from a protest movement into a party of government.'},
-    'brown': {'nom': 'Gordon Brown', 'role': 'Ancien Premier ministre travailliste · écossais', 'img': 'p_brown', 'cadre': '50% 35%',
+    'brown': {'nom': 'Gordon Brown', 'role': 'Ancien Premier ministre travailliste', 'img': 'p_brown', 'cadre': '50% 35%',
               'visuel': [('frise', [('8 septembre 2014', 'À Loanhead, il annonce un calendrier de nouveaux pouvoirs.', False),
                                     ('17 septembre 2014', 'Discours de Maryhill, à Glasgow, la veille du vote.', True)])],
               'recit': 'Retiré du pouvoir depuis 2010, il devient en 2014 la voix la plus écoutée du non en Écosse. Travailliste, il parle aux électeurs <b>ouvriers</b> que le oui séduit. Son argument : on peut être <b>fier d’être Écossais</b> et vouloir partager les risques et les ressources avec le reste du Royaume-Uni. Ses discours enflammés des derniers jours pèsent dans la victoire du non.',
@@ -472,7 +511,7 @@ TEXTE['en']['personnes'] = {
                                       ('2021', 'He founds a rival party, Alba.', False), ('12 October 2024', 'He dies in Ohrid, North Macedonia.', True)])],
                 'recit': 'An economist by training, he led the SNP for twenty years, in two spells, and turned it into a <b>party of government</b>. He resigned the day after the 2014 defeat. Charged with sexual assault, he was <b>acquitted</b> in 2020, but fell out with Nicola Sturgeon, whom he accused of abandoning him.',
                 'en': 'Alex Salmond turned the SNP from a protest movement into a party of government.'},
-    'brown': {'nom': 'Gordon Brown', 'role': 'Former Labour Prime Minister · a Scot', 'img': 'p_brown', 'cadre': '50% 35%',
+    'brown': {'nom': 'Gordon Brown', 'role': 'Former Labour Prime Minister', 'img': 'p_brown', 'cadre': '50% 35%',
               'visuel': [('frise', [('8 September 2014', 'In Loanhead, he sets out a timetable for new powers.', False),
                                     ('17 September 2014', 'Maryhill speech in Glasgow, the eve of the vote.', True)])],
               'recit': 'Out of power since 2010, he became in 2014 the most listened-to voice of No in Scotland. A Labour man, he spoke to the <b>working-class</b> voters Yes was winning over. His argument: you can be <b>proud to be Scottish</b> and still want to share risks and resources with the rest of the UK. His fiery speeches in the final days helped No to victory.',
