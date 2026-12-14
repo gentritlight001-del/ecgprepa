@@ -1100,10 +1100,21 @@ minutes**. Un schéma, pas une carte.
   matières ; **pas de légende de couleurs**), les deux années côte à côte, **sans compteur ni mention sous le nom de
   l'année** (une ligne cliquable par matière, à sa couleur), derniers chapitres, accès aux flashcards.
   **Pas de section « Aujourd'hui »** (retirée à la demande du propriétaire).
-- **Langues** : une seule ligne par année, sans pastilles de langue ; elle mène à la page de choix de la langue,
-  `premiere_annee/langues/index.html` (grammaire) ou `deuxieme_annee/langues/index.html` (civilisation), même
-  habillage avec un dessin à droite du titre (bulles « Hello / Hola / Hallo » en 1re année, valise et trois étiquettes de bagage
-  EN / ES / DE en 2e), une ligne par langue vers son index (`<langue>/index.html`).
+- **Langues** : une seule ligne par année, sans pastilles de langue ; elle mène à la page « Mes langues »,
+  `premiere_annee/langues/index.html` (grammaire) ou `deuxieme_annee/langues/index.html` (civilisation). **Refaites le
+  14 décembre 2026 sur la maquette D2 « Mon bureau de langues »** validée par le propriétaire (toile
+  https://claude.ai/artifact/7LA1bvKsP4HJ6WAGvaMWqs ; le « tout sur une page », pistes E et F, a été refusé). Code commun :
+  `premiere_annee/langues/commun/langues-accueil.js` et `.css` (`<body data-annee="1|2">`), avec `mes-langues.js` et
+  `flashcards/synchro.js`. Une grande carte par langue choisie par l'élève (`ECGMesLangues` ; sans choix, les trois et le panneau
+  « Quelles langues étudies-tu ? »), les autres en lignes pointillées « voir quand même ». Carte : photo en haut (1re année : le
+  texte du jour, `.ci-jour` de l'index de la langue ; 2e année : le **grand sujet de l'année le plus récent**, premier `.cx-sujet`
+  de l'index de civilisation, sauf `UNE` en tête du script, à changer quand un sujet plus récent arrive), « Reprendre ma leçon / ma
+  fiche » (sinon « Pour commencer » leçon 01, ou « Commencer ici » : 1re fiche du 1er pays, gratuite), puis 1re année : les 3 leçons
+  suivantes ; 2e année : tuiles des pays au drapeau atténué (`.cx-tuile` de l'index) ; enfin deux accès (thème du jour et
+  flashcards ; grands sujets `#sujets` et flashcards). En bas : « Au quotidien » (1re) ou « L'actualité de mes langues » (2e).
+  **Reprendre** : `auth.js` (fin du fichier) note la dernière `lecon<N>.html` et la dernière fiche `<pays>/<fiche>.html` ouvertes
+  dans `localStorage` `ecg-langues-reprendre` (`1-<langue>`, `2-<langue>`) ; la page les recopie dans `D.prefs.reprendre`
+  (synchronisé avec le compte) et prend la plus récente. Rien à mettre à jour à la main, sauf `UNE`.
 - Rien à y mettre à jour : les scripts lisent le `.ci-compte` et le `.ci-titre` de chaque index de matière (et,
   pour les langues, les leçons de 1re année et le nombre de pays `.ix-pays-tete` de 2e année) et `nouveautes.js`.
   Une nouvelle matière s'ajoute en copiant une ligne `.matiere`, une nouvelle langue en copiant une ligne `.langue`.
