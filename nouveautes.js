@@ -3,6 +3,24 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "G20",
+"titre": "G20 : Trump ouvre le sommet de Miami, avec Xi en personne et Poutine en visioconférence",
+"url": "actualites/monde/articles/monde-g20-miami-ouverture-sommet-doral-2026.html",
+"image": "actualites/monde/images/monde-g20-miami-ouverture-sommet-doral-2026.webp",
+"date": "2026-12-14T20:36:19+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Royaume-Uni",
+"titre": "Royaume-Uni : l'autorité de l'énergie atomique suspend des opérations après une cyberattaque",
+"url": "actualites/en/articles/uk-ukaea-cyberattaque-suspension-2026.html",
+"image": "actualites/en/images/uk-ukaea-cyberattaque-suspension-2026.webp",
+"date": "2026-12-14T20:28:46+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Serbie",
 "titre": "Serbie : explosions à l'usine d'explosifs Prva Iskra de Barič, près de Belgrade, au moins 11 morts",
 "url": "actualites/monde/articles/serbie-baric-prva-iskra-explosions-usine-explosifs-2026.html",
@@ -1381,15 +1399,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-09T20:25:46+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Pays-Bas",
-"titre": "Pays-Bas : plus de 200 000 manifestants à Amsterdam contre la politique israélienne à Gaza",
-"url": "actualites/monde/articles/pays-bas-red-line-amsterdam-gaza-2026.html",
-"image": "actualites/monde/images/pays-bas-red-line-amsterdam-gaza-2026.webp",
-"date": "2026-11-09T20:19:28+00:00"
-},
-{
 "t": "cours",
 "rubrique": "Cours",
 "meta": "HGG 2e année · chapitre 4",
@@ -1469,15 +1478,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/espagne-affaire-koldo-six-arrestations-2026.html",
 "image": "actualites/es/images/espagne-affaire-koldo-six-arrestations-2026.webp",
 "date": "2026-11-06T14:47:42+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : le budget Carney 2026",
-"url": "actualites/en/articles/canada-budget-federal-carney-2026.html",
-"image": "actualites/en/images/canada-budget-federal-carney-2026.webp",
-"date": "2026-11-06T14:32:29+00:00"
 },
 {
 "t": "es",
