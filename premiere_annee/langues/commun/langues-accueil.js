@@ -79,7 +79,7 @@
       if (!o.pays.length) return o;
       /* Première fiche du premier pays, pour « Commencer ici » */
       return fetch(o.pays[0].u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h2) {
-        var d2 = new DOMParser().parseFromString(h2, 'text/html'), c = d2.querySelector('a.cx-carte');
+        var d2 = new DOMParser().parseFromString(h2, 'text/html'), cs = [].slice.call(d2.querySelectorAll('a.cx-carte')), c = cs.filter(function (x) { return /^0*1$/.test(txt(x.querySelector('.pill'))); })[0] || cs.filter(function (x) { return /^\d+$/.test(txt(x.querySelector('.pill'))); })[0] || cs[0];
         if (c) o.premiere = { u: abs(c.getAttribute('href'), o.pays[0].u), n: txt(c.querySelector('.pill')), t: txt(c.querySelector('h3')), p: o.pays[0].nom };
         return o;
       }).catch(function () { return o; });
