@@ -243,6 +243,11 @@ directement après chaque modification, sans attendre un nouveau « mets en lign
    `outils/nouveautes-dates.json` (ne jamais modifier ces deux fichiers à la main).
    Puis `python3 outils/flashcards.py` : il régénère la bibliothèque de l'espace flashcards
    (`flashcards/donnees/*.js`) à partir des pages du jour de langues et des cartes des chapitres.
+   Puis `python3 outils/statiques.py` (en dernier) : il ouvre `cours-ecg.html`, `humanite.html` et les deux pages « Mes
+   langues » dans Chromium et recopie dans leur HTML ce que leurs scripts calculent (chiffres, cartes des auteurs, dernières
+   fiches, bloc `la-donnees` des langues), pour que tout le monde voie tout de suite les bonnes valeurs au lieu d'anciennes
+   pendant le calcul (« 15 auteurs » au lieu de 20, ancienne liste des langues). Les pages de langues gardent aussi leur
+   dernier calcul dans `localStorage` (`ecg-langues-accueil:<année>`). Ne jamais modifier ces valeurs à la main.
 1. Commit sur la branche de travail de la session, puis `git push -u origin <branche>`.
 2. Créer la PR vers `main` et la merger (outils GitHub MCP).
 3. Remettre la branche à jour sur `main` :
@@ -1102,8 +1107,9 @@ minutes**. Un schéma, pas une carte.
   https://claude.ai/artifact/XmmQZd4oUTFYB3wm485fWN) : héros resserré ; au-dessus des années, **« Reprendre où j'en étais »**,
   3 cartes (vignette, matière, titre, « Ouvert hier ») des 3 derniers chapitres ouverts (`localStorage` `ecg-cours-reprendre`,
   noté par `auth.js` sur toute page de maths, ESH, HGG, philo des deux années hors index, colles, quotidien et études de cas ;
-  seules les pages listées comme `chapter-item` dans l'index de la matière sont gardées ; les leçons et fiches de langues
-  viennent de `ecg-langues-reprendre`), et sans historique **« Par où commencer ? »** (chapitre 1 d'HGG, d'ESH et de philo
+  seules les pages listées comme `chapter-item` dans l'index de la matière sont gardées ; **les leçons de langues de 1re année et
+  les fiches de civilisation comptent aussi** (carte de la fiche `a.cx-carte` lue dans la page du pays : « Anglais · États-Unis · fiche 4 ») ;
+  dernières cartes gardées dans `ecg-cours-reprise-vue` pour s'afficher sans attendre), et sans historique **« Par où commencer ? »** (chapitre 1 d'HGG, d'ESH et de philo
   de 1re année, écrits dans la page) ; en bas, deux cartes identiques côte à côte : **L'Humanité** (`humanite.html`) et
   **Mes flashcards** (nombre de cartes à revoir aujourd'hui, même calcul que la pastille du menu). **Plus de « Derniers
   chapitres »** (jugé inutile une fois tout le programme en ligne) ni de section « Aujourd'hui ».

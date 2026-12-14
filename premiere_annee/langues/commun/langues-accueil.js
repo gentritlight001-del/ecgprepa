@@ -149,8 +149,22 @@
 
   if (!racine) return;
   if (ML && ML.brancher) ML.brancher(racine, dessiner);
+  /* Affichage immédiat, sans attendre la lecture des trois index : les données de la dernière visite (localStorage),
+     sinon celles écrites dans la page à la mise en ligne (<script id="la-donnees">, outils/statiques.py). */
+  var CACHE = 'ecg-langues-accueil:' + ANNEE;
+  function relatives(o) {
+    var t = JSON.stringify(o).replace(/"\/(premiere_annee|deuxieme_annee|flashcards|actualites)\//g, function (m, d) { return '"' + location.origin + '/' + d + '/'; });
+    return JSON.parse(t);
+  }
+  try {
+    var c = JSON.parse(localStorage.getItem(CACHE) || 'null'), el = document.getElementById('la-donnees');
+    if (!c && el) c = relatives(JSON.parse(el.textContent));
+    if (c && typeof c === 'object') { donnees = c; dessiner(); }
+  } catch (e) { /* cache illisible */ }
   Promise.all(TOUTES.map(function (l) { return charger(l).then(function (o) { donnees[l] = o; }); })).then(function () {
     document.body.classList.add('la-pret');
+    try { localStorage.setItem(CACHE, JSON.stringify(donnees)); } catch (e) { /* stockage plein */ }
+    window.ECGLanguesDonnees = donnees;
     dessiner();
     var S = window.ECGFlashSync;
     if (S && S.surChangement) S.surChangement(dessiner);

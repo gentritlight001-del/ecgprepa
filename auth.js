@@ -3064,14 +3064,19 @@
 })();
 
 /* « Reprendre où j'en étais » de l'index des cours (cours-ecg.html) : note les dernières pages ouvertes dans les
-   dossiers de maths, d'ESH, d'HGG et de philosophie des deux années, dans localStorage « ecg-cours-reprendre ».
-   cours-ecg.html ne garde que celles qui sont des chapitres de l'index de la matière. */
+   dossiers de maths, d'ESH, d'HGG et de philosophie des deux années, les leçons de langues (1re année) et les fiches de
+   civilisation (2e année), dans localStorage « ecg-cours-reprendre ». cours-ecg.html ne garde que celles qui figurent dans
+   l'index de leur dossier (chapitre, leçon ou fiche). */
 (function () {
   'use strict';
   try {
     var p = decodeURIComponent(location.pathname).replace(/\.html$/, '');
-    if (!/^\/(premiere|deuxieme)_annee\/(mathematiques|maths|esh|hgg|philosophie)\/./.test(p)) return;
-    if (/\/index$|\/(colles|quotidien|etudes-de-cas)\//.test(p)) return;
+    var ok = (/^\/(premiere|deuxieme)_annee\/(mathematiques|maths|esh|hgg|philosophie)\/./.test(p) &&
+        !/\/index$|\/(colles|quotidien|etudes-de-cas)\//.test(p)) ||
+      /^\/premiere_annee\/langues\/(anglais|espagnol|allemand)\/lecon\d+$/.test(p) ||
+      (/^\/deuxieme_annee\/langues\/(anglais|espagnol|allemand)\/[^\/]+\/[^\/]+$/.test(p) &&
+        !/\/(sujets|concours|commun|images)\/|\/index$/.test(p));
+    if (!ok) return;
     var cle = 'ecg-cours-reprendre', l = [];
     try { l = JSON.parse(localStorage.getItem(cle) || '[]') || []; } catch (e) { l = []; }
     if (!Array.isArray(l)) l = [];
