@@ -81,7 +81,7 @@ obligation pour un nouveau membre de s'engager vers l'euro ; « Union européenn
 doit arriver en un ou deux jours.
 Portraits : Thatcher (thatcher-portrait-thatcher.webp), Johnson (partis-portrait-johnson.webp) et Starmer
 (asile-portrait-starmer.webp) repris tels quels ; Cameron recadré sur racisme-cameron.webp (Kai Mörk / MSC, CC BY 3.0 DE) ;
-May recadrée sur le portrait officiel de gov.uk (Number 10, Open Government Licence), source de 465 px seulement.
+May : portrait de la fiche 14 (global-portrait-may.webp), portrait officiel du Parlement par Roger Harris, CC BY 3.0.
 """
 
 FICHE = {
@@ -110,7 +110,7 @@ FICHE = {
         'douvres': 'images/brexit-douvres-2024.webp',
         'sommet': 'images/brexit-sommet-2025.webp',
         'p_thatcher': 'images/thatcher-portrait-thatcher.webp', 'p_cameron': 'images/brexit-portrait-cameron.webp',
-        'p_johnson': 'images/partis-portrait-johnson.webp', 'p_may': 'images/brexit-portrait-may.webp',
+        'p_johnson': 'images/partis-portrait-johnson.webp', 'p_may': 'images/global-portrait-may.webp',
         'p_starmer': 'images/asile-portrait-starmer.webp',
         'article': '../../../../actualites/en/images/uk-burnham-retour-union-europeenne-2026.webp',
     },
