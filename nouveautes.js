@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "G20",
+"titre": "G20 : Trump ouvre le sommet de Miami, avec Xi en personne et Poutine en visioconférence",
+"url": "actualites/monde/articles/monde-g20-miami-ouverture-sommet-doral-2026.html",
+"image": "actualites/monde/images/monde-g20-miami-ouverture-sommet-doral-2026.webp",
+"date": "2026-12-14T20:36:19+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Royaume-Uni",
@@ -1388,15 +1397,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/espagne-el-hierro-urgence-sociale-cayucos-2026.html",
 "image": "actualites/es/images/espagne-el-hierro-urgence-sociale-cayucos-2026.webp",
 "date": "2026-11-09T20:25:46+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Pays-Bas",
-"titre": "Pays-Bas : plus de 200 000 manifestants à Amsterdam contre la politique israélienne à Gaza",
-"url": "actualites/monde/articles/pays-bas-red-line-amsterdam-gaza-2026.html",
-"image": "actualites/monde/images/pays-bas-red-line-amsterdam-gaza-2026.webp",
-"date": "2026-11-09T20:19:28+00:00"
 },
 {
 "t": "cours",
