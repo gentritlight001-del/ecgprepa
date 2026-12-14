@@ -289,7 +289,7 @@ def page_index():
 <header class="cx-titre"><span class="m">{CFG['sur']}</span><h1>{CFG['titre']}</h1><p>Une fiche, un sujet, cinq minutes : les idées à retenir, les chiffres, les dates et le vocabulaire.</p></header>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher un sujet…" aria-label="Chercher un sujet" autocomplete="off"></div>
 <div id="cx-res" class="cx-res"></div>
-<section class="cx-rangee cx-sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les grands sujets de l’année</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
+<section class="cx-rangee cx-sujets" id="sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les grands sujets de l’année</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
 {une}
 <section class="cx-pays"><span class="m or">LES FICHES PAR PAYS</span><div class="cx-bento">{tiles}</div></section>
 </main>

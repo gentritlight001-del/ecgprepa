@@ -3031,3 +3031,34 @@
     btn.addEventListener('click', aReviser);
   }
 })();
+
+/* « Reprendre » de la page Mes langues (premiere_annee/langues/commun/langues-accueil.js) : note la dernière leçon de
+   grammaire (1re année, lecon<N>.html) et la dernière fiche de civilisation (2e année, <pays>/<fiche>.html) ouvertes,
+   par langue, dans localStorage « ecg-langues-reprendre ». La page Mes langues les recopie dans le compte. */
+(function () {
+  'use strict';
+  try {
+    var p = decodeURIComponent(location.pathname);
+    var m1 = p.match(/\/premiere_annee\/langues\/(anglais|espagnol|allemand)\/lecon(\d+)(\.html)?$/);
+    var m2 = p.match(/\/deuxieme_annee\/langues\/(anglais|espagnol|allemand)\/([^\/]+)\/([^\/]+?)(\.html)?$/);
+    if (m2 && (m2[2] === 'sujets' || m2[2] === 'concours' || m2[3] === 'index')) m2 = null;
+    if (!m1 && !m2) return;
+    var noter = function () {
+      var t = document.title || '', o;
+      if (m1) {
+        var tm = t.match(/—\s*(.*?)\s*(\||$)/);
+        o = { n: +m1[2], t: tm ? tm[1] : t, u: p };
+      } else {
+        var corps = document.body ? document.body.textContent : '', fm = corps.match(/([A-ZÉÈÀÂÎÔÛ][^·\n]{1,40}?)\s*·\s*Fiche\s+(\d+)/);
+        if (!fm) return;
+        o = { n: +fm[2], t: t.split(' · ')[0].replace(/^ECG Prépa\s*[—-]\s*/, ''), u: p, p: fm[1].trim() };
+      }
+      o.d = Date.now();
+      var cle = 'ecg-langues-reprendre', tout = {};
+      try { tout = JSON.parse(localStorage.getItem(cle) || '{}') || {}; } catch (e) { tout = {}; }
+      tout[(m1 ? '1-' : '2-') + (m1 || m2)[1]] = o;
+      localStorage.setItem(cle, JSON.stringify(tout));
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', noter); else noter();
+  } catch (e) { /* stockage indisponible */ }
+})();
