@@ -249,7 +249,7 @@
     { id: 'en',         titre: 'Actualité anglophone',  detail: 'Toutes les semaines.' },
     { id: 'es',         titre: 'Actualité hispanophone', detail: 'Toutes les semaines.' },
     { id: 'de',         titre: 'Actualité germanophone', detail: 'Toutes les semaines.' },
-    { id: 'culture',    titre: 'Culture générale',      detail: 'Rester au courant des nouvelles fiches.' },
+    { id: 'fr',         titre: 'Actualité francophone', detail: 'Toutes les semaines.' },
     { id: 'nouveautes', titre: 'Nouveautés du site',    detail: 'Être au courant des nouveautés du site.' }
   ];
 
@@ -2665,8 +2665,10 @@
       }).catch(function () { /* table absente ou réseau : pas d'encadré */ });
     }
 
-    return { etat: etat, debloquer: debloquer, inviter: inviter, ecranVisiteur: ecranVisiteur, ecranMembre: ecranMembre, carteConnexion: carteConnexion };
+    return { etat: etat, debloquer: debloquer, detail: detail, inviter: inviter, ecranVisiteur: ecranVisiteur, ecranMembre: ecranMembre, carteConnexion: carteConnexion };
   })();
+  /* Lu par abonnement.html (nombre de déblocages, contenus débloqués). */
+  Auth.deblocages = { etat: Deblocages.etat, detail: Deblocages.detail };
 
 
   function refuserAcces(profil) {
