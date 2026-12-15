@@ -3146,3 +3146,21 @@
     localStorage.setItem(cle, JSON.stringify(l.slice(0, 12)));
   } catch (e) { /* stockage indisponible */ }
 })();
+
+/* Pied de page commun (pied.css, posé par outils/pied-de-page.py) : pour un membre connecté, montre « Mon abonnement »,
+   « Mes newsletters », « Mes favoris » à la place de « Créer un compte », « Se connecter », « Les newsletters » ;
+   « Signale-la » emporte l'adresse de la page à signaler vers contact.html. */
+(function () {
+  'use strict';
+  function pied() {
+    var f = document.querySelector('footer.pied');
+    if (!f) return;
+    var membre = false;
+    try { membre = !!(window.ECGAuth && ECGAuth.current && ECGAuth.current()); } catch (e) {}
+    f.querySelectorAll('[data-invite]').forEach(function (a) { a.hidden = membre; });
+    f.querySelectorAll('[data-membre]').forEach(function (a) { a.hidden = !membre; });
+    var s = f.querySelector('[data-signaler]');
+    if (s && !/\/contact\.html$/.test(location.pathname)) s.href = '/contact.html?motif=erreur&page=' + encodeURIComponent(location.pathname);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pied); else pied();
+})();
