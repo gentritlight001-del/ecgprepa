@@ -55,6 +55,27 @@ sécurité armé ; Obergefell v. Hodges, 26 juin 2015, 5 voix contre 4, 14e amen
 Retouche du chef de projet (7 décembre 2026) : dates Obergefell et Marbury retirées (elles sont des idées de la fiche 11),
 remplacées par le 26e amendement (ratifié le 1er juillet 1971, le plus rapide) et Miranda v. Arizona (13 juin 1966) : de mémoire.
 Dobbs, Roe et le shutdown sont laissés aux fiches 08, 10 et 11 (la photo du shutdown reste pour l'idée des contre-pouvoirs).
+
+15 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`) avec ses exemples en rouge (`exm`) expliqués au
+survol (EXPL_FR / EXPL_EN) et quatre personnes en bleu (Madison, Thurgood Marshall, Alice Paul, Scalia ; portraits
+`constit-portrait-*.webp`, celui de Marshall repris de la fiche 03). Les 5 dates (1868 à 1992) et les 4 chiffres ne reviennent pas
+dans le cours.
+Vérifié le 15 décembre 2026 (recherche web) : loi de Byrd (Consolidated Appropriations Act 2005, décembre 2004 : programme
+chaque 17 septembre dans tout établissement recevant des fonds fédéraux) ; discours de Marshall du 6 mai 1987 à Maui (« defective
+from the start ») ; Barron v. Baltimore (1833, unanimité, Marshall, cinquième amendement, quai de Baltimore) ; 21e amendement ratifié le
+5 décembre 1933, seul ratifié par des conventions d'États, seul à en abroger un autre, 36 conventions en moins d'un an ; ERA : écrite
+par Alice Paul, déposée en décembre 1923, votée en 1972 (Sénat 84 contre 8) avec un délai de sept ans, prolongée en 1978 jusqu'au
+30 juin 1982, 35 États, retraits de Nebraska, Tennessee, Idaho, Kentucky, Dakota du Sud, Schlafly et STOP ERA ; Katz v. United States
+(7 voix contre 1, « protège les personnes, pas les lieux », cabine publique, test de Harlan) ; Heller (5 contre 4, Scalia, Dick Heller,
+conseil spécial de police) ; Scalia « dead, or as I prefer to call it, enduring » ; Madison à Jefferson, 17 octobre 1788 (« parchment
+barriers ») ; Sénat d'avant 1913 choisi par les parlements d'États, blocages qui laissaient des sièges vides.
+De mémoire (non revérifié) : 4 500 dollars accordés à Barron par le jury, puis annulés en appel ; loi de Washington sur les armes de
+poing de 1976 ; Heller garde d'un bâtiment fédéral ; examen par Scalia des dictionnaires et textes de 1791 ; dissidence de Stevens
+fondée sur la milice ; paris de Katz transmis à Miami et Boston ; 18e amendement ratifié en janvier 1919 ; arguments de Schlafly
+(service militaire, pension alimentaire) ; Madison et Le Fédéraliste n° 10 (grande république) ; Marshall : « le vrai miracle n'est
+pas la naissance du texte mais sa vie » ; naissance et mort de Scalia (1936-2016), Paul (1885-1977), Madison (1751-1836).
+Portraits (Wikimedia Commons, domaine public) : Madison par John Vanderlyn (1816) ; Scalia, portrait officiel de la Cour suprême
+(Steve Petteway, travail d'un agent fédéral) ; Alice Paul, Taylor Studio, Bibliothèque du Congrès (vers 1900).
 """
 
 FICHE = {
@@ -83,6 +104,8 @@ FICHE = {
         'era': 'images/constit-era-illinois.webp',
         'heller': 'images/constit-heller-2018.webp',
         'article': '../../../../actualites/en/images/trump-tariffs-supreme-court.webp',
+        'p_madison': 'images/constit-portrait-madison.webp', 'p_scalia': 'images/constit-portrait-scalia.webp',
+        'p_paul': 'images/constit-portrait-paul.webp', 'p_marshall': 'images/segregation-portrait-marshall.webp',
     },
     'mots': [
         ('the separation of powers', 'la séparation des pouvoirs'),
@@ -118,8 +141,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'États-Unis · Fiche 07 · à lire en 5 minutes',
-        'maj': '7 décembre 2026',
+        'hauteur_idees': 615,
+        'ligne': 'États-Unis · Fiche 07 · à lire en 10 minutes',
+        'maj': '15 décembre 2026',
         'titre_h1': 'La<br>Constitution',
         'intro': ('Signée à Philadelphie en 1787, en vigueur depuis 1789, la Constitution des États-Unis tient en '
                   '<strong>quatre pages et sept articles</strong>, complétés au fil du temps par des amendements. Elle organise '
@@ -237,8 +261,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United States · Fiche 07 · 5-minute read',
-        'maj': '7 December 2026',
+        'hauteur_idees': 593,
+        'ligne': 'United States · Fiche 07 · 10-minute read',
+        'maj': '15 December 2026',
         'titre_h1': 'The<br>Constitution',
         'intro': ('Signed in Philadelphia in 1787 and in force since 1789, the Constitution of the United States fits on '
                   '<strong>four pages and seven articles</strong>, supplemented over time by amendments. It organizes the federal '
@@ -352,4 +377,174 @@ TEXTE = {
                        'of the <strong>two-thirds</strong> required.')},
         ],
     },
+}
+
+
+# Idées écrites « comme un cours » (15 décembre 2026) : deux paragraphes par idée, exemples en rouge (<b class="exm">),
+# personnes en bleu (<b class="prs" data-p="...">), expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']).
+COURS_FR = [
+    ['Les États-Unis n’ont ni roi ni religion d’État, et leurs habitants viennent du monde entier : ce qui les relie, ce sont les <strong>principes écrits</strong> dans un texte. Il est donc traité comme un bien sacré, avec ses rites. <b class="exm">Le Jour de la Constitution</b> en est un : depuis 2004, toute école ou université qui reçoit de l’argent fédéral doit organiser chaque 17 septembre un <strong>programme sur la Constitution</strong>, en souvenir de sa signature en 1787. L’original, exposé aux Archives nationales à Washington, attire chaque jour des visiteurs venus le voir comme une <strong>relique</strong>.',
+     'Ce respect a un revers : il rend la critique du texte presque suspecte. En 1987, pour le bicentenaire, <b class="prs" data-p="marshall">Thurgood Marshall</b>, premier juge noir de la Cour suprême, rappelle que le texte de 1787 était « <strong>défectueux dès le départ</strong> ». Pour lui, ce que le pays doit fêter, ce sont les <strong>amendements et les luttes</strong> qui l’ont transformé, plus que la sagesse des fondateurs.'],
+    ['Les fondateurs sortent d’une révolution contre un roi et se méfient de tout pouvoir, même élu. Leur parade n’est pas la vertu des gouvernants mais <strong>l’organisation du pouvoir</strong> : le Congrès vote les lois, le président les applique, les juges les interprètent, et chacun peut gêner les deux autres. <b class="prs" data-p="madison">James Madison</b>, principal rédacteur du texte, l’explique ainsi : les hommes n’étant pas des anges, la <strong>rivalité</strong> entre les pouvoirs doit remplacer la bonne volonté.',
+     'Le Congrès est lui-même divisé en deux chambres qui ne naissent pas du même vote. <b class="exm">Le Sénat d’avant 1913</b> n’est pas élu par les habitants mais choisi par les <strong>parlements des États</strong>, pour représenter ceux-ci face à Washington. Ce système protège contre l’abus de pouvoir, mais il <strong>ralentit tout</strong> : pour qu’aucun camp ne puisse agir seul, il faut accepter que, parfois, personne ne le puisse. Chaque camp y gagne une arme de blocage, et le citoyen en paie la <strong>lenteur</strong>.'],
+    ['Quand le texte est soumis aux États, en 1787-1788, ses adversaires lui reprochent de ne contenir <strong>aucune liste de droits</strong> : rien n’y protège le citoyen contre le pouvoir fédéral. Ses partisans promettent d’en ajouter une, et les dix premiers amendements, le <strong>Bill of Rights</strong>, tiennent cette promesse. Ils sont écrits comme des interdictions adressées à l’État (« Le Congrès ne fera aucune loi… ») : ce sont des libertés <strong>contre</strong> le pouvoir, pas des services qu’il devrait rendre.',
+     'Mais ces interdictions visent d’abord Washington. En 1833, un propriétaire de quai de Baltimore, ruiné par les travaux de la ville, réclame une indemnité en invoquant le cinquième amendement. Dans <b class="exm">l’affaire Barron contre Baltimore</b>, la Cour répond à l’unanimité que le Bill of Rights lie le <strong>gouvernement fédéral</strong>, pas les États ni les villes. Il faudra la guerre de Sécession et ses amendements pour que ces libertés protègent aussi les Américains contre leur <strong>propre État</strong>.'],
+    ['Changer le texte est volontairement lourd : deux tiers des élus de chaque chambre, puis <strong>trois quarts des États</strong>, si bien qu’une poignée d’États suffit à tout arrêter. L’idée est qu’un changement du texte doit reposer sur un <strong>consensus durable</strong>, non sur la majorité d’un jour. La règle sert pourtant à se contredire : <b class="exm">la Prohibition</b>, imposée par un amendement en 1919, est abolie par un autre en 1933, le seul qui en <strong>annule</strong> un précédent.',
+     'Écrit par la suffragiste <b class="prs" data-p="paul">Alice Paul</b>, <b class="exm">l’amendement sur l’égalité des droits (ERA)</b> interdit toute inégalité de droits selon le sexe. Le Congrès le vote en 1972 mais fixe <strong>sept ans</strong> pour le ratifier : il manque trois États à l’échéance de 1982, malgré une prolongation. Une campagne conservatrice l’a freiné, et la règle des trois quarts donne à une <strong>minorité d’États</strong> le pouvoir de bloquer ce que le Congrès a voté.'],
+    ['Comme on ne change presque jamais le texte, ce sont les juges qui le font vivre en tranchant ce qu’il veut dire. Les <strong>originalistes</strong> pensent qu’il garde le sens qu’il avait à son adoption. Leur chef de file, <b class="prs" data-p="scalia">Antonin Scalia</b>, préférait dire que la Constitution n’est pas « vivante » mais « durable ». Dans <b class="exm">l’affaire Heller</b>, il cherche ce que « garder et porter des armes » signifiait à l’époque et conclut que le deuxième amendement protège le <strong>droit individuel</strong> d’avoir une arme chez soi pour se défendre.',
+     'Les partisans d’une <strong>Constitution vivante</strong> répondent que le texte doit s’appliquer à un monde que ses auteurs ne connaissaient pas. <b class="exm">L’affaire Katz</b> en est un exemple : en 1967, la Cour juge que le quatrième amendement, qui protège les « maisons, papiers et effets » contre les perquisitions abusives, <strong>protège aussi une conversation</strong> tenue dans une cabine téléphonique. Les deux camps invoquent la même autorité, le texte, mais ils ne lui demandent pas la même chose.'],
+]
+
+COURS_EN = [
+    ['The United States has no king and no state religion, and its people come from all over the world: what binds them is the <strong>principles written</strong> in one text. It is therefore treated as a sacred object, with its rituals. <b class="exm">Constitution Day</b> is one of them: since 2004, every school or university that receives federal money must hold a <strong>program on the Constitution</strong> each 17 September, in memory of its signing in 1787. The original, on display at the National Archives in Washington, draws visitors every day who come to see it like a <strong>relic</strong>.',
+     'This reverence has a downside: it makes criticism of the text almost suspect. In 1987, for the bicentennial, <b class="prs" data-p="marshall">Thurgood Marshall</b>, the first Black Supreme Court justice, reminded the country that the text of 1787 was “<strong>defective from the start</strong>.” In his view, what the nation should celebrate is the <strong>amendments and the struggles</strong> that transformed it, more than the wisdom of the founders.'],
+    ['The founders had just made a revolution against a king and distrusted all power, even elected power. Their answer was not the virtue of rulers but <strong>the design of power</strong>: Congress passes the laws, the president carries them out, the judges interpret them, and each can obstruct the other two. <b class="prs" data-p="madison">James Madison</b>, the main author of the text, put it this way: since men are not angels, <strong>rivalry</strong> between the powers must take the place of good will.',
+     'Congress itself is split into two chambers that do not come from the same vote. <b class="exm">The Senate before 1913</b> was not elected by the people but chosen by the <strong>state legislatures</strong>, to represent the states against Washington. This protects against abuse of power, but it <strong>slows everything down</strong>: for no camp to be able to act alone, one has to accept that sometimes nobody can.'],
+    ['When the text was submitted to the states in 1787-1788, its opponents objected that it contained <strong>no list of rights</strong>: nothing protected the citizen against the federal government. Its supporters promised to add one, and the first ten amendments, the <strong>Bill of Rights</strong>, kept that promise. They are written as bans addressed to the state (“Congress shall make no law…”): they are freedoms <strong>against</strong> power, not services it owes.',
+     'But these bans first applied to Washington alone. In 1833, a Baltimore wharf owner ruined by the city’s works demanded compensation under the Fifth Amendment. In <b class="exm">Barron v. Baltimore</b>, the Court ruled unanimously that the Bill of Rights binds the <strong>federal government</strong>, not the states or cities. It took the Civil War and its amendments for these freedoms to protect Americans against their <strong>own state</strong> as well.'],
+    ['Changing the text is deliberately heavy: two-thirds of each chamber, then <strong>three-quarters of the states</strong>, so a handful of states is enough to stop everything. The idea is that a change to the text should rest on a <strong>lasting consensus</strong>, not on the majority of a day. Yet the rule can be used to contradict itself: <b class="exm">Prohibition</b>, imposed by an amendment in 1919, was undone by another in 1933, the only one that <strong>cancels</strong> an earlier one.',
+     'Written by the suffragist <b class="prs" data-p="paul">Alice Paul</b>, <b class="exm">the Equal Rights Amendment (ERA)</b> bans any inequality of rights based on sex. Congress passed it in 1972 but set <strong>seven years</strong> for ratification: three states were still missing at the 1982 deadline, despite an extension. A conservative campaign slowed it, and the three-quarters rule lets a <strong>minority of states</strong> block what Congress has voted.'],
+    ['Since the text almost never changes, it is the judges who keep it alive by deciding what it means. <strong>Originalists</strong> believe it keeps the meaning it had when adopted. Their leader, <b class="prs" data-p="scalia">Antonin Scalia</b>, preferred to say that the Constitution is not “living” but “enduring.” In <b class="exm">the Heller case</b>, he looked at what “keep and bear arms” meant at the time and concluded that the Second Amendment protects the <strong>individual right</strong> to keep a gun at home for self-defense.',
+     'Supporters of a <strong>living Constitution</strong> reply that the text must apply to a world its authors never knew. <b class="exm">The Katz case</b> is an example: in 1967, the Court ruled that the Fourth Amendment, which protects “houses, papers, and effects” against unreasonable searches, <strong>also protects a conversation</strong> held in a phone booth. Both camps appeal to the same authority, the text, but they do not ask the same thing of it.'],
+]
+for _l, _c in (('fr', COURS_FR), ('en', COURS_EN)):
+    for _ti, _co in zip(TEXTE[_l]['idees'], _c):
+        _ti['cours'] = _co
+
+
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+
+EXPL_FR = [
+    [_e('Washington · 17 septembre', 'Le Jour de la Constitution',
+        [('liste', 'Ce que la loi de 2004 impose',
+          ['Un programme sur la Constitution chaque année', 'Le 17 septembre, anniversaire de la signature',
+           'Dans tout établissement qui reçoit des fonds fédéraux'], 0)],
+        'Le sénateur <b>Robert Byrd</b>, de Virginie-Occidentale, glisse cette obligation dans une immense loi de finances, en décembre 2004. Il ne dit pas <b>quoi</b> enseigner : chaque école, chaque université choisit son programme, d’une simple lecture du texte à un débat. Des juristes y voient pourtant une contrainte étrange pour un pays attaché à la liberté d’enseigner, et certains font remarquer que la loi elle-même dicte à des écoles ce qu’elles doivent faire un jour donné.',
+        'Constitution Day shows how far the text is treated as a civic religion: even schools are required to mark it.')],
+    [_e('États des États-Unis · jusqu’en 1913', 'Le Sénat avant l’élection directe',
+        [('duo', ('Avant 1913', 'Deux sénateurs par État, choisis par les deux chambres du parlement de l’État.'),
+                 ('Depuis 1913', 'Deux sénateurs par État, élus directement par les habitants.'))],
+        'L’idée des fondateurs est que le Sénat parle <b>au nom des États</b> et que les représentants du peuple, eux, siègent à la Chambre : deux chambres, deux légitimités. Mais quand les deux chambres d’un parlement d’État étaient dominées par des partis différents, elles pouvaient ne pas s’entendre sur un nom, et le siège restait <b>vide</b> pendant de longues périodes. Les électeurs n’avaient pas leur mot à dire ; c’est ce qui a fini par imposer l’élection directe.',
+        'Before 1913, state legislatures chose senators, and a deadlock between them could leave a Senate seat empty for long stretches.')],
+    [_e('Baltimore · 16 février 1833', 'L’affaire Barron contre Baltimore',
+        [('duo', ('Ce que Barron demandait', 'Une indemnité pour son quai, comme le cinquième amendement l’exige du gouvernement fédéral.'),
+                 ('Ce que la Cour a répondu', 'Le cinquième amendement ne limite que Washington : elle n’a pas à juger l’affaire.'))],
+        'La ville de Baltimore détourne des cours d’eau pour construire ses rues, et le sable s’accumule devant le <b>quai</b> de John Barron, trop peu profond pour les bateaux. Un jury lui donne d’abord raison (4 500 dollars), mais la cour d’appel annule la décision. Le président de la Cour, <b>John Marshall</b>, rappelle que la Constitution a été faite pour un gouvernement national : les États ont leurs propres constitutions, et c’est à elles de protéger leurs habitants.',
+        'In Barron v. Baltimore (1833), the Court held that the Bill of Rights limited only the federal government, not the states.')],
+    [_e('Washington · 1919-1933', 'La Prohibition et son abrogation',
+        [('frise', [('5 décembre 1933', 'Le 21e amendement abroge le 18e.', True),
+                    ('Janvier 1919', 'Le 18e amendement est ratifié : la vente d’alcool sera interdite un an plus tard.', False)])],
+        'Pour supprimer la Prohibition, le Congrès choisit une voie jamais empruntée avant ni depuis : la ratification par des <b>conventions</b> élues dans chaque État, et non par les parlements. On craignait que ces derniers, plus ruraux et plus favorables à l’interdiction, refusent d’abroger. Il suffit de <b>moins d’un an</b> pour réunir les trente-six conventions nécessaires : quand l’opinion a changé, le texte a pu changer aussi.',
+        'The Twenty-First Amendment shows that the Constitution can be amended, even to undo an earlier amendment.'),
+     _e('Washington · 1972-1982', 'L’ERA et son délai',
+        [('chiffres', [('7 ans', 'de délai fixé par le Congrès en 1972', False), ('+ 3 ans', 'de prolongation votée en 1978', False),
+                       ('3', 'États manquants à l’échéance', True)])],
+        'Le Sénat vote l’ERA à une très large majorité (84 voix contre 8), et les États ratifient vite. Puis une campagne, menée notamment par <b>Phyllis Schlafly</b> et son mouvement STOP ERA, soutient que l’amendement ferait perdre aux femmes des protections. Cinq États tentent de <b>retirer</b> leur ratification, et la validité de ces retraits reste discutée par les juristes. Le délai figurait dans la résolution du Congrès, pas dans le texte de l’amendement, d’où l’idée, relancée plus tard, qu’il pourrait être levé.',
+        'The ERA shows how the three-quarters rule can block an amendment that Congress has already passed.')],
+    [_e('Washington · 26 juin 2008', 'L’arrêt Heller',
+        [('chiffres', [('1976', 'loi de Washington sur les armes de poing', False), ('5 contre 4', 'vote final de la Cour', True)])],
+        'Dick Heller garde un bâtiment fédéral avec une arme, mais la ville lui refuse un permis pour garder son pistolet chez lui. <b>Scalia</b> consulte les textes et les dictionnaires de l’époque de l’adoption pour savoir ce que voulait dire « garder et porter des armes ». Le juge <b>Stevens</b>, dans la dissidence, lit lui aussi l’histoire, mais y voit surtout un droit lié à la <b>milice</b>. Les deux camps font ainsi de l’histoire : c’est le choix de la méthode qui change la réponse.',
+        'In Heller (2008), the Court read the Second Amendment through the meaning it had when it was adopted.'),
+     _e('Los Angeles · 18 décembre 1967', 'L’affaire Katz',
+        [('duo', ('Avant', 'Il faut entrer chez quelqu’un ou saisir ses objets pour qu’il y ait perquisition.'),
+                 ('Après', 'Tout lieu où l’on peut raisonnablement attendre de l’intimité est protégé.'))],
+        'Charles Katz, un parieur, passe toujours ses appels depuis la même <b>cabine</b> publique, pour des paris envoyés à d’autres villes. Des agents du FBI posent un micro à l’extérieur de la cabine, sans mandat, et enregistrent ses appels. Comme ils n’ont jamais pénétré dans la cabine, la cour d’appel juge qu’il n’y a pas eu de perquisition. La Cour suprême juge, à sept voix contre une, que Katz avait <b>le droit</b> de croire sa conversation privée une fois la porte refermée.',
+        'Katz v. United States (1967) applied the Fourth Amendment to a phone booth: it protects people, not places.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+TEXTE['fr']['personnes'] = {
+    'marshall': {'nom': 'Thurgood Marshall', 'role': 'Avocat de la NAACP, puis premier juge noir de la Cour suprême · 1908-1993', 'img': 'p_marshall', 'cadre': '50% 30%',
+                 'visuel': [('duo', ('Ce que fête le bicentenaire', 'La sagesse des « pères fondateurs » et leur « Union plus parfaite ».'),
+                                    ('Ce qu’il répond', 'Un texte « défectueux dès le départ », amélioré par les amendements, une guerre civile et des luttes sociales.'))],
+                 'recit': 'Le discours est prononcé le <b>6 mai 1987</b> à Hawaï, devant des juristes, et provoque de vifs débats. Marshall ne refuse pas la fête : il dit qu’il faut célébrer la Constitution <b>vivante</b>, celle que des générations ont améliorée, plutôt que le texte de 1787. Pour lui, le vrai miracle n’est pas la naissance du texte mais <b>sa vie</b> depuis.',
+                 'en': 'Thurgood Marshall used the 1987 bicentennial to remind the country that the Constitution had been improved by those who changed it.'},
+    'madison': {'nom': 'James Madison', 'role': 'Principal rédacteur de la Constitution, 4e président · 1751-1836', 'img': 'p_madison', 'cadre': '50% 30%',
+                'visuel': [('frise', [('8 juin 1789', 'Il propose lui-même les amendements à la Chambre des représentants.', True),
+                                      ('17 octobre 1788', 'Il confie à Jefferson sa méfiance envers les « barrières de parchemin ».', False),
+                                      ('1787-1788', 'Il écrit une grande partie du Fédéraliste pour convaincre New York de ratifier.', False)])],
+                'recit': 'Pour Madison, le danger ne vient pas que d’un roi : il vient aussi des <b>majorités</b> qui écrasent les minorités. Il croit donc plus à un pouvoir fragmenté, dans une grande république où les intérêts sont si nombreux qu’aucun groupe ne domine, qu’à de simples listes de droits. Ces droits lui semblent fragiles face à une majorité décidée à les violer, avant qu’il n’accepte d’en rédiger lui-même une.',
+                'en': 'Madison trusted a divided government more than written promises, then drafted the Bill of Rights anyway.'},
+    'paul': {'nom': 'Alice Paul', 'role': 'Suffragiste et militante de l’égalité des droits · 1885-1977', 'img': 'p_paul', 'cadre': '50% 30%',
+             'visuel': [('frise', [('1977', 'Elle meurt, cinq ans avant l’échéance de l’ERA.', False),
+                                   ('1972', 'Le Congrès vote enfin l’ERA, près d’un demi-siècle après son premier dépôt.', True),
+                                   ('Décembre 1923', 'L’amendement est déposé pour la première fois au Congrès.', False)])],
+             'recit': 'Quaker du New Jersey, elle a mené le combat pour le vote des femmes avec des méthodes spectaculaires, piquets devant la Maison-Blanche et grèves de la faim comprises. Elle consacre ensuite sa vie à un second texte, l’<b>ERA</b>, qu’elle rédige et qu’elle défend pendant plus de cinquante ans, sans le voir ratifier. Son histoire montre le <b>prix du temps</b> dans un système qui ne change qu’à de rares moments.',
+             'en': 'Alice Paul wrote the ERA and spent the rest of her life campaigning for an amendment she never saw ratified.'},
+    'scalia': {'nom': 'Antonin Scalia', 'role': 'Juge à la Cour suprême, chef de file de l’originalisme · 1936-2016', 'img': 'p_scalia', 'cadre': '50% 30%',
+               'visuel': [('frise', [('2016', 'Il meurt à 79 ans, toujours en fonction.', False),
+                                     ('2008', 'Il écrit l’arrêt Heller.', True),
+                                     ('1986', 'Ronald Reagan le nomme à la Cour suprême.', False)])],
+               'recit': 'Pour Scalia, un juge qui adapte le texte à ses valeurs devient un <b>législateur non élu</b>. Si la société veut un autre sens, elle doit passer par la voie normale : <b>l’amendement</b>. Cette méthode, qui se veut neutre, rend le résultat prévisible à ses yeux : on lit le texte, on cherche son sens d’origine, et on suit. Ses adversaires y voient au contraire un moyen de <b>figer</b> le passé.',
+               'en': 'Antonin Scalia argued that changing what the text means is the job of amendments, not of judges.'},
+}
+
+
+EXPL_EN = [
+    [_e('Washington · 17 September', 'Constitution Day',
+        [('liste', 'What the 2004 law requires',
+          ['A program on the Constitution every year', 'On 17 September, the anniversary of the signing',
+           'In every institution that receives federal funds'], 0)],
+        'Senator <b>Robert Byrd</b> of West Virginia slipped this requirement into a huge spending bill in December 2004. It does not say <b>what</b> to teach: each school and university chooses its program, from a simple reading of the text to a debate. Some lawyers still find it odd for a country devoted to academic freedom, and note that the law itself tells schools what to do on a given day.',
+        'Constitution Day shows how far the text is treated as a civic religion: even schools are required to mark it.')],
+    [_e('American states · until 1913', 'The Senate before direct election',
+        [('duo', ('Before 1913', 'Two senators per state, chosen by the two houses of the state legislature.'),
+                 ('Since 1913', 'Two senators per state, elected directly by the voters.'))],
+        'The founders’ idea was that the Senate would speak <b>for the states</b>, while the people’s representatives sat in the House: two chambers, two sources of legitimacy. But when the two houses of a state legislature were controlled by different parties, they could fail to agree on a name, and the seat stayed <b>empty</b> for long stretches. Voters had no say; that is what finally forced direct election.',
+        'Before 1913, state legislatures chose senators, and a deadlock between them could leave a Senate seat empty for long stretches.')],
+    [_e('Baltimore · 16 February 1833', 'Barron v. Baltimore',
+        [('duo', ('What Barron asked for', 'Compensation for his wharf, as the Fifth Amendment requires of the federal government.'),
+                 ('What the Court answered', 'The Fifth Amendment limits only Washington: the Court need not judge the case.'))],
+        'The city of Baltimore diverted streams to build its streets, and sand piled up in front of John Barron’s <b>wharf</b>, leaving it too shallow for ships. A jury first ruled for him ($4,500), but the appeals court overturned it. Chief Justice <b>John Marshall</b> pointed out that the Constitution was made for a national government: the states have their own constitutions, and it is up to them to protect their residents.',
+        'In Barron v. Baltimore (1833), the Court held that the Bill of Rights limited only the federal government, not the states.')],
+    [_e('Washington · 1919-1933', 'Prohibition and its repeal',
+        [('frise', [('5 December 1933', 'The 21st Amendment repeals the 18th.', True),
+                    ('January 1919', 'The 18th Amendment is ratified: the sale of alcohol would be banned a year later.', False)])],
+        'To end Prohibition, Congress chose a route never used before or since: ratification by <b>conventions</b> elected in each state rather than by the legislatures. It was feared that the legislatures, more rural and more favorable to the ban, would refuse to repeal it. It took <b>less than a year</b> to gather the thirty-six conventions required: once opinion changed, the text could change too.',
+        'The Twenty-First Amendment shows that the Constitution can be amended, even to undo an earlier amendment.'),
+     _e('Washington · 1972-1982', 'The ERA and its deadline',
+        [('chiffres', [('7 years', 'deadline set by Congress in 1972', False), ('+ 3 years', 'extension voted in 1978', False),
+                       ('3', 'states short at the deadline', True)])],
+        'The Senate passed the ERA by a very wide margin (84 votes to 8), and states ratified quickly. Then a campaign led notably by <b>Phyllis Schlafly</b> and her STOP ERA movement argued that the amendment would cost women protections. Five states tried to <b>withdraw</b> their ratification, and lawyers still dispute whether those withdrawals count. The deadline was in Congress’s resolution, not in the text of the amendment, hence the idea, revived later, that it could be lifted.',
+        'The ERA shows how the three-quarters rule can block an amendment that Congress has already passed.')],
+    [_e('Washington · 26 June 2008', 'The Heller ruling',
+        [('chiffres', [('1976', 'Washington’s handgun law', False), ('5 to 4', 'the Court’s final vote', True)])],
+        'Dick Heller guards a federal building with a gun, but the city refused him a permit to keep his pistol at home. <b>Scalia</b> examined the texts and dictionaries of the time of adoption to learn what “keep and bear arms” meant. Justice <b>Stevens</b>, in dissent, also read history, but saw mainly a right tied to the <b>militia</b>. Both camps do history: it is the choice of method that changes the answer.',
+        'In Heller (2008), the Court read the Second Amendment through the meaning it had when it was adopted.'),
+     _e('Los Angeles · 18 December 1967', 'The Katz case',
+        [('duo', ('Before', 'Police must enter a home or seize belongings for it to count as a search.'),
+                 ('After', 'Any place where one can reasonably expect privacy is protected.'))],
+        'Charles Katz, a gambler, always made his calls from the same public <b>booth</b>, placing bets with other cities. FBI agents attached a microphone to the outside of the booth, without a warrant, and recorded his calls. Since they never entered the booth, the appeals court found that no search had taken place. The Supreme Court ruled, seven votes to one, that Katz had <b>the right</b> to expect his conversation to be private once he shut the door.',
+        'Katz v. United States (1967) applied the Fourth Amendment to a phone booth: it protects people, not places.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'marshall': {'nom': 'Thurgood Marshall', 'role': 'NAACP lawyer, then first Black Supreme Court justice · 1908-1993', 'img': 'p_marshall', 'cadre': '50% 30%',
+                 'visuel': [('duo', ('What the bicentennial celebrates', 'The wisdom of the “founding fathers” and their “more perfect Union.”'),
+                                    ('What he answers', 'A text “defective from the start,” improved by amendments, a civil war and social struggles.'))],
+                 'recit': 'The speech was given on <b>6 May 1987</b> in Hawaii, before lawyers, and set off sharp debate. Marshall did not refuse the celebration: he said one should celebrate the <b>living</b> Constitution, the one generations have improved, rather than the text of 1787. For him, the real miracle was not the birth of the text but <b>its life</b> since.',
+                 'en': 'Thurgood Marshall used the 1987 bicentennial to remind the country that the Constitution had been improved by those who changed it.'},
+    'madison': {'nom': 'James Madison', 'role': 'Main author of the Constitution, 4th president · 1751-1836', 'img': 'p_madison', 'cadre': '50% 30%',
+                'visuel': [('frise', [('8 June 1789', 'He himself proposes the amendments to the House of Representatives.', True),
+                                      ('17 October 1788', 'He tells Jefferson he distrusts “parchment barriers.”', False),
+                                      ('1787-1788', 'He writes much of The Federalist to persuade New York to ratify.', False)])],
+                'recit': 'For Madison, danger came not only from a king: it also came from <b>majorities</b> that crush minorities. He therefore trusted a fragmented government, in a large republic where interests are so numerous that no group dominates, more than mere lists of rights. Those rights seemed fragile to him against a majority bent on violating them, before he agreed to draft one himself.',
+                'en': 'Madison trusted a divided government more than written promises, then drafted the Bill of Rights anyway.'},
+    'paul': {'nom': 'Alice Paul', 'role': 'Suffragist and equal-rights campaigner · 1885-1977', 'img': 'p_paul', 'cadre': '50% 30%',
+             'visuel': [('frise', [('1977', 'She dies, five years before the ERA deadline.', False),
+                                   ('1972', 'Congress finally passes the ERA, nearly half a century after its first filing.', True),
+                                   ('December 1923', 'The amendment is first introduced in Congress.', False)])],
+             'recit': 'A Quaker from New Jersey, she led the fight for women’s vote with spectacular methods, including pickets outside the White House and hunger strikes. She then devoted her life to a second text, the <b>ERA</b>, which she drafted and defended for more than fifty years without seeing it ratified. Her story shows the <b>price of time</b> in a system that changes only at rare moments.',
+             'en': 'Alice Paul wrote the ERA and spent the rest of her life campaigning for an amendment she never saw ratified.'},
+    'scalia': {'nom': 'Antonin Scalia', 'role': 'Supreme Court justice, leader of originalism · 1936-2016', 'img': 'p_scalia', 'cadre': '50% 30%',
+               'visuel': [('frise', [('2016', 'He dies at 79, still on the bench.', False),
+                                     ('2008', 'He writes the Heller ruling.', True),
+                                     ('1986', 'Ronald Reagan nominates him to the Supreme Court.', False)])],
+               'recit': 'For Scalia, a judge who adapts the text to his values becomes an <b>unelected legislator</b>. If society wants another meaning, it must take the normal route: <b>amendment</b>. This method, which claims to be neutral, makes the result predictable in his eyes: read the text, look for its original meaning, and follow it. His opponents see instead a way of <b>freezing</b> the past.',
+               'en': 'Antonin Scalia argued that changing what the text means is the job of amendments, not of judges.'},
 }
