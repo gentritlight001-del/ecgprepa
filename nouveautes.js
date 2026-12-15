@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Pérou",
+"titre": "Pérou : urgence sanitaire nationale de 90 jours face à la flambée de dengue liée à El Niño",
+"url": "actualites/es/articles/perou-urgence-sanitaire-dengue-el-nino-2026.html",
+"image": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp",
+"date": "2026-12-15T18:53:12+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "G20",
@@ -1478,15 +1487,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/espagne-affaire-koldo-six-arrestations-2026.html",
 "image": "actualites/es/images/espagne-affaire-koldo-six-arrestations-2026.webp",
 "date": "2026-11-06T14:47:42+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Espagne",
-"titre": "Espagne : ouverture de la XXX Cumbre Iberoamericana",
-"url": "actualites/es/articles/espagne-cumbre-iberoamericana-madrid-ouverture-2026.html",
-"image": "actualites/es/images/espagne-cumbre-iberoamericana-madrid-ouverture-2026.webp",
-"date": "2026-11-05T20:29:37+00:00"
 },
 {
 "t": "de",
