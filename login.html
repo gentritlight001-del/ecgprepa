@@ -7,104 +7,90 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="auth.js"></script>
 <style>
-  :root{
-    --bg:#0d0d0f; --surface:#16161a; --surface2:#1e1e24; --border:#2a2a35;
-    --accent:#c8a96e; --accent2:#7c9ec9; --accent3:#9ecba0; --accent4:#c97c9e;
-    --text:#e8e6e0; --text-dim:#a9a79f; --text-faint:#8a8880; --danger:#e08a8a;
-  }
+  :root{--bg:#0b0b0c;--s1:#141416;--s2:#121214;--bord:#2c2b28;--bord2:#25252a;--or:#e2b866;--or2:#f0cf8a;--txt:#ecebe6;--dim:#a9a8a1;--label:#cfcdc6;--danger:#e8877c;--ok:#9ecba0}
   *{margin:0;padding:0;box-sizing:border-box}
-  a{color:inherit;text-decoration:none}
-  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6}
-  .bg-orb{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;opacity:.09;z-index:0}
-  .orb1{width:700px;height:700px;background:var(--accent);top:-320px;right:-260px}
-  .orb2{width:600px;height:600px;background:var(--accent2);bottom:-260px;left:-260px}
-  .orb3{display:none}
+  a{color:var(--or);text-decoration:none}a:hover{color:var(--or2)}
+  body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+  .f{font-family:Fraunces,serif;font-weight:600}
+  .m{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .shell{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
 
-  .shell{position:relative;z-index:1;display:flex;flex-wrap:wrap;min-height:100vh}
+  /* ─── Panneau gauche ─── */
+  .brand{position:relative;overflow:hidden;background:#000}
+  .brand>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .brand>.voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.72))}
+  .brand-in{position:relative;height:100%;padding:40px 56px 44px;display:flex;flex-direction:column}
+  .brand-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:#fff}
+  .brand-logo:hover{color:#fff}
+  .brand-corps{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:40px 0}
+  .brand-corps .m{color:var(--or)}
+  .brand h1{font-size:clamp(34px,4vw,50px);line-height:1.08;color:#fff}
+  .atouts{list-style:none;display:flex;flex-direction:column;gap:18px;max-width:520px}
+  .atouts li{display:grid;grid-template-columns:34px 1fr;gap:14px}
+  .atouts .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--or);color:var(--or);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .atouts b{display:block;color:#fff;font-size:16px}
+  .atouts span span{color:#bdbbb3;font-size:14px}
 
-  /* ─── Panneau gauche : identité du site ─── */
-  .brand{flex:1 1 440px;min-width:0;padding:64px 64px 96px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
-  .brand-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.4rem;color:var(--accent)}
-  .brand h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3rem);font-weight:900;line-height:1.06;margin-bottom:22px}
-  .brand p{font-size:1.05rem;color:var(--text-dim);font-weight:300;line-height:1.65;max-width:420px}
-  .sections{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:30px}
-  .sections li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--border);padding-top:12px;font-size:.9rem;font-weight:500}
-  .sections li em{font-style:normal;font-weight:300;color:var(--text-faint)}
-  .brand-foot{font-size:.82rem;color:var(--text-faint)}
-
-  /* ─── Panneau droit : formulaires ─── */
-  .panel{flex:1 1 480px;min-width:0;padding:64px 48px 96px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .panel>*{width:100%;max-width:420px}
-  .tabs{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px;margin-bottom:30px;position:relative}
-  .tab{
-    flex:1;background:none;border:0;border-radius:999px;padding:12px;min-height:44px;font-family:'DM Sans',sans-serif;font-size:.95rem;
-    font-weight:500;color:var(--text-dim);cursor:pointer;transition:background .2s,color .2s;
-  }
-  .tab:hover{color:var(--text)}
-  .tab.on{background:var(--accent);color:#0d0d0f}
-  .tab:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-  .tab-line{display:none}
+  /* ─── Panneau droit ─── */
+  .panel{display:flex;align-items:center;justify-content:center;padding:48px}
+  .boite{width:100%;max-width:420px;display:flex;flex-direction:column;gap:22px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;background:var(--s1);border:1px solid var(--bord2);border-radius:14px}
+  .tab{height:42px;border:0;border-radius:10px;background:none;color:var(--dim);font:inherit;font-size:15px;cursor:pointer}
+  .tab:hover{color:var(--txt)}
+  .tab.on{background:var(--txt);color:var(--bg);font-weight:600}
+  .tab:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+  .tete h2{font-size:30px;margin-bottom:4px}
+  .tete p{color:var(--dim);font-size:14px}
 
   form{display:none;flex-direction:column;gap:18px}
   form.on{display:flex}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .field label{display:block;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
-  .field input{
-    width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;
-    padding:14px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.95rem;transition:border-color .2s,background .2s;
-  }
-  .field input::placeholder{color:var(--text-faint)}
-  .field input:focus{outline:2px solid var(--accent);outline-offset:0}
-  .field input.bad{border-color:var(--danger)}
-  .pw-wrap{position:relative}
-  .pw-toggle{
-    position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;
-    color:var(--text-faint);font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.12em;
-    text-transform:uppercase;cursor:pointer;padding:10px 12px;border-radius:6px;transition:color .2s;
-  }
-  .pw-toggle:hover{color:var(--accent)}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field>label{font-size:13px;font-weight:600;color:var(--label)}
+  .champ{display:flex;align-items:center;height:48px;padding:0 6px 0 14px;border:1px solid var(--bord);border-radius:12px;background:var(--s2);transition:border-color .2s}
+  .champ:focus-within{border-color:var(--or)}
+  .champ.bad{border-color:var(--danger)}
+  .champ input{flex:1;min-width:0;background:none;border:0;color:var(--txt);font:inherit;font-size:15px;outline:none;height:100%}
+  .champ input::placeholder{color:#76756f}
+  .pw-toggle{border:0;background:none;color:var(--or);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:8px 10px;border-radius:8px}
+  .pw-toggle:hover{color:var(--or2)}
+  .meter{display:flex;gap:6px;margin-top:4px}
+  .meter i{flex:1;height:4px;border-radius:2px;background:var(--bord);transition:background .25s}
+  .meter-note{font-size:12.5px;color:var(--dim)}
 
-  .meter{display:flex;gap:5px;margin-top:14px}
-  .meter i{flex:1;height:3px;background:var(--border);border-radius:3px;transition:background .25s}
-  .meter-note{font-size:.8rem;color:var(--text-faint);margin-top:10px;transition:color .25s}
+  .inline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+  .check{display:flex;align-items:center;gap:10px;color:var(--dim);cursor:pointer}
+  .check input,.check-cgu input{accent-color:var(--or);width:16px;height:16px;cursor:pointer}
+  .lien{border:0;background:none;color:var(--or);font:inherit;cursor:pointer;padding:0}
+  .lien:hover{color:var(--or2)}
+  .check-cgu{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--dim);cursor:pointer}
+  .check-cgu input{margin-top:2px;flex:0 0 auto}
 
-  .inline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .check{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:300;color:var(--text-dim);cursor:pointer}
-  .check input{accent-color:var(--accent);width:18px;height:18px;cursor:pointer}
+  .submit{height:52px;border:0;border-radius:12px;background:var(--or);color:#16130b;font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:filter .2s,opacity .2s}
+  .submit:hover{filter:brightness(1.07)}
+  .submit:disabled{opacity:.5;cursor:default}
+  .submit:focus-visible{outline:2px solid var(--txt);outline-offset:3px}
+  .swap{text-align:center;font-size:14px;color:var(--dim)}
 
-  .submit{
-    margin-top:6px;background:var(--accent);color:#0d0d0f;border:0;border-radius:999px;padding:16px 20px;min-height:44px;
-    font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;
-    cursor:pointer;transition:transform .2s,filter .2s,opacity .2s;
-  }
-  .submit:hover{transform:translateY(-2px);filter:brightness(1.08)}
-  .submit:disabled{opacity:.5;cursor:default;transform:none}
-  .submit:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-
-  .msg{display:none;font-size:.88rem;line-height:1.5;padding:12px 15px;border-radius:12px;border-left:3px solid;margin-bottom:6px}
+  .msg{display:none;font-size:14px;line-height:1.5;padding:12px 15px;border-radius:12px;border-left:3px solid}
   .msg.show{display:block}
-  .msg.err{background:rgba(224,138,138,.08);border-color:var(--danger);color:var(--danger)}
-  .msg.ok{background:rgba(158,203,160,.08);border-color:var(--accent3);color:var(--accent3)}
+  .msg.err{background:rgba(232,135,124,.08);border-color:var(--danger);color:var(--danger)}
+  .msg.ok{background:rgba(158,203,160,.08);border-color:var(--ok);color:var(--ok)}
 
-  .swap{font-size:.88rem;color:var(--text-dim);margin-top:6px;text-align:center}
-  .swap button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+  footer{border-top:1px solid var(--bord2);padding:26px 48px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font-size:13px;color:#8b8a84}
+  footer a{color:inherit}footer a:hover{color:var(--or)}
 
-  .check-cgu{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;color:var(--text-dim);font-weight:300;
-    line-height:1.6;margin:6px 0 6px;cursor:pointer}
-  .check-cgu input{margin-top:3px;flex:0 0 auto;width:18px;height:18px;accent-color:var(--accent)}
-  .check-cgu a{color:var(--accent);text-decoration:underline}
-
-  footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:28px 48px;display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:12px 28px;font-size:.8rem;color:var(--text-faint)}
-  footer a{color:inherit;text-decoration:none}
-  footer a:hover{color:var(--accent)}
-  @media(max-width:700px){footer{padding:24px 20px}}
-
-  @media (max-width:860px){
-    .brand{border-right:0;border-bottom:1px solid var(--border);padding:40px 24px 36px;gap:28px}
-    .sections,.brand-foot{display:none}
-    .panel{padding:36px 24px 96px}
-    .row{grid-template-columns:1fr}
+  @media (max-width:900px){
+    .shell{grid-template-columns:minmax(0,1fr)}
+    .brand-in{padding:28px 24px 30px}
+    .brand-corps{padding:26px 0 0;gap:18px}
+    .brand h1{font-size:32px}
+    .atouts{gap:12px}
+    .atouts span span{display:none}
+    .panel{padding:32px 20px 56px}
+    footer{padding:24px 20px}
   }
+  @media (max-width:340px){.row{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <meta property="og:image" content="https://ecg-prepa.fr/images/partage-site.png">
@@ -115,113 +101,119 @@
 <meta name="twitter:image" content="https://ecg-prepa.fr/images/partage-site.png">
 <meta name="description" content="Connecte-toi pour accéder aux cours, aux fiches de culture générale et à la veille d&#x27;actualité.">
 <link rel="canonical" href="https://ecg-prepa.fr/login.html">
+<link rel="stylesheet" href="/pied.css">
 </head>
 <body>
-<div class="bg-orb orb1"></div>
-<div class="bg-orb orb2"></div>
-<div class="bg-orb orb3"></div>
-
 <main class="shell">
-  <!-- ═══ Identité ═══ -->
   <aside class="brand">
-    <a class="brand-logo" href="accueil.html">ECG Prépa</a>
-    <div>
-      <h1>Tes cours, ta culture générale, l'actualité.</h1>
-      <p>Connecte-toi pour accéder aux cours, aux fiches de culture générale et à la veille d'actualité.</p>
-      <ul class="sections">
-        <li>Cours ECG <em>1<sup>re</sup> &amp; 2<sup>e</sup> année</em></li>
-        <li>Culture générale <em>Fiches thématiques</em></li>
-        <li>L'Humanité <em>Thème 2<sup>e</sup> année</em></li>
-        <li>Actualité <em>Monde · EN · ES · DE</em></li>
-      </ul>
+    <img src="humanite/cours-humanite/Cours/images/ecole-d-athenes.webp" alt="" aria-hidden="true">
+    <span class="voile"></span>
+    <div class="brand-in">
+      <a class="brand-logo" href="accueil.html">ECG Prépa</a>
+      <div class="brand-corps">
+        <div class="m">Compte gratuit</div>
+        <h1 class="f">Toute ta prépa ECG, au même endroit.</h1>
+        <ol class="atouts">
+          <li><span class="n f">1</span><span><b>3 contenus Premium au choix, chaque mois</b><span>Ils restent ouverts pour toujours, et ceux du mois s'ajoutent aux suivants.</span></span></li>
+          <li><span class="n f">2</span><span><b>Tes flashcards et tes favoris partout</b><span>Commencés sur ton ordinateur, repris sur ton téléphone.</span></span></li>
+          <li><span class="n f">3</span><span><b>Les newsletters et l'actualité</b><span>Chaque semaine, l'actu du monde et de tes langues en une page.</span></span></li>
+        </ol>
+      </div>
     </div>
-    <div class="brand-foot">ECG Prépa — Réalisé par Gentrit &amp; Noaïm</div>
   </aside>
 
-  <!-- ═══ Formulaires ═══ -->
   <section class="panel">
-    <div class="tabs" role="tablist">
-      <button class="tab on" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login">Connexion</button>
-      <button class="tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="form-signup">Créer un compte</button>
-      <span class="tab-line"></span>
+    <div class="boite">
+      <div class="tabs" role="tablist">
+        <button class="tab on" id="tab-signup" role="tab" aria-selected="true" aria-controls="form-signup">Créer un compte</button>
+        <button class="tab" id="tab-login" role="tab" aria-selected="false" aria-controls="form-login">Se connecter</button>
+      </div>
+
+      <div class="tete" id="tete-signup"><h2 class="f">Crée ton compte</h2><p>Gratuit, en une minute. Tes 3 premiers contenus Premium t'attendent.</p></div>
+      <div class="tete" id="tete-login" hidden><h2 class="f">Bon retour</h2><p>Connecte-toi pour retrouver tes cours, tes flashcards et tes favoris.</p></div>
+
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+      <!-- Inscription -->
+      <form id="form-signup" class="on" novalidate>
+        <div class="row">
+          <div class="field"><label for="su-prenom">Prénom</label><span class="champ"><input type="text" id="su-prenom" autocomplete="given-name" placeholder="Prénom" required></span></div>
+          <div class="field"><label for="su-nom">Nom</label><span class="champ"><input type="text" id="su-nom" autocomplete="family-name" placeholder="Facultatif"></span></div>
+        </div>
+        <div class="field"><label for="su-email">Adresse e-mail</label><span class="champ"><input type="email" id="su-email" autocomplete="email" placeholder="prenom@exemple.fr" required></span></div>
+        <div class="field">
+          <label for="su-pw">Mot de passe</label>
+          <span class="champ"><input type="password" id="su-pw" autocomplete="new-password" placeholder="8 caractères minimum" required><button type="button" class="pw-toggle" data-for="su-pw">Voir</button></span>
+          <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="meter-note" id="su-note">Au moins 8 caractères</div>
+        </div>
+        <label class="check-cgu">
+          <input type="checkbox" id="su-cgu" required>
+          <span>J'accepte les <a href="cgu.html" target="_blank" rel="noopener">conditions d'utilisation</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
+        </label>
+        <button type="submit" class="submit" id="su-submit">Créer mon compte gratuit</button>
+        <p class="swap">Déjà inscrit ? <button type="button" class="lien" data-go="login">Se connecter</button></p>
+      </form>
+
+      <!-- Connexion -->
+      <form id="form-login" novalidate>
+        <div class="field"><label for="li-email">Adresse e-mail</label><span class="champ"><input type="email" id="li-email" autocomplete="email" placeholder="prenom@exemple.fr" required></span></div>
+        <div class="field">
+          <label for="li-pw">Mot de passe</label>
+          <span class="champ"><input type="password" id="li-pw" autocomplete="current-password" placeholder="••••••••" required><button type="button" class="pw-toggle" data-for="li-pw">Voir</button></span>
+        </div>
+        <div class="inline">
+          <label class="check"><input type="checkbox" id="li-remember" checked> Rester connecté</label>
+          <button type="button" class="lien" id="li-oubli">Mot de passe oublié ?</button>
+        </div>
+        <button type="submit" class="submit" id="li-submit">Se connecter</button>
+        <p class="swap">Pas encore de compte ? <button type="button" class="lien" data-go="signup">Créer un compte</button></p>
+      </form>
     </div>
-
-    <div class="msg" id="msg" role="status" aria-live="polite"></div>
-
-    <!-- Connexion -->
-    <form id="form-login" class="on" novalidate>
-      <div class="field">
-        <label for="li-email">Adresse e-mail</label>
-        <input type="email" id="li-email" autocomplete="email" placeholder="prenom@exemple.fr" required>
-      </div>
-      <div class="field">
-        <label for="li-pw">Mot de passe</label>
-        <div class="pw-wrap">
-          <input type="password" id="li-pw" autocomplete="current-password" placeholder="••••••••" required>
-          <button type="button" class="pw-toggle" data-for="li-pw">Voir</button>
-        </div>
-      </div>
-      <div class="inline">
-        <label class="check"><input type="checkbox" id="li-remember" checked> Rester connecté</label>
-      </div>
-      <button type="submit" class="submit" id="li-submit">Se connecter</button>
-      <p class="swap">Pas encore de compte ? <button type="button" data-go="signup">Créer un compte</button></p>
-    </form>
-
-    <!-- Inscription -->
-    <form id="form-signup" novalidate>
-      <div class="row">
-        <div class="field">
-          <label for="su-prenom">Prénom</label>
-          <input type="text" id="su-prenom" autocomplete="given-name" placeholder="Prénom" required>
-        </div>
-        <div class="field">
-          <label for="su-nom">Nom</label>
-          <input type="text" id="su-nom" autocomplete="family-name" placeholder="Facultatif">
-        </div>
-      </div>
-      <div class="field">
-        <label for="su-email">Adresse e-mail</label>
-        <input type="email" id="su-email" autocomplete="email" placeholder="prenom@exemple.fr" required>
-      </div>
-      <div class="field">
-        <label for="su-pw">Mot de passe</label>
-        <div class="pw-wrap">
-          <input type="password" id="su-pw" autocomplete="new-password" placeholder="8 caractères minimum" required>
-          <button type="button" class="pw-toggle" data-for="su-pw">Voir</button>
-        </div>
-        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="meter-note" id="su-note">Au moins 8 caractères</div>
-      </div>
-      <div class="field">
-        <label for="su-pw2">Confirmer le mot de passe</label>
-        <input type="password" id="su-pw2" autocomplete="new-password" placeholder="••••••••" required>
-      </div>
-      <label class="check-cgu">
-        <input type="checkbox" id="su-cgu" required>
-        <span>J'accepte les <a href="cgu.html" target="_blank" rel="noopener">conditions d'utilisation</a>
-        et j'ai lu la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
-      </label>
-      <button type="submit" class="submit" id="su-submit">Créer mon compte</button>
-      <p class="swap">Déjà inscrit ? <button type="button" data-go="login">Se connecter</button></p>
-    </form>
   </section>
 </main>
 
-<footer>
-  <a href="accueil.html">Accueil</a>
-  <a href="mentions-legales.html">Mentions légales</a>
-  <a href="cgu.html">CGU</a>
-  <a href="cgv.html">CGV</a>
-  <a href="confidentialite.html">Confidentialité &amp; cookies</a>
-  <a href="contact.html">Contact</a>
+<!-- pied:debut -->
+<footer class="pied">
+  <div class="pied-grille">
+    <div class="pied-marque">
+      <a class="pied-logo" href="/accueil.html" onclick="if(window.ECGAuth&&ECGAuth.current()){this.href='/index.html'}">ECG Prépa</a>
+      <p class="pied-phrase">Toute la prépa ECG au même endroit&nbsp;: cours, actualité, langues et concours, en 1re et 2e année.</p>
+      <span class="pied-beta">● Version bêta</span>
+    </div>
+    <div class="pied-col" role="navigation" aria-label="Le site">
+      <p class="pied-titre">Le site</p>
+      <a href="/cours-ecg.html"><i style="background:#c8a96e"></i>Cours ECG</a>
+      <a href="/concours.html"><i style="background:#7c9ec9"></i>Concours</a>
+      <a href="/humanite.html"><i style="background:#9ecba0"></i>L’Humanité</a>
+      <a href="/actualites/actualites.html"><i style="background:#c84a4a"></i>Actualité</a>
+    </div>
+    <div class="pied-col" role="navigation" aria-label="Ton compte">
+      <p class="pied-titre">Ton compte</p>
+      <a href="/login.html#inscription" data-invite>Créer un compte</a>
+      <a href="/login.html#connexion" data-invite>Se connecter</a>
+      <a href="/newsletters.html" data-invite>Les newsletters</a>
+      <a href="/abonnement.html" data-membre hidden>Mon abonnement</a>
+      <a href="/newsletter.html" data-membre hidden>Mes newsletters</a>
+      <a href="/favoris.html" data-membre hidden>Mes favoris</a>
+      <a href="/tarifs.html">Premium</a>
+    </div>
+    <div class="pied-col" role="navigation" aria-label="Informations">
+      <p class="pied-titre">Informations</p>
+      <a href="/contact.html">Contact</a>
+      <a href="/mentions-legales.html">Mentions légales</a>
+      <a href="/cgu.html">CGU et CGV</a>
+      <a href="/confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+  <div class="pied-bas"><span>© 2026 ECG Prépa</span><span>Une erreur sur une page&nbsp;? <a href="/contact.html?motif=erreur" data-signaler>Signale-la</a></span></div>
 </footer>
+<!-- pied:fin -->
 
 <script>
 (function(){
   var A = window.ECGAuth;
   var msg = document.getElementById('msg');
-  var line = document.querySelector('.tab-line');
   var tabs = { login: document.getElementById('tab-login'), signup: document.getElementById('tab-signup') };
   var forms = { login: document.getElementById('form-login'), signup: document.getElementById('form-signup') };
 
@@ -236,36 +228,42 @@
      on repart vers le site. */
   A.sessionActive().then(function(ok){ if (ok) go(); });
 
-  /* Onglets */
-  function moveLine(){
-    var t = tabs[current];
-    line.style.width = t.offsetWidth + 'px';
-    line.style.transform = 'translateX(' + t.offsetLeft + 'px)';
-  }
-  var current = 'login';
+  /* Onglets : « Créer un compte » d'office, « Se connecter » si ce
+     navigateur a déjà servi à un compte ou si l'on arrive d'une page
+     qui demandait d'être connecté (?next=). */
+  var tetes = { login: document.getElementById('tete-login'), signup: document.getElementById('tete-signup') };
+  var current = 'signup';
   function show(which){
     current = which;
     Object.keys(tabs).forEach(function(k){
       tabs[k].classList.toggle('on', k === which);
       tabs[k].setAttribute('aria-selected', k === which ? 'true' : 'false');
       forms[k].classList.toggle('on', k === which);
+      tetes[k].hidden = k !== which;
     });
     hide();
-    moveLine();
   }
   tabs.login.addEventListener('click', function(){ show('login'); });
   tabs.signup.addEventListener('click', function(){ show('signup'); });
   document.querySelectorAll('[data-go]').forEach(function(b){
     b.addEventListener('click', function(){ show(b.dataset.go); });
   });
+  function compteConnu(){
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (/^ecg_favoris:|^ecg-flashcards:v1:|^ecg_profil|^sb-.*-auth-token/.test(k)) return true;
+      }
+    } catch(e){}
+    return false;
+  }
   if (location.hash === '#inscription') show('signup');
-  window.addEventListener('load', moveLine);
-  window.addEventListener('resize', moveLine);
-  moveLine();
+  else if (location.hash === '#connexion' || next || compteConnu()) show('login');
 
   /* Messages */
   function say(text, kind){ msg.textContent = text; msg.className = 'msg show ' + kind; }
-  function hide(){ msg.className = 'msg'; document.querySelectorAll('input.bad').forEach(function(i){ i.classList.remove('bad'); }); }
+  function hide(){ msg.className = 'msg'; document.querySelectorAll('.bad').forEach(function(i){ i.classList.remove('bad'); }); }
+  function bad(input){ (input.closest('.champ') || input).classList.add('bad'); }
 
   /* Voir / masquer le mot de passe */
   document.querySelectorAll('.pw-toggle').forEach(function(b){
@@ -282,12 +280,30 @@
   var bars = document.querySelectorAll('.meter i');
   var note = document.getElementById('su-note');
   var labels = ['Trop faible', 'Faible', 'Correct', 'Solide'];
-  var colors = ['#e08a8a', '#c8a96e', '#7c9ec9', '#9ecba0'];
+  var colors = ['#e8877c', '#e2b866', '#7c9ec9', '#9ecba0'];
   pw.addEventListener('input', function(){
     var s = A.passwordScore(pw.value);
-    bars.forEach(function(b,i){ b.style.background = i < s ? colors[s-1] : '#2a2a35'; });
+    bars.forEach(function(b,i){ b.style.background = i < s ? colors[s-1] : '#2c2b28'; });
     note.textContent = pw.value ? labels[Math.max(s-1,0)] : 'Au moins 8 caractères';
     note.style.color = pw.value ? colors[Math.max(s-1,0)] : '';
+  });
+
+  /* Mot de passe oublié : lien de réinitialisation par e-mail.
+     Au retour, auth.js affiche le formulaire du nouveau mot de passe. */
+  document.getElementById('li-oubli').addEventListener('click', function(){
+    hide();
+    var email = document.getElementById('li-email');
+    var b = this;
+    if (!A.isValidEmail(email.value)) { bad(email); email.focus(); return say('Écris ton adresse e-mail ci-dessus, puis clique à nouveau sur «\u00a0Mot de passe oublié\u00a0?\u00a0».', 'err'); }
+    b.disabled = true;
+    A.client().then(function(c){
+      return c.auth.resetPasswordForEmail(email.value.trim(), { redirectTo: location.origin + location.pathname });
+    }).then(function(r){
+      if (r && r.error) throw r.error;
+      say('Si un compte existe avec cette adresse, un lien pour choisir un nouveau mot de passe vient d\'y être envoyé.', 'ok');
+    }).catch(function(){
+      say('L\'envoi du lien n\'a pas abouti. Réessaie dans quelques minutes.', 'err');
+    }).then(function(){ b.disabled = false; });
   });
 
   /* Connexion */
@@ -298,8 +314,8 @@
     var pass = document.getElementById('li-pw');
     var btn = document.getElementById('li-submit');
 
-    if (!A.isValidEmail(email.value)) { email.classList.add('bad'); return say('Cette adresse e-mail n\'est pas valide.', 'err'); }
-    if (!pass.value) { pass.classList.add('bad'); return say('Saisis ton mot de passe.', 'err'); }
+    if (!A.isValidEmail(email.value)) { bad(email); return say('Cette adresse e-mail n\'est pas valide.', 'err'); }
+    if (!pass.value) { bad(pass); return say('Saisis ton mot de passe.', 'err'); }
 
     btn.disabled = true; btn.textContent = 'Connexion…';
     A.login(email.value, pass.value, document.getElementById('li-remember').checked)
@@ -307,7 +323,7 @@
       .catch(function(err){
         err = typeof err === 'string' ? err : 'Connexion au serveur impossible. Vérifie ta connexion internet et réessaie.';
         say(err, 'err');
-        if (/incorrect/.test(err)) pass.classList.add('bad');
+        if (/incorrect/.test(err)) bad(pass);
         btn.disabled = false; btn.textContent = 'Se connecter';
       });
   });
@@ -319,14 +335,12 @@
     var prenom = document.getElementById('su-prenom');
     var nom = document.getElementById('su-nom');
     var email = document.getElementById('su-email');
-    var pw2 = document.getElementById('su-pw2');
     var cgu = document.getElementById('su-cgu');
     var btn = document.getElementById('su-submit');
 
-    if (!prenom.value.trim()) { prenom.classList.add('bad'); return say('Indique ton prénom.', 'err'); }
-    if (!A.isValidEmail(email.value)) { email.classList.add('bad'); return say('Cette adresse e-mail n\'est pas valide.', 'err'); }
-    if (pw.value.length < 8) { pw.classList.add('bad'); return say('Le mot de passe doit faire au moins 8 caractères.', 'err'); }
-    if (pw.value !== pw2.value) { pw2.classList.add('bad'); return say('Les deux mots de passe ne correspondent pas.', 'err'); }
+    if (!prenom.value.trim()) { bad(prenom); return say('Indique ton prénom.', 'err'); }
+    if (!A.isValidEmail(email.value)) { bad(email); return say('Cette adresse e-mail n\'est pas valide.', 'err'); }
+    if (pw.value.length < 8) { bad(pw); return say('Le mot de passe doit faire au moins 8 caractères.', 'err'); }
     if (!cgu.checked) { return say('Merci d\'accepter les CGU et la politique de confidentialité pour continuer.', 'err'); }
 
     btn.disabled = true; btn.textContent = 'Création…';
@@ -339,15 +353,15 @@
              On passe sur l'onglet Connexion, adresse déjà remplie. */
           show('login');
           document.getElementById('li-email').value = email.value.trim();
-          btn.disabled = false; btn.textContent = 'Créer mon compte';
+          btn.disabled = false; btn.textContent = 'Créer mon compte gratuit';
           say('Ton compte est bien créé. ' + (typeof err === 'string' ? err : 'Connecte-toi pour continuer.'), 'err');
         });
       })
       .catch(function(err){
         err = typeof err === 'string' ? err : 'Connexion au serveur impossible. Vérifie ta connexion internet et réessaie.';
         say(err, 'err');
-        if (String(err).indexOf('Un compte existe') === 0) email.classList.add('bad');
-        btn.disabled = false; btn.textContent = 'Créer mon compte';
+        if (String(err).indexOf('Un compte existe') === 0) bad(email);
+        btn.disabled = false; btn.textContent = 'Créer mon compte gratuit';
       });
   });
 })();
