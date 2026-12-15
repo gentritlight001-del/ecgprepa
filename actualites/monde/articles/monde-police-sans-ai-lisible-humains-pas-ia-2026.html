@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Prépa — Sans AI : la police lisible par les humains, pas par les IA</title>
+<meta name="fiche-video" content="https://youtu.be/klFBYliACtg" data-titre="Australian University Develops Tool To Protect Creative Work From Unauthorised AI Training" data-chaine="10 News">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>
+  :root {
+    --fond: #f3f4f6; --carte: #ffffff; --bord: #dfe3e8; --filet: #eef0f3;
+    --encre: #16202e; --texte: #25303e; --doux: #4f5b6b;
+    --marine: #1f3a5f;
+    /* Palette de l'article (une par article) : graphite */
+    --accent: #2d3640; --accent-fonce: #1a2028; --accent-pale: #e9ecef;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body.a-page { background: var(--fond); color: var(--encre); font-family: 'Figtree', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  a { color: var(--accent); }
+  strong { color: var(--encre); font-weight: 700; }
+
+  /* Barre du haut */
+  nav.a-nav { display: flex; align-items: center; gap: 16px; padding: 14px 32px; background: #fff; border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 100; }
+  .nav-left { flex: 1 1 0; display: flex; align-items: center; }
+  .nav-right { flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .nav-logo { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--encre); text-decoration: none; white-space: nowrap; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--doux); flex-wrap: wrap; justify-content: center; }
+  .breadcrumb a { color: var(--doux); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: #9aa5b3; }
+  .breadcrumb .current { color: var(--encre); font-weight: 600; }
+  /* Choix de la langue : petit interrupteur FR / EN, dans le ton de la barre noire */
+  .a-langues { display: flex; gap: 2px; padding: 2px; border: 1px solid #2e2e33; border-radius: 999px; background: #161617; }
+  nav.sn .a-langues .ap-lang-btn { border: 0; border-radius: 999px; background: transparent; color: #bdbdb8; font: 500 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; padding: 0 11px; height: 30px; min-height: 0; cursor: pointer; transition: background .15s, color .15s; }
+  nav.sn .a-langues .ap-lang-btn:hover { color: #fff; }
+  nav.sn .a-langues .ap-lang-btn.active { background: #f3efe4; color: #0b0b0c; }
+  nav.sn .a-langues .ap-lang-btn:focus-visible { outline: 2px solid #f3efe4; outline-offset: 2px; }
+  .a-filet { height: 6px; background: var(--accent); }
+
+  .a-main { max-width: 1216px; margin: 0 auto; padding: 40px 32px 88px; }
+
+  /* Héros : titre à gauche, photo à droite */
+  .a-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .a-hero-texte { flex: 1 1 520px; min-width: 0; }
+  .a-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .a-tag { font-size: .82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #e6eaef; color: var(--texte); }
+  .a-tag.t0 { background: var(--encre); color: #fff; }
+  .a-tag.t1 { background: var(--accent-pale); color: var(--accent-fonce); }
+  .a-titre { font-family: 'Fraunces', Georgia, serif; font-size: 2.15rem; line-height: 1.1; font-weight: 600; color: var(--encre); }
+  .a-sous-titre { margin-top: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; line-height: 1.3; font-weight: 500; color: var(--doux); }
+  .a-meta { margin-top: 20px; font-size: .9rem; color: var(--doux); }
+  .a-hero-img { flex: 1 1 380px; min-width: 0; width: 100%; max-width: 480px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; display: block; }
+
+  /* Cartes */
+  .a-carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; }
+  .a-lab { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); margin-bottom: 16px; }
+  .a-lab.rouge { color: var(--accent); }
+
+  .a-essentiel { margin-top: 40px; padding: 28px 32px; }
+  .a-essentiel ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 32px; }
+  .a-essentiel li { display: flex; gap: 14px; }
+  .a-essentiel p { font-size: 1rem; line-height: 1.55; color: var(--texte); }
+  .a-rond { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--encre); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* Article */
+  .a-article { margin-top: 24px; padding: 48px 56px 56px; }
+  .a-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--filet); }
+  .a-chiffre { font-family: 'Fraunces', Georgia, serif; font-size: 2.5rem; font-weight: 700; line-height: 1; color: var(--encre); }
+  .a-chiffre.rouge { color: var(--accent); }
+  .a-chiffre-txt { margin-top: 8px; font-size: .9rem; line-height: 1.4; color: var(--doux); }
+  .a-chapo { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; line-height: 1.6; color: var(--encre); margin-bottom: 44px; }
+  .a-sec { margin-bottom: 44px; display: flow-root; }
+  .a-h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; line-height: 1.2; font-weight: 600; color: var(--encre); }
+  .a-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-pale); color: var(--accent-fonce); font-family: 'Figtree', sans-serif; font-size: .82rem; font-weight: 700; }
+  .a-p { font-size: 1.19rem; line-height: 1.7; color: var(--texte); margin-bottom: 16px; }
+  .a-sec .a-p:last-child, .a-analyse .a-p:last-child { margin-bottom: 0; }
+  .a-lien { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--accent); }
+
+  /* Photo dans le texte */
+  .a-photo { float: right; width: min(400px, 42%); margin: 6px 0 14px 32px; }
+  .a-photo.gauche { float: left; margin: 6px 36px 18px 0; }
+  .a-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+  .a-photo figcaption { margin-top: 8px; font-size: .82rem; line-height: 1.45; color: var(--doux); }
+
+  /* Citation : filet rouge, taille de lecture */
+  .a-citation { margin: 0 0 44px; padding: 4px 0 4px 26px; border-left: 3px solid var(--accent); max-width: 860px; }
+  .a-citation blockquote { font-family: 'Fraunces', Georgia, serif; font-size: 1.45rem; line-height: 1.4; font-weight: 500; color: var(--encre); }
+  .a-citation figcaption { margin-top: 12px; font-size: .9rem; line-height: 1.5; color: var(--doux); }
+  .a-citation figcaption b { color: var(--encre); font-weight: 700; }
+  .a-trad { display: block; margin-top: 4px; font-style: italic; }
+
+  /* Schémas */
+  .a-schema { margin: -12px 0 44px; padding: 26px 28px; background: #f5f6f8; border-radius: 14px; }
+  .a-schema-t { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; font-weight: 600; color: var(--encre); margin-bottom: 16px; }
+  .a-src { margin-top: 14px; font-size: .8rem; line-height: 1.45; color: var(--doux); }
+  .a-etapes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .a-etape { flex: 1 1 180px; min-width: 0; padding: 16px 18px; background: #fff; border: 2px solid var(--bord); border-radius: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .a-etape.non { background: var(--accent-pale); border-color: var(--accent); }
+  .a-statut { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1f6b3a; }
+  .a-etape.estime .a-statut { color: #8a5a00; }
+  .a-etape.non .a-statut { color: var(--accent-fonce); }
+  .a-val { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--encre); }
+  .a-txt { font-size: .9rem; line-height: 1.4; color: var(--texte); }
+  .a-fleche { flex: none; align-self: center; font-size: 1.4rem; color: #9aa5b3; }
+  .a-axe-bornes { display: flex; justify-content: space-between; gap: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); margin-bottom: 14px; }
+  .a-axe { list-style: none; border-top: 3px solid; border-image: linear-gradient(90deg, var(--marine), var(--accent)) 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+  .a-axe li { position: relative; padding-top: 18px; }
+  .a-point { position: absolute; top: -10px; left: 0; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #f5f6f8; }
+  .a-axe b { display: block; font-size: .95rem; color: var(--encre); }
+  .a-axe small { display: block; font-size: .8rem; color: var(--doux); }
+  .a-axe p { margin-top: 8px; font-size: .9rem; line-height: 1.45; color: var(--texte); }
+
+  /* Chronologie : frise horizontale, la plus récente à gauche */
+  .a-chrono-bloc .a-h2 { margin-bottom: 4px; }
+  .a-chrono-sous { font-size: .85rem; color: var(--doux); margin-bottom: 18px; }
+  .a-defile { overflow-x: auto; }
+  .a-chrono { list-style: none; min-width: 900px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 18px; }
+  .a-chrono li { border-top: 4px solid #c9d0d8; padding-top: 14px; }
+  .a-chrono li.recent { border-top-color: var(--accent); }
+  .a-date { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--encre); }
+  .a-chrono li.recent .a-date { color: var(--accent); }
+  .a-chrono p { margin-top: 8px; font-size: .9rem; line-height: 1.45; color: var(--texte); }
+
+  /* Analyse : page d'éditorial, filet noir, texte sur deux colonnes */
+  .a-analyse { margin-top: 8px; padding: 26px 0 30px; border-top: 3px solid var(--encre); border-bottom: 1px solid var(--bord); }
+  .a-analyse-lab { display: flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .a-analyse-lab::before { content: ""; width: 10px; height: 10px; background: var(--accent); }
+  .a-analyse-t { margin: 10px 0 22px; max-width: 820px; font-family: 'Fraunces', Georgia, serif; font-size: 2.1rem; line-height: 1.15; font-weight: 600; color: var(--encre); }
+  .a-analyse-corps { columns: 2 340px; column-gap: 48px; column-rule: 1px solid var(--filet); orphans: 1; widows: 1; }
+  .a-analyse-corps .a-p { font-size: 1.08rem; line-height: 1.7; margin-bottom: 14px; }
+  .a-analyse-corps .a-p:last-child { margin-bottom: 0; }
+  /* Dans une copie : accroche prête à l'emploi, idée-force, sujets, piège */
+  .a-copie { margin-top: 30px; padding: 24px 26px 26px; background: var(--fond); border-radius: 14px; }
+  .a-copie-t { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--encre); }
+  .a-copie-t::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--encre); }
+  .a-accroche { padding: 20px 22px 18px; background: var(--carte); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+  .a-copie h3 { margin-bottom: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .a-accroche p { font-family: 'Fraunces', Georgia, serif; font-size: 1.18rem; line-height: 1.55; color: var(--encre); }
+  .a-copie-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .a-copie-grille > div { padding: 18px 20px; background: var(--carte); border-radius: 10px; }
+  .a-copie-grille p, .a-copie-grille li { font-size: .95rem; line-height: 1.55; color: var(--texte); }
+  .a-copie-grille ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .a-copie-grille li { padding-left: 16px; position: relative; }
+  .a-copie-grille li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .a-copie-grille .a-piege { background: var(--accent-pale); }
+  .a-copie-grille .a-piege h3 { color: var(--accent-fonce); }
+  .a-analyse-corps .a-p:first-child::first-letter { float: left; margin: 6px 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 3.6rem; line-height: .8; font-weight: 700; color: var(--accent); }
+
+  /* Pour aller plus loin : le cours à réviser, les articles liés en vignettes, les sources */
+  .a-plus { margin-top: 24px; padding: 36px 36px 32px; }
+  .a-plus-t { font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; font-weight: 600; color: var(--encre); margin-bottom: 22px; }
+  .a-plus-h { display: flex; align-items: center; gap: 12px; margin: 34px 0 16px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  .a-plus-h::after { content: ""; flex: 1; height: 1px; background: var(--filet); }
+  .a-kicker { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .a-cours { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 16px; background: var(--fond); border-radius: 14px; text-decoration: none; color: var(--encre); }
+  .a-cours img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
+  .a-cours b { display: block; margin-top: 8px; font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; line-height: 1.2; font-weight: 600; }
+  .a-cours p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--texte); }
+  .a-cours-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 16px; border-radius: 999px; background: var(--encre); color: #fff; font-size: .9rem; font-weight: 700; }
+  .a-cours:hover .a-cours-btn { background: var(--accent); }
+  .a-lire { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .a-lire a { display: flex; flex-direction: column; gap: 10px; height: 100%; text-decoration: none; color: var(--encre); }
+  .a-lire img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; background: var(--filet); }
+  .a-lire b { font-family: 'Fraunces', Georgia, serif; font-size: 1.05rem; line-height: 1.3; font-weight: 600; }
+  .a-lire a:hover b { color: var(--accent); }
+  .a-lire .a-kicker { color: var(--doux); font-size: .72rem; }
+  .a-sources { list-style: none; counter-reset: src; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 40px; }
+  .a-sources li { counter-increment: src; display: grid; grid-template-columns: 28px minmax(0, 1fr); font-size: .88rem; line-height: 1.5; color: var(--doux); }
+  .a-sources li::before { content: counter(src); font-weight: 700; color: var(--accent); }
+  .a-sources b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--encre); }
+  .a-sources a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--bord); text-underline-offset: 3px; }
+  .a-sources a:hover { text-decoration-color: var(--accent); }
+
+
+  .a-fin { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .a-fin a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--encre); text-decoration: none; }
+  .a-fin a:hover { color: var(--accent); }
+  .a-partager { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 1px solid var(--bord); border-radius: 999px; background: var(--carte); color: var(--encre); font: 700 .9rem 'Figtree', sans-serif; cursor: pointer; }
+  .a-partager:hover { border-color: var(--encre); }
+
+  @media (max-width: 900px) {
+    .a-axe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; border-image: none; border-top: 0; }
+    .a-axe li { border-top: 3px solid var(--bord); }
+    .a-point { top: -10px; }
+  }
+  @media (max-width: 1000px) {
+    .a-copie-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .a-copie-grille .a-piege { grid-column: 1 / -1; }
+    .a-lire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Photo : sous 1000 px, plus de colonne de texte trop étroite à côté : elle passe au-dessus du texte */
+  @media (max-width: 1000px) {
+    .a-photo, .a-photo.gauche { float: none; width: 100%; max-width: 560px; margin: 4px auto 20px; }
+  }
+  @media (max-width: 760px) {
+    nav.a-nav { padding: 12px 16px; }
+    .breadcrumb { display: none; }
+    .a-main { padding: 24px 16px 64px; }
+    .a-hero { gap: 20px; }
+    .a-titre { font-size: 1.85rem; }
+    .a-sous-titre { font-size: 1.1rem; }
+    .a-essentiel { margin-top: 24px; padding: 22px 20px; }
+    .a-article { padding: 28px 20px 32px; }
+    .a-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .a-chiffre { font-size: 1.8rem; }
+    .a-chapo { font-size: 1.15rem; margin-bottom: 32px; }
+    .a-h2 { font-size: 1.35rem; }
+    .a-p { font-size: 1.05rem; }
+    .a-photo, .a-photo.gauche { float: none; width: 100%; margin: 0 0 18px; }
+    .a-citation { padding-left: 18px; }
+    .a-citation blockquote { font-size: 1.2rem; }
+    .a-schema { padding: 20px 18px; }
+    .a-fleche { transform: rotate(90deg); width: 100%; text-align: center; }
+    .a-axe { grid-template-columns: 1fr; }
+    .a-analyse-t { font-size: 1.55rem; }
+    .a-analyse-corps .a-p { font-size: 1.02rem; }
+    .a-copie { padding: 18px 14px 16px; margin-left: -6px; margin-right: -6px; }
+    .a-accroche p { font-size: 1.05rem; }
+    .a-copie-grille { grid-template-columns: 1fr; }
+    .a-plus { padding: 26px 20px 24px; }
+    .a-plus-t { margin-bottom: 18px; }
+    .a-cours { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+    .a-cours b { font-size: 1.35rem; }
+    .a-lire { grid-template-columns: 1fr; gap: 0; }
+    .a-lire a { flex-direction: row; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+    .a-lire li:last-child a { border-bottom: 0; }
+    .a-lire img { flex: none; width: 104px; border-radius: 8px; }
+    .a-lire b { font-size: .98rem; }
+    .a-sources { grid-template-columns: 1fr; }
+    .a-fin { justify-content: center; }
+  }
+
+  /* Schéma : barres comparatives (solde net par habitant) */
+  .a-bars { display: flex; flex-direction: column; gap: 12px; }
+  .a-bar-l { display: grid; grid-template-columns: 120px minmax(0, 1fr) 72px; align-items: center; gap: 14px; }
+  .a-bar-n { font-size: .95rem; font-weight: 700; color: var(--encre); }
+  .a-bar-b { display: block; height: 26px; border-radius: 6px; background: #e8ebf0; overflow: hidden; }
+  .a-bar-b i { display: block; height: 100%; background: #8c97ad; border-radius: 6px; }
+  .a-bar-l.top .a-bar-b i { background: var(--accent); }
+  .a-bar-v { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--encre); text-align: right; }
+  .a-bar-l.top .a-bar-v { color: var(--accent); }
+  /* Schéma : deux camps face à face */
+  .a-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .a-camp { padding: 18px 20px; background: #fff; border: 2px solid var(--bord); border-radius: 12px; border-top: 6px solid var(--marine); }
+  .a-camp.b { border-top-color: var(--accent); }
+  .a-camp .a-qui { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); }
+  .a-camp b { display: block; margin-top: 4px; font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--encre); }
+  .a-camp .a-pays { margin-top: 6px; font-size: .88rem; line-height: 1.45; color: var(--doux); }
+  .a-camp ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .a-camp li { position: relative; padding-left: 16px; font-size: .92rem; line-height: 1.45; color: var(--texte); }
+  .a-camp li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .a-camp .a-dit { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--filet); font-size: .9rem; line-height: 1.45; color: var(--encre); }
+  @media (max-width: 760px) {
+    .a-bar-l { grid-template-columns: 84px minmax(0, 1fr) 58px; gap: 8px; }
+    .a-bar-n { font-size: .85rem; }
+    .a-duo { grid-template-columns: 1fr; }
+  }
+
+  .a-cours.sans-photo { grid-template-columns: 1fr; }
+  .a-etapes .a-etape { flex: 1 1 130px; }
+  .a-etapes .a-val { font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+  /* Schéma : tableau comparatif (demande, offre, accord) */
+  .a-comp { display: grid; grid-template-columns: 130px repeat(3, minmax(0, 1fr)); gap: 0; background: #fff; border: 2px solid var(--bord); border-radius: 12px; overflow: hidden; }
+  .a-comp > div { padding: 12px 14px; border-top: 1px solid var(--filet); font-size: .92rem; line-height: 1.45; color: var(--texte); }
+  .a-comp > .h { border-top: 0; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); background: #f7f8fa; }
+  .a-comp > .h.fin { background: var(--accent); color: #fff; }
+  .a-comp > .r { font-weight: 700; color: var(--encre); }
+  .a-comp > .fin { background: var(--accent-pale); color: var(--encre); font-weight: 600; }
+  @media (max-width: 760px) {
+    .a-comp { grid-template-columns: 1fr; }
+    .a-comp > .h { display: none; }
+    .a-comp > .r { background: #f7f8fa; border-top: 6px solid var(--bord); font-size: 1rem; }
+    .a-comp > div[data-l]::before { content: attr(data-l); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); margin-bottom: 2px; }
+  }
+
+  /* Schéma : ce que voit le lecteur, ce que copie le robot */
+  .a-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .a-duo > div { padding: 16px 18px; background: #fff; border: 2px solid var(--bord); border-radius: 12px; }
+  .a-duo .h { border-color: var(--accent); background: var(--accent-pale); }
+  .a-duo b.a-statut { display: block; margin-bottom: 10px; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-fonce); }
+  .a-duo .r b.a-statut { color: var(--doux); }
+  .a-duo .a-echant { font-family: 'Courier New', Courier, monospace; font-size: 1.02rem; line-height: 1.55; color: var(--encre); overflow-wrap: anywhere; }
+  .a-duo .r .a-echant { color: #6b7685; letter-spacing: .06em; }
+  .a-duo p.a-note { margin-top: 10px; font-size: .86rem; line-height: 1.45; color: var(--doux); }
+  @media (max-width: 700px) { .a-duo { grid-template-columns: 1fr; } }
+  /* Tableau comparatif (dans un a-schema) */
+  .a-tableau { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .93rem; line-height: 1.45; }
+  .a-tableau th { padding: 12px 14px; text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--doux); background: #fff; border-bottom: 2px solid var(--bord); vertical-align: bottom; }
+  .a-tableau th:nth-child(2) { color: var(--accent); }
+  .a-tableau td { padding: 12px 14px; border-bottom: 1px solid var(--filet); color: var(--texte); vertical-align: top; }
+  .a-tableau tr:last-child td { border-bottom: 0; }
+  .a-tableau td:first-child { font-weight: 700; color: var(--encre); }
+  .a-tableau td:nth-child(2) { background: var(--accent-pale); }
+  .a-tableau td b.ok { color: #166534; }
+  .a-tableau td b.ko { color: #9a1b1b; }
+  .a-defile-t { overflow-x: auto; border-radius: 12px; }
+  @media (max-width: 520px) { .a-tableau { min-width: 0; font-size: .82rem; } .a-tableau th, .a-tableau td { padding: 9px 8px; } .a-tableau td:first-child { white-space: normal; } }
+
+</style>
+<link rel="stylesheet" href="../../../barre-section.css">
+<link rel="stylesheet" href="../../fiche-article.css">
+<link rel="stylesheet" href="../../../barre-section.css">
+<link rel="stylesheet" href="../../fiche-article.css">
+<link rel="stylesheet" href="../../../barre-section.css">
+<link rel="stylesheet" href="../../fiche-article.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sans AI : la police lisible par les humains, pas par les IA">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/actualites/monde-monde-police-sans-ai-lisible-humains-pas-ia-2026.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sans AI : la police lisible par les humains, pas par les IA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/actualites/monde-monde-police-sans-ai-lisible-humains-pas-ia-2026.jpg">
+<meta name="description" content="Un texte qui s&#x27;affiche normalement sur l&#x27;écran, mais que les robots chargés d&#x27;aspirer le web ne peuvent pas copier proprement : c&#x27;est la promesse de Sans…">
+<link rel="canonical" href="https://ecg-prepa.fr/actualites/monde/articles/monde-police-sans-ai-lisible-humains-pas-ia-2026.html">
+</head>
+<body class="a-page">
+<nav class="a-nav sn sn-actu">
+  <div class="nav-left"><a class="nav-logo sn-logo" href="../../../index.html">ECG Prépa</a></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../../index.html">Accueil</a><span class="sep">/</span>
+    <a href="../../actualites.html">Actualité</a><span class="sep">/</span>
+    <a href="../index-monde.html">Monde</a><span class="sep">/</span>
+    <a href="../oceanie.html">Océanie</a><span class="sep">/</span>
+    <span class="current">Police Sans AI</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+<div class="a-filet"></div>
+<main class="a-main">
+<section class="a-hero">
+<div class="a-hero-texte">
+<div class="a-tags"><span class="a-tag t0">Australie</span><span class="a-tag t1">Numérique</span><span class="a-tag t2">Droit d'auteur</span><span class="a-tag t3">Intelligence artificielle</span></div>
+<h1 class="ap-title a-titre">Sans AI : la police d'écriture que les humains lisent, mais que les IA ne savent pas copier</h1>
+<p class="a-meta">Décembre 2026 · Australie · 6 min de lecture</p>
+</div>
+<figure class="a-hero-fig"><img class="a-hero-img" src="../images/monde-police-sans-ai-lisible-humains-pas-ia-2026.webp" alt="Lettres noires et rouges décalées de la police Sans AI, en machine à écrire, formant les mots « RIGHTS » et « WRITER » sur fond blanc"><figcaption class="a-hero-credit">Photo : illustration de la police Sans AI (source à préciser)</figcaption></figure>
+</section>
+<section class="a-carte a-essentiel"><p class="a-lab rouge">L'essentiel en 30 secondes</p><ol>
+<li><span class="a-rond">1</span><p><strong>Sans AI</strong> est une police présentée début décembre 2026 par l'université australienne <strong>RMIT</strong> et le studio finlandais <strong>Public Letters</strong> : le texte reste lisible à l'écran, mais copié ou aspiré, il devient du charabia.</p></li>
+<li><span class="a-rond">2</span><p>Chaque lettre est remplacée en coulisse par un <strong>code aléatoire</strong> ; seule la police du document sait le retraduire. Elle vise les robots qui <strong>aspirent le web</strong> pour entraîner les modèles de langage.</p></li>
+<li><span class="a-rond">3</span><p>Ses limites sont assumées : une <strong>capture d'écran lue par OCR</strong> la contourne, les textes déjà copiés ne sont pas protégés et les lecteurs d'écran n'y comprennent rien. Ses auteurs prévoient que l'<strong>IA les rattrapera</strong>.</p></li>
+</ol></section>
+<article class="a-carte a-article">
+<section class="a-chiffres" aria-label="Chiffres clés">
+<div><div class="a-chiffre">395</div><div class="a-chiffre-txt">Caractères de la police, tous à la largeur du Courier</div></div>
+<div><div class="a-chiffre">1 min</div><div class="a-chiffre-txt">D'écran pour une page de scénario au format Courier</div></div>
+<div><div class="a-chiffre rouge">1,5 Md$</div><div class="a-chiffre-txt">Accord d'Anthropic avec des auteurs, validé en juillet 2026</div></div>
+<div><div class="a-chiffre">480 000</div><div class="a-chiffre-txt">Œuvres concernées par cet accord aux États-Unis</div></div>
+</section>
+<p class="ap-intro a-chapo">Un texte qui s'affiche normalement sur l'écran, mais que les robots chargés d'aspirer le web ne peuvent pas copier proprement : c'est la promesse de Sans AI, une police de caractères présentée début décembre 2026 par l'université australienne RMIT avec le studio de typographie finlandais Public Letters. Derrière chaque lettre lue par un humain se cache un code aléatoire ; copiée ou aspirée par une IA, la phrase devient du charabia. L'outil est gratuit et s'adresse aux auteurs qui ne veulent plus nourrir sans accord les modèles de langage. Ses concepteurs reconnaissent pourtant qu'il ne résistera pas longtemps.</p>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">01</span>Une police née chez les scénaristes</h2>
+<p class="a-p">Le nom joue sur le français « sans » : une écriture sans IA. Sans AI a été dessinée par Eino Korkala et Daniel Coull, de Public Letters, un studio installé à Helsinki, pour l'école des médias et de la communication de l'université RMIT, à Melbourne. D'après Creative Bloq, le projet a été mené avec la guilde des écrivains australiens, l'Australian Writers' Guild, et l'agence TBWA\Australia. Plusieurs médias datent le lancement du 2 décembre 2026 ; la presse spécialisée s'en empare dès le lendemain.</p>
+<p class="a-p">L'idée est née pendant la grève des scénaristes d'Hollywood, qui craignaient que leurs scripts servent à entraîner des modèles de langage, a raconté Eino Korkala à Dezeen. D'où un dessin qui reprend la largeur du Courier, la police imposée aux scénarios, inspirée des caractères à chasse fixe d'IBM, liés aux machines à écrire Selectric.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">02</span>Un code caché derrière chaque lettre</h2>
+<p class="a-p">Le principe n'a rien d'une déformation visuelle. Chaque caractère est remplacé, en coulisse, par un code choisi au hasard ; seule la copie de la police propre à ce document sait reconvertir ces codes en lettres. À l'écran, le lecteur voit donc un texte ordinaire. Mais si le passage est copié ou aspiré, il en sort une suite de symboles sans lien avec le message, souvent des « tofus », ces rectangles qui signalent un caractère absent.</p>
+<p class="a-p">Selon RMIT, le code change à chaque utilisation. La police ne trompe pas l'œil : elle trompe le copier-coller. Elle se distingue ainsi des polices à illusion d'optique, comme la Decoy Font de Mixfont, présentée en juillet 2026, qui jouent sur une illusion d'optique pour tromper la lecture des chatbots.</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">Le même texte, vu par un lecteur et par un robot</p><div class="a-duo"><div class="h"><b class="a-statut">Ce que voit le lecteur</b><div class="a-echant">Sans AI protège le texte.</div><p class="a-note">Les lettres s'affichent normalement, à la chasse du Courier.</p></div><div class="r"><b class="a-statut">Ce que copie un robot (illustration)</b><div class="a-echant">▯▯▯▯ ▯▯ ▯▯▯▯▯▯▯ ▯▯ ▯▯▯▯▯.</div><p class="a-note">Des codes sans lien avec les lettres, rendus ici par des « tofus ».</p></div></div><figcaption class="a-src">Illustration d'après la description de RMIT et de Dezeen ; la suite de caractères réelle varie à chaque utilisation.</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">03</span>Mode d'emploi : une extension et un convertisseur</h2>
+<p class="a-p">Pour le web, l'auteur écrit normalement, sélectionne un passage et choisit « obscurcir » dans le menu contextuel de l'extension gratuite pour Chrome, puis publie le résultat avec la police Sans AI. Pour un manuscrit ou un scénario, un convertisseur de PDF rend un fichier identique à l'original, jusqu'aux sauts de ligne et aux retraits. Selon RMIT, tout se passe sur l'ordinateur de l'utilisateur : aucun compte, aucun serveur, aucun envoi.</p>
+<p class="a-p">Les 395 caractères occupent la même largeur que ceux du Courier. Un scénario garde donc sa pagination : une page vaut environ une minute d'écran, et Eino Korkala assure qu'un texte de 200 pages ne verrait pas une seule coupure de ligne bouger. La police prend aussi en charge des langues aborigènes d'Australie, le pitjantjatjara, le yankunytjatjara et le yolŋu matha.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">04</span>Ce qu'elle n'arrête pas</h2>
+<p class="a-p">RMIT présente un outil à un stade précoce et vise les robots qui aspirent le web en masse, pas la personne qui photographie un texte pour le soumettre à une IA : une capture d'écran lue par reconnaissance de caractères (OCR) reste lisible, quoique plus lentement. Mettre à jour une page ne supprime pas, non plus, les copies déjà aspirées ou archivées.</p>
+<p class="a-p">Les premiers essais restent modestes. PC Gamer a converti un texte en PDF et ChatGPT n'a pas réussi à le lire ; The Register, selon un compte rendu secondaire, n'a pas trouvé la commande promise dans Google Docs. Ce sont des essais de journalistes, non des études indépendantes sur plusieurs modèles : on ignore comment des systèmes mieux armés réagiraient.</p>
+</div>
+<figure class="a-schema"><p class="a-schema-t">Ce que Sans AI arrête, et ce qu'elle laisse passer</p><div class="a-defile-t"><table class="a-tableau"><thead><tr><th>Cas</th><th>Effet de Sans AI</th><th>Pourquoi</th></tr></thead><tbody><tr><td>Robot qui aspire des pages en masse</td><td data-l="Effet de Sans AI"><b class="ok">Texte brouillé</b></td><td data-l="Pourquoi">Il copie les codes cachés, pas les lettres.</td></tr><tr><td>Capture d'écran lue par OCR</td><td data-l="Effet de Sans AI"><b class="ko">Aucun effet</b></td><td data-l="Pourquoi">La reconnaissance d'image lit les lettres affichées.</td></tr><tr><td>Texte déjà copié ou archivé</td><td data-l="Effet de Sans AI"><b class="ko">Aucun effet</b></td><td data-l="Pourquoi">Seul le contenu pas encore aspiré est protégé.</td></tr><tr><td>Copier, chercher, traduire, lecteur d'écran</td><td data-l="Effet de Sans AI"><b class="ko">Gêne aussi les humains</b></td><td data-l="Pourquoi">Ces outils dépendent du texte caché.</td></tr></tbody></table></div><figcaption class="a-src">Sources : RMIT ; Dezeen (10 décembre 2026) ; Creative Bloq (3 décembre 2026).</figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">05</span>Le prix de l'accessibilité</h2>
+<p class="a-p">Le défaut le plus lourd concerne ceux qui lisent autrement. Les lecteurs d'écran, utilisés par les personnes aveugles ou malvoyantes, s'appuient sur le texte caché, que Sans AI brouille : RMIT indique que l'outil n'est pas compatible avec eux pour l'instant et dit chercher une solution. Daniel Coull parle d'un compromis regrettable, que le studio regrette. La copie, la recherche et la traduction automatique peuvent aussi être gênées, et RMIT déconseille d'employer l'outil pour des supports d'apprentissage destinés à ses étudiants.</p>
+<p class="a-p">Cette contrainte limite l'usage : protéger un roman ou un scénario, dont l'auteur choisit le lectorat, est une chose ; un site public qui doit rester accessible à tous, en particulier aux personnes en situation de handicap, en est une autre. Le choix de l'outil suppose donc de peser ce que l'on gagne en protection contre ce que l'on perd en lecteurs.</p>
+</div>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">06</span>Une riposte à une bataille juridique</h2>
+<p class="a-p">Pour RMIT, partager un texte en ligne ne devrait pas revenir à autoriser les entreprises d'IA à l'utiliser. La question est portée devant les tribunaux : aux États-Unis, l'accord de 1,5 milliard de dollars conclu par Anthropic avec des auteurs, approuvé définitivement le 20 juillet 2026, concerne plus de 480 000 livres téléchargés depuis des bibliothèques pirates. Le juge avait estimé que l'entraînement n'était pas illégal en soi, mais que le piratage des livres l'était.</p>
+<p class="a-p">L'Australie a, le 27 octobre 2025, écarté toute exception de fouille de textes et de données qui aurait facilité l'entraînement des modèles. En Europe, le règlement sur l'IA oblige depuis août 2025 les fournisseurs de modèles à usage général à respecter le droit d'auteur, y compris les refus d'extraction des ayants droit. Les fournisseurs, eux, doivent aussi marquer ce qu'ils produisent, comme le montre <a href="anthropic-filigrane-claude-ue.html" class="a-lien">le filigrane invisible qu'Anthropic appose aux textes de Claude</a>.</p>
+</div>
+<figure class="a-citation"><blockquote lang="en">"AI will absolutely outpace Sans AI, no doubt about it."</blockquote><figcaption><b>Eino Korkala</b>, cofondateur de Public Letters et concepteur de la police, à Dezeen, 10 décembre 2026<span class="a-trad">« L'IA dépassera très certainement Sans AI, sans aucun doute. »</span></figcaption></figure>
+<div class="a-sec">
+<h2 class="ap-sub a-h2"><span class="a-num">07</span>Une course aux armements que l'on ne compte pas gagner</h2>
+<p class="a-p">Eino Korkala décrit un bras de fer avec les géants de la technologie « qu'on ne s'attend pas à gagner », et réclame une régulation publique pour mettre fin à ce qu'il qualifie de vol de propriété intellectuelle. Sa police, qui ne vaut que contre l'aspirateur passif, est donc d'abord un geste : garder ouverte la conversation sur la récolte de données sans consentement, en attendant des règles.</p>
+<p class="a-p">Lisa Waller, doyenne associée à RMIT, y voit un moyen concret de résister à l'usage non autorisé des œuvres et appelle à débattre de consentement, d'auteur et de propriété. D'autres outils suivent la même logique : ShieldFont, cité par Creative Bloq, glisse aux robots des mots modifiés pour « empoisonner » les modèles, à la manière de Nightshade pour les images.</p>
+</div>
+<section class="a-sec a-chrono-bloc"><h2 class="ap-sub a-h2">Chronologie</h2><p class="a-chrono-sous">Du plus récent au plus ancien</p><div class="a-defile"><ol class="a-chrono">
+<li class="recent"><span class="a-date">10 décembre 2026</span><p>Dezeen publie l'entretien : Korkala parle d'une course perdue d'avance.</p></li>
+<li><span class="a-date">4 décembre 2026</span><p>The Register teste l'extension et relève des difficultés.</p></li>
+<li><span class="a-date">2 décembre 2026</span><p>Lancement de Sans AI par RMIT, selon plusieurs sources.</p></li>
+<li><span class="a-date">31 juillet 2026</span><p>Dezeen présente la Decoy Font de Mixfont, illusion d'optique.</p></li>
+<li><span class="a-date">20 juillet 2026</span><p>Approbation définitive de l'accord de 1,5 Md$ d'Anthropic.</p></li>
+<li><span class="a-date">27 octobre 2025</span><p>L'Australie écarte une exception de fouille de données.</p></li>
+</ol></div></section>
+<aside class="a-analyse"><p class="a-analyse-lab">L'analyse</p><h2 class="a-analyse-t">Protéger le texte, ou rappeler qu'il appartient à quelqu'un</h2><div class="a-analyse-corps"><p class="a-p">Sans AI n'est pas un bouclier, c'est un signal. Ses auteurs le disent : la police ne résiste ni à une capture d'écran, ni à une IA qui apprendrait à décoder. Mais l'objet vaut par ce qu'il révèle : les créateurs, faute de règle claire, en sont réduits à bricoler leur propre défense technique. La technique ne remplace pas le droit, elle en trahit les trous. Chaque outil de ce genre signale une défiance.</p><p class="a-p">Le débat porte alors moins sur les lettres que sur le consentement. Les décisions de justice et les textes publics, en Australie comme en Europe, vont dans le sens d'un contrôle accru des auteurs ; la police s'inscrit dans ce mouvement. Reste un dilemme que la police ne résout pas : brouiller un texte pour les machines, c'est aussi le rendre moins accessible aux humains qui comptent sur les leurs.</p></div>
+<section class="a-copie" aria-label="Dans une copie"><p class="a-copie-t">Dans une copie</p>
+<div class="a-accroche"><h3>Accroche</h3><p>Début décembre 2026, une université australienne a publié Sans AI, une police dont les lettres s'affichent normalement mais dont le texte copié n'est plus qu'une suite de codes sans sens. Si des auteurs en viennent à brouiller leurs propres mots pour les soustraire aux machines, est-ce le signe que le droit d'auteur ne les protège plus assez à l'ère de l'IA ?</p></div>
+<div class="a-copie-grille">
+<div><h3>Idée-force</h3><p>Faute de cadre juridique clair, la défense du droit d'auteur passe par des solutions techniques, fragiles et imparfaites : la régulation, les procès et les accords de licence restent les seules réponses durables à l'entraînement des IA sur des œuvres protégées.</p></div>
+<div><h3>Sujets où la placer</h3><ul><li>L'intelligence artificielle menace-t-elle la création ?</li><li>Peut-on protéger la propriété intellectuelle à l'ère du numérique ?</li><li>La technique peut-elle remplacer le droit ?</li></ul></div>
+<div class="a-piege"><h3>Piège à éviter</h3><p>Dire que Sans AI « rend un texte illisible pour les IA » : elle ne gêne que la copie du texte, pas une capture d'écran lue par OCR. Autre erreur : croire l'accord d'Anthropic (1,5 milliard de dollars, plus de 480 000 livres) une condamnation de l'entraînement : le juge l'avait jugé légal en soi, c'est le piratage qui était en cause.</p></div>
+</div></section></aside>
+</article>
+<section class="a-carte a-plus"><h2 class="a-plus-t">Pour aller plus loin</h2>
+<h3 class="a-plus-h">Lire aussi</h3><ul class="a-lire">
+<li><a href="anthropic-filigrane-claude-ue.html"><img src="../images/anthropic-filigrane-claude-ue.webp" alt="" loading="lazy"><span><span class="a-kicker">Union européenne · Août 2026</span><b>Filigrane invisible : Anthropic marque tous les textes de Claude, en réponse aux règles de l'UE</b></span></a></li>
+<li><a href="../../en/articles/australia-albanese-regulateur-surete-ia-2026.html"><img src="../../en/images/australia-albanese-regulateur-surete-ia-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">Australie · Novembre 2026</span><b>Australie : Albanese annonce un régulateur de la sûreté de l'IA et six garde-fous obligatoires</b></span></a></li>
+<li><a href="vatican-ia-desarmer.html"><img src="../images/vatican-ia-desarmer.webp" alt="" loading="lazy"><span><span class="a-kicker">Vatican · Mai 2026</span><b>Vatican : Léon XIV lance l'alarme sur l'IA et appelle le monde à la désarmer</b></span></a></li>
+<li><a href="italie-garante-meta-amende-805-millions-galerie-android-2026.html"><img src="../images/italie-garante-meta-amende-805-millions-galerie-android-2026.webp" alt="" loading="lazy"><span><span class="a-kicker">Italie · Novembre 2026</span><b>Italie : le Garante inflige 805 millions d'euros à Meta pour l'accès aux photos Android</b></span></a></li>
+</ul><h3 class="a-plus-h">Sources</h3><ol class="a-sources">
+<li><span><b>Dezeen</b><a href="https://www.dezeen.com/2026/12/10/sans-ai-font/" target="_blank" rel="noopener">« Sans AI font designed to read as complete nonsense for machine learning »</a>, 10 décembre 2026.</span></li>
+<li><span><b>RMIT University</b><a href="https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai" target="_blank" rel="noopener">« Sans AI, the machine resistant font »</a>, décembre 2026.</span></li>
+<li><span><b>Creative Bloq</b><a href="https://www.creativebloq.com/news/this-free-anti-ai-font-was-designed-to-fool-the-bots" target="_blank" rel="noopener">« This free anti-AI font was designed to fool the bots »</a>, 3 décembre 2026.</span></li>
+<li><span><b>Designboom</b><a href="https://designboom.com/design/typeface-humans-words-gibberish-sans-ai-artificial-intelligence-rmit-university-eino-korkala-daniel-coull" target="_blank" rel="noopener">« This typeface lets humans read your words but turns them into gibberish for AI »</a>, 3 décembre 2026.</span></li>
+<li><span><b>News of Bahrain</b><a href="https://www.newsofbahrain.com/en/article/australian-researchers-develop-font-to-protect-original-work-from-ai-scraping" target="_blank" rel="noopener">« Australian researchers develop font to protect original work from AI scraping »</a>, 11 décembre 2026.</span></li>
+<li><span><b>Bloomberg Law</b><a href="https://news.bloomberglaw.com/ip-law/anthropic-authors-1-5-billion-deal-receives-final-approval" target="_blank" rel="noopener">« Anthropic, Authors' $1.5 Billion Deal Earns Final Approval »</a>, juillet 2026.</span></li>
+</ol></section>
+<div class="a-fin"><a href="../tous-monde.html">← Tous les articles</a><button class="a-partager" type="button" onclick="partager(this)">Partager l'article</button><a href="../oceanie.html">Océanie →</a></div>
+</main>
+<script>
+function partager(btn) {
+  const url = location.href.split('#')[0], titre = document.title.replace(/^ECG Prépa — /, '');
+  const fini = t => { const v = btn.textContent; btn.textContent = t; setTimeout(() => btn.textContent = v, 2000); };
+  if (navigator.share) { navigator.share({ title: titre, url }).catch(() => {}); return; }
+  navigator.clipboard.writeText(url).then(() => fini('Lien copié'), () => {});
+}
+</script>
+<script src="../../fiche-article.js"></script>
+</body>
+</html>
