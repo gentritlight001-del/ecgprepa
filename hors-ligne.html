@@ -9,82 +9,171 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d0d0f">
-<link rel="stylesheet" href="fonts/fonts.css">
-<script src="auth.js"></script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  :root{
-    --bg:#0d0d0f; --border:#2a2a35;
-    --accent:#c8a96e; --accent2:#7c9ec9;
-    --text:#e8e6e0; --dim:#a9a79f; --faint:#8a8880;
+  /* Page de secours servie par sw.js sans réseau (maquette validée par le propriétaire, 15 décembre 2026).
+     Tout le style est ici : la page doit s'afficher sans rien d'autre que le socle du service worker. */
+  :root { --fond:#0b0b0c; --carte:#141416; --bord:#25252a; --bord2:#3a3934; --texte:#ecebe6; --doux:#a9a8a1; --discret:#8b8a84; --pale:#6b6a65; --or:#e2b866; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--texte); font-family:'DM Sans',system-ui,sans-serif; font-size:15px; line-height:1.5; }
+  a { color:var(--or); text-decoration:none; }
+  .barre { height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 32px; background:#000; border-bottom:1px solid var(--or); }
+  .barre .logo { font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:20px; color:#fff; }
+  .barre span { font-size:14px; color:var(--discret); }
+  .barre i { width:80px; }
+  main { max-width:760px; margin:0 auto; padding:64px 24px; display:flex; flex-direction:column; gap:26px; }
+  .tete { display:flex; gap:22px; align-items:flex-start; }
+  .icone { width:64px; height:64px; border-radius:18px; background:#1d1a12; border:1px solid rgba(226,184,102,.33); display:flex; align-items:center; justify-content:center; flex:none; }
+  .m { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+  h1 { font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:44px; line-height:1.05; margin:8px 0 10px; }
+  .tete p { margin:0; color:var(--doux); font-size:16px; }
+  .suite { padding-left:86px; display:flex; flex-direction:column; gap:26px; }
+  .actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:12px; font-weight:600; font-size:15px;
+    font-family:inherit; cursor:pointer; background:var(--or); color:#16130b; border:1px solid var(--or); }
+  .btn.vide { background:none; color:var(--texte); border-color:var(--bord2); }
+  .etat { color:#e08a6b; font-size:10.5px; margin-left:8px; }
+  .etat.ok { color:#9ecba0; }
+  .carte { background:var(--carte); border:1px solid var(--bord); border-radius:16px; padding:24px 28px; }
+  .carte-tete { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .carte h2 { font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:22px; margin:0; }
+  .carte-tete span { font-size:13px; color:var(--discret); }
+  .liste a { display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid #1f1f22; color:var(--texte); }
+  .liste a:last-child { border-bottom:0; }
+  .liste .m { width:150px; flex:none; font-size:10.5px; }
+  .liste b { flex:1; font-weight:400; font-size:14.5px; min-width:0; }
+  .liste time { font-size:12.5px; color:var(--pale); white-space:nowrap; }
+  .vide-msg { color:var(--discret); font-size:14px; margin:10px 0 0; }
+  #plus { display:inline-block; margin-top:12px; font-size:14px; background:none; border:0; padding:0; color:var(--or); cursor:pointer; font-family:inherit; }
+  @media (max-width:640px) {
+    .barre { padding:0 18px; } .barre i { display:none; }
+    main { padding:40px 18px; }
+    .tete { flex-direction:column; gap:14px; }
+    h1 { font-size:34px; }
+    .suite { padding-left:0; }
+    .carte { padding:20px; }
+    .liste a { flex-wrap:wrap; gap:4px 12px; }
+    .liste .m { width:auto; }
+    .liste b { flex-basis:100%; order:3; }
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    background:var(--bg);color:var(--text);
-    font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;
-    display:flex;align-items:center;justify-content:center;
-    padding:32px 24px;overflow:hidden;
-  }
-  .orb{position:fixed;border-radius:50%;filter:blur(150px);pointer-events:none;opacity:.09;z-index:0}
-  .orb1{width:680px;height:680px;background:var(--accent);top:-320px;right:-240px}
-  .orb2{width:560px;height:560px;background:var(--accent2);bottom:-260px;left:-220px}
-
-  main{position:relative;z-index:1;max-width:620px;width:100%;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-  .code{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-  .gros{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(5rem,16vw,7.5rem);line-height:.9;color:var(--border)}
-  h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,2.6rem);font-weight:900;line-height:1.1}
-  p{font-size:1.05rem;line-height:1.65;font-weight:300;color:var(--dim);max-width:460px}
-  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-  .btn{display:inline-block;text-decoration:none;font-size:1rem;font-weight:500;padding:15px 28px;min-height:44px;border-radius:999px;font-family:inherit;cursor:pointer;
-    transition:filter .2s,transform .2s;border:1px solid var(--accent)}
-  .btn.primary{background:var(--accent);color:#0d0d0f}
-  .btn.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
-  .btn.ghost{background:none;color:var(--text);border-color:#3a3a46}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .etat{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-  .etat.en-ligne{color:#9ecba0}
-  .icone{width:72px;height:72px}
-
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="orb orb1"></div><div class="orb orb2"></div>
+<div class="barre"><a class="logo" href="/accueil.html">ECG Prépa</a><span>Hors ligne</span><i></i></div>
 
 <main>
-  <div class="code">Hors ligne</div>
-  <svg class="icone" viewBox="0 0 72 72" fill="none" stroke="#4a4845" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10 28c14-12 38-12 52 0M20 38c9-7 23-7 32 0M30 48c4-3 8-3 12 0"/><circle cx="36" cy="58" r="2.5" fill="#4a4845"/><path d="M12 12l48 48" stroke="#c8a96e"/></svg>
-  <h1>Pas de connexion pour l'instant</h1>
-  <p>Cette page n'a pas encore été consultée sur cet appareil, elle ne peut donc pas s'afficher sans
-    réseau. Les fiches déjà ouvertes récemment, elles, restent accessibles.</p>
-  <div class="actions">
-    <button type="button" class="btn primary" id="reessayer">Réessayer</button>
-    <a class="btn ghost" href="accueil.html">Retour à l'accueil</a>
+  <div class="tete">
+    <span class="icone" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e2b866" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/><path d="M3 3l18 18"/></svg></span>
+    <div>
+      <div class="m" style="color:var(--or)">Pas de réseau</div>
+      <h1>Cette page n’est pas encore sur ton appareil</h1>
+      <p>Sans connexion, seules les pages déjà ouvertes ici s’affichent. Dès que le réseau revient, la page se recharge toute seule.</p>
+    </div>
   </div>
-  <div class="etat" id="etatReseau" role="status">Connexion : vérification…</div>
+  <div class="suite">
+    <div class="actions">
+      <button type="button" class="btn" id="reessayer">Réessayer</button>
+      <a class="btn vide" href="/accueil.html" id="accueil">Retour à l’accueil</a>
+      <span class="etat m" id="etat" role="status">● Toujours hors ligne</span>
+    </div>
+    <section class="carte" id="dispo" hidden>
+      <div class="carte-tete"><h2>Disponibles sans réseau</h2><span id="compte"></span></div>
+      <div class="liste" id="liste"></div>
+      <button type="button" id="plus" hidden></button>
+    </section>
+  </div>
 </main>
 
 <script>
 (function () {
-  var etat = document.getElementById('etatReseau');
-
+  'use strict';
+  var etat = document.getElementById('etat');
   function majEtat() {
-    if (navigator.onLine) {
-      etat.textContent = 'Connexion : revenue — tu peux réessayer';
-      etat.classList.add('en-ligne');
-    } else {
-      etat.textContent = 'Connexion : toujours absente';
-      etat.classList.remove('en-ligne');
-    }
+    if (navigator.onLine) { etat.textContent = '● Connexion revenue'; etat.classList.add('ok'); }
+    else { etat.textContent = '● Toujours hors ligne'; etat.classList.remove('ok'); }
   }
   majEtat();
-  window.addEventListener('online', majEtat);
   window.addEventListener('offline', majEtat);
+  window.addEventListener('online', function () { majEtat(); setTimeout(function () { location.reload(); }, 800); });
+  document.getElementById('reessayer').addEventListener('click', function () { location.reload(); });
 
-  document.getElementById('reessayer').addEventListener('click', function () {
-    location.reload();
-  });
+  /* Compte connu sur cet appareil : l'accueil, c'est l'espace membre. */
+  try {
+    if (Object.keys(localStorage).some(function (k) { return k === 'ecg_profil'; })) {
+      document.getElementById('accueil').href = '/index.html';
+    }
+  } catch (e) {}
+
+  /* Les pages déjà ouvertes sur cet appareil : celles que sw.js a rangées dans son cache de pages. */
+  var RUB = [
+    [/^\/premiere_annee\/langues\/(anglais|espagnol|allemand)\/quotidien\//, function (m) { return [cap(m[1]) + ' · quotidien', LANG[m[1]]]; }],
+    [/^\/premiere_annee\/langues\/(anglais|espagnol|allemand)\//, function (m) { return [cap(m[1]) + ' · 1re année', LANG[m[1]]]; }],
+    [/^\/deuxieme_annee\/langues\/(anglais|espagnol|allemand)\//, function (m) { return [cap(m[1]) + ' · 2e année', LANG[m[1]]]; }],
+    [/^\/(premiere|deuxieme)_annee\/(hgg|esh|maths|mathematiques|philosophie)\//, function (m) { return [(MAT[m[2]]) + ' · ' + (m[1] === 'premiere' ? '1re' : '2e') + ' année', '#c8a96e']; }],
+    [/^\/actualites\/(en|es|de|fr|monde)\//, function (m) { return ['Actu · ' + ED[m[1]], '#c84a4a']; }],
+    [/^\/humanite/, function () { return ['L’Humanité', '#9ecba0']; }],
+    [/^\/flashcards\//, function () { return ['Flashcards', '#e2b866']; }],
+    [/^\/concours/, function () { return ['Concours', '#7c9ec9']; }],
+    [/^\/Culture-Generale\//, function () { return ['Culture générale', '#c97c9e']; }]
+  ];
+  var LANG = { anglais: '#6c8cff', espagnol: '#ef5a5f', allemand: '#e8b931' };
+  var MAT = { hgg: 'HGG', esh: 'ESH', maths: 'Maths', mathematiques: 'Maths', philosophie: 'Philo' };
+  var ED = { en: 'anglophone', es: 'hispanophone', de: 'germanophone', fr: 'francophone', monde: 'monde' };
+  var EXCLUES = /^\/(hors-ligne|login|404|admin|mes-eleves|mon-planning|idees-articles|mes-newsletters)\.html$|^\/cours-particuliers/;
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function quand(d) {
+    if (!d || isNaN(d)) return '';
+    var j = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+    return j <= 0 ? 'Ouvert aujourd’hui' : j === 1 ? 'Ouvert hier' : 'Il y a ' + j + ' j';
+  }
+
+  if (!window.caches) return;
+  caches.keys().then(function (noms) {
+    noms = noms.filter(function (n) { return n.indexOf('ecg-prepa-pages-') === 0 || n.indexOf('ecg-prepa-socle-') === 0; });
+    return Promise.all(noms.map(function (n) {
+      return caches.open(n).then(function (c) {
+        return c.keys().then(function (reqs) {
+          return Promise.all(reqs.map(function (r) {
+            var u = new URL(r.url);
+            var chemin = decodeURIComponent(u.pathname);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(chemin) || EXCLUES.test(chemin)) return null;
+            return c.match(r).then(function (rep) {
+              if (!rep || !/text\/html/.test(rep.headers.get('content-type') || 'text/html')) return null;
+              return rep.text().then(function (t) {
+                var m = t.match(/<title>([^<]*)<\/title>/i);
+                if (/http-equiv=["']refresh/i.test(t) && /location\.replace/.test(t)) return null;
+                return { u: u.pathname, c: chemin, t: (m ? m[1] : chemin).replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, '’').replace(/^ECG Prépa\s*[—-]\s*|\s*[—-]\s*ECG Prépa$/g, '').trim(), d: Date.parse(rep.headers.get('date') || '') };
+              });
+            });
+          }));
+        });
+      });
+    }));
+  }).then(function (lots) {
+    var vu = {}, pages = [];
+    [].concat.apply([], lots).forEach(function (p) {
+      if (!p || vu[p.c]) return;
+      vu[p.c] = 1; pages.push(p);
+    });
+    pages.sort(function (a, b) { return (b.d || 0) - (a.d || 0); });
+    if (!pages.length) return;
+    document.getElementById('dispo').hidden = false;
+    document.getElementById('compte').textContent = pages.length + (pages.length > 1 ? ' pages' : ' page') + ' sur cet appareil';
+    var liste = document.getElementById('liste'), plus = document.getElementById('plus');
+    function ligne(p) {
+      var r = ['ECG Prépa', '#8b8a84'];
+      for (var i = 0; i < RUB.length; i++) { var m = p.c.match(RUB[i][0]); if (m) { r = RUB[i][1](m); break; } }
+      return '<a href="' + esc(p.u) + '"><span class="m" style="color:' + r[1] + '">' + esc(r[0]) + '</span><b>' + esc(p.t) + '</b><time>' + quand(p.d) + '</time></a>';
+    }
+    liste.innerHTML = pages.slice(0, 5).map(ligne).join('');
+    if (pages.length > 5) {
+      plus.hidden = false;
+      plus.textContent = 'Voir les ' + pages.length + ' pages →';
+      plus.addEventListener('click', function () { liste.innerHTML = pages.map(ligne).join(''); plus.hidden = true; });
+    }
+  }).catch(function () {});
 })();
 </script>
 </body>
