@@ -27,6 +27,34 @@ reconnaissance de l'UAW par General Motors (11 février 1937), arrêt Schechter 
 Standards Act (25 juin 1938), Medicare et Medicaid (30 juillet 1965), discours d'investiture de Reagan (20 janvier 1981),
 réforme de l'aide sociale signée par Clinton (22 août 1996), entrée des ouvriers agricoles et des domestiques dans la
 Social Security dans les années 1950.
+15 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`, maquette K) avec ses exemples en rouge (`exm`)
+expliqués au survol (maquette R1, EXPL_FR / EXPL_EN) et cinq personnes en bleu (Hoover, Roosevelt, Perkins, Wagner, Bethune ;
+portraits `newdeal-portrait-*.webp`). Le champ `texte` est gardé (comme dans empire.py). Aucun nombre des « 4 chiffres » ni aucune
+des « 5 dates » (1996, 1981, 1965, 25 juin 1938, 27 mai 1935) ne figure dans le cours.
+Vérifié le 15 décembre 2026 (recherche web) : Bonus Army, évacuation du 28 juillet 1932 par l'armée (MacArthur), camp d'Anacostia
+brûlé, chars et gaz lacrymogènes, environ 10 000 hommes encore sur place (NPS, PBS, EBSCO) ; première causerie du 12 mars 1933,
+réouverture des banques saines le 13, plus de la moitié des fonds retirés revenue en deux semaines (Bibliothèque du Congrès,
+NY Fed, Miller Center) ; CCC : près de 3 millions de jeunes, 30 $ par mois dont 25 envoyés aux familles, plus de 3 milliards
+d'arbres selon les estimations (Archives nationales, History.com, NPS) ; REA : environ 10 à 11 % des fermes électrifiées en 1935,
+décret du 11 mai 1935 ; barrage de Norris nommé d'après le sénateur George Norris, « père de la TVA » ; Ida May Fuller : premier
+chèque mensuel de 22,54 $ le 31 janvier 1940, 24,75 $ cotisés, 22 888,92 $ reçus en tout, morte en 1975 à 100 ans (SSA) ;
+Perkins : témoin de l'incendie de Triangle (146 morts), ministre du Travail en 1933, audition à la Chambre le 22 janvier 1935
+(Archives nationales, Smithsonian, DOL) ; Pecora : Morgan fils et Mitchell (revenu de 1 206 195 $ en 1929, ventes d'actions à
+un proche pour éviter l'impôt, démission proposée) (Sénat, Archives nationales) ; Flint : grève du 30 décembre 1936 au 11 février
+1937, 44 jours, « bataille des Running Bulls » le 11 janvier 1937, Garde nationale envoyée par le gouverneur Murphy pour maintenir
+l'ordre et non pour expulser (EBSCO, History.com, Michigan Public) ; STFU : fondé en juillet 1934 près de Tyronza (Arkansas) par
+des métayers noirs et blancs, paiements de l'AAA aux propriétaires, expulsions (Encyclopedia of Arkansas, Verso) ; Costigan-Wagner :
+projet de 1934, amendes pour les comtés, intervention fédérale, Roosevelt refuse de le soutenir par crainte des sudistes, Eleanor
+pour (NAACP, FDR Library, History.com) ; Bethune : division des Affaires noires de la NYA en 1936, « cabinet noir » (Archives
+nationales, NPS).
+De mémoire (non revérifié en ligne) : emprunt de la RFC (janvier 1932), élection du 8 novembre 1932 (42 États sur 48), investiture
+du 4 mars 1933 et fermeture des banques à partir du 6 mars, TVA créée le 18 mai 1933 et barrage de Norris premier grand chantier,
+âge de 18 à 25 ans au CCC, plan Townsend (200 $ par mois aux plus de 60 ans, clubs par milliers), présidence de Perkins au comité
+sur la sécurité économique, Wagner Act signé le 5 juillet 1935, création de la SEC en 1934, Glass-Steagall de juin 1933,
+procès-verbal de Morgan au Sénat en mai 1933, troisième point du projet Costigan-Wagner (sanction des officiers de police),
+obstruction sudiste de 1935, Conseil national des femmes noires de décembre 1935, fin du chômage par les commandes de guerre.
+Portraits : Perkins (Library of Congress, vers 1933, domaine public) ; Bethune par Carl Van Vechten (1949, domaine public) ;
+Hoover (portrait officiel 1929-1933, domaine public) ; Roosevelt et Wagner : voir la fin de la docstring si ajoutés.
 """
 
 FICHE = {
@@ -54,6 +82,9 @@ FICHE = {
         'ssa': 'images/newdeal-social-security-act.webp',
         'flint': 'images/newdeal-greve-flint.webp',
         'metayers': 'images/newdeal-metayers-missouri.webp',
+        'p_hoover': 'images/newdeal-portrait-hoover.webp', 'p_roosevelt': 'images/newdeal-portrait-roosevelt.webp',
+        'p_perkins': 'images/newdeal-portrait-perkins.webp', 'p_wagner': 'images/newdeal-portrait-wagner.webp',
+        'p_bethune': 'images/newdeal-portrait-bethune.webp',
         'article': '../../../../actualites/en/images/us-united-fidelity-bank-faillite-2026.webp',
     },
     'mots': [
@@ -92,8 +123,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'États-Unis · Fiche 04 · à lire en 5 minutes',
-        'maj': '6 décembre 2026',
+        'hauteur_idees': 600,
+        'ligne': 'États-Unis · Fiche 04 · à lire en 10 minutes',
+        'maj': '15 décembre 2026',
         'titre_h1': 'Le<br>New Deal',
         'intro': ('Le <strong>New Deal</strong>, la « nouvelle donne », désigne les réformes de Franklin D. Roosevelt de '
                   '<strong>1933 à 1938</strong> contre la Grande Dépression. Pour la première fois en temps de paix, Washington '
@@ -206,8 +238,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United States · Fiche 04 · 5-minute read',
-        'maj': '6 December 2026',
+        'hauteur_idees': 560,
+        'ligne': 'United States · Fiche 04 · 10-minute read',
+        'maj': '15 December 2026',
         'titre_h1': 'The<br>New Deal',
         'intro': ('The <strong>New Deal</strong> is the name given to Franklin D. Roosevelt’s reforms from <strong>1933 to '
                   '1938</strong> against the Great Depression. For the first time in peacetime, Washington hired the jobless, '
