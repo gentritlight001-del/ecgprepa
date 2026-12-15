@@ -39,6 +39,47 @@ De mémoire (non revérifié en ligne) : loi sur l'assurance nationale de Lloyd 
 verrou » annoncé par la coalition en 2010, appliqué à partir d'avril 2011 ; inflation CPI de 3,8 % en septembre 2025 ;
 loi sur l'assurance nationale de 1946 ; le délai de cinq semaines vient du versement mensuel, à terme échu.
 Photos : voir les légendes et la réponse de mise en ligne.
+
+Refaite le 15 décembre 2026 (lot 7) : idées écrites « comme un cours » (maquette K) avec exemples (`exm`) et personnes
+(`prs`) expliqués au survol (maquette R1). Les nombres des « 4 chiffres » ne sont pas repris dans le cours ; la date
+« 1er avril 2013, taxe sur les chambres » (racontée dans le cours) est remplacée par le Welfare Benefits Up-rating Act
+(26 mars 2013). Vérifié le 15 décembre 2026 (recherche web) :
+- Rapport Beveridge : files d'attente devant la librairie de HMSO (Kingsway) la veille de la sortie ; plus de 600 000
+  exemplaires du rapport et de ses résumés vendus ; rapport à 2 shillings, version courte à 3 pence (Hansard, Northumbria,
+  Édimbourg). Débat du 18 février 1943 : amendement travailliste rejeté par 325 voix contre 119, dont 97 travaillistes
+  (Time, Papers Past, Hansard) ; Bevin y voit une censure des ministres travaillistes (Papers Past).
+- Beveridge : directeur des bourses du travail (1909), de la LSE (1919-1937), député libéral de Berwick (1944-1945).
+- Loi sur les pauvres d'Élisabeth Ire ; « moindre éligibilité » de la loi de 1834 ; workhouses rebaptisées en 1930 ; la
+  loi de 1948 met fin à la loi sur les pauvres (Wikipédia, workhouses.org.uk).
+- Family Allowances Act : sanction royale le 15 juin 1945 (gouvernement conservateur de transition), premiers versements
+  le 6 août 1946, 5 shillings par enfant sauf l'aîné, au lieu des 8 shillings de Beveridge (Wikipédia, Hansard).
+- Attlee : 393 sièges travaillistes en 1945, Premier ministre de 1945 à 1951 (Wikipédia, GOV.UK).
+- Osborne, congrès conservateur de Birmingham, 8 octobre 2012 : passage du travailleur qui voit les « closed blinds » de
+  son voisin, 10 milliards de livres d'économies supplémentaires promises (Channel 4, New Statesman) ; slogan « we are
+  all in this together », repris par Osborne au congrès d'octobre 2009 (New Statesman).
+- « Bedroom tax » : 14 % / 25 % ; 559 000 foyers touchés en mai 2013 (JRF) ; Cour suprême, 9 novembre 2016, Rutherford et
+  Carmichael : discrimination envers deux familles touchées par le handicap.
+- Universal Credit : premières demandes au Jobcentre d'Ashton-under-Lyne le 29 avril 2013, « claimant commitment »
+  (GOV.UK) ; délai de cinq semaines = un mois d'évaluation à terme échu plus sept jours, avance remboursable (Citizens
+  Advice, Shelter). Duncan Smith : chef des conservateurs (2001-2003), Centre for Social Justice (novembre 2004),
+  Easterhouse (2002), démission le 18 mars 2016 contre les coupes du PIP (New Statesman, IfG).
+- « Moi, Daniel Blake » : Palme d'or le 22 mai 2016 ; menuisier veuf de Newcastle, 59 ans, infarctus, déclaré apte au
+  travail, démarches en ligne, sanction (Wikipédia, BFI).
+- Livre vert « Pathways to Work », 18 mars 2025 : 5 milliards d'économies d'ici 2030, quatre points sur une seule activité
+  du PIP (MND Association, Contact, DRUK). Amendement de Meg Hillier signé par 126 travaillistes (LabourList,
+  politics.co.uk) ; lettre de Liz Kendall et concessions. Welfare Benefits Up-rating Act : sanction royale le 26 mars 2013,
+  +1 % en 2014-2015 et 2015-2016 (legislation.gov.uk).
+- Liz Kendall : députée de Leicester West depuis 2010, 4,5 % à l'élection du chef du Labour en 2015, ministre du Travail
+  de juillet 2024 au 5 septembre 2025, puis ministre des Sciences (GOV.UK, Wikipédia).
+De mémoire (à faire vérifier) : la commande du rapport à Beveridge en 1941 ; le versement des allocations familiales aux
+mères et le combat d'Eleanor Rathbone depuis les années 1920 ; Oliver Twist de Dickens comme décor de workhouse ; Attlee
+vice-Premier ministre de Churchill et les nationalisations du charbon et des chemins de fer ; Osborne renvoyé par Theresa
+May en juillet 2016 ; Osborne ami et bras droit de Cameron ; le fonctionnement des sanctions (aide réduite pendant
+plusieurs semaines) ; le PIP versé qu'on travaille ou non, pour les surcoûts du handicap ; le principe de prestations
+forfaitaires de Beveridge.
+Portraits : Beveridge et Attlee recadrés des photos de la fiche (domaine public) ; Osborne, HM Treasury, OGL v1.0
+(Commons, « GeorgeOsborne2015 (cropped).jpg ») ; Duncan Smith et Kendall, portraits officiels du Parlement
+(members-api.parliament.uk), CC BY 3.0.
 """
 
 FICHE = {
@@ -68,6 +109,9 @@ FICHE = {
         'jobcentre': 'images/welfare-jobcentre-cardiff-2026.webp',
         'pip': 'images/welfare-crips-against-cuts-2025.webp',
         'article': '../../../../actualites/en/images/uk-burnham-brexit-neet-plan-jeunes-2026.webp',
+        'p_beveridge': 'images/welfare-portrait-beveridge.webp', 'p_attlee': 'images/welfare-portrait-attlee.webp',
+        'p_osborne': 'images/welfare-portrait-osborne.webp', 'p_duncansmith': 'images/welfare-portrait-duncansmith.webp',
+        'p_kendall': 'images/welfare-portrait-kendall.webp',
     },
     'mots': [
         ('the welfare state', 'l’État-providence'),
@@ -103,8 +147,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'Royaume-Uni · Fiche 24 · à lire en 5 minutes',
-        'maj': '11 décembre 2026',
+        'hauteur_idees': 644,
+        'ligne': 'Royaume-Uni · Fiche 24 · à lire en 10 minutes',
+        'maj': '15 décembre 2026',
         'titre_h1': 'Le Welfare State<br>et l’austérité',
         'intro': ('Le <strong>Welfare State</strong>, c’est l’ensemble des aides par lesquelles l’État protège chacun '
                   '« du berceau à la tombe » : contre la maladie, le chômage, le handicap et la vieillesse. Il absorbe '
@@ -174,8 +219,8 @@ TEXTE = {
              'texte': ('Le PIP doit rester une aide en espèces, <strong>sans condition de ressources</strong>.')},
             {'date': 'Avril 2016', 'sens': 'r', 'titre': 'Le gel des aides',
              'texte': ('Les aides des actifs restent au même montant <strong>pendant quatre ans</strong>.')},
-            {'date': '1er avril 2013', 'sens': 'r', 'titre': 'La « taxe sur les chambres »',
-             'texte': ('L’aide au logement baisse de <strong>14 %</strong> pour une chambre en trop, de 25 % pour deux.')},
+            {'date': '26 mars 2013', 'sens': 'r', 'titre': 'La hausse limitée à 1 %',
+             'texte': ('Les aides des actifs ne suivent plus les prix : <strong>+1 % par an</strong> en 2014 et 2015.')},
             {'date': 'Avril 2011', 'sens': 'v', 'titre': 'Le « triple verrou » des retraites',
              'texte': ('La pension d’État suit le plus haut des <strong>salaires, des prix ou 2,5 %</strong>.')},
             {'date': '16 déc. 1911', 'sens': 'v', 'titre': 'La première assurance nationale',
@@ -196,8 +241,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United Kingdom · Fiche 24 · 5-minute read',
-        'maj': '11 December 2026',
+        'hauteur_idees': 619,
+        'ligne': 'United Kingdom · Fiche 24 · 10-minute read',
+        'maj': '15 December 2026',
         'titre_h1': 'The welfare state<br>and austerity',
         'intro': ('The <strong>welfare state</strong> is the set of benefits through which the state protects everyone '
                   '“from the cradle to the grave”: against sickness, unemployment, disability and old age. It takes '
@@ -266,8 +312,8 @@ TEXTE = {
              'texte': ('PIP should stay a cash benefit, <strong>not means-tested</strong>.')},
             {'date': 'April 2016', 'sens': 'r', 'titre': 'The benefit freeze',
              'texte': ('Working-age benefits stay at the same cash level <strong>for four years</strong>.')},
-            {'date': '1 April 2013', 'sens': 'r', 'titre': 'The “bedroom tax”',
-             'texte': ('Housing benefit falls by <strong>14%</strong> for one spare bedroom, 25% for two.')},
+            {'date': '26 March 2013', 'sens': 'r', 'titre': 'Rises capped at 1%',
+             'texte': ('Working-age benefits no longer follow prices: <strong>+1% a year</strong> in 2014 and 2015.')},
             {'date': 'April 2011', 'sens': 'v', 'titre': 'The pensions “triple lock”',
              'texte': ('The state pension follows the highest of <strong>earnings, prices or 2.5%</strong>.')},
             {'date': '16 Dec. 1911', 'sens': 'v', 'titre': 'The first national insurance',
@@ -287,4 +333,193 @@ TEXTE = {
                        '2032.')},
         ],
     },
+}
+
+
+# Idées écrites « comme un cours » (maquette K, décembre 2026) : l'explication, puis les exemples (en rouge, `exm`) et
+# les personnes (en bleu, `prs`), expliqués au survol (maquette R1).
+COURS_FR = [
+    ['En 1941, en pleine guerre, le gouvernement charge l’économiste <b class="prs" data-p="beveridge">William Beveridge</b> d’un rapport sur les assurances sociales. Il en fait un programme de reconstruction : vaincre cinq « géants », le besoin, la maladie, l’ignorance, le taudis et l’oisiveté. Son principe est celui d’une <strong>assurance pour tous</strong> : chaque travailleur verse une cotisation chaque semaine et, en échange, il est couvert contre la maladie, le chômage et la vieillesse. Ce n’est pas une charité, c’est un <strong>droit acquis</strong> en cotisant.',
+     'Publié en décembre 1942, le texte devient un <b class="exm">best-seller inattendu</b> : on fait la queue pour l’acheter, et il se vend à des centaines de milliers d’exemplaires. Les Britanniques y voient la récompense de leurs sacrifices. Mais Churchill refuse de s’engager avant la victoire : lors du <b class="exm">débat de février 1943</b> aux Communes, la plupart des députés travaillistes votent contre le gouvernement pour exiger son application. La guerre crée ainsi une <strong>attente de justice sociale</strong> que les électeurs n’oublieront pas en 1945.'],
+    ['Élu triomphalement en juillet 1945, le gouvernement travailliste de <b class="prs" data-p="attlee">Clement Attlee</b> applique le plan. Le 5 juillet 1948, le « jour désigné », l’assurance nationale entre en vigueur pour <strong>toute la population active</strong>. Pour ceux qui n’ont pas assez cotisé, l’<strong>assistance nationale</strong> verse une aide sous condition de ressources : personne ne doit tomber sous un minimum vital.',
+     'Ce jour-là disparaît la <strong>loi sur les pauvres</strong>, héritée d’Élisabeth Ire, et avec elle le système des <b class="exm">workhouses</b>, ces hospices où les indigents devaient travailler en échange d’un toit. L’aide cesse d’être une charité humiliante pour devenir un <strong>droit du citoyen</strong>. L’État soutient aussi les familles : depuis août 1946, les <b class="exm">allocations familiales</b> versent chaque semaine une somme pour chaque enfant après l’aîné. L’État-providence ne se contente plus de réparer les accidents de la vie : il accompagne aussi ses étapes ordinaires.'],
+    ['La crise financière de 2008 fait exploser le déficit public. Arrivé au Trésor en 2010, le conservateur <b class="prs" data-p="osborne">George Osborne</b> choisit l’<strong>austérité</strong> : réduire le déficit d’abord en coupant dans les dépenses. Avec David Cameron, il promet un effort partagé : « nous sommes tous dans le même bateau ». Les aides sociales deviennent pourtant la première cible. Dès son budget d’urgence de juin 2010, il les indexe sur un indice des prix plus bas, ce qui freine leur hausse année après année, et il gèle les allocations familiales.',
+     'Pour faire accepter ces coupes, le discours change de ton. En octobre 2012, Osborne oppose le travailleur qui part avant l’aube à son voisin dont les <b class="exm">« volets fermés »</b> cachent une vie passée « aux allocations ». Les mesures suivent, comme la <b class="exm">« taxe sur les chambres »</b> : depuis 2013, le locataire d’un logement social jugé trop grand voit son aide au logement baisser. Les retraités, eux, sont épargnés : l’austérité <strong>frappe d’abord les familles</strong> et les actifs aux revenus modestes.'],
+    ['Avant 2013, le système des aides était un labyrinthe : six prestations différentes, gérées par des administrations distinctes, qui baissaient chacune quand le revenu augmentait. Reprendre un emploi pouvait ne presque rien rapporter. Conçu par le ministre du Travail <b class="prs" data-p="duncansmith">Iain Duncan Smith</b>, l’<strong>Universal Credit</strong> les fusionne en une seule aide mensuelle, demandée en ligne, qui diminue progressivement quand le salaire monte : le travail doit toujours <strong>rapporter</strong>.',
+     'En échange, l’allocataire signe un <b class="exm">« contrat d’engagement »</b> avec son conseiller et doit chercher un emploi, sous peine de sanction. Surtout, l’aide se fait attendre : versée à terme échu, elle laisse les familles au moins <strong>cinq semaines</strong> sans revenu, sauf à emprunter une avance qu’il faudra rembourser. En 2016, le film de Ken Loach <b class="exm">« Moi, Daniel Blake »</b>, Palme d’or à Cannes, montre un homme malade broyé par ces contrôles et ces démarches en ligne : il fait de l’État-providence une question de <strong>dignité</strong>.'],
+    ['Depuis la pandémie, le nombre d’adultes qui touchent une aide pour maladie ou handicap augmente fortement. Le gouvernement travailliste de Keir Starmer y voit une dépense intenable et un frein à l’emploi. En mars 2025, la ministre du Travail <b class="prs" data-p="kendall">Liz Kendall</b> présente le <b class="exm">livre vert « Pathways to Work »</b> : il durcit l’accès au <strong>PIP</strong>, l’aide qui compense les surcoûts du handicap (transport, aide à domicile, équipement), qu’on travaille ou non.',
+     'La réforme heurte la base du parti : la gauche, qui a fondé l’État-providence, couperait dans l’aide aux plus fragiles. Fin juin, <b class="exm">plus de 120 députés travaillistes</b> signent un amendement qui aurait fait tomber le projet de loi. Le gouvernement recule : les allocataires actuels sont protégés, puis le durcissement du PIP est retiré du texte. La loi passe le 1er juillet, mais au prix d’une humiliation. La leçon vaut pour tous les gouvernements : même une majorité écrasante <strong>hésite à couper</strong> dans les aides aux malades et aux handicapés.'],
+]
+COURS_EN = [
+    ['In 1941, in the middle of the war, the government asked the economist <b class="prs" data-p="beveridge">William Beveridge</b> to report on social insurance. He turned it into a programme for reconstruction: to slay five “giants”, Want, Disease, Ignorance, Squalor and Idleness. His principle was <strong>insurance for all</strong>: every worker pays a weekly contribution and, in return, is covered against sickness, unemployment and old age. It is not charity but a <strong>right earned</strong> by contributing.',
+     'Published in December 1942, the report became an <b class="exm">unlikely bestseller</b>: people queued to buy it, and it sold hundreds of thousands of copies. The British saw it as the reward for their sacrifices. But Churchill refused to commit before victory: in the <b class="exm">February 1943 debate</b> in the Commons, most Labour MPs voted against the government to demand that it be carried out. The war thus created an <strong>expectation of social justice</strong> that voters would not forget in 1945.'],
+    ['Elected in a landslide in July 1945, <b class="prs" data-p="attlee">Clement Attlee</b>’s Labour government put the plan into practice. On 5 July 1948, the “appointed day”, national insurance came into force for <strong>the whole working population</strong>. For those who had not paid enough contributions, <strong>national assistance</strong> provided a means-tested payment: nobody was to fall below a minimum.',
+     'That day the <strong>Poor Law</strong>, dating back to Elizabeth I, was abolished, and with it the system of <b class="exm">workhouses</b>, where paupers had to work in return for a roof over their heads. Help stopped being humiliating charity and became a <strong>citizen’s right</strong>. The state also supported families: since August 1946, <b class="exm">family allowances</b> had paid a weekly sum for every child after the eldest. The welfare state no longer just repaired life’s accidents: it also helped with its ordinary stages.'],
+    ['The 2008 financial crisis sent the deficit soaring. Arriving at the Treasury in 2010, the Conservative <b class="prs" data-p="osborne">George Osborne</b> chose <strong>austerity</strong>: cutting the deficit mainly by cutting spending. With David Cameron, he promised that the effort would be shared: “we are all in this together”. Yet welfare became the first target, and the cuts fell on those with the least room to absorb them. In his emergency Budget of June 2010, he linked benefits to a lower price index, which slowed their rise year after year, and froze child benefit.',
+     'To win support for the cuts, the tone changed. In October 2012, Osborne contrasted the shift-worker leaving home before dawn with the neighbour whose <b class="exm">“closed blinds”</b> hid a life on benefits. Measures followed, such as the <b class="exm">“bedroom tax”</b>: since 2013, social tenants whose home is judged too big have had their housing benefit cut. Pensioners were spared: austerity <strong>hit families first</strong>, and working people on low incomes.'],
+    ['Before 2013, the benefits system was a maze: six different benefits, run by separate offices, each of which shrank as income rose. Taking a job could leave people barely better off. Designed by Work and Pensions Secretary <b class="prs" data-p="duncansmith">Iain Duncan Smith</b>, <strong>Universal Credit</strong> merged them into a single monthly payment, claimed online, which tapers off gradually as earnings rise: work must always <strong>pay</strong>.',
+     'In return, claimants sign a <b class="exm">“claimant commitment”</b> with their work coach and must look for a job, or face a sanction. Above all, the money is slow to come: paid in arrears, it leaves families at least <strong>five weeks</strong> without income, unless they take out an advance they must repay. In 2016, Ken Loach’s film <b class="exm">“I, Daniel Blake”</b>, winner of the Palme d’Or at Cannes, showed a sick man crushed by these checks and online forms: it made the welfare state a question of <strong>dignity</strong>.'],
+    ['Since the pandemic, the number of adults on sickness and disability benefits has risen sharply. Keir Starmer’s Labour government saw it as unaffordable and as a barrier to work. In March 2025, Work and Pensions Secretary <b class="prs" data-p="kendall">Liz Kendall</b> unveiled the <b class="exm">“Pathways to Work” green paper</b>: it tightened access to <strong>PIP</strong>, the benefit that covers the extra costs of disability (transport, care at home, equipment), whether or not people work.',
+     'The reform angered the party’s base: the left that built the welfare state would be cutting help for the most vulnerable. In late June, <b class="exm">more than 120 Labour MPs</b> signed an amendment that would have killed the bill. The government backed down: existing claimants were protected, then the PIP changes were dropped from the bill. It passed on 1 July, but at the cost of a humiliation. The lesson holds for every government: even a huge majority <strong>hesitates to cut</strong> benefits for sick and disabled people.'],
+]
+for _l, _c in (('fr', COURS_FR), ('en', COURS_EN)):
+    for _ti, _cc in zip(TEXTE[_l]['idees'], _c):
+        _ti['cours'] = _cc
+
+
+# Exemples expliqués (maquette R1, décembre 2026) : une entrée par <b class="exm"> du cours, dans l'ordre.
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+EXPL_FR = [
+    [_e('Londres · décembre 1942', 'Un rapport devenu best-seller',
+        [('chiffres', [('2 shillings', 'le rapport complet', False), ('3 pence', 'sa version courte', False), ('600 000 +', 'exemplaires vendus', True)])],
+        'Dès la veille de la sortie, des files d’attente se forment devant la librairie officielle du gouvernement, à Kingsway, au cœur de Londres. La plupart des lecteurs achètent la version courte, à petit prix. Pour un peuple rationné et sous les bombes, le rapport répond à une question simple : pour quel pays se bat-on ? Il devient la <b>promesse</b> d’un après-guerre plus juste, qu’aucun parti ne pourra plus ignorer.',
+        'The Beveridge Report became an unlikely bestseller in 1942, because it told a nation at war what it was fighting for.'),
+     _e('Chambre des communes · 18 février 1943', 'Le débat de février 1943',
+        [('chiffres', [('325', 'voix pour le gouvernement', False), ('119', 'voix pour appliquer le plan', False), ('97', 'travaillistes parmi elles', True)])],
+        'Le gouvernement de coalition se contente de « saluer » le rapport : Churchill ne veut pas promettre de dépenses avant la victoire. Les députés travaillistes, dont le parti siège pourtant au gouvernement, déposent un amendement pour exiger sa mise en œuvre. Le ministre travailliste Ernest Bevin y voit une censure contre ses propres collègues. Mais le Labour apparaît désormais comme le <b>parti de Beveridge</b>, un atout décisif en 1945.',
+        'When Labour MPs rebelled in February 1943 to demand the Beveridge plan, Labour became the party of the welfare state.')],
+    [_e('Angleterre · de 1834 à 1948', 'Les workhouses',
+        [('frise', [('1601', 'Chaque paroisse doit aider ses pauvres.', False), ('1834', 'La nouvelle loi impose la workhouse.', False),
+                    ('1930', 'Elles deviennent des « institutions d’assistance publique ».', False), ('5 juillet 1948', 'La loi sur les pauvres est abolie.', True)])],
+        'Pour décourager les demandes d’aide, la loi victorienne pose le principe de la <b>« moindre éligibilité »</b> : la vie à la workhouse doit être plus dure que celle du plus pauvre des ouvriers. Familles séparées, uniforme, travail pénible : Dickens en fait le décor d’Oliver Twist. Pour des générations, finir à la workhouse était la pire des <b>hontes</b>, et c’est cette peur que l’État-providence veut effacer.',
+        'The workhouse, designed to be harsher than the poorest job, was the shame the 1948 welfare state set out to erase.'),
+     _e('Royaume-Uni · 6 août 1946', 'Les allocations familiales',
+        [('duo', ('Ce que voulait Beveridge', '8 shillings par semaine et par enfant.'),
+                 ('Ce qui est voté', '5 shillings, à partir du deuxième enfant.'))],
+        'La loi est votée en juin 1945, avant même la victoire travailliste : signe d’un large accord entre les partis. L’allocation est versée aux <b>mères</b>, comme le réclamait depuis les années 1920 la féministe Eleanor Rathbone : pour beaucoup, un premier revenu bien à elles. Ancêtre de l’actuel child benefit, elle montre que l’État-providence aide aussi à <b>élever les enfants</b>.',
+        'Family allowances, first paid in August 1946, showed that the welfare state would also help parents raise their children.')],
+    [_e('Congrès conservateur de Birmingham · 8 octobre 2012', 'Les « volets fermés » de George Osborne',
+        [('duo', ('Le travailleur', 'Il quitte sa maison avant l’aube pour aller travailler.'),
+                 ('Son voisin', 'Volets clos, il « cuve » une vie passée aux allocations.'))],
+        'Le chancelier promet ce jour-là 10 milliards de livres d’économies de plus sur les aides. L’image est faite pour frapper : elle oppose des <b>travailleurs méritants</b> à des allocataires soupçonnés de paresse. Ses adversaires l’accusent de dresser les Britanniques modestes <b>les uns contre les autres</b>. Mais elle s’installe : les coupes sont présentées comme une affaire de justice envers ceux qui travaillent, non comme une simple économie.',
+        'George Osborne’s “closed blinds” speech of 2012 recast welfare cuts as fairness to those who go out to work.'),
+     _e('Grande-Bretagne · avril 2013', 'La « taxe sur les chambres »',
+        [('chiffres', [('14 %', 'd’aide en moins pour une chambre en trop', False), ('25 %', 'pour deux chambres ou plus', False), ('559 000', 'foyers touchés en mai 2013', True)])],
+        'Officiellement, il s’agit de supprimer une « subvention pour chambre inoccupée » et de libérer de grands logements sociaux pour les familles à l’étroit. Mais les petits logements manquent : beaucoup de locataires restent, et paient. En 2016, la Cour suprême juge la mesure <b>discriminatoire</b> pour deux familles touchées par le handicap, dont un couple qui ne pouvait pas partager une chambre. Le surnom de « taxe » a fait le reste.',
+        'The 2013 “bedroom tax” cut housing benefit for social tenants judged to have a spare room, and became a symbol of austerity.')],
+    [_e('Depuis avril 2013', 'Le « contrat d’engagement »',
+        [('echange', 'L’État', 'L’allocataire', 'une aide mensuelle unique', 'la promesse de chercher un emploi')],
+        'Le document fixe ce que l’allocataire doit faire chaque semaine : candidatures, ateliers, rendez-vous au Jobcentre. Un rendez-vous manqué peut entraîner une <b>sanction</b> : une partie de l’aide est retenue pendant des semaines. Pour ses défenseurs, c’est un levier vers l’emploi ; pour ses critiques, une <b>conditionnalité</b> qui frappe d’abord les plus fragiles, malades ou isolés.',
+        'Under Universal Credit, claimants sign a claimant commitment, and failing to meet it can mean a sanction that cuts their payments.'),
+     _e('Festival de Cannes · 22 mai 2016', '« Moi, Daniel Blake »',
+        [('duo', ('Ses médecins', 'Après son infarctus, il ne doit pas travailler.'),
+                 ('L’administration', 'Une évaluation le déclare apte au travail.'))],
+        'Daniel Blake, menuisier veuf de Newcastle, perd son aide maladie. Pour toucher l’allocation chômage, il doit chercher un travail qu’il ne peut pas occuper, remplir des formulaires en ligne sans savoir se servir d’un ordinateur, et finit sanctionné. Ken Loach, 79 ans, obtient sa deuxième Palme d’or avec ce <b>film de colère</b>, devenu une référence du débat sur les aides sociales.',
+        'Ken Loach’s I, Daniel Blake (2016) turned the benefits system into a question of human dignity.')],
+    [_e('Londres · 18 mars 2025', 'Le livre vert « Pathways to Work »',
+        [('chiffres', [('5 Md£', 'd’économies visées d’ici 2030', True), ('4 points', 'à obtenir sur une seule activité', False)])],
+        'Le PIP est attribué selon un barème : un évaluateur note la difficulté à se laver, s’habiller, cuisiner ou suivre un traitement. Le livre vert ajoute une condition : obtenir au moins quatre points sur une seule de ces activités. Beaucoup de bénéficiaires du taux de base, aux handicaps multiples mais modérés, perdraient leur aide. Les associations de personnes handicapées dénoncent aussitôt des <b>coupes déguisées</b> en réforme.',
+        'The 2025 Pathways to Work green paper sought £5 billion of savings, mainly by tightening eligibility for PIP.'),
+     _e('Chambre des communes · fin juin 2025', 'La fronde des députés travaillistes',
+        [('chiffres', [('126', 'travaillistes signent l’amendement', True), ('49', 'votent quand même contre le 1er juillet', False)])],
+        'L’amendement, porté par la députée travailliste Meg Hillier, demandait de ne rien voter avant d’avoir consulté les personnes handicapées. Pour éviter la défaite, Liz Kendall écrit aux députés et promet des concessions ; l’amendement est retiré. Qu’une telle révolte éclate un an à peine après une victoire écrasante montre que l’État-providence reste une <b>ligne rouge</b> pour la gauche britannique.',
+        'The Labour revolt of 2025 showed that cutting disability benefits remains a red line for the party that built the welfare state.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+TEXTE['fr']['personnes'] = {
+    'beveridge': {'nom': 'William Beveridge', 'role': 'Économiste libéral · 1879-1963', 'img': 'p_beveridge', 'cadre': '50% 40%',
+                  'visuel': [('frise', [('Décembre 1942', 'Son rapport sur l’assurance sociale.', True), ('1919-1937', 'Directeur de la London School of Economics.', False),
+                                        ('1909', 'Il dirige les premières bourses du travail.', False)])],
+                  'recit': 'Il n’est pas socialiste : libéral, il veut un État qui garantisse à chacun un <b>minimum</b>, sans remplacer le marché. Son plan prévoit des cotisations et des aides au même taux pour tous, chacun restant libre d’épargner davantage. Élu député libéral en 1944, il perd son siège dès 1945 : ce sont les <b>travaillistes</b>, et non son parti, qui appliquent son plan.',
+                  'en': 'William Beveridge, a Liberal rather than a socialist, designed the welfare state that Labour went on to build.'},
+    'attlee': {'nom': 'Clement Attlee', 'role': 'Premier ministre travailliste · 1945-1951', 'img': 'p_attlee', 'cadre': '50% 40%',
+               'visuel': [('chiffres', [('393', 'sièges travaillistes en 1945', True), ('1945-1951', 'à Downing Street', False)])],
+               'recit': 'Discret et peu charismatique, il a été le second de Churchill dans le gouvernement de guerre. En 1945, il bat pourtant le héros de la victoire : les électeurs veulent l’après-guerre promis par Beveridge. Son gouvernement nationalise le charbon et les chemins de fer et bâtit l’État-providence. Ce <b>consensus d’après-guerre</b> durera jusqu’à Margaret Thatcher.',
+               'en': 'Clement Attlee’s 1945 government turned the Beveridge Report into a welfare state that lasted for a generation.'},
+    'osborne': {'nom': 'George Osborne', 'role': 'Chancelier de l’Échiquier · 2010-2016', 'img': 'p_osborne', 'cadre': '50% 35%',
+                'visuel': [('frise', [('Juillet 2016', 'Theresa May l’écarte du gouvernement.', True), ('Juin 2016', 'Le Brexit, qu’il avait combattu, l’emporte.', False),
+                                      ('Mai 2010', 'Chancelier de l’Échiquier.', False)])],
+                'recit': 'Ami et bras droit de David Cameron, il fait un double pari : rassurer les marchés en réduisant le déficit, et rendre les coupes populaires en les présentant comme <b>justes</b> envers ceux qui travaillent. Le déficit baisse, mais bien plus lentement que promis : le budget n’est toujours pas à l’<b>équilibre</b> quand il quitte le Trésor, six ans plus tard.',
+                'en': 'George Osborne made welfare the main target of austerity, presenting cuts as fairness to working families.'},
+    'duncansmith': {'nom': 'Iain Duncan Smith', 'role': 'Ministre du Travail et des Retraites · 2010-2016', 'img': 'p_duncansmith', 'cadre': '50% 40%',
+                    'visuel': [('frise', [('18 mars 2016', 'Il démissionne du gouvernement.', True), ('Mai 2010', 'Ministre du Travail et des Retraites.', False),
+                                          ('2004', 'Il fonde le Centre for Social Justice.', False), ('2001-2003', 'Chef du Parti conservateur.', False)])],
+                    'recit': 'Renversé par son parti, il se reconstruit sur la question de la pauvreté : en 2002, la visite d’Easterhouse, une cité déshéritée de Glasgow, le marque durablement. Son think tank imagine la réforme qui deviendra l’Universal Credit. Mais il quitte le gouvernement pour protester contre de nouvelles <b>coupes dans le PIP</b>, qu’il juge indéfendables dans un budget qui allège les impôts des plus aisés.',
+                    'en': 'Iain Duncan Smith designed Universal Credit, then resigned in 2016 over cuts to disability benefits.'},
+    'kendall': {'nom': 'Liz Kendall', 'role': 'Ministre du Travail et des Retraites · 2024-2025', 'img': 'p_kendall', 'cadre': '50% 35%',
+                'visuel': [('frise', [('5 septembre 2025', 'Nommée ministre des Sciences.', True), ('Juillet 2024', 'Ministre du Travail et des Retraites.', False),
+                                      ('2015', 'Candidate à la tête du Labour : 4,5 % des voix.', False), ('2010', 'Élue députée de Leicester West.', False)])],
+                'recit': 'Elle incarne l’aile modérée du Labour, héritière de Tony Blair, pour qui l’aide sociale doit d’abord ramener vers l’emploi. Chargée de contenir une dépense jugée intenable, elle défend la réforme au nom de ceux qui voudraient travailler mais en sont empêchés. La fronde de ses collègues l’oblige à <b>reculer</b>, et elle quitte le ministère au remaniement suivant.',
+                'en': 'Liz Kendall’s 2025 attempt to cut disability benefits provoked a Labour revolt that forced the government to back down.'},
+}
+
+
+EXPL_EN = [
+    [_e('London · December 1942', 'A report that became a bestseller',
+        [('chiffres', [('2 shillings', 'the full report', False), ('3 pence', 'the short version', False), ('600,000+', 'copies sold', True)])],
+        'The night before it came out, queues formed outside the government’s official bookshop in Kingsway, in central London. Most readers bought the cheap short version. For a rationed nation under the bombs, the report answered a simple question: what kind of country are we fighting for? It became the <b>promise</b> of a fairer post-war Britain, which no party could afford to ignore.',
+        'The Beveridge Report became an unlikely bestseller in 1942, because it told a nation at war what it was fighting for.'),
+     _e('House of Commons · 18 February 1943', 'The February 1943 debate',
+        [('chiffres', [('325', 'votes for the government', False), ('119', 'votes to carry out the plan', False), ('97', 'of them Labour', True)])],
+        'The coalition government merely “welcomed” the report: Churchill did not want to promise spending before victory. Labour MPs, even though their party sat in government, tabled an amendment demanding that it be implemented. The Labour minister Ernest Bevin saw it as censure of his own colleagues. But Labour now looked like the <b>party of Beveridge</b>, a decisive asset in 1945.',
+        'When Labour MPs rebelled in February 1943 to demand the Beveridge plan, Labour became the party of the welfare state.')],
+    [_e('England · from 1834 to 1948', 'The workhouses',
+        [('frise', [('1601', 'Every parish must help its poor.', False), ('1834', 'The new law imposes the workhouse.', False),
+                    ('1930', 'They become “public assistance institutions”.', False), ('5 July 1948', 'The Poor Law is abolished.', True)])],
+        'To discourage people from asking for help, the Victorian law set out the principle of <b>“less eligibility”</b>: life in the workhouse had to be harsher than that of the poorest labourer. Families split up, uniforms, hard labour: Dickens made it the setting of Oliver Twist. For generations, ending up in the workhouse was the worst <b>shame</b>, and that fear is what the welfare state set out to erase.',
+        'The workhouse, designed to be harsher than the poorest job, was the shame the 1948 welfare state set out to erase.'),
+     _e('United Kingdom · 6 August 1946', 'Family allowances',
+        [('duo', ('What Beveridge wanted', '8 shillings a week for every child.'),
+                 ('What was passed', '5 shillings, from the second child on.'))],
+        'The Act was passed in June 1945, even before Labour’s victory: a sign of broad agreement between the parties. The allowance was paid to <b>mothers</b>, as the feminist Eleanor Rathbone had demanded since the 1920s: for many, a first income of their own. The forerunner of today’s child benefit, it showed that the welfare state would also help to <b>raise children</b>.',
+        'Family allowances, first paid in August 1946, showed that the welfare state would also help parents raise their children.')],
+    [_e('Conservative conference, Birmingham · 8 October 2012', 'George Osborne’s “closed blinds”',
+        [('duo', ('The worker', 'He leaves home before dawn to go to work.'),
+                 ('His neighbour', 'Blinds closed, he is “sleeping off a life on benefits”.'))],
+        'That day the Chancellor promised £10 billion more in welfare savings. The image was designed to strike home: it set <b>hard-working strivers</b> against claimants suspected of idleness. His opponents accused him of turning people on low incomes <b>against each other</b>. But it stuck: cuts were presented as a matter of fairness to those who work, not as mere savings.',
+        'George Osborne’s “closed blinds” speech of 2012 recast welfare cuts as fairness to those who go out to work.'),
+     _e('Great Britain · April 2013', 'The “bedroom tax”',
+        [('chiffres', [('14%', 'less help for one spare bedroom', False), ('25%', 'for two or more', False), ('559,000', 'households hit in May 2013', True)])],
+        'Officially, it removed a “spare room subsidy” and was meant to free up large social homes for overcrowded families. But there were too few small homes: many tenants stayed put, and paid. In 2016, the Supreme Court ruled the policy <b>discriminatory</b> against two families affected by disability, including a couple who could not share a bedroom. The nickname “tax” did the rest.',
+        'The 2013 “bedroom tax” cut housing benefit for social tenants judged to have a spare room, and became a symbol of austerity.')],
+    [_e('Since April 2013', 'The “claimant commitment”',
+        [('echange', 'The state', 'The claimant', 'one single monthly payment', 'a promise to look for work')],
+        'The document sets out what the claimant must do each week: job applications, workshops, appointments at the Jobcentre. A missed appointment can lead to a <b>sanction</b>: part of the payment is withheld for weeks. For its supporters, it is a route into work; for its critics, a <b>conditionality</b> that hits the most vulnerable first, the sick and the isolated.',
+        'Under Universal Credit, claimants sign a claimant commitment, and failing to meet it can mean a sanction that cuts their payments.'),
+     _e('Cannes Film Festival · 22 May 2016', '“I, Daniel Blake”',
+        [('duo', ('His doctors', 'After his heart attack, he must not work.'),
+                 ('The authorities', 'An assessment finds him fit for work.'))],
+        'Daniel Blake, a widowed joiner from Newcastle, loses his sickness benefit. To claim jobseeker’s allowance, he must look for work he cannot do, fill in online forms without knowing how to use a computer, and ends up sanctioned. Ken Loach, aged 79, won his second Palme d’Or with this <b>angry film</b>, which has become a reference in the debate on benefits.',
+        'Ken Loach’s I, Daniel Blake (2016) turned the benefits system into a question of human dignity.')],
+    [_e('London · 18 March 2025', 'The “Pathways to Work” green paper',
+        [('chiffres', [('£5bn', 'of savings sought by 2030', True), ('4 points', 'needed on a single activity', False)])],
+        'PIP is awarded on a points system: an assessor scores how hard it is to wash, dress, cook or manage treatment. The green paper added a condition: scoring at least four points on a single one of these activities. Many people on the standard rate, with several moderate conditions, would lose their award. Disability charities at once denounced <b>cuts dressed up</b> as reform.',
+        'The 2025 Pathways to Work green paper sought £5 billion of savings, mainly by tightening eligibility for PIP.'),
+     _e('House of Commons · late June 2025', 'The Labour MPs’ revolt',
+        [('chiffres', [('126', 'Labour MPs sign the amendment', True), ('49', 'still vote against on 1 July', False)])],
+        'The amendment, led by the Labour MP Meg Hillier, asked that nothing be voted on before disabled people had been consulted. To avoid defeat, Liz Kendall wrote to MPs promising concessions; the amendment was withdrawn. That such a revolt broke out barely a year after a landslide shows that the welfare state remains a <b>red line</b> for the British left.',
+        'The Labour revolt of 2025 showed that cutting disability benefits remains a red line for the party that built the welfare state.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'beveridge': {'nom': 'William Beveridge', 'role': 'Liberal economist · 1879-1963', 'img': 'p_beveridge', 'cadre': '50% 40%',
+                  'visuel': [('frise', [('December 1942', 'His report on social insurance.', True), ('1919-1937', 'Director of the London School of Economics.', False),
+                                        ('1909', 'He runs the first labour exchanges.', False)])],
+                  'recit': 'He was no socialist: a Liberal, he wanted a state that guaranteed everyone a <b>minimum</b> without replacing the market. His plan set contributions and benefits at the same flat rate for all, leaving everyone free to save more. Elected a Liberal MP in 1944, he lost his seat in 1945: it was <b>Labour</b>, not his own party, that carried out his plan.',
+                  'en': 'William Beveridge, a Liberal rather than a socialist, designed the welfare state that Labour went on to build.'},
+    'attlee': {'nom': 'Clement Attlee', 'role': 'Labour Prime Minister · 1945-1951', 'img': 'p_attlee', 'cadre': '50% 40%',
+               'visuel': [('chiffres', [('393', 'Labour seats in 1945', True), ('1945-1951', 'in Downing Street', False)])],
+               'recit': 'Modest and uncharismatic, he had been Churchill’s deputy in the wartime government. Yet in 1945 he defeated the hero of victory: voters wanted the post-war Britain promised by Beveridge. His government nationalised coal and the railways and built the welfare state. This <b>post-war consensus</b> lasted until Margaret Thatcher.',
+               'en': 'Clement Attlee’s 1945 government turned the Beveridge Report into a welfare state that lasted for a generation.'},
+    'osborne': {'nom': 'George Osborne', 'role': 'Chancellor of the Exchequer · 2010-2016', 'img': 'p_osborne', 'cadre': '50% 35%',
+                'visuel': [('frise', [('July 2016', 'Theresa May drops him from the government.', True), ('June 2016', 'Brexit, which he had fought, wins.', False),
+                                      ('May 2010', 'Chancellor of the Exchequer.', False)])],
+                'recit': 'David Cameron’s friend and right-hand man, he made a double bet: reassure the markets by cutting the deficit, and make cuts popular by presenting them as <b>fair</b> to those who work. The deficit fell, but far more slowly than promised: the budget was still not in <b>balance</b> when he left the Treasury six years later.',
+                'en': 'George Osborne made welfare the main target of austerity, presenting cuts as fairness to working families.'},
+    'duncansmith': {'nom': 'Iain Duncan Smith', 'role': 'Work and Pensions Secretary · 2010-2016', 'img': 'p_duncansmith', 'cadre': '50% 40%',
+                    'visuel': [('frise', [('18 March 2016', 'He resigns from the government.', True), ('May 2010', 'Work and Pensions Secretary.', False),
+                                          ('2004', 'He founds the Centre for Social Justice.', False), ('2001-2003', 'Leader of the Conservative Party.', False)])],
+                    'recit': 'Ousted by his party, he rebuilt his career around poverty: in 2002, a visit to Easterhouse, a deprived estate in Glasgow, left a lasting mark on him. His think tank came up with the reform that became Universal Credit. But he left the government in protest at new <b>cuts to PIP</b>, which he judged indefensible in a Budget that cut taxes for the better-off.',
+                    'en': 'Iain Duncan Smith designed Universal Credit, then resigned in 2016 over cuts to disability benefits.'},
+    'kendall': {'nom': 'Liz Kendall', 'role': 'Work and Pensions Secretary · 2024-2025', 'img': 'p_kendall', 'cadre': '50% 35%',
+                'visuel': [('frise', [('5 September 2025', 'Appointed Science Secretary.', True), ('July 2024', 'Work and Pensions Secretary.', False),
+                                      ('2015', 'Runs for Labour leader: 4.5% of the vote.', False), ('2010', 'Elected MP for Leicester West.', False)])],
+                'recit': 'She embodies the moderate, Blairite wing of Labour, for which welfare should above all lead back into work. Tasked with curbing spending seen as unaffordable, she defended the reform in the name of those who want to work but are held back. Her colleagues’ revolt forced her to <b>back down</b>, and she left the department at the next reshuffle.',
+                'en': 'Liz Kendall’s 2025 attempt to cut disability benefits provoked a Labour revolt that forced the government to back down.'},
 }
