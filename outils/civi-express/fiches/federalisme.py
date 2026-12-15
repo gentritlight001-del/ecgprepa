@@ -69,6 +69,8 @@ FICHE = {
         'jackson': 'images/fede-reagan-jackson.webp',
         'dobbs': 'images/fede-dobbs-cour-supreme.webp',
         'garde': 'images/fede-garde-los-angeles.webp',
+        'p_madison': 'images/fede-portrait-madison.webp', 'p_brandeis': 'images/fede-portrait-brandeis.webp',
+        'p_reagan': 'images/fede-portrait-reagan.webp', 'p_newsom': 'images/fede-portrait-newsom.webp',
         'article': '../../../../actualites/en/images/us-meta-amende-25-milliards-nouveau-mexique-2026.webp',
     },
     'mots': [
@@ -105,8 +107,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'États-Unis · Fiche 08 · à lire en 5 minutes',
-        'maj': '7 décembre 2026',
+        'hauteur_idees': 600,
+        'ligne': 'États-Unis · Fiche 08 · à lire en 10 minutes',
+        'maj': '15 décembre 2026',
         'titre_h1': 'Le<br>fédéralisme',
         'intro': ('Les États-Unis sont une <strong>fédération</strong> : le pouvoir y est partagé entre le gouvernement de '
                   'Washington et <strong>50 États</strong> qui ont chacun leur constitution, leur gouverneur, leur parlement et '
@@ -226,8 +229,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United States · Fiche 08 · 5-minute read',
-        'maj': '7 December 2026',
+        'hauteur_idees': 560,
+        'ligne': 'United States · Fiche 08 · 10-minute read',
+        'maj': '15 December 2026',
         'titre_h1': 'American<br>federalism',
         'intro': ('The United States is a <strong>federation</strong>: power is shared between the government in Washington and '
                   '<strong>50 states</strong>, each with its own constitution, governor, legislature and courts. This balance has '
@@ -340,4 +344,120 @@ TEXTE = {
                        '<strong>governor</strong>’s consent, by six votes to three.')},
         ],
     },
+}
+
+
+# Idées écrites « comme un cours » (15 décembre 2026) : deux paragraphes par idée, exemples en rouge (<b class="exm">),
+# personnes en bleu (<b class="prs" data-p="...">), expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']).
+COURS_FR = [
+    ['Les États existaient avant l’Union, et la Constitution ne leur retire que ce qu’elle confie expressément à Washington : le dixième amendement le dit en toutes lettres. Reste à savoir <strong>où s’arrête ce qui est confié</strong>. Dès 1798, <b class="exm">les résolutions du Kentucky et de la Virginie</b> ouvrent le débat : le Congrès vient de voter des lois qui punissent les critiques du gouvernement, et deux États, inspirés par <b class="prs" data-p="madison">James Madison</b> et par Thomas Jefferson, proclament que les États peuvent juger <strong>qu’une loi fédérale dépasse les pouvoirs du Congrès</strong>.',
+     'Les autres États refusent de les suivre, et la Cour suprême donne vite une limite. En 1819, l’affaire <b class="exm">McCulloch contre Maryland</b> oppose un État à la Banque des États-Unis, créée par le Congrès : la Cour juge qu’<strong>un État ne peut pas taxer ce que l’Union a créé</strong>. Les États gardent donc tous leurs pouvoirs, mais pas contre ceux que Washington exerce légitimement : cette ligne n’a jamais cessé de bouger.'],
+    ['Comme chaque État fait ses propres lois, il peut essayer ce que le pays n’oserait pas tenter d’un coup. En 1932, le juge <b class="prs" data-p="brandeis">Louis Brandeis</b> en tire une image : un État peut servir de « laboratoire » et mener une expérience sociale <strong>sans risque pour les autres</strong>. L’exemple le plus célèbre est <b class="exm">le mariage homosexuel du Massachusetts</b> : sa Cour suprême juge en 2003 qu’exclure les couples de même sexe viole la constitution de l’État, et <strong>Washington n’a rien décidé</strong>.',
+     'Si l’expérience réussit, d’autres l’imitent. <b class="exm">La légalisation du cannabis récréatif au Colorado</b> en est une autre : les électeurs la votent par référendum alors que la loi fédérale continue de ranger la drogue parmi les <strong>stupéfiants interdits</strong>. Le gouvernement choisit de ne pas poursuivre les États qui encadrent strictement le marché, et plusieurs autres suivent. Le laboratoire a un prix : <strong>un même geste</strong> est un délit d’un côté d’une frontière et un commerce légal de l’autre.'],
+    ['L’âge légal pour boire relève de l’État, et la Constitution ne permet pas au Congrès de le fixer. Mais Washington possède l’arme du <strong>portefeuille</strong> : il paie, donc il pose ses conditions. Cette arme est ancienne. Dans les années 1950, <b class="exm">le réseau des autoroutes interstate</b> est financé presque entièrement par l’État fédéral, et les États, qui veulent leurs routes, <strong>acceptent les règles qui vont avec</strong>.',
+     'C’est là que <b class="prs" data-p="reagan">Ronald Reagan</b>, pourtant partisan de rendre du pouvoir aux États, se range en 1984 à l’idée de <strong>retenir une part des fonds routiers</strong> des États qui laissent boire avant 21 ans. Le Dakota du Sud, où l’on achète de la bière légère dès 19 ans, attaque la loi : dans <b class="exm">l’affaire Dole</b>, la Cour suprême juge en 1987 que cette pression n’est pas une contrainte. <strong>Tous les États finissent par relever l’âge.</strong>'],
+    ['En rendant la question de l’avortement aux États, la Cour réveille des textes que l’on croyait morts. Dans le Wisconsin, <b class="exm">la loi de 1849</b>, écrite un an après l’entrée de l’État dans l’Union, interdit l’avortement sauf pour sauver la femme. Pendant trois ans, <strong>personne ne sait si elle s’applique encore</strong>. En 2025, la Cour suprême de l’État juge qu’elle a été remplacée par des lois plus récentes : le droit d’une femme dépend donc aussi de <strong>ce que ses juges lisent dans de vieux textes</strong>.',
+     'Les États ne sont pourtant pas seuls : la loi fédérale garde son mot à dire quand elle entre en conflit avec la leur. En Idaho, <b class="exm">l’affaire des urgences</b> l’illustre : l’État interdit presque tout avortement, alors qu’une loi fédérale oblige les hôpitaux à <strong>soigner les patients en danger</strong>. Washington attaque l’État en justice. En 2024, la Cour suprême renonce à trancher et renvoie l’affaire à une cour d’appel : <strong>la frontière reste floue</strong>.'],
+    ['Le fédéralisme ne désigne pas un camp : chacun l’invoque quand l’autre tient Washington. Sous Biden, le <strong>Texas</strong> résiste. En janvier 2024, <b class="exm">le parc d’Eagle Pass</b>, sur le Rio Grande, devient le théâtre d’un bras de fer : le gouverneur Greg Abbott y poste la Garde nationale et des fils barbelés, et la police fédérale des frontières <strong>n’y entre plus</strong>. La Cour suprême tranche en faveur de Washington, mais le gouverneur promet que ce n’est pas fini.',
+     'Les rôles s’inversent avec le retour de Trump. En juin 2025, à Los Angeles, des manifestations contre les raids de la police de l’immigration conduisent le président à placer <b class="exm">la Garde nationale de Californie</b> sous son commandement, sans que le gouverneur <b class="prs" data-p="newsom">Gavin Newsom</b> l’ait demandé. Newsom le poursuit : en septembre, un juge fédéral estime que la troupe a servi à <strong>faire respecter la loi</strong>, ce que la loi fédérale lui interdit. Le camp qui défend les États a <strong>changé de côté</strong>.'],
+]
+
+COURS_EN = [
+    ['The states existed before the Union, and the Constitution takes from them only what it expressly gives to Washington: the Tenth Amendment says so in so many words. What remains is <strong>where what was given ends</strong>. As early as 1798, <b class="exm">the Kentucky and Virginia Resolutions</b> opened the debate: Congress had just passed laws punishing critics of the government, and two states, inspired by <b class="prs" data-p="madison">James Madison</b> and by Thomas Jefferson, declared that states may judge <strong>that a federal law exceeds the powers of Congress</strong>.',
+     'The other states refused to follow them, and the Supreme Court soon drew a limit. In 1819, <b class="exm">McCulloch v. Maryland</b> set a state against the Bank of the United States, created by Congress: the Court ruled that <strong>a state cannot tax what the Union has created</strong>. The states therefore keep all their powers, but not against those that Washington exercises legitimately: that line has never stopped moving.'],
+    ['Because each state makes its own laws, it can try what the country would not dare try all at once. In 1932, Justice <b class="prs" data-p="brandeis">Louis Brandeis</b> turned this into an image: a state can serve as a “laboratory” and run a social experiment <strong>without risk to the others</strong>. The most famous example is <b class="exm">same-sex marriage in Massachusetts</b>: its Supreme Court ruled in 2003 that excluding same-sex couples violated the state constitution, and <strong>Washington had decided nothing</strong>.',
+     'If the experiment works, others copy it. <b class="exm">The legalization of recreational cannabis in Colorado</b> is another: voters approved it by referendum while federal law still ranked the drug among <strong>banned narcotics</strong>. The government chose not to prosecute states that tightly regulate the market, and several others followed. The laboratory has a price: <strong>the same act</strong> is a crime on one side of a border and a legal business on the other.'],
+    ['The legal drinking age is a state matter, and the Constitution does not let Congress set it. But Washington holds the weapon of the <strong>purse</strong>: it pays, so it sets conditions. The weapon is old. In the 1950s, <b class="exm">the interstate highway network</b> was funded almost entirely by the federal government, and the states, who wanted their roads, <strong>accepted the rules that came with them</strong>.',
+     'That is where <b class="prs" data-p="reagan">Ronald Reagan</b>, though a champion of handing power back to the states, came round in 1984 to the idea of <strong>withholding part of the highway funds</strong> of states that let people drink before 21. South Dakota, where light beer could be bought from 19, challenged the law: in <b class="exm">the Dole case</b>, the Supreme Court ruled in 1987 that this pressure was not coercion. <strong>Every state ended up raising its age.</strong>'],
+    ['By handing the abortion question back to the states, the Court woke up texts thought to be dead. In Wisconsin, <b class="exm">the 1849 law</b>, written a year after the state joined the Union, banned abortion except to save the woman. For three years, <strong>nobody knew whether it still applied</strong>. In 2025, the state’s Supreme Court ruled that it had been replaced by more recent laws: a woman’s rights therefore also depend on <strong>what her judges read in old texts</strong>.',
+     'The states are not alone, though: federal law still has its say when it clashes with theirs. In Idaho, <b class="exm">the emergency-care case</b> shows it: the state bans almost all abortions, while a federal law requires hospitals to <strong>treat patients in danger</strong>. Washington sued the state. In 2024, the Supreme Court declined to decide and sent the case back to an appeals court: <strong>the boundary stays blurred</strong>.'],
+    ['Federalism does not belong to one camp: each invokes it when the other holds Washington. Under Biden, <strong>Texas</strong> resisted. In January 2024, <b class="exm">Eagle Pass park</b>, on the Rio Grande, became the stage of a standoff: Governor Greg Abbott posted the National Guard and razor wire there, and federal border police <strong>could no longer enter</strong>. The Supreme Court sided with Washington, but the governor promised it was not over.',
+     'The roles reversed with Trump’s return. In June 2025, in Los Angeles, protests against immigration raids led the president to place <b class="exm">the California National Guard</b> under his command, without Governor <b class="prs" data-p="newsom">Gavin Newsom</b> having asked for it. Newsom sued: in September, a federal judge found that the troops had been used to <strong>enforce the law</strong>, which federal law forbids. The camp that defends the states has <strong>switched sides</strong>.'],
+]
+for _l, _c in (('fr', COURS_FR), ('en', COURS_EN)):
+    for _ti, _co in zip(TEXTE[_l]['idees'], _c):
+        _ti['cours'] = _co
+
+
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+
+EXPL_FR = [
+    [_e('Frankfort et Richmond · 1798-1799', 'Les résolutions du Kentucky et de la Virginie',
+        [('duo', ('Ce que disent les deux États', 'Une loi fédérale qui dépasse les pouvoirs du Congrès est nulle, et les États peuvent le déclarer.'),
+                 ('Ce qui se passe', 'Les autres États les rejettent. Aucune loi n’est annulée, mais l’idée reste dans les esprits.'))],
+        'Les lois de 1798, dites <b>Alien and Sedition Acts</b>, permettent de punir ceux qui critiquent le gouvernement. Jefferson, alors vice-président, rédige en secret le texte du Kentucky, et Madison celui de la Virginie. Ils évitent d’appeler à la désobéissance : il s’agit d’<b>alerter</b> les autres États. Mais l’idée qu’un État peut juger la loi fédérale servira plus tard aux <b>États du Sud</b> pour défendre l’esclavage.',
+        'The Kentucky and Virginia Resolutions of 1798 first claimed that a state may judge whether a federal law respects the Constitution.'),
+     _e('Baltimore · 1818-1819', 'L’affaire McCulloch contre Maryland',
+        [('echange', 'Maryland', 'Banque des États-Unis', 'Un impôt sur les billets de la succursale de Baltimore', 'Le refus de payer : un État ne peut pas taxer l’Union')],
+        'La Banque des États-Unis est une institution du Congrès, détestée dans plusieurs États. Le Maryland veut taxer sa succursale de Baltimore, et son caissier, James McCulloch, refuse de payer. Le président de la Cour, <b>John Marshall</b>, répond à l’unanimité en 1819 que le Congrès a le droit de créer la banque, et qu’<b>un État qui taxe l’Union peut la détruire</b>. Le Maryland perd, et la Cour pose un principe : la loi fédérale l’emporte sur celle d’un État.',
+        'In McCulloch v. Maryland (1819), the Court held that a state cannot tax a federal institution, because the power to tax is a power to destroy.')],
+    [_e('Boston · 18 novembre 2003-17 mai 2004', 'Le mariage homosexuel du Massachusetts',
+        [('frise', [('17 mai 2004', 'Les premiers couples de même sexe se marient.', True),
+                    ('18 novembre 2003', 'La Cour suprême de l’État rend son arrêt, par quatre voix contre trois.', False))],
+        'Sept couples attaquent l’État, qui leur refuse un permis de mariage. La Cour de l’État juge que cette exclusion n’a aucune <b>raison solide</b> et viole la constitution du Massachusetts, puis laisse six mois au parlement pour s’adapter. Elle ne dit rien de la Constitution fédérale : un État a donc pu <b>ouvrir le mariage</b> sans que Washington intervienne. Les années suivantes, d’autres États l’imitent.',
+        'Goodridge v. Department of Public Health (2003) made Massachusetts the first state to open marriage to same-sex couples, without any federal decision.'),
+     _e('Denver et Olympia · 6 novembre 2012', 'Le cannabis récréatif au Colorado',
+        [('chiffres', [('55 %', 'des électeurs du Colorado votent oui', True), ('2', 'États qui légalisent le même jour : Colorado et Washington', False),
+                       ('1er janv. 2014', 'ouverture des premières boutiques du Colorado', False)])],
+        'Le jour de l’élection présidentielle, les électeurs du Colorado et de l’État de Washington approuvent la vente de cannabis aux adultes. La loi fédérale l’interdit toujours : un commerçant du Colorado reste <b>hors la loi</b> pour Washington. En 2013, le ministère de la Justice annonce qu’il ne poursuivra pas les États qui contrôlent bien ce marché. Les États deviennent ainsi libres d’<b>expérimenter</b> malgré une interdiction fédérale que personne n’applique.',
+        'Colorado and Washington legalized recreational cannabis by referendum while it stayed illegal under federal law.')],
+    [_e('États-Unis · 1956', 'Le réseau des autoroutes interstate',
+        [('chiffres', [('90 %', 'du coût de chaque autoroute payé par Washington', True), ('10 %', 'laissés à la charge de l’État', False)])],
+        'Eisenhower veut un réseau d’autoroutes pour relier les villes, et le Congrès le finance par une taxe sur l’essence. L’État qui accepte construit sa route presque <b>gratuitement</b> : aucun ne refuse. Mais l’argent vient avec des règles de construction et de sécurité. C’est la <b>méthode</b> que Washington réutilise partout : il ne peut pas ordonner, alors il offre de l’argent en échange de conditions.',
+        'The interstate highway system showed how federal money can bring the states under national rules.'),
+     _e('Washington · 23 juin 1987', 'L’affaire South Dakota contre Dole',
+        [('liste', 'Le test de la Cour pour une condition fédérale',
+          ['Servir le bien-être général du pays', 'Être énoncée clairement aux États', 'Avoir un lien avec l’objet des fonds',
+           'Ne violer aucun autre droit', 'Ne pas être une contrainte'], 4)],
+        'Le Dakota du Sud attaque la ministre des Transports, <b>Elizabeth Dole</b>, en soutenant que l’alcool est une affaire d’État. Le président de la Cour, William Rehnquist, répond par sept voix contre deux que la loi est valable : seule une petite part des fonds est en jeu, et un État reste libre de <b>refuser l’argent</b> et de garder son âge légal. La condition, l’alcool au volant sur les routes, a un <b>lien avec</b> l’objet des fonds.',
+        'In South Dakota v. Dole (1987), the Court ruled that Congress may attach reasonable conditions to federal money without coercing the states.')],
+    [_e('Madison (Wisconsin) · 1849-2025', 'La loi du Wisconsin de 1849',
+        [('frise', [('2 juillet 2025', 'La Cour suprême de l’État juge la loi de 1849 remplacée, par quatre voix contre trois.', True),
+                    ('1985', 'Une loi plus récente ne punit l’avortement qu’après la viabilité du fœtus.', False),
+                    ('1849', 'Le jeune État interdit l’avortement sauf pour sauver la femme.', False))],
+        'Une loi ancienne n’est pas effacée parce qu’on ne l’utilise plus. Les juges du Wisconsin doivent donc choisir entre deux lectures : la loi de 1849 s’applique encore, ou les textes <b>plus récents</b> l’ont remplacée. La Cour retient la seconde, avec trois juges contre elle. En attendant, des <b>cliniques</b> ont fermé puis rouvert selon les décisions des tribunaux : le droit change au rythme de la justice de l’État.',
+        'In Wisconsin, a state court had to decide whether an 1849 abortion ban still applied after Dobbs.'),
+     _e('Boise (Idaho) et Washington · 2022-2024', 'L’affaire des urgences de l’Idaho',
+        [('duo', ('La loi de l’Idaho', 'Interdit presque tout avortement, sauf pour sauver la vie de la patiente.'),
+                 ('La loi fédérale de 1986', 'Oblige les hôpitaux à stabiliser tout patient en danger, y compris par un avortement.'))],
+        'La loi fédérale dite <b>EMTALA</b> oblige les urgences à soigner tout patient qui arrive, même sans assurance. Washington soutient qu’elle prime dès que la santé d’une patiente est en danger, alors que l’Idaho n’autorise l’avortement que pour sauver sa <b>vie</b>. La Cour suprême renonce à juger le fond en juin 2024. L’interdiction ne s’applique pas aux urgences en attendant : le <b>conflit</b> entre les deux niveaux reste ouvert.',
+        'In Idaho, the clash between a state abortion ban and a federal emergency-care law was sent back to the lower courts in 2024.')],
+    [_e('Eagle Pass (Texas) · 2023-2024', 'Le parc d’Eagle Pass',
+        [('liste', 'Ce que le Texas déploie à Eagle Pass',
+          ['Des kilomètres de barbelés au bord du fleuve', 'La Garde nationale du Texas', 'Un parc municipal fermé à la police fédérale'], 2)],
+        'La frontière est une affaire fédérale, mais le Texas y mène sa propre opération et rend les migrants <b>coupables</b> d’entrée illégale devant ses juges. À Eagle Pass, ses soldats prennent le contrôle du parc Shelby, par où passent beaucoup de migrants. Le 12 janvier 2024, la Garde empêche la police fédérale d’y entrer alors que <b>trois migrants</b> se noient. Quelques jours plus tard, la Cour suprême autorise les agents fédéraux à couper les fils par cinq voix contre quatre.',
+        'At Eagle Pass, Texas used its National Guard to block federal agents from a stretch of the border, until the Supreme Court sided with Washington.'),
+     _e('Los Angeles · juin-septembre 2025', 'La Garde nationale de Californie à Los Angeles',
+        [('chiffres', [('4 000', 'gardes nationaux placés sous commandement fédéral', True), ('700', 'marines envoyés à Los Angeles', False)])],
+        'En principe, la Garde nationale obéit au gouverneur de son État. Une loi permet au président de la prendre en main en cas de <b>rébellion</b> ou de manifestations qui gênent l’application des lois fédérales. Newsom conteste que ce soit le cas. Le juge Charles Breyer répond que la troupe a servi à faire de la police, ce que la loi de <b>1878</b> (<i>Posse Comitatus</i>) interdit : sinon, dit-il, le président se crée une « police nationale ».',
+        'In Los Angeles in 2025, a federal judge found that Trump’s use of the National Guard broke federal law, in a case brought by California.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+TEXTE['fr']['personnes'] = {
+    'madison': {'nom': 'James Madison', 'role': 'Quatrième président des États-Unis · 1751-1836', 'img': 'p_madison', 'cadre': '50% 30%',
+                'visuel': [('frise', [('Décembre 1798', 'Il rédige les résolutions de la Virginie contre les lois sur la sédition.', True),
+                                      ('1789', 'Il propose au premier Congrès les amendements qui deviendront le Bill of Rights.', False))],
+                'recit': 'Il a défendu la Constitution en 1788 contre ceux qui craignaient un pouvoir central trop fort. Dix ans plus tard, face à des lois qui menacent la liberté de la presse, il se tourne vers les <b>États</b> pour en <b>protéger</b> les citoyens. Quand la Caroline du Sud prétend plus tard annuler une loi fédérale, il refuse : pour lui, un seul État n’a pas ce droit.',
+                'en': 'James Madison defended the Constitution, then turned to the states in 1798 to protect free speech from Congress.'},
+    'brandeis': {'nom': 'Louis Brandeis', 'role': 'Juge à la Cour suprême · 1856-1941', 'img': 'p_brandeis', 'cadre': '50% 30%',
+                 'visuel': [('frise', [('1932', 'Il écrit son opinion dissidente sur les « laboratoires », dans une affaire de licences pour fabriquer de la glace.', True),
+                                       ('1916', 'Wilson le nomme à la Cour suprême : il est le premier juge juif.', False))],
+                 'recit': 'Avocat célèbre avant d’être juge, il a défendu des réformes sociales : journée de travail limitée, <b>protection</b> des salariés. Il sait qu’elles ont besoin d’<b>essais</b> avant de devenir des lois nationales. Sa formule des « laboratoires » défend l’idée qu’une réforme se teste d’abord à petite échelle, quitte à échouer sans entraîner le pays.',
+                 'en': 'Louis Brandeis argued that a single state can serve as a laboratory for social experiments without risk to the rest of the country.'},
+    'reagan': {'nom': 'Ronald Reagan', 'role': 'Président des États-Unis · 1981-1989', 'img': 'p_reagan', 'cadre': '50% 30%',
+               'visuel': [('frise', [('17 juillet 1984', 'Il signe la loi qui retient une part des fonds routiers des États où l’on boit avant 21 ans.', True),
+                                     ('1982', 'Il propose de rendre aux États une partie des programmes fédéraux.', False),
+                                     ('1967-1975', 'Il est gouverneur de Californie.', False))],
+               'recit': 'Gouverneur avant d’être président, il se méfie de Washington et veut rendre aux États une part de ses pouvoirs. Sur l’alcool au volant, il juge d’abord que la question est <b>locale</b>, puis cède devant l’engagement d’associations de parents et d’une commission qu’il a lui-même nommée. Son cas montre que même un défenseur des États peut vouloir imposer une règle <b>à tous</b>.',
+               'en': 'Ronald Reagan wanted to give power back to the states, yet signed the law that forced them to raise the drinking age.'},
+    'newsom': {'nom': 'Gavin Newsom', 'role': 'Gouverneur de la Californie · depuis 2019', 'img': 'p_newsom', 'cadre': '50% 30%',
+               'visuel': [('frise', [('9 juin 2025', 'La Californie porte plainte contre l’administration Trump.', True),
+                                     ('7 juin 2025', 'Trump place des gardes de Californie sous commandement fédéral, sans l’accord du gouverneur.', False),
+                                     ('Janvier 2019', 'Il devient gouverneur de Californie.', False))],
+               'recit': 'Démocrate, il gouverne l’État le plus peuplé du pays. Quand Trump envoie la Garde à Los Angeles, il choisit la <b>voie judiciaire</b> plutôt que la résistance sur le terrain et obtient le soutien d’un juge. Le gouverneur de Californie s’est ainsi posé en <b>chef de file</b> des États démocrates contre Washington, rôle que le Texas tenait contre Biden.',
+               'en': 'Gavin Newsom sued the Trump administration over the National Guard, becoming the leading state voice against Washington.'},
 }
