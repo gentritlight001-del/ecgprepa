@@ -1,6 +1,42 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Brésil",
+"titre": "Mort de Raoni, le chef kayapó qui avait fait de l'Amazonie une cause mondiale, à environ 94 ans",
+"url": "actualites/monde/articles/monde-raoni-metuktire-mort-2026.html",
+"image": "actualites/monde/images/monde-raoni-metuktire-mort-2026.webp",
+"date": "2026-12-15T19:05:50+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Israël",
+"titre": "Israël : le gouvernement Eisenkot approuve à l'unanimité une commission d'enquête d'État sur le 7 octobre",
+"url": "actualites/monde/articles/monde-israel-eisenkot-commission-enquete-etat-7-octobre-2026.html",
+"image": "actualites/monde/images/monde-israel-eisenkot-commission-enquete-etat-7-octobre-2026.webp",
+"date": "2026-12-15T19:02:50+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Australie",
+"titre": "Sans AI : la police que les humains lisent, mais que les IA ne savent pas copier",
+"url": "actualites/monde/articles/monde-police-sans-ai-lisible-humains-pas-ia-2026.html",
+"image": "actualites/monde/images/monde-police-sans-ai-lisible-humains-pas-ia-2026.webp",
+"date": "2026-12-15T19:02:05+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Union européenne",
+"titre": "BCE : fleuves et oiseaux sur les futurs billets en euros, attendus au début des années 2030",
+"url": "actualites/monde/articles/monde-bce-nouveaux-billets-euro-oiseaux-rivieres-2026.html",
+"image": "actualites/monde/images/monde-bce-nouveaux-billets-euro-oiseaux-rivieres-2026.webp",
+"date": "2026-12-15T19:01:06+00:00"
+},
+{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Pérou",
@@ -1327,15 +1363,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-11T12:05:37+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Monde",
-"titre": "COP31 : la conférence sur le climat s'ouvre à Antalya, avec un bras de fer sur le financement",
-"url": "actualites/monde/articles/cop31-antalya-ouverture-financement-climatique-2026.html",
-"image": "actualites/monde/images/cop31-antalya-ouverture-financement-climatique-2026.webp",
-"date": "2026-11-10T19:56:12+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Venezuela",
@@ -1354,24 +1381,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-10T19:36:02+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Chypre",
-"titre": "Chypre : les deux dirigeants conviennent d'ouvrir deux nouveaux passages dans la zone tampon de l'ONU",
-"url": "actualites/monde/articles/chypre-deux-nouveaux-points-passage-zone-tampon-2026.html",
-"image": "actualites/monde/images/chypre-deux-nouveaux-points-passage-zone-tampon-2026.webp",
-"date": "2026-11-10T19:28:48+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Chine",
-"titre": "Chine : Pékin prolonge jusqu'au 10 janvier la suspension de ses restrictions sur les terres rares",
-"url": "actualites/monde/articles/chine-etats-unis-terres-rares-suspension-prolongee-2026.html",
-"image": "actualites/monde/images/chine-etats-unis-terres-rares-suspension-prolongee-2026.webp",
-"date": "2026-11-10T19:24:15+00:00"
-},
-{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Allemagne",
@@ -1388,15 +1397,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/australia-albanese-regulateur-surete-ia-2026.html",
 "image": "actualites/en/images/australia-albanese-regulateur-surete-ia-2026.webp",
 "date": "2026-11-10T19:11:56+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Nvidia ouvre une enquête sur son PDG Jensen Huang après des soupçons d'espionnage chinois",
-"url": "actualites/monde/articles/nvidia-enquete-jensen-huang-espionnage-chine-2026.html",
-"image": "actualites/monde/images/nvidia-enquete-jensen-huang-espionnage-chine-2026.webp",
-"date": "2026-11-10T05:42:12+00:00"
 },
 {
 "t": "es",
