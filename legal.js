@@ -1,59 +1,49 @@
-/* Pages légales : construit le menu des documents et le sommaire
-   (« Sur cette page ») à partir des titres h2 de l'article. */
+/* Pages légales (maquette validée par le propriétaire, 15 décembre 2026) : numéros des articles en pastille,
+   sommaire à gauche (#lg-sommaire), ligne « N articles · M min de lecture » (#lg-meta), article en cours surligné.
+   Les onglets entre documents sont écrits dans la page. */
 (function () {
   'use strict';
-  var main = document.querySelector('main');
-  var article = main && main.querySelector('article');
+  var article = document.querySelector('.lg-page article');
   if (!article) return;
+  var titres = Array.prototype.slice.call(article.querySelectorAll('h2'));
+  var som = document.getElementById('lg-sommaire');
 
-  var DOCS = [
-    ['mentions-legales.html', 'Mentions légales'],
-    ['cgu.html', 'CGU'],
-    ['cgv.html', 'CGV'],
-    ['confidentialite.html', 'Confidentialité & cookies']
-  ];
-  var fichier = (location.pathname.split('/').pop() || '').toLowerCase();
-  if (fichier.indexOf('.') === -1) fichier += '.html';
-
-  var cote = document.createElement('aside');
-  cote.className = 'legal-side';
-
-  var docs = document.createElement('div');
-  docs.setAttribute('role', 'navigation');
-  docs.className = 'legal-docs';
-  docs.setAttribute('aria-label', 'Documents légaux');
-  var t1 = document.createElement('div');
-  t1.className = 'legal-titre';
-  t1.textContent = 'Documents';
-  docs.appendChild(t1);
-  DOCS.forEach(function (d) {
-    var a = document.createElement('a');
-    a.href = d[0];
-    a.textContent = d[1];
-    if (d[0] === fichier) a.className = 'cur';
-    docs.appendChild(a);
+  titres.forEach(function (h, i) {
+    if (!h.id) h.id = 'article-' + (i + 1);
+    var m = /^\s*(\d+)\.\s*/.exec(h.textContent);
+    var n = m ? m[1] : String(i + 1);
+    if (m) h.innerHTML = h.innerHTML.replace(/^\s*\d+\.\s*/, '');
+    h.dataset.n = n;
+    var s = document.createElement('span');
+    s.className = 'lg-n';
+    s.textContent = (n.length < 2 ? '0' : '') + n;
+    h.insertBefore(s, h.firstChild);
   });
-  cote.appendChild(docs);
 
-  var titres = article.querySelectorAll('h2');
-  if (titres.length > 1) {
-    var toc = document.createElement('div');
-    toc.setAttribute('role', 'navigation');
-    toc.className = 'legal-toc';
-    toc.setAttribute('aria-label', 'Sur cette page');
-    var t2 = document.createElement('div');
-    t2.className = 'legal-titre';
-    t2.textContent = 'Sur cette page';
-    toc.appendChild(t2);
-    Array.prototype.forEach.call(titres, function (h, i) {
-      if (!h.id) h.id = 'section-' + (i + 1);
-      var a = document.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = h.textContent;
-      toc.appendChild(a);
-    });
-    cote.appendChild(toc);
+  var mots = (article.textContent || '').trim().split(/\s+/).length;
+  var meta = document.getElementById('lg-meta');
+  if (meta) meta.textContent = (titres.length ? titres.length + ' article' + (titres.length > 1 ? 's' : '') + ' · ' : '') +
+    Math.max(1, Math.round(mots / 220)) + ' min de lecture';
+
+  if (!som || titres.length < 2) { if (som) som.style.display = 'none'; return; }
+  som.innerHTML = '<div class="m">Sommaire</div>';
+  var liens = titres.map(function (h) {
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    var t = h.cloneNode(true);
+    var n = t.querySelector('.lg-n');
+    if (n) n.parentNode.removeChild(n);
+    a.innerHTML = '<i>' + (h.dataset.n.length < 2 ? '0' : '') + h.dataset.n + '</i><span></span>';
+    a.lastChild.textContent = t.textContent.trim();
+    som.appendChild(a);
+    return a;
+  });
+
+  function suivre() {
+    var cur = 0;
+    titres.forEach(function (h, i) { if (h.getBoundingClientRect().top < 140) cur = i; });
+    liens.forEach(function (a, i) { a.classList.toggle('cur', i === cur); });
   }
-
-  main.insertBefore(cote, article);
+  window.addEventListener('scroll', suivre, { passive: true });
+  suivre();
 })();
