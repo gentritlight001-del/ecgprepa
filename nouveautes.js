@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "G20",
+"titre": "G20 : la Déclaration de Doral mise sur la croissance, sans Ukraine ni climat, et sans le Brésil",
+"url": "actualites/monde/articles/monde-g20-declaration-doral-bresil-refuse-2026.html",
+"image": "actualites/monde/images/monde-g20-declaration-doral-bresil-refuse-2026.webp",
+"date": "2026-12-16T20:32:51+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Brésil",
 "titre": "Mort de Raoni, le chef kayapó qui avait fait de l'Amazonie une cause mondiale, à environ 94 ans",
 "url": "actualites/monde/articles/monde-raoni-metuktire-mort-2026.html",
@@ -1325,15 +1334,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/haiti-salvador-operation-400-mawozo-2026.html",
 "image": "actualites/es/images/haiti-salvador-operation-400-mawozo-2026.webp",
 "date": "2026-11-11T13:26:10+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Ukraine",
-"titre": "Abou Dhabi : Russes et Ukrainiens reprennent les pourparlers sous médiation américaine",
-"url": "actualites/monde/articles/ukraine-russie-pourparlers-abou-dhabi-2026.html",
-"image": "actualites/monde/images/ukraine-russie-pourparlers-abou-dhabi-2026.webp",
-"date": "2026-11-11T13:15:53+00:00"
 },
 {
 "t": "de",
