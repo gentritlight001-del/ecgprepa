@@ -100,7 +100,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 700,
+        'hauteur_idees': 646,
         'ligne': 'États-Unis · Fiche 17 · à lire en 10 minutes',
         'maj': '16 décembre 2026',
         'titre_h1': 'Le rêve<br>américain',
@@ -209,7 +209,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 640,
+        'hauteur_idees': 644,
         'ligne': 'United States · Fiche 17 · 10-minute read',
         'maj': '16 December 2026',
         'titre_h1': 'The American<br>Dream',
