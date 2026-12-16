@@ -35,6 +35,38 @@ vers 1959 (domaine public, auteur inconnu) ; usine Packard de Detroit, 25 octobr
 accounts, 28 janvier 2026 (Daniel Torok, Maison-Blanche).
 Liens des sources (NAR, AP-NORC, IRS) non testables depuis la session, pris dans les résultats de recherche. Vidéo CBC News
 vérifiée par oEmbed.
+16 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`), avec ses exemples en rouge (`exm`) expliqués au
+survol (EXPL_FR / EXPL_EN) et cinq personnes en bleu (Lincoln, Douglass, Levitt, Chetty, Trump). Les 4 chiffres et les 5 dates
+(Homestead Act, GI Bill, Fair Housing Act, Lehman, Biden v. Nebraska) ne reviennent pas dans le cours. Ne traite pas Migrant
+Mother (fiche 18), l'immigration (19), Shelley v. Kraemer (fiche 03), le GI Bill et Roosevelt (fiches 04 et 32).
+Vérifié le 16 décembre 2026 (recherche web) : message de Lincoln au Congrès du 4 juillet 1861 (« an unfettered start, and a fair
+chance, in the race of life », fragment confirmé sur le texte de Fordham ; « leading object » confirmé) ; photo NARA 541927 « soupe
+populaire ouverte à Chicago par Al Capone », février 1931, enseigne « Free Soup, Coffee and Doughnuts for the Unemployed » (boutique
+du 935 South State Street, ouverte à la mi-novembre 1930 d'après Mental Floss ; History.com : la presse n'a jamais vu Capone sur
+place) ; Ragged Dick (feuilleton 1867, livre 1868 : Dick sauve de la noyade le fils d'un négociant, James Rockwell, qui lui offre une
+place ; chance et « pluck » d'après Wikipédia, EBSCO, GradeSaver) ; Douglass, conférence « Self-Made Men » (premières versions en
+février 1859, donnée sur trente-cinq ans, citations « no such men as self-made men » et « under peculiar difficulties and without
+the ordinary helps of favoring circumstances », Teaching American History, texte de Carlisle) ; FHA et redlining (le manuel met en
+garde contre l'« infiltration of inharmonious racial or nationality groups », Michigan State University Extension ; cartes du HOLC
+et évaluations propres de la FHA, NBER w29244, Fishback et al. 2023 : les quartiers noirs sont presque toujours les plus mal notés) ;
+Levittown : travaux commencés le 1er juillet 1947, environ 17 000 maisons, 30 maisons par jour en juillet 1948, 7 990 $ (Henretta),
+clause réservant la maison aux « membres de la race caucasienne » ; famille Myers à Levittown (Pennsylvanie), août 1957, plusieurs jours de
+harcèlement, la police d'État intervient (Commission historique de Pennsylvanie, Inquirer) ; Moving to Opportunity (1994-1998, Baltimore,
+Boston, Chicago, Los Angeles, New York, 4 604 familles, trois groupes tirés au sort ; enfants de moins de 13 ans : revenu supérieur de
+31 % pour ceux qui ont réellement déménagé, Chetty, Hendren et Katz, AER 2016) ; Atlas des opportunités (NBER w25147, 2018 : données
+1989-2015, quartiers d'environ 4 250 habitants en moyenne, taux d'emploi des adultes du quartier plus lié à la mobilité que la
+croissance locale de l'emploi) ; Dell, 2 décembre 2025, 6,25 milliards de dollars, 250 dollars pour 25 millions d'enfants de 10 ans et
+moins nés avant 2025, quartiers à revenu médian inférieur à 150 000 dollars, comptes à ouvrir par les parents (NPR, Maison-Blanche) ;
+Trump accounts : 1 000 dollars pour les enfants nés de 2025 à 2028 sur demande des parents (formulaire 4547), plafond de 5 000 dollars
+par an pour les autres versements, projet de règlement du 6 mars 2026 (IRS).
+De mémoire (non revérifié) : Lincoln né dans une cabane de rondins du Kentucky en 1809 et à peine un an d'école ; avant les années
+1930, gros apport et prêt court ; HOLC créé en 1933 ; Levitt et son père et son frère, logements pour ouvriers des chantiers navals
+pendant la guerre ; Chetty né en 1979 ; dates de vie de Levitt (1907-1994) ; Dick qui dort dans des caisses et joue son argent ;
+Douglass qui répète la conférence jusqu'à la fin de sa vie ; loi budgétaire signée le 4 juillet 2025.
+Portraits : Lincoln, Douglass (réutilisés, fiche 02) ; Trump (réutilisé, fiche 09) ; Levitt, « William J. Levitt in 1951.jpg »
+(Commons, domaine public car publié aux États-Unis entre 1931 et 1963 sans renouvellement ; la même photo est revendiquée par Getty
+et Alamy : signalé) ; Chetty, « Raj Chetty recieving the 2019 A.SK Social Science Award.png » (Wissenschaftszentrum Berlin, CC BY 3.0,
+recadré).
 """
 
 FICHE = {
