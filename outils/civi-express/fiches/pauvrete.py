@@ -27,6 +27,31 @@ De mémoire (histoire classique, non revérifiée en ligne) : seuil de Mollie Or
 panier alimentaire) ; discours de Johnson du 8 janvier 1964 (« unconditional war on poverty ») ; « welfare queen » de Reagan
 pendant la campagne de 1976 ; EITC créé par le Tax Reduction Act signé le 29 mars 1975 ; premiers versements mensuels du
 crédit d'impôt pour enfant le 15 juillet 2021 (300 dollars par enfant de moins de 6 ans), derniers en décembre 2021.
+
+16 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`), avec ses exemples en rouge (`exm`) expliqués au
+survol (EXPL_FR / EXPL_EN) et quatre personnes en bleu (Orshansky, Romney, Reagan, Ehrenreich ; portraits `pauv-portrait-*.webp`,
+Reagan réutilise `guerrefroide-portrait-reagan.webp`). Les nombres des « 4 chiffres » et les « 5 dates » n'y figurent pas.
+Vérifié le 16 décembre 2026 (recherche web) : seuil d'Orshansky (panier alimentaire économique du ministère de l'Agriculture
+× 3, enquête de 1955, × 3,7 pour deux personnes ; articles de juillet 1963 et janvier 1965 ; adopté en mai 1965 par l'Office of
+Economic Opportunity) ; mesure supplémentaire (rapport de l'Académie des sciences de 1995, premiers chiffres en novembre 2011) ;
+Family Security Act de Romney (février 2021, versements par la Sécurité sociale) ; Manchin sur Fox News Sunday, 19 décembre 2021
+(inflation, plafond de revenus) ; crédit remboursable, versé pour moitié chaque mois en 2021 ; Linda Taylor (condamnée le 17 mars
+1977, fraude et faux témoignage, 150 000 $ cités par Reagan en janvier 1976, surnom donné par un journal de Chicago en 1974) ;
+« Keep your government hands off my Medicare » (Simpsonville, été 2009, Bob Inglis) ; Fight for $15 (29 novembre 2012, New York) et
+vote de Seattle (2 juin 2014, unanimité, application par étapes) ; Arkansas (obligation de travail depuis juin 2018, environ
+18 000 personnes sans couverture, jugement Boasberg du 27 mars 2019) ; Pathways (Géorgie, 1er juillet 2023, seul État, inscrits
+peu nombreux, plus de 50 millions de dollars pour le système d'inscription, d'après NPR) ; loi de 2025 : 80 heures par mois dès le
+1er janvier 2027 (adultes de 19 à 64 ans de l'extension de Medicaid), bons alimentaires jusqu'à 64 ans, parents d'enfants de 14 ans
+et plus.
+De mémoire (non revérifié) : part de l'alimentation d'environ un dixième des dépenses des ménages ; Orshansky fille d'immigrés
+ukrainiens, Hunter College, passage par le ministère de l'Agriculture, sa lecture du seuil comme « trop peu » ; seuil du crédit
+d'impôt avant 2021 (salaires) ; les trois emplois de Barbara Ehrenreich (serveuse en Floride, ménage et maison de retraite dans le
+Maine, Walmart au Minnesota, fin des années 1990, livre de 2001) et son doctorat de biologie cellulaire ; premier budget de Reagan
+(1981) réduisant bons alimentaires et aides aux familles ; Romney ancien gouverneur du Massachusetts, candidat de 2012 ; la hausse
+du crédit d'impôt « fortement relevé » ; mouvement Fight for $15 gagnant aussi des aides à domicile et des employés d'aéroport.
+Portraits : Orshansky, portrait de 1967 (Social Security Administration, domaine public, vignette de 500 px, faible définition) ;
+Romney, portrait officiel du Sénat de 2019 (domaine public) ; Ehrenreich, photo de David Shankbone, septembre 2006, CC BY-SA 2.5
+(attribution exigée : à signaler), recadrée ; Reagan : voir la fiche 05.
 """
 
 FICHE = {
@@ -93,7 +118,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 600,
+        'hauteur_idees': 644,
         'ligne': 'États-Unis · Fiche 18 · à lire en 10 minutes',
         'maj': '16 décembre 2026',
         'titre_h1': 'La pauvreté et<br>les inégalités',
@@ -202,7 +227,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 560,
+        'hauteur_idees': 619,
         'ligne': 'United States · Fiche 18 · 10-minute read',
         'maj': '16 December 2026',
         'titre_h1': 'Poverty and<br>inequality',
