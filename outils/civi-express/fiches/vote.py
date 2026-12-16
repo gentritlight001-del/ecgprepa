@@ -28,6 +28,27 @@ de Floride adopté le 6 novembre 2018, puis loi de 2019 sur le paiement des amen
 citation d'Earl Warren, Reynolds v. Sims, 15 juin 1964.
 Liens des sources (Votebeat, Roll Call, PBS) non testables depuis la session (sites bloqués), pris dans les résultats de
 recherche. Vidéo France 24 English vérifiée par oEmbed.
+
+16 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`), avec ses exemples en rouge (`exm`) et cinq personnes en bleu
+(Douglass, Roberts, Ginsburg, Gerry, Trump) expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']). Ne reprend ni les dates
+des « 5 dates » ni les nombres des « 4 chiffres ».
+Vérifié le 16 décembre 2026 (recherche web) : Indiana, Sénat rejette la carte le 11 décembre 2025, 31 contre 19, dont 21 républicains
+(PBS, CBS, Axios) ; Texas : le procureur général annonce l'application de la loi d'identité quelques heures après Shelby County, 25 juin
+2013 (Texas Tribune, KUT, HuffPost), loi assouplie en 2017 ; Rucho : propos de David Lewis sur 10 républicains et 3 démocrates, arrêt
+5 contre 4 (Ballotpedia) ; Maryland : 6e district redessiné, carte signée par O'Malley le 20 octobre 2011, Bartlett visé (NPR, Washington
+Times) ; Alabama : 31 bureaux de permis fermés en 2015, comtés de la « ceinture noire », réouverture un à deux jours par mois après
+l'accord avec le ministère des Transports (Brennan Center, NPR) ; Texas, retour des démocrates le 18 août 2025, amendes de 500 $ par
+jour, mandats d'arrêt civils (Texas Tribune, CBS) ; Floride : amendement 4 du 6 novembre 2018, loi SB 7066 signée le 28 juin 2019,
+799 000 signatures (Ballotpedia, Sénat de Floride) ; Dakota du Nord seul État sans inscription (secrétaire d'État) ; Oregon, mesure 60
+du 3 novembre 1998 ; Gerry, caricature du 26 mars 1812 ; Roberts « things have changed dramatically », parapluie de Ginsburg.
+De mémoire (non revérifié) : Douglass « What the Black Man Wants » (date incertaine, janvier ou avril 1865) ; Dakota du Nord sans
+inscription depuis 1951 (Wikipédia) ; essais locaux de vote par la poste en Oregon dans les années 1980 ; cartes de la Caroline du Nord
+rejetées pour critères raciaux avant février 2016 ; carte d'étudiant refusée au Texas ; Bartlett battu en 2012 ; 88 républicains sur 150 à
+la Chambre du Texas et quorum des deux tiers ; Indiana : neuf sièges dont sept républicains ; jugement du juge fédéral puis arrêt de la
+cour d'appel (2020, 2021) sur les amendes en Floride ; Maine et Vermont (vote depuis la prison) ; Sanders en 2019 ; refus de Gerry de
+signer la Constitution (1787) ; Ginsburg et le projet de l'ACLU (1972) ; Congrès et la loi de 2006.
+Portraits : Ginsburg par Steve Petteway (Cour suprême, 2016, domaine public) ; Gerry, peinture de John Vanderlyn (domaine public) ;
+Douglass, Roberts et Trump réutilisent `esclavage-`, `cour-` et `pres-portrait-*.webp`.
 """
 
 FICHE = {
