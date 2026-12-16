@@ -139,7 +139,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 600,
+        'hauteur_idees': 620,
         'ligne': 'États-Unis · Fiche 23 · à lire en 10 minutes',
         'maj': '16 décembre 2026',
         'titre_h1': 'Black Lives Matter et les violences policières',
@@ -246,7 +246,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 600,
+        'hauteur_idees': 620,
         'ligne': 'United States · Fiche 23 · 10-minute read',
         'maj': '16 December 2026',
         'titre_h1': 'Black Lives Matter and police violence',
