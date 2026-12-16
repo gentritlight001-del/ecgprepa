@@ -135,7 +135,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'hauteur_idees': 600,
+        'hauteur_idees': 670,
         'ligne': 'États-Unis · Fiche 13 · à lire en 10 minutes',
         'maj': '16 décembre 2026',
         'titre_h1': 'L’argent<br>en politique',
@@ -251,7 +251,7 @@ TEXTE = {
         ],
     },
     'en': {
-        'hauteur_idees': 560,
+        'hauteur_idees': 644,
         'ligne': 'United States · Fiche 13 · 10-minute read',
         'maj': '16 December 2026',
         'titre_h1': 'Money<br>in politics',
