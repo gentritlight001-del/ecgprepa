@@ -1,5 +1,27 @@
 """Fiche express États-Unis n° 21 : Les minorités (décembre 2026).
 
+Convertie le 16 décembre 2026 au format « exemples et personnes expliqués au survol » (voir la fin du module : COURS_FR/EN,
+EXPL_FR/EN, personnes). Faits ajoutés, vérifiés en ligne le 16 décembre 2026 (résultats de recherche, pages souvent bloquées) :
+traité de New Echota (signé le 29 décembre 1835 par une vingtaine de Cherokees du « Treaty Party », Ross : plus de 15 000
+signatures, NPS) ; photos « avant et après » de Carlisle (Choate, Pratt s’en sert pour obtenir fonds et soutien : Dickinson
+College, Smarthistory) ; ICWA (1978 : 25 à 35 % des enfants retirés, 90 % placés hors famille indienne ; Haaland v. Brackeen,
+7 contre 2, 2023) ; initiative de Deb Haaland du 22 juin 2021 et tournée « Road to Healing » (12 étapes, 2022-2023) ; questions
+27 et 28 du questionnaire de loyauté de 1943 et Tule Lake (Densho) ; 442e régiment, 21 Médailles d’honneur en 2000 (Army,
+Smithsonian) ; « Hispanic » : loi de 1976, directive 15 de l’OMB (1977), recensement de 1980 ; Miami-Dade 2024 (Trump +11,4
+selon Florida Politics, Clinton +29 en 2016, premier républicain depuis 1988 : WLRN, Axios) ; Vincent Chin (19-23 juin 1982,
+probation de trois ans et 3 000 dollars d’amende, ACJ de Helen Zia : NPS, History, NPR).
+De mémoire, NON revérifié : vote du Sénat sur New Echota « à une voix près » (mai 1836) et délai de mai 1838 ; Worcester
+condamné à quatre ans de travaux forcés ; Fort Marion (1875), Pratt écarté en 1904 ; priorité du traité de Fort Jackson (Creeks,
+1814) ; Jackson élu en 1828 ; Mineta interné à Heart Mountain à dix ans, opposé au profilage après le 11 septembre ; Inouye
+« jeune officier » ; sauvetage du « Lost Battalion » dans les Vosges ; Rubio né à Miami en 1971 ; Haaland (Laguna Pueblo, première
+Amérindienne ministre, mars 2021) ; Ebens et Nitz plaident coupables d’homicide involontaire, procès fédéral de 1984 sans
+prison ; rôle des élus latinos du Congrès en 1976.
+Portraits (carrés 600 px) : Jackson, Ralph E. W. Earl, vers 1837, domaine public ; Pratt, photographie de la fiche Commons
+« Lieut Richard Henry Pratt… 1879 » (Smithsonian NAA, indiquée domaine public ; l’image montre un homme plus âgé, date de la
+fiche à confirmer) ; Haaland, portrait officiel du département de l’Intérieur ; Mineta, portrait officiel du département des
+Transports ; Rubio, portrait officiel du département d’État (janvier 2025) : les trois derniers, œuvres du gouvernement
+fédéral, domaine public.
+
 Faite à la demande du propriétaire (« fiche 21 »), le 7 décembre 2026. Périmètre : Amérindiens, Latinos, Asio-Américains
 (description de la carte). Ne reprend ni l'esclavage, la ségrégation et le droit de vote des Noirs (fiches 02, 03, 14), ni
 l'histoire de l'immigration, l'exclusion des Chinois de 1882 et les lois de 1924 et 1965 (fiche 19), ni la frontière, le
@@ -60,6 +82,9 @@ FICHE = {
         'internement': 'images/minorites-mochida.webp',
         'latinos': 'images/minor-latinos.webp',
         'haine': 'images/minor-stop-asian-hate.webp',
+        'p_jackson': 'images/minor-portrait-jackson.webp', 'p_pratt': 'images/minor-portrait-pratt.webp',
+        'p_haaland': 'images/minor-portrait-haaland.webp', 'p_mineta': 'images/minor-portrait-mineta.webp',
+        'p_rubio': 'images/minor-portrait-rubio.webp',
         'article': '../../../../actualites/en/images/bad-bunny-superbowl-2026.webp',
     },
     'mots': [
@@ -96,8 +121,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'États-Unis · Fiche 21 · à lire en 5 minutes',
-        'maj': '7 décembre 2026',
+        'hauteur_idees': 644,
+        'ligne': 'États-Unis · Fiche 21 · à lire en 10 minutes',
+        'maj': '16 décembre 2026',
         'titre_h1': 'Les minorités',
         'intro': ('Plus de <strong>quatre Américains sur dix</strong> appartiennent aujourd’hui à une minorité. Mais le mot '
                   'range ensemble des histoires qui n’ont rien de commun : des nations conquises sur leur propre sol, des '
@@ -201,8 +227,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United States · Fiche 21 · 5-minute read',
-        'maj': '7 December 2026',
+        'hauteur_idees': 619,
+        'ligne': 'United States · Fiche 21 · 10-minute read',
+        'maj': '16 December 2026',
         'titre_h1': 'Minorities in America',
         'intro': ('More than <strong>four Americans in ten</strong> now belong to a minority. But the word lumps together '
                   'stories that have nothing in common: nations conquered on their own land, immigrants from Latin America '
@@ -304,4 +331,217 @@ TEXTE = {
                        'schools, a “sin” that lasted <strong>150 years</strong>.')},
         ],
     },
+}
+
+
+# Idées écrites « comme un cours » (16 décembre 2026) : deux paragraphes par idée, exemples en rouge (<b class="exm">),
+# personnes en bleu (<b class="prs" data-p="...">), expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']).
+COURS_FR = [
+    ['Les Amérindiens ne sont pas arrivés aux États-Unis : ce sont les États-Unis qui sont arrivés chez eux. Dans les années 1820, des planteurs du Sud veulent les terres des grandes nations du Sud-Est, et le président <b class="prs" data-p="jackson">Andrew Jackson</b> leur donne raison : la loi permet d’échanger ces terres contre d’autres, <strong>à l’ouest du Mississippi</strong>. Chez les Cherokees, le traité est signé fin 1835 à <b class="exm">New Echota</b> par une petite faction, contre l’avis de leur chef John Ross, qui réunit des milliers de signatures pour le faire annuler. Le Sénat le ratifie quand même.',
+     'Pourtant les nations ne disparaissent pas. Dès 1832, dans <b class="exm">l’affaire Worcester</b>, la Cour suprême juge que la Géorgie n’a <strong>aucun pouvoir sur le territoire cherokee</strong> : seul le gouvernement fédéral peut traiter avec la nation. Washington ne fait pas appliquer l’arrêt, mais le principe reste. C’est pourquoi une tribu a encore aujourd’hui son gouvernement, sa police et ses tribunaux : <strong>une nation à l’intérieur du pays</strong>, liée à lui par des traités.'],
+    ['Quand les guerres indiennes s’achèvent, Washington change de méthode : plutôt que de vaincre les Amérindiens, il veut les faire disparaître <strong>en tant que peuples</strong>. L’officier <b class="prs" data-p="pratt">Richard Henry Pratt</b> en fait un programme à l’école de Carlisle : nom anglais, uniforme, cheveux coupés, langue interdite. Pour que le Congrès continue à payer, il fait photographier les enfants à leur arrivée, puis quelques mois plus tard : <b class="exm">les photos « avant et après »</b>. <strong>Le but est de prouver qu’on peut changer un Indien en Américain.</strong>',
+     'Les dégâts durent bien plus longtemps que les écoles. Dans les années 1970, on découvre que les services sociaux placent une part énorme des enfants amérindiens dans des familles qui ne le sont pas : <b class="exm">l’Indian Child Welfare Act</b> de 1978 donne la priorité aux familles et aux tribus. Quand <b class="prs" data-p="haaland">Deb Haaland</b>, première Amérindienne ministre, lance en 2021 l’enquête sur les pensionnats, <strong>elle rouvre une histoire que le pays avait laissée aux familles</strong>.'],
+    ['Le décret de février 1942 ne nomme aucun peuple, mais il ne sera appliqué <strong>qu’aux Japonais de la côte Ouest</strong>. Les familles ont quelques jours pour vendre ferme ou commerce et partir avec une valise : presque tout ce qu’ils laissent est perdu. Dans les camps, l’armée veut savoir qui est loyal : début 1943, tous les adultes remplissent <b class="exm">le questionnaire de loyauté</b>. Un citoyen né en Californie doit donc <strong>prouver son patriotisme après avoir été enfermé</strong>, et ceux qui répondent mal sont envoyés dans un camp à part.',
+     'Pendant ce temps, des jeunes s’engagent. <b class="exm">Le 442e régiment d’infanterie</b>, formé de Nisei, se bat en Italie et en France pendant que leurs familles vivent derrière des barbelés. Les enfants, eux, grandissent avec ce souvenir : <b class="prs" data-p="mineta">Norman Mineta</b>, interné à dix ans, devient ministre des Transports en 2001. <strong>L’appartenance se juge sur le visage</strong> : il s’en souviendra le jour où tout un pays aura peur d’un autre groupe.'],
+    ['Le mot « hispanique » est une invention administrative. Jusqu’aux années 1970, Washington parle de « population de langue espagnole » ; une loi de 1976 ordonne de la compter, et le recensement de 1980 pose pour la première fois la question à tous. <b class="exm">L’étiquette « Hispanic »</b> regroupe Mexicains, Cubains, Portoricains, Dominicains et Salvadoriens, qui n’ont ni la même histoire, ni le même statut, ni la même langue de tous les jours. <strong>Une catégorie de statistique n’est pas un peuple.</strong>',
+     'Cette diversité se voit dans les urnes. Les Cubains arrivés après 1959 ont été accueillis en exilés du communisme et votent depuis longtemps à droite. <b class="prs" data-p="rubio">Marco Rubio</b>, fils d’immigrés cubains, en a fait un tremplin pour le Sénat puis pour le département d’État. En 2024, <b class="exm">Miami-Dade</b>, comté à majorité latino, vote pour un républicain pour la première fois depuis 1988. <strong>Chaque communauté a ses raisons de voter</strong> : le vote latino n’existe qu’au pluriel.'],
+    ['Au milieu des années 1960, le sociologue William Petersen publie dans un grand magazine <b class="exm">l’article « Success Story »</b> sur les Japonais-Américains : sortis des camps ruinés, ils auraient réussi par le travail, la famille et le silence. Le texte arrive au moment où les Noirs réclament l’égalité, et on le lit comme une leçon qui leur est adressée. <strong>Louer une minorité sert à reprocher aux autres de se plaindre</strong>, et fait oublier que la première avait été enfermée vingt ans plus tôt.',
+     'Le cliché ne protège pas de la haine. En juin 1982 à Detroit, en pleine crise de l’industrie automobile, deux ouvriers blancs battent à mort <b class="exm">Vincent Chin</b>, un jeune Américain d’origine chinoise qu’ils prennent pour un Japonais. Ils s’en tirent avec une peine de probation et une amende. <strong>Aux yeux de ses agresseurs, il n’était pas un « modèle » mais un étranger</strong> : l’affaire fait naître un mouvement qui unit pour la première fois des Asio-Américains d’origines différentes.'],
+]
+
+COURS_EN = [
+    ['Native Americans did not come to the United States: the United States came to them. In the 1820s, Southern planters want the lands of the great nations of the Southeast, and President <b class="prs" data-p="jackson">Andrew Jackson</b> sides with them: the law lets the government swap those lands for others <strong>west of the Mississippi</strong>. Among the Cherokee, the treaty is signed at <b class="exm">New Echota</b> in late 1835 by a small faction, against the advice of their chief John Ross, who gathers thousands of signatures to have it cancelled. The Senate ratifies it anyway.',
+     'Yet the nations do not vanish. As early as 1832, in <b class="exm">the Worcester case</b>, the Supreme Court rules that Georgia has <strong>no power over Cherokee territory</strong>: only the federal government can deal with the nation. Washington does not enforce the ruling, but the principle stays. That is why a tribe still has its own government, police and courts today: <strong>a nation inside the country</strong>, tied to it by treaties.'],
+    ['When the Indian wars end, Washington changes method: rather than defeat Native Americans, it wants them to disappear <strong>as peoples</strong>. The officer <b class="prs" data-p="pratt">Richard Henry Pratt</b> turns this into a program at the Carlisle school: English name, uniform, cut hair, language banned. To keep Congress paying, he has the children photographed on arrival, then a few months later: <b class="exm">the “before and after” photographs</b>. <strong>The aim is to prove that an Indian can be turned into an American.</strong>',
+     'The damage outlasts the schools. In the 1970s, it emerges that social services place a huge share of Native children with families that are not Native: <b class="exm">the Indian Child Welfare Act</b> of 1978 gives priority to families and tribes. When <b class="prs" data-p="haaland">Deb Haaland</b>, the first Native American cabinet secretary, launches the boarding school investigation in 2021, <strong>she reopens a history the country had left to the families</strong>.'],
+    ['The February 1942 order names no people, but it will be applied <strong>only to Japanese Americans on the West Coast</strong>. Families have a few days to sell their farm or shop and leave with one suitcase: almost everything left behind is lost. In the camps, the army wants to know who is loyal: in early 1943, every adult fills out <b class="exm">the loyalty questionnaire</b>. A citizen born in California must therefore <strong>prove his patriotism after being locked up</strong>, and those who answer badly are sent to a separate camp. It is a test that no other American citizen is asked to pass.',
+     'Meanwhile, young men enlist. <b class="exm">The 442nd Infantry Regiment</b>, made up of Nisei, fights in Italy and France while their families live behind barbed wire. The children grow up with that memory: <b class="prs" data-p="mineta">Norman Mineta</b>, interned at ten, becomes Secretary of Transportation in 2001. <strong>Belonging is judged on the face</strong>: he will remember it the day a whole country fears another group.'],
+    ['The word “Hispanic” is an administrative invention. Until the 1970s, Washington spoke of the “Spanish-speaking population”; a 1976 law ordered it to be counted, and the 1980 census asked everyone the question for the first time. <b class="exm">The “Hispanic” label</b> lumps together Mexicans, Cubans, Puerto Ricans, Dominicans and Salvadorans, who share neither history, status, nor everyday language. <strong>A statistical category is not a people.</strong>',
+     'That diversity shows at the ballot box. Cubans who arrived after 1959 were welcomed as exiles from communism and have long voted on the right. <b class="prs" data-p="rubio">Marco Rubio</b>, the son of Cuban immigrants, turned this into a springboard to the Senate and then the State Department. In 2024, <b class="exm">Miami-Dade</b>, a majority-Latino county, votes for a Republican for the first time since 1988. <strong>Each community has its own reasons for voting</strong>: the Latino vote exists only in the plural.'],
+    ['In the mid-1960s, the sociologist William Petersen publishes in a major magazine <b class="exm">the “Success Story” article</b> on Japanese Americans: out of the camps and ruined, they supposedly succeeded through work, family and silence. The text lands just as Black Americans demand equality, and it is read as a lesson aimed at them. <strong>Praising one minority serves to blame the others for complaining</strong>, and makes us forget that the first had been locked up twenty years earlier.',
+     'The cliché does not shield anyone from hate. In June 1982 in Detroit, in the middle of the auto industry crisis, two white workers beat to death <b class="exm">Vincent Chin</b>, a young Chinese American they mistake for Japanese. They get probation and a fine. <strong>To his attackers, he was not a “model” but a foreigner</strong>: the case gives birth to a movement that brings together, for the first time, Asian Americans of different origins.'],
+]
+for _l, _c in (('fr', COURS_FR), ('en', COURS_EN)):
+    for _ti, _co in zip(TEXTE[_l]['idees'], _c):
+        _ti['cours'] = _co
+
+
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+
+EXPL_FR = [
+    [_e('New Echota (Géorgie) · décembre 1835-mai 1838', 'Le traité de New Echota',
+        [('frise', [('Mai 1838', 'Le délai du traité expire : l’armée rassemble les Cherokees restés sur place.', True),
+                    ('Mai 1836', 'Le Sénat ratifie le traité à une voix près.', False),
+                    ('29 décembre 1835', 'Une vingtaine de Cherokees signent, sans mandat de leur gouvernement.', False)])],
+        'Les signataires, le « parti du traité », pensent que résister est perdu d’avance et qu’il vaut mieux vendre les terres tant qu’on le peut. Mais aucun d’eux n’a été élu pour traiter au nom de la nation. John Ross et la grande majorité des Cherokees refusent le traité, et Ross réunit plus de <b>15 000 signatures</b> pour que le Congrès l’annule. En vain : il suffit au gouvernement d’avoir <b>une signature cherokee</b>, même contestée, pour déplacer tout un peuple.',
+        'The Treaty of New Echota, signed by a small Cherokee faction, was used to remove a whole nation.'),
+     _e('Washington · mars 1832', 'L’affaire Worcester',
+        [('duo', ('Ce que dit la Cour', 'La Géorgie n’a aucun pouvoir sur le territoire cherokee : seul Washington peut traiter avec la nation.'),
+                 ('Ce qui se passe ensuite', 'Washington ne fait rien pour faire respecter l’arrêt, et les déportations continuent.'))],
+        'Samuel Worcester est un missionnaire blanc. La Géorgie exige que les Blancs qui vivent chez les Cherokees aient une autorisation de l’État, et il refuse, car ce territoire n’est pas le sien. Il est condamné à quatre ans de travaux forcés. La Cour suprême, présidée par John Marshall, lui donne raison : les Cherokees forment une <b>communauté distincte</b>, dont les États ne peuvent pas changer les lois. L’arrêt reste dans le droit américain et sert encore, près de deux siècles plus tard, à défendre la <b>souveraineté des tribus</b>.',
+        'In Worcester v. Georgia, the Supreme Court held that states had no authority over Cherokee territory.')],
+    [_e('Carlisle (Pennsylvanie) · 1880-1890', 'Les photos « avant et après »',
+        [('duo', ('Ce que montre Pratt au Congrès', 'Un enfant « sauvage » devenu un élève discipliné en quelques mois.'),
+                 ('Ce qui est mis en scène', 'Le décor, la pose et les vêtements sont choisis pour accentuer le contraste.'))],
+        'Le photographe John Choate travaille pour l’école. Les images sont vendues, envoyées aux journaux et aux donateurs, et reproduites dans les brochures de l’école. Elles servent de <b>preuve de réussite</b> dans un combat politique : Pratt a besoin de fonds et de partisans, car beaucoup d’Américains jugent l’entreprise trop chère. Les enfants posent <b>sans avoir le choix</b>, et on ne sait presque rien de ce qu’ils pensaient.',
+        'Carlisle’s “before and after” photographs were propaganda meant to win political and financial support.'),
+     _e('Washington · 8 novembre 1978', 'L’Indian Child Welfare Act',
+        [('chiffres', [('25 à 35 %', 'des enfants amérindiens retirés à leur famille avant la loi', True), ('90 %', 'de ces enfants placés dans des familles non indiennes', False), ('7 contre 2', 'votes de la Cour suprême qui valident la loi en 2023', False)])],
+        'Les tribus avaient alerté le Congrès : les travailleurs sociaux jugeaient les familles indiennes avec leurs propres critères, et la pauvreté ou la vie en famille élargie suffisait à <b>retirer un enfant</b>. La loi fixe un ordre de priorité : la famille proche, puis la tribu, puis d’autres familles indiennes. En 2023, des familles blanches contestent ce régime au nom de l’égalité. La Cour suprême le maintient : la loi vise des <b>citoyens d’une nation</b>, pas une race.',
+        'The Indian Child Welfare Act of 1978 aimed to stop the removal of Native children from their families and tribes.')],
+    [_e('Camps de la War Relocation Authority · février 1943', 'Le questionnaire de loyauté',
+        [('liste', 'Les deux questions qui divisent les camps',
+          ['Question 27 : accepter de servir au combat', 'Question 28 : jurer fidélité aux États-Unis et renier l’empereur du Japon',
+           'Répondre « non » aux deux : le camp de Tule Lake', 'Répondre « oui » aux deux : s’ouvrir la voie vers la sortie'], 1)],
+        'La question 28 a un piège : <b>renoncer à l’empereur</b>, c’est admettre qu’on lui avait été fidèle. Beaucoup de Nisei, nés américains, répondent « non », ou répondent avec des réserves, pour protester contre l’enfermement. Les « no-no » sont rassemblés à <b>Tule Lake</b>, devenu un camp de séparation. La question 27 divise aussi les familles : jurer de se battre pour un pays qui vous enferme, et risquer d’être séparé des siens.',
+        'The 1943 loyalty questionnaire forced interned Japanese Americans to prove their loyalty to the country that had locked them up.'),
+     _e('Italie et France · 1944-1945', 'Le 442e régiment d’infanterie',
+        [('echange', 'Les camps de l’Ouest', 'Le front européen', 'Des familles derrière les barbelés', 'Des fils engagés dans l’armée')],
+        'Le régiment est formé en 1943 de volontaires venus des camps et d’Hawaï. Il se bat en Italie puis en France, où il délivre des soldats texans encerclés dans les Vosges au prix de lourdes pertes. Avec le 100e bataillon, il devient l’unité <b>la plus décorée</b> pour sa taille et sa durée de service, avec 21 Médailles d’honneur décernées en 2000 à des Nisei. L’un de ses jeunes officiers, Daniel Inouye, deviendra sénateur d’Hawaï : <b>le courage au combat</b> sert d’argument après guerre pour réclamer des excuses, qu’il soutiendra au Sénat.',
+        'The 442nd Regimental Combat Team, made up of Japanese Americans, became the most decorated unit of its size in US history.')],
+    [_e('Washington · 1976-1980', 'L’étiquette « Hispanic »',
+        [('frise', [('1980', 'Le recensement pose la question « d’origine hispanique » à tout le monde.', True),
+                    ('1976', 'Une loi ordonne de compter la population d’origine espagnole.', False),
+                    ('Avant 1970', 'Le gouvernement parle de population « de langue espagnole ».', False)])],
+        'Les élus latinos du Congrès réclamaient un chiffre unique, pour obtenir de l’argent fédéral et défendre les droits de leurs électeurs. Des fonctionnaires d’une commission interministérielle conçoivent une catégorie qui doit rassembler des gens très différents. Elle sert encore : on y répond en <b>cochant une case</b>. Certains préfèrent « Latino », d’autres se disent d’abord cubains, portoricains ou mexicains. Le mot masque des écarts de <b>pays d’origine, de statut et de revenu</b>.',
+        'The word “Hispanic” was created by the federal government in the 1970s to count people from very different origins.'),
+     _e('Floride · 5 novembre 2024', 'Le comté de Miami-Dade',
+        [('chiffres', [('+ 11', 'points d’avance pour Trump en 2024', True), ('+ 29', 'points d’avance pour Clinton en 2016', False)])],
+        'Le comté compte parmi les plus latinos du pays, et la communauté cubaine y est la plus nombreuse. Elle a poussé le basculement : des études de l’université internationale de Floride mesurent, chez les Cubains, une cote de popularité de Trump à son plus haut niveau. Le parti républicain a aussi investi dans l’<b>inscription des électeurs</b> et le porte-à-porte. Mais la même année, d’autres comtés latinos du Texas vont dans le même sens : le vote cubain n’est pas le seul à avoir <b>changé de camp</b>.',
+        'In 2024, Miami-Dade County voted Republican for the first time since 1988, driven by Cuban American voters.')],
+    [_e('New York · 9 janvier 1966', 'L’article « Success Story, Japanese-American Style »',
+        [('duo', ('Ce que dit l’article', 'Les Japonais-Américains réussissent par le travail et la discipline, sans demander d’aide à l’État.'),
+                 ('Ce que l’article oublie', 'La perte des biens en 1942, la discrimination qu’ils subissaient encore et les différences entre familles.'))],
+        'Le sociologue William Petersen compare les Japonais-Américains aux Noirs, qui subissent la ségrégation, et en tire une leçon de <b>morale individuelle</b>. L’article fait date : il fixe l’idée de la « minorité modèle » et la rend populaire dans la presse. Il est aussi ce que critiqueront des militants asio-américains, pour qui ce portrait <b>flatteur</b> sert à les opposer aux autres minorités, et les laisse seuls face aux difficultés qu’ils connaissent.',
+        'William Petersen’s 1966 article helped create the “model minority” stereotype of Asian Americans.'),
+     _e('Detroit · 19-23 juin 1982', 'La mort de Vincent Chin',
+        [('frise', [('1984', 'Un tribunal fédéral juge les deux hommes pour atteinte à ses droits civiques.', True),
+                    ('Mars 1983', 'Ils plaident coupables d’homicide involontaire : probation et 3 000 dollars d’amende.', False),
+                    ('Juin 1982', 'Chin est frappé à coups de batte de base-ball et meurt quatre jours plus tard.', False)])],
+        'Les deux hommes, Ronald Ebens et son beau-fils Michael Nitz, travaillaient dans l’automobile, que la concurrence japonaise ébranlait. Ils s’en prennent à Chin dans un bar en l’insultant, puis le poursuivent dehors. Aucun jour de prison : la peine choque. Une militante, <b>Helen Zia</b>, et d’autres Asio-Américains de Detroit fondent une association, qui obtient des poursuites fédérales. Le procès fédéral n’envoie finalement personne en prison, mais le <b>mouvement</b> existe désormais.',
+        'The 1982 killing of Vincent Chin showed that Asian Americans of every origin could be targeted as foreigners.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+TEXTE['fr']['personnes'] = {
+    'jackson': {'nom': 'Andrew Jackson', 'role': 'Septième président des États-Unis · 1767-1845', 'img': 'p_jackson', 'cadre': '50% 25%',
+                'visuel': [('frise', [('1830', 'Il signe la loi qui organise le déplacement des peuples du Sud-Est.', True),
+                                      ('1828', 'Il est élu, porté par les planteurs et les colons de l’Ouest.', False),
+                                      ('1814', 'Général, il impose aux Creeks vaincus une immense cession de terres.', False)])],
+                'recit': 'Héros de la frontière, il pense que les Indiens ne peuvent pas vivre au milieu des États blancs. Il présente le déplacement comme une <b>protection</b> : les mettre à l’abri, loin des colons. Mais l’échange est imposé, et les terres cédées ne sont pas des terres vides. Son nom reste attaché à la politique du déplacement.',
+                'en': 'Andrew Jackson presented the removal of Native peoples as protection, but it was a forced exchange of land.'},
+    'pratt': {'nom': 'Richard Henry Pratt', 'role': 'Officier, fondateur de l’école de Carlisle · 1840-1924', 'img': 'p_pratt', 'cadre': '50% 25%',
+              'visuel': [('frise', [('1904', 'Il est écarté de la direction de l’école, qui lui survit quatorze ans.', True),
+                                    ('1879', 'Il ouvre l’école de Carlisle dans d’anciennes casernes.', False),
+                                    ('1875', 'Il garde des prisonniers indiens en Floride et leur fait apprendre l’anglais.', False)])],
+              'recit': 'Pratt se croit <b>bienveillant</b>. Il refuse de penser que les Indiens soient inférieurs par nature : pour lui, c’est leur vie en tribu qui les enferme, et l’école doit les en arracher. Cette conviction sert à justifier l’éloignement des enfants. Elle montre qu’une politique peut faire <b>beaucoup de mal</b> au nom de l’égalité.',
+              'en': 'Richard Henry Pratt believed Native children could be “saved” only by tearing them away from their tribes.'},
+    'haaland': {'nom': 'Deb Haaland', 'role': 'Ministre de l’Intérieur · 2021-2025', 'img': 'p_haaland', 'cadre': '50% 35%',
+                'visuel': [('frise', [('2022-2023', 'Sa tournée « Road to Healing » recueille les récits des survivants.', True),
+                                      ('Juin 2021', 'Elle ordonne la première enquête fédérale sur les pensionnats.', False),
+                                      ('Mars 2021', 'Elle devient la première Amérindienne ministre.', False)])],
+                'recit': 'Membre du peuple Laguna Pueblo, elle dirige le ministère qui a <b>géré les pensionnats</b>. L’enquête qu’elle lance explore les archives du ministère lui-même, et sa tournée donne la parole aux survivants dans des salles remplies de familles. L’État écoute ainsi ces récits en douze étapes à travers le pays.',
+                'en': 'Deb Haaland ordered the first federal investigation into Indian boarding schools in 2021.'},
+    'mineta': {'nom': 'Norman Mineta', 'role': 'Ministre des Transports · 2001-2006', 'img': 'p_mineta', 'cadre': '50% 25%',
+               'visuel': [('frise', [('11 septembre 2001', 'Il fait clouer au sol tous les avions civils du pays.', True),
+                                     ('1942', 'Enfant de dix ans, il est interné avec sa famille à Heart Mountain.', False)])],
+               'recit': 'Fils d’immigrés japonais de San José, démocrate, il siège dans le gouvernement d’un président <b>républicain</b>. Après les attentats, il s’oppose à ce qu’on fouille les voyageurs d’après leur origine : il sait ce qu’une <b>méfiance collective</b> peut faire à des citoyens. Son parcours relie les camps de 1942 aux débats de l’après-11-Septembre.',
+               'en': 'Norman Mineta, interned as a boy, later argued against profiling travelers after 9/11.'},
+    'rubio': {'nom': 'Marco Rubio', 'role': 'Secrétaire d’État · depuis 2025', 'img': 'p_rubio', 'cadre': '50% 20%',
+              'visuel': [('frise', [('2025', 'Il devient le premier secrétaire d’État d’origine latino-américaine.', True),
+                                    ('2010', 'Il est élu sénateur de Floride.', False),
+                                    ('1971', 'Il naît à Miami, de parents venus de Cuba.', False)])],
+              'recit': 'Il incarne un électeur que les démocrates avaient peu envisagé : le <b>Latino conservateur</b>, qui vote à droite par attachement à sa communauté. Il défend une ligne dure envers Cuba et le Venezuela, qui parle aux exilés et à leurs enfants de Floride. Son parcours montre que la même origine peut produire des <b>choix politiques</b> opposés.',
+              'en': 'Marco Rubio, the son of Cuban immigrants, shows how Latino voters can lean right.'},
+}
+
+EXPL_EN = [
+    [_e('New Echota, Georgia · December 1835-May 1838', 'The Treaty of New Echota',
+        [('frise', [('May 1838', 'The treaty’s deadline expires: the army rounds up the Cherokee who stayed.', True),
+                    ('May 1836', 'The Senate ratifies the treaty by a single vote.', False),
+                    ('29 December 1835', 'About twenty Cherokee sign, without a mandate from their government.', False)])],
+        'The signers, the “Treaty Party”, believe resistance is hopeless and that it is better to sell the land while they can. But none of them was elected to deal on behalf of the nation. John Ross and the great majority of the Cherokee reject the treaty, and Ross gathers over <b>15,000 signatures</b> asking Congress to void it. In vain: the government only needs <b>a Cherokee signature</b>, however contested, to move a whole people.',
+        'The Treaty of New Echota, signed by a small Cherokee faction, was used to remove a whole nation.'),
+     _e('Washington · March 1832', 'The Worcester case',
+        [('duo', ('What the Court says', 'Georgia has no power over Cherokee territory: only Washington can deal with the nation.'),
+                 ('What happens next', 'Washington does nothing to enforce the ruling, and the removals go on.'))],
+        'Samuel Worcester is a white missionary. Georgia requires whites living among the Cherokee to hold a state permit, and he refuses, because that territory is not the state’s. He is sentenced to four years of hard labor. The Supreme Court, under John Marshall, sides with him: the Cherokee form a <b>distinct community</b>, whose laws the states cannot change. The ruling remains in American law and is still used, nearly two centuries later, to defend <b>tribal sovereignty</b>.',
+        'In Worcester v. Georgia, the Supreme Court held that states had no authority over Cherokee territory.')],
+    [_e('Carlisle, Pennsylvania · 1880-1890', 'The “before and after” photographs',
+        [('duo', ('What Pratt shows Congress', 'A “savage” child turned into a disciplined pupil in a few months.'),
+                 ('What is staged', 'The setting, the pose and the clothes are chosen to sharpen the contrast.'))],
+        'The photographer John Choate works for the school. The images are sold, sent to newspapers and donors, and reproduced in the school’s brochures. They serve as <b>proof of success</b> in a political fight: Pratt needs funds and supporters, because many Americans think the venture too expensive. The children pose <b>without a choice</b>, and we know almost nothing of what they thought.',
+        'Carlisle’s “before and after” photographs were propaganda meant to win political and financial support.'),
+     _e('Washington · 8 November 1978', 'The Indian Child Welfare Act',
+        [('chiffres', [('25 to 35%', 'of Native children removed from their families before the law', True), ('90%', 'of those children placed with non-Native families', False), ('7 to 2', 'Supreme Court votes upholding the law in 2023', False)])],
+        'The tribes had warned Congress: social workers judged Indian families by their own standards, and poverty or life in an extended family was enough to <b>remove a child</b>. The law sets an order of priority: close family, then the tribe, then other Indian families. In 2023, white families challenge this regime in the name of equality. The Supreme Court upholds it: the law concerns <b>citizens of a nation</b>, not a race.',
+        'The Indian Child Welfare Act of 1978 aimed to stop the removal of Native children from their families and tribes.')],
+    [_e('War Relocation Authority camps · February 1943', 'The loyalty questionnaire',
+        [('liste', 'The two questions that split the camps',
+          ['Question 27: willing to serve in combat', 'Question 28: swear allegiance to the United States and renounce the Japanese emperor',
+           'Answering “no” to both: the Tule Lake camp', 'Answering “yes” to both: a path toward leaving camp'], 1)],
+        'Question 28 has a trap: to <b>renounce the emperor</b> is to admit one had been loyal to him. Many Nisei, American-born, answer “no”, or answer with reservations, to protest their confinement. The “no-nos” are gathered at <b>Tule Lake</b>, which becomes a segregation camp. Question 27 also divides families: swearing to fight for a country that locks you up, and risking being separated from your own.',
+        'The 1943 loyalty questionnaire forced interned Japanese Americans to prove their loyalty to the country that had locked them up.'),
+     _e('Italy and France · 1944-1945', 'The 442nd Infantry Regiment',
+        [('echange', 'The western camps', 'The European front', 'Families behind barbed wire', 'Sons serving in the army')],
+        'The regiment is formed in 1943 from volunteers from the camps and from Hawaii. It fights in Italy and then France, where it rescues Texan soldiers surrounded in the Vosges at a heavy cost. With the 100th Battalion, it becomes the <b>most decorated</b> unit for its size and length of service, with 21 Medals of Honor awarded in 2000 to Nisei soldiers. One of its young officers, Daniel Inouye, will become a senator from Hawaii: <b>courage in combat</b> serves after the war as an argument to demand an apology, which he will back in the Senate.',
+        'The 442nd Regimental Combat Team, made up of Japanese Americans, became the most decorated unit of its size in US history.')],
+    [_e('Washington · 1976-1980', 'The “Hispanic” label',
+        [('frise', [('1980', 'The census asks everyone the “Hispanic origin” question.', True),
+                    ('1976', 'A law orders the count of the population of Spanish origin.', False),
+                    ('Before 1970', 'The government speaks of a “Spanish-speaking” population.', False)])],
+        'Latino members of Congress wanted a single figure, to win federal funds and defend their voters’ rights. Officials of an interagency committee design a category meant to bring together very different people. It is still used: people answer by <b>ticking a box</b>. Some prefer “Latino”, others call themselves Cuban, Puerto Rican or Mexican first. The word hides gaps in <b>country of origin, status and income</b>.',
+        'The word “Hispanic” was created by the federal government in the 1970s to count people from very different origins.'),
+     _e('Florida · 5 November 2024', 'Miami-Dade County',
+        [('chiffres', [('+ 11', 'points lead for Trump in 2024', True), ('+ 29', 'points lead for Clinton in 2016', False)])],
+        'The county is among the most Latino in the country, and the Cuban community is its largest. It drove the swing: Florida International University research measures Trump’s approval among Cubans at its highest ever. The Republican Party also invested in <b>voter registration</b> and door-knocking. But that same year, other Latino counties in Texas move the same way: the Cuban vote is not the only one that <b>changed sides</b>.',
+        'In 2024, Miami-Dade County voted Republican for the first time since 1988, driven by Cuban American voters.')],
+    [_e('New York · 9 January 1966', 'The article “Success Story, Japanese-American Style”',
+        [('duo', ('What the article says', 'Japanese Americans succeed through work and discipline, without asking the state for help.'),
+                 ('What the article forgets', 'The loss of property in 1942, the discrimination they still faced and the differences between families.'))],
+        'The sociologist William Petersen compares Japanese Americans with Black Americans, who face segregation, and draws a lesson in <b>individual morality</b>. The article becomes a landmark: it fixes the idea of the “model minority” and makes it popular in the press. It is also what Asian American activists will criticize, because this <b>flattering</b> portrait is used to set them against other minorities, and leaves them alone with the difficulties they face.',
+        'William Petersen’s 1966 article helped create the “model minority” stereotype of Asian Americans.'),
+     _e('Detroit · 19-23 June 1982', 'The death of Vincent Chin',
+        [('frise', [('1984', 'A federal court tries the two men for violating his civil rights.', True),
+                    ('March 1983', 'They plead guilty to manslaughter: probation and a $3,000 fine.', False),
+                    ('June 1982', 'Chin is beaten with a baseball bat and dies four days later.', False)])],
+        'The two men, Ronald Ebens and his stepson Michael Nitz, worked in the auto industry, which Japanese competition was shaking. They go after Chin in a bar, hurling insults, then chase him outside. Not a day in prison: the sentence shocks. An activist, <b>Helen Zia</b>, and other Asian Americans in Detroit found an association, which wins federal prosecution. In the end the federal trial sends nobody to prison, but the <b>movement</b> now exists.',
+        'The 1982 killing of Vincent Chin showed that Asian Americans of every origin could be targeted as foreigners.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'jackson': {'nom': 'Andrew Jackson', 'role': 'Seventh President of the United States · 1767-1845', 'img': 'p_jackson', 'cadre': '50% 25%',
+                'visuel': [('frise', [('1830', 'He signs the law that organizes the removal of the Southeast peoples.', True),
+                                      ('1828', 'He is elected, carried by planters and Western settlers.', False),
+                                      ('1814', 'As a general, he forces a huge land cession on the defeated Creek.', False)])],
+                'recit': 'A hero of the frontier, he thinks Indians cannot live among white states. He presents removal as <b>protection</b>: shelter them, far from settlers. But the exchange is imposed, and the lands handed over are not empty lands. His name remains tied to the policy of removal.',
+                'en': 'Andrew Jackson presented the removal of Native peoples as protection, but it was a forced exchange of land.'},
+    'pratt': {'nom': 'Richard Henry Pratt', 'role': 'Officer, founder of the Carlisle school · 1840-1924', 'img': 'p_pratt', 'cadre': '50% 25%',
+              'visuel': [('frise', [('1904', 'He is removed from the school’s leadership; it outlives him by fourteen years.', True),
+                                    ('1879', 'He opens the Carlisle school in former barracks.', False),
+                                    ('1875', 'He guards Indian prisoners in Florida and has them learn English.', False)])],
+              'recit': 'Pratt believes himself <b>benevolent</b>. He refuses to think Indians are inferior by nature: to him, it is tribal life that confines them, and the school must pull them out of it. This conviction serves to justify taking children away. It shows that a policy can do <b>great harm</b> in the name of equality.',
+              'en': 'Richard Henry Pratt believed Native children could be “saved” only by tearing them away from their tribes.'},
+    'haaland': {'nom': 'Deb Haaland', 'role': 'Secretary of the Interior · 2021-2025', 'img': 'p_haaland', 'cadre': '50% 35%',
+                'visuel': [('frise', [('2022-2023', 'Her “Road to Healing” tour gathers survivors’ accounts.', True),
+                                      ('June 2021', 'She orders the first federal investigation into the boarding schools.', False),
+                                      ('March 2021', 'She becomes the first Native American cabinet secretary.', False)])],
+                'recit': 'A member of Laguna Pueblo, she runs the department that <b>managed the boarding schools</b>. The investigation she launches explores the department’s own archives, and her tour gives survivors the floor in rooms filled with families. The state thus listens to these accounts in twelve stops across the country.',
+                'en': 'Deb Haaland ordered the first federal investigation into Indian boarding schools in 2021.'},
+    'mineta': {'nom': 'Norman Mineta', 'role': 'Secretary of Transportation · 2001-2006', 'img': 'p_mineta', 'cadre': '50% 25%',
+               'visuel': [('frise', [('11 September 2001', 'He grounds every civilian aircraft in the country.', True),
+                                     ('1942', 'At ten, he is interned with his family at Heart Mountain.', False)])],
+               'recit': 'The son of Japanese immigrants from San Jose, a Democrat, he sits in the cabinet of a <b>Republican</b> president. After the attacks, he opposes searching travelers according to their origin: he knows what <b>collective suspicion</b> can do to citizens. His career links the camps of 1942 to the debates after 9/11.',
+               'en': 'Norman Mineta, interned as a boy, later argued against profiling travelers after 9/11.'},
+    'rubio': {'nom': 'Marco Rubio', 'role': 'Secretary of State · since 2025', 'img': 'p_rubio', 'cadre': '50% 20%',
+              'visuel': [('frise', [('2025', 'He becomes the first Secretary of State of Latin American descent.', True),
+                                    ('2010', 'He is elected Senator from Florida.', False),
+                                    ('1971', 'He is born in Miami to parents from Cuba.', False)])],
+              'recit': 'He embodies a voter Democrats had barely considered: the <b>conservative Latino</b>, who votes right out of attachment to his community. He takes a hard line on Cuba and Venezuela, which speaks to exiles and their children in Florida. His career shows that the same origin can produce opposite <b>political choices</b>.',
+              'en': 'Marco Rubio, the son of Cuban immigrants, shows how Latino voters can lean right.'},
 }
