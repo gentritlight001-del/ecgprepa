@@ -27,6 +27,31 @@ De mémoire (histoire classique, non revérifiée en ligne) : seuil de Mollie Or
 panier alimentaire) ; discours de Johnson du 8 janvier 1964 (« unconditional war on poverty ») ; « welfare queen » de Reagan
 pendant la campagne de 1976 ; EITC créé par le Tax Reduction Act signé le 29 mars 1975 ; premiers versements mensuels du
 crédit d'impôt pour enfant le 15 juillet 2021 (300 dollars par enfant de moins de 6 ans), derniers en décembre 2021.
+
+16 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`), avec ses exemples en rouge (`exm`) expliqués au
+survol (EXPL_FR / EXPL_EN) et quatre personnes en bleu (Orshansky, Romney, Reagan, Ehrenreich ; portraits `pauv-portrait-*.webp`,
+Reagan réutilise `guerrefroide-portrait-reagan.webp`). Les nombres des « 4 chiffres » et les « 5 dates » n'y figurent pas.
+Vérifié le 16 décembre 2026 (recherche web) : seuil d'Orshansky (panier alimentaire économique du ministère de l'Agriculture
+× 3, enquête de 1955, × 3,7 pour deux personnes ; articles de juillet 1963 et janvier 1965 ; adopté en mai 1965 par l'Office of
+Economic Opportunity) ; mesure supplémentaire (rapport de l'Académie des sciences de 1995, premiers chiffres en novembre 2011) ;
+Family Security Act de Romney (février 2021, versements par la Sécurité sociale) ; Manchin sur Fox News Sunday, 19 décembre 2021
+(inflation, plafond de revenus) ; crédit remboursable, versé pour moitié chaque mois en 2021 ; Linda Taylor (condamnée le 17 mars
+1977, fraude et faux témoignage, 150 000 $ cités par Reagan en janvier 1976, surnom donné par un journal de Chicago en 1974) ;
+« Keep your government hands off my Medicare » (Simpsonville, été 2009, Bob Inglis) ; Fight for $15 (29 novembre 2012, New York) et
+vote de Seattle (2 juin 2014, unanimité, application par étapes) ; Arkansas (obligation de travail depuis juin 2018, environ
+18 000 personnes sans couverture, jugement Boasberg du 27 mars 2019) ; Pathways (Géorgie, 1er juillet 2023, seul État, inscrits
+peu nombreux, plus de 50 millions de dollars pour le système d'inscription, d'après NPR) ; loi de 2025 : 80 heures par mois dès le
+1er janvier 2027 (adultes de 19 à 64 ans de l'extension de Medicaid), bons alimentaires jusqu'à 64 ans, parents d'enfants de 14 ans
+et plus.
+De mémoire (non revérifié) : part de l'alimentation d'environ un dixième des dépenses des ménages ; Orshansky fille d'immigrés
+ukrainiens, Hunter College, passage par le ministère de l'Agriculture, sa lecture du seuil comme « trop peu » ; seuil du crédit
+d'impôt avant 2021 (salaires) ; les trois emplois de Barbara Ehrenreich (serveuse en Floride, ménage et maison de retraite dans le
+Maine, Walmart au Minnesota, fin des années 1990, livre de 2001) et son doctorat de biologie cellulaire ; premier budget de Reagan
+(1981) réduisant bons alimentaires et aides aux familles ; Romney ancien gouverneur du Massachusetts, candidat de 2012 ; la hausse
+du crédit d'impôt « fortement relevé » ; mouvement Fight for $15 gagnant aussi des aides à domicile et des employés d'aéroport.
+Portraits : Orshansky, portrait de 1967 (Social Security Administration, domaine public, vignette de 500 px, faible définition) ;
+Romney, portrait officiel du Sénat de 2019 (domaine public) ; Ehrenreich, photo de David Shankbone, septembre 2006, CC BY-SA 2.5
+(attribution exigée : à signaler), recadrée ; Reagan : voir la fiche 05.
 """
 
 FICHE = {
@@ -54,6 +79,8 @@ FICHE = {
         'ebt': 'images/pauv-bons-alimentaires.webp',
         'fight15': 'images/pauv-fight-for-15.webp',
         'obbba': 'images/pauv-loi-budget-2025.webp',
+        'p_orshansky': 'images/pauv-portrait-orshansky.webp', 'p_reagan': 'images/guerrefroide-portrait-reagan.webp',
+        'p_romney': 'images/pauv-portrait-romney.webp', 'p_ehrenreich': 'images/pauv-portrait-ehrenreich.webp',
         'article': '../../../../actualites/en/images/mamdani-deficit-budget-2026.webp',
     },
     'mots': [
@@ -91,8 +118,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'États-Unis · Fiche 18 · à lire en 5 minutes',
-        'maj': '7 décembre 2026',
+        'hauteur_idees': 644,
+        'ligne': 'États-Unis · Fiche 18 · à lire en 10 minutes',
+        'maj': '16 décembre 2026',
         'titre_h1': 'La pauvreté et<br>les inégalités',
         'intro': ('Les États-Unis sont l’un des <strong>pays les plus riches</strong> du monde, et pourtant environ un Américain '
                   'sur dix vit sous le seuil officiel de pauvreté. Qui est pauvre, qui mérite d’être aidé, qui doit payer : '
@@ -199,8 +227,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United States · Fiche 18 · 5-minute read',
-        'maj': '7 December 2026',
+        'hauteur_idees': 619,
+        'ligne': 'United States · Fiche 18 · 10-minute read',
+        'maj': '16 December 2026',
         'titre_h1': 'Poverty and<br>inequality',
         'intro': ('The United States is one of the <strong>richest countries</strong> in the world, yet about one American in '
                   'ten lives below the official poverty line. Who counts as poor, who deserves help and who should pay for '
@@ -302,4 +331,201 @@ TEXTE = {
                        'benefits and costs stays at <strong>13.1%</strong> for everyone.')},
         ],
     },
+}
+
+
+# Idées écrites « comme un cours » (16 décembre 2026) : deux paragraphes par idée, exemples en rouge (<b class="exm">),
+# personnes en bleu (<b class="prs" data-p="...">), expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']).
+COURS_FR = [
+    ['Le seuil officiel est le calcul d’une seule économiste, qui n’avait pas prévu qu’il durerait. Au début des années 1960, <b class="prs" data-p="orshansky">Mollie Orshansky</b>, statisticienne de l’administration de la Sécurité sociale, veut compter les enfants pauvres. Elle prend le coût du <b class="exm">panier alimentaire</b> le plus économique du ministère de l’Agriculture et le multiplie par trois, car une enquête de 1955 montre que les familles consacrent <strong>environ un tiers de leur budget à manger</strong>.',
+     'Depuis, le calcul n’a presque pas changé : le seuil est seulement relevé de l’inflation, alors que la nourriture ne pèse plus qu’<strong>un dixième environ des dépenses</strong>, loin derrière le logement. Il ne compte que l’argent reçu, jamais les aides en nature ni les impôts. Pour corriger ces défauts, le Bureau du recensement publie depuis novembre 2011 <b class="exm">une mesure supplémentaire</b>, mais elle reste « supplémentaire » : <strong>la mesure officielle ne bouge pas</strong>, et c’est d’elle que dépendent de nombreuses aides.'],
+    ['L’année 2021 est une rareté : on a pu comparer le même pays avec et sans aide. Jusque-là, le crédit d’impôt pour enfant n’allait qu’aux parents qui gagnent un salaire, et une famille sans revenu ne touchait rien. Le 11 mars 2021, <b class="exm">l’American Rescue Plan</b> le rend entièrement remboursable, donc ouvert aux plus pauvres, et en verse la moitié chaque mois. L’argent arrive sur le compte des familles, et <strong>la pauvreté des enfants recule</strong>.',
+     'Les versements s’arrêtent avec l’année. Le président voulait les prolonger dans un grand plan social, et il lui manque une voix dans un Sénat partagé à égalité : le 19 décembre, sur Fox News, <b class="exm">le sénateur Joe Manchin</b> annonce qu’il ne le votera pas. Un républicain, <b class="prs" data-p="romney">Mitt Romney</b>, avait pourtant proposé sa propre allocation mensuelle par enfant : l’idée n’est pas réservée à un camp. Mais aucun texte ne passe, et <strong>le crédit redevient un remboursement d’impôt</strong> que les plus pauvres touchent à peine.'],
+    ['Les Américains acceptent mal l’aide qu’ils voient et défendent celle qu’ils ne voient pas. À l’été 2009, dans une <b class="exm">réunion publique sur la réforme de la santé</b>, en Caroline du Sud, un homme lance à son député : « Gardez les mains du gouvernement loin de mon Medicare ! » Il ne sait pas que Medicare, l’assurance des plus de 65 ans, est un programme du gouvernement. Il ne le range pas dans « l’aide sociale », parce qu’il l’a payé par ses cotisations et qu’<strong>il y a droit sans rien prouver</strong>.',
+     'L’aide aux pauvres, elle, est regardée avec méfiance, et ce soupçon a une histoire. Pendant la campagne de 1976, <b class="prs" data-p="reagan">Ronald Reagan</b> raconte l’histoire d’une femme de Chicago qui toucherait des allocations sous des dizaines de noms. Elle existe : c’est <b class="exm">Linda Taylor</b>, condamnée en 1977. Mais son cas est une escroquerie hors du commun, pas la vie des allocataires. <strong>L’image de la « reine de l’aide sociale »</strong> s’impose pourtant, et elle colle ensuite aux bénéficiaires ordinaires.'],
+    ['Qui est pauvre en Amérique ? Souvent quelqu’un qui travaille, et beaucoup. À la fin des années 1990, la journaliste <b class="prs" data-p="ehrenreich">Barbara Ehrenreich</b> s’engage incognito comme serveuse en Floride, femme de ménage dans le Maine, puis vendeuse chez Walmart dans le Minnesota, pour vivre avec ces salaires. Dans <b class="exm">« Nickel and Dimed »</b>, elle montre que même avec deux emplois, <strong>le loyer absorbe presque tout</strong> et que le moindre imprévu fait basculer.',
+     'Cette réalité nourrit une mobilisation qui part du bas. Le 29 novembre 2012, des employés de fast-food de New York, soutenus par un syndicat, quittent leur poste pour lancer <b class="exm">« Fight for $15 »</b> : 15 dollars de l’heure et le droit de s’organiser. Le mouvement gagne les villes, et Seattle vote en 2014 un salaire à 15 dollars, appliqué par étapes. Les grévistes réclament aussi des congés maladie payés, que beaucoup n’ont pas. Ce n’est pas Washington qui avance, ce sont <strong>les villes et les États</strong> : le Congrès, lui, ne bouge pas.'],
+    ['La loi budgétaire de 2025 fait un pari : pour garder son aide, il faut prouver qu’on travaille. L’idée n’est pas neuve, et on sait déjà ce qu’elle donne. En 2018, <b class="exm">l’Arkansas</b> est le premier État à l’imposer à des bénéficiaires de Medicaid, qui doivent déclarer leurs heures sur un site internet. En quelques mois, environ 18 000 personnes perdent leur assurance, souvent parce qu’<strong>elles n’ont pas su ou pas pu déclarer</strong>.',
+     'L’idée revient pourtant. Depuis l’été 2023, <b class="exm">le programme « Pathways » de la Géorgie</b> ouvre Medicaid à des adultes pauvres à condition de prouver 80 heures d’activité par mois : peu de gens s’inscrivent, et le système d’inscription coûte très cher. La loi de 2025 généralise cette logique : dès 2027, les adultes concernés dans les États qui ont élargi Medicaid devront la respecter, et pour les bons alimentaires elle s’applique jusqu’à 64 ans. <strong>La preuve du travail devient la condition de l’aide.</strong>'],
+]
+
+COURS_EN = [
+    ['The official line is the calculation of a single economist, who never expected it to last. In the early 1960s, <b class="prs" data-p="orshansky">Mollie Orshansky</b>, a statistician at the Social Security Administration, wanted to count poor children. She took the cost of the cheapest <b class="exm">food basket</b> priced by the Department of Agriculture and multiplied it by three, because a 1955 survey showed that families spent <strong>about a third of their budget on food</strong>. In 1965, the agency running the war on poverty adopted it as a working yardstick.',
+     'Sixty years later the calculation has barely changed: the line is only raised with inflation, although food now takes <strong>about a tenth of spending</strong>, far behind housing. It counts only money received, never benefits in kind or taxes. To correct this, the Census Bureau has published <b class="exm">a supplemental measure</b> since November 2011, but it stays “supplemental”: <strong>the official measure does not move</strong>, and many programs depend on it.'],
+    ['The year 2021 is a rarity: the same country could be compared with and without aid. Until then, the child tax credit went only to parents who earned a wage, and a family with no income received nothing. On 11 March 2021, <b class="exm">the American Rescue Plan</b> made it fully refundable, so it reached the poorest, and paid half of it out month by month. The money arrived in families’ accounts, mostly without any paperwork, and <strong>child poverty fell</strong>.',
+     'The payments were meant to continue, but they stopped with the year. The president wanted to extend them in a large social package, and he was one vote short in an evenly divided Senate: on 19 December, on Fox News, <b class="exm">Senator Joe Manchin</b> announced he would not vote for it. A Republican, <b class="prs" data-p="romney">Mitt Romney</b>, had proposed his own monthly allowance per child: the idea does not belong to one camp. But no bill passed, and <strong>the credit went back to being a tax refund</strong> that the poorest barely receive.'],
+    ['Americans dislike the aid they can see and defend the aid they cannot. In summer 2009, at a <b class="exm">town hall on health reform</b> in South Carolina, a man shouted at his congressman: “Keep your government hands off my Medicare!” He did not realize that Medicare, the insurance for people over 65, is a government program. He does not file it under “welfare”, because he paid for it through his contributions and <strong>he is entitled to it without proving anything</strong>.',
+     'Aid to the poor, by contrast, is viewed with suspicion, and that suspicion has a history. In the 1976 campaign, <b class="prs" data-p="reagan">Ronald Reagan</b> told the story of a Chicago woman who supposedly collected benefits under dozens of names. She existed: she was <b class="exm">Linda Taylor</b>, convicted in 1977. But hers was an extraordinary swindle, not the life of ordinary recipients. <strong>The image of the “welfare queen”</strong> took hold anyway, and then stuck to ordinary beneficiaries.'],
+    ['Who is poor in America? Often someone who works, and works a lot. In the late 1990s, the journalist <b class="prs" data-p="ehrenreich">Barbara Ehrenreich</b> went undercover as a waitress in Florida, a house cleaner in Maine and then a Walmart sales clerk in Minnesota, trying to live on those wages. In <b class="exm">“Nickel and Dimed”</b>, she shows that even with two jobs, <strong>rent swallows almost everything</strong> and the smallest setback tips you over.',
+     'This reality feeds a movement that starts from the bottom. On 29 November 2012, fast-food workers in New York, backed by a union, walked off the job to launch <b class="exm">“Fight for $15”</b>: $15 an hour and the right to organize. The movement spread to cities, and in 2014 Seattle voted a $15 wage, phased in by stages. Strikers also demand paid sick days, which many do not have, and the movement wins support among home-care aides and airport workers. It is not Washington that moves, it is <strong>cities and states</strong>: Congress stands still.'],
+    ['The 2025 budget law makes a bet: to keep your benefits, you must prove that you work. The idea is not new, and we already know what it produces. In 2018, <b class="exm">Arkansas</b> was the first state to impose it on Medicaid recipients, who had to report their hours on a website. Within months, about 18,000 people lost their insurance, often because <strong>they did not know how, or were unable, to report</strong>. A federal judge struck the program down in March 2019.',
+     'The idea came back all the same. Since summer 2023, <b class="exm">Georgia’s “Pathways” program</b> opens Medicaid to poor adults on condition that they prove 80 hours of activity a month: few people sign up, and the enrolment system costs a fortune. The 2025 law generalizes this logic: from 2027, the adults concerned in states that expanded Medicaid will have to comply, and for food stamps it applies up to age 64. <strong>Proof of work becomes the condition of aid.</strong>'],
+]
+for _l, _c in (('fr', COURS_FR), ('en', COURS_EN)):
+    for _ti, _co in zip(TEXTE[_l]['idees'], _c):
+        _ti['cours'] = _co
+
+
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+
+EXPL_FR = [
+    [_e('Washington · 1963-1965', 'Le panier alimentaire de Mollie Orshansky',
+        [('chiffres', [('× 3', 'le coût du panier le plus économique', True), ('1955', 'l’enquête du ministère de l’Agriculture sur les budgets', False),
+                       ('1965', 'l’agence de lutte contre la pauvreté adopte le seuil', False)])],
+        'Le ministère de l’Agriculture publie plusieurs <b>paniers</b> types, du plus confortable au plus strict. Mollie Orshansky retient le plus strict : celui d’une famille qui doit se nourrir <b>au plus juste</b>. Le multiplicateur vient d’une enquête de 1955, où les familles de trois personnes ou plus dépensaient environ un tiers de leur revenu après impôts pour manger. Pour les ménages de deux personnes, elle utilise un multiplicateur plus élevé. Elle publie d’abord le calcul pour les familles avec enfants en 1963, puis pour tout le pays en 1965.',
+        'Mollie Orshansky multiplied the cost of the cheapest food basket by three, and her thresholds became the American measure of poverty.'),
+     _e('Washington · novembre 2011', 'La mesure supplémentaire de la pauvreté',
+        [('duo', ('Mesure officielle', 'Compte l’argent reçu avant impôts. Ignore les aides en nature, les impôts et les frais de santé.'),
+                 ('Mesure supplémentaire', 'Ajoute bons alimentaires, logement aidé et crédits d’impôt, retire impôts et frais de santé, et tient compte du prix du logement.'))],
+        'Dès 1995, un comité de l’Académie des sciences recommande de revoir la mesure de la pauvreté. Il faut seize ans pour que le Bureau du recensement publie ses premiers chiffres d’après cette méthode. Mais le Congrès ne remplace pas le seuil de 1965, et la mesure nouvelle reste <b>un complément</b>, utile pour juger l’effet des aides : par exemple, elle montre qu’un programme fait <b>reculer la pauvreté</b> là où la mesure officielle ne voit rien.',
+        'Since 2011 the Supplemental Poverty Measure has counted benefits and living costs that the official poverty line ignores.')],
+    [_e('Washington · 11 mars 2021', 'L’American Rescue Plan',
+        [('liste', 'Ce que le plan change pour le crédit d’impôt', ['Avant : réservé aux parents qui gagnent un salaire',
+                   'Il devient entièrement remboursable, même sans revenu', 'Son montant est relevé pour un an',
+                   'La moitié est versée chaque mois, l’autre à la déclaration d’impôts'], 1)],
+        'Avant 2021, le crédit d’impôt pour enfant était calculé sur les salaires : un parent qui gagnait très peu, ou rien, <b>touchait peu ou rien</b>. Le plan de relance de Joe Biden retire cette condition. Il relève fortement le montant pour les familles modestes, et ce n’est plus un remboursement qui arrive au printemps suivant : c’est <b>un chèque mensuel</b>. Cette différence de forme compte autant que le montant, puisqu’elle permet de payer le loyer et les courses au fil de l’année.',
+        'The American Rescue Plan made the child tax credit fully refundable and paid half of it monthly, reaching the poorest families for the first time.'),
+     _e('Washington · 19 décembre 2021', 'Le « non » de Joe Manchin',
+        [('frise', [('1er janvier 2022', 'Les familles ne reçoivent plus de versement mensuel.', True),
+                    ('19 décembre 2021', 'Joe Manchin annonce qu’il ne votera pas le plan : il manque la 50e voix.', False),
+                    ('Novembre 2021', 'La Chambre des représentants adopte le « Build Back Better ».', False)])],
+        'Le Sénat est divisé à égalité : 50 démocrates contre 50 républicains, et la vice-présidente départage. <b>Chaque voix démocrate compte</b>, et celle de Joe Manchin, élu de Virginie-Occidentale, un État conservateur, est décisive. Il dit craindre l’inflation et reproche au crédit de ne pas être réservé aux familles modestes. Après son refus, le plan est <b>enterré</b>, et l’aide avec lui.',
+        'On 19 December 2021, Joe Manchin’s refusal ended the monthly child tax credit, because Democrats had no vote to spare in the Senate.')],
+    [_e('Simpsonville (Caroline du Sud) · été 2009', 'La réunion publique sur Medicare',
+        [('duo', ('Medicare', 'Pour les plus de 65 ans. Payé par des cotisations pendant la vie active, ouvert à tous, sans preuve de pauvreté.'),
+                 ('Medicaid', 'Pour les foyers modestes. Il faut prouver ses faibles revenus, et le regard de la société est plus dur.'))],
+        'La réforme de la santé de Barack Obama divise le pays, et les élus tiennent des <b>réunions publiques</b> tendues. L’homme s’adresse à Bob Inglis, représentant républicain de la région, qui doit lui expliquer que <b>le gouvernement gère déjà Medicare</b>. L’épisode est resté célèbre : il montre que beaucoup d’Américains profitent d’aides publiques sans les reconnaître comme telles, ce que certains chercheurs appellent <b>l’État-providence caché</b>.',
+        'When a voter told his congressman to keep the government’s hands off his Medicare, he showed how invisible many public benefits are.'),
+     _e('Chicago · 1974-1977', 'Linda Taylor, la « reine de l’aide sociale »',
+        [('frise', [('Mars 1977', 'Elle est déclarée coupable de fraude et de faux témoignage.', True),
+                    ('Janvier 1976', 'Reagan la cite, sans la nommer, dans ses meetings de campagne.', False),
+                    ('1974', 'Un journal de Chicago la surnomme « reine de l’aide sociale ».', False)])],
+        'Linda Taylor est bien une fraudeuse, qui a utilisé plusieurs identités. Mais l’accusation retenue contre elle porte sur <b>quelques milliers de dollars</b>, très loin des sommes citées dans les meetings. Elle devient pourtant le visage de l’aide sociale. <b>Une exception</b> prend la place de la règle, et la formule sert ensuite à justifier des coupes dans les aides aux familles pauvres.',
+        'Linda Taylor’s real fraud was far smaller than the story told on the campaign trail, yet she became the face of welfare.')],
+    [_e('Floride, Maine et Minnesota · fin des années 1990', '« Nickel and Dimed »',
+        [('liste', 'Les emplois de l’enquête', ['Serveuse dans un restaurant en Floride', 'Femme de ménage et employée en maison de retraite dans le Maine',
+                   'Vendeuse dans un magasin Walmart du Minnesota'], 0)],
+        'Ehrenreich s’impose des règles : prendre le meilleur emploi qu’elle trouve et se loger avec ce qu’elle gagne. Elle découvre que le loyer s’achète <b>au prix d’un deuxième emploi</b>, ou d’un logement éloigné. Le livre, paru en 2001, devient un classique parce qu’il rend <b>visible</b> un travail que les clients ne regardent pas. Il touche aussi un point du débat : on dit que <b>le travail protège de la pauvreté</b>, et elle montre que ce n’est pas assuré.',
+        'In “Nickel and Dimed” (2001), Barbara Ehrenreich showed that full-time work at entry-level wages does not guarantee a decent life.'),
+     _e('New York puis Seattle · 2012-2014', 'La grève des fast-foods et « Fight for $15 »',
+        [('echange', 'New York', 'Seattle', 'Novembre 2012 : la grève des fast-foods lance le mouvement', 'Juin 2014 : la ville vote un salaire minimum de 15 $')],
+        'Le mot d’ordre est simple : <b>15 dollars de l’heure</b>, alors que le salaire minimum fédéral est bien plus bas. Le mouvement obtient des victoires locales, d’abord à Seattle, puis en Californie et dans d’autres États. À Seattle, le texte est voté par le conseil municipal après des mois de discussions avec patrons et syndicats, et il prévoit une <b>montée par étapes</b> plus rapide pour les grandes entreprises que pour les petites.',
+        'Fight for $15 started with a fast-food strike in New York in 2012 and won local victories where Congress did nothing.')],
+    [_e('Arkansas · juin 2018-mars 2019', 'L’Arkansas et l’obligation de travail',
+        [('chiffres', [('18 000', 'personnes qui perdent leur assurance en quelques mois', True), ('Juin 2018', 'entrée en vigueur de l’obligation de travail', False),
+                       ('Mars 2019', 'un juge fédéral annule le programme', False)])],
+        'L’État ne demande pas la preuve par un guichet : il faut déclarer ses heures <b>en ligne</b>, tous les mois, ce qui suppose un ordinateur, une connexion et du temps. Beaucoup de personnes visées travaillaient déjà ou avaient droit à une dispense, mais <b>perdent leur couverture</b> faute de déclaration. Le juge estime que le ministère de la Santé n’a pas assez tenu compte du but de Medicaid, qui est de <b>soigner</b> ceux qui n’ont pas les moyens.',
+        'In Arkansas, thousands lost Medicaid in 2018 for failing to report their work hours online, before a judge struck down the rule.'),
+     _e('Atlanta · depuis juillet 2023', 'Le programme « Pathways » de la Géorgie',
+        [('duo', ('Ce que l’État annonçait', 'Une couverture pour des dizaines de milliers d’adultes pauvres qui travaillent.'),
+                 ('Ce qui s’est passé', 'Quelques milliers d’inscrits seulement, et un système d’inscription qui a coûté plus de 50 millions de dollars.'))],
+        'La Géorgie n’a pas élargi Medicaid comme beaucoup d’États. Elle propose donc à ses adultes très pauvres une couverture <b>conditionnée au travail</b>, avec preuve chaque mois. L’exemple intéresse les défenseurs de la loi de 2025, qui y voient un <b>modèle</b>, et ses critiques, qui y voient la preuve que la paperasse <b>décourage les inscrits</b> plus qu’elle n’incite à travailler.',
+        'Georgia’s “Pathways” program, the only Medicaid work requirement in force, enrolled few people while costing a lot to run.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+TEXTE['fr']['personnes'] = {
+    'orshansky': {'nom': 'Mollie Orshansky', 'role': 'Statisticienne de la Sécurité sociale · 1915-2006', 'img': 'p_orshansky', 'cadre': '50% 25%',
+                  'visuel': [('frise', [('Janvier 1965', 'Elle publie « Counting the Poor » : son seuil s’étend à tout le pays.', True),
+                                        ('Juillet 1963', 'Premier article, « Children of the Poor », sur les familles avec enfants.', False)])],
+                  'recit': 'Fille d’immigrés ukrainiens, élève du Hunter College, elle travaille d’abord sur les <b>budgets alimentaires</b> des familles, au ministère de l’Agriculture, avant de rejoindre la Sécurité sociale. Elle présente son seuil comme un repère de ce qui est <b>trop peu</b>, pas comme un niveau de vie suffisant. Elle n’a jamais prévu qu’il servirait de mesure officielle pendant des décennies.',
+                  'en': 'Mollie Orshansky built the poverty thresholds in the 1960s, as a way to say what is too little, not what is enough.'},
+    'romney': {'nom': 'Mitt Romney', 'role': 'Sénateur républicain de l’Utah · 2019-2025', 'img': 'p_romney', 'cadre': '50% 25%',
+               'visuel': [('frise', [('Février 2021', 'Il présente le Family Security Act : une allocation mensuelle pour chaque enfant.', True),
+                                     ('2012', 'Il est le candidat républicain à l’élection présidentielle.', False)])],
+               'recit': 'Ancien gouverneur du Massachusetts, il propose en 2021 de verser une <b>allocation mensuelle</b> par enfant, sans condition de revenu, gérée par la Sécurité sociale. Il veut la financer en supprimant d’autres aides et déductions, ce que ses collègues refusent. Son texte ne passe pas, mais il montre que le débat n’oppose pas <b>simplement</b> deux camps.',
+               'en': 'Mitt Romney proposed a Republican child allowance in 2021, showing that cash aid for families was not only a Democratic idea.'},
+    'reagan': {'nom': 'Ronald Reagan', 'role': 'Président des États-Unis · 1981-1989', 'img': 'p_reagan', 'cadre': '50% 30%',
+               'visuel': [('frise', [('1981', 'Son premier budget réduit les bons alimentaires et l’aide aux familles pauvres.', True),
+                                     ('Janvier 1976', 'Pendant la campagne, il cite une « reine de l’aide sociale » de Chicago.', False)])],
+               'recit': 'Candidat à l’investiture républicaine en 1976, il lui prête un revenu de <b>150 000 dollars par an</b>, chiffre repris d’un journal de Chicago. Il ne la nomme jamais, mais la formule reste dans le vocabulaire politique américain. Devenu président, il s’appuie sur le même soupçon pour justifier des <b>coupes</b> dans les aides sociales : <b>la méfiance envers les bénéficiaires</b> devient un argument de gouvernement.',
+               'en': 'Ronald Reagan made the “welfare queen” a national figure in 1976, and used the suspicion it created to justify cuts as president.'},
+    'ehrenreich': {'nom': 'Barbara Ehrenreich', 'role': 'Journaliste et essayiste · 1941-2022', 'img': 'p_ehrenreich', 'cadre': '50% 30%',
+                   'visuel': [('duo', ('Ce qu’elle voulait savoir', 'Peut-on vivre avec des salaires d’entrée de gamme, en travaillant à plein temps ?'),
+                                      ('Ce qu’elle a trouvé', 'Des fins de mois impossibles malgré le travail, et des collègues sans échappatoire.'))],
+                   'recit': 'Docteure en biologie cellulaire devenue journaliste, elle mène l’expérience pour répondre à ceux qui, au moment des <b>réformes de l’aide sociale</b>, assuraient que tout travail permet de s’en sortir. Elle sait qu’elle peut arrêter quand elle veut, ce qui <b>ne la rend pas</b> comparable à ses collègues, et elle le dit. Le livre fait entrer l’expression « working poor » dans le débat public.',
+                   'en': 'Barbara Ehrenreich lived on low wages to test the claim that any job leads out of poverty, and found that it did not.'},
+}
+
+EXPL_EN = [
+    [_e('Washington · 1963-1965', 'Mollie Orshansky’s food basket',
+        [('chiffres', [('× 3', 'the cost of the cheapest basket', True), ('1955', 'the Department of Agriculture’s household budget survey', False),
+                       ('1965', 'the anti-poverty agency adopts the line', False)])],
+        'The Department of Agriculture published several model <b>baskets</b>, from the most comfortable to the strictest. Mollie Orshansky chose the strictest: a family eating <b>as cheaply as possible</b>. The multiplier came from a 1955 survey, in which families of three or more spent about a third of their after-tax income on food. For two-person households she used a higher multiplier. She first published the calculation for families with children in 1963, then for the whole country in 1965.',
+        'Mollie Orshansky multiplied the cost of the cheapest food basket by three, and her thresholds became the American measure of poverty.'),
+     _e('Washington · November 2011', 'The supplemental poverty measure',
+        [('duo', ('Official measure', 'Counts cash income before taxes. Ignores benefits in kind, taxes and medical costs.'),
+                 ('Supplemental measure', 'Adds food stamps, housing aid and tax credits, subtracts taxes and medical costs, and reflects the price of housing.'))],
+        'As early as 1995, a National Academy of Sciences panel recommended rethinking how poverty is measured. It took sixteen years for the Census Bureau to publish its first figures on that method. But Congress never replaced the 1965 line, and the new measure stays <b>a complement</b>, useful for judging the effect of benefits: for instance, it shows a program <b>pushing poverty down</b> where the official measure sees nothing.',
+        'Since 2011 the Supplemental Poverty Measure has counted benefits and living costs that the official poverty line ignores.')],
+    [_e('Washington · 11 March 2021', 'The American Rescue Plan',
+        [('liste', 'What the plan changes for the tax credit', ['Before: reserved for parents who earn a wage',
+                   'It becomes fully refundable, even with no income', 'Its amount is raised for one year',
+                   'Half is paid every month, the rest at tax filing'], 1)],
+        'Before 2021, the child tax credit was calculated on wages: a parent earning very little, or nothing, <b>received little or nothing</b>. Joe Biden’s relief plan removed that condition. It sharply raised the amount for modest families, and it was no longer a refund arriving the following spring: it was <b>a monthly check</b>. That difference in form mattered as much as the amount, since it let families pay rent and groceries through the year.',
+        'The American Rescue Plan made the child tax credit fully refundable and paid half of it monthly, reaching the poorest families for the first time.'),
+     _e('Washington · 19 December 2021', 'Joe Manchin’s “no”',
+        [('frise', [('1 January 2022', 'Families no longer receive the monthly payment.', True),
+                    ('19 December 2021', 'Joe Manchin announces he will not vote for the plan: the 50th vote is missing.', False),
+                    ('November 2021', 'The House of Representatives passes “Build Back Better”.', False)])],
+        'The Senate is evenly split: 50 Democrats against 50 Republicans, and the vice president breaks ties. <b>Every Democratic vote counts</b>, and that of Joe Manchin, from conservative West Virginia, is decisive. He says he fears inflation and objects that the credit is not reserved for modest families. After his refusal, the plan is <b>buried</b>, and the aid with it.',
+        'On 19 December 2021, Joe Manchin’s refusal ended the monthly child tax credit, because Democrats had no vote to spare in the Senate.')],
+    [_e('Simpsonville, South Carolina · summer 2009', 'The Medicare town hall',
+        [('duo', ('Medicare', 'For people over 65. Paid for by contributions during working life, open to all, no proof of poverty.'),
+                 ('Medicaid', 'For low-income households. You must prove your low income, and society’s gaze is harsher.'))],
+        'Barack Obama’s health reform divides the country, and members of Congress hold tense <b>town halls</b>. The man is speaking to Bob Inglis, the local Republican congressman, who has to explain that <b>the government already runs Medicare</b>. The episode became famous: it shows that many Americans benefit from public aid without recognizing it as such, which some scholars call <b>the hidden welfare state</b>.',
+        'When a voter told his congressman to keep the government’s hands off his Medicare, he showed how invisible many public benefits are.'),
+     _e('Chicago · 1974-1977', 'Linda Taylor, the “welfare queen”',
+        [('frise', [('March 1977', 'She is found guilty of fraud and perjury.', True),
+                    ('January 1976', 'Reagan cites her, without naming her, at campaign rallies.', False),
+                    ('1974', 'A Chicago newspaper nicknames her the “welfare queen”.', False)])],
+        'Linda Taylor really was a fraudster, who used several identities. But the charge brought against her involved <b>a few thousand dollars</b>, far from the sums quoted at rallies. She nonetheless became the face of welfare. <b>An exception</b> took the place of the rule, and the phrase was later used to justify cuts in aid to poor families.',
+        'Linda Taylor’s real fraud was far smaller than the story told on the campaign trail, yet she became the face of welfare.')],
+    [_e('Florida, Maine and Minnesota · late 1990s', '“Nickel and Dimed”',
+        [('liste', 'The jobs in the investigation', ['Waitress in a Florida restaurant', 'House cleaner and nursing-home worker in Maine',
+                   'Sales clerk in a Walmart store in Minnesota'], 0)],
+        'Ehrenreich sets herself rules: take the best job she can find and pay for housing with what she earns. She discovers that rent is bought <b>at the price of a second job</b>, or a distant home. The book, published in 2001, became a classic because it makes <b>visible</b> work that customers do not look at. It also hits a point in the debate: people say <b>work protects against poverty</b>, and she shows that is not guaranteed.',
+        'In “Nickel and Dimed” (2001), Barbara Ehrenreich showed that full-time work at entry-level wages does not guarantee a decent life.'),
+     _e('New York then Seattle · 2012-2014', 'The fast-food strike and “Fight for $15”',
+        [('echange', 'New York', 'Seattle', 'November 2012: the fast-food strike launches the movement', 'June 2014: the city votes a $15 minimum wage')],
+        'The slogan is simple: <b>$15 an hour</b>, when the federal minimum wage is far lower. The movement wins local victories, first in Seattle, then in California and other states. In Seattle, the city council votes the law after months of talks with employers and unions, and it provides for a <b>phase-in by stages</b> that is faster for large companies than for small ones.',
+        'Fight for $15 started with a fast-food strike in New York in 2012 and won local victories where Congress did nothing.')],
+    [_e('Arkansas · June 2018-March 2019', 'Arkansas and the work requirement',
+        [('chiffres', [('18,000', 'people lose their insurance within months', True), ('June 2018', 'the work requirement takes effect', False),
+                       ('March 2019', 'a federal judge strikes the program down', False)])],
+        'The state does not ask for proof at a counter: hours must be reported <b>online</b>, every month, which requires a computer, a connection and time. Many of the people targeted already worked or qualified for an exemption, but they <b>lost their coverage</b> for lack of a report. The judge found that the health department had not given enough weight to the purpose of Medicaid, which is to <b>provide care</b> to those who cannot afford it.',
+        'In Arkansas, thousands lost Medicaid in 2018 for failing to report their work hours online, before a judge struck down the rule.'),
+     _e('Atlanta · since July 2023', 'Georgia’s “Pathways” program',
+        [('duo', ('What the state promised', 'Coverage for tens of thousands of poor adults who work.'),
+                 ('What happened', 'Only a few thousand enrolled, and an enrolment system that has cost more than $50 million.'))],
+        'Georgia did not expand Medicaid like many states. It therefore offers its very poor adults coverage <b>conditional on work</b>, with proof every month. The example interests supporters of the 2025 law, who see a <b>model</b>, and its critics, who see proof that paperwork <b>discourages enrollees</b> more than it encourages work.',
+        'Georgia’s “Pathways” program, the only Medicaid work requirement in force, enrolled few people while costing a lot to run.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'orshansky': {'nom': 'Mollie Orshansky', 'role': 'Social Security statistician · 1915-2006', 'img': 'p_orshansky', 'cadre': '50% 25%',
+                  'visuel': [('frise', [('January 1965', 'She publishes “Counting the Poor”: her line extends to the whole country.', True),
+                                        ('July 1963', 'First article, “Children of the Poor”, on families with children.', False)])],
+                  'recit': 'The daughter of Ukrainian immigrants and a student at Hunter College, she first works on families’ <b>food budgets</b> at the Department of Agriculture, before joining the Social Security Administration. She presents her line as a marker of what is <b>too little</b>, not of a sufficient standard of living. She never expected it to serve as the official measure for decades.',
+                  'en': 'Mollie Orshansky built the poverty thresholds in the 1960s, as a way to say what is too little, not what is enough.'},
+    'romney': {'nom': 'Mitt Romney', 'role': 'Republican senator from Utah · 2019-2025', 'img': 'p_romney', 'cadre': '50% 25%',
+               'visuel': [('frise', [('February 2021', 'He introduces the Family Security Act: a monthly allowance for each child.', True),
+                                     ('2012', 'He is the Republican candidate for president.', False)])],
+               'recit': 'A former governor of Massachusetts, in 2021 he proposes paying a <b>monthly allowance</b> per child, with no income test, run by the Social Security Administration. He wants to fund it by ending other benefits and deductions, which his colleagues refuse. His bill does not pass, but it shows that the debate is not <b>simply</b> between two camps.',
+               'en': 'Mitt Romney proposed a Republican child allowance in 2021, showing that cash aid for families was not only a Democratic idea.'},
+    'reagan': {'nom': 'Ronald Reagan', 'role': 'President of the United States · 1981-1989', 'img': 'p_reagan', 'cadre': '50% 30%',
+               'visuel': [('frise', [('1981', 'His first budget cuts food stamps and aid to poor families.', True),
+                                     ('January 1976', 'On the campaign trail, he cites a Chicago “welfare queen”.', False)])],
+               'recit': 'A candidate for the Republican nomination in 1976, he credits her with an income of <b>$150,000 a year</b>, a figure taken from a Chicago newspaper. He never names her, but the phrase stays in American political vocabulary. As president, he relies on the same suspicion to justify <b>cuts</b> in social aid: <b>distrust of recipients</b> becomes an argument of government.',
+               'en': 'Ronald Reagan made the “welfare queen” a national figure in 1976, and used the suspicion it created to justify cuts as president.'},
+    'ehrenreich': {'nom': 'Barbara Ehrenreich', 'role': 'Journalist and essayist · 1941-2022', 'img': 'p_ehrenreich', 'cadre': '50% 30%',
+                   'visuel': [('duo', ('What she wanted to know', 'Can you live on entry-level wages, working full time?'),
+                                      ('What she found', 'Impossible ends of the month despite work, and colleagues with no way out.'))],
+                   'recit': 'A cell-biology PhD turned journalist, she runs the experiment to answer those who, at the time of the <b>welfare reforms</b>, claimed that any job lets you get by. She knows she can stop whenever she wants, which <b>does not make her</b> comparable to her colleagues, and she says so. The book brings the phrase “working poor” into public debate.',
+                   'en': 'Barbara Ehrenreich lived on low wages to test the claim that any job leads out of poverty, and found that it did not.'},
 }
