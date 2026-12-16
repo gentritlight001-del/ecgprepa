@@ -155,6 +155,7 @@ FICHE = {
 
 TEXTE = {
     'fr': {
+        'hauteur_idees': 593,
         'ligne': 'États-Unis · Fiche 10 · à lire en 10 minutes',
         'maj': '16 décembre 2026',
         'titre_h1': 'Le<br>Congrès',
@@ -272,6 +273,7 @@ TEXTE = {
         ],
     },
     'en': {
+        'hauteur_idees': 597,
         'ligne': 'United States · Fiche 10 · 10-minute read',
         'maj': '16 December 2026',
         'titre_h1': 'The US<br>Congress',
