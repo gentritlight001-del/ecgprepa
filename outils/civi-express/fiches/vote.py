@@ -28,6 +28,27 @@ de Floride adopté le 6 novembre 2018, puis loi de 2019 sur le paiement des amen
 citation d'Earl Warren, Reynolds v. Sims, 15 juin 1964.
 Liens des sources (Votebeat, Roll Call, PBS) non testables depuis la session (sites bloqués), pris dans les résultats de
 recherche. Vidéo France 24 English vérifiée par oEmbed.
+
+16 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`), avec ses exemples en rouge (`exm`) et cinq personnes en bleu
+(Douglass, Roberts, Ginsburg, Gerry, Trump) expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']). Ne reprend ni les dates
+des « 5 dates » ni les nombres des « 4 chiffres ».
+Vérifié le 16 décembre 2026 (recherche web) : Indiana, Sénat rejette la carte le 11 décembre 2025, 31 contre 19, dont 21 républicains
+(PBS, CBS, Axios) ; Texas : le procureur général annonce l'application de la loi d'identité quelques heures après Shelby County, 25 juin
+2013 (Texas Tribune, KUT, HuffPost), loi assouplie en 2017 ; Rucho : propos de David Lewis sur 10 républicains et 3 démocrates, arrêt
+5 contre 4 (Ballotpedia) ; Maryland : 6e district redessiné, carte signée par O'Malley le 20 octobre 2011, Bartlett visé (NPR, Washington
+Times) ; Alabama : 31 bureaux de permis fermés en 2015, comtés de la « ceinture noire », réouverture un à deux jours par mois après
+l'accord avec le ministère des Transports (Brennan Center, NPR) ; Texas, retour des démocrates le 18 août 2025, amendes de 500 $ par
+jour, mandats d'arrêt civils (Texas Tribune, CBS) ; Floride : amendement 4 du 6 novembre 2018, loi SB 7066 signée le 28 juin 2019,
+799 000 signatures (Ballotpedia, Sénat de Floride) ; Dakota du Nord seul État sans inscription (secrétaire d'État) ; Oregon, mesure 60
+du 3 novembre 1998 ; Gerry, caricature du 26 mars 1812 ; Roberts « things have changed dramatically », parapluie de Ginsburg.
+De mémoire (non revérifié) : Douglass « What the Black Man Wants » (date incertaine, janvier ou avril 1865) ; Dakota du Nord sans
+inscription depuis 1951 (Wikipédia) ; essais locaux de vote par la poste en Oregon dans les années 1980 ; cartes de la Caroline du Nord
+rejetées pour critères raciaux avant février 2016 ; carte d'étudiant refusée au Texas ; Bartlett battu en 2012 ; 88 républicains sur 150 à
+la Chambre du Texas et quorum des deux tiers ; Indiana : neuf sièges dont sept républicains ; jugement du juge fédéral puis arrêt de la
+cour d'appel (2020, 2021) sur les amendes en Floride ; Maine et Vermont (vote depuis la prison) ; Sanders en 2019 ; refus de Gerry de
+signer la Constitution (1787) ; Ginsburg et le projet de l'ACLU (1972) ; Congrès et la loi de 2006.
+Portraits : Ginsburg par Steve Petteway (Cour suprême, 2016, domaine public) ; Gerry, peinture de John Vanderlyn (domaine public) ;
+Douglass, Roberts et Trump réutilisent `esclavage-`, `cour-` et `pres-portrait-*.webp`.
 """
 
 FICHE = {
@@ -296,3 +317,228 @@ TEXTE = {
         ],
     },
 }
+
+
+# Idées écrites « comme un cours » (16 décembre 2026) : deux paragraphes par idée, exemples en rouge (<b class="exm">),
+# personnes en bleu (<b class="prs" data-p="...">), expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']).
+COURS_FR = [
+    ['La Constitution ne dit presque rien de la manière de voter : elle laisse aux <strong>États</strong> le soin d’organiser les élections. En 1865, <b class="prs" data-p="douglass">Frederick Douglass</b>, ancien esclave devenu l’orateur le plus écouté du pays, répète que l’esclavage n’est pas aboli tant que l’homme noir n’a pas le <strong>bulletin de vote</strong>. Le 15e amendement lui donne en partie raison : un État ne peut plus refuser le vote pour des raisons de race, mais il reste libre de fixer <strong>tout le reste</strong>.',
+     'Les règles varient donc beaucoup d’un État à l’autre. <b class="exm">Le Dakota du Nord</b> n’a pas de listes électorales : le jour du scrutin, on montre une pièce d’identité et on vote. Ailleurs, il faut s’inscrire des semaines à l’avance. En <b class="exm">Oregon</b>, personne ne se déplace : chaque électeur reçoit son bulletin <strong>par la poste</strong> et le renvoie de chez lui, alors que d’autres États limitent ce même vote par correspondance. Le droit de vote est le même sur le papier, <strong>pas sa pratique</strong>.'],
+    ['Le Voting Rights Act de 1965 obligeait les États au passé discriminatoire à faire approuver par Washington tout changement de leurs règles de vote. En 2013, le président de la Cour suprême <b class="prs" data-p="roberts">John Roberts</b> juge cette liste fondée sur des données <strong>trop anciennes</strong> : « les choses ont changé de façon spectaculaire ». Sa collègue <b class="prs" data-p="ginsburg">Ruth Bader Ginsburg</b> proteste : supprimer un contrôle parce qu’il fonctionne, c’est <strong>jeter son parapluie</strong> parce qu’on ne reçoit plus la pluie.',
+     'Les États n’attendent pas pour changer leurs règles. Quelques heures après l’arrêt, le Texas annonce que <b class="exm">sa loi d’identité</b>, bloquée l’année d’avant par un tribunal fédéral, s’applique. En 2015, l’Alabama ferme trente et un <b class="exm">bureaux de permis de conduire</b>, alors qu’il faut une photo d’identité pour voter : beaucoup se trouvent dans des comtés ruraux où vivent surtout des <strong>électeurs noirs</strong>. Aucune règle ne vise personne, mais <strong>l’effet</strong> n’est pas le même pour tous.'],
+    ['Le mot vient d’un homme. En 1812, le gouverneur du Massachusetts <b class="prs" data-p="gerry">Elbridge Gerry</b> signe, à contrecœur, un nouveau découpage des circonscriptions qui avantage son parti. Un journal publie la carte de l’une d’elles, qui ressemble à une salamandre, et baptise le monstre <strong>« Gerry-mander »</strong>. La méthode n’a pas changé : <strong>entasser</strong> les électeurs de l’autre camp dans quelques circonscriptions, ou les <strong>disperser</strong> pour qu’ils ne l’emportent nulle part.',
+     'Les deux partis s’y adonnent. En 2016, les républicains de <b class="exm">la Caroline du Nord</b> tracent une carte et disent tout haut qu’elle est faite pour leur donner dix sièges sur treize. En 2011, les démocrates du Maryland redessinent <b class="exm">le 6e district</b> pour battre un élu républicain installé depuis des années. Les deux affaires arrivent devant la Cour suprême, qui juge en 2019 que ces litiges relèvent de la <strong>politique</strong> et non des tribunaux fédéraux : <strong>personne ne peut plus les attaquer</strong> sur ce terrain.'],
+    ['Aux États-Unis, on redessine les circonscriptions après chaque recensement, tous les dix ans. En 2025, <b class="prs" data-p="trump">Donald Trump</b> demande au Texas de le refaire <strong>en pleine décennie</strong>, pour que son parti garde la Chambre des représentants aux élections de mi-mandat de 2026. Les démocrates texans répliquent par <b class="exm">leur fuite hors de l’État</b> : en partant, ils privent la Chambre du <strong>quorum</strong>, donc du vote. Elle dure deux semaines, puis ils reviennent et la carte passe.',
+     'La guerre des cartes ne suit pas toujours le plan du président. La Californie riposte avec une carte qui compense, votée par ses électeurs, mais c’est dans son propre camp que le projet recule. En décembre 2025, <b class="exm">le Sénat de l’Indiana</b>, pourtant républicain, rejette la nouvelle carte malgré les menaces de primaires. Et d’après un bilan de novembre 2026, certaines cartes se sont <strong>retournées contre leurs auteurs</strong> : <strong>redessiner n’assure pas de gagner</strong>.'],
+    ['Voter n’est pas un droit pour tous les adultes : dans presque tous les États, une condamnation pour crime le retire, parfois pour la vie. En <b class="exm">Floride</b>, des militants menés par l’ancien détenu Desmond Meade recueillent plus de 799 000 signatures, et les électeurs rendent en 2018 le vote aux anciens condamnés, sauf pour meurtre et crimes sexuels. La loi de 2019 ajoute alors qu’il faut avoir payé <strong>amendes, frais et dommages</strong> : celui qui ne peut pas payer reste exclu, et la justice fédérale donne raison à l’État.',
+     'Quelques États font le choix inverse. Dans <b class="exm">le Maine et le Vermont</b>, une condamnation n’enlève jamais le vote : un détenu vote par correspondance depuis sa cellule. Le sénateur Bernie Sanders, élu du Vermont, a défendu cette règle en 2019, y compris pour les auteurs des pires crimes, ce qui lui a valu de vives critiques. Pour les uns, la peine prive de <strong>liberté</strong> mais pas de <strong>citoyenneté</strong> ; pour les autres, <strong>voter se mérite</strong>.'],
+]
+
+COURS_EN = [
+    ['The Constitution says almost nothing about how to vote: it leaves the <strong>states</strong> to run elections. In 1865, <b class="prs" data-p="douglass">Frederick Douglass</b>, a former slave turned the country’s most listened-to speaker, insisted that slavery was not abolished until the Black man had the <strong>ballot</strong>. The 15th Amendment partly proves him right: a state can no longer refuse the vote because of race, but it remains free to set <strong>everything else</strong>.',
+     'Rules therefore differ a great deal from state to state. <b class="exm">North Dakota</b> has no voter rolls: on election day, you show an ID and you vote. Elsewhere you must register weeks in advance. In <b class="exm">Oregon</b>, nobody goes anywhere: each voter receives a ballot <strong>by mail</strong> and sends it back from home, while other states limit that same mail-in voting. The right to vote is the same on paper, <strong>its practice is not</strong>.'],
+    ['The Voting Rights Act of 1965 required states with a history of discrimination to have any change to their voting rules approved by Washington. In 2013, Chief Justice <b class="prs" data-p="roberts">John Roberts</b> ruled that this list rested on <strong>outdated data</strong>: “things have changed dramatically.” His colleague <b class="prs" data-p="ginsburg">Ruth Bader Ginsburg</b> objected: removing a safeguard because it works is like <strong>throwing away your umbrella</strong> because you are no longer getting wet.',
+     'States did not wait to change their rules. A few hours after the ruling, Texas announced that <b class="exm">its voter ID law</b>, blocked the year before by a federal court, was in force. In 2015, Alabama closed thirty-one <b class="exm">driver’s license offices</b>, even though a photo ID is needed to vote: many were in rural counties where most residents are <strong>Black voters</strong>. No rule names anyone, but <strong>the effect</strong> is not the same for everyone.'],
+    ['The word comes from a man. In 1812, Massachusetts governor <b class="prs" data-p="gerry">Elbridge Gerry</b> reluctantly signed a new map of electoral districts that favored his party. A newspaper published the map of one of them, which looked like a salamander, and christened the monster the <strong>“Gerry-mander.”</strong> The method has not changed: <strong>pack</strong> the other camp’s voters into a few districts, or <strong>spread</strong> them thin so that they win nowhere.',
+     'Both parties do it. In 2016, Republicans in <b class="exm">North Carolina</b> drew a map and said out loud that it was meant to give them ten seats out of thirteen. In 2011, Maryland Democrats redrew <b class="exm">the 6th district</b> to beat a long-serving Republican. Both cases reached the Supreme Court, which ruled in 2019 that such disputes are a matter for <strong>politics</strong>, not federal courts: <strong>nobody can challenge them</strong> on that ground any more. Neither camp has a monopoly on the practice.'],
+    ['In the United States, districts are redrawn after each census, every ten years. In 2025, <b class="prs" data-p="trump">Donald Trump</b> asked Texas to do it again <strong>mid-decade</strong>, so that his party would keep the House of Representatives in the 2026 midterms. Texas Democrats answered with <b class="exm">their flight from the state</b>: by leaving, they deprived the House of its <strong>quorum</strong>, and so of its vote. It lasted two weeks, then they came back and the map passed.',
+     'The map war does not always follow the president’s plan. California answered with a map of its own, approved by its voters, but the project backfired in his own camp. In December 2025, <b class="exm">the Indiana Senate</b>, though Republican, rejected the new map despite threats of primary challenges. And according to a November 2026 review, some maps <strong>backfired on their authors</strong>: <strong>redrawing does not guarantee winning</strong>.'],
+    ['Voting is not a right for every adult: in almost every state, a conviction for a serious crime removes it, sometimes for life. In <b class="exm">Florida</b>, activists led by former prisoner Desmond Meade collected more than 799,000 signatures, and in 2018 voters restored the vote to former felons, except for murder and sex crimes. A 2019 law then added that <strong>fines, fees and restitution</strong> must be paid first: someone who cannot pay stays excluded, and the federal courts sided with the state.',
+     'A few states choose the opposite. In <b class="exm">Maine and Vermont</b>, a conviction never removes the vote: a prisoner votes by mail from his cell. Senator Bernie Sanders, from Vermont, defended this rule in 2019, even for people guilty of the worst crimes, which drew fierce criticism. For some, a sentence takes away <strong>liberty</strong> but not <strong>citizenship</strong>; for others, <strong>voting has to be earned</strong>.'],
+]
+for _l, _c in (('fr', COURS_FR), ('en', COURS_EN)):
+    for _ti, _co in zip(TEXTE[_l]['idees'], _c):
+        _ti['cours'] = _co
+
+
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+
+EXPL_FR = [
+    [_e('Bismarck · depuis 1951', 'Le Dakota du Nord, l’État sans inscription',
+        [('duo', ('Dans presque tous les États', 'Il faut s’inscrire sur les listes avant une date limite, souvent un mois avant le scrutin.'),
+                 ('Dans le Dakota du Nord', 'Aucune liste : le jour du vote, on montre une pièce d’identité valide, et on vote.'))],
+        'Les États-Unis n’ont pas de liste électorale nationale : c’est à l’électeur de <b>demander</b> son inscription, et chaque État fixe la date limite. Le Dakota du Nord a supprimé l’inscription au milieu du XXe siècle, et c’est la <b>pièce d’identité</b>, vérifiée au bureau de vote, qui la remplace. Les cartes délivrées par les tribus amérindiennes sont acceptées. Le même droit de vote s’exerce donc ici sans formalité, ailleurs après une démarche.',
+        'North Dakota is the only state with no voter registration: voters simply show an ID at the polls.'),
+     _e('Oregon · 3 novembre 1998 et 7 novembre 2000', 'Le vote par la poste de l’Oregon',
+        [('frise', [('7 nov. 2000', 'Première élection présidentielle conduite entièrement par la poste.', True),
+                    ('3 nov. 1998', 'Les électeurs adoptent la mesure 60, proposée par initiative populaire.', False)])],
+        'Dans l’Oregon, personne ne se déplace : chaque électeur inscrit reçoit son bulletin <b>chez lui</b> quelques semaines avant la date, le remplit à la maison et le renvoie par la poste ou le dépose dans une boîte officielle. Des communes l’avaient testé dès les années 1980 pour des scrutins locaux, et la mesure 60 le généralise. Plusieurs États de l’Ouest ont suivi, alors que d’autres <b>restreignent</b> ce vote par correspondance.',
+        'In 1998 Oregon voters chose to hold every election by mail, a system now copied by several western states.')],
+    [_e('Austin · 25 juin 2013', 'La loi d’identité du Texas',
+        [('frise', [('2017', 'Le Texas assouplit sa loi, après des jugements qui la disent discriminatoire.', True),
+                    ('25 juin 2013', 'Quelques heures après l’arrêt, l’État annonce que la loi s’applique.', False),
+                    ('2012', 'Un tribunal fédéral refuse la loi, faute d’accord préalable de Washington.', False)])],
+        'Adoptée en 2011, la loi texane est l’une des plus strictes : elle accepte le <b>permis de port d’arme</b>, mais pas la carte d’étudiant d’une université de l’État. Tant que Washington devait approuver les changements de règles, elle était bloquée. L’arrêt Shelby County supprime ce frein, et l’État annonce aussitôt qu’elle s’applique. Des juges fédéraux ont ensuite estimé qu’elle <b>pénalisait</b> les électeurs noirs et latinos, ce qui a conduit le Texas à l’assouplir.',
+        'Within hours of Shelby County, Texas announced that its strict voter ID law was in force.'),
+     _e('Alabama · octobre 2015', 'Les bureaux de permis fermés d’Alabama',
+        [('duo', ('Ce que dit l’État', 'Des économies budgétaires : on peut renouveler son permis dans tous les comtés.'),
+                 ('Ce que dénoncent les opposants', 'Une photo d’identité est obligatoire pour voter, et les bureaux fermés se concentrent dans la « ceinture noire ».'))],
+        'L’Alabama exige une photo d’identité pour voter, mais ferme en 2015, pour économiser de l’argent, trente et un bureaux de permis de conduire. Beaucoup se trouvent dans la « ceinture noire », des comtés ruraux où vivent surtout des <b>Noirs</b> et où il faut parfois rouler longtemps pour obtenir une carte. Le ministère fédéral des Transports ouvre une enquête, et l’État rouvre ses bureaux <b>un ou deux jours par mois</b>. Aucune règle ne cible personne : c’est son effet qui est contesté.',
+        'In 2015 Alabama closed 31 driver’s license offices, many in Black-majority rural counties, after requiring photo ID to vote.')],
+    [_e('Raleigh · février 2016', 'La carte de la Caroline du Nord',
+        [('chiffres', [('10 sur 13', 'sièges que la carte vise pour les républicains', True), ('3 sur 13', 'sièges laissés aux démocrates', False),
+                       ('5 contre 4', 'voix de la Cour suprême qui refuse de juger, en 2019', False)])],
+        'Un tribunal ayant jugé que deux circonscriptions avaient été dessinées sur des critères <b>raciaux</b>, les élus républicains de l’État en tracent de nouvelles. Le responsable du comité explique qu’il vise dix républicains et trois démocrates, car il ne croit pas possible d’en avoir onze contre deux : <b>le but est avoué</b>. Dans un État où les deux camps pèsent presque autant, la carte donne l’avantage presque partout aux républicains.',
+        'North Carolina Republicans said openly that they drew a 10-3 map for partisan advantage; the Supreme Court later declined to review such maps.'),
+     _e('Maryland · octobre 2011', 'Le 6e district du Maryland',
+        [('frise', [('2012', 'Le républicain Roscoe Bartlett, élu depuis 1993, perd son siège.', True),
+                    ('20 oct. 2011', 'Le gouverneur démocrate signe la nouvelle carte.', False)])],
+        'Le Maryland est un État démocrate, mais il envoie alors deux républicains à la Chambre, dont celui du 6e district, un fief conservateur de l’ouest. Les démocrates redessinent la carte en y ajoutant des quartiers de la <b>banlieue de Washington</b>, ce qui fait basculer le district. Un électeur républicain porte plainte au nom du premier amendement, et l’affaire arrive à la Cour suprême avec celle de la Caroline du Nord : <b>les deux camps le font</b> dès qu’ils le peuvent.',
+        'Maryland Democrats redrew the 6th district in 2011 to unseat a Republican, showing that both parties gerrymander.')],
+    [_e('Austin · 3-18 août 2025', 'La fuite des démocrates du Texas',
+        [('frise', [('18 août 2025', 'Ils reviennent, deux semaines plus tard, et la Chambre retrouve son quorum.', True),
+                    ('3 août 2025', 'Plus de cinquante élus démocrates quittent l’État, surtout pour l’Illinois.', False)])],
+        'La Chambre du Texas compte 88 républicains sur 150 élus, mais elle a besoin des <b>deux tiers</b> de ses membres pour siéger : en partant, les démocrates l’empêchent de voter la carte. Ils sont menacés d’amendes quotidiennes et de mandats d’arrêt, et le gouverneur demande leur destitution. À leur retour, les républicains font adopter la carte en une semaine, et les démocrates disent vouloir <b>bâtir un dossier juridique</b> pour la contester.',
+        'Texas Democrats broke quorum by leaving the state, delaying but not stopping the new map.'),
+     _e('Indianapolis · 11 décembre 2025', 'Le refus du Sénat de l’Indiana',
+        [('chiffres', [('31 contre 19', 'voix contre la carte au Sénat de l’Indiana', True), ('21', 'républicains parmi les opposants', False),
+                       ('2', 'sièges de plus que visaient les républicains', False)])],
+        'L’Indiana compte neuf sièges, dont sept républicains, et la carte devait en ajouter deux. La Chambre l’adopte, mais au Sénat, des élus républicains répondent que leurs électeurs <b>n’en veulent pas</b>. Trump promet de les faire battre aux primaires, des élus reçoivent des menaces, et le gouverneur annonce qu’il soutiendra leurs adversaires. Ils votent non quand même : la carte devient un test de <b>loyauté</b>, y compris dans le parti qui la propose.',
+        'Indiana’s Republican-led Senate rejected a Trump-backed map in December 2025, 31 to 19.')],
+    [_e('Tallahassee · 6 novembre 2018 et 28 juin 2019', 'L’amendement 4 de Floride',
+        [('frise', [('28 juin 2019', 'Une loi exige que amendes, frais et dommages soient payés avant de voter.', True),
+                    ('6 nov. 2018', 'Les électeurs rendent le vote aux anciens condamnés, sauf meurtre et crimes sexuels.', False)])],
+        'En Floride, un condamné perdait le vote à vie, sauf grâce du gouverneur. Les partisans de la réforme obtiennent un <b>référendum</b>, et il passe largement. Mais la loi d’application de 2019 définit « toutes les peines » comme y compris les <b>amendes</b> et les frais : un juge fédéral estime que priver de vote ceux qui ne peuvent pas payer est contraire à la Constitution, puis la cour d’appel donne raison à l’État. La réforme existe, mais une partie des anciens détenus <b>ne peut pas l’utiliser</b>.',
+        'Florida voters restored the vote to former felons in 2018, but a 2019 law made payment of fines a condition.'),
+     _e('Maine et Vermont · aujourd’hui', 'Le vote depuis la prison',
+        [('duo', ('Dans la plupart des États', 'Une condamnation retire le vote, au moins pendant la peine, et parfois pour toujours.'),
+                 ('Dans le Maine et le Vermont', 'Une condamnation n’enlève jamais le vote : on vote par correspondance depuis sa cellule.'))],
+        'Ces deux États n’ont jamais retiré le vote aux détenus. Leur raisonnement est que la peine prive de <b>liberté</b>, pas de <b>citoyenneté</b>, et que voter reste un lien avec la société. Le choix est resté rare, et il divise : en 2019, Bernie Sanders, élu du Vermont, le défend même pour les auteurs de crimes terribles, ce qui lui est reproché par ses adversaires et par certains de ses propres amis politiques.',
+        'Maine and Vermont never take away the vote, even from people in prison, while most states remove it after some convictions.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+TEXTE['fr']['personnes'] = {
+    'douglass': {'nom': 'Frederick Douglass', 'role': 'Orateur et militant abolitionniste · 1818-1895', 'img': 'p_douglass', 'cadre': '50% 30%',
+                 'visuel': [('frise', [('1870', 'Le 15e amendement est ratifié, cinq ans après la fin de la guerre.', True),
+                                       ('1865', 'Il réclame le vote pour les Noirs dans un discours à Boston.', False),
+                                       ('1845', 'Il publie son récit d’ancien esclave, qui le rend célèbre.', False)])],
+                 'recit': 'Né esclave dans le Maryland, il s’évade, devient écrivain et orateur, et conseille Lincoln pendant la guerre. Pour lui, l’émancipation ne suffit pas : sans <b>bulletin de vote</b>, les Noirs du Sud dépendraient de la bonne volonté de leurs anciens maîtres. Il voit le 15e amendement ratifié, mais ce texte laisse les États libres de régler tout le reste : le vote n’est pas <b>garanti</b> pour autant.',
+                 'en': 'Frederick Douglass argued that freedom meant little without the ballot, and lived to see the 15th Amendment ratified.'},
+    'roberts': {'nom': 'John Roberts', 'role': 'Président de la Cour suprême · depuis 2005', 'img': 'p_roberts', 'cadre': '50% 30%',
+                'visuel': [('frise', [('25 juin 2013', 'Il rédige l’arrêt Shelby County : « les choses ont changé de façon spectaculaire ».', True),
+                                      ('2005', 'Il devient président de la Cour suprême.', False)])],
+                'recit': 'Il écrit pour cinq juges contre quatre que la liste des États surveillés repose sur des données de plus de quarante ans, alors que l’inscription et la participation des Noirs ont beaucoup progressé. Il ne dit pas que la discrimination a disparu : il juge qu’un <b>traitement différent</b> d’un État à l’autre doit s’appuyer sur la situation d’aujourd’hui, et laisse au <b>Congrès</b> le soin d’écrire une nouvelle liste, ce que celui-ci n’a pas fait depuis.',
+                'en': 'John Roberts wrote the Shelby County opinion, ruling that the coverage formula rested on outdated data.'},
+    'ginsburg': {'nom': 'Ruth Bader Ginsburg', 'role': 'Juge à la Cour suprême · 1993-2020', 'img': 'p_ginsburg', 'cadre': '50% 30%',
+                 'visuel': [('frise', [('25 juin 2013', 'Sa dissidence compare la fin du contrôle à un parapluie jeté sous l’orage.', True),
+                                       ('1993', 'Elle entre à la Cour suprême.', False),
+                                       ('1972', 'Elle lance le projet pour les droits des femmes de l’ACLU.', False)])],
+                 'recit': 'Elle ne conteste pas que le Sud a changé : elle explique que <b>c’est le contrôle fédéral qui l’a fait changer</b>. Pour elle, le supprimer parce qu’il fonctionne revient à jeter son parapluie sous l’orage parce qu’on ne se mouille plus. Elle rappelle aussi que le Congrès avait prolongé la loi en 2006 à une très large majorité : c’est à lui, et non aux juges, de décider.',
+                 'en': 'Ruth Bader Ginsburg dissented in Shelby County, comparing the end of federal oversight to discarding an umbrella in a rainstorm.'},
+    'gerry': {'nom': 'Elbridge Gerry', 'role': 'Gouverneur du Massachusetts, puis vice-président · 1744-1814', 'img': 'p_gerry', 'cadre': '50% 30%',
+              'visuel': [('frise', [('1813-1814', 'Il est vice-président de James Madison et meurt en fonctions.', True),
+                                    ('Mars 1812', 'La « Gerry-mander » paraît dans la Boston Gazette.', False),
+                                    ('1776', 'Il signe la Déclaration d’indépendance.', False)])],
+              'recit': 'Signataire de la Déclaration d’indépendance, il refuse pourtant de signer la Constitution en 1787, faute d’une déclaration des droits. Gouverneur, il signe à contrecœur le découpage de 1812, qui n’est pas son idée. L’ironie est qu’il reste attaché pour toujours à une <b>pratique</b> qu’il n’a pas inventée, et que son nom désigne encore le découpage des circonscriptions à son profit.',
+              'en': 'Elbridge Gerry signed the 1812 district map reluctantly, and his name came to stand for partisan map-drawing.'},
+    'trump': {'nom': 'Donald Trump', 'role': 'Président des États-Unis · 2017-2021, depuis 2025', 'img': 'p_trump', 'cadre': '50% 30%',
+              'visuel': [('frise', [('11 déc. 2025', 'Le Sénat de l’Indiana rejette la carte malgré ses appels.', True),
+                                    ('Été 2025', 'Il demande au Texas une nouvelle carte pour gagner des sièges en 2026.', False),
+                                    ('2018', 'Les démocrates reprennent la Chambre aux élections de mi-mandat de son premier mandat.', False)])],
+              'recit': 'Il sait que le parti du président perd souvent des sièges à la Chambre aux élections de mi-mandat, et veut mettre les <b>cartes</b> de son côté. Il demande de nouveaux découpages dans plusieurs États et menace de soutenir des adversaires aux primaires des élus qui refusent. Le résultat de 2026 est mitigé : d’après Votebeat, les nouvelles cartes ont servi son camp au Texas et en Floride, mais se sont <b>retournées contre lui</b> en Caroline du Nord.',
+              'en': 'Donald Trump pushed several states to redraw their maps mid-decade to protect his party’s House majority.'},
+}
+
+EXPL_EN = [
+    [_e('Bismarck · since 1951', 'North Dakota, the state with no registration',
+        [('duo', ('In almost every state', 'You must register before a deadline, often a month before the election.'),
+                 ('In North Dakota', 'No rolls: on election day, you show a valid ID, and you vote.'))],
+        'The United States has no national voter roll: it is up to the voter to <b>ask</b> to be registered, and each state sets the deadline. North Dakota abolished registration in the mid-twentieth century, and it is the <b>ID</b>, checked at the polling place, that replaces it. Cards issued by Native American tribes are accepted. The same right to vote is exercised here without paperwork, elsewhere after a procedure.',
+        'North Dakota is the only state with no voter registration: voters simply show an ID at the polls.'),
+     _e('Oregon · 3 November 1998 and 7 November 2000', 'Oregon’s vote by mail',
+        [('frise', [('7 Nov 2000', 'First presidential election held entirely by mail.', True),
+                    ('3 Nov 1998', 'Voters pass Measure 60, put on the ballot by popular initiative.', False)])],
+        'In Oregon, nobody goes anywhere: each registered voter receives a ballot <b>at home</b> a few weeks before election day, fills it in there and returns it by post or drops it in an official box. Some counties had tried it in the 1980s for local elections, and Measure 60 made it general. Several western states followed, while others <b>restrict</b> mail-in voting.',
+        'In 1998 Oregon voters chose to hold every election by mail, a system now copied by several western states.')],
+    [_e('Austin · 25 June 2013', 'The Texas voter ID law',
+        [('frise', [('2017', 'Texas softens its law after rulings calling it discriminatory.', True),
+                    ('25 Jun 2013', 'A few hours after the ruling, the state announces the law is in force.', False),
+                    ('2012', 'A federal court rejects the law, as Washington had not approved it.', False)])],
+        'Passed in 2011, the Texas law is among the strictest: it accepts a <b>concealed handgun license</b> but not a student ID from a state university. As long as Washington had to approve rule changes, it was blocked. Shelby County removed that brake, and the state announced at once that the law applied. Federal judges later found that it <b>penalized</b> Black and Latino voters, which led Texas to soften it.',
+        'Within hours of Shelby County, Texas announced that its strict voter ID law was in force.'),
+     _e('Alabama · October 2015', 'Alabama’s closed license offices',
+        [('duo', ('What the state says', 'Budget savings: you can renew your license in every county.'),
+                 ('What opponents say', 'A photo ID is required to vote, and the closed offices are concentrated in the “Black Belt.”'))],
+        'Alabama requires a photo ID to vote but in 2015, to save money, closed thirty-one driver’s license offices. Many are in the “Black Belt,” rural counties where most residents are <b>Black</b> and where it can take a long drive to get a card. The federal Department of Transportation opened an investigation, and the state reopened its offices <b>one or two days a month</b>. No rule targets anyone: it is its effect that is disputed.',
+        'In 2015 Alabama closed 31 driver’s license offices, many in Black-majority rural counties, after requiring photo ID to vote.')],
+    [_e('Raleigh · February 2016', 'North Carolina’s map',
+        [('chiffres', [('10 of 13', 'seats the map aims to give Republicans', True), ('3 of 13', 'seats left to Democrats', False),
+                       ('5 to 4', 'Supreme Court vote refusing to rule, in 2019', False)])],
+        'After a court found that two districts had been drawn on <b>racial</b> criteria, the state’s Republican lawmakers drew new ones. The committee chair explained that he aimed for ten Republicans and three Democrats because he did not think eleven to two was possible: <b>the goal was openly admitted</b>. In a state where the two camps weigh almost the same, the map favors Republicans almost everywhere.',
+        'North Carolina Republicans said openly that they drew a 10-3 map for partisan advantage; the Supreme Court later declined to review such maps.'),
+     _e('Maryland · October 2011', 'Maryland’s 6th district',
+        [('frise', [('2012', 'Republican Roscoe Bartlett, in office since 1993, loses his seat.', True),
+                    ('20 Oct 2011', 'The Democratic governor signs the new map.', False)])],
+        'Maryland is a Democratic state, but it then sent two Republicans to the House, including the one for the 6th district, a conservative stronghold in the west. Democrats redrew the map by adding neighborhoods from the <b>Washington suburbs</b>, which tipped the district. A Republican voter sued under the First Amendment, and the case reached the Supreme Court alongside North Carolina’s: <b>both camps do it</b> whenever they can.',
+        'Maryland Democrats redrew the 6th district in 2011 to unseat a Republican, showing that both parties gerrymander.')],
+    [_e('Austin · 3-18 August 2025', 'The flight of the Texas Democrats',
+        [('frise', [('18 Aug 2025', 'They return two weeks later, and the House regains its quorum.', True),
+                    ('3 Aug 2025', 'More than fifty Democratic lawmakers leave the state, mostly for Illinois.', False)])],
+        'The Texas House has 88 Republicans out of 150 members, but it needs <b>two thirds</b> of them present to sit: by leaving, the Democrats kept it from voting the map. They were threatened with daily fines and arrest warrants, and the governor asked for their removal. When they came back, Republicans passed the map within a week, and the Democrats said they wanted to <b>build a legal record</b> to challenge it.',
+        'Texas Democrats broke quorum by leaving the state, delaying but not stopping the new map.'),
+     _e('Indianapolis · 11 December 2025', 'The Indiana Senate’s refusal',
+        [('chiffres', [('31 to 19', 'votes against the map in the Indiana Senate', True), ('21', 'Republicans among the opponents', False),
+                       ('2', 'extra seats Republicans were aiming for', False)])],
+        'Indiana has nine seats, seven of them Republican, and the map was to add two more. The House passed it, but in the Senate Republican lawmakers answered that their constituents <b>did not want it</b>. Trump promised to have them beaten in primaries, some received threats, and the governor said he would back their opponents. They voted no anyway: the map became a test of <b>loyalty</b>, even in the party proposing it.',
+        'Indiana’s Republican-led Senate rejected a Trump-backed map in December 2025, 31 to 19.')],
+    [_e('Tallahassee · 6 November 2018 and 28 June 2019', 'Florida’s Amendment 4',
+        [('frise', [('28 Jun 2019', 'A law requires fines, fees and restitution to be paid before voting.', True),
+                    ('6 Nov 2018', 'Voters restore the vote to former felons, except for murder and sex crimes.', False)])],
+        'In Florida, a convicted person lost the vote for life unless the governor granted clemency. Reform supporters won a <b>referendum</b>, and it passed by a wide margin. But the 2019 implementing law defined “all terms of sentence” as including <b>fines</b> and fees: a federal judge found that barring people who cannot pay from voting was unconstitutional, then the appeals court sided with the state. The reform exists, but some former prisoners <b>cannot use it</b>.',
+        'Florida voters restored the vote to former felons in 2018, but a 2019 law made payment of fines a condition.'),
+     _e('Maine and Vermont · today', 'Voting from prison',
+        [('duo', ('In most states', 'A conviction removes the vote, at least during the sentence, and sometimes forever.'),
+                 ('In Maine and Vermont', 'A conviction never removes the vote: people vote by mail from their cells.'))],
+        'These two states have never taken the vote away from prisoners. Their reasoning is that a sentence takes away <b>liberty</b>, not <b>citizenship</b>, and that voting remains a link with society. The choice has stayed rare, and it divides: in 2019, Bernie Sanders, from Vermont, defended it even for people guilty of terrible crimes, which his opponents and some of his own political friends held against him.',
+        'Maine and Vermont never take away the vote, even from people in prison, while most states remove it after some convictions.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'douglass': {'nom': 'Frederick Douglass', 'role': 'Orator and abolitionist · 1818-1895', 'img': 'p_douglass', 'cadre': '50% 30%',
+                 'visuel': [('frise', [('1870', 'The 15th Amendment is ratified, five years after the war ends.', True),
+                                       ('1865', 'He calls for Black men to have the vote in a speech in Boston.', False),
+                                       ('1845', 'He publishes his narrative as a former slave, which makes him famous.', False)])],
+                 'recit': 'Born a slave in Maryland, he escaped, became a writer and speaker, and advised Lincoln during the war. For him, emancipation was not enough: without the <b>ballot</b>, Black people in the South would depend on the goodwill of their former masters. He lived to see the 15th Amendment ratified, but that text leaves the states free to set everything else: the vote was not <b>guaranteed</b> for all that.',
+                 'en': 'Frederick Douglass argued that freedom meant little without the ballot, and lived to see the 15th Amendment ratified.'},
+    'roberts': {'nom': 'John Roberts', 'role': 'Chief Justice of the United States · since 2005', 'img': 'p_roberts', 'cadre': '50% 30%',
+                'visuel': [('frise', [('25 Jun 2013', 'He writes the Shelby County opinion: “things have changed dramatically.”', True),
+                                      ('2005', 'He becomes Chief Justice.', False)])],
+                'recit': 'He wrote for five justices against four that the list of supervised states rested on data more than forty years old, while Black registration and turnout had risen sharply. He did not say that discrimination had vanished: he held that <b>different treatment</b> from one state to another must rest on today’s situation, and left it to <b>Congress</b> to write a new list, which it has not done since.',
+                'en': 'John Roberts wrote the Shelby County opinion, ruling that the coverage formula rested on outdated data.'},
+    'ginsburg': {'nom': 'Ruth Bader Ginsburg', 'role': 'Supreme Court justice · 1993-2020', 'img': 'p_ginsburg', 'cadre': '50% 30%',
+                 'visuel': [('frise', [('25 Jun 2013', 'Her dissent compares ending oversight to discarding an umbrella in a rainstorm.', True),
+                                       ('1993', 'She joins the Supreme Court.', False),
+                                       ('1972', 'She launches the ACLU’s Women’s Rights Project.', False)])],
+                 'recit': 'She does not deny that the South has changed: she argues that <b>federal oversight is what changed it</b>. For her, removing it because it works is like throwing away your umbrella in a rainstorm because you are no longer getting wet. She also recalls that Congress had extended the law in 2006 by a very large majority: it is for Congress, not the judges, to decide.',
+                 'en': 'Ruth Bader Ginsburg dissented in Shelby County, comparing the end of federal oversight to discarding an umbrella in a rainstorm.'},
+    'gerry': {'nom': 'Elbridge Gerry', 'role': 'Governor of Massachusetts, then Vice President · 1744-1814', 'img': 'p_gerry', 'cadre': '50% 30%',
+              'visuel': [('frise', [('1813-1814', 'He serves as James Madison’s Vice President and dies in office.', True),
+                                    ('Mar 1812', 'The “Gerry-mander” appears in the Boston Gazette.', False),
+                                    ('1776', 'He signs the Declaration of Independence.', False)])],
+              'recit': 'A signer of the Declaration of Independence, he nonetheless refused to sign the Constitution in 1787, for lack of a bill of rights. As governor, he signed the 1812 map reluctantly, and it was not his idea. The irony is that he remains forever tied to a <b>practice</b> he did not invent, and that his name still describes drawing districts to one’s own advantage.',
+              'en': 'Elbridge Gerry signed the 1812 district map reluctantly, and his name came to stand for partisan map-drawing.'},
+    'trump': {'nom': 'Donald Trump', 'role': 'President of the United States · 2017-2021, since 2025', 'img': 'p_trump', 'cadre': '50% 30%',
+              'visuel': [('frise', [('11 Dec 2025', 'The Indiana Senate rejects the map despite his appeals.', True),
+                                    ('Summer 2025', 'He asks Texas for a new map to win seats in 2026.', False),
+                                    ('2018', 'Democrats retake the House in the midterms of his first term.', False)])],
+              'recit': 'He knows the president’s party often loses House seats in the midterms, and wants the <b>maps</b> on his side. He asked several states for new districts and threatened to back primary challengers against lawmakers who refused. The 2026 result is mixed: according to Votebeat, the new maps helped his camp in Texas and Florida, but <b>backfired on it</b> in North Carolina.',
+              'en': 'Donald Trump pushed several states to redraw their maps mid-decade to protect his party’s House majority.'},
+}
+
+TEXTE['fr']['hauteur_idees'] = 619
+TEXTE['en']['hauteur_idees'] = 593
+TEXTE['fr']['ligne'] = 'États-Unis · Fiche 14 · à lire en 10 minutes'
+TEXTE['en']['ligne'] = 'United States · Fiche 14 · 10-minute read'
+TEXTE['fr']['maj'] = '16 décembre 2026'
+TEXTE['en']['maj'] = '16 December 2026'
+FICHE['images'].update({
+    'p_douglass': 'images/esclavage-portrait-douglass.webp', 'p_roberts': 'images/cour-portrait-roberts.webp',
+    'p_ginsburg': 'images/vote-portrait-ginsburg.webp', 'p_gerry': 'images/vote-portrait-gerry.webp',
+    'p_trump': 'images/pres-portrait-trump.webp',
+})
