@@ -34,7 +34,7 @@
     .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
     .dt { position: absolute; left: 0; right: 0; }
     .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
-      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+      font-size: min(calc(var(--col) * 1.25), 440px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
     .dt.g span { transform: translateX(-50%) rotate(180deg); }
     .dt.d span { transform: translateX(-50%); }
     .dt span i { font-style: normal; font-weight: 300; }
@@ -212,21 +212,22 @@
   var g = document.getElementById('dg'), d = document.getElementById('dd');
   function dessiner() {
     g.innerHTML = ''; d.innerHTML = '';
-    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
-    if (!zone || !fin) return;
-    var debut = zone.getBoundingClientRect().top + window.scrollY;
-    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var premier = document.querySelector('.hgg-part-header'), parties = document.querySelectorAll('.hgg-part');
+    if (!premier || !parties.length) return;
+    var debut = premier.getBoundingClientRect().top + window.scrollY;
+    var bas = parties[parties.length - 1].getBoundingClientRect().bottom + window.scrollY;
     var Z = bas - debut;
     var el = document.createElement('div');
     el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
     g.appendChild(el);
     var sp = el.firstChild, L = sp.offsetHeight;
-    var marge = 160;
-    if (L > Z - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
-      var f = parseFloat(getComputedStyle(sp).fontSize) * (Z - 2 * marge) / L;
-      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    if (L > Z) {                        /* texte trop long : on réduit la taille */
+      sp.style.fontSize = parseFloat(getComputedStyle(sp).fontSize) * Z / L + 'px'; L = sp.offsetHeight;
+    } else {                            /* sinon on espace les lettres pour que « 1984 » commence au titre 1 et finisse au bas du dernier paragraphe */
+      var par = (Z - L) / sp.textContent.length;
+      sp.style.letterSpacing = 'calc(-.04em + ' + par + 'px)'; sp.style.top = -par + 'px';
     }
-    el.style.top = (debut + (Z - L) / 2) + 'px'; el.style.height = L + 'px';
+    el.style.top = debut + 'px'; el.style.height = Z + 'px';
     var n = Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)));
     for (var i = 0; i < n; i++) {
       var e = document.createElement('div');
