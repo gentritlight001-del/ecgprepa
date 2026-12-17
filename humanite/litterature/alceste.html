@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Alceste";
+  var TXT = "EURIPIDE" + '<i>\u00a0\u2013\u00a0</i>' + "ALCESTE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,13 +305,13 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>Alceste</strong> est une tragédie d'<strong>Euripide</strong>, représentée en 438 av. J.-C. à Athènes. Fait unique dans la trilogie tragique de ce concours, elle occupait la place habituellement réservée au drame satyrique, plus léger — ce qui explique son ton singulier, mêlant deuil profond et dénouement heureux.</p>
+    <p><strong>Alceste</strong> est une tragédie d'<strong>Euripide</strong>, représentée en 438 av. J.-C. à Athènes. Fait unique dans la trilogie tragique de ce concours, elle occupait la place habituellement réservée au drame satyrique, plus léger, ce qui explique son ton singulier, mêlant deuil profond et dénouement heureux.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">438</span><div class="hgg-stat-label">Année de représentation (av. J.-C.)</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1</span><div class="hgg-stat-label">Jour accordé par les Moires à Admète</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">2</span><div class="hgg-stat-label">Dieux impliqués&nbsp;: Apollon et Thanatos</div></div>
 </div>
-    <p>Le mythe s'ancre dans la légende d'<strong>Admète</strong>, roi de Phères, que le dieu Apollon — son ancien serviteur reconnaissant — a sauvé d'une mort programmée à condition qu'un proche accepte de <strong>mourir à sa place</strong>. Seule sa femme <strong>Alceste</strong> accepte ce sacrifice, ouvrant une tragédie centrée sur l'amour, le devoir et les limites de l'humain face à la mort.</p>
+    <p>Le mythe s'ancre dans la légende d'<strong>Admète</strong>, roi de Phères, que le dieu Apollon (son ancien serviteur reconnaissant) a sauvé d'une mort programmée à condition qu'un proche accepte de <strong>mourir à sa place</strong>. Seule sa femme <strong>Alceste</strong> accepte ce sacrifice, ouvrant une tragédie centrée sur l'amour, le devoir et les limites de l'humain face à la mort.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,7 +321,7 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>Le sacrifice d'Alceste</h3>
 
     <p>Lorsque le jour fatal approche, Admète cherche en vain quelqu'un pour mourir à sa place&nbsp;: ni son vieux père <strong>Phérès</strong>, ni sa mère n'acceptent, invoquant leur attachement légitime à la vie. Seule <strong>Alceste</strong>, son épouse, choisit de se sacrifier par amour conjugal, faisant ses adieux déchirants à ses enfants et à son foyer avant de mourir sur scène, sous les yeux d'un Admète accablé de douleur et de remords.</p>
-    <div class="surligne">La scène d'adieu d'Alceste est l'une des plus poignantes du théâtre grec&nbsp;: elle demande à Admète de ne jamais remarier, pour préserver ses enfants d'une belle-mère hostile — une requête qui prendra tout son sens dramatique à la fin de la pièce.</div>
+    <div class="surligne">La scène d'adieu d'Alceste est l'une des plus poignantes du théâtre grec&nbsp;: elle demande à Admète de ne jamais remarier, pour préserver ses enfants d'une belle-mère hostile, une requête qui prendra tout son sens dramatique à la fin de la pièce.</div>
     <p>Le chœur des vieillards de Phères pleure la disparition d'une femme jugée <strong>exemplaire</strong>, tandis qu'Admète, désormais seul, mesure le prix terrible de la vie qu'il a acceptée de préserver.</p>
   </div>
 
@@ -256,9 +331,9 @@
     <p><strong>Héraclès</strong>, de passage à Phères en route vers un de ses travaux, est accueilli par Admète qui, par devoir sacré d'hospitalité, lui dissimule le deuil qui frappe sa maison. Héraclès banquette et se réjouit, sans savoir qu'il célèbre sous le toit même d'une veuve du jour.</p>
     <div class="carte">
       <div class="etiquette">Le combat contre la Mort</div>
-      <p>Un serviteur finit par révéler la vérité à Héraclès, honteux de son insouciance. Bouleversé par la générosité d'Admète malgré son propre malheur, le héros se rend sur la tombe d'Alceste et <strong>lutte physiquement contre Thanatos</strong>, dieu de la Mort, pour lui arracher la défunte. Il ramène Alceste voilée et silencieuse à Admète, qui hésite à l'accueillir — croyant trahir sa promesse de fidélité — avant de reconnaître, stupéfait, sa propre femme rendue à la vie.</p>
+      <p>Un serviteur finit par révéler la vérité à Héraclès, honteux de son insouciance. Bouleversé par la générosité d'Admète malgré son propre malheur, le héros se rend sur la tombe d'Alceste et <strong>lutte physiquement contre Thanatos</strong>, dieu de la Mort, pour lui arracher la défunte. Il ramène Alceste voilée et silencieuse à Admète, qui hésite à l'accueillir (croyant trahir sa promesse de fidélité) avant de reconnaître, stupéfait, sa propre femme rendue à la vie.</p>
     </div>
-    <div class="surligne">La pièce se referme sur ce dénouement inhabituel pour une tragédie&nbsp;: la mort est vaincue par le courage et la générosité, mais le silence d'Alceste rendue à la vie — elle ne prononce plus un mot jusqu'à la fin — laisse planer une ombre sur la joie du retrouvailles.</div>
+    <div class="surligne">La pièce se referme sur ce dénouement inhabituel pour une tragédie&nbsp;: la mort est vaincue par le courage et la générosité, mais le silence d'Alceste rendue à la vie (elle ne prononce plus un mot jusqu'à la fin) laisse planer une ombre sur la joie du retrouvailles.</div>
   </div>
 
 </section>
@@ -273,7 +348,7 @@
     <div class="duo">
       <div class="carte">
         <h3>Phérès, l'instinct de vie</h3>
-        <p>Le vieux père refuse de mourir pour son fils, défendant crûment son <strong>droit naturel à vivre</strong> — position qu'Admète lui reproche amèrement, sans voir sa propre contradiction.</p>
+        <p>Le vieux père refuse de mourir pour son fils, défendant crûment son <strong>droit naturel à vivre</strong>, position qu'Admète lui reproche amèrement, sans voir sa propre contradiction.</p>
       </div>
       <div class="carte">
         <h3>Alceste, le don total</h3>
@@ -286,22 +361,22 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>L'hospitalité, valeur sacrée de l'humanité grecque</h3>
 
-    <p>Le geste d'Admète envers Héraclès — accueillir un hôte en pleine journée de deuil, sans jamais le laisser paraître — illustre la <strong>xenia</strong>, l'hospitalité sacrée que les Grecs considéraient comme un devoir envers les dieux eux-mêmes, susceptibles de se présenter sous les traits d'un étranger.</p>
+    <p>Le geste d'Admète envers Héraclès (accueillir un hôte en pleine journée de deuil, sans jamais le laisser paraître) illustre la <strong>xenia</strong>, l'hospitalité sacrée que les Grecs considéraient comme un devoir envers les dieux eux-mêmes, susceptibles de se présenter sous les traits d'un étranger.</p>
     <div class="carte">
       <div class="etiquette">Une générosité récompensée</div>
-      <p>C'est précisément cette <strong>fidélité au devoir d'hospitalité</strong>, maintenue jusque dans le deuil, qui pousse Héraclès à affronter la Mort pour rendre à Admète ce qu'il a perdu. Euripide construit ainsi une morale implicite&nbsp;: l'humanité se prouve dans le respect des devoirs envers autrui, même — surtout — lorsque les circonstances rendraient légitime de s'y soustraire.</p>
+      <p>C'est précisément cette <strong>fidélité au devoir d'hospitalité</strong>, maintenue jusque dans le deuil, qui pousse Héraclès à affronter la Mort pour rendre à Admète ce qu'il a perdu. Euripide construit ainsi une morale implicite&nbsp;: l'humanité se prouve dans le respect des devoirs envers autrui, même (surtout) lorsque les circonstances rendraient légitime de s'y soustraire.</p>
     </div>
-    <div class="surligne">Le combat d'Héraclès contre Thanatos, rarement représenté sur scène dans la tragédie grecque, montre un <strong>héros surhumain</strong> agissant par pure gratitude — un contraste avec la fragilité toute humaine des autres personnages.</div>
+    <div class="surligne">Le combat d'Héraclès contre Thanatos, rarement représenté sur scène dans la tragédie grecque, montre un <strong>héros surhumain</strong> agissant par pure gratitude, un contraste avec la fragilité toute humaine des autres personnages.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Le silence d'Alceste, une ombre sur le dénouement</h3>
 
-    <p>Le retour d'Alceste, muette, pose une question restée ouverte par le texte&nbsp;: la vie rendue est-elle réellement une <strong>seconde chance</strong>, ou le prix payé — le sacrifice initial, le silence final — laisse-t-il une trace irréparable&nbsp;? Cette ambiguïté finale interdit toute lecture simplement heureuse de la pièce.</p>
+    <p>Le retour d'Alceste, muette, pose une question restée ouverte par le texte&nbsp;: la vie rendue est-elle réellement une <strong>seconde chance</strong>, ou le prix payé (le sacrifice initial, le silence final) laisse-t-il une trace irréparable&nbsp;? Cette ambiguïté finale interdit toute lecture simplement heureuse de la pièce.</p>
     <div class="duo">
       <div class="carte">
         <h3>La mort acceptée</h3>
-        <p>Alceste choisit librement de mourir par amour — un acte pleinement <strong>humain</strong> dans sa générosité, mais qui interroge le prix payé par Admète pour continuer à vivre.</p>
+        <p>Alceste choisit librement de mourir par amour, un acte pleinement <strong>humain</strong> dans sa générosité, mais qui interroge le prix payé par Admète pour continuer à vivre.</p>
       </div>
       <div class="carte pleine">
         <h3>La vie rendue</h3>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Jean Anouilh, <em>Antigone</em> (1944)&nbsp;: cette réécriture moderne d'un mythe grec met elle aussi en scène un personnage qui choisit consciemment la mort au nom d'un <strong>devoir supérieur</strong> — non l'amour conjugal, mais la fidélité aux lois non écrites et à la dignité des morts — interrogeant, comme <em>Alceste</em>, le prix que l'humain est prêt à payer pour rester fidèle à ses valeurs.</p>
+        <p>Jean Anouilh, <em>Antigone</em> (1944)&nbsp;: cette réécriture moderne d'un mythe grec met elle aussi en scène un personnage qui choisit consciemment la mort au nom d'un <strong>devoir supérieur</strong> (non l'amour conjugal, mais la fidélité aux lois non écrites et à la dignité des morts) interrogeant, comme <em>Alceste</em>, le prix que l'humain est prêt à payer pour rester fidèle à ses valeurs.</p>
       </div>
     </div>
   </div>

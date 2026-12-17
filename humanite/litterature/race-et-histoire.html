@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,67 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Le barbare, c'est d'abord l'homme qui croit à la barbarie.",
+    "La civilisation mondiale ne saurait être autre chose que la coalition de cultures, préservant chacune son originalité.",
+    "La diversité des cultures est derrière nous, autour de nous et devant nous.",
+    "La tolérance n'est pas une position contemplative, dispensant les indulgences à ce qui fut ou à ce qui est."
+  ];
+  var SIG = "Claude Lévi-Strauss · Race et Histoire";
+  var TXT = "CLAUDE LÉVI-STRAUSS" + '<i>\u00a0\u2013\u00a0</i>' + "RACE ET HISTOIRE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -245,7 +323,7 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'ethnocentrisme, un réflexe universel</h3>
 
-    <p>Lévi-Strauss part d'une observation linguistique frappante&nbsp;: les mots «&nbsp;barbare&nbsp;» et «&nbsp;sauvage&nbsp;» désignent, dans presque toutes les langues, l'idée d'une humanité incomplète ou animale chez l'étranger — «&nbsp;barbare&nbsp;» évoque la confusion du langage articulé avec les cris inarticulés des animaux, «&nbsp;sauvage&nbsp;» renvoie à une vie de la forêt, proche de la bête. Chaque culture tend ainsi à réserver le nom même d'«&nbsp;homme&nbsp;» à ses propres membres, excluant symboliquement les autres de la pleine humanité.</p>
+    <p>Lévi-Strauss part d'une observation linguistique frappante&nbsp;: les mots «&nbsp;barbare&nbsp;» et «&nbsp;sauvage&nbsp;» désignent, dans presque toutes les langues, l'idée d'une humanité incomplète ou animale chez l'étranger, «&nbsp;barbare&nbsp;» évoque la confusion du langage articulé avec les cris inarticulés des animaux, «&nbsp;sauvage&nbsp;» renvoie à une vie de la forêt, proche de la bête. Chaque culture tend ainsi à réserver le nom même d'«&nbsp;homme&nbsp;» à ses propres membres, excluant symboliquement les autres de la pleine humanité.</p>
     <div class="surligne">Ce réflexe d'<strong>ethnocentrisme</strong> n'est pas propre à l'Occident&nbsp;: Lévi-Strauss montre qu'il traverse la quasi-totalité des cultures humaines, chacune tendant à ériger ses propres normes en mesure universelle de l'humanité.</div>
     <p>Cette observation renverse d'emblée l'accusation habituelle&nbsp;: loin d'être un vice occidental parmi d'autres, l'ethnocentrisme est un mécanisme quasi anthropologique constant, que la science doit apprendre à déjouer plutôt qu'à reprocher à telle ou telle civilisation en particulier.</p>
   </div>
@@ -253,10 +331,10 @@
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Contre la hiérarchie des cultures</h3>
 
-    <p>Lévi-Strauss récuse l'idée que certaines cultures seraient «&nbsp;en retard&nbsp;» sur un progrès universel dont l'Occident occuperait le sommet. Ce qui apparaît de l'extérieur comme une culture <strong>stationnaire</strong> investit souvent son énergie créatrice ailleurs que dans l'accumulation technique — dans l'organisation sociale, la pensée mythique ou l'art — selon des orientations tout aussi complexes que celles retenues comme critères par l'observateur occidental.</p>
+    <p>Lévi-Strauss récuse l'idée que certaines cultures seraient «&nbsp;en retard&nbsp;» sur un progrès universel dont l'Occident occuperait le sommet. Ce qui apparaît de l'extérieur comme une culture <strong>stationnaire</strong> investit souvent son énergie créatrice ailleurs que dans l'accumulation technique (dans l'organisation sociale, la pensée mythique ou l'art) selon des orientations tout aussi complexes que celles retenues comme critères par l'observateur occidental.</p>
     <div class="carte">
       <div class="etiquette">La métaphore de la roulette</div>
-      <p>Pour éclairer sa thèse, Lévi-Strauss compare le progrès historique à une partie de roulette où plusieurs joueurs mettent leurs mises en commun pour obtenir, ensemble, un résultat qu'aucun n'aurait atteint isolément — plutôt qu'à une course où un seul coureur avancerait seul vers un but fixé d'avance. L'«&nbsp;histoire cumulative&nbsp;» que l'on prête à l'Occident résulte ainsi moins d'un génie propre que d'une <strong>coalition</strong> favorable de cultures voisines.</p>
+      <p>Pour éclairer sa thèse, Lévi-Strauss compare le progrès historique à une partie de roulette où plusieurs joueurs mettent leurs mises en commun pour obtenir, ensemble, un résultat qu'aucun n'aurait atteint isolément, plutôt qu'à une course où un seul coureur avancerait seul vers un but fixé d'avance. L'«&nbsp;histoire cumulative&nbsp;» que l'on prête à l'Occident résulte ainsi moins d'un génie propre que d'une <strong>coalition</strong> favorable de cultures voisines.</p>
     </div>
     <div class="surligne">Cette image déplace le regard&nbsp;: ce n'est pas la supériorité intrinsèque d'une civilisation qui explique son avance technique, mais sa position favorable dans un jeu de rencontres et d'échanges qu'elle ne maîtrise pas entièrement.</div>
   </div>
@@ -269,7 +347,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>La diversité comme ressource, non comme défaut</h3>
 
-    <p>Lévi-Strauss inverse la perspective dominante de son époque&nbsp;: la diversité des cultures n'est pas un obstacle temporaire à surmonter sur le chemin d'une civilisation unique, mais une <strong>ressource précieuse</strong> — chaque culture explore, à sa manière, une part différente des possibles humains, un peu comme la diversité biologique constitue une réserve de solutions pour l'évolution du vivant.</p>
+    <p>Lévi-Strauss inverse la perspective dominante de son époque&nbsp;: la diversité des cultures n'est pas un obstacle temporaire à surmonter sur le chemin d'une civilisation unique, mais une <strong>ressource précieuse</strong>, chaque culture explore, à sa manière, une part différente des possibles humains, un peu comme la diversité biologique constitue une réserve de solutions pour l'évolution du vivant.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le faux universalisme</h3>
@@ -286,7 +364,7 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>La «&nbsp;coalition&nbsp;» des cultures comme moteur de l'histoire</h3>
 
-    <p>Selon Lévi-Strauss, les grandes avancées historiques naissent le plus souvent de la rencontre et de la <strong>collaboration objective</strong> entre cultures voisines, qui combinent sans le savoir leurs innovations respectives — à l'image de joueurs qui unissent leurs mises pour multiplier leurs chances, plutôt que d'un génie isolé qui progresserait seul.</p>
+    <p>Selon Lévi-Strauss, les grandes avancées historiques naissent le plus souvent de la rencontre et de la <strong>collaboration objective</strong> entre cultures voisines, qui combinent sans le savoir leurs innovations respectives, à l'image de joueurs qui unissent leurs mises pour multiplier leurs chances, plutôt que d'un génie isolé qui progresserait seul.</p>
     <div class="carte">
       <div class="etiquette">Un équilibre paradoxal</div>
       <p>Ce constat conduit Lévi-Strauss à une thèse en apparence contradictoire&nbsp;: une culture a besoin à la fois d'un minimum d'échange avec ses voisines pour s'enrichir, et d'un minimum de distance pour préserver l'originalité qui rend précisément cet échange fécond.</p>
@@ -363,15 +441,15 @@
       <div class="carte retenir">
         <div class="etiquette">Idées à retenir</div>
         <ol>
-          <li>L'<strong>ethnocentrisme</strong> — réserver le nom d'«&nbsp;homme&nbsp;» à son propre groupe — est un réflexe quasi universel, que la science anthropologique doit précisément apprendre à déjouer.</li>
+          <li>L'<strong>ethnocentrisme</strong> (réserver le nom d'«&nbsp;homme&nbsp;» à son propre groupe) est un réflexe quasi universel, que la science anthropologique doit précisément apprendre à déjouer.</li>
           <li>Il n'existe pas de <strong>hiérarchie objective</strong> entre les cultures&nbsp;: la notion de «&nbsp;retard&nbsp;» culturel reflète le point de vue de l'observateur bien plus qu'une réalité mesurable.</li>
-          <li>La diversité culturelle constitue une <strong>ressource</strong> pour l'ensemble de l'humanité, comparable à la biodiversité pour le vivant — sa disparition appauvrirait l'espèce humaine tout entière.</li>
+          <li>La diversité culturelle constitue une <strong>ressource</strong> pour l'ensemble de l'humanité, comparable à la biodiversité pour le vivant, sa disparition appauvrirait l'espèce humaine tout entière.</li>
           <li>Le progrès naît le plus souvent de la <strong>coalition</strong> et de l'échange entre cultures voisines, non de l'avancée solitaire d'une civilisation supérieure aux autres.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Michel de Montaigne, <em>Des Cannibales</em> (<em>Essais</em>, I, 31, 1580)&nbsp;: Montaigne inverse déjà le regard européen sur les peuples du Nouveau Monde, notant que <strong>chacun appelle barbarie ce qui n'est pas de son propre usage</strong> — préfigurant, près de quatre siècles avant Lévi-Strauss, la critique anthropologique de l'ethnocentrisme.</p>
+        <p>Michel de Montaigne, <em>Des Cannibales</em> (<em>Essais</em>, I, 31, 1580)&nbsp;: Montaigne inverse déjà le regard européen sur les peuples du Nouveau Monde, notant que <strong>chacun appelle barbarie ce qui n'est pas de son propre usage</strong>, préfigurant, près de quatre siècles avant Lévi-Strauss, la critique anthropologique de l'ethnocentrisme.</p>
       </div>
     </div>
   </div>

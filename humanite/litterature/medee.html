@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,67 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "De tout ce qui respire et qui a conscience il n'est rien qui soit plus à plaindre que nous, les femmes.",
+    "Se séparer de son mari, c'est se déshonorer, et le refuser est interdit aux femmes.",
+    "Et puis l'on dit que nous menons dans nos maisons une vie sans danger, tandis qu'eux vont se battre !",
+    "Mauvaise raison : j'aimerais mieux monter trois fois en ligne que mettre au monde un seul enfant !"
+  ];
+  var SIG = "Euripide · Médée";
+  var TXT = "EURIPIDE" + '<i>\u00a0\u2013\u00a0</i>' + "MÉDÉE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,13 +308,13 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>Médée</strong> est une tragédie d'<strong>Euripide</strong>, représentée à Athènes en 431 av. J.-C., l'année même où éclate la guerre du Péloponnèse. Elle met en scène la vengeance implacable d'une femme trahie par son époux — et innove en faisant de Médée la meurtrière volontaire de ses propres enfants, geste que la tradition mythologique antérieure ne lui attribuait pas nécessairement.</p>
+    <p><strong>Médée</strong> est une tragédie d'<strong>Euripide</strong>, représentée à Athènes en 431 av. J.-C., l'année même où éclate la guerre du Péloponnèse. Elle met en scène la vengeance implacable d'une femme trahie par son époux, et innove en faisant de Médée la meurtrière volontaire de ses propres enfants, geste que la tradition mythologique antérieure ne lui attribuait pas nécessairement.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">431</span><div class="hgg-stat-label">Année de représentation (av. J.-C.)</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">2</span><div class="hgg-stat-label">Enfants tués par Médée</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1</span><div class="hgg-stat-label">Jour de sursis obtenu de Créon</div></div>
 </div>
-    <p><strong>Médée</strong>, magicienne de Colchide, avait trahi son pays et son frère pour aider <strong>Jason</strong> à conquérir la Toison d'or. Installée avec lui à Corinthe et mère de deux fils, elle se retrouve répudiée lorsque Jason décide d'épouser la fille du roi <strong>Créon</strong> pour asseoir sa position — un abandon qui déclenche l'une des vengeances les plus radicales du théâtre antique.</p>
+    <p><strong>Médée</strong>, magicienne de Colchide, avait trahi son pays et son frère pour aider <strong>Jason</strong> à conquérir la Toison d'or. Installée avec lui à Corinthe et mère de deux fils, elle se retrouve répudiée lorsque Jason décide d'épouser la fille du roi <strong>Créon</strong> pour asseoir sa position, un abandon qui déclenche l'une des vengeances les plus radicales du théâtre antique.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,8 +324,8 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>La trahison de Jason et la colère de Médée</h3>
 
     <p>La pièce s'ouvre sur les lamentations de la Nourrice, qui décrit une Médée <strong>anéantie de chagrin et de rage</strong> depuis que Jason l'a abandonnée pour épouser la fille de Créon. Craignant sa vengeance, le roi Créon décide de bannir Médée et ses enfants sur-le-champ&nbsp;; par ruse, elle obtient de lui un <strong>sursis d'un seul jour</strong>, temps qui suffira à accomplir son plan.</p>
-    <div class="surligne">Dans un long discours resté célèbre, Médée dénonce la condition des femmes grecques, mariées sans consentement réel et entièrement dépendantes de leur époux — une critique sociale d'autant plus frappante qu'elle est portée par une femme sur le point de commettre l'acte le plus extrême.</div>
-    <p>Médée feint devant Jason une soumission résignée, endormant sa méfiance, avant d'envoyer à la nouvelle mariée des présents <strong>empoisonnés</strong> — une robe et une couronne — qui la consument vive ainsi que Créon, accouru pour tenter de la sauver.</p>
+    <div class="surligne">Dans un long discours resté célèbre, Médée dénonce la condition des femmes grecques, mariées sans consentement réel et entièrement dépendantes de leur époux, une critique sociale d'autant plus frappante qu'elle est portée par une femme sur le point de commettre l'acte le plus extrême.</div>
+    <p>Médée feint devant Jason une soumission résignée, endormant sa méfiance, avant d'envoyer à la nouvelle mariée des présents <strong>empoisonnés</strong> (une robe et une couronne) qui la consument vive ainsi que Créon, accouru pour tenter de la sauver.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
@@ -269,7 +347,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Victime blessée ou figure monstrueuse&nbsp;?</h3>
 
-    <p>Euripide construit un personnage volontairement <strong>double</strong> : Médée est à la fois une femme trahie, humiliée et méprisée comme étrangère à Corinthe — donc profondément humaine dans sa souffrance — et une figure quasi surnaturelle, petite-fille du Soleil et magicienne experte en poisons, dont l'acte final semble échapper à toute mesure humaine.</p>
+    <p>Euripide construit un personnage volontairement <strong>double</strong> : Médée est à la fois une femme trahie, humiliée et méprisée comme étrangère à Corinthe (donc profondément humaine dans sa souffrance) et une figure quasi surnaturelle, petite-fille du Soleil et magicienne experte en poisons, dont l'acte final semble échapper à toute mesure humaine.</p>
     <div class="duo">
       <div class="carte">
         <h3>La femme trahie</h3>
@@ -286,10 +364,10 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>La condition de la femme et de l'étrangère</h3>
 
-    <p>Dans son grand discours du prologue, Médée dresse un tableau sans concession de la condition féminine dans la cité grecque&nbsp;: mariées sans être consultées, contraintes à la fidélité tandis que leurs époux peuvent les répudier à volonté, les femmes n'ont, selon elle, <strong>aucun recours</strong> face à l'injustice conjugale — sinon la ruse ou la violence.</p>
+    <p>Dans son grand discours du prologue, Médée dresse un tableau sans concession de la condition féminine dans la cité grecque&nbsp;: mariées sans être consultées, contraintes à la fidélité tandis que leurs époux peuvent les répudier à volonté, les femmes n'ont, selon elle, <strong>aucun recours</strong> face à l'injustice conjugale, sinon la ruse ou la violence.</p>
     <div class="carte">
       <div class="etiquette">Une porte-parole ambiguë</div>
-      <p>Euripide fait ainsi de Médée la porteuse d'une <strong>critique sociale</strong> que son geste final vient pourtant contredire ou dépasser&nbsp;: la pièce ne prétend pas justifier l'infanticide par l'injustice subie, mais elle refuse aussi de réduire Médée à une simple criminelle, en donnant à entendre les raisons profondes — sociales autant que personnelles — de sa révolte.</p>
+      <p>Euripide fait ainsi de Médée la porteuse d'une <strong>critique sociale</strong> que son geste final vient pourtant contredire ou dépasser&nbsp;: la pièce ne prétend pas justifier l'infanticide par l'injustice subie, mais elle refuse aussi de réduire Médée à une simple criminelle, en donnant à entendre les raisons profondes (sociales autant que personnelles) de sa révolte.</p>
     </div>
     <div class="surligne">Le statut d'<strong>étrangère</strong> de Médée à Corinthe redouble sa vulnérabilité&nbsp;: sans famille ni cité pour la protéger, elle n'a, dit-elle, que sa propre ruse pour se défendre.</div>
   </div>
@@ -297,7 +375,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>La démesure (hybris) et le combat intérieur</h3>
 
-    <p>Le monologue où Médée hésite avant de tuer ses fils est l'un des sommets de la tragédie grecque&nbsp;: Euripide y met en scène le combat entre <strong>l'amour maternel</strong> et une <strong>fureur vengeresse</strong> qui finit par l'emporter — donnant à voir, de l'intérieur, la part irrationnelle et excessive (l'<em>hybris</em>) que la tragédie grecque associe aux passions déchaînées.</p>
+    <p>Le monologue où Médée hésite avant de tuer ses fils est l'un des sommets de la tragédie grecque&nbsp;: Euripide y met en scène le combat entre <strong>l'amour maternel</strong> et une <strong>fureur vengeresse</strong> qui finit par l'emporter, donnant à voir, de l'intérieur, la part irrationnelle et excessive (l'<em>hybris</em>) que la tragédie grecque associe aux passions déchaînées.</p>
     <div class="duo">
       <div class="carte">
         <h3>L'amour maternel</h3>
@@ -305,7 +383,7 @@
       </div>
       <div class="carte pleine">
         <h3>La fureur vengeresse</h3>
-        <p>La volonté de faire souffrir Jason au maximum l'emporte finalement sur l'instinct maternel — la <strong>démesure</strong> triomphant de la retenue.</p>
+        <p>La volonté de faire souffrir Jason au maximum l'emporte finalement sur l'instinct maternel, la <strong>démesure</strong> triomphant de la retenue.</p>
       </div>
     </div>
   </div>
@@ -365,13 +443,13 @@
         <ol>
           <li>Médée incarne une tension irrésolue entre <strong>humanité blessée</strong> (victime de la trahison et de l'injustice) et <strong>figure quasi surhumaine</strong>, dont le geste final excède la mesure humaine.</li>
           <li>Son discours sur la condition féminine fait d'elle une porte-parole d'une injustice sociale réelle, sans que la pièce justifie pour autant son geste final.</li>
-          <li>Le monologue de l'hésitation met en scène de l'intérieur le combat entre amour et fureur — une exploration de la part <strong>irrationnelle</strong> de l'âme humaine.</li>
+          <li>Le monologue de l'hésitation met en scène de l'intérieur le combat entre amour et fureur, une exploration de la part <strong>irrationnelle</strong> de l'âme humaine.</li>
           <li>L'absence de châtiment final interroge les limites de la justice humaine face à des actes qui semblent en sortir entièrement.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Toni Morrison, <em>Beloved</em> (1987)&nbsp;: ce roman met lui aussi en scène une mère, Sethe, qui tue son enfant — non par vengeance mais pour la <strong>soustraire à l'esclavage</strong> — interrogeant à son tour la frontière entre acte monstrueux et geste né d'une oppression extrême. Le rapprochement, malgré des contextes et des motivations opposés, éclaire la même question&nbsp;: jusqu'où une situation limite peut-elle rendre pensable l'impensable&nbsp;?</p>
+        <p>Toni Morrison, <em>Beloved</em> (1987)&nbsp;: ce roman met lui aussi en scène une mère, Sethe, qui tue son enfant (non par vengeance mais pour la <strong>soustraire à l'esclavage</strong>) interrogeant à son tour la frontière entre acte monstrueux et geste né d'une oppression extrême. Le rapprochement, malgré des contextes et des motivations opposés, éclaire la même question&nbsp;: jusqu'où une situation limite peut-elle rendre pensable l'impensable&nbsp;?</p>
       </div>
     </div>
   </div>

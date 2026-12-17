@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Devenir déferlement, devenir vague."
+  ];
+  var SIG = "Maylis de Kerangal · Réparer les vivants";
+  var TXT = "MAYLIS DE KERANGAL" + '<i>\u00a0\u2013\u00a0</i>' + "RÉPARER LES VIVANTS";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -246,7 +321,7 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'accident et l'annonce de la mort cérébrale</h3>
 
     <p><strong>Simon Limbres</strong>, 19 ans, est victime d'un accident de la route au petit matin, après une sortie de surf. Transporté à l'hôpital du Havre, il est déclaré en <strong>état de mort cérébrale</strong> : son cerveau est irrémédiablement détruit, mais son activité cardiaque est maintenue artificiellement.</p>
-    <div class="surligne">Ses parents, <strong>Marianne et Sean</strong>, doivent affronter l'annonce brutale de cette mort qui ne «&nbsp;ressemble&nbsp;» à aucune mort connue&nbsp;: le corps de leur fils reste chaud, sa poitrine se soulève encore, son cœur continue de battre — un paradoxe qui bouleverse tous les repères intuitifs du deuil.</div>
+    <div class="surligne">Ses parents, <strong>Marianne et Sean</strong>, doivent affronter l'annonce brutale de cette mort qui ne «&nbsp;ressemble&nbsp;» à aucune mort connue&nbsp;: le corps de leur fils reste chaud, sa poitrine se soulève encore, son cœur continue de battre, un paradoxe qui bouleverse tous les repères intuitifs du deuil.</div>
     <p>Face à cette annonce, le coordinateur de greffe, <strong>Thomas Rémige</strong>, accompagne les parents avec une délicatesse extrême vers la question du don d'organes, dans le respect de leur douleur et de leurs doutes légitimes.</p>
   </div>
 
@@ -256,9 +331,9 @@
     <p>Après le consentement difficile mais accordé des parents, le roman suit, presque en temps réel, le <strong>prélèvement chirurgical</strong> des organes de Simon, dans une prose précise qui détaille chaque geste médical avec une exactitude presque documentaire.</p>
     <div class="carte">
       <div class="etiquette">Le voyage du cœur</div>
-      <p>Le cœur de Simon est ensuite acheminé en urgence vers Paris, où il est greffé à <strong>Claire Méjean</strong>, femme quinquagénaire en fin de vie du fait d'une grave insuffisance cardiaque. La transplantation lui offre une seconde existence — le roman s'achevant sur le battement retrouvé de ce cœur désormais logé dans un corps inconnu de son premier propriétaire.</p>
+      <p>Le cœur de Simon est ensuite acheminé en urgence vers Paris, où il est greffé à <strong>Claire Méjean</strong>, femme quinquagénaire en fin de vie du fait d'une grave insuffisance cardiaque. La transplantation lui offre une seconde existence, le roman s'achevant sur le battement retrouvé de ce cœur désormais logé dans un corps inconnu de son premier propriétaire.</p>
     </div>
-    <div class="surligne">Le récit ne réduit jamais ce parcours à sa seule dimension technique&nbsp;: il donne voix, tour à tour, à chaque personnage traversé par cette journée exceptionnelle — famille endeuillée, soignants, receveuse — pour composer un portrait choral de l'humanité à l'œuvre autour d'un même événement.</div>
+    <div class="surligne">Le récit ne réduit jamais ce parcours à sa seule dimension technique&nbsp;: il donne voix, tour à tour, à chaque personnage traversé par cette journée exceptionnelle (famille endeuillée, soignants, receveuse) pour composer un portrait choral de l'humanité à l'œuvre autour d'un même événement.</div>
   </div>
 
 </section>
@@ -286,18 +361,18 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Le don comme dernier acte de continuité humaine</h3>
 
-    <p>Le cœur de Simon, transplanté dans le corps de Claire, incarne une forme de <strong>survie et de lien</strong> entre deux inconnus qui ne se rencontreront jamais&nbsp;: le roman offre ainsi une réflexion sur ce qui, de l'humain, peut être transmis au-delà de la mort individuelle — le corps lui-même devenant, in extremis, un dernier don possible.</p>
+    <p>Le cœur de Simon, transplanté dans le corps de Claire, incarne une forme de <strong>survie et de lien</strong> entre deux inconnus qui ne se rencontreront jamais&nbsp;: le roman offre ainsi une réflexion sur ce qui, de l'humain, peut être transmis au-delà de la mort individuelle, le corps lui-même devenant, in extremis, un dernier don possible.</p>
     <div class="carte">
       <div class="etiquette">Deux existences reliées</div>
       <p>Sans jamais se connaître, Simon et Claire deviennent liés par le battement d'un même cœur, poursuivant sa course dans un corps différent. Kerangal fait de cette continuité physique une image forte de ce que peut signifier une <strong>humanité partagée</strong>, transmise au-delà même de l'identité individuelle.</p>
     </div>
-    <div class="surligne">Le titre même, <strong>«&nbsp;Réparer les vivants&nbsp;»</strong>, souligne que le don profite d'abord à ceux qui restent — la mort de l'un rendant possible la survie de l'autre.</div>
+    <div class="surligne">Le titre même, <strong>«&nbsp;Réparer les vivants&nbsp;»</strong>, souligne que le don profite d'abord à ceux qui restent, la mort de l'un rendant possible la survie de l'autre.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Le soin comme humanité en acte</h3>
 
-    <p>À travers les nombreux personnages soignants — chirurgiens, infirmières, coordinateur de greffe — le roman valorise une <strong>humanité de l'attention</strong> et du soin, celle qui accompagne à la fois les mourants et les vivants dans les moments les plus intimes et les plus décisifs de l'existence, loin de toute image froide ou purement technique de la médecine.</p>
+    <p>À travers les nombreux personnages soignants (chirurgiens, infirmières, coordinateur de greffe) le roman valorise une <strong>humanité de l'attention</strong> et du soin, celle qui accompagne à la fois les mourants et les vivants dans les moments les plus intimes et les plus décisifs de l'existence, loin de toute image froide ou purement technique de la médecine.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le geste technique</h3>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Jean-Luc Nancy, <em>L'Intrus</em> (2000)&nbsp;: ce récit philosophique, écrit par le philosophe après sa propre greffe du cœur, interroge de l'intérieur ce que signifie <strong>vivre avec l'organe d'un autre</strong> — une réflexion sur l'identité et l'altérité corporelle qui prolonge, du point de vue du receveur lui-même, l'expérience que le roman de Kerangal ne fait qu'esquisser à travers le personnage de Claire.</p>
+        <p>Jean-Luc Nancy, <em>L'Intrus</em> (2000)&nbsp;: ce récit philosophique, écrit par le philosophe après sa propre greffe du cœur, interroge de l'intérieur ce que signifie <strong>vivre avec l'organe d'un autre</strong>, une réflexion sur l'identité et l'altérité corporelle qui prolonge, du point de vue du receveur lui-même, l'expérience que le roman de Kerangal ne fait qu'esquisser à travers le personnage de Claire.</p>
       </div>
     </div>
   </div>

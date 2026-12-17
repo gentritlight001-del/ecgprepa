@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Le Meilleur des mondes";
+  var TXT = "ALDOUS HUXLEY" + '<i>\u00a0\u2013\u00a0</i>' + "LE MEILLEUR DES MONDES";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +311,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">5</span><div class="hgg-stat-label">Castes sociales, d'Alpha à Epsilon</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">632</span><div class="hgg-stat-label">Année de l'intrigue (après Ford)</div></div>
 </div>
-    <p>Inspiré par le <strong>fordisme</strong>, le behaviorisme et les progrès naissants de la génétique, Huxley y imagine une société future où la stabilité sociale est obtenue non par la contrainte violente, mais par le <strong>conditionnement</strong> des individus dès leur conception — un «&nbsp;meilleur des mondes&nbsp;» où chacun est programmé pour aimer sa condition, quelle qu'elle soit.</p>
+    <p>Inspiré par le <strong>fordisme</strong>, le behaviorisme et les progrès naissants de la génétique, Huxley y imagine une société future où la stabilité sociale est obtenue non par la contrainte violente, mais par le <strong>conditionnement</strong> des individus dès leur conception, un «&nbsp;meilleur des mondes&nbsp;» où chacun est programmé pour aimer sa condition, quelle qu'elle soit.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,7 +321,7 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>La mécanique du bonheur programmé</h3>
 
     <p>Dans le <strong>Monde civilisé</strong>, les êtres humains sont produits en usine par le procédé Bokanovsky et répartis dès la conception en <strong>castes hiérarchisées</strong> (Alpha à Epsilon) par manipulation génétique, avant d'être conditionnés dès l'enfance par un endoctrinement diffusé pendant le sommeil (l'<em>hypnopédie</em>) à aimer leur condition assignée.</p>
-    <div class="surligne">La stabilité sociale repose sur deux piliers&nbsp;: le <strong>soma</strong>, drogue euphorisante sans effet secondaire distribuée à volonté, et une sexualité libre érigée en norme collective — «&nbsp;chacun appartient à tous&nbsp;» — qui empêche tout attachement exclusif susceptible de troubler l'ordre social.</div>
+    <div class="surligne">La stabilité sociale repose sur deux piliers&nbsp;: le <strong>soma</strong>, drogue euphorisante sans effet secondaire distribuée à volonté, et une sexualité libre érigée en norme collective («&nbsp;chacun appartient à tous&nbsp;») qui empêche tout attachement exclusif susceptible de troubler l'ordre social.</div>
     <p><strong>Bernard Marx</strong>, un Alpha marginal en raison d'une anomalie physique et psychologique, se rend avec Lenina Crowne dans une <strong>Réserve à Sauvages</strong> du Nouveau-Mexique, dernier territoire échappant au contrôle du Monde civilisé.</p>
   </div>
 
@@ -256,7 +331,7 @@
     <p>Bernard ramène à Londres <strong>John</strong>, jeune homme né et élevé dans la Réserve, nourri de rites tribaux et des œuvres complètes de <strong>Shakespeare</strong>. Exhibé comme curiosité dans la société londonienne, John est d'abord fasciné puis rapidement <strong>horrifié</strong> par le bonheur mécanique et vide de la civilisation, incapable d'y trouver un sens à la souffrance, à l'amour ou à la beauté.</p>
     <div class="carte">
       <div class="etiquette">Le dialogue avec Mustapha Mond</div>
-      <p>Dans une confrontation célèbre, l'Administrateur mondial <strong>Mustapha Mond</strong> explique à John, avec une lucidité déconcertante, que la stabilité sociale exige le sacrifice délibéré de la vérité, de la beauté, de la liberté et des sentiments véritables — un prix que le Monde civilisé a choisi de payer pour éliminer la souffrance.</p>
+      <p>Dans une confrontation célèbre, l'Administrateur mondial <strong>Mustapha Mond</strong> explique à John, avec une lucidité déconcertante, que la stabilité sociale exige le sacrifice délibéré de la vérité, de la beauté, de la liberté et des sentiments véritables, un prix que le Monde civilisé a choisi de payer pour éliminer la souffrance.</p>
     </div>
     <div class="surligne">Rejeté par les deux mondes, John se retire en ermite et se flagelle en pénitence, mais devient malgré lui un nouveau spectacle pour la foule venue l'observer par curiosité. Incapable de supporter cette ultime déshumanisation, il finit par se pendre.</div>
   </div>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Un bonheur mérite-t-il encore ce nom s'il est programmé&nbsp;?</h3>
 
-    <p>Huxley interroge frontalement si un bonheur obtenu par le <strong>conditionnement génétique</strong>, l'endoctrinement et la chimie du soma mérite encore le nom de bonheur véritablement humain — ou s'il suppose au contraire la disparition de tout ce qui fait la dignité d'un être libre, souffrance comprise.</p>
+    <p>Huxley interroge frontalement si un bonheur obtenu par le <strong>conditionnement génétique</strong>, l'endoctrinement et la chimie du soma mérite encore le nom de bonheur véritablement humain, ou s'il suppose au contraire la disparition de tout ce qui fait la dignité d'un être libre, souffrance comprise.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le bonheur du Monde civilisé</h3>
@@ -277,7 +352,7 @@
       </div>
       <div class="carte">
         <h3>La tragédie selon John</h3>
-        <p>Nourri de Shakespeare, John réclame le droit d'être malheureux, de vieillir, d'aimer vraiment — un besoin de <strong>vérité difficile</strong> que le système a supprimé.</p>
+        <p>Nourri de Shakespeare, John réclame le droit d'être malheureux, de vieillir, d'aimer vraiment, un besoin de <strong>vérité difficile</strong> que le système a supprimé.</p>
       </div>
     </div>
     <div class="surligne">Le roman ne tranche pas simplement en faveur de la souffrance authentique contre le bonheur artificiel&nbsp;: il expose les deux positions avec une égale force, laissant le lecteur seul juge de ce que vaut réellement un bonheur sans liberté.</div>
@@ -286,10 +361,10 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>L'art et la souffrance comme part irréductible de l'humain</h3>
 
-    <p>John, nourri de Shakespeare depuis l'enfance, incarne une humanité qui a <strong>besoin</strong> de tragédie, de beauté exigeante et de sens — contre un monde qui a supprimé l'art profond au nom du confort universel, ne conservant que des divertissements sans substance (les «&nbsp;<em>feelies</em>&nbsp;», cinéma sensoriel superficiel).</p>
+    <p>John, nourri de Shakespeare depuis l'enfance, incarne une humanité qui a <strong>besoin</strong> de tragédie, de beauté exigeante et de sens, contre un monde qui a supprimé l'art profond au nom du confort universel, ne conservant que des divertissements sans substance (les «&nbsp;<em>feelies</em>&nbsp;», cinéma sensoriel superficiel).</p>
     <div class="carte">
       <div class="etiquette">«&nbsp;J'ai le droit d'être malheureux&nbsp;»</div>
-      <p>Face à Mustapha Mond, John revendique explicitement le <strong>droit à la maladie</strong>, à la vieillesse, à la peur, au péché — tout ce que le Monde civilisé a éliminé au nom de la stabilité. Cette revendication paradoxale résume la thèse centrale du roman&nbsp;: l'humanité pourrait tenir précisément à ce qu'elle a de plus difficile à vivre.</p>
+      <p>Face à Mustapha Mond, John revendique explicitement le <strong>droit à la maladie</strong>, à la vieillesse, à la peur, au péché, tout ce que le Monde civilisé a éliminé au nom de la stabilité. Cette revendication paradoxale résume la thèse centrale du roman&nbsp;: l'humanité pourrait tenir précisément à ce qu'elle a de plus difficile à vivre.</p>
     </div>
     <div class="surligne">Huxley refuse la caricature facile&nbsp;: Mustapha Mond n'est pas un tyran cruel mais un homme <strong>lucide</strong>, qui assume pleinement le prix payé pour la stabilité qu'il défend.</div>
   </div>
@@ -297,7 +372,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Un système totalitaire par le plaisir plutôt que par la contrainte</h3>
 
-    <p>Contrairement aux dystopies fondées sur la terreur policière, <em>Le Meilleur des mondes</em> décrit un totalitarisme qui n'a pas besoin de coercition brutale&nbsp;: les individus, conditionnés dès la conception, <strong>désirent eux-mêmes</strong> leur propre servitude — un modèle de contrôle social jugé par beaucoup plus durable et plus difficile à combattre que la violence ouverte.</p>
+    <p>Contrairement aux dystopies fondées sur la terreur policière, <em>Le Meilleur des mondes</em> décrit un totalitarisme qui n'a pas besoin de coercition brutale&nbsp;: les individus, conditionnés dès la conception, <strong>désirent eux-mêmes</strong> leur propre servitude, un modèle de contrôle social jugé par beaucoup plus durable et plus difficile à combattre que la violence ouverte.</p>
     <div class="duo">
       <div class="carte">
         <h3>Contrôler par le plaisir</h3>
@@ -366,12 +441,12 @@
           <li>Huxley interroge si un bonheur <strong>programmé</strong> par le conditionnement et la chimie peut encore mériter le nom de bonheur véritablement humain.</li>
           <li>Le personnage de John montre que l'art, la souffrance et la tragédie peuvent constituer une <strong>part irréductible</strong> de l'humanité, sacrifiée par un système qui vise le confort absolu.</li>
           <li>Le dialogue avec Mustapha Mond refuse la caricature facile&nbsp;: la stabilité sociale exige un prix assumé lucidement, non imposé par pure cruauté.</li>
-          <li>Le roman décrit un totalitarisme fondé sur le <strong>désir</strong> plutôt que sur la contrainte — un modèle de domination jugé plus difficile à combattre que la violence ouverte.</li>
+          <li>Le roman décrit un totalitarisme fondé sur le <strong>désir</strong> plutôt que sur la contrainte, un modèle de domination jugé plus difficile à combattre que la violence ouverte.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Neil Postman, <em>Se distraire à en mourir</em> (<em>Amusing Ourselves to Death</em>, 1985)&nbsp;: cet essai oppose explicitement les visions de Huxley et d'Orwell, montrant que la menace principale pour les sociétés contemporaines n'est peut-être pas la censure orwellienne, mais un excès de <strong>divertissement et de confort</strong> qui rend les individus incapables de penser par eux-mêmes — un prolongement direct, sous forme d'essai, de la thèse mise en scène par Huxley.</p>
+        <p>Neil Postman, <em>Se distraire à en mourir</em> (<em>Amusing Ourselves to Death</em>, 1985)&nbsp;: cet essai oppose explicitement les visions de Huxley et d'Orwell, montrant que la menace principale pour les sociétés contemporaines n'est peut-être pas la censure orwellienne, mais un excès de <strong>divertissement et de confort</strong> qui rend les individus incapables de penser par eux-mêmes, un prolongement direct, sous forme d'essai, de la thèse mise en scène par Huxley.</p>
       </div>
     </div>
   </div>

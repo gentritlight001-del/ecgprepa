@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Le Lambeau";
+  var TXT = "PHILIPPE LANÇON" + '<i>\u00a0\u2013\u00a0</i>' + "LE LAMBEAU";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -246,7 +321,7 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'attentat et la blessure</h3>
 
     <p>Le récit s'ouvre sur les minutes précédant l'attaque, lors d'une réunion de rédaction à <em>Charlie Hebdo</em>, puis sur l'<strong>attentat lui-même</strong>, qui laisse l'auteur gravement blessé au visage. Les pages consacrées à cet instant sont d'une précision presque clinique, délibérément dépourvue d'effet dramatique appuyé.</p>
-    <div class="surligne">Lançon choisit une écriture distanciée pour décrire l'instant même de la violence, préférant la <strong>précision du détail</strong> à toute forme de pathos — un choix stylistique qui traverse tout le récit et lui donne sa force particulière.</div>
+    <div class="surligne">Lançon choisit une écriture distanciée pour décrire l'instant même de la violence, préférant la <strong>précision du détail</strong> à toute forme de pathos, un choix stylistique qui traverse tout le récit et lui donne sa force particulière.</div>
     <p>La mâchoire inférieure arrachée par une balle, l'auteur entre dans une longue période où sa survie dépend entièrement des équipes chirurgicales, sans <strong>certitude</strong> quant à sa capacité à retrouver un jour un visage et une parole.</p>
   </div>
 
@@ -256,7 +331,7 @@
     <p>Le récit suit ensuite, mois après mois, le parcours hospitalier de l'auteur&nbsp;: <strong>opérations successives</strong>, greffe osseuse prélevée sur son propre péroné pour reconstruire sa mâchoire, douleur physique constante, dépendance totale au personnel soignant.</p>
     <div class="carte">
       <div class="etiquette">La lecture comme refuge</div>
-      <p>Lançon décrit avec une précision presque clinique les gestes des chirurgiens et infirmières, tout en évoquant le rôle essentiel de la <strong>lecture</strong>, de la <strong>musique</strong> et de l'<strong>écriture</strong> dans sa survie psychique durant cette épreuve — en particulier sa relecture attentive de Kafka et de Thomas Mann pendant sa convalescence.</p>
+      <p>Lançon décrit avec une précision presque clinique les gestes des chirurgiens et infirmières, tout en évoquant le rôle essentiel de la <strong>lecture</strong>, de la <strong>musique</strong> et de l'<strong>écriture</strong> dans sa survie psychique durant cette épreuve, en particulier sa relecture attentive de Kafka et de Thomas Mann pendant sa convalescence.</p>
     </div>
     <div class="surligne">Le livre ne se referme pas sur une guérison totale ni triomphante&nbsp;: la reconstruction reste partielle, marquée à jamais par la cicatrice, mais elle atteste néanmoins de la persistance d'un sujet capable de penser, de ressentir et d'écrire malgré tout.</div>
   </div>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Ce qui subsiste quand le corps est détruit</h3>
 
-    <p>Comme chez Kafka — que Lançon lit précisément pendant sa convalescence — le texte interroge ce qui, d'un être humain, subsiste lorsque le corps est radicalement abîmé&nbsp;: ici, non par une transformation fantastique mais par une <strong>violence bien réelle</strong>, qui laisse le sujet pensant intact au milieu d'un corps meurtri.</p>
+    <p>Comme chez Kafka (que Lançon lit précisément pendant sa convalescence) le texte interroge ce qui, d'un être humain, subsiste lorsque le corps est radicalement abîmé&nbsp;: ici, non par une transformation fantastique mais par une <strong>violence bien réelle</strong>, qui laisse le sujet pensant intact au milieu d'un corps meurtri.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le corps blessé</h3>
@@ -277,7 +352,7 @@
       </div>
       <div class="carte">
         <h3>L'esprit qui résiste</h3>
-        <p>Malgré la douleur et la dépendance, la pensée, la mémoire et la sensibilité littéraire de l'auteur restent pleinement <strong>actives</strong> — la preuve d'une humanité intacte.</p>
+        <p>Malgré la douleur et la dépendance, la pensée, la mémoire et la sensibilité littéraire de l'auteur restent pleinement <strong>actives</strong>, la preuve d'une humanité intacte.</p>
       </div>
     </div>
     <div class="surligne">En choisissant une écriture précise plutôt que pathétique, Lançon montre que la dignité, dans l'épreuve extrême, peut résider justement dans la capacité à observer et à décrire, même sa propre destruction.</div>
@@ -289,7 +364,7 @@
     <p>La lecture assidue de Kafka et de Thomas Mann, l'écoute de musique classique, deviennent pour Lançon des <strong>ancrages essentiels</strong> qui l'aident à traverser la douleur. L'humanité s'y affirme dans la capacité à continuer de penser, de ressentir la beauté, malgré la souffrance physique la plus extrême.</p>
     <div class="carte">
       <div class="etiquette">Kafka comme miroir</div>
-      <p>La lecture répétée de <em>La Métamorphose</em> pendant sa convalescence prend, pour Lançon, une valeur presque personnelle&nbsp;: comme Gregor Samsa, il se retrouve confronté à un corps devenu <strong>étranger à lui-même</strong>, tout en conservant une conscience intacte — une identification littéraire qui l'aide à donner sens à sa propre épreuve.</p>
+      <p>La lecture répétée de <em>La Métamorphose</em> pendant sa convalescence prend, pour Lançon, une valeur presque personnelle&nbsp;: comme Gregor Samsa, il se retrouve confronté à un corps devenu <strong>étranger à lui-même</strong>, tout en conservant une conscience intacte, une identification littéraire qui l'aide à donner sens à sa propre épreuve.</p>
     </div>
     <div class="surligne">La littérature devient, dans ce récit, bien plus qu'un simple divertissement&nbsp;: un véritable <strong>outil de survie psychique</strong> face à l'épreuve la plus extrême.</div>
   </div>
@@ -297,7 +372,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Le soin comme relation humaine essentielle</h3>
 
-    <p>Comme dans <em>Réparer les vivants</em>, le récit valorise le lien tissé avec les soignants — chirurgiens, infirmières — comme une forme d'humanité en acte, faite d'<strong>attention minutieuse</strong> et de présence continue, indispensable à la survie du patient bien au-delà du seul geste médical technique.</p>
+    <p>Comme dans <em>Réparer les vivants</em>, le récit valorise le lien tissé avec les soignants (chirurgiens, infirmières) comme une forme d'humanité en acte, faite d'<strong>attention minutieuse</strong> et de présence continue, indispensable à la survie du patient bien au-delà du seul geste médical technique.</p>
     <div class="duo">
       <div class="carte">
         <h3>La technique chirurgicale</h3>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Franz Kafka, <em>La Métamorphose</em> (1915)&nbsp;: ce texte, que Lançon lit et relit explicitement pendant sa convalescence, met lui aussi en scène un être dont le corps devient radicalement <strong>étranger à lui-même</strong> tout en conservant une conscience pleinement humaine — une résonance directe et assumée par l'auteur lui-même, qui éclaire son propre récit à la lumière de cette fiction devenue, pour lui, un véritable miroir.</p>
+        <p>Franz Kafka, <em>La Métamorphose</em> (1915)&nbsp;: ce texte, que Lançon lit et relit explicitement pendant sa convalescence, met lui aussi en scène un être dont le corps devient radicalement <strong>étranger à lui-même</strong> tout en conservant une conscience pleinement humaine, une résonance directe et assumée par l'auteur lui-même, qui éclaire son propre récit à la lumière de cette fiction devenue, pour lui, un véritable miroir.</p>
       </div>
     </div>
   </div>

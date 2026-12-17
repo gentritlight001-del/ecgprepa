@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,66 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Je ne croyais pas que cette terre pût renfermer des souffrances et des terreurs à ce point démoralisantes.",
+    "Il est plus facile de refréner sa curiosité que de l'abolir.",
+    "Je fus le tout premier qui en agit de la sorte pour ses plaisirs."
+  ];
+  var SIG = "Robert Louis Stevenson · L'Étrange Cas du docteur Jekyll et de M. Hyde";
+  var TXT = "ROBERT LOUIS STEVENSON" + '<i>\u00a0\u2013\u00a0</i>' + "L'ÉTRANGE CAS DU DOCTEUR JEKYLL ET DE M. HYDE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,13 +307,13 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>L'Étrange Cas du docteur Jekyll et de M. Hyde</strong> est un court roman fantastique de l'écrivain écossais <strong>Robert Louis Stevenson</strong>, publié en 1886. Le récit met en scène un respectable médecin londonien qui, par une expérience scientifique, parvient à séparer physiquement les deux natures — vertueuse et vicieuse — qu'il sent coexister en lui.</p>
+    <p><strong>L'Étrange Cas du docteur Jekyll et de M. Hyde</strong> est un court roman fantastique de l'écrivain écossais <strong>Robert Louis Stevenson</strong>, publié en 1886. Le récit met en scène un respectable médecin londonien qui, par une expérience scientifique, parvient à séparer physiquement les deux natures (vertueuse et vicieuse) qu'il sent coexister en lui.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1886</span><div class="hgg-stat-label">Date de publication</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">Londres</span><div class="hgg-stat-label">Cadre du récit</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">2</span><div class="hgg-stat-label">Natures coexistant en un seul homme</div></div>
 </div>
-    <p>Le texte relève du <strong>roman gothique et fantastique victorien</strong> : construit comme une enquête menée par l'avoué Utterson, il ne révèle sa véritable nature — la confession de Jekyll lui-même — que dans ses toutes dernières pages.</p>
+    <p>Le texte relève du <strong>roman gothique et fantastique victorien</strong> : construit comme une enquête menée par l'avoué Utterson, il ne révèle sa véritable nature (la confession de Jekyll lui-même) que dans ses toutes dernières pages.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -245,7 +322,7 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'énigme de M. Hyde</h3>
 
-    <p>L'avoué <strong>Utterson</strong> s'inquiète du testament de son ami, le docteur Jekyll, qui désigne comme unique héritier un certain <strong>M. Hyde</strong> — individu à l'allure repoussante, associé à des actes d'une cruauté choquante, comme le fait de piétiner une fillette ou d'assassiner un vieux gentleman en pleine rue.</p>
+    <p>L'avoué <strong>Utterson</strong> s'inquiète du testament de son ami, le docteur Jekyll, qui désigne comme unique héritier un certain <strong>M. Hyde</strong>, individu à l'allure repoussante, associé à des actes d'une cruauté choquante, comme le fait de piétiner une fillette ou d'assassiner un vieux gentleman en pleine rue.</p>
     <div class="surligne">Personne ne parvient à expliquer précisément pourquoi <strong>Hyde inspire un dégoût instinctif</strong> à tous ceux qui le croisent, comme si le mal se lisait sur son visage sans qu'aucun trait particulier ne le justifie.</div>
     <p>L'enquête d'Utterson se heurte à l'étrange lien qui semble unir cet homme abject au respectable docteur Jekyll, jusqu'à ce que ce dernier disparaisse mystérieusement, laissant derrière lui une confession écrite.</p>
   </div>
@@ -268,10 +345,10 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Le bien et le mal, deux faces d'un même être</h3>
 
-    <p>Dans sa confession, Jekyll formule la <strong>thèse centrale du roman</strong> : l'homme n'est pas véritablement un, mais véritablement deux — voire, suggère-t-il, une multitude d'identités contradictoires coexistant sous une même apparence.</p>
+    <p>Dans sa confession, Jekyll formule la <strong>thèse centrale du roman</strong> : l'homme n'est pas véritablement un, mais véritablement deux, voire, suggère-t-il, une multitude d'identités contradictoires coexistant sous une même apparence.</p>
     <div class="carte">
       <div class="etiquette">La confession de Jekyll</div>
-      <p>Jekyll explique avoir voulu <strong>séparer physiquement</strong> ces deux natures pour libérer sa part vicieuse sans compromettre sa réputation — révélant que la science, loin de créer un monstre extérieur comme chez Frankenstein, se contente ici de <strong>rendre visible un mal déjà présent</strong> en tout être humain.</p>
+      <p>Jekyll explique avoir voulu <strong>séparer physiquement</strong> ces deux natures pour libérer sa part vicieuse sans compromettre sa réputation, révélant que la science, loin de créer un monstre extérieur comme chez Frankenstein, se contente ici de <strong>rendre visible un mal déjà présent</strong> en tout être humain.</p>
     </div>
   </div>
 
@@ -282,14 +359,14 @@
     <div class="duo">
       <div class="carte">
         <h3>Le docteur Jekyll</h3>
-        <p>Incarne la <strong>respectabilité publique</strong> : philanthropie, science, statut social — le visage que la société victorienne exige de voir.</p>
+        <p>Incarne la <strong>respectabilité publique</strong> : philanthropie, science, statut social, le visage que la société victorienne exige de voir.</p>
       </div>
       <div class="carte">
         <h3>M. Hyde</h3>
-        <p>Incarne des <strong>pulsions sans entrave</strong>, la violence et le désir libérés de toute règle morale ou sociale — ce que Jekyll ne peut assumer publiquement.</p>
+        <p>Incarne des <strong>pulsions sans entrave</strong>, la violence et le désir libérés de toute règle morale ou sociale, ce que Jekyll ne peut assumer publiquement.</p>
       </div>
     </div>
-    <div class="surligne">Le dégoût instinctif que Hyde inspire, <strong>sans raison identifiable</strong>, suggère que le mal se reconnaît intuitivement chez autrui — une intuition morale que la raison peine pourtant à justifier clairement.</div>
+    <div class="surligne">Le dégoût instinctif que Hyde inspire, <strong>sans raison identifiable</strong>, suggère que le mal se reconnaît intuitivement chez autrui, une intuition morale que la raison peine pourtant à justifier clairement.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
@@ -303,7 +380,7 @@
       </div>
       <div class="carte pleine">
         <h3>La domination du désir</h3>
-        <p>Hyde, une fois libéré, <strong>s'impose peu à peu de lui-même</strong> — une vision pessimiste de la capacité humaine à maîtriser sa part d'ombre une fois qu'elle a goûté à la liberté.</p>
+        <p>Hyde, une fois libéré, <strong>s'impose peu à peu de lui-même</strong>, une vision pessimiste de la capacité humaine à maîtriser sa part d'ombre une fois qu'elle a goûté à la liberté.</p>
       </div>
     </div>
     <div class="surligne">Ce basculement progressif interroge une inquiétude propre à la fin du XIXe siècle&nbsp;: la <strong>maîtrise de soi</strong> promise par la raison et la science est-elle aussi solide qu'elle le prétend&nbsp;?</div>
@@ -362,7 +439,7 @@
       <div class="carte retenir">
         <div class="etiquette">Idées à retenir</div>
         <ol>
-          <li>Jekyll révèle que l'homme n'est <strong>pas un mais deux</strong> — le bien et le mal coexistant en toute conscience humaine.</li>
+          <li>Jekyll révèle que l'homme n'est <strong>pas un mais deux</strong>, le bien et le mal coexistant en toute conscience humaine.</li>
           <li>La séparation des deux natures traduit l'<strong>hypocrisie sociale victorienne</strong>, exigeant une respectabilité de façade.</li>
           <li>La science ne crée pas ici de monstre extérieur&nbsp;: elle <strong>révèle et libère</strong> un mal déjà présent en l'homme.</li>
           <li>Une fois libérée, la part obscure de l'homme tend à <strong>s'imposer d'elle-même</strong>, questionnant la solidité de la maîtrise de soi.</li>
@@ -370,7 +447,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Oscar Wilde, <em>Le Portrait de Dorian Gray</em> (1890)&nbsp;: Dorian conserve une jeunesse et une beauté parfaites tandis que son portrait, caché dans un grenier, se <strong>charge de toute la laideur morale</strong> de ses vices — comme Hyde pour Jekyll, le tableau devient le réceptacle visible d'une part d'ombre que le personnage refuse d'assumer publiquement, jusqu'à ce que cette double vie le détruise.</p>
+        <p>Oscar Wilde, <em>Le Portrait de Dorian Gray</em> (1890)&nbsp;: Dorian conserve une jeunesse et une beauté parfaites tandis que son portrait, caché dans un grenier, se <strong>charge de toute la laideur morale</strong> de ses vices, comme Hyde pour Jekyll, le tableau devient le réceptacle visible d'une part d'ombre que le personnage refuse d'assumer publiquement, jusqu'à ce que cette double vie le détruise.</p>
       </div>
     </div>
   </div>

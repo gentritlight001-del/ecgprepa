@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,66 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Le silence est solidifié en froid. La lumière est immobile. Nous sommes dans un milieu où le temps est aboli.",
+    "Pourquoi ai-je gardé la mémoire ? Pourquoi cette injustice ?",
+    "Ma mémoire est plus exsangue qu'une feuille d'automne. Ma mémoire a perdu tout son sang."
+  ];
+  var SIG = "Charlotte Delbo · Aucun de nous ne reviendra";
+  var TXT = "CHARLOTTE DELBO" + '<i>\u00a0\u2013\u00a0</i>' + "AUCUN DE NOUS NE REVIENDRA";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +313,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">230</span><div class="hgg-stat-label">Femmes du convoi du 24 janvier 1943</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">49</span><div class="hgg-stat-label">Survivantes en 1945</div></div>
 </div>
-    <p>Le titre annonce d'emblée l'issue attendue par les déportées elles-mêmes&nbsp;: <strong>la certitude, au cœur du camp, qu'aucune d'elles ne survivra</strong> ni ne sera crue si elle survit. Delbo écrit non pour raconter une histoire au sens classique, mais pour transmettre une expérience que le langage ordinaire ne suffit pas à porter — d'où le recours à une forme éclatée, entre témoignage et poésie.</p>
+    <p>Le titre annonce d'emblée l'issue attendue par les déportées elles-mêmes&nbsp;: <strong>la certitude, au cœur du camp, qu'aucune d'elles ne survivra</strong> ni ne sera crue si elle survit. Delbo écrit non pour raconter une histoire au sens classique, mais pour transmettre une expérience que le langage ordinaire ne suffit pas à porter, d'où le recours à une forme éclatée, entre témoignage et poésie.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,7 +323,7 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>Une œuvre sans intrigue, organisée en tableaux</h3>
 
     <p>Le livre ne suit pas une intrigue linéaire mais s'organise en courts tableaux et poèmes, regroupés en trois parties&nbsp;: <strong>«&nbsp;Arrivée&nbsp;»</strong>, qui décrit l'entrée dans l'univers concentrationnaire et la rupture radicale avec toute vie antérieure&nbsp;; <strong>«&nbsp;Le Camp&nbsp;»</strong>, qui détaille le quotidien de la faim, du froid, de l'épuisement au travail et des appels interminables&nbsp;; et <strong>«&nbsp;Départs&nbsp;»</strong>, consacrée aux morts, aux évacuations et aux rares survies.</p>
-    <div class="surligne">Delbo décrit un monde où le corps est réduit à une mécanique de survie — la soif, la boue, les pieds gelés — tandis que l'esprit s'accroche, par bribes, à des souvenirs (une phrase de théâtre, un visage, une odeur) qui deviennent la dernière preuve d'une vie antérieure.</div>
+    <div class="surligne">Delbo décrit un monde où le corps est réduit à une mécanique de survie (la soif, la boue, les pieds gelés) tandis que l'esprit s'accroche, par bribes, à des souvenirs (une phrase de théâtre, un visage, une odeur) qui deviennent la dernière preuve d'une vie antérieure.</div>
     <p>L'auteure ne cherche pas à individualiser un unique parcours héroïque&nbsp;: elle donne à voir <strong>un «&nbsp;nous&nbsp;» collectif</strong>, celui des femmes de son convoi, dont elle rappelle régulièrement les noms et les destins, refusant que leur expérience se dissolve dans l'anonymat des chiffres.</p>
   </div>
 
@@ -256,9 +333,9 @@
     <p>Le texte est traversé par une angoisse centrale, celle de la <strong>transmissibilité</strong> de l'expérience concentrationnaire&nbsp;: comment dire, à ceux qui n'y étaient pas, une réalité que le langage courant, forgé pour la vie ordinaire, ne parvient pas à contenir&nbsp;? D'où l'alternance entre prose factuelle et poèmes elliptiques, qui tentent chacun à leur manière d'approcher l'indicible.</p>
     <div class="carte">
       <div class="etiquette">«&nbsp;Vous qui pleurez...&nbsp;»</div>
-      <p>Dans plusieurs poèmes adressés directement au lecteur, Delbo interpelle celles et ceux qui n'ont pas connu le camp, mesurant <strong>l'écart infranchissable</strong> entre leur compassion sincère et l'expérience vécue. Le titre même du recueil — <em>aucun de nous ne reviendra</em> — désigne moins une mort physique certaine qu'une certitude intime&nbsp;: même revenue, on ne revient jamais tout à fait du camp.</p>
+      <p>Dans plusieurs poèmes adressés directement au lecteur, Delbo interpelle celles et ceux qui n'ont pas connu le camp, mesurant <strong>l'écart infranchissable</strong> entre leur compassion sincère et l'expérience vécue. Le titre même du recueil (<em>aucun de nous ne reviendra</em>) désigne moins une mort physique certaine qu'une certitude intime&nbsp;: même revenue, on ne revient jamais tout à fait du camp.</p>
     </div>
-    <div class="surligne">Delbo elle-même survivra et consacrera une grande partie de son œuvre postérieure — <em>Une connaissance inutile</em>, <em>Mesure de nos jours</em> — à prolonger ce témoignage, affirmant la nécessité de continuer à écrire malgré, ou à cause de, cette impossibilité initiale.</div>
+    <div class="surligne">Delbo elle-même survivra et consacrera une grande partie de son œuvre postérieure (<em>Une connaissance inutile</em>, <em>Mesure de nos jours</em>) à prolonger ce témoignage, affirmant la nécessité de continuer à écrire malgré, ou à cause de, cette impossibilité initiale.</div>
   </div>
 
 </section>
@@ -269,7 +346,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Le camp comme entreprise de destruction de l'humain</h3>
 
-    <p>Le système concentrationnaire décrit par Delbo ne se contente pas de tuer&nbsp;: il vise à <strong>détruire méthodiquement</strong>, avant même la mort, tout ce qui constitue l'identité et la dignité des déportées — les noms remplacés par des numéros, les corps affamés jusqu'à la déformation, les liens affectifs sans cesse menacés par la séparation et la mort. C'est cette destruction progressive, plus que la mort elle-même, que le texte s'attache à rendre visible.</p>
+    <p>Le système concentrationnaire décrit par Delbo ne se contente pas de tuer&nbsp;: il vise à <strong>détruire méthodiquement</strong>, avant même la mort, tout ce qui constitue l'identité et la dignité des déportées, les noms remplacés par des numéros, les corps affamés jusqu'à la déformation, les liens affectifs sans cesse menacés par la séparation et la mort. C'est cette destruction progressive, plus que la mort elle-même, que le texte s'attache à rendre visible.</p>
     <div class="duo">
       <div class="carte">
         <h3>Déshumaniser</h3>
@@ -277,7 +354,7 @@
       </div>
       <div class="carte">
         <h3>Résister par le lien</h3>
-        <p>La solidarité entre femmes du convoi — se soutenir, se transmettre un peu de nourriture, réciter ensemble un poème — devient <strong>un acte de résistance</strong> à cette entreprise de destruction.</p>
+        <p>La solidarité entre femmes du convoi (se soutenir, se transmettre un peu de nourriture, réciter ensemble un poème) devient <strong>un acte de résistance</strong> à cette entreprise de destruction.</p>
       </div>
     </div>
     <div class="surligne">L'humanité, dans ce texte, ne se définit plus par la raison ou la civilisation, mais par ce qui subsiste malgré leur anéantissement organisé&nbsp;: la mémoire d'un mot, la présence d'une autre, le refus de l'oubli.</div>
@@ -286,10 +363,10 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>La forme poétique comme résistance au silence</h3>
 
-    <p>En alternant prose et vers libres, Delbo refuse la forme du récit continu et rassurant&nbsp;: <strong>la fragmentation du texte mime la fragmentation même de l'expérience</strong> et de la mémoire, tandis que la poésie permet de nommer ce que la prose, trop liée à la logique explicative, ne parvient pas à dire. Écrire devient ainsi lui-même un acte de survie — un moyen, pour Delbo, de rester un sujet parlant face à une entreprise qui voulait faire taire.</p>
+    <p>En alternant prose et vers libres, Delbo refuse la forme du récit continu et rassurant&nbsp;: <strong>la fragmentation du texte mime la fragmentation même de l'expérience</strong> et de la mémoire, tandis que la poésie permet de nommer ce que la prose, trop liée à la logique explicative, ne parvient pas à dire. Écrire devient ainsi lui-même un acte de survie, un moyen, pour Delbo, de rester un sujet parlant face à une entreprise qui voulait faire taire.</p>
     <div class="carte">
       <div class="etiquette">Une écriture du «&nbsp;nous&nbsp;»</div>
-      <p>Contrairement au récit autobiographique classique centré sur un «&nbsp;je&nbsp;», Delbo privilégie un <strong>«&nbsp;nous&nbsp;»</strong> qui associe constamment son expérience à celle des autres femmes du convoi, nommées, comptées, honorées — une manière d'inscrire dans le texte lui-même la solidarité qui a permis à certaines de survivre.</p>
+      <p>Contrairement au récit autobiographique classique centré sur un «&nbsp;je&nbsp;», Delbo privilégie un <strong>«&nbsp;nous&nbsp;»</strong> qui associe constamment son expérience à celle des autres femmes du convoi, nommées, comptées, honorées, une manière d'inscrire dans le texte lui-même la solidarité qui a permis à certaines de survivre.</p>
     </div>
     <div class="surligne">Écrire, chez Delbo, n'est pas un geste esthétique détaché&nbsp;: c'est un acte de <strong>transmission au nom des mortes</strong>, qui n'ont plus la parole pour témoigner elles-mêmes.</div>
   </div>
@@ -301,7 +378,7 @@
     <div class="duo">
       <div class="carte">
         <h3>L'indicible</h3>
-        <p>Une expérience si radicale que <strong>le langage ordinaire échoue</strong> à la rendre partageable — d'où le sentiment que «&nbsp;personne ne croira&nbsp;».</p>
+        <p>Une expérience si radicale que <strong>le langage ordinaire échoue</strong> à la rendre partageable, d'où le sentiment que «&nbsp;personne ne croira&nbsp;».</p>
       </div>
       <div class="carte pleine">
         <h3>Le devoir de dire malgré tout</h3>
@@ -366,12 +443,12 @@
           <li>Le système concentrationnaire vise une <strong>déshumanisation méthodique</strong>, antérieure à la mort elle-même&nbsp;: nom, corps, liens affectifs sont attaqués un à un.</li>
           <li>Ce qui résiste à cette entreprise n'est plus la raison ou la civilisation, mais des gestes minimaux de solidarité et de mémoire partagée entre déportées.</li>
           <li>La forme fragmentée et poétique du texte n'est pas un choix esthétique gratuit&nbsp;: elle traduit l'échec du langage ordinaire à porter une expérience extrême.</li>
-          <li>Écrire devient un acte de <strong>transmission</strong>, au nom de celles qui ne peuvent plus témoigner — une manière de lutter contre l'oubli plutôt que contre le silence lui-même.</li>
+          <li>Écrire devient un acte de <strong>transmission</strong>, au nom de celles qui ne peuvent plus témoigner, une manière de lutter contre l'oubli plutôt que contre le silence lui-même.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Paul Celan, <em>Todesfuge</em> («&nbsp;Fugue de mort&nbsp;», 1948)&nbsp;: ce poème, l'un des plus célèbres sur l'extermination nazie, affronte lui aussi <strong>la question des limites du langage face à l'horreur</strong>, par une forme répétitive et musicale proche du chant funèbre — un écho poétique, dans une langue et un genre différents, à la tentative de Delbo de dire l'indicible sans jamais prétendre l'épuiser.</p>
+        <p>Paul Celan, <em>Todesfuge</em> («&nbsp;Fugue de mort&nbsp;», 1948)&nbsp;: ce poème, l'un des plus célèbres sur l'extermination nazie, affronte lui aussi <strong>la question des limites du langage face à l'horreur</strong>, par une forme répétitive et musicale proche du chant funèbre, un écho poétique, dans une langue et un genre différents, à la tentative de Delbo de dire l'indicible sans jamais prétendre l'épuiser.</p>
       </div>
     </div>
   </div>

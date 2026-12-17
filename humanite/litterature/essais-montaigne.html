@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,68 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Lecteur, je suis moi-même la matière de mon livre.",
+    "Certes, c'est un sujet merveilleusement vain, divers, et ondoyant, que l'homme.",
+    "Qui apprendrait aux hommes à mourir, leur apprendrait à vivre.",
+    "Je veux que la mort me trouve plantant mes choux.",
+    "Le vrai miroir de nos discours est le cours de nos vies."
+  ];
+  var SIG = "Michel de Montaigne · Les Essais";
+  var TXT = "MICHEL DE MONTAIGNE" + '<i>\u00a0\u2013\u00a0</i>' + "LES ESSAIS";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,7 +309,7 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>Les Essais</strong> sont rédigés par <strong>Michel de Montaigne</strong> de 1580 jusqu'à sa mort en 1592, puis publiés dans leur édition définitive et posthume en 1595, grâce aux soins de Marie de Gournay. Répartie en trois livres et plus d'une centaine de chapitres, l'œuvre invente un genre littéraire nouveau — l'essai — dont le titre même annonce le projet&nbsp;: «&nbsp;essayer&nbsp;» sa pensée, la mettre à l'épreuve, plutôt que d'ériger un système clos.</p>
+    <p><strong>Les Essais</strong> sont rédigés par <strong>Michel de Montaigne</strong> de 1580 jusqu'à sa mort en 1592, puis publiés dans leur édition définitive et posthume en 1595, grâce aux soins de Marie de Gournay. Répartie en trois livres et plus d'une centaine de chapitres, l'œuvre invente un genre littéraire nouveau (l'essai) dont le titre même annonce le projet&nbsp;: «&nbsp;essayer&nbsp;» sa pensée, la mettre à l'épreuve, plutôt que d'ériger un système clos.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1580</span><div class="hgg-stat-label">Première édition</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">3</span><div class="hgg-stat-label">Livres composant l'œuvre</div></div>
@@ -245,15 +324,15 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>«&nbsp;Je suis moi-même la matière de mon livre&nbsp;»</h3>
 
-    <p>Montaigne renonce à son projet initial — compiler anecdotes et jugements d'auteurs anciens — pour se prendre lui-même comme objet d'étude, geste inédit dans la littérature occidentale&nbsp;: peindre non un homme exemplaire ou héroïque, mais «&nbsp;un homme de moyenne façon&nbsp;», dans toute sa banalité et sa diversité mouvante.</p>
+    <p>Montaigne renonce à son projet initial (compiler anecdotes et jugements d'auteurs anciens) pour se prendre lui-même comme objet d'étude, geste inédit dans la littérature occidentale&nbsp;: peindre non un homme exemplaire ou héroïque, mais «&nbsp;un homme de moyenne façon&nbsp;», dans toute sa banalité et sa diversité mouvante.</p>
     <div class="surligne"><strong>«&nbsp;Chaque homme porte la forme entière de l'humaine condition.&nbsp;»</strong> En se décrivant lui-même dans toute sa singularité, Montaigne prétend paradoxalement atteindre l'universel&nbsp;: se connaître soi-même, c'est déjà connaître quelque chose de l'homme en général.</div>
-    <p>Ce projet d'autoportrait mouvant — Montaigne révise et augmente son texte jusqu'à sa mort — fait des <em>Essais</em> une œuvre en perpétuel devenir, à l'image de l'homme qu'elle décrit&nbsp;: inconstant, contradictoire, jamais figé dans une identité définitive.</p>
+    <p>Ce projet d'autoportrait mouvant (Montaigne révise et augmente son texte jusqu'à sa mort) fait des <em>Essais</em> une œuvre en perpétuel devenir, à l'image de l'homme qu'elle décrit&nbsp;: inconstant, contradictoire, jamais figé dans une identité définitive.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Le scepticisme comme méthode&nbsp;: «&nbsp;Que sais-je&nbsp;?&nbsp;»</h3>
 
-    <p>Montaigne, influencé par le scepticisme antique (Pyrrhon, Sextus Empiricus), suspend son jugement sur toute vérité prétendument certaine — non par renoncement à penser, mais pour se prémunir contre la présomption et le fanatisme qui, selon lui, naissent toujours d'une certitude excessive.</p>
+    <p>Montaigne, influencé par le scepticisme antique (Pyrrhon, Sextus Empiricus), suspend son jugement sur toute vérité prétendument certaine, non par renoncement à penser, mais pour se prémunir contre la présomption et le fanatisme qui, selon lui, naissent toujours d'une certitude excessive.</p>
     <div class="carte">
       <div class="etiquette">Une hygiène de l'esprit</div>
       <p>Ce doute méthodique n'est pas un désespoir mais une discipline intellectuelle&nbsp;: en admettant les limites de sa raison, l'homme s'ouvre à la <strong>tolérance</strong> envers des façons de penser et de vivre différentes des siennes.</p>
@@ -273,7 +352,7 @@
     <div class="duo">
       <div class="carte">
         <h3>L'animal</h3>
-        <p>Doté d'intelligence, de sensibilité et parfois de vertus — fidélité, ruse, organisation sociale — que l'homme s'attribue trop souvent à tort en exclusivité.</p>
+        <p>Doté d'intelligence, de sensibilité et parfois de vertus (fidélité, ruse, organisation sociale) que l'homme s'attribue trop souvent à tort en exclusivité.</p>
       </div>
       <div class="carte">
         <h3>L'homme</h3>
@@ -371,7 +450,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Montesquieu, <em>Lettres persanes</em> (1721)&nbsp;: en imaginant deux voyageurs persans découvrant avec étonnement les mœurs françaises, Montesquieu prolonge le procédé inventé par Montaigne — faire de l'<strong>étranger</strong> un miroir qui révèle à l'Europe ses propres travers, mieux qu'aucun regard intérieur ne saurait le faire.</p>
+        <p>Montesquieu, <em>Lettres persanes</em> (1721)&nbsp;: en imaginant deux voyageurs persans découvrant avec étonnement les mœurs françaises, Montesquieu prolonge le procédé inventé par Montaigne, faire de l'<strong>étranger</strong> un miroir qui révèle à l'Europe ses propres travers, mieux qu'aucun regard intérieur ne saurait le faire.</p>
       </div>
     </div>
   </div>

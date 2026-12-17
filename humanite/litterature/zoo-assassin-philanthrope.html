@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Zoo ou l'assassin philanthrope";
+  var TXT = "VERCORS" + '<i>\u00a0\u2013\u00a0</i>' + "ZOO OU L'ASSASSIN PHILANTHROPE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +311,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">11</span><div class="hgg-stat-label">Tableaux composant la pièce</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1952</span><div class="hgg-stat-label">Roman original adapté</div></div>
 </div>
-    <p>Le texte appartient au genre du <strong>conte philosophique dramatisé</strong>, dans la veine voltairienne&nbsp;: sous la forme d'un procès rocambolesque, Vercors fait défiler à la barre anthropologues, médecins légistes, zoologistes et hommes d'affaires pour interroger une question en apparence simple mais vertigineuse — <em>qu'est-ce qu'un homme&nbsp;?</em></p>
+    <p>Le texte appartient au genre du <strong>conte philosophique dramatisé</strong>, dans la veine voltairienne&nbsp;: sous la forme d'un procès rocambolesque, Vercors fait défiler à la barre anthropologues, médecins légistes, zoologistes et hommes d'affaires pour interroger une question en apparence simple mais vertigineuse, <em>qu'est-ce qu'un homme&nbsp;?</em></p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -245,20 +320,20 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>Un meurtre calculé pour provoquer un procès</h3>
 
-    <p>Une expédition scientifique découvre en Nouvelle-Guinée une population de primates intermédiaires entre l'homme et le singe, les <strong>tropis</strong> («&nbsp;Paranthropus erectus&nbsp;»). Le journaliste <strong>Douglas Templemore</strong>, présent lors de l'expédition, féconde artificiellement une femelle tropi avec son propre sperme. Lorsque l'enfant naît, il le tue délibérément — puis appelle lui-même le médecin et la police pour se dénoncer.</p>
+    <p>Une expédition scientifique découvre en Nouvelle-Guinée une population de primates intermédiaires entre l'homme et le singe, les <strong>tropis</strong> («&nbsp;Paranthropus erectus&nbsp;»). Le journaliste <strong>Douglas Templemore</strong>, présent lors de l'expédition, féconde artificiellement une femelle tropi avec son propre sperme. Lorsque l'enfant naît, il le tue délibérément, puis appelle lui-même le médecin et la police pour se dénoncer.</p>
     <div class="surligne">Le geste de Templemore n'a rien d'un crime passionnel&nbsp;: c'est une <strong>stratégie juridique</strong> délibérée. En se faisant juger pour l'assassinat de son propre enfant, il force la justice britannique à trancher, une fois pour toutes, si les tropis sont des hommes ou des animaux.</div>
-    <p>S'il est reconnu coupable, cela signifiera que les tropis sont des êtres humains — mais Templemore risque alors la pendaison. S'il est acquitté, les tropis seront déclarés animaux, livrés sans protection à l'exploitation économique que projette déjà l'industriel <strong>Vancruysen</strong>, qui a acheté leur territoire pour en faire une main-d'œuvre à bas coût.</p>
+    <p>S'il est reconnu coupable, cela signifiera que les tropis sont des êtres humains, mais Templemore risque alors la pendaison. S'il est acquitté, les tropis seront déclarés animaux, livrés sans protection à l'exploitation économique que projette déjà l'industriel <strong>Vancruysen</strong>, qui a acheté leur territoire pour en faire une main-d'œuvre à bas coût.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Un procès qui tourne à la comédie</h3>
 
-    <p>Le tribunal entend une succession de témoins — anthropologues, prêtre, médecins, zoologistes — sans parvenir à s'accorder sur une définition satisfaisante de l'humain. Faute de trancher, les juges décident même de se déplacer <strong>au zoo</strong> pour observer directement les tropis, sans plus de succès.</p>
+    <p>Le tribunal entend une succession de témoins (anthropologues, prêtre, médecins, zoologistes) sans parvenir à s'accorder sur une définition satisfaisante de l'humain. Faute de trancher, les juges décident même de se déplacer <strong>au zoo</strong> pour observer directement les tropis, sans plus de succès.</p>
     <div class="carte">
       <div class="etiquette">Le dénouement</div>
-      <p>C'est finalement une remarque anodine de l'épouse du juge Draper, en lui servant le thé, qui débloque l'affaire&nbsp;: les tropis, dit-elle, ne portent pas de <strong>grigris</strong> — ils n'ont donc aucune croyance religieuse ou superstition. Le juge en tire une définition inattendue&nbsp;: l'homme n'est pas défini par son corps ni par son intelligence, mais par sa capacité à croire en l'invisible. Les tropis sont déclarés <strong>ni hommes ni singes</strong> — une catégorie nouvelle, qui les protège de l'exploitation. Templemore, lui, est acquitté&nbsp;: il ne pouvait connaître à l'avance l'issue du procès au moment du meurtre.</p>
+      <p>C'est finalement une remarque anodine de l'épouse du juge Draper, en lui servant le thé, qui débloque l'affaire&nbsp;: les tropis, dit-elle, ne portent pas de <strong>grigris</strong>&nbsp;; ils n'ont donc aucune croyance religieuse ou superstition. Le juge en tire une définition inattendue&nbsp;: l'homme n'est pas défini par son corps ni par son intelligence, mais par sa capacité à croire en l'invisible. Les tropis sont déclarés <strong>ni hommes ni singes</strong>, une catégorie nouvelle, qui les protège de l'exploitation. Templemore, lui, est acquitté&nbsp;: il ne pouvait connaître à l'avance l'issue du procès au moment du meurtre.</p>
     </div>
-    <div class="surligne">La pièce se referme sur un dénouement joyeux et comique — sauf pour Vancruysen, seul perdant de l'histoire, privé de sa main-d'œuvre bon marché.</div>
+    <div class="surligne">La pièce se referme sur un dénouement joyeux et comique, sauf pour Vancruysen, seul perdant de l'histoire, privé de sa main-d'œuvre bon marché.</div>
   </div>
 
 </section>
@@ -269,18 +344,18 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Le tribunal comme laboratoire de la définition de l'humain</h3>
 
-    <p>Vercors choisit la forme du <strong>procès</strong> parce qu'elle oblige la société à trancher une question qu'elle préfère habituellement laisser floue. En multipliant les points de vue — scientifique, religieux, économique, juridique — la pièce montre qu'aucun critère unique (forme du corps, intelligence, langage) ne suffit à circonscrire l'humanité, jusqu'à ce que la réponse surgisse d'un détail inattendu&nbsp;: la <strong>croyance</strong>.</p>
+    <p>Vercors choisit la forme du <strong>procès</strong> parce qu'elle oblige la société à trancher une question qu'elle préfère habituellement laisser floue. En multipliant les points de vue (scientifique, religieux, économique, juridique) la pièce montre qu'aucun critère unique (forme du corps, intelligence, langage) ne suffit à circonscrire l'humanité, jusqu'à ce que la réponse surgisse d'un détail inattendu&nbsp;: la <strong>croyance</strong>.</p>
     <div class="duo">
       <div class="carte">
         <h3>Les tropis</h3>
-        <p>Biologiquement proches du singe, ils possèdent pourtant des outils rudimentaires et un début de vie sociale — sans jamais manifester la moindre trace de croyance ou de rite.</p>
+        <p>Biologiquement proches du singe, ils possèdent pourtant des outils rudimentaires et un début de vie sociale, sans jamais manifester la moindre trace de croyance ou de rite.</p>
       </div>
       <div class="carte">
         <h3>Douglas Templemore</h3>
         <p>Loin d'être un meurtrier ordinaire, il utilise son propre crime comme un instrument de démonstration, au service d'une cause qui le dépasse&nbsp;: la protection des tropis.</p>
       </div>
     </div>
-    <div class="surligne">La définition finale retenue par le tribunal — l'homme comme <strong>animal qui croit à l'invisible</strong> — déplace le débat de la biologie vers le symbolique&nbsp;: ce n'est ni la raison seule, ni le langage seul, mais la capacité à dépasser le réel par la croyance qui ferait la spécificité humaine.</div>
+    <div class="surligne">La définition finale retenue par le tribunal (l'homme comme <strong>animal qui croit à l'invisible</strong>) déplace le débat de la biologie vers le symbolique&nbsp;: ce n'est ni la raison seule, ni le langage seul, mais la capacité à dépasser le réel par la croyance qui ferait la spécificité humaine.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
@@ -291,17 +366,17 @@
       <div class="etiquette">Un ministre trahit l'enjeu réel du procès</div>
       <p>Vercors glisse, avant même l'ouverture du procès, un aveu cynique d'un ministre au juge&nbsp;: si les tropis sont déclarés animaux, une main-d'œuvre bon marché deviendra disponible pour concurrencer les industries nationales aux salaires plus élevés. Le verdict scientifique cache ainsi, à peine, un enjeu purement économique.</p>
     </div>
-    <div class="surligne">Écrite par un ancien résistant qui avait vu de près les théories raciales nazies justifier la <strong>déshumanisation</strong> de groupes entiers, la pièce rappelle que la définition de l'humain n'est jamais un simple débat académique — elle a des conséquences concrètes sur qui peut être exploité, ou protégé.</div>
+    <div class="surligne">Écrite par un ancien résistant qui avait vu de près les théories raciales nazies justifier la <strong>déshumanisation</strong> de groupes entiers, la pièce rappelle que la définition de l'humain n'est jamais un simple débat académique&nbsp;; elle a des conséquences concrètes sur qui peut être exploité, ou protégé.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Le rire comme arme philosophique</h3>
 
-    <p>En choisissant la comédie plutôt que le tragique, Vercors désamorce la gravité du sujet pour mieux la faire réfléchir&nbsp;: le spectateur rit du tribunal désarçonné, du déplacement burlesque au zoo, du dialogue conjugal qui décide du sort d'une espèce entière — tout en étant amené, sans s'en apercevoir, à se demander lui-même où passe la frontière de l'humain.</p>
+    <p>En choisissant la comédie plutôt que le tragique, Vercors désamorce la gravité du sujet pour mieux la faire réfléchir&nbsp;: le spectateur rit du tribunal désarçonné, du déplacement burlesque au zoo, du dialogue conjugal qui décide du sort d'une espèce entière, tout en étant amené, sans s'en apercevoir, à se demander lui-même où passe la frontière de l'humain.</p>
     <div class="duo">
       <div class="carte">
         <h3>Déclarer animal</h3>
-        <p>Priver les tropis du statut d'humain les livre sans protection juridique à l'exploitation économique — c'est le sort que leur souhaite Vancruysen.</p>
+        <p>Priver les tropis du statut d'humain les livre sans protection juridique à l'exploitation économique&nbsp;; c'est le sort que leur souhaite Vancruysen.</p>
       </div>
       <div class="carte pleine">
         <h3>Créer une catégorie nouvelle</h3>
@@ -364,14 +439,14 @@
         <div class="etiquette">Idées à retenir</div>
         <ol>
           <li>L'<strong>humanité</strong> n'est pas une évidence biologique mais un <strong>verdict</strong> : c'est un tribunal, et non la nature, qui décide en dernier ressort qui appartient ou non à l'espèce humaine.</li>
-          <li>Vercors propose une définition inattendue de l'homme comme l'<strong>animal qui croit à l'invisible</strong> — déplaçant le critère de l'humanité de la raison ou du langage vers la croyance symbolique.</li>
+          <li>Vercors propose une définition inattendue de l'homme comme l'<strong>animal qui croit à l'invisible</strong>, déplaçant le critère de l'humanité de la raison ou du langage vers la croyance symbolique.</li>
           <li>La pièce dénonce la <strong>manipulation économique</strong> des critères d'humanité&nbsp;: refuser à un groupe son statut d'être humain sert souvent des intérêts matériels dissimulés derrière un débat en apparence scientifique.</li>
           <li>Le choix de la <strong>comédie</strong> permet de faire réfléchir sans effrayer&nbsp;: le rire désarme les défenses et laisse le spectateur seul juge de ses propres préjugés sur la frontière de l'humain.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Denis Diderot, <em>Supplément au Voyage de Bougainville</em> (1772)&nbsp;: à travers la rencontre avec les Tahitiens, Diderot dénonce déjà la façon dont l'Europe colonisatrice impose ses propres critères pour juger de la <strong>civilisation</strong> et de l'humanité d'un peuple — la même mécanique intéressée que Vercors épingle à travers Vancruysen.</p>
+        <p>Denis Diderot, <em>Supplément au Voyage de Bougainville</em> (1772)&nbsp;: à travers la rencontre avec les Tahitiens, Diderot dénonce déjà la façon dont l'Europe colonisatrice impose ses propres critères pour juger de la <strong>civilisation</strong> et de l'humanité d'un peuple, la même mécanique intéressée que Vercors épingle à travers Vancruysen.</p>
       </div>
     </div>
   </div>
