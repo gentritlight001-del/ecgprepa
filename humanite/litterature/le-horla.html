@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Le Horla";
+  var TXT = "GUY DE MAUPASSANT" + '<i>\u00a0\u2013\u00a0</i>' + "LE HORLA";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -246,14 +321,14 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>Le journal d'un homme hanté</h3>
 
     <p>Un narrateur anonyme, vivant seul près de Rouen, note dans son journal une sensation croissante d'être <strong>surveillé et affaibli par une présence invisible</strong> : de l'eau et du lait disparaissent la nuit, il se sent oppressé, épuisé, comme drainé de sa propre volonté.</p>
-    <div class="surligne">D'abord sceptique et rationnel, le narrateur cherche des <strong>explications scientifiques</strong> — fièvre, somnambulisme, hallucination — avant de se convaincre qu'un être réel, invisible, partage désormais sa maison et le domine.</div>
+    <div class="surligne">D'abord sceptique et rationnel, le narrateur cherche des <strong>explications scientifiques</strong> (fièvre, somnambulisme, hallucination) avant de se convaincre qu'un être réel, invisible, partage désormais sa maison et le domine.</div>
     <p>Le narrateur nomme cette entité le <strong>«&nbsp;Horla&nbsp;»</strong> et échafaude une théorie vertigineuse&nbsp;: il s'agirait d'une nouvelle espèce, invisible et supérieure, venue prendre la place de l'homme comme l'homme avait autrefois pris celle des animaux.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La bascule vers la certitude et la destruction</h3>
 
-    <p>La certitude d'être possédé par le Horla devient totale&nbsp;: le narrateur ne se voit plus dans son miroir, perd la maîtrise de ses actes, et finit par <strong>incendier sa propre maison</strong> pour tenter de détruire l'être invisible — provoquant sans le vouloir la mort de ses domestiques, enfermés à l'étage.</p>
+    <p>La certitude d'être possédé par le Horla devient totale&nbsp;: le narrateur ne se voit plus dans son miroir, perd la maîtrise de ses actes, et finit par <strong>incendier sa propre maison</strong> pour tenter de détruire l'être invisible, provoquant sans le vouloir la mort de ses domestiques, enfermés à l'étage.</p>
     <div class="carte">
       <div class="etiquette">Le dénouement</div>
       <p>Convaincu que le Horla lui a survécu à l'incendie et qu'il ne pourra jamais s'en libérer autrement, le narrateur <strong>envisage le suicide</strong> comme seule issue possible&nbsp;: le journal s'achève sur cette perspective, sans que le lecteur sache jamais avec certitude si le Horla a réellement existé ou n'a été que le produit d'un esprit qui se délite.</p>
@@ -269,13 +344,13 @@
     <h3 class="hgg-section-title"><span class="num">3.1</span>L'homme détrôné par une espèce invisible</h3>
 
     <p>La théorie du Horla imaginée par le narrateur inverse le récit habituel du progrès humain&nbsp;: de même que l'homme a <strong>dominé et asservi les espèces animales</strong> grâce à sa raison supérieure, une nouvelle espèce invisible et plus évoluée viendrait aujourd'hui détrôner l'homme de sa position dominante.</p>
-    <div class="surligne">Comme dans <em>La Planète des singes</em>, la fiction imagine la <strong>chute de l'homme de son piédestal</strong> — mais ici, ce n'est plus une autre espèce visible qui le remplace, c'est l'angoisse d'une supériorité invisible, insaisissable par la raison elle-même.</div>
+    <div class="surligne">Comme dans <em>La Planète des singes</em>, la fiction imagine la <strong>chute de l'homme de son piédestal</strong>, mais ici, ce n'est plus une autre espèce visible qui le remplace, c'est l'angoisse d'une supériorité invisible, insaisissable par la raison elle-même.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>La folie comme perte de l'unité du sujet</h3>
 
-    <p>Le narrateur perd progressivement la maîtrise de son propre corps et de sa propre volonté&nbsp;: il agit sans se souvenir d'avoir agi, ne se reconnaît plus dans son miroir, sent sa pensée «&nbsp;habitée&nbsp;» par une force étrangère. La nouvelle interroge ainsi ce qui définit traditionnellement l'humain pour la philosophie classique — la <strong>raison maîtresse d'elle-même</strong>.</p>
+    <p>Le narrateur perd progressivement la maîtrise de son propre corps et de sa propre volonté&nbsp;: il agit sans se souvenir d'avoir agi, ne se reconnaît plus dans son miroir, sent sa pensée «&nbsp;habitée&nbsp;» par une force étrangère. La nouvelle interroge ainsi ce qui définit traditionnellement l'humain pour la philosophie classique, la <strong>raison maîtresse d'elle-même</strong>.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le sujet cartésien</h3>
@@ -283,7 +358,7 @@
       </div>
       <div class="carte">
         <h3>Le sujet dépossédé</h3>
-        <p>Le narrateur du Horla fait l'expérience inverse&nbsp;: une <strong>volonté qui n'est plus sienne</strong>, un corps qui échappe à son contrôle — l'humanité comme conquête toujours réversible.</p>
+        <p>Le narrateur du Horla fait l'expérience inverse&nbsp;: une <strong>volonté qui n'est plus sienne</strong>, un corps qui échappe à son contrôle, l'humanité comme conquête toujours réversible.</p>
       </div>
     </div>
   </div>
@@ -356,7 +431,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>E.T.A. Hoffmann, <em>L'Homme au sable</em> (1816)&nbsp;: le jeune Nathanaël, hanté depuis l'enfance par la figure terrifiante du marchand de sable, sombre lui aussi dans une <strong>folie progressive</strong> mêlant hallucination et fascination pour l'automate Olympia — un même vertige où le sujet perd la maîtrise de sa propre raison face à une présence qu'il ne peut ni prouver ni écarter.</p>
+        <p>E.T.A. Hoffmann, <em>L'Homme au sable</em> (1816)&nbsp;: le jeune Nathanaël, hanté depuis l'enfance par la figure terrifiante du marchand de sable, sombre lui aussi dans une <strong>folie progressive</strong> mêlant hallucination et fascination pour l'automate Olympia, un même vertige où le sujet perd la maîtrise de sa propre raison face à une présence qu'il ne peut ni prouver ni écarter.</p>
       </div>
     </div>
   </div>

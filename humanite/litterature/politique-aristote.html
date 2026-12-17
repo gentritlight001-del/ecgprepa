@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,65 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Les autres animaux ne perçoivent pas la raison, mais obéissent à des impressions.",
+    "Car un tel homme est du même coup naturellement passionné de guerre, étant comme un pion isolé au jeu de trictrac."
+  ];
+  var SIG = "Aristote · Les Politiques";
+  var TXT = "ARISTOTE" + '<i>\u00a0\u2013\u00a0</i>' + "LES POLITIQUES";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,7 +306,7 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>Les Politiques</strong> (ou <em>La Politique</em>) est un traité rédigé par <strong>Aristote</strong> au IVᵉ siècle avant J.-C., probablement à partir des cours qu'il donnait au Lycée d'Athènes. L'ouvrage prolonge directement l'<em>Éthique à Nicomaque</em> : après avoir défini la vertu et le bonheur individuels, Aristote examine le cadre collectif — la cité — sans lequel cette vie vertueuse ne peut, selon lui, pleinement s'accomplir. Le traité s'appuie sur une vaste enquête empirique menée par son école.</p>
+    <p><strong>Les Politiques</strong> (ou <em>La Politique</em>) est un traité rédigé par <strong>Aristote</strong> au IVᵉ siècle avant J.-C., probablement à partir des cours qu'il donnait au Lycée d'Athènes. L'ouvrage prolonge directement l'<em>Éthique à Nicomaque</em> : après avoir défini la vertu et le bonheur individuels, Aristote examine le cadre collectif (la cité) sans lequel cette vie vertueuse ne peut, selon lui, pleinement s'accomplir. Le traité s'appuie sur une vaste enquête empirique menée par son école.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">-335</span><div class="hgg-stat-label">Date approximative de rédaction</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">8</span><div class="hgg-stat-label">Livres composant le traité</div></div>
@@ -245,20 +321,20 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'homme, animal politique par nature</h3>
 
-    <p>Aristote ouvre son traité par une définition devenue célèbre&nbsp;: <strong>«&nbsp;l'homme est par nature un animal politique&nbsp;»</strong> (<em>zôon politikon</em>). Contrairement à ce qu'affirmeront plus tard les théories du contrat social, la cité n'est pas selon lui une construction artificielle&nbsp;: elle est l'aboutissement naturel d'un enchaînement d'associations — la famille, puis le village, puis la cité — chacune répondant à des besoins croissants.</p>
-    <div class="surligne">Celui qui, par nature et non par accident, resterait sans cité, écrit Aristote, <strong>«&nbsp;est ou bien un être dégradé, ou bien un être supérieur à l'espèce humaine&nbsp;»</strong> — soit une bête, soit un dieu. L'homme isolé de la communauté politique n'est donc jamais pleinement homme&nbsp;: il lui manque le cadre même où son humanité peut se déployer.</div>
-    <p>Cette thèse fait de la vie politique non une option parmi d'autres, mais une composante nécessaire de la nature humaine — au même titre que la respiration ou la nutrition, mais à un niveau proprement rationnel et moral.</p>
+    <p>Aristote ouvre son traité par une définition devenue célèbre&nbsp;: <strong>«&nbsp;l'homme est par nature un animal politique&nbsp;»</strong> (<em>zôon politikon</em>). Contrairement à ce qu'affirmeront plus tard les théories du contrat social, la cité n'est pas selon lui une construction artificielle&nbsp;: elle est l'aboutissement naturel d'un enchaînement d'associations (la famille, puis le village, puis la cité) chacune répondant à des besoins croissants.</p>
+    <div class="surligne">Celui qui, par nature et non par accident, resterait sans cité, écrit Aristote, <strong>«&nbsp;est ou bien un être dégradé, ou bien un être supérieur à l'espèce humaine&nbsp;»</strong>, soit une bête, soit un dieu. L'homme isolé de la communauté politique n'est donc jamais pleinement homme&nbsp;: il lui manque le cadre même où son humanité peut se déployer.</div>
+    <p>Cette thèse fait de la vie politique non une option parmi d'autres, mais une composante nécessaire de la nature humaine, au même titre que la respiration ou la nutrition, mais à un niveau proprement rationnel et moral.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Le langage, ce qui distingue l'homme des autres animaux sociaux</h3>
 
-    <p>Aristote distingue la simple <strong>voix</strong> (<em>phônê</em>), que possèdent tous les animaux et qui permet d'exprimer le plaisir ou la douleur, de la <strong>parole</strong> (<em>logos</em>), propre à l'homme, qui permet d'énoncer ce qui est utile ou nuisible, juste ou injuste. C'est cette capacité à un discours partagé sur le bien et le juste — non la simple vie grégaire, que partagent aussi les abeilles ou les fourmis — qui fonde la spécificité politique de l'homme.</p>
+    <p>Aristote distingue la simple <strong>voix</strong> (<em>phônê</em>), que possèdent tous les animaux et qui permet d'exprimer le plaisir ou la douleur, de la <strong>parole</strong> (<em>logos</em>), propre à l'homme, qui permet d'énoncer ce qui est utile ou nuisible, juste ou injuste. C'est cette capacité à un discours partagé sur le bien et le juste (non la simple vie grégaire, que partagent aussi les abeilles ou les fourmis) qui fonde la spécificité politique de l'homme.</p>
     <div class="carte">
       <div class="etiquette">La cité, antérieure à l'individu</div>
       <p>Pour Aristote, la cité est logiquement <strong>antérieure</strong> à l'individu, bien qu'elle lui soit postérieure dans le temps&nbsp;: de même qu'une main coupée du corps n'est plus véritablement une main, l'homme séparé de la cité perd la possibilité même de réaliser sa nature propre.</p>
     </div>
-    <div class="surligne">Cette image organique — le tout précédant la partie — traverse toute la pensée politique d'Aristote&nbsp;: aucun individu ne peut, selon lui, se penser pleinement en dehors du corps politique qui lui donne sens.</div>
+    <div class="surligne">Cette image organique (le tout précédant la partie) traverse toute la pensée politique d'Aristote&nbsp;: aucun individu ne peut, selon lui, se penser pleinement en dehors du corps politique qui lui donne sens.</div>
   </div>
 
 </section>
@@ -277,7 +353,7 @@
       </div>
       <div class="carte">
         <h3>Bien vivre (eu zên)</h3>
-        <p>Déployer pleinement la vertu et la raison dans l'exercice partagé de la justice — fin propre à la cité, et donc à l'humanité pleinement réalisée.</p>
+        <p>Déployer pleinement la vertu et la raison dans l'exercice partagé de la justice, fin propre à la cité, et donc à l'humanité pleinement réalisée.</p>
       </div>
     </div>
     <div class="surligne">Pour Aristote, l'humanité ne se limite donc pas à la satisfaction des besoins vitaux&nbsp;: elle s'accomplit dans l'exercice actif de la <strong>citoyenneté</strong>, comprise comme la participation alternée au gouvernement et à l'obéissance.</div>
@@ -371,7 +447,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Jean-Jacques Rousseau, <em>Du Contrat social</em> (1762)&nbsp;: à l'opposé de la cité <strong>naturelle</strong> d'Aristote, Rousseau conçoit la communauté politique comme le produit d'un <strong>contrat artificiel</strong> entre individus libres — un renversement complet de la question de savoir si l'homme est naturellement, ou seulement par convention, un être politique.</p>
+        <p>Jean-Jacques Rousseau, <em>Du Contrat social</em> (1762)&nbsp;: à l'opposé de la cité <strong>naturelle</strong> d'Aristote, Rousseau conçoit la communauté politique comme le produit d'un <strong>contrat artificiel</strong> entre individus libres, un renversement complet de la question de savoir si l'homme est naturellement, ou seulement par convention, un être politique.</p>
       </div>
     </div>
   </div>

@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Très brève relation de la destruction des Indes";
+  var TXT = "BARTOLOMÉ DE LAS CASAS" + '<i>\u00a0\u2013\u00a0</i>' + "TRÈS BRÈVE RELATION DE LA DESTRUCTION DES INDES";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +311,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1550-51</span><div class="hgg-stat-label">Débat de Valladolid</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">Millions</span><div class="hgg-stat-label">Victimes estimées de la conquête</div></div>
 </div>
-    <p>Adressé au futur roi <strong>Philippe II</strong>, le texte dénonce méthodiquement les atrocités commises par les conquistadors espagnols contre les peuples indigènes des Antilles, du Mexique, d'Amérique centrale et du Pérou — l'un des <strong>premiers réquisitoires</strong> documentés contre un massacre de masse de l'époque moderne.</p>
+    <p>Adressé au futur roi <strong>Philippe II</strong>, le texte dénonce méthodiquement les atrocités commises par les conquistadors espagnols contre les peuples indigènes des Antilles, du Mexique, d'Amérique centrale et du Pérou, l'un des <strong>premiers réquisitoires</strong> documentés contre un massacre de masse de l'époque moderne.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -245,15 +320,15 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>Un réquisitoire méthodique contre la conquête</h3>
 
-    <p>Las Casas détaille, région après région — <strong>Hispaniola</strong>, Cuba, le Mexique, l'Amérique centrale, le Pérou — les massacres, tortures, mutilations et réductions en esclavage infligés aux populations indigènes par les conquistadors, avec des estimations de victimes qui se comptent en <strong>millions</strong> sur quelques décennies seulement.</p>
-    <div class="surligne">L'auteur écrit en partie à partir de son <strong>expérience directe</strong> de colon repenti, ayant lui-même possédé des terres et des esclaves indigènes avant de renoncer à ses biens et de consacrer sa vie à leur défense — conférant à son témoignage une autorité et une gravité particulières.</div>
+    <p>Las Casas détaille, région après région (<strong>Hispaniola</strong>, Cuba, le Mexique, l'Amérique centrale, le Pérou) les massacres, tortures, mutilations et réductions en esclavage infligés aux populations indigènes par les conquistadors, avec des estimations de victimes qui se comptent en <strong>millions</strong> sur quelques décennies seulement.</p>
+    <div class="surligne">L'auteur écrit en partie à partir de son <strong>expérience directe</strong> de colon repenti, ayant lui-même possédé des terres et des esclaves indigènes avant de renoncer à ses biens et de consacrer sa vie à leur défense, conférant à son témoignage une autorité et une gravité particulières.</div>
     <p>La précision presque administrative avec laquelle Las Casas énumère les exactions, région après région, vise moins à choquer par l'accumulation qu'à convaincre par la <strong>rigueur du constat</strong>, s'adressant directement à l'autorité royale susceptible d'agir.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Un plaidoyer pour l'humanité des Indiens</h3>
 
-    <p>Au-delà du simple constat des atrocités, Las Casas défend explicitement la <strong>pleine humanité</strong> des peuples indigènes, contre les arguments qui les présentaient comme des êtres inférieurs ou à peine humains — arguments servant précisément à justifier leur exploitation et leur extermination.</p>
+    <p>Au-delà du simple constat des atrocités, Las Casas défend explicitement la <strong>pleine humanité</strong> des peuples indigènes, contre les arguments qui les présentaient comme des êtres inférieurs ou à peine humains, arguments servant précisément à justifier leur exploitation et leur extermination.</p>
     <div class="carte">
       <div class="etiquette">Le débat de Valladolid</div>
       <p>Le texte s'inscrit dans le prolongement du célèbre <strong>débat de Valladolid</strong> (1550-1551), où Las Casas affronte publiquement le théologien <strong>Juan Ginés de Sepúlveda</strong>, partisan d'une guerre «&nbsp;juste&nbsp;» contre les Indiens au nom de leur infériorité supposée. Las Casas y défend au contraire l'égale dignité de tous les êtres humains, quelle que soit leur culture ou leur religion.</p>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Un témoignage de première main sur un massacre de masse</h3>
 
-    <p>Écrivant en partie à partir de son expérience directe de colon repenti, Las Casas confère à son texte une valeur de <strong>témoignage historique</strong> de première main sur l'un des premiers grands massacres de masse documentés de l'époque moderne — une source précieuse et rare pour l'historiographie de la conquête.</p>
+    <p>Écrivant en partie à partir de son expérience directe de colon repenti, Las Casas confère à son texte une valeur de <strong>témoignage historique</strong> de première main sur l'un des premiers grands massacres de masse documentés de l'époque moderne, une source précieuse et rare pour l'historiographie de la conquête.</p>
     <div class="duo">
       <div class="carte">
         <h3>La logique de la conquête</h3>
@@ -286,7 +361,7 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>L'universalité de l'humanité comme argument moral et théologique</h3>
 
-    <p>Las Casas fonde son plaidoyer sur l'idée que tous les hommes, quelle que soit leur culture ou leur religion, partagent une même <strong>dignité humaine</strong> créée par Dieu — un argument théologique qui préfigure, bien avant la lettre, les futures déclarations universalistes des droits de l'homme.</p>
+    <p>Las Casas fonde son plaidoyer sur l'idée que tous les hommes, quelle que soit leur culture ou leur religion, partagent une même <strong>dignité humaine</strong> créée par Dieu, un argument théologique qui préfigure, bien avant la lettre, les futures déclarations universalistes des droits de l'homme.</p>
     <div class="carte">
       <div class="etiquette">Face à Sepúlveda</div>
       <p>Au débat de Valladolid, Las Casas s'oppose frontalement à Sepúlveda, qui justifiait la guerre contre les Indiens en les assimilant à des «&nbsp;esclaves par nature&nbsp;» selon une lecture d'Aristote. Las Casas rétorque que la différence de coutumes ou de religion ne saurait jamais justifier la <strong>négation de l'humanité</strong> d'un peuple entier.</p>
@@ -297,7 +372,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>La responsabilité de ceux qui savent et se taisent</h3>
 
-    <p>En s'adressant directement à la Couronne, Las Casas dénonce aussi la responsabilité de ceux qui, informés des exactions, choisissent de ne pas agir — interrogeant la part de <strong>responsabilité collective</strong> dans la perpétuation d'un système de violence organisée, bien au-delà des seuls bourreaux directement impliqués.</p>
+    <p>En s'adressant directement à la Couronne, Las Casas dénonce aussi la responsabilité de ceux qui, informés des exactions, choisissent de ne pas agir, interrogeant la part de <strong>responsabilité collective</strong> dans la perpétuation d'un système de violence organisée, bien au-delà des seuls bourreaux directement impliqués.</p>
     <div class="duo">
       <div class="carte">
         <h3>Les bourreaux directs</h3>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Aimé Césaire, <em>Discours sur le colonialisme</em> (1950)&nbsp;: cet essai du XX<sup>e</sup> siècle prolonge, sous une forme résolument moderne et anticoloniale, la dénonciation lascasienne des logiques de <strong>déshumanisation</strong> propres à l'entreprise coloniale — montrant, à quatre siècles de distance, la persistance des mêmes mécanismes de justification de la domination d'un peuple sur un autre.</p>
+        <p>Aimé Césaire, <em>Discours sur le colonialisme</em> (1950)&nbsp;: cet essai du XX<sup>e</sup> siècle prolonge, sous une forme résolument moderne et anticoloniale, la dénonciation lascasienne des logiques de <strong>déshumanisation</strong> propres à l'entreprise coloniale, montrant, à quatre siècles de distance, la persistance des mêmes mécanismes de justification de la domination d'un peuple sur un autre.</p>
       </div>
     </div>
   </div>

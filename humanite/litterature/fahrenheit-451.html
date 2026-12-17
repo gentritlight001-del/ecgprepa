@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,68 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Les livres sont faits pour nous rappeler quels ânes, quels imbéciles nous sommes.",
+    "Les bons écrivains touchent souvent la vie du doigt. Les médiocres ne font que l'effleurer.",
+    "Chacun doit laisser quelque chose derrière soi à sa mort, disait mon grand-père.",
+    "Remplis-toi les yeux de merveilles, disait-il. Vis comme si tu devais mourir dans dix secondes.",
+    "À chaque génération, nous trouvons un peu plus de monde qui se souvient."
+  ];
+  var SIG = "Ray Bradbury · Fahrenheit 451";
+  var TXT = "RAY BRADBURY" + '<i>\u00a0\u2013\u00a0</i>' + "FAHRENHEIT 451";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -245,7 +324,7 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>Guy Montag, pompier consciencieux</h3>
 
-    <p><strong>Guy Montag</strong> est pompier depuis dix ans&nbsp;: brûler les livres et les maisons qui les abritent ne lui pose aucun problème moral, jusqu'à ce qu'il rencontre sa jeune voisine <strong>Clarisse McClellan</strong>, qui l'interroge sur son métier, sur le bonheur, sur ce qu'il ressent vraiment — des questions que plus personne ne se pose dans cette société de vitesse et de distraction permanente.</p>
+    <p><strong>Guy Montag</strong> est pompier depuis dix ans&nbsp;: brûler les livres et les maisons qui les abritent ne lui pose aucun problème moral, jusqu'à ce qu'il rencontre sa jeune voisine <strong>Clarisse McClellan</strong>, qui l'interroge sur son métier, sur le bonheur, sur ce qu'il ressent vraiment, des questions que plus personne ne se pose dans cette société de vitesse et de distraction permanente.</p>
     <div class="surligne">Chez Montag, la femme Mildred vit rivée aux «&nbsp;murs-écrans&nbsp;» de son salon et à sa radio miniature (le «&nbsp;coquillage&nbsp;»), incapable de tenir une conversation&nbsp;; sa tentative de suicide par overdose de somnifères est traitée par les secours avec une indifférence technique et routinière.</div>
     <p>Bouleversé par la rencontre avec Clarisse, puis par l'immolation volontaire d'une vieille femme qui préfère brûler avec ses livres plutôt que de s'en séparer, Montag commence à dérober et à cacher des ouvrages, en rupture croissante avec son capitaine, <strong>Beatty</strong>, qui défend avec cynisme la nécessité de l'autodafé généralisé.</p>
   </div>
@@ -253,12 +332,12 @@
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La rupture et la fuite vers les «&nbsp;hommes-livres&nbsp;»</h3>
 
-    <p>Montag se rapproche du professeur <strong>Faber</strong>, ancien universitaire clandestin, qui lui explique que ce n'est pas le contenu des livres qui compte tant que le <strong>temps</strong>, la <strong>qualité d'attention</strong> et la <strong>liberté de discuter</strong> qu'ils rendent possibles — trois choses que la société a sacrifiées à la vitesse.</p>
+    <p>Montag se rapproche du professeur <strong>Faber</strong>, ancien universitaire clandestin, qui lui explique que ce n'est pas le contenu des livres qui compte tant que le <strong>temps</strong>, la <strong>qualité d'attention</strong> et la <strong>liberté de discuter</strong> qu'ils rendent possibles, trois choses que la société a sacrifiées à la vitesse.</p>
     <div class="carte">
       <div class="etiquette">La traque et la fuite</div>
       <p>Dénoncé par sa propre femme, Montag est contraint de brûler sa maison, puis tue Beatty et prend la fuite. Poursuivi par un «&nbsp;limier mécanique&nbsp;», il échappe de justesse à la ville et rejoint, le long d'une voie ferrée, une communauté de marginaux&nbsp;: les <strong>«&nbsp;hommes-livres&nbsp;»</strong>, qui ont choisi de mémoriser chacun une œuvre entière pour la transmettre oralement, en attendant des jours meilleurs.</p>
     </div>
-    <div class="surligne">Le roman se referme sur la destruction de la ville par une guerre nucléaire éclair, à laquelle Montag et les hommes-livres survivent en marchant vers l'amont du fleuve — porteurs, littéralement, de la mémoire de l'humanité à reconstruire.</div>
+    <div class="surligne">Le roman se referme sur la destruction de la ville par une guerre nucléaire éclair, à laquelle Montag et les hommes-livres survivent en marchant vers l'amont du fleuve, porteurs, littéralement, de la mémoire de l'humanité à reconstruire.</div>
   </div>
 
 </section>
@@ -269,7 +348,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>L'humanité définie par la mémoire et la pensée lente</h3>
 
-    <p>Bradbury ne présente pas d'abord une dictature qui interdirait de force la lecture&nbsp;: ce sont les citoyens eux-mêmes qui, séduits par la vitesse, le confort et le divertissement continu, ont fini par <strong>réclamer</strong> la disparition des livres, jugés source de tristesse et de division. L'humanité, pour Bradbury, tient à la capacité de <strong>s'arrêter</strong>, de se souvenir, de tenir une pensée complexe dans la durée — tout ce que la vitesse généralisée rend impossible.</p>
+    <p>Bradbury ne présente pas d'abord une dictature qui interdirait de force la lecture&nbsp;: ce sont les citoyens eux-mêmes qui, séduits par la vitesse, le confort et le divertissement continu, ont fini par <strong>réclamer</strong> la disparition des livres, jugés source de tristesse et de division. L'humanité, pour Bradbury, tient à la capacité de <strong>s'arrêter</strong>, de se souvenir, de tenir une pensée complexe dans la durée, tout ce que la vitesse généralisée rend impossible.</p>
     <div class="duo">
       <div class="carte">
         <h3>La société du mur-écran</h3>
@@ -280,18 +359,18 @@
         <p>Une communauté qui choisit <strong>la lenteur et la mémoire vive</strong> : chacun devient le gardien oral d'une œuvre, refusant que la culture ne survive qu'inscrite sur un support qu'on peut brûler.</p>
       </div>
     </div>
-    <div class="surligne">Le vrai danger, selon Beatty lui-même, n'a jamais été la censure d'en haut&nbsp;: «&nbsp;Nous ne sommes pas nés libres et égaux [...], nous le sommes devenus&nbsp;». C'est la recherche du confort et de l'uniformité qui a rendu les livres indésirables — une déshumanisation choisie plus qu'imposée.</div>
+    <div class="surligne">Le vrai danger, selon Beatty lui-même, n'a jamais été la censure d'en haut&nbsp;: «&nbsp;Nous ne sommes pas nés libres et égaux [...], nous le sommes devenus&nbsp;». C'est la recherche du confort et de l'uniformité qui a rendu les livres indésirables, une déshumanisation choisie plus qu'imposée.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Une critique du conformisme et de la vitesse</h3>
 
-    <p>Le roman est aussi une satire de la <strong>vitesse comme valeur</strong> : voitures lancées à pleine allure, publicités omniprésentes, murs-écrans qui empêchent toute conversation — tout, dans cette société, est organisé pour qu'on n'ait jamais le temps de penser par soi-même. Clarisse, en posant des questions simples («&nbsp;Êtes-vous heureux&nbsp;?&nbsp;»), rappelle à Montag une humanité qu'il avait oubliée&nbsp;: celle de la curiosité et de l'échange authentique.</p>
+    <p>Le roman est aussi une satire de la <strong>vitesse comme valeur</strong> : voitures lancées à pleine allure, publicités omniprésentes, murs-écrans qui empêchent toute conversation, tout, dans cette société, est organisé pour qu'on n'ait jamais le temps de penser par soi-même. Clarisse, en posant des questions simples («&nbsp;Êtes-vous heureux&nbsp;?&nbsp;»), rappelle à Montag une humanité qu'il avait oubliée&nbsp;: celle de la curiosité et de l'échange authentique.</p>
     <div class="carte">
       <div class="etiquette">Faber, la voix de la lucidité</div>
-      <p>Faber résume la thèse du roman&nbsp;: «&nbsp;Ce ne sont pas les livres qu'il vous faut, c'est ce qu'ils contenaient autrefois.&nbsp;» Ce qu'il désigne, ce sont <strong>la qualité de l'information, le loisir de la digérer, et le droit d'agir</strong> selon ce qu'on en a tiré — trois conditions de l'humanité que la société de Fahrenheit 451 a supprimées une à une.</p>
+      <p>Faber résume la thèse du roman&nbsp;: «&nbsp;Ce ne sont pas les livres qu'il vous faut, c'est ce qu'ils contenaient autrefois.&nbsp;» Ce qu'il désigne, ce sont <strong>la qualité de l'information, le loisir de la digérer, et le droit d'agir</strong> selon ce qu'on en a tiré, trois conditions de l'humanité que la société de Fahrenheit 451 a supprimées une à une.</p>
     </div>
-    <div class="surligne">Le renversement final — Montag, pompier devenu incendiaire de son propre camp — symbolise le passage d'un homme instrumentalisé à un homme qui retrouve sa capacité de jugement.</div>
+    <div class="surligne">Le renversement final (Montag, pompier devenu incendiaire de son propre camp) symbolise le passage d'un homme instrumentalisé à un homme qui retrouve sa capacité de jugement.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
@@ -301,11 +380,11 @@
     <div class="duo">
       <div class="carte">
         <h3>Détruire la mémoire</h3>
-        <p>Brûler les livres, c'est empêcher toute pensée qui contredirait le présent et fragiliserait le confort collectif — <strong>une déshumanisation par l'oubli organisé</strong>.</p>
+        <p>Brûler les livres, c'est empêcher toute pensée qui contredirait le présent et fragiliserait le confort collectif, <strong>une déshumanisation par l'oubli organisé</strong>.</p>
       </div>
       <div class="carte pleine">
         <h3>Devenir mémoire vivante</h3>
-        <p>Mémoriser un livre, c'est refuser que la culture dépende d'un support qu'on peut détruire — <strong>une humanité qui se loge dans les corps et la parole</strong>.</p>
+        <p>Mémoriser un livre, c'est refuser que la culture dépende d'un support qu'on peut détruire, <strong>une humanité qui se loge dans les corps et la parole</strong>.</p>
       </div>
     </div>
   </div>
@@ -363,7 +442,7 @@
       <div class="carte retenir">
         <div class="etiquette">Idées à retenir</div>
         <ol>
-          <li>L'humanité se définit par la capacité à <strong>ralentir</strong>, à mémoriser et à penser dans la durée — des capacités que la vitesse et le divertissement permanent peuvent éroder sans qu'aucune censure ne soit nécessaire.</li>
+          <li>L'humanité se définit par la capacité à <strong>ralentir</strong>, à mémoriser et à penser dans la durée, des capacités que la vitesse et le divertissement permanent peuvent éroder sans qu'aucune censure ne soit nécessaire.</li>
           <li>La déshumanisation dans le roman n'est pas d'abord imposée par la force&nbsp;: elle est <strong>consentie</strong>, recherchée même, au nom du confort et de l'uniformité sociale.</li>
           <li>La mémoire et la transmission orale apparaissent comme un dernier rempart de l'humanité, indépendant de tout support matériel qu'un pouvoir pourrait détruire.</li>
           <li>Le personnage de Clarisse rappelle qu'une simple question posée avec sincérité peut réveiller une humanité endormie par la routine et l'accélération générale.</li>
@@ -371,7 +450,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Herbert Marcuse, <em>L'Homme unidimensionnel</em> (1964)&nbsp;: cet essai de philosophie sociale décrit comment les sociétés de consommation avancées <strong>neutralisent la pensée critique</strong> en comblant les individus de biens et de divertissements, produisant un conformisme généralisé sans qu'aucune répression brutale ne soit nécessaire — un diagnostic très proche de la thèse de Bradbury, formulé cette fois dans le registre de l'analyse philosophique plutôt que de la fiction.</p>
+        <p>Herbert Marcuse, <em>L'Homme unidimensionnel</em> (1964)&nbsp;: cet essai de philosophie sociale décrit comment les sociétés de consommation avancées <strong>neutralisent la pensée critique</strong> en comblant les individus de biens et de divertissements, produisant un conformisme généralisé sans qu'aucune répression brutale ne soit nécessaire, un diagnostic très proche de la thèse de Bradbury, formulé cette fois dans le registre de l'analyse philosophique plutôt que de la fiction.</p>
       </div>
     </div>
   </div>

@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Frankenstein";
+  var TXT = "MARY SHELLEY" + '<i>\u00a0\u2013\u00a0</i>' + "FRANKENSTEIN";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,7 +305,7 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>Frankenstein ou le Prométhée moderne</strong> est publié anonymement en 1818 par <strong>Mary Shelley</strong>, alors âgée de vingt ans. Le roman naît d'un défi lancé pendant l'été 1816 près de Genève, où Mary Shelley séjourne avec Percy Shelley et Lord Byron&nbsp;: chacun doit écrire une histoire de fantômes. De ce jeu littéraire surgit l'un des mythes fondateurs de la modernité — celui du savant qui crée la vie et se retrouve dépassé par sa propre création.</p>
+    <p><strong>Frankenstein ou le Prométhée moderne</strong> est publié anonymement en 1818 par <strong>Mary Shelley</strong>, alors âgée de vingt ans. Le roman naît d'un défi lancé pendant l'été 1816 près de Genève, où Mary Shelley séjourne avec Percy Shelley et Lord Byron&nbsp;: chacun doit écrire une histoire de fantômes. De ce jeu littéraire surgit l'un des mythes fondateurs de la modernité, celui du savant qui crée la vie et se retrouve dépassé par sa propre création.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1818</span><div class="hgg-stat-label">Date de publication</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">20</span><div class="hgg-stat-label">Âge de l'autrice à l'écriture</div></div>
@@ -247,13 +322,13 @@
 
     <p>Le récit est construit en <strong>mise en abyme</strong> : le capitaine Robert Walton, explorateur de l'Arctique, recueille dans les glaces un homme épuisé, <strong>Victor Frankenstein</strong>, qui lui raconte son histoire par lettres. Jeune savant genevois passionné de sciences naturelles, Victor parvient à percer le secret de la création de la vie et assemble, à partir de fragments de cadavres, une créature qu'il anime.</p>
     <div class="surligne">Horrifié par l'aspect de sa créature au moment même où elle ouvre les yeux, Victor <strong>s'enfuit et l'abandonne</strong> sans lui donner ni nom, ni éducation, ni affection. Ce rejet initial scelle le destin des deux personnages.</div>
-    <p>Livrée à elle-même, la créature apprend seule le langage et les usages humains en observant secrètement une famille pauvre. Douée de sensibilité et de raison, elle cherche le contact des hommes — mais chaque rencontre se solde par la même <strong>terreur et le même rejet</strong> devant son apparence monstrueuse.</p>
+    <p>Livrée à elle-même, la créature apprend seule le langage et les usages humains en observant secrètement une famille pauvre. Douée de sensibilité et de raison, elle cherche le contact des hommes, mais chaque rencontre se solde par la même <strong>terreur et le même rejet</strong> devant son apparence monstrueuse.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La vengeance et la traque mutuelle</h3>
 
-    <p>Désespérée par la solitude, la créature exige de Victor qu'il lui fabrique une compagne. Il commence puis, saisi de scrupules, détruit son ouvrage. La créature se venge en tuant les proches de Victor les uns après les autres — son frère, son meilleur ami, puis <strong>Elizabeth</strong>, la femme que Victor vient d'épouser.</p>
+    <p>Désespérée par la solitude, la créature exige de Victor qu'il lui fabrique une compagne. Il commence puis, saisi de scrupules, détruit son ouvrage. La créature se venge en tuant les proches de Victor les uns après les autres, son frère, son meilleur ami, puis <strong>Elizabeth</strong>, la femme que Victor vient d'épouser.</p>
     <div class="carte">
       <div class="etiquette">Le dénouement</div>
       <p>Rongé par le deuil et la culpabilité, Victor poursuit sa créature jusque dans les glaces de l'Arctique, où il est recueilli mourant par Walton. Il meurt à bord du navire sans avoir pu se venger. La créature apparaît une dernière fois, pleure son créateur et annonce son intention de se donner la mort, seule et sans témoin, aux confins du monde.</p>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Le monstre le plus inhumain n'est peut-être pas celui qu'on croit</h3>
 
-    <p>Le procédé central du roman est un <strong>renversement moral</strong> : la créature, dépourvue de nom propre et réduite au statut de «&nbsp;monstre&nbsp;», se révèle plus sensible, plus généreuse et plus raisonnable que son créateur. Elle sauve une enfant de la noyade, éprouve de la compassion pour la famille qu'elle observe, et ne devient violente qu'après avoir été rejetée par tous — y compris par celui qui lui a donné la vie.</p>
+    <p>Le procédé central du roman est un <strong>renversement moral</strong> : la créature, dépourvue de nom propre et réduite au statut de «&nbsp;monstre&nbsp;», se révèle plus sensible, plus généreuse et plus raisonnable que son créateur. Elle sauve une enfant de la noyade, éprouve de la compassion pour la famille qu'elle observe, et ne devient violente qu'après avoir été rejetée par tous, y compris par celui qui lui a donné la vie.</p>
     <div class="duo">
       <div class="carte">
         <h3>La créature</h3>
@@ -280,16 +355,16 @@
         <p>Doté de tous les attributs sociaux de l'humain, il se montre incapable d'assumer les responsabilités de son geste et abandonne sa création par pure répulsion esthétique.</p>
       </div>
     </div>
-    <div class="surligne">Mary Shelley suggère ainsi que l'<strong>humanité</strong> ne se loge pas dans l'apparence extérieure ni dans le statut social, mais dans la capacité à assumer ses actes et à reconnaître autrui — une capacité que le savant, ici, perd précisément au moment où il devrait l'exercer.</div>
+    <div class="surligne">Mary Shelley suggère ainsi que l'<strong>humanité</strong> ne se loge pas dans l'apparence extérieure ni dans le statut social, mais dans la capacité à assumer ses actes et à reconnaître autrui, une capacité que le savant, ici, perd précisément au moment où il devrait l'exercer.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Le mythe de Prométhée et les limites de la science</h3>
 
-    <p>En sous-titrant son roman <em>«&nbsp;le Prométhée moderne&nbsp;»</em>, Mary Shelley inscrit son propos dans une tradition ancienne&nbsp;: celle du châtiment qui punit l'homme d'avoir voulu s'égaler aux dieux. Victor ne transgresse pas seulement un interdit religieux, il transgresse un interdit plus profond — celui de <strong>créer sans assumer</strong>, de donner la vie sans consentir à l'amour et à l'éducation qu'elle exige.</p>
+    <p>En sous-titrant son roman <em>«&nbsp;le Prométhée moderne&nbsp;»</em>, Mary Shelley inscrit son propos dans une tradition ancienne&nbsp;: celle du châtiment qui punit l'homme d'avoir voulu s'égaler aux dieux. Victor ne transgresse pas seulement un interdit religieux, il transgresse un interdit plus profond, celui de <strong>créer sans assumer</strong>, de donner la vie sans consentir à l'amour et à l'éducation qu'elle exige.</p>
     <div class="carte">
       <div class="etiquette">Une créature devenue miroir</div>
-      <p>Faute d'avoir reçu un nom, d'éducation, ou d'amour, la créature devient exactement ce que le regard des autres projette sur elle&nbsp;: un monstre. Mary Shelley construit ainsi une démonstration implacable — la monstruosité n'est pas une donnée de naissance, elle est le produit d'un rejet social répété.</p>
+      <p>Faute d'avoir reçu un nom, d'éducation, ou d'amour, la créature devient exactement ce que le regard des autres projette sur elle&nbsp;: un monstre. Mary Shelley construit ainsi une démonstration implacable, la monstruosité n'est pas une donnée de naissance, elle est le produit d'un rejet social répété.</p>
     </div>
     <div class="surligne">Comme Prométhée puni pour avoir donné le feu aux hommes, Victor est puni non pour avoir créé la vie, mais pour avoir <strong>fui la responsabilité</strong> qui accompagne tout acte de création.</div>
   </div>
@@ -301,11 +376,11 @@
     <div class="duo">
       <div class="carte">
         <h3>Juger sur l'apparence</h3>
-        <p>Tous les humains que croise la créature — y compris son propre créateur — la fuient ou l'attaquent avant même d'avoir échangé un mot avec elle.</p>
+        <p>Tous les humains que croise la créature (y compris son propre créateur) la fuient ou l'attaquent avant même d'avoir échangé un mot avec elle.</p>
       </div>
       <div class="carte pleine">
         <h3>L'exception du vieillard aveugle</h3>
-        <p>Seul le vieil homme aveugle, incapable de voir son apparence, accueille la créature avec bienveillance — preuve que c'est le regard, non l'être, qui fabrique le monstre.</p>
+        <p>Seul le vieil homme aveugle, incapable de voir son apparence, accueille la créature avec bienveillance, preuve que c'est le regard, non l'être, qui fabrique le monstre.</p>
       </div>
     </div>
   </div>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Pierre Boulle, <em>La Planète des singes</em> (1963)&nbsp;: comme la créature de Shelley, les singes de Soror bousculent la frontière entre l'<strong>humain</strong> et l'<strong>animal</strong> en s'appropriant raison et langage — les deux œuvres montrent que l'humanité se prouve par des actes, non par une apparence ou une origine.</p>
+        <p>Pierre Boulle, <em>La Planète des singes</em> (1963)&nbsp;: comme la créature de Shelley, les singes de Soror bousculent la frontière entre l'<strong>humain</strong> et l'<strong>animal</strong> en s'appropriant raison et langage, les deux œuvres montrent que l'humanité se prouve par des actes, non par une apparence ou une origine.</p>
       </div>
     </div>
   </div>

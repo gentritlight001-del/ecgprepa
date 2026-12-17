@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "Sa Majesté des Mouches";
+  var TXT = "WILLIAM GOLDING" + '<i>\u00a0\u2013\u00a0</i>' + "SA MAJESTÉ DES MOUCHES";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -246,7 +321,7 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'organisation d'une société enfantine</h3>
 
     <p>Après le crash de leur avion sur une île déserte pendant une guerre non nommée, un groupe de jeunes garçons britanniques se retrouve seul, sans adulte. <strong>Ralph</strong>, aidé des conseils rationnels de <strong>Piggy</strong>, est élu chef&nbsp;; ils instaurent l'usage de la <strong>conque</strong> comme symbole du droit de parole et organisent un feu de signalisation destiné à attirer un navire de passage.</p>
-    <div class="surligne">Très vite, un autre garçon, <strong>Jack</strong>, chef d'une chorale devenue groupe de chasseurs, se montre plus intéressé par la traque des cochons sauvages que par l'entretien du feu — une divergence qui préfigure la rupture du groupe.</div>
+    <div class="surligne">Très vite, un autre garçon, <strong>Jack</strong>, chef d'une chorale devenue groupe de chasseurs, se montre plus intéressé par la traque des cochons sauvages que par l'entretien du feu, une divergence qui préfigure la rupture du groupe.</div>
     <p>La peur d'une mystérieuse «&nbsp;<strong>bête</strong>&nbsp;» qui rôderait sur l'île se répand parmi les plus jeunes, alimentant une angoisse croissante que Jack exploite habilement pour asseoir son autorité rivale sur celle de Ralph.</p>
   </div>
 
@@ -256,9 +331,9 @@
     <p>Le feu de signalisation, négligé au profit de la chasse, s'éteint au moment même où un navire passe au large, sans apercevoir l'île. La rupture entre les deux camps s'aggrave&nbsp;: <strong>Simon</strong>, seul à comprendre que la «&nbsp;bête&nbsp;» n'est autre que la part sombre présente en chacun d'eux, est massacré par erreur lors d'une danse rituelle frénétique, les garçons le prenant dans l'obscurité pour la créature qu'ils redoutent.</p>
     <div class="carte">
       <div class="etiquette">La chute finale</div>
-      <p><strong>Piggy</strong>, dernier rempart de la raison et de l'organisation collective, est tué par <strong>Roger</strong>, qui fait délibérément rouler un rocher sur lui — détruisant du même coup la conque, symbole définitivement anéanti de l'ordre. Le roman s'achève sur une chasse à l'homme visant Ralph, seul rescapé du camp rationnel, stoppée in extremis par l'arrivée d'un officier de la marine britannique.</p>
+      <p><strong>Piggy</strong>, dernier rempart de la raison et de l'organisation collective, est tué par <strong>Roger</strong>, qui fait délibérément rouler un rocher sur lui, détruisant du même coup la conque, symbole définitivement anéanti de l'ordre. Le roman s'achève sur une chasse à l'homme visant Ralph, seul rescapé du camp rationnel, stoppée in extremis par l'arrivée d'un officier de la marine britannique.</p>
     </div>
-    <div class="surligne">L'ironie finale n'échappe à personne&nbsp;: l'officier qui sauve les enfants de leur propre sauvagerie est lui-même engagé dans une guerre mondiale bien plus meurtrière encore — la civilisation adulte n'offrant, en creux, aucune leçon de sagesse.</div>
+    <div class="surligne">L'ironie finale n'échappe à personne&nbsp;: l'officier qui sauve les enfants de leur propre sauvagerie est lui-même engagé dans une guerre mondiale bien plus meurtrière encore, la civilisation adulte n'offrant, en creux, aucune leçon de sagesse.</div>
   </div>
 
 </section>
@@ -280,7 +355,7 @@
         <p>La chasse, la peinture de guerre, le culte de la force&nbsp;: un modèle fondé sur la <strong>domination</strong> et l'exploitation de la peur, qui séduit rapidement le groupe.</p>
       </div>
     </div>
-    <div class="surligne">Le titre même du roman — traduction de «&nbsp;Belzébuth&nbsp;», le «&nbsp;Seigneur des mouches&nbsp;» — désigne la tête de cochon empalée que les chasseurs offrent en sacrifice à la «&nbsp;bête&nbsp;»&nbsp;: une incarnation explicite du mal comme puissance qui vient de l'intérieur du groupe, non de l'extérieur.</div>
+    <div class="surligne">Le titre même du roman (traduction de «&nbsp;Belzébuth&nbsp;», le «&nbsp;Seigneur des mouches&nbsp;») désigne la tête de cochon empalée que les chasseurs offrent en sacrifice à la «&nbsp;bête&nbsp;»&nbsp;: une incarnation explicite du mal comme puissance qui vient de l'intérieur du groupe, non de l'extérieur.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
@@ -289,15 +364,15 @@
     <p>Le conflit entre Ralph et Jack fonctionne comme une véritable <strong>allégorie politique</strong> : d'un côté, la démocratie fragile fondée sur la parole partagée (la conque) et l'intérêt collectif à long terme (le feu de signalisation)&nbsp;; de l'autre, l'autorité charismatique fondée sur la peur, le rite et la satisfaction immédiate des pulsions (la chasse, la viande).</p>
     <div class="carte">
       <div class="etiquette">La lucidité punie</div>
-      <p><strong>Simon</strong>, seul personnage à intuitionner que «&nbsp;la bête, c'est nous&nbsp;», est justement celui que le groupe assassine dans sa terreur — Golding suggérant que la lucidité morale devient dangereuse dès lors qu'une foule apeurée cherche un exutoire à ses propres angoisses.</p>
+      <p><strong>Simon</strong>, seul personnage à intuitionner que «&nbsp;la bête, c'est nous&nbsp;», est justement celui que le groupe assassine dans sa terreur. Golding suggérant que la lucidité morale devient dangereuse dès lors qu'une foule apeurée cherche un exutoire à ses propres angoisses.</p>
     </div>
-    <div class="surligne">Le feu, symbole d'espoir et de lien avec la civilisation au début du roman, devient à la fin l'instrument même de la chasse à l'homme — un <strong>renversement</strong> total de sa signification.</div>
+    <div class="surligne">Le feu, symbole d'espoir et de lien avec la civilisation au début du roman, devient à la fin l'instrument même de la chasse à l'homme, un <strong>renversement</strong> total de sa signification.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>L'ironie du sauvetage final</h3>
 
-    <p>L'arrivée de l'officier de marine, loin de clore le roman sur une note rassurante, en souligne au contraire la portée universelle&nbsp;: les enfants sont sauvés d'une guerre miniature par un adulte engagé dans une guerre mondiale bien réelle — suggérant que la <strong>sauvagerie enfantine</strong> observée sur l'île n'est que le miroir réduit d'une violence propre à l'espèce humaine tout entière, adultes compris.</p>
+    <p>L'arrivée de l'officier de marine, loin de clore le roman sur une note rassurante, en souligne au contraire la portée universelle&nbsp;: les enfants sont sauvés d'une guerre miniature par un adulte engagé dans une guerre mondiale bien réelle, suggérant que la <strong>sauvagerie enfantine</strong> observée sur l'île n'est que le miroir réduit d'une violence propre à l'espèce humaine tout entière, adultes compris.</p>
     <div class="duo">
       <div class="carte">
         <h3>La société de l'île</h3>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>R. M. Ballantyne, <em>The Coral Island</em> (1857)&nbsp;: ce roman d'aventures victorien pour la jeunesse, dont Golding reprend directement certains prénoms de personnages, met en scène des enfants naufragés faisant preuve d'un <strong>sang-froid et d'une vertu exemplaires</strong> face à l'adversité — un optimisme que <em>Sa Majesté des Mouches</em> renverse point par point, révélant par contraste la noirceur du diagnostic de Golding sur la nature humaine.</p>
+        <p>R. M. Ballantyne, <em>The Coral Island</em> (1857)&nbsp;: ce roman d'aventures victorien pour la jeunesse, dont Golding reprend directement certains prénoms de personnages, met en scène des enfants naufragés faisant preuve d'un <strong>sang-froid et d'une vertu exemplaires</strong> face à l'adversité, un optimisme que <em>Sa Majesté des Mouches</em> renverse point par point, révélant par contraste la noirceur du diagnostic de Golding sur la nature humaine.</p>
       </div>
     </div>
   </div>

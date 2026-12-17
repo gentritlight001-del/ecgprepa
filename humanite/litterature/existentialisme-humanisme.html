@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,65 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "L'existence précède l'essence.",
+    "L'homme est condamné à être libre."
+  ];
+  var SIG = "Jean-Paul Sartre · L'existentialisme est un humanisme";
+  var TXT = "JEAN-PAUL SARTRE" + '<i>\u00a0\u2013\u00a0</i>' + "L'EXISTENTIALISME EST UN HUMANISME";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +312,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1946</span><div class="hgg-stat-label">Date de publication</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">3</span><div class="hgg-stat-label">Sentiments existentialistes analysés</div></div>
 </div>
-    <p>Le texte appartient au genre de la <strong>conférence philosophique argumentative</strong> : Sartre y défend l'idée, en apparence paradoxale, que l'existentialisme — souvent perçu comme une philosophie du désespoir — est en réalité la doctrine la plus optimiste qui soit, puisqu'elle remet à l'homme lui-même, et à lui seul, la responsabilité entière de ce qu'il devient.</p>
+    <p>Le texte appartient au genre de la <strong>conférence philosophique argumentative</strong> : Sartre y défend l'idée, en apparence paradoxale, que l'existentialisme (souvent perçu comme une philosophie du désespoir) est en réalité la doctrine la plus optimiste qui soit, puisqu'elle remet à l'homme lui-même, et à lui seul, la responsabilité entière de ce qu'il devient.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,19 +322,19 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'existence précède l'essence</h3>
 
     <p>Sartre part d'un exemple simple&nbsp;: un coupe-papier est d'abord conçu (son essence, sa fonction) avant d'être fabriqué (son existence). Si Dieu existait et avait créé l'homme comme un artisan conçoit un objet, l'homme serait de la même façon défini par une essence antérieure à son existence. Mais dans une perspective athée, il n'y a pas de créateur pour concevoir d'avance une «&nbsp;nature humaine&nbsp;»&nbsp;: l'homme <strong>existe d'abord</strong>, et ne se définit qu'ensuite, par ses choix.</p>
-    <div class="surligne">La formule centrale du texte tient en une phrase&nbsp;: <strong>«&nbsp;L'homme n'est rien d'autre que ce qu'il se fait.&nbsp;»</strong> Il n'existe aucune nature humaine donnée d'avance à réaliser — l'homme se construit intégralement à travers ses actes, sans modèle ni modèle à suivre.</div>
+    <div class="surligne">La formule centrale du texte tient en une phrase&nbsp;: <strong>«&nbsp;L'homme n'est rien d'autre que ce qu'il se fait.&nbsp;»</strong> Il n'existe aucune nature humaine donnée d'avance à réaliser, l'homme se construit intégralement à travers ses actes, sans modèle ni modèle à suivre.</div>
     <p>Cette thèse fonde ce que Sartre appelle l'existentialisme athée, qu'il distingue de l'existentialisme chrétien (Jaspers, Marcel)&nbsp;: les deux courants partagent l'idée que l'existence précède l'essence, mais seul l'existentialisme athée en tire toutes les conséquences, jusqu'à l'absence de Dieu.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La liberté totale et la responsabilité absolue</h3>
 
-    <p>Puisqu'aucun déterminisme ni aucune nature préalable ne dicte sa conduite, l'homme est, selon la formule de Sartre, <strong>«&nbsp;condamné à être libre&nbsp;»</strong> — condamné, parce qu'il n'a pas choisi d'exister, mais néanmoins entièrement libre, et donc entièrement responsable, une fois jeté dans l'existence.</p>
+    <p>Puisqu'aucun déterminisme ni aucune nature préalable ne dicte sa conduite, l'homme est, selon la formule de Sartre, <strong>«&nbsp;condamné à être libre&nbsp;»</strong>, condamné, parce qu'il n'a pas choisi d'exister, mais néanmoins entièrement libre, et donc entièrement responsable, une fois jeté dans l'existence.</p>
     <div class="carte">
       <div class="etiquette">«&nbsp;En me choisissant, je choisis l'homme&nbsp;»</div>
       <p>Chaque choix individuel, pour Sartre, engage bien plus que l'individu qui le fait&nbsp;: en agissant d'une certaine manière, chacun affirme implicitement une certaine image de ce que l'homme <strong>devrait être</strong>. Ma responsabilité ne s'arrête donc pas à moi-même&nbsp;: elle engage, dans une certaine mesure, l'humanité tout entière.</p>
     </div>
-    <div class="surligne">Cette responsabilité totale, loin d'être un fardeau paralysant, est pour Sartre la condition même d'une liberté pleinement assumée — le socle d'un optimisme existentialiste, contrairement aux accusations de désespoir portées contre lui.</div>
+    <div class="surligne">Cette responsabilité totale, loin d'être un fardeau paralysant, est pour Sartre la condition même d'une liberté pleinement assumée, le socle d'un optimisme existentialiste, contrairement aux accusations de désespoir portées contre lui.</div>
   </div>
 
 </section>
@@ -280,7 +356,7 @@
         <p>L'absence de Dieu signifie l'absence de valeurs écrites d'avance dans un ciel intelligible&nbsp;: «&nbsp;nous sommes seuls, sans excuses&nbsp;», livrés à nos propres choix sans garantie extérieure.</p>
       </div>
     </div>
-    <div class="surligne">Le <strong>désespoir</strong>, enfin, ne signifie pas le pessimisme mais la sobriété de l'action&nbsp;: ne compter que sur ce qui dépend réellement de notre volonté, sans attendre de garantie cosmique. Pour Sartre, «&nbsp;il n'y a de réalité que dans l'action&nbsp;» — l'homme n'est rien d'autre que la somme de ses actes.</div>
+    <div class="surligne">Le <strong>désespoir</strong>, enfin, ne signifie pas le pessimisme mais la sobriété de l'action&nbsp;: ne compter que sur ce qui dépend réellement de notre volonté, sans attendre de garantie cosmique. Pour Sartre, «&nbsp;il n'y a de réalité que dans l'action&nbsp;», l'homme n'est rien d'autre que la somme de ses actes.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
@@ -289,23 +365,23 @@
     <p>Pour illustrer concrètement cette liberté, Sartre raconte l'histoire d'un de ses anciens élèves, venu le consulter sous l'Occupation&nbsp;: tiraillé entre rester auprès de sa mère, qui ne vivait plus que pour lui depuis la mort de son autre fils, et partir rejoindre les Forces françaises libres en Angleterre pour combattre.</p>
     <div class="carte">
       <div class="etiquette">Aucune morale ne pouvait décider à sa place</div>
-      <p>Ni la morale kantienne, qui commande de traiter autrui comme une fin et non comme un moyen — mais laquelle des deux causes traiter ainsi&nbsp;? — ni la morale chrétienne, ne pouvaient trancher ce dilemme à la place du jeune homme. Sartre ne put lui donner qu'une seule réponse&nbsp;: <strong>«&nbsp;Vous êtes libre, choisissez, c'est-à-dire inventez.&nbsp;»</strong></p>
+      <p>Ni la morale kantienne, qui commande de traiter autrui comme une fin et non comme un moyen (mais laquelle des deux causes traiter ainsi&nbsp;?) ni la morale chrétienne, ne pouvaient trancher ce dilemme à la place du jeune homme. Sartre ne put lui donner qu'une seule réponse&nbsp;: <strong>«&nbsp;Vous êtes libre, choisissez, c'est-à-dire inventez.&nbsp;»</strong></p>
     </div>
-    <div class="surligne">Aucun système moral préétabli, aussi rigoureux soit-il, ne peut se substituer à la décision concrète et singulière d'un individu confronté à un choix réel — c'est cette absence de mode d'emploi qui fait la vérité de la liberté.</div>
+    <div class="surligne">Aucun système moral préétabli, aussi rigoureux soit-il, ne peut se substituer à la décision concrète et singulière d'un individu confronté à un choix réel&nbsp;; c'est cette absence de mode d'emploi qui fait la vérité de la liberté.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Autrui, condition de la subjectivité elle-même</h3>
 
-    <p>Sartre part du cogito cartésien comme vérité indubitable — «&nbsp;je pense donc je suis&nbsp;» — seul point de départ possible d'une philosophie qui respecte la dignité de la personne. Mais il montre que cette subjectivité, loin de m'enfermer en moi-même, me conduit nécessairement à la découverte d'autrui, indispensable à ma propre définition.</p>
+    <p>Sartre part du cogito cartésien comme vérité indubitable («&nbsp;je pense donc je suis&nbsp;») seul point de départ possible d'une philosophie qui respecte la dignité de la personne. Mais il montre que cette subjectivité, loin de m'enfermer en moi-même, me conduit nécessairement à la découverte d'autrui, indispensable à ma propre définition.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le cogito solitaire</h3>
-        <p>Point de départ subjectif et indubitable de toute vérité philosophique — le seul terrain sur lequel puisse se fonder une réflexion rigoureuse sur l'homme.</p>
+        <p>Point de départ subjectif et indubitable de toute vérité philosophique, le seul terrain sur lequel puisse se fonder une réflexion rigoureuse sur l'homme.</p>
       </div>
       <div class="carte pleine">
         <h3>La découverte d'autrui</h3>
-        <p>Pour savoir ce que je suis, je dois reconnaître la liberté de l'autre qui me perçoit — ma subjectivité elle-même ne se comprend que dans une relation intersubjective.</p>
+        <p>Pour savoir ce que je suis, je dois reconnaître la liberté de l'autre qui me perçoit, ma subjectivité elle-même ne se comprend que dans une relation intersubjective.</p>
       </div>
     </div>
   </div>
@@ -363,7 +439,7 @@
       <div class="carte retenir">
         <div class="etiquette">Idées à retenir</div>
         <ol>
-          <li>«&nbsp;L'existence précède l'essence&nbsp;»&nbsp;: il n'y a pas de <strong>nature humaine</strong> donnée d'avance — l'homme se définit par ses choix et ses actes, non par une essence préexistante.</li>
+          <li>«&nbsp;L'existence précède l'essence&nbsp;»&nbsp;: il n'y a pas de <strong>nature humaine</strong> donnée d'avance, l'homme se définit par ses choix et ses actes, non par une essence préexistante.</li>
           <li>La liberté humaine est totale, mais aussi une <strong>responsabilité écrasante</strong> : en choisissant pour soi, on choisit une image de ce que l'homme doit être, engageant ainsi l'humanité entière.</li>
           <li>Angoisse, délaissement et désespoir ne sont pas des sentiments à fuir, mais les <strong>conditions mêmes</strong> d'une liberté assumée, sans excuse ni garantie extérieure.</li>
           <li>Contre l'accusation de relativisme moral, Sartre soutient qu'on peut juger un choix à l'aune de la liberté&nbsp;: <strong>vouloir sa propre liberté</strong>, c'est nécessairement vouloir aussi celle d'autrui.</li>
@@ -371,7 +447,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Fiodor Dostoïevski, <em>Les Frères Karamazov</em> (1880)&nbsp;: c'est de ce roman que Sartre tire sa formule de départ, <strong>«&nbsp;Si Dieu n'existe pas, tout est permis&nbsp;»</strong> — mais là où Dostoïevski y voyait la source d'un vertige nihiliste, Sartre en fait au contraire le point de départ d'une liberté et d'une responsabilité pleinement assumées.</p>
+        <p>Fiodor Dostoïevski, <em>Les Frères Karamazov</em> (1880)&nbsp;: c'est de ce roman que Sartre tire sa formule de départ, <strong>«&nbsp;Si Dieu n'existe pas, tout est permis&nbsp;»</strong>, mais là où Dostoïevski y voyait la source d'un vertige nihiliste, Sartre en fait au contraire le point de départ d'une liberté et d'une responsabilité pleinement assumées.</p>
       </div>
     </div>
   </div>

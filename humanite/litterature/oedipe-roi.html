@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,67 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Hélas ! Hélas ! qu'il est terrible de savoir, quand le savoir ne sert de rien à celui qui le possède !",
+    "La démesure enfante le tyran.",
+    "Ah ! puisses-tu jamais n'apprendre qui tu es !",
+    "C'est donc ce dernier jour qu'il faut, pour un mortel, toujours considérer."
+  ];
+  var SIG = "Sophocle · Œdipe roi";
+  var TXT = "SOPHOCLE" + '<i>\u00a0\u2013\u00a0</i>' + "ŒDIPE ROI";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -245,18 +323,18 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>La quête du coupable</h3>
 
-    <p>Thèbes est frappée par une <strong>peste ravageuse</strong>. L'oracle de Delphes révèle que le fléau ne cessera que lorsque le meurtrier de l'ancien roi Laïos sera découvert et châtié. <strong>Œdipe</strong>, roi actuel de Thèbes, jure solennellement de retrouver le coupable — sans savoir qu'il mène l'enquête contre lui-même.</p>
-    <div class="surligne">Le devin aveugle <strong>Tirésias</strong>, d'abord réticent, finit par désigner Œdipe lui-même comme l'assassin recherché — accusation que le roi rejette avec colère, y voyant un complot.</div>
+    <p>Thèbes est frappée par une <strong>peste ravageuse</strong>. L'oracle de Delphes révèle que le fléau ne cessera que lorsque le meurtrier de l'ancien roi Laïos sera découvert et châtié. <strong>Œdipe</strong>, roi actuel de Thèbes, jure solennellement de retrouver le coupable, sans savoir qu'il mène l'enquête contre lui-même.</p>
+    <div class="surligne">Le devin aveugle <strong>Tirésias</strong>, d'abord réticent, finit par désigner Œdipe lui-même comme l'assassin recherché, accusation que le roi rejette avec colère, y voyant un complot.</div>
     <p>Œdipe interroge sa femme <strong>Jocaste</strong>, puis un messager de Corinthe et un vieux berger, dont les témoignages, pièce après pièce, reconstituent la vérité qu'il redoutait sans le savoir depuis toujours.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La révélation et l'aveuglement</h3>
 
-    <p>Œdipe découvre qu'il est bien le <strong>fils de Laïos et de Jocaste</strong>, abandonné à sa naissance pour échapper à une prophétie annonçant qu'il tuerait son père et épouserait sa mère — prophétie que ses parents, comme lui-même plus tard, avaient tenté en vain de fuir.</p>
+    <p>Œdipe découvre qu'il est bien le <strong>fils de Laïos et de Jocaste</strong>, abandonné à sa naissance pour échapper à une prophétie annonçant qu'il tuerait son père et épouserait sa mère, prophétie que ses parents, comme lui-même plus tard, avaient tenté en vain de fuir.</p>
     <div class="carte">
       <div class="etiquette">Le dénouement</div>
-      <p>Jocaste, comprenant la vérité, se pend. Œdipe, découvrant son corps, se crève les yeux avec les broches de sa robe et <strong>s'impose l'exil</strong>, châtiment qu'il avait lui-même juré d'infliger au coupable — accomplissant ainsi jusqu'au bout, contre lui-même, la justice qu'il avait promise à Thèbes.</p>
+      <p>Jocaste, comprenant la vérité, se pend. Œdipe, découvrant son corps, se crève les yeux avec les broches de sa robe et <strong>s'impose l'exil</strong>, châtiment qu'il avait lui-même juré d'infliger au coupable, accomplissant ainsi jusqu'au bout, contre lui-même, la justice qu'il avait promise à Thèbes.</p>
     </div>
   </div>
 
@@ -268,7 +346,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>L'homme face à un destin qu'il ne maîtrise pas</h3>
 
-    <p>Chaque tentative pour échapper à l'oracle — l'abandon du nourrisson par ses parents, la fuite d'Œdipe loin de Corinthe — <strong>contribue paradoxalement à l'accomplir</strong>. La tragédie met ainsi en scène les limites de la volonté humaine face à un ordre qui la dépasse.</p>
+    <p>Chaque tentative pour échapper à l'oracle (l'abandon du nourrisson par ses parents, la fuite d'Œdipe loin de Corinthe) <strong>contribue paradoxalement à l'accomplir</strong>. La tragédie met ainsi en scène les limites de la volonté humaine face à un ordre qui la dépasse.</p>
     <div class="duo">
       <div class="carte">
         <h3>La volonté humaine</h3>
@@ -295,7 +373,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>La catharsis, miroir de la condition humaine</h3>
 
-    <p>Selon Aristote, la tragédie provoque chez le spectateur <strong>terreur et pitié</strong> en mettant en scène un héros ni tout à fait bon ni tout à fait mauvais, perdu non par un vice délibéré mais par une erreur (<em>hamartia</em>). Œdipe est innocent dans ses intentions — il ignorait tout — mais coupable dans les faits.</p>
+    <p>Selon Aristote, la tragédie provoque chez le spectateur <strong>terreur et pitié</strong> en mettant en scène un héros ni tout à fait bon ni tout à fait mauvais, perdu non par un vice délibéré mais par une erreur (<em>hamartia</em>). Œdipe est innocent dans ses intentions (il ignorait tout) mais coupable dans les faits.</p>
     <div class="surligne">Cet écart entre <strong>intention et responsabilité</strong> interroge une question essentielle de l'humanité&nbsp;: sommes-nous jugés sur ce que nous voulons, ou sur ce que nous faisons, même à notre insu&nbsp;?</div>
   </div>
 
@@ -353,14 +431,14 @@
         <div class="etiquette">Idées à retenir</div>
         <ol>
           <li>Toute tentative pour échapper au destin <strong>contribue à l'accomplir</strong> : la tragédie affirme les limites de la volonté humaine.</li>
-          <li>Œdipe, intellectuellement lucide, est <strong>aveugle à la vérité sur lui-même</strong> — la connaissance de soi est le plus difficile des savoirs.</li>
+          <li>Œdipe, intellectuellement lucide, est <strong>aveugle à la vérité sur lui-même</strong>, la connaissance de soi est le plus difficile des savoirs.</li>
           <li>Le geste de s'aveugler symbolise l'accès à une <strong>vérité intérieure</strong> impossible à atteindre par les seuls yeux du corps.</li>
           <li>La catharsis interroge la <strong>responsabilité morale</strong> : peut-on être coupable d'actes commis sans intention de mal faire&nbsp;?</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>William Shakespeare, <em>Hamlet</em> (v. 1600)&nbsp;: le prince danois mène lui aussi une enquête sur un crime touchant sa propre famille — le meurtre de son père — et la vérité qu'il découvre <strong>le détruit autant qu'elle l'éclaire</strong>, preuve que la quête de vérité sur soi-même demeure, de l'Antiquité à l'âge classique, l'une des expériences les plus périlleuses de la condition humaine.</p>
+        <p>William Shakespeare, <em>Hamlet</em> (v. 1600)&nbsp;: le prince danois mène lui aussi une enquête sur un crime touchant sa propre famille (le meurtre de son père) et la vérité qu'il découvre <strong>le détruit autant qu'elle l'éclaire</strong>, preuve que la quête de vérité sur soi-même demeure, de l'Antiquité à l'âge classique, l'une des expériences les plus périlleuses de la condition humaine.</p>
       </div>
     </div>
   </div>

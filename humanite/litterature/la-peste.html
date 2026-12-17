@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var SIG = "La Peste";
+  var TXT = "ALBERT CAMUS" + '<i>\u00a0\u2013\u00a0</i>' + "LA PESTE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + SIG + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Être un homme, selon Tarrou</h3>
 
-    <p>Pour Camus, la peste — comme l'absurde en général — ne se laisse jamais totalement vaincre&nbsp;: elle ne se justifie pas et ne disparaît jamais définitivement. L'humanité ne consiste donc pas à triompher du mal, mais à <strong>refuser de s'y résigner</strong> et à combattre malgré tout, sans espoir de victoire totale ni recours à une transcendance qui donnerait sens à la souffrance.</p>
+    <p>Pour Camus, la peste (comme l'absurde en général) ne se laisse jamais totalement vaincre&nbsp;: elle ne se justifie pas et ne disparaît jamais définitivement. L'humanité ne consiste donc pas à triompher du mal, mais à <strong>refuser de s'y résigner</strong> et à combattre malgré tout, sans espoir de victoire totale ni recours à une transcendance qui donnerait sens à la souffrance.</p>
     <div class="duo">
       <div class="carte">
         <h3>Rieux, l'humanisme du devoir</h3>
@@ -277,16 +352,16 @@
       </div>
       <div class="carte">
         <h3>Tarrou, la sainteté sans Dieu</h3>
-        <p>Tarrou cherche à ne jamais, même indirectement, être complice d'une mort — <strong>un projet éthique exigeant</strong>, fondé sur la seule volonté humaine, sans garantie religieuse.</p>
+        <p>Tarrou cherche à ne jamais, même indirectement, être complice d'une mort, <strong>un projet éthique exigeant</strong>, fondé sur la seule volonté humaine, sans garantie religieuse.</p>
       </div>
     </div>
-    <div class="surligne">«&nbsp;Il y a dans les hommes plus de choses à admirer que de choses à mépriser&nbsp;»&nbsp;: cette phrase du narrateur, le docteur Rieux, à la fin du roman, résume l'humanisme lucide mais non naïf de Camus — conscient du mal, mais fondé sur la confiance en l'action collective.</div>
+    <div class="surligne">«&nbsp;Il y a dans les hommes plus de choses à admirer que de choses à mépriser&nbsp;»&nbsp;: cette phrase du narrateur, le docteur Rieux, à la fin du roman, résume l'humanisme lucide mais non naïf de Camus, conscient du mal, mais fondé sur la confiance en l'action collective.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Cottard et Paneloux&nbsp;: les tentations du renoncement</h3>
 
-    <p>Face au fléau, Camus met en scène deux figures qui refusent la solidarité active&nbsp;: <strong>Cottard</strong>, qui profite du désordre et de la peur pour prospérer par le marché noir, incarne l'égoïsme opportuniste&nbsp;; le premier <strong>Paneloux</strong>, qui explique le mal par une punition méritée, incarne la démission de la pensée devant la souffrance réelle — un fatalisme religieux qui dispense d'agir.</p>
+    <p>Face au fléau, Camus met en scène deux figures qui refusent la solidarité active&nbsp;: <strong>Cottard</strong>, qui profite du désordre et de la peur pour prospérer par le marché noir, incarne l'égoïsme opportuniste&nbsp;; le premier <strong>Paneloux</strong>, qui explique le mal par une punition méritée, incarne la démission de la pensée devant la souffrance réelle, un fatalisme religieux qui dispense d'agir.</p>
     <div class="carte">
       <div class="etiquette">La mort de l'enfant, un tournant</div>
       <p>La scène de l'agonie du petit Philippe Othon, à laquelle assistent ensemble Rieux et Paneloux, est <strong>le centre moral du roman</strong> : devant une souffrance qu'aucune justification théologique ne peut apaiser, Rieux refuse toute explication qui «&nbsp;accepterait&nbsp;» le mal, tandis que Paneloux est contraint de nuancer sa doctrine.</p>
@@ -297,7 +372,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Une éthique de la révolte sans espérance</h3>
 
-    <p>Camus refuse aussi bien l'optimisme naïf que le désespoir stérile&nbsp;: la révolte contre l'absurde ne promet pas la victoire finale, mais elle fonde une <strong>solidarité concrète</strong> entre les hommes — les équipes sanitaires de Tarrou, le dévouement de Rieux, le choix final de Rambert de rester combattre plutôt que de fuir. L'humanité s'y définit moins par une nature que par une <strong>pratique</strong> répétée, quotidienne, du courage ordinaire.</p>
+    <p>Camus refuse aussi bien l'optimisme naïf que le désespoir stérile&nbsp;: la révolte contre l'absurde ne promet pas la victoire finale, mais elle fonde une <strong>solidarité concrète</strong> entre les hommes, les équipes sanitaires de Tarrou, le dévouement de Rieux, le choix final de Rambert de rester combattre plutôt que de fuir. L'humanité s'y définit moins par une nature que par une <strong>pratique</strong> répétée, quotidienne, du courage ordinaire.</p>
     <div class="duo">
       <div class="carte">
         <h3>Fuir ou profiter du mal</h3>
@@ -305,7 +380,7 @@
       </div>
       <div class="carte pleine">
         <h3>Combattre sans illusion</h3>
-        <p>Rieux, Tarrou, puis Rambert&nbsp;: <strong>agir malgré l'absence de sens</strong> et de garantie de succès — la définition camusienne de l'humanité en acte.</p>
+        <p>Rieux, Tarrou, puis Rambert&nbsp;: <strong>agir malgré l'absence de sens</strong> et de garantie de succès, la définition camusienne de l'humanité en acte.</p>
       </div>
     </div>
   </div>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Robert Antelme, <em>L'Espèce humaine</em> (1947)&nbsp;: récit du retour de déportation de l'auteur, qui affirme, contre l'entreprise nazie de déshumanisation totale, <strong>l'unité indestructible de l'espèce humaine</strong> — une conviction qui rejoint, sur un mode testimonial plutôt que romanesque, l'humanisme lucide et combatif de Camus face au fléau.</p>
+        <p>Robert Antelme, <em>L'Espèce humaine</em> (1947)&nbsp;: récit du retour de déportation de l'auteur, qui affirme, contre l'entreprise nazie de déshumanisation totale, <strong>l'unité indestructible de l'espèce humaine</strong>, une conviction qui rejoint, sur un mode testimonial plutôt que romanesque, l'humanisme lucide et combatif de Camus face au fléau.</p>
       </div>
     </div>
   </div>
