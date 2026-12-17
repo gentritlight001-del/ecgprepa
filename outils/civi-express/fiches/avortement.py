@@ -39,6 +39,28 @@ Norma McCorvey et Gloria Allred devant la Cour suprême, 1989 (Lorie Shaull, CC 
 vie, Washington, 19 janvier 2018 (Elvert Barnes, CC BY-SA 2.0) ; rassemblement pour le Planned Parenthood, New York, 26 février
 2011 (Charlotte Cooper, CC BY 2.0) ; rassemblement « Bans Off Our Bodies » à Viera (Floride), 14 mai 2022 (Cyndy Sims Parr,
 CC BY-SA 2.0) ; kit générique de pilules abortives, 3 juillet 2025 (Plancpills, CC BY-SA 4.0).
+
+16 décembre 2026 : chaque idée est réécrite « comme un cours » (champ `cours`), avec ses exemples en rouge (`exm`) expliqués au
+survol (EXPL_FR / EXPL_EN) et trois personnes en bleu (Blackmun, Nellie Gray, Hyde ; portraits `avort-portrait-*.webp`).
+Vérifié le 16 décembre 2026 (recherche web) : Women's Health Protection Act (adopté par la Chambre en septembre 2021 ; Sénat, 11 mai
+2022, 49 contre 51, 60 voix requises) ; Harris v. McRae (30 juin 1980, 5 contre 4, juge Stewart) ; première Marche pour la vie le
+22 janvier 1974 (environ 20 000 selon les organisateurs, environ 10 000 selon le Catholic News Service ; Nellie Gray, 1924-2012) ;
+plainte déposée en 1970 à Dallas contre le procureur Henry Wade par Linda Coffee et Sarah Weddington au nom de « Jane Roe »
+(McCorvey, devenue militante anti-avortement) ; Floride, 5 novembre 2024 : 57,17 % de oui, 60 % requis ; Ohio, 7 novembre 2023 :
+56,78 % ; FDA v. Alliance for Hippocratic Medicine (13 juin 2024, 9 contre 0, absence de qualité pour agir, juge Kavanaugh) ;
+Margaret Carpenter (médecin de New York) inculpée en Louisiane début 2025, refus d'extradition de la gouverneure Hochul (« not now,
+not ever »).
+De mémoire (non revérifié) : McCorvey n'a pas avorté, elle a accouché et l'enfant a été adopté ; plaidoiries de Roe (13 décembre 1971,
+11 octobre 1972) ; Blackmun nommé par Nixon (1970), ancien conseiller juridique de la clinique Mayo, auteur de la décision de Roe,
+retraite en 1994, mort en 1999 ; Nellie Gray avocate catholique, ancienne fonctionnaire fédérale, refusant toute exception ; Hyde élu
+de l'Illinois (1975-2007), mort en 2007, président de la commission judiciaire de la Chambre ; exceptions actuelles de l'amendement
+Hyde (vie de la femme, viol, inceste) ; Trump à la Marche pour la vie le 24 janvier 2020 ; Kansas : amendement placé sur le bulletin
+par le parlement de l'État, scrutin d'août 2022 ; loi de 2006 sur le seuil de 60 % en Floride et loi des six semaines en vigueur
+depuis le 1er mai 2024 ; plusieurs États (dont la Californie et New York) paient de leurs fonds ; décision du juge Kacsmaryk du
+7 avril 2023.
+Portraits : Harry Blackmun, portrait officiel de la Cour suprême (domaine public, Commons « Justice Blackmun Official.jpg ») ; Henry
+Hyde, portrait officiel du Congrès, 4 décembre 2001 (domaine public, Commons « Henry Hyde.jpg ») ; Nellie Gray, 12 mars 2012
+(HazteOir.org, **CC BY-SA 2.0**, Commons « Nellie Gray in 2012.jpg » : attribution exigée, photo de faible qualité : elle baisse les yeux).
 """
 
 FICHE = {
@@ -66,6 +88,8 @@ FICHE = {
         'planning': 'images/avort-planning.webp',
         'viera': 'images/avort-viera.webp',
         'pilule': 'images/avort-pilule.webp',
+        'p_blackmun': 'images/avort-portrait-blackmun.webp', 'p_gray': 'images/avort-portrait-gray.webp',
+        'p_hyde': 'images/avort-portrait-hyde.webp',
         'article': '../../../../actualites/en/images/1abortion-usa-2026.webp',
     },
     'mots': [
@@ -103,8 +127,9 @@ FICHE = {
 
 TEXTE = {
     'fr': {
-        'ligne': 'États-Unis · Fiche 29 · à lire en 5 minutes',
-        'maj': '8 décembre 2026',
+        'ligne': 'États-Unis · Fiche 29 · à lire en 10 minutes',
+        'maj': '16 décembre 2026',
+        'hauteur_idees': 600,
         'titre_h1': 'L’avortement',
         'h1_taille': 68,
         'intro': ('L’avortement, ou interruption volontaire de grossesse, est l’une des questions qui divisent le plus les '
@@ -219,8 +244,9 @@ TEXTE = {
         ],
     },
     'en': {
-        'ligne': 'United States · Fiche 29 · 5-minute read',
-        'maj': '8 December 2026',
+        'ligne': 'United States · Fiche 29 · 10-minute read',
+        'maj': '16 December 2026',
+        'hauteur_idees': 593,
         'titre_h1': 'Abortion',
         'h1_taille': 68,
         'intro': ('Abortion, the voluntary termination of a pregnancy, is one of the issues that divide Americans the most. '
@@ -331,4 +357,183 @@ TEXTE = {
                        '<strong>Republicans</strong>.')},
         ],
     },
+}
+
+
+# Idées écrites « comme un cours » (16 décembre 2026) : deux paragraphes par idée, exemples en rouge (<b class="exm">),
+# personnes en bleu (<b class="prs" data-p="...">), expliqués au survol (EXPL_FR / EXPL_EN, TEXTE[...]['personnes']).
+COURS_FR = [
+    ['Pendant un demi-siècle, aucune loi ne garantit l’avortement : c’est la Cour suprême qui le déduit de la Constitution, en jugeant qu’il relève de la <strong>vie privée</strong>. Elle le fait dans <b class="exm">le procès de « Jane Roe »</b>, où une Texane enceinte attaque la loi de son État, et c’est le juge <b class="prs" data-p="blackmun">Harry Blackmun</b> qui écrit la décision. Un droit né d’un arrêt est <strong>fragile</strong> : la Cour qui l’a posé peut le retirer.',
+     'Le Congrès, lui, a toujours laissé la question aux juges. Quand il tente enfin de la trancher, il échoue : <b class="exm">le Women’s Health Protection Act</b>, qui voulait garantir l’avortement dans tout le pays, est voté par la Chambre en 2021, puis bloqué au Sénat en mai 2022, où il <strong>manque onze voix</strong> pour passer l’obstruction. <strong>Faute de loi</strong>, l’avortement reste suspendu à la composition de la Cour.'],
+    ['Les deux camps ne parlent pas de la même chose. Pour les uns, il s’agit d’un être humain à protéger, pour les autres, d’une femme qui doit <strong>rester maîtresse de sa vie</strong> : aucune des deux positions ne peut céder sans trahir ce qu’elle juge essentiel. C’est pourquoi le conflit ne s’apaise pas avec le temps, et chaque camp s’organise pour <strong>durer</strong>.',
+     'Le camp opposé à l’avortement le montre dès 1974 avec <b class="exm">la Marche pour la vie</b>, que l’avocate catholique <b class="prs" data-p="gray">Nellie Gray</b> organise à Washington un an après l’arrêt. Chaque année, à la même date, la foule défile jusqu’à la Cour suprême. En 2020, <strong>Donald Trump</strong> s’y adresse en personne aux manifestants, une première pour un président en exercice : un <strong>rituel militant</strong> est devenu un rendez-vous politique.'],
+    ['Reconnaître un droit ne dit pas qui paie. Dès 1976, le Congrès interdit à Medicaid, l’assurance santé des plus modestes, de payer l’avortement, sauf pour sauver la vie de la femme (puis en cas de viol ou d’inceste). Son auteur, <b class="prs" data-p="hyde">Henry Hyde</b>, ne cache pas qu’il <strong>veut réduire le nombre d’avortements</strong> par ce moyen. En 1980, <b class="exm">l’arrêt Harris contre McRae</b> valide la règle : un droit, dit la Cour, n’oblige pas l’État à <strong>financer</strong> son exercice.',
+     'La règle se rejoue chaque année et frappe d’abord les plus pauvres, mais elle n’est pas uniforme. Une partie des États, dont la Californie et New York, ont choisi de <b class="exm">payer l’avortement avec leur propre argent</b> et couvrent donc les patientes de Medicaid. Selon la <strong>résidence</strong>, une même femme au revenu identique voit sa couverture changer : l’égalité devant la loi dépend du code postal.'],
+    ['Les élus et les électeurs ne votent pas toujours dans le même sens. Au Kansas, l’amendement qui aurait <strong>retiré le droit à l’avortement</strong> de la Constitution de l’État est mis aux voix en août 2022, c’est-à-dire quelques semaines après la fin de Roe. Dans un État où les républicains dominent, <b class="exm">le référendum du Kansas</b> est rejeté nettement, avec une forte participation : les électeurs ont refusé ce que leurs élus avaient proposé.',
+     'Les règles du vote comptent presque autant que les opinions. En 2024, <b class="exm">l’amendement 4 de la Floride</b> recueille 57 % de oui, mais la Constitution de l’État exige <strong>les trois cinquièmes des voix</strong> pour être modifiée : il échoue. En Ohio, en 2023, une majorité de 56 % suffit parce que le seuil est <strong>plus bas</strong>. Chaque État se sert donc de ses propres règles pour <strong>faciliter ou bloquer</strong> le choix du peuple.'],
+    ['Quand les cliniques ferment, les femmes cherchent un autre chemin, et celui-ci passe par la boîte aux lettres. Les pilules abortives sont des médicaments approuvés, que la <strong>justice peut donc attaquer</strong> au nom de leur sécurité. En 2023, un juge conservateur du Texas, <b class="exm">le juge Kacsmaryk</b>, suspend l’autorisation de la mifépristone ; en 2024, la Cour suprême écarte la plainte à l’unanimité, car les médecins qui l’ont déposée n’ont <strong>subi aucun préjudice</strong> personnel.',
+     'La bataille se joue aussi entre les États : un médecin installé dans un État protecteur peut prescrire à une patiente d’un État qui interdit. En 2025, <b class="exm">la Louisiane inculpe une médecin de New York</b> qui a envoyé des pilules à une adolescente. La gouverneure de New York refuse de la livrer, en vertu d’une <strong>loi bouclier</strong>. Chaque État protège ses règles, et la <strong>frontière</strong> décide du droit.'],
+]
+
+COURS_EN = [
+    ['For half a century, no law guaranteed abortion: the Supreme Court deduced it from the Constitution, ruling that it belongs to <strong>privacy</strong>. It did so in <b class="exm">the case of “Jane Roe”</b>, in which a pregnant Texan challenged her state’s law, and Justice <b class="prs" data-p="blackmun">Harry Blackmun</b> wrote the decision. A right born of a ruling is <strong>fragile</strong>: the Court that laid it down can take it away.',
+     'Congress, for its part, always left the question to the judges. When it finally tried to settle it, it failed: <b class="exm">the Women’s Health Protection Act</b>, meant to guarantee abortion across the country, passed the House in 2021, then stalled in the Senate in May 2022, where it <strong>fell eleven votes short</strong>. <strong>Without a law</strong>, abortion stays hostage to the makeup of the Court.'],
+    ['The two camps are not talking about the same thing. For one, it is a human being to protect; for the other, a woman who must <strong>stay in charge of her own life</strong>: neither position can give way without betraying what it holds essential. That is why the conflict does not fade with time, and each camp organizes to <strong>last</strong>.',
+     'The anti-abortion camp showed it as early as 1974 with <b class="exm">the March for Life</b>, which the Catholic lawyer <b class="prs" data-p="gray">Nellie Gray</b> organized in Washington a year after the ruling. Every year, on the same date, the crowd walks to the Supreme Court. In 2020, <strong>Donald Trump</strong> addressed the marchers in person, a first for a sitting president: a <strong>militant ritual</strong> has become a political event.'],
+    ['Recognizing a right does not say who pays. In 1976 Congress barred Medicaid, the health insurance of the less well-off, from paying for abortion, except to save the woman’s life (later also in cases of rape or incest). Its author, <b class="prs" data-p="hyde">Henry Hyde</b>, made no secret that he <strong>wanted to reduce the number of abortions</strong> this way. In 1980, <b class="exm">Harris v. McRae</b> upheld the rule: a right, said the Court, does not oblige the state to <strong>fund</strong> its exercise.',
+     'The rule is replayed every year and hits the poorest first, but it is not uniform. Some states, including California and New York, chose to <b class="exm">pay for abortion with their own money</b> and so cover Medicaid patients. Depending on <strong>where she lives</strong>, the same woman on the same income sees her coverage change: equality before the law depends on the zip code.'],
+    ['Elected officials and voters do not always vote the same way. In Kansas, the amendment that would have <strong>removed the right to abortion</strong> from the state constitution was put to a vote in August 2022, a few weeks after the end of Roe. In a state dominated by Republicans, <b class="exm">the Kansas referendum</b> was clearly rejected, with high turnout: voters refused what their elected officials had proposed.',
+     'The rules of the vote count almost as much as opinions. In 2024, <b class="exm">Florida’s Amendment 4</b> won 57% of yes votes, but the state constitution requires <strong>three-fifths of the votes</strong> to be changed: it failed. In Ohio, in 2023, a majority of 56% was enough because the threshold is <strong>lower</strong>. Each state thus uses its own rules to <strong>ease or block</strong> the people’s choice.'],
+    ['When clinics close, women look for another way, and this one goes through the mailbox. Abortion pills are approved drugs, which <strong>the courts can therefore attack</strong> in the name of safety. In 2023, a conservative Texas judge, <b class="exm">Judge Kacsmaryk</b>, suspended the approval of mifepristone; in 2024, the Supreme Court threw out the suit unanimously, because the doctors who had filed it had <strong>suffered no personal harm</strong>.',
+     'The battle is also fought between states: a doctor in a protective state can prescribe to a patient in a state that bans abortion. In 2025, <b class="exm">Louisiana indicted a New York doctor</b> who had sent pills to a teenager. New York’s governor refused to hand her over, under a <strong>shield law</strong>. Each state protects its own rules, and the <strong>border</strong> decides the law.'],
+]
+for _l, _c in (('fr', COURS_FR), ('en', COURS_EN)):
+    for _ti, _co in zip(TEXTE[_l]['idees'], _c):
+        _ti['cours'] = _co
+
+
+def _e(quand, titre, visuel, recit, en):
+    return {'quand': quand, 'titre': titre, 'visuel': visuel, 'recit': recit, 'en': en}
+
+
+EXPL_FR = [
+    [_e('Dallas · 1970-1973', 'Le procès de « Jane Roe »',
+        [('frise', [('22 janvier 1973', 'La Cour suprême rend sa décision, par sept voix contre deux.', True),
+                    ('Décembre 1971', 'Première audience devant la Cour suprême.', False),
+                    ('1970', 'Deux jeunes avocates attaquent la loi du Texas à Dallas.', False)])],
+        'Au Texas, l’avortement est puni sauf pour sauver la femme. Deux avocates, <b>Linda Coffee</b> et <b>Sarah Weddington</b>, cherchent une plaignante et choisissent Norma McCorvey, qui apparaît sous le nom de « Jane Roe ». L’adversaire est le procureur de Dallas, <b>Henry Wade</b>. Quand la Cour tranche, la plaignante a déjà accouché et donné son enfant à l’adoption. Elle deviendra plus tard une <b>militante contre</b> l’avortement.',
+        'Roe v. Wade (1973) was brought by a Texan who used the name “Jane Roe” and argued that the state’s abortion ban violated her right to privacy.'),
+     _e('Washington · septembre 2021-mai 2022', 'Le Women’s Health Protection Act',
+        [('chiffres', [('49', 'sénateurs pour ouvrir le débat : tous les démocrates sauf un', False), ('51', 'sénateurs contre : les 50 républicains et le démocrate Joe Manchin', True),
+                       ('3 sur 5', 'des sénateurs nécessaires pour passer l’obstruction', False)])],
+        'Le texte aurait inscrit l’avortement dans la loi fédérale, avec une règle proche de celle de Roe. Il est voté par la Chambre en septembre 2021, puis arrive au Sénat le <b>11 mai 2022</b>, une semaine après la fuite du projet de décision qui allait annuler Roe. Au Sénat, une loi ordinaire demande <b>les trois cinquièmes des voix</b> contre l’obstruction : même avec 50 démocrates, le texte n’avait aucune chance.',
+        'In May 2022 the Senate blocked the Women’s Health Protection Act, a bill to write abortion rights into federal law, by 49 votes to 51.')],
+    [_e('Washington · 22 janvier 1974', 'La Marche pour la vie',
+        [('frise', [('24 janvier 2020', 'Donald Trump s’adresse en personne à la foule, une première pour un président en exercice.', True),
+                    ('22 janvier 1974', 'Première marche, un an jour pour jour après l’arrêt Roe.', False)])],
+        'La date est choisie pour être celle de l’arrêt de 1973 : chaque année, le même jour, les opposants défilent de l’esplanade du Mall jusqu’à la <b>Cour suprême</b>. Le premier défilé réunit environ 20 000 personnes selon les organisateurs, et la presse catholique en compte moitié moins. Après <b>la fin de Roe</b>, en 2022, la marche continue : son but n’est plus de faire tomber l’arrêt, mais d’obtenir une interdiction au niveau fédéral.',
+        'The March for Life has taken place in Washington every year since January 22, 1974, one year after Roe v. Wade.')],
+    [_e('Washington · 30 juin 1980', 'L’arrêt Harris contre McRae',
+        [('duo', ('Ce que juge la Cour', 'Cinq juges contre quatre : l’amendement Hyde respecte la Constitution.'),
+                 ('Ce qu’elle en déduit', 'Un droit protégé n’oblige pas le gouvernement à payer pour que les femmes pauvres l’exercent.'))],
+        'Des femmes enceintes, des médecins et la Ville de New York attaquent l’amendement Hyde devant la justice. Un juge de première instance le déclare contraire à la Constitution en janvier 1980, mais la Cour suprême <b>le rétablit</b> cinq mois plus tard. Le juge Potter Stewart écrit que la loi gêne l’accès à l’avortement sans <b>l’interdire</b> : l’obstacle vient de la pauvreté, pas de l’État. Le sujet n’a plus quitté le budget fédéral.',
+        'In Harris v. McRae (1980), the Supreme Court upheld the Hyde Amendment, ruling that the government need not pay for abortions.'),
+     _e('Californie et New York · aujourd’hui', 'L’avortement payé avec l’argent des États',
+        [('liste', 'Ce que couvre Medicaid pour un avortement',
+          ['Au niveau fédéral : seulement la vie de la femme, un viol ou un inceste', 'Dans certains États : tous les avortements, avec l’argent de l’État',
+           'Ailleurs : rien de plus que le minimum fédéral'], 1)],
+        'Medicaid est financé à la fois par Washington et par les États, qui <b>gèrent</b> le programme. Rien ne les empêche d’ajouter leur propre argent pour couvrir les avortements : certains le font depuis des décennies, après des décisions de justice ou une loi de leur parlement. Dans les autres États, des associations, appelées <b>fonds d’aide</b>, paient une partie des frais avec des dons.',
+        'Some states, including California and New York, use their own money to pay for abortions that the Hyde Amendment bars from federal funding.')],
+    [_e('Kansas · 2 août 2022', 'Le référendum du Kansas',
+        [('chiffres', [('59 %', 'de non à l’amendement du parlement de l’État', True), ('2 août 2022', 'jour du scrutin, en même temps que la primaire', False)])],
+        'Le parlement du Kansas, à majorité républicaine, place sur le bulletin un amendement dit « <b>Value Them Both</b> » : il aurait déclaré que la Constitution de l’État ne protège pas l’avortement et laissé les élus le limiter. Le vote a lieu le jour d’une <b>primaire</b>, où la participation est d’ordinaire faible : elle est cette fois très élevée. Le « non » l’emporte nettement, y compris dans des comtés qui votent d’ordinaire républicain.',
+        'Kansas voters rejected, in August 2022, an amendment that would have let the legislature restrict abortion in the state constitution.'),
+     _e('Floride · 5 novembre 2024', 'L’amendement 4 de la Floride',
+        [('duo', ('Ce que disent les électeurs', '57 % de oui : une majorité nette pour garantir l’avortement jusqu’à la viabilité.'),
+                 ('Ce qu’exige la Constitution', 'Les trois cinquièmes des voix pour la modifier : la mesure est rejetée, malgré une majorité.'))],
+        'La Floride, dominée par les républicains, applique depuis le 1<sup>er</sup> mai 2024 une loi qui interdit l’avortement très tôt dans la grossesse. L’amendement aurait garanti le droit jusqu’à la <b>viabilité</b> du fœtus. Il a besoin des trois cinquièmes parce que les électeurs eux-mêmes ont relevé le seuil en 2006, alors qu’une simple <b>majorité</b> suffit dans l’Ohio.',
+        'In Florida in 2024, abortion rights won 57% of the vote but failed because the state constitution requires 60% to pass an amendment.')],
+    [_e('Texas · 7 avril 2023-13 juin 2024', 'L’affaire de la pilule devant la Cour suprême',
+        [('frise', [('13 juin 2024', 'La Cour suprême rejette la plainte, par neuf voix contre zéro.', True),
+                    ('7 avril 2023', 'Le juge Kacsmaryk suspend l’autorisation de la mifépristone.', False),
+                    ('2000', 'La FDA autorise la mifépristone.', False)])],
+        'Des médecins opposés à l’avortement attaquent l’autorisation de la pilule, qui date de l’an 2000, devant un juge de Texas, <b>Matthew Kacsmaryk</b>. Il leur donne raison, mais la Cour suprême juge qu’ils n’ont pas la <b>qualité pour agir</b> : n’ayant pas à prescrire la pilule, ils n’en subissent aucun dommage. Elle n’a donc <b>rien décidé</b> sur le médicament lui-même : d’autres plaintes ont suivi.',
+        'In 2024 the Supreme Court dismissed a challenge to mifepristone, ruling that the doctors who sued had no standing.'),
+     _e('Bâton-Rouge et Albany · début 2025', 'La Louisiane contre une médecin de New York',
+        [('echange', 'Louisiane', 'New York', 'Inculpation de la Dr Carpenter et demande d’extradition', 'Refus de la gouverneure : « ni maintenant, ni jamais »')],
+        'Un jury de Louisiane inculpe <b>Margaret Carpenter</b>, médecin de New York, accusée d’avoir envoyé des pilules à une adolescente enceinte, dont la mère est inculpée avec elle. La Louisiane demande son extradition, que la gouverneure <b>Kathy Hochul</b> refuse. La loi bouclier de New York protège les médecins qui prescrivent à distance : le conflit entre deux États met à l’épreuve le <b>fédéralisme</b>.',
+        'In 2025 Louisiana indicted a New York doctor for mailing abortion pills, and New York’s governor refused to extradite her.')],
+]
+for _ti, _ex in zip(TEXTE['fr']['idees'], EXPL_FR):
+    _ti['expl'] = _ex
+
+TEXTE['fr']['personnes'] = {
+    'blackmun': {'nom': 'Harry Blackmun', 'role': 'Juge à la Cour suprême · 1908-1999', 'img': 'p_blackmun', 'cadre': '50% 30%',
+                 'visuel': [('frise', [('1994', 'Il prend sa retraite de la Cour suprême.', False),
+                                       ('1973', 'Il écrit l’arrêt Roe contre Wade.', True),
+                                       ('1970', 'Nixon le nomme à la Cour suprême.', False)])],
+                 'recit': 'Nommé par un président républicain, il écrit une décision que beaucoup de républicains vont <b>rejeter</b>. Il a travaillé comme avocat de la clinique Mayo, ce qui l’a familiarisé avec le monde médical : sa décision pèse la <b>santé</b> de la femme et le moment de la grossesse, plutôt que de poser un principe simple. Cette technicité sera pour ses critiques le défaut de l’arrêt.',
+                 'en': 'Harry Blackmun, a Republican appointee, wrote the majority opinion in Roe v. Wade.'},
+    'gray': {'nom': 'Nellie Gray', 'role': 'Avocate et militante · 1924-2012', 'img': 'p_gray', 'cadre': '50% 30%',
+             'visuel': [('frise', [('2012', 'Elle meurt, après trente-neuf marches organisées sans interruption.', False),
+                                   ('1974', 'Elle organise la première Marche pour la vie.', True)])],
+             'recit': 'Avocate catholique, elle quitte l’administration fédérale pour se consacrer à la Marche. Elle refuse toute <b>exception</b> à l’interdiction, y compris pour un viol, et rejette les compromis. Son intransigeance explique que le mouvement ait gardé une ligne <b>très ferme</b> pendant des décennies.',
+             'en': 'Nellie Gray founded the March for Life in 1974 and led it until her death in 2012.'},
+    'hyde': {'nom': 'Henry Hyde', 'role': 'Représentant républicain de l’Illinois · 1924-2007', 'img': 'p_hyde', 'cadre': '50% 30%',
+             'visuel': [('frise', [('1998-1999', 'Il dirige les élus de la Chambre qui accusent Bill Clinton.', False),
+                                   ('1976', 'Son amendement est voté au Congrès.', True),
+                                   ('1975', 'Il entre à la Chambre des représentants.', False)])],
+             'recit': 'Catholique, élu de la banlieue de Chicago, il comprend vite qu’un vote pour <b>interdire</b> l’avortement ne passera pas, alors il vise l’argent. Il dit qu’il veut empêcher les avortements <b>de tout le monde</b>, mais qu’il n’en a que les moyens budgétaires. Plus tard, il préside la commission judiciaire de la Chambre.',
+             'en': 'Henry Hyde, a Republican congressman from Illinois, wrote the 1976 amendment that bars federal Medicaid money for most abortions.'},
+}
+
+EXPL_EN = [
+    [_e('Dallas · 1970-1973', 'The case of “Jane Roe”',
+        [('frise', [('22 January 1973', 'The Supreme Court rules, by seven votes to two.', True),
+                    ('December 1971', 'First hearing before the Supreme Court.', False),
+                    ('1970', 'Two young lawyers challenge the Texas law in Dallas.', False)])],
+        'In Texas, abortion is a crime except to save the woman. Two lawyers, <b>Linda Coffee</b> and <b>Sarah Weddington</b>, look for a plaintiff and choose Norma McCorvey, who appears as “Jane Roe”. The opponent is the Dallas district attorney, <b>Henry Wade</b>. By the time the Court rules, the plaintiff has already given birth and placed her child for adoption. She later became an <b>activist against</b> abortion.',
+        'Roe v. Wade (1973) was brought by a Texan who used the name “Jane Roe” and argued that the state’s abortion ban violated her right to privacy.'),
+     _e('Washington · September 2021-May 2022', 'The Women’s Health Protection Act',
+        [('chiffres', [('49', 'senators to open debate: every Democrat but one', False), ('51', 'senators against: the 50 Republicans and Democrat Joe Manchin', True),
+                       ('3 of 5', 'senators needed to get past the filibuster', False)])],
+        'The bill would have written abortion into federal law, with a rule close to Roe’s. The House passed it in September 2021, and it reached the Senate on <b>11 May 2022</b>, a week after the leak of the draft ruling that would overturn Roe. In the Senate, an ordinary bill needs <b>three-fifths of the votes</b> to beat a filibuster: even with 50 Democrats, it had no chance.',
+        'In May 2022 the Senate blocked the Women’s Health Protection Act, a bill to write abortion rights into federal law, by 49 votes to 51.')],
+    [_e('Washington · 22 January 1974', 'The March for Life',
+        [('frise', [('24 January 2020', 'Donald Trump addresses the crowd in person, a first for a sitting president.', True),
+                    ('22 January 1974', 'First march, one year to the day after Roe.', False)])],
+        'The date was chosen to match the 1973 ruling: every year, on the same day, opponents walk from the Mall to the <b>Supreme Court</b>. The first march drew about 20,000 people according to the organizers, and the Catholic press counted half as many. After <b>the end of Roe</b> in 2022, the march continues: its goal is no longer to overturn the ruling but to win a nationwide ban.',
+        'The March for Life has taken place in Washington every year since January 22, 1974, one year after Roe v. Wade.')],
+    [_e('Washington · 30 June 1980', 'Harris v. McRae',
+        [('duo', ('What the Court rules', 'Five justices to four: the Hyde Amendment is constitutional.'),
+                 ('What it concludes', 'A protected right does not oblige the government to pay so that poor women can exercise it.'))],
+        'Pregnant women, doctors and New York City challenged the Hyde Amendment in court. A trial judge declared it unconstitutional in January 1980, but the Supreme Court <b>reinstated it</b> five months later. Justice Potter Stewart wrote that the law hindered access to abortion without <b>banning</b> it: the obstacle comes from poverty, not from the state. The issue has never left the federal budget.',
+        'In Harris v. McRae (1980), the Supreme Court upheld the Hyde Amendment, ruling that the government need not pay for abortions.'),
+     _e('California and New York · today', 'Abortion paid with state money',
+        [('liste', 'What Medicaid covers for an abortion',
+          ['Federally: only the woman’s life, rape or incest', 'In some states: all abortions, paid with state money',
+           'Elsewhere: nothing beyond the federal minimum'], 1)],
+        'Medicaid is funded by both Washington and the states, which <b>run</b> the program. Nothing stops them from adding their own money to cover abortions: some have done so for decades, after court rulings or a law from their legislature. In other states, charities called <b>abortion funds</b> pay part of the costs with donations.',
+        'Some states, including California and New York, use their own money to pay for abortions that the Hyde Amendment bars from federal funding.')],
+    [_e('Kansas · 2 August 2022', 'The Kansas referendum',
+        [('chiffres', [('59%', 'voted no to the amendment from the state legislature', True), ('2 Aug. 2022', 'election day, held with the primary', False)])],
+        'The Republican-majority Kansas legislature put on the ballot an amendment called “<b>Value Them Both</b>”: it would have declared that the state constitution does not protect abortion and let lawmakers restrict it. The vote took place on the day of a <b>primary</b>, when turnout is usually low: this time it was very high. “No” won clearly, including in counties that usually vote Republican.',
+        'Kansas voters rejected, in August 2022, an amendment that would have let the legislature restrict abortion in the state constitution.'),
+     _e('Florida · 5 November 2024', 'Florida’s Amendment 4',
+        [('duo', ('What voters say', '57% yes: a clear majority to guarantee abortion up to viability.'),
+                 ('What the constitution requires', 'Three-fifths of the votes to amend it: the measure fails, despite a majority.'))],
+        'Republican-dominated Florida has enforced, since 1 May 2024, a ban on abortion very early in pregnancy. The amendment would have guaranteed the right until fetal <b>viability</b>. It needed three-fifths because voters themselves raised the threshold in 2006, whereas a simple <b>majority</b> is enough in Ohio.',
+        'In Florida in 2024, abortion rights won 57% of the vote but failed because the state constitution requires 60% to pass an amendment.')],
+    [_e('Texas · 7 April 2023-13 June 2024', 'The abortion pill case at the Supreme Court',
+        [('frise', [('13 June 2024', 'The Supreme Court dismisses the suit, nine votes to zero.', True),
+                    ('7 April 2023', 'Judge Kacsmaryk suspends the approval of mifepristone.', False),
+                    ('2000', 'The FDA approves mifepristone.', False)])],
+        'Anti-abortion doctors challenged the approval of the pill, dating from 2000, before a Texas judge, <b>Matthew Kacsmaryk</b>. He sided with them, but the Supreme Court ruled that they had no <b>standing</b>: since they do not prescribe the pill, they suffer no harm from it. It therefore <b>decided nothing</b> about the drug itself: other suits followed.',
+        'In 2024 the Supreme Court dismissed a challenge to mifepristone, ruling that the doctors who sued had no standing.'),
+     _e('Baton Rouge and Albany · early 2025', 'Louisiana against a New York doctor',
+        [('echange', 'Louisiana', 'New York', 'Indictment of Dr. Carpenter and extradition request', 'Governor’s refusal: “not now, not ever”')],
+        'A Louisiana grand jury indicted <b>Margaret Carpenter</b>, a New York doctor accused of mailing pills to a pregnant teenager, whose mother was indicted with her. Louisiana asked for her extradition, which Governor <b>Kathy Hochul</b> refused. New York’s shield law protects doctors who prescribe remotely: the clash between two states puts <b>federalism</b> to the test.',
+        'In 2025 Louisiana indicted a New York doctor for mailing abortion pills, and New York’s governor refused to extradite her.')],
+]
+for _ti, _ex in zip(TEXTE['en']['idees'], EXPL_EN):
+    _ti['expl'] = _ex
+
+TEXTE['en']['personnes'] = {
+    'blackmun': {'nom': 'Harry Blackmun', 'role': 'Supreme Court justice · 1908-1999', 'img': 'p_blackmun', 'cadre': '50% 30%',
+                 'visuel': [('frise', [('1994', 'He retires from the Supreme Court.', False),
+                                       ('1973', 'He writes Roe v. Wade.', True),
+                                       ('1970', 'Nixon appoints him to the Supreme Court.', False)])],
+                 'recit': 'Appointed by a Republican president, he wrote a decision that many Republicans would <b>reject</b>. He had worked as a lawyer for the Mayo Clinic, which made him familiar with the medical world: his decision weighs the woman’s <b>health</b> and the stage of the pregnancy rather than laying down a simple principle. For critics, that technicality is the flaw of the ruling.',
+                 'en': 'Harry Blackmun, a Republican appointee, wrote the majority opinion in Roe v. Wade.'},
+    'gray': {'nom': 'Nellie Gray', 'role': 'Lawyer and activist · 1924-2012', 'img': 'p_gray', 'cadre': '50% 30%',
+             'visuel': [('frise', [('2012', 'She dies, after thirty-nine marches organized without a break.', False),
+                                   ('1974', 'She organizes the first March for Life.', True)])],
+             'recit': 'A Catholic lawyer, she left the federal administration to devote herself to the March. She refused any <b>exception</b> to the ban, including for rape, and rejected compromises. Her intransigence explains why the movement held a <b>very firm</b> line for decades.',
+             'en': 'Nellie Gray founded the March for Life in 1974 and led it until her death in 2012.'},
+    'hyde': {'nom': 'Henry Hyde', 'role': 'Republican representative from Illinois · 1924-2007', 'img': 'p_hyde', 'cadre': '50% 30%',
+             'visuel': [('frise', [('1998-1999', 'He leads the House members who prosecute Bill Clinton.', False),
+                                   ('1976', 'His amendment is passed by Congress.', True),
+                                   ('1975', 'He enters the House of Representatives.', False)])],
+             'recit': 'A Catholic elected from the Chicago suburbs, he quickly understood that a vote to <b>ban</b> abortion would not pass, so he went after the money. He said he wanted to stop abortions <b>for everyone</b>, but had only budget tools at hand. Later he chaired the House Judiciary Committee.',
+             'en': 'Henry Hyde, a Republican congressman from Illinois, wrote the 1976 amendment that bars federal Medicaid money for most abortions.'},
 }
