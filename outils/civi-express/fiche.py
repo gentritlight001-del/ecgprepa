@@ -286,8 +286,24 @@ class Rendu:
                     f'<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px">{liens}</div></li>')
         return out + '</ul></div>\n</div></div>\n'
 
+    # 7. Facultatif : carte « Teste-toi sur un sujet de concours » (fiche d'actualité « 25 ans après le 11-Septembre »)
+    def concours(self):
+        C, T = self.F.get('concours'), self.T.get('concours')
+        if not C or not T:
+            return ''
+        return (f'<div style="margin:24px 48px 0;background:#fff;border:1px solid #e4e0d6;border-radius:20px;padding:28px 30px;box-shadow:0 1px 0 #e4e0d6">'
+                f'<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:24px">{self.n(T["titre_section"])}</h2>'
+                f'<span style="font-size:13px;color:#5b6372">{self.n(T["sous"])}</span></div>'
+                f'<div style="display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;margin-top:18px;align-items:stretch">'
+                f'<img src="{self.i(C["img"])}" alt="{escape(T["alt"])}" loading="lazy" style="width:100%;height:100%;min-height:240px;object-fit:cover;border-radius:14px;border:1px solid #e4e0d6">'
+                f'<div style="display:flex;flex-direction:column;gap:12px"><span style="align-self:flex-start;display:inline-flex;font:700 11px {self.police};letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#e8eefa;color:#1f4e96">{self.n(T["badge"])}</span>'
+                f'<div style="font:700 30px/1.1 Fraunces,serif">{self.n(T["titre"])}</div>'
+                f'<p style="font-size:16px;line-height:1.58;color:#2c3550;margin:0">{self.n(T["texte"])}</p>'
+                f'<div style="margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a href="{C["pdf"]}" target="_blank" rel="noopener" style="display:inline-flex;background:#14213d;color:#fff;border:1.5px solid #14213d;border-radius:12px;padding:10.5px 20px;font-weight:700;font-size:14px;text-decoration:none">{self.n(T["bouton"])}</a>'
+                f'<span style="display:inline-flex;border:1.5px dashed #b9b3a3;color:#5b6372;border-radius:12px;padding:10px 18px;font-weight:600;font-size:14px">{self.n(T["corrige"])}</span></div></div></div></div>\n')
+
     def corps(self):
-        return self.heros() + self.idees() + self.chiffres() + self.dates() + self.mots() + self.plus()
+        return self.heros() + self.idees() + self.chiffres() + self.dates() + self.mots() + self.plus() + self.concours()
 
 
 def css_commun(prefixes, surligne):
@@ -368,7 +384,7 @@ def site(m):
     chemin = f"{S['dossier']}/{F['slug']}.html"
     g = open(os.path.join(ICI, 'gabarit-fiche.html'), encoding='utf-8').read()
     rempl = {'CSS_FICHE': css_commun(['a', 'b'], F['surligne']).rstrip('\n'), 'TITRE_FR': S['titre_fr'], 'TITRE_EN': S['titre_en'],
-             'DESCRIPTION': escape(S['description']), 'CHEMIN': chemin, 'PAYS_HREF': 'index.html', 'PAYS': S['pays'],
+             'DESCRIPTION': escape(S['description']), 'CHEMIN': chemin, 'PAYS_HREF': S.get('pays_href', 'index.html'), 'PAYS': S['pays'],
              'FIL': S['fil'], 'CORPS_EN': corps['en'], 'CORPS_FR': corps['fr']}
     for k, v in rempl.items():
         g = g.replace('{{' + k + '}}', v)
