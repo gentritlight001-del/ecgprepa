@@ -26,18 +26,21 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
-  /* ─── Décor des marges (ordinateur seulement) : titre en filigrane et question de la fiche ─── */
-  .decor-g, .decor-d { display: none; }
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
   @media (min-width: 1280px) {
-    body { position: relative; overflow-x: hidden; }
-    .decor-g, .decor-d { display: block; position: absolute; width: calc((100vw - 820px) / 2 - 24px); z-index: 0; pointer-events: none; }
-    .decor-g { left: 0; top: 730px; height: 900px; } .decor-d { right: 0; top: 880px; }
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
     .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
-    .decor-g span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap;
-      font-family: var(--titre); font-weight: 800; font-size: min(26vw, 380px); line-height: 1; letter-spacing: -.04em; color: var(--c); opacity: .07; }
-    .decor-d div { margin: 0 8% 0 12%; }
-    .decor-d q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.5rem, 2.2vw, 2.4rem); line-height: 1.3; color: var(--c); opacity: .22; }
-    .decor-d cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
   }
 
   /* ─── Barre du haut ─── */
@@ -193,8 +196,50 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
-<div class="decor-g" aria-hidden="true"><span>1984</span></div>
-<div class="decor-d" aria-hidden="true"><div><q>Que reste-t-il de l'homme sous un pouvoir total&nbsp;?</q><cite>George Orwell · 1984</cite></div></div>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Qui contrôle le passé contrôle l'avenir\u00a0; qui contrôle le présent contrôle le passé.",
+    "La liberté, c'est la liberté de dire que deux et deux font quatre. Si cela est accordé, tout le reste suit.",
+    "L'orthodoxie, c'est ne pas penser, ne pas avoir besoin de penser. L'orthodoxie est inconscience.",
+    "Rien n'était à vous, sauf les quelques centimètres cubes à l'intérieur de votre crâne.",
+    "Si vous voulez une image de l'avenir, imaginez une botte qui piétine un visage humain, pour toujours.",
+    "La guerre, c'est la paix. La liberté, c'est l'esclavage. L'ignorance, c'est la force."
+  ];
+  var TXT = 'GEORGE ORWELL<i>\u00a0\u2013\u00a0</i>1984';
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Z - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Z - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = (debut + (Z - L) / 2) + 'px'; el.style.height = L + 'px';
+    var n = Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = (debut + Z * (i + 0.5) / n) + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>George Orwell \u00b7 1984</cite>';
+      d.appendChild(e);
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -252,7 +297,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">3</span><div class="hgg-stat-label">Superétats en guerre perpétuelle</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">101</span><div class="hgg-stat-label">Numéro de la salle de la torture ultime</div></div>
 </div>
-    <p>Le texte appartient au genre du <strong>roman d'anticipation dystopique</strong> : Orwell y invente un vocabulaire devenu universel pour décrire la surveillance de masse et la manipulation de la vérité — Big Brother, novlangue, double pensée — directement puisé dans son observation des régimes totalitaires du XX<sup>e</sup> siècle.</p>
+    <p>Le texte appartient au genre du <strong>roman d'anticipation dystopique</strong> : Orwell y invente un vocabulaire devenu universel pour décrire la surveillance de masse et la manipulation de la vérité (Big Brother, novlangue, double pensée), directement puisé dans son observation des régimes totalitaires du XX<sup>e</sup> siècle.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -262,19 +307,19 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>Winston Smith, fonctionnaire du mensonge</h3>
 
     <p><strong>Winston Smith</strong> travaille au <strong>Ministère de la Vérité</strong>, à Londres, capitale de l'<strong>Océania</strong>, où sa tâche consiste à réécrire quotidiennement les archives du passé pour les faire coïncider avec les mensonges présents du Parti, dirigé par la figure invisible et omniprésente de <strong>Big Brother</strong>, dont l'image, placardée partout, surveille les citoyens jour et nuit via les télécrans.</p>
-    <div class="surligne">Malgré le risque mortel encouru, Winston commence en secret un <strong>journal intime</strong>, geste de rébellion élémentaire dans un monde où même la pensée déviante — le «&nbsp;crime par la pensée&nbsp;» — est traquée par la Police de la Pensée.</div>
+    <div class="surligne">Malgré le risque mortel encouru, Winston commence en secret un <strong>journal intime</strong>, geste de rébellion élémentaire dans un monde où même la pensée déviante, le «&nbsp;crime par la pensée&nbsp;», est traquée par la Police de la Pensée.</div>
     <p>Il rencontre <strong>Julia</strong>, jeune femme du département des romans, avec qui il entame une liaison clandestine, acte de résistance intime dans une société qui a réduit l'amour et la sexualité à la seule reproduction encadrée par le Parti. Les deux amants louent en secret une chambre au-dessus de la boutique de <strong>M. Charrington</strong>, croyant avoir trouvé un refuge hors du regard du pouvoir.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La trahison et l'arrestation</h3>
 
-    <p>Winston est approché par <strong>O'Brien</strong>, membre du Parti intérieur qu'il croit être un opposant secret affilié à la <strong>Fraternité</strong>, mouvement clandestin dirigé par le mystérieux <strong>Emmanuel Goldstein</strong>. O'Brien lui remet un exemplaire du «&nbsp;Livre&nbsp;», qui explique les mécanismes du régime — mais tout n'était qu'un piège&nbsp;: la chambre elle-même était surveillée depuis le premier jour, et O'Brien un agent zélé du Parti.</p>
+    <p>Winston est approché par <strong>O'Brien</strong>, membre du Parti intérieur qu'il croit être un opposant secret affilié à la <strong>Fraternité</strong>, mouvement clandestin dirigé par le mystérieux <strong>Emmanuel Goldstein</strong>. O'Brien lui remet un exemplaire du «&nbsp;Livre&nbsp;», qui explique les mécanismes du régime, mais tout n'était qu'un piège&nbsp;: la chambre elle-même était surveillée depuis le premier jour, et O'Brien un agent zélé du Parti.</p>
     <div class="carte">
       <div class="etiquette">Le dénouement</div>
-      <p>Arrêtés, Winston et Julia sont conduits séparément au <strong>Ministère de l'Amour</strong>, où ils subissent un long processus de rééducation par la torture physique et psychologique. Dans la <strong>salle 101</strong>, confronté à sa peur la plus intime — des rats affamés —, Winston brise le dernier lien qui le rattachait à son humanité en suppliant que ce soit Julia, et non lui, qui subisse le supplice.</p>
+      <p>Arrêtés, Winston et Julia sont conduits séparément au <strong>Ministère de l'Amour</strong>, où ils subissent un long processus de rééducation par la torture physique et psychologique. Dans la <strong>salle 101</strong>, confronté à sa peur la plus intime (des rats affamés), Winston brise le dernier lien qui le rattachait à son humanité en suppliant que ce soit Julia, et non lui, qui subisse le supplice.</p>
     </div>
-    <div class="surligne">Libéré, vidé de toute résistance intérieure, Winston retrouve Julia — chacun ayant trahi l'autre — et le roman se referme sur son amour désormais total et sincère pour <strong>Big Brother</strong>.</div>
+    <div class="surligne">Libéré, vidé de toute résistance intérieure, Winston retrouve Julia, chacun ayant trahi l'autre, et le roman se referme sur son amour désormais total et sincère pour <strong>Big Brother</strong>.</div>
   </div>
 
 </section>
@@ -305,26 +350,26 @@
     <p>Le journal intime, l'amour clandestin pour Julia, le souvenir fragmentaire d'une enfance disparue&nbsp;: tout ce que Winston tente de préserver relève d'une <strong>vie intérieure privée</strong> que le Parti s'acharne méthodiquement à détruire, jusque dans ses manifestations les plus discrètes.</p>
     <div class="carte">
       <div class="etiquette">Le presse-papier de corail</div>
-      <p>Objet acheté chez M. Charrington, ce bibelot ancien devient pour Winston le symbole d'un passé authentique, antérieur au Parti — un fragment de beauté gratuite et inutile, donc suspecte aux yeux d'un pouvoir qui ne tolère que ce qui le sert.</p>
+      <p>Objet acheté chez M. Charrington, ce bibelot ancien devient pour Winston le symbole d'un passé authentique, antérieur au Parti&nbsp;: un fragment de beauté gratuite et inutile, donc suspecte aux yeux d'un pouvoir qui ne tolère que ce qui le sert.</p>
     </div>
-    <div class="surligne">Le presse-papier se brise au moment de l'arrestation — image anticipée de la destruction de tout ce qu'il protégeait&nbsp;: la mémoire, l'amour, et la part la plus intime de l'humanité de Winston.</div>
+    <div class="surligne">Le presse-papier se brise au moment de l'arrestation, image anticipée de la destruction de tout ce qu'il protégeait&nbsp;: la mémoire, l'amour, et la part la plus intime de l'humanité de Winston.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Le pouvoir pour le pouvoir</h3>
 
-    <p>Lors de la torture de Winston, O'Brien énonce la doctrine la plus radicale du roman&nbsp;: contrairement aux tyrannies anciennes, qui prétendaient toujours servir un bien — même faux —, le Parti ne recherche <strong>le pouvoir que pour lui-même</strong>, sans autre fin que sa propre perpétuation.</p>
+    <p>Lors de la torture de Winston, O'Brien énonce la doctrine la plus radicale du roman&nbsp;: contrairement aux tyrannies anciennes, qui prétendaient toujours servir un bien (même faux), le Parti ne recherche <strong>le pouvoir que pour lui-même</strong>, sans autre fin que sa propre perpétuation.</p>
     <div class="duo">
       <div class="carte">
         <h3>Les tyrannies anciennes</h3>
-        <p>Se réclamaient toujours d'une utopie à atteindre — même mensongère —, un but extérieur au pouvoir lui-même qui justifiait, en apparence, la domination.</p>
+        <p>Se réclamaient toujours d'une utopie à atteindre (même mensongère), un but extérieur au pouvoir lui-même qui justifiait, en apparence, la domination.</p>
       </div>
       <div class="carte pleine">
         <h3>Le Parti d'Océania</h3>
-        <p>Ne poursuit aucune fin en dehors du pouvoir lui-même&nbsp;: «&nbsp;Le pouvoir n'est pas un moyen, il est une fin&nbsp;» — la domination perpétuelle comme seul horizon.</p>
+        <p>Ne poursuit aucune fin en dehors du pouvoir lui-même&nbsp;: «&nbsp;Le pouvoir n'est pas un moyen, il est une fin&nbsp;», la domination perpétuelle comme seul horizon.</p>
       </div>
     </div>
-    <p>Cette conception dépouille le totalitarisme orwellien de tout alibi&nbsp;: il ne prétend même plus servir une cause, aussi fausse soit-elle — il ne vise que la perpétuation de sa propre domination, jusqu'à l'effacement complet de toute humanité qui lui résisterait.</p>
+    <p>Cette conception dépouille le totalitarisme orwellien de tout alibi&nbsp;: il ne prétend même plus servir une cause, aussi fausse soit-elle&nbsp;; il ne vise que la perpétuation de sa propre domination, jusqu'à l'effacement complet de toute humanité qui lui résisterait.</p>
   </div>
 
 </section>
@@ -382,13 +427,13 @@
         <ol>
           <li>Contrôler le <strong>langage</strong>, c'est contrôler la pensée&nbsp;: la novlangue réduit méthodiquement le vocabulaire pour rendre la révolte littéralement inconcevable.</li>
           <li>L'amour, la mémoire et l'écriture intime sont les derniers <strong>bastions de l'humanité</strong> face à un pouvoir qui veut abolir toute vie privée.</li>
-          <li>La doctrine d'O'Brien — «&nbsp;le pouvoir n'est pas un moyen, il est une fin&nbsp;» — distingue le totalitarisme moderne des tyrannies anciennes, qui invoquaient toujours un but extérieur à elles-mêmes.</li>
+          <li>La doctrine d'O'Brien, «&nbsp;le pouvoir n'est pas un moyen, il est une fin&nbsp;», distingue le totalitarisme moderne des tyrannies anciennes, qui invoquaient toujours un but extérieur à elles-mêmes.</li>
           <li>L'image finale de la <strong>botte qui écrase un visage humain</strong> pour l'éternité résume le projet du roman&nbsp;: avertir contre une déshumanisation rendue possible par la surveillance totale.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Hannah Arendt, <em>Condition de l'homme moderne</em> (1958)&nbsp;: comme le régime orwellien, la société de masse arendtienne dissout le <strong>monde commun</strong> tissé par l'action et la parole, réduisant les individus à des atomes isolés et interchangeables — un terreau que les <strong>idéologies totalitaires</strong> n'ont plus qu'à exploiter.</p>
+        <p>Hannah Arendt, <em>Condition de l'homme moderne</em> (1958)&nbsp;: comme le régime orwellien, la société de masse arendtienne dissout le <strong>monde commun</strong> tissé par l'action et la parole, réduisant les individus à des atomes isolés et interchangeables, un terreau que les <strong>idéologies totalitaires</strong> n'ont plus qu'à exploiter.</p>
       </div>
     </div>
   </div>
