@@ -29,7 +29,7 @@
         15: "L'expression du temps écoulé", 16: 'La traduction de « devenir »', 17: 'La traduction de « on »',
         18: 'Le subjonctif présent', 19: 'Le subjonctif à la place du futur', 20: 'Le subjonctif imparfait',
         21: 'Le plus-que-parfait du subjonctif', 22: 'La phrase conditionnelle', 23: 'Les subordonnées de concession',
-        24: 'Avoir beau', 25: 'Les tournures emphatiques', 26: 'Les propositions corrélatives'
+        24: 'Avoir beau', 25: 'Les tournures emphatiques', 26: 'Les propositions corrélatives', 27: 'La traduction de « dont »'
       }
     },
     allemand: {
