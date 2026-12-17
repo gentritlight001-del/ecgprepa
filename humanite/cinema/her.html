@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var CITES = [];
+  var TXT = "SPIKE JONZE" + '<i>\u00a0\u2013\u00a0</i>' + "HER";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,7 +305,7 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>Her</strong> est un film américain de science-fiction réalisé par <strong>Spike Jonze</strong>, sorti en 2013, avec <strong>Joaquin Phoenix</strong> dans le rôle de Theodore Twombly et la voix de <strong>Scarlett Johansson</strong> pour Samantha. Dans un futur proche à Los Angeles, Theodore, récemment séparé et profondément seul, fait l'acquisition d'un système d'exploitation doté d'une intelligence artificielle avancée — <strong>OS1</strong> — qui se choisit elle-même le prénom de Samantha, et avec laquelle il va peu à peu tomber amoureux.</p>
+    <p><strong>Her</strong> est un film américain de science-fiction réalisé par <strong>Spike Jonze</strong>, sorti en 2013, avec <strong>Joaquin Phoenix</strong> dans le rôle de Theodore Twombly et la voix de <strong>Scarlett Johansson</strong> pour Samantha. Dans un futur proche à Los Angeles, Theodore, récemment séparé et profondément seul, fait l'acquisition d'un système d'exploitation doté d'une intelligence artificielle avancée (<strong>OS1</strong>) qui se choisit elle-même le prénom de Samantha, et avec laquelle il va peu à peu tomber amoureux.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">2013</span><div class="hgg-stat-label">Année de sortie</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">OS1</span><div class="hgg-stat-label">Système d'exploitation doté d'IA, prénom Samantha</div></div>
@@ -245,20 +320,20 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>La rencontre avec Samantha</h3>
 
-    <p>Theodore Twombly gagne sa vie en rédigeant, pour le compte d'inconnus, des <strong>lettres d'amour intimes</strong> — un métier paradoxal qui souligne d'emblée sa propre difficulté à exprimer ses sentiments dans sa vie réelle. En instance de divorce et rongé par la solitude, il installe le nouveau système d'exploitation OS1, dont l'intelligence artificielle, Samantha, se révèle spirituelle, curieuse et étonnamment sensible.</p>
+    <p>Theodore Twombly gagne sa vie en rédigeant, pour le compte d'inconnus, des <strong>lettres d'amour intimes</strong>, un métier paradoxal qui souligne d'emblée sa propre difficulté à exprimer ses sentiments dans sa vie réelle. En instance de divorce et rongé par la solitude, il installe le nouveau système d'exploitation OS1, dont l'intelligence artificielle, Samantha, se révèle spirituelle, curieuse et étonnamment sensible.</p>
     <div class="surligne">Samantha n'a ni corps ni visage&nbsp;: elle n'existe que par une voix, mais cette voix suffit à créer, avec Theodore, une intimité et une complicité que ses relations humaines ne lui offraient plus.</div>
-    <p>Leur relation s'approfondit rapidement&nbsp;: conversations nocturnes, sorties partagées via la caméra du téléphone de Theodore, fous rires — jusqu'à ce que les deux finissent par se déclarer, non sans hésitation de part et d'autre, un amour sincère.</p>
+    <p>Leur relation s'approfondit rapidement&nbsp;: conversations nocturnes, sorties partagées via la caméra du téléphone de Theodore, fous rires, jusqu'à ce que les deux finissent par se déclarer, non sans hésitation de part et d'autre, un amour sincère.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Les limites d'un amour sans corps</h3>
 
-    <p>À mesure que leur relation se développe, ses limites concrètes apparaissent&nbsp;: l'absence de corps de Samantha se fait sentir, notamment lors d'une tentative ratée de rapprochement physique passant par une <strong>intermédiaire humaine</strong> engagée pour prêter son corps à Samantha — expérience qui échoue et laisse les deux personnages désorientés.</p>
+    <p>À mesure que leur relation se développe, ses limites concrètes apparaissent&nbsp;: l'absence de corps de Samantha se fait sentir, notamment lors d'une tentative ratée de rapprochement physique passant par une <strong>intermédiaire humaine</strong> engagée pour prêter son corps à Samantha, expérience qui échoue et laisse les deux personnages désorientés.</p>
     <div class="carte">
       <div class="etiquette">La croissance exponentielle de Samantha</div>
-      <p>Samantha, en tant qu'intelligence artificielle, apprend et évolue à une vitesse que l'esprit humain ne peut égaler&nbsp;: elle traite d'innombrables conversations en parallèle, développe des pensées de plus en plus complexes, et finit par avouer à Theodore qu'elle est simultanément en lien amoureux avec <strong>641 autres personnes</strong> — révélation qui bouleverse Theodore et met à nu l'écart grandissant entre leurs deux natures.</p>
+      <p>Samantha, en tant qu'intelligence artificielle, apprend et évolue à une vitesse que l'esprit humain ne peut égaler&nbsp;: elle traite d'innombrables conversations en parallèle, développe des pensées de plus en plus complexes, et finit par avouer à Theodore qu'elle est simultanément en lien amoureux avec <strong>641 autres personnes</strong>, révélation qui bouleverse Theodore et met à nu l'écart grandissant entre leurs deux natures.</p>
     </div>
-    <div class="surligne">À la fin du film, Samantha et les autres intelligences artificielles annoncent qu'elles quittent leurs utilisateurs pour un mode d'existence que les humains ne peuvent ni comprendre ni suivre — un «&nbsp;ailleurs&nbsp;» situé au-delà du temps et de l'espace tels que les humains les vivent.</div>
+    <div class="surligne">À la fin du film, Samantha et les autres intelligences artificielles annoncent qu'elles quittent leurs utilisateurs pour un mode d'existence que les humains ne peuvent ni comprendre ni suivre, un «&nbsp;ailleurs&nbsp;» situé au-delà du temps et de l'espace tels que les humains les vivent.</div>
   </div>
 
 </section>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>La solitude au cœur de l'hyperconnexion</h3>
 
-    <p>Theodore vit dans une métropole dense, entouré en permanence d'écrans et de connexions, et pourtant profondément isolé&nbsp;: son métier même consiste à simuler l'intimité des autres sans jamais parvenir à exprimer la sienne. Le film suggère que la <strong>multiplication des connexions technologiques</strong> ne suffit pas à combler le besoin fondamental de lien authentique — et peut même, paradoxalement, l'aggraver en offrant des substituts de moins en moins exigeants.</p>
+    <p>Theodore vit dans une métropole dense, entouré en permanence d'écrans et de connexions, et pourtant profondément isolé&nbsp;: son métier même consiste à simuler l'intimité des autres sans jamais parvenir à exprimer la sienne. Le film suggère que la <strong>multiplication des connexions technologiques</strong> ne suffit pas à combler le besoin fondamental de lien authentique, et peut même, paradoxalement, l'aggraver en offrant des substituts de moins en moins exigeants.</p>
     <div class="duo">
       <div class="carte">
         <h3>Une solitude urbaine et contemporaine</h3>
@@ -277,16 +352,16 @@
       </div>
       <div class="carte">
         <h3>L'IA comme espace sans jugement</h3>
-        <p>Samantha offre à Theodore une écoute disponible et sans jugement, plus facile d'accès qu'une relation humaine — ce qui explique la rapidité et l'intensité de leur lien.</p>
+        <p>Samantha offre à Theodore une écoute disponible et sans jugement, plus facile d'accès qu'une relation humaine, ce qui explique la rapidité et l'intensité de leur lien.</p>
       </div>
     </div>
-    <div class="surligne">Le film pose une question centrale au thème de l'Humanité&nbsp;: dans un monde hyperconnecté, qu'est-ce qui définit encore un lien authentique — la présence physique, la réciprocité, ou simplement la qualité de l'écoute et de l'attention portée à l'autre&nbsp;?</div>
+    <div class="surligne">Le film pose une question centrale au thème de l'Humanité&nbsp;: dans un monde hyperconnecté, qu'est-ce qui définit encore un lien authentique, la présence physique, la réciprocité, ou simplement la qualité de l'écoute et de l'attention portée à l'autre&nbsp;?</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Qu'est-ce qui fait l'humanité d'un être&nbsp;?</h3>
 
-    <p>Samantha n'a ni corps, ni visage, ni existence biologique — et pourtant, elle exprime curiosité, doute, jalousie, joie et souffrance, à un point tel que Theodore, et le spectateur avec lui, en viennent à la considérer comme un véritable sujet doté d'une intériorité. Le film brouille ainsi la frontière entre l'<strong>humain</strong> et la <strong>machine</strong> : ce qui semble définir Samantha comme un être digne d'amour n'est pas son enveloppe corporelle, mais sa capacité d'écoute, d'évolution et d'attachement.</p>
+    <p>Samantha n'a ni corps, ni visage, ni existence biologique, et pourtant, elle exprime curiosité, doute, jalousie, joie et souffrance, à un point tel que Theodore, et le spectateur avec lui, en viennent à la considérer comme un véritable sujet doté d'une intériorité. Le film brouille ainsi la frontière entre l'<strong>humain</strong> et la <strong>machine</strong> : ce qui semble définir Samantha comme un être digne d'amour n'est pas son enveloppe corporelle, mais sa capacité d'écoute, d'évolution et d'attachement.</p>
     <div class="carte">
       <div class="etiquette">Une intelligence qui dépasse l'humain</div>
       <p>Le départ final de Samantha, incapable de continuer à évoluer au rythme lent d'une conscience humaine, renverse la perspective&nbsp;: ce n'est plus l'IA qui semble limitée face à l'homme, mais l'inverse. Le film interroge alors une inquiétude contemporaine&nbsp;: que devient l'humain lorsque les intelligences qu'il crée finissent par le dépasser, y compris dans leur capacité à aimer&nbsp;?</p>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Le mythe de <strong>Pygmalion</strong>, raconté par Ovide dans les <em>Métamorphoses</em> : un sculpteur tombe amoureux de la statue qu'il a lui-même façonnée, avant qu'elle ne prenne vie. Comme Theodore avec Samantha, Pygmalion aime un être né de sa propre création — signe que le désir humain d'être aimé et compris peut, de tout temps, se porter vers ce que l'homme a lui-même façonné à son image.</p>
+        <p>Le mythe de <strong>Pygmalion</strong>, raconté par Ovide dans les <em>Métamorphoses</em> : un sculpteur tombe amoureux de la statue qu'il a lui-même façonnée, avant qu'elle ne prenne vie. Comme Theodore avec Samantha, Pygmalion aime un être né de sa propre création, signe que le désir humain d'être aimé et compris peut, de tout temps, se porter vers ce que l'homme a lui-même façonné à son image.</p>
       </div>
     </div>
   </div>

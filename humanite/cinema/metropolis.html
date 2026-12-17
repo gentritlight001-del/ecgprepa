@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,66 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Aucune entente n'est possible entre le cerveau et la main à moins que le cœur n'agisse comme médiateur.",
+    "Père ! Père ! Ces dix heures n'auront-elles jamais de fin ?",
+    "Les hymnes de louanges d'un homme devinrent les malédictions des autres."
+  ];
+  var CITES = ["Maria · Metropolis", "Freder · Metropolis", "Intertitre · Metropolis"];
+  var TXT = "FRITZ LANG" + '<i>\u00a0\u2013\u00a0</i>' + "METROPOLIS";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -246,19 +323,19 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>La cité divisée&nbsp;: la tête et les mains</h3>
 
     <p><strong>Freder</strong>, fils du maître de la ville <strong>Joh Fredersen</strong>, mène une existence oisive dans les jardins éternels de la Cité d'en haut, jusqu'au jour où il aperçoit <strong>Maria</strong>, une jeune femme venue des profondeurs avec des enfants d'ouvriers. Bouleversé, il la suit sous terre et découvre, effaré, la réalité que son père a toujours tenue à l'écart de son regard&nbsp;: des hommes réduits à répéter, dix heures durant, les mêmes gestes mécaniques devant d'énormes machines.</p>
-    <div class="surligne">Dans une vision hallucinée, Freder voit l'une des machines se transformer en une idole dévorant des ouvriers vivants — image du <strong>Moloch</strong> industriel auquel la ville sacrifie ses travailleurs sans jamais les considérer comme des hommes à part entière.</div>
+    <div class="surligne">Dans une vision hallucinée, Freder voit l'une des machines se transformer en une idole dévorant des ouvriers vivants, image du <strong>Moloch</strong> industriel auquel la ville sacrifie ses travailleurs sans jamais les considérer comme des hommes à part entière.</div>
     <p>Maria, elle, prêche aux ouvriers la patience et l'espoir d'une réconciliation à venir entre les maîtres et ceux qui travaillent pour eux, qu'elle résume par une formule qui deviendra le cœur du film&nbsp;: <strong>«&nbsp;le médiateur entre la tête et les mains doit être le cœur&nbsp;»</strong>.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La fausse Maria et la révolte</h3>
 
-    <p>Inquiet de l'influence de Maria sur les ouvriers, Joh Fredersen demande au savant <strong>Rotwang</strong> de donner à son robot expérimental — le <em>Maschinenmensch</em> — les traits exacts de la jeune femme, afin de discréditer son message et de provoquer une révolte qui justifiera la répression. La fausse Maria pousse les ouvriers à détruire les machines qui les asservissent, provoquant l'inondation de la Ville des Ouvriers où sont restés leurs propres enfants.</p>
+    <p>Inquiet de l'influence de Maria sur les ouvriers, Joh Fredersen demande au savant <strong>Rotwang</strong> de donner à son robot expérimental (le <em>Maschinenmensch</em>) les traits exacts de la jeune femme, afin de discréditer son message et de provoquer une révolte qui justifiera la répression. La fausse Maria pousse les ouvriers à détruire les machines qui les asservissent, provoquant l'inondation de la Ville des Ouvriers où sont restés leurs propres enfants.</p>
     <div class="carte">
       <div class="etiquette">Le double machine</div>
-      <p>La créature de Rotwang reproduit à la perfection l'apparence de Maria mais en inverse la nature&nbsp;: là où la vraie Maria appelle à la patience et à la fraternité, son double mécanique exalte la destruction et la haine. Le film suggère qu'une machine peut imiter l'enveloppe humaine sans jamais accéder à ce qui fait l'humanité véritable — la conscience morale et le souci d'autrui.</p>
+      <p>La créature de Rotwang reproduit à la perfection l'apparence de Maria mais en inverse la nature&nbsp;: là où la vraie Maria appelle à la patience et à la fraternité, son double mécanique exalte la destruction et la haine. Le film suggère qu'une machine peut imiter l'enveloppe humaine sans jamais accéder à ce qui fait l'humanité véritable, la conscience morale et le souci d'autrui.</p>
     </div>
-    <div class="surligne">Sauvés de justesse par Freder et la vraie Maria, les enfants échappent à la noyade&nbsp;; les ouvriers, réalisant qu'ils ont failli tuer leur propre descendance, se retournent contre la fausse Maria et la brûlent sur un bûcher, avant que Freder ne fasse se rejoindre, sur le parvis de la cathédrale, son père Joh Fredersen et le contremaître Grot — scène finale où le fils, incarnation du «&nbsp;cœur&nbsp;», scelle la réconciliation entre la tête et les mains.</div>
+    <div class="surligne">Sauvés de justesse par Freder et la vraie Maria, les enfants échappent à la noyade&nbsp;; les ouvriers, réalisant qu'ils ont failli tuer leur propre descendance, se retournent contre la fausse Maria et la brûlent sur un bûcher, avant que Freder ne fasse se rejoindre, sur le parvis de la cathédrale, son père Joh Fredersen et le contremaître Grot, scène finale où le fils, incarnation du «&nbsp;cœur&nbsp;», scelle la réconciliation entre la tête et les mains.</div>
   </div>
 
 </section>
@@ -273,7 +350,7 @@
     <div class="duo">
       <div class="carte">
         <h3>Le corps-machine</h3>
-        <p>Les mouvements des ouvriers, filmés en gros plan sur les cadrans et les leviers, effacent le visage au profit du geste répété — l'homme y devient une pièce détachable du dispositif industriel.</p>
+        <p>Les mouvements des ouvriers, filmés en gros plan sur les cadrans et les leviers, effacent le visage au profit du geste répété, l'homme y devient une pièce détachable du dispositif industriel.</p>
       </div>
       <div class="carte">
         <h3>Le temps qui écrase</h3>
@@ -286,18 +363,18 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Le double artificiel, ou l'usurpation de l'humain</h3>
 
-    <p>Le <em>Maschinenmensch</em> de Rotwang pousse plus loin encore la question&nbsp;: en revêtant l'apparence exacte d'un être humain, il pose le problème de ce qui, au juste, fait qu'un être est humain. La machine peut copier le visage, la voix, la démarche de Maria — mais Lang montre que cette copie reste une <strong>coquille vide</strong>, capable de manipuler les foules précisément parce qu'elle est dépourvue de toute conscience morale.</p>
+    <p>Le <em>Maschinenmensch</em> de Rotwang pousse plus loin encore la question&nbsp;: en revêtant l'apparence exacte d'un être humain, il pose le problème de ce qui, au juste, fait qu'un être est humain. La machine peut copier le visage, la voix, la démarche de Maria, mais Lang montre que cette copie reste une <strong>coquille vide</strong>, capable de manipuler les foules précisément parce qu'elle est dépourvue de toute conscience morale.</p>
     <div class="carte">
       <div class="etiquette">Deux Maria, deux humanités</div>
-      <p>La vraie Maria incarne une humanité tournée vers autrui — patience, soin des enfants, croyance en la réconciliation. Sa réplique mécanique incarne l'inverse&nbsp;: une apparence humaine mise au seul service de la destruction et de la manipulation des masses. Le film suggère que l'humanité ne se loge pas dans l'apparence extérieure d'un être, mais dans l'usage qu'il fait de sa liberté envers les autres.</p>
+      <p>La vraie Maria incarne une humanité tournée vers autrui, patience, soin des enfants, croyance en la réconciliation. Sa réplique mécanique incarne l'inverse&nbsp;: une apparence humaine mise au seul service de la destruction et de la manipulation des masses. Le film suggère que l'humanité ne se loge pas dans l'apparence extérieure d'un être, mais dans l'usage qu'il fait de sa liberté envers les autres.</p>
     </div>
-    <div class="surligne">Cette figure du double artificiel annonce presque un siècle à l'avance les interrogations contemporaines sur l'<strong>intelligence artificielle</strong> et la capacité — ou l'incapacité — d'une machine à accéder à une véritable vie morale.</div>
+    <div class="surligne">Cette figure du double artificiel annonce presque un siècle à l'avance les interrogations contemporaines sur l'<strong>intelligence artificielle</strong> et la capacité (ou l'incapacité) d'une machine à accéder à une véritable vie morale.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Le cœur comme médiation&nbsp;: une réconciliation trop simple&nbsp;?</h3>
 
-    <p>La formule finale du film — «&nbsp;le médiateur entre la tête et les mains doit être le cœur&nbsp;» — propose une solution essentiellement <strong>morale et symbolique</strong> à un conflit qui est aussi, profondément, un conflit social et économique. Freder, fils du maître, devient ce cœur en réunissant son père et le contremaître des ouvriers par une simple poignée de main.</p>
+    <p>La formule finale du film («&nbsp;le médiateur entre la tête et les mains doit être le cœur&nbsp;») propose une solution essentiellement <strong>morale et symbolique</strong> à un conflit qui est aussi, profondément, un conflit social et économique. Freder, fils du maître, devient ce cœur en réunissant son père et le contremaître des ouvriers par une simple poignée de main.</p>
     <div class="duo">
       <div class="carte">
         <h3>La tête (Joh Fredersen)</h3>
@@ -305,7 +382,7 @@
       </div>
       <div class="carte pleine">
         <h3>Les mains (les ouvriers)</h3>
-        <p>Elles <strong>exécutent</strong> sans participer aux décisions qui organisent leur propre existence — jusqu'à la révolte, faute d'autre langage possible.</p>
+        <p>Elles <strong>exécutent</strong> sans participer aux décisions qui organisent leur propre existence, jusqu'à la révolte, faute d'autre langage possible.</p>
       </div>
     </div>
     <p>Cette résolution a souvent été jugée <em>naïve</em> par la critique&nbsp;: une poignée de main suffit-elle à réparer une organisation du travail qui a, tout au long du film, nié l'humanité des ouvriers&nbsp;? Le film laisse volontairement cette tension ouverte, invitant à interroger si la réconciliation qu'il propose est une véritable solution ou seulement un vœu pieux.</p>
@@ -372,7 +449,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Charlie Chaplin, <em>Les Temps modernes</em> (1936)&nbsp;: l'ouvrier y est lui aussi absorbé par le rythme de la chaîne jusqu'à devenir, littéralement, un rouage de la machine — mais sur un mode burlesque plutôt que tragique. Les deux œuvres partagent la même intuition&nbsp;: l'organisation industrielle du travail, en niant le rythme propre du corps humain, menace de faire disparaître ce qui distingue l'homme de l'outil qu'il actionne.</p>
+        <p>Charlie Chaplin, <em>Les Temps modernes</em> (1936)&nbsp;: l'ouvrier y est lui aussi absorbé par le rythme de la chaîne jusqu'à devenir, littéralement, un rouage de la machine, mais sur un mode burlesque plutôt que tragique. Les deux œuvres partagent la même intuition&nbsp;: l'organisation industrielle du travail, en niant le rythme propre du corps humain, menace de faire disparaître ce qui distingue l'homme de l'outil qu'il actionne.</p>
       </div>
     </div>
   </div>

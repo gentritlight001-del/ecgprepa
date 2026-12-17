@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var CITES = [];
+  var TXT = "ROBERTO BENIGNI" + '<i>\u00a0\u2013\u00a0</i>' + "LA VIE EST BELLE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -245,9 +320,9 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>Arezzo, avant la guerre&nbsp;: la conquête burlesque</h3>
 
-    <p>Dans les années 1930, Guido, jeune juif italien plein d'esprit et de fantaisie, arrive à Arezzo pour y ouvrir une librairie. Il tombe amoureux de <strong>Dora</strong>, institutrice promise à un notable fasciste, et la séduit par une série de <strong>quiproquos et de mises en scène improvisées</strong> — des rencontres arrangées comme par miracle, jusqu'à l'enlèvement de Dora, le soir de ses fiançailles, sur le cheval de son oncle barbouillé par des fascistes d'une inscription antisémite. Cette première partie, tournée comme une comédie italienne classique, installe le personnage de Guido&nbsp;: un homme qui transforme la réalité la plus contrainte en un jeu par la seule force de son <strong>imagination</strong>.</p>
-    <div class="surligne">Dès cette première partie, des signes discrets de la montée du fascisme et de l'antisémitisme affleurent (inscriptions, lois raciales, humiliations) sans jamais rompre le ton comique — Benigni construit ainsi, en contrepoint, la menace qui submergera la seconde partie du film.</div>
-    <p>Guido épouse Dora&nbsp;; quelques années plus tard, le couple a un fils, Giosuè. La famille mène une vie paisible, jusqu'au jour de l'anniversaire de l'enfant, où Guido et Giosuè sont arrêtés et déportés — Dora, non juive, choisit alors de monter volontairement dans le même train qu'eux.</p>
+    <p>Dans les années 1930, Guido, jeune juif italien plein d'esprit et de fantaisie, arrive à Arezzo pour y ouvrir une librairie. Il tombe amoureux de <strong>Dora</strong>, institutrice promise à un notable fasciste, et la séduit par une série de <strong>quiproquos et de mises en scène improvisées</strong>, des rencontres arrangées comme par miracle, jusqu'à l'enlèvement de Dora, le soir de ses fiançailles, sur le cheval de son oncle barbouillé par des fascistes d'une inscription antisémite. Cette première partie, tournée comme une comédie italienne classique, installe le personnage de Guido&nbsp;: un homme qui transforme la réalité la plus contrainte en un jeu par la seule force de son <strong>imagination</strong>.</p>
+    <div class="surligne">Dès cette première partie, des signes discrets de la montée du fascisme et de l'antisémitisme affleurent (inscriptions, lois raciales, humiliations) sans jamais rompre le ton comique. Benigni construit ainsi, en contrepoint, la menace qui submergera la seconde partie du film.</div>
+    <p>Guido épouse Dora&nbsp;; quelques années plus tard, le couple a un fils, Giosuè. La famille mène une vie paisible, jusqu'au jour de l'anniversaire de l'enfant, où Guido et Giosuè sont arrêtés et déportés. Dora, non juive, choisit alors de monter volontairement dans le même train qu'eux.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
@@ -256,9 +331,9 @@
     <p>Arrivé au camp, Guido comprend immédiatement l'ampleur du danger, mais décide de le dissimuler entièrement à Giosuè. Il invente sur-le-champ un <strong>jeu</strong> : les hommes en uniforme, la discipline brutale, la faim, tout n'est qu'une compétition dont le vainqueur remportera un char d'assaut&nbsp;; il faut pour cela cumuler des points en se faisant discret, en évitant de pleurer, en ne réclamant jamais sa mère.</p>
     <div class="carte">
       <div class="etiquette">Le mensonge salvateur</div>
-      <p>Chaque jour, Guido doit réinventer et complexifier son mensonge pour l'ajuster à une réalité de plus en plus effroyable — travail de la chambre à gaz, disparitions, épuisement. Le film montre ainsi que protéger l'humanité d'un enfant, dans un système conçu pour la détruire, exige une <strong>invention de tous les instants</strong> : le mensonge devient ici un acte moral, non une lâcheté.</p>
+      <p>Chaque jour, Guido doit réinventer et complexifier son mensonge pour l'ajuster à une réalité de plus en plus effroyable, travail de la chambre à gaz, disparitions, épuisement. Le film montre ainsi que protéger l'humanité d'un enfant, dans un système conçu pour la détruire, exige une <strong>invention de tous les instants</strong> : le mensonge devient ici un acte moral, non une lâcheté.</p>
     </div>
-    <div class="surligne">Dans la scène finale, alors que le camp est sur le point d'être libéré et que Guido est exécuté hors du champ de vision de son fils, un char d'assaut américain apparaît réellement devant Giosuè — le mensonge se réalise, littéralement, au moment même où celui qui l'a inventé disparaît. Giosuè retrouve sa mère, persuadé d'avoir gagné le jeu.</div>
+    <div class="surligne">Dans la scène finale, alors que le camp est sur le point d'être libéré et que Guido est exécuté hors du champ de vision de son fils, un char d'assaut américain apparaît réellement devant Giosuè, le mensonge se réalise, littéralement, au moment même où celui qui l'a inventé disparaît. Giosuè retrouve sa mère, persuadé d'avoir gagné le jeu.</div>
   </div>
 
 </section>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Une machine à déshumaniser, une résistance par la fiction</h3>
 
-    <p>Le camp nazi, tel que le filme Benigni, fonctionne comme une <strong>entreprise systématique de déshumanisation</strong> : réduction des détenus à des numéros, épuisement des corps, arbitraire absolu de la violence. Face à cette machine, Guido n'oppose ni force ni résistance armée, mais un acte purement <strong>symbolique</strong> — imposer, par le langage et l'invention, un sens humain à ce qui n'en a aucun.</p>
+    <p>Le camp nazi, tel que le filme Benigni, fonctionne comme une <strong>entreprise systématique de déshumanisation</strong> : réduction des détenus à des numéros, épuisement des corps, arbitraire absolu de la violence. Face à cette machine, Guido n'oppose ni force ni résistance armée, mais un acte purement <strong>symbolique</strong>, imposer, par le langage et l'invention, un sens humain à ce qui n'en a aucun.</p>
     <div class="duo">
       <div class="carte">
         <h3>La machine concentrationnaire</h3>
@@ -277,16 +352,16 @@
       </div>
       <div class="carte">
         <h3>Le jeu de Guido</h3>
-        <p>Une fiction opposée point par point à cette logique&nbsp;: elle réintroduit du sens, du choix, de l'espoir — donc, de l'humain.</p>
+        <p>Une fiction opposée point par point à cette logique&nbsp;: elle réintroduit du sens, du choix, de l'espoir, donc, de l'humain.</p>
       </div>
     </div>
-    <div class="surligne">Le film suggère que l'humanité ne se défend pas seulement par la résistance physique, mais aussi par la capacité à <strong>fabriquer du récit</strong> face à l'absurde et à l'inhumain — geste dérisoire en apparence, vital dans ses effets.</div>
+    <div class="surligne">Le film suggère que l'humanité ne se défend pas seulement par la résistance physique, mais aussi par la capacité à <strong>fabriquer du récit</strong> face à l'absurde et à l'inhumain, geste dérisoire en apparence, vital dans ses effets.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Préserver l'enfance, dernier rempart de l'humain</h3>
 
-    <p>Ce que Guido protège avant tout, ce n'est pas la vie biologique de Giosuè — qu'il ne maîtrise pas —, mais son <strong>regard d'enfant</strong> sur le monde&nbsp;: sa capacité à jouer, à espérer, à ne pas connaître la haine. Le film fait ainsi de l'enfance un lieu où se joue la définition même de l'humanité&nbsp;: tant que Giosuè croit jouer, il demeure un enfant et non une victime.</p>
+    <p>Ce que Guido protège avant tout, ce n'est pas la vie biologique de Giosuè (qu'il ne maîtrise pas), mais son <strong>regard d'enfant</strong> sur le monde&nbsp;: sa capacité à jouer, à espérer, à ne pas connaître la haine. Le film fait ainsi de l'enfance un lieu où se joue la définition même de l'humanité&nbsp;: tant que Giosuè croit jouer, il demeure un enfant et non une victime.</p>
     <div class="carte">
       <div class="etiquette">Guido, le père-conteur</div>
       <p>Le personnage de Guido déplace la figure classique du héros de guerre&nbsp;: son courage ne consiste pas à combattre, mais à <strong>maintenir un mensonge crédible</strong> jusqu'à son dernier instant, y compris au prix de sa propre vie, pour que son fils ne sache jamais qu'il a traversé un camp d'extermination.</p>
@@ -305,7 +380,7 @@
       </div>
       <div class="carte pleine">
         <h3>Dans le camp&nbsp;: le rire comme rempart</h3>
-        <p>Le même ressort comique, désormais mis au service d'un <strong>combat vital</strong> — faire rire un enfant pour lui épargner la terreur.</p>
+        <p>Le même ressort comique, désormais mis au service d'un <strong>combat vital</strong>, faire rire un enfant pour lui épargner la terreur.</p>
       </div>
     </div>
   </div>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Primo Levi, <em>Si c'est un homme</em> (1947)&nbsp;: le témoignage de Levi décrit, de l'intérieur, le même processus de réduction de l'homme à un simple matricule que Benigni figure de manière allégorique. Mais là où Levi analyse froidement les mécanismes de la survie et de la perte d'humanité, Benigni choisit de montrer un <strong>sursaut d'humanité volontaire</strong> — celui d'un père qui refuse, jusqu'au bout, que son fils devienne lui aussi une victime au sens plein du terme.</p>
+        <p>Primo Levi, <em>Si c'est un homme</em> (1947)&nbsp;: le témoignage de Levi décrit, de l'intérieur, le même processus de réduction de l'homme à un simple matricule que Benigni figure de manière allégorique. Mais là où Levi analyse froidement les mécanismes de la survie et de la perte d'humanité, Benigni choisit de montrer un <strong>sursaut d'humanité volontaire</strong>, celui d'un père qui refuse, jusqu'au bout, que son fils devienne lui aussi une victime au sens plein du terme.</p>
       </div>
     </div>
   </div>

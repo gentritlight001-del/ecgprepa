@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var CITES = [];
+  var TXT = "CHARLIE CHAPLIN" + '<i>\u00a0\u2013\u00a0</i>' + "LES TEMPS MODERNES";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,13 +305,13 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>Les Temps modernes</strong> (<em>Modern Times</em>) est un film américain écrit, réalisé, produit et interprété par <strong>Charlie Chaplin</strong>, sorti en 1936. Chaplin y reprend une dernière fois son personnage emblématique de <strong>Charlot</strong>, le vagabond au chapeau melon et à la canne, dans ce qui est considéré comme le <strong>dernier grand film muet</strong> de l'histoire du cinéma — même si la bande-son y intègre musique, bruitages et quelques voix mécaniques (radio, haut-parleurs), signe d'un art en pleine transition vers le parlant.</p>
+    <p><strong>Les Temps modernes</strong> (<em>Modern Times</em>) est un film américain écrit, réalisé, produit et interprété par <strong>Charlie Chaplin</strong>, sorti en 1936. Chaplin y reprend une dernière fois son personnage emblématique de <strong>Charlot</strong>, le vagabond au chapeau melon et à la canne, dans ce qui est considéré comme le <strong>dernier grand film muet</strong> de l'histoire du cinéma, même si la bande-son y intègre musique, bruitages et quelques voix mécaniques (radio, haut-parleurs), signe d'un art en pleine transition vers le parlant.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1936</span><div class="hgg-stat-label">Année de sortie</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">87</span><div class="hgg-stat-label">Minutes</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1</span><div class="hgg-stat-label">Chanson&nbsp;: la première fois que l'on entend la voix de Charlot</div></div>
 </div>
-    <p>Le film s'inscrit dans le contexte de la <strong>Grande Dépression</strong> américaine&nbsp;: chômage de masse, chaînes de montage tayloriennes héritées du fordisme, mécanisation croissante du travail. Chaplin, profondément marqué par les récits de la crise, construit une satire visuelle et burlesque de la <strong>condition ouvrière</strong> à l'ère industrielle — une réflexion qui reste, aujourd'hui encore, une référence obligée dès qu'il s'agit de penser le rapport entre l'homme, la machine et le travail.</p>
+    <p>Le film s'inscrit dans le contexte de la <strong>Grande Dépression</strong> américaine&nbsp;: chômage de masse, chaînes de montage tayloriennes héritées du fordisme, mécanisation croissante du travail. Chaplin, profondément marqué par les récits de la crise, construit une satire visuelle et burlesque de la <strong>condition ouvrière</strong> à l'ère industrielle, une réflexion qui reste, aujourd'hui encore, une référence obligée dès qu'il s'agit de penser le rapport entre l'homme, la machine et le travail.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,7 +321,7 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'usine et la crise nerveuse</h3>
 
     <p>Le film s'ouvre sur une image restée iconique&nbsp;: un troupeau de moutons se fond en un flot d'ouvriers se pressant vers l'usine. <strong>Charlot</strong> y travaille à la chaîne, chargé de resserrer des boulons au rythme imposé par la cadence de la machine, sous la surveillance d'un patron qui l'épie même aux toilettes via un écran de contrôle.</p>
-    <div class="surligne">Cobaye involontaire d'une <strong>machine à nourrir</strong> censée supprimer la pause déjeuner pour gagner en productivité, Charlot subit un dérèglement mécanique hilarant qui tourne à la torture — métaphore directe de l'ouvrier réduit à une pièce interchangeable du dispositif industriel.</div>
+    <div class="surligne">Cobaye involontaire d'une <strong>machine à nourrir</strong> censée supprimer la pause déjeuner pour gagner en productivité, Charlot subit un dérèglement mécanique hilarant qui tourne à la torture, métaphore directe de l'ouvrier réduit à une pièce interchangeable du dispositif industriel.</div>
     <p>Épuisé par la répétition infinie du même geste, Charlot est aspiré littéralement à l'intérieur des rouages de la machine, dans une scène devenue l'image la plus célèbre du film. Quand il en ressort, il <strong>craque nerveusement</strong>&nbsp;: il continue de «&nbsp;visser&nbsp;» compulsivement tout ce qui ressemble à un boulon, boutons de vêtements ou nez d'une passante.</p>
   </div>
 
@@ -256,9 +331,9 @@
     <p>Interné puis renvoyé de l'usine, Charlot est ensuite arrêté par erreur pour agitation communiste après avoir ramassé un drapeau rouge tombé d'un camion. En prison, où il déjoue une évasion, il découvre paradoxalement un <strong>refuge</strong> : nourri, logé, protégé du monde extérieur, il y est presque heureux.</p>
     <div class="carte">
       <div class="etiquette">La rencontre décisive</div>
-      <p>Libéré, Charlot croise la route d'une jeune orpheline affamée, <strong>la Gamine</strong> (Paulette Goddard), qui vole du pain pour survivre et échappe à un placement en orphelinat. Entre les deux exclus du système naît une <strong>solidarité</strong> qui structure toute la seconde partie du film&nbsp;: ils enchaînent les petits boulots précaires — veilleur de nuit dans un grand magasin, ouvrier dans une autre usine, serveur-chanteur dans un cabaret — rêvant sans cesse d'un foyer à eux, symbolisé par une maisonnette de carte postale.</p>
+      <p>Libéré, Charlot croise la route d'une jeune orpheline affamée, <strong>la Gamine</strong> (Paulette Goddard), qui vole du pain pour survivre et échappe à un placement en orphelinat. Entre les deux exclus du système naît une <strong>solidarité</strong> qui structure toute la seconde partie du film&nbsp;: ils enchaînent les petits boulots précaires (veilleur de nuit dans un grand magasin, ouvrier dans une autre usine, serveur-chanteur dans un cabaret) rêvant sans cesse d'un foyer à eux, symbolisé par une maisonnette de carte postale.</p>
     </div>
-    <p>Chaque tentative d'insertion échoue, mais le couple ne renonce jamais&nbsp;: le film s'achève sur l'image des deux personnages marchant côte à côte sur une route qui s'ouvre vers l'horizon, dans un geste d'<strong>espoir tenace</strong> malgré la précarité — Charlot encourageant la Gamine d'un «&nbsp;Buck up — Never say die&nbsp;!&nbsp;» (Courage, il ne faut jamais désespérer).</p>
+    <p>Chaque tentative d'insertion échoue, mais le couple ne renonce jamais&nbsp;: le film s'achève sur l'image des deux personnages marchant côte à côte sur une route qui s'ouvre vers l'horizon, dans un geste d'<strong>espoir tenace</strong> malgré la précarité (Charlot encourageant la Gamine d'un «&nbsp;Buck up) Never say die&nbsp;!&nbsp;» (Courage, il ne faut jamais désespérer).</p>
   </div>
 
 </section>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Le corps réduit à un rouage de la machine</h3>
 
-    <p>Le procédé central du film est de montrer, par le burlesque, comment l'<strong>organisation industrielle du travail</strong> — cadences imposées, gestes fragmentés et répétés à l'infini, surveillance permanente — transforme le corps humain en simple <strong>prolongement de la machine</strong>. Chaplin met en scène très concrètement les thèses du <strong>taylorisme</strong> : la décomposition du travail en gestes élémentaires chronométrés, censée maximiser le rendement, qui vide le geste ouvrier de tout sens et de toute maîtrise.</p>
+    <p>Le procédé central du film est de montrer, par le burlesque, comment l'<strong>organisation industrielle du travail</strong> (cadences imposées, gestes fragmentés et répétés à l'infini, surveillance permanente) transforme le corps humain en simple <strong>prolongement de la machine</strong>. Chaplin met en scène très concrètement les thèses du <strong>taylorisme</strong> : la décomposition du travail en gestes élémentaires chronométrés, censée maximiser le rendement, qui vide le geste ouvrier de tout sens et de toute maîtrise.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le corps-machine</h3>
@@ -286,10 +361,10 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Le rire comme résistance</h3>
 
-    <p>Si le propos est grave, Chaplin choisit délibérément le registre du <strong>burlesque</strong> plutôt que du drame social frontal. Ce choix n'est pas une esquive&nbsp;: c'est une manière de préserver, contre la machine, ce que la machine ne peut pas absorber — l'<strong>invention</strong>, l'<strong>improvisation</strong>, le <strong>détournement comique</strong> du geste imposé.</p>
+    <p>Si le propos est grave, Chaplin choisit délibérément le registre du <strong>burlesque</strong> plutôt que du drame social frontal. Ce choix n'est pas une esquive&nbsp;: c'est une manière de préserver, contre la machine, ce que la machine ne peut pas absorber, l'<strong>invention</strong>, l'<strong>improvisation</strong>, le <strong>détournement comique</strong> du geste imposé.</p>
     <div class="carte">
       <div class="etiquette">Le comique chez Chaplin, une arme</div>
-      <p>Charlot ne subit jamais totalement le système&nbsp;: il le tourne en dérision, patine sur les rouleaux du grand magasin, transforme la corvée en numéro de danse. Le rire devient ainsi une forme de <strong>résistance de l'esprit</strong> face à l'écrasement mécanique — la persistance d'une liberté irréductible, même dans les marges les plus étroites laissées par le système.</p>
+      <p>Charlot ne subit jamais totalement le système&nbsp;: il le tourne en dérision, patine sur les rouleaux du grand magasin, transforme la corvée en numéro de danse. Le rire devient ainsi une forme de <strong>résistance de l'esprit</strong> face à l'écrasement mécanique, la persistance d'une liberté irréductible, même dans les marges les plus étroites laissées par le système.</p>
     </div>
     <div class="surligne">Cette idée annonce des analyses ultérieures comme celles de <strong>Georges Friedmann</strong> sur le «&nbsp;travail en miettes&nbsp;», ou plus tard d'<strong>Hannah Arendt</strong> sur la distinction entre le <em>travail</em>, l'<em>œuvre</em> et l'<em>action</em>, seule proprement humaine.</div>
   </div>
@@ -297,7 +372,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>La solidarité des exclus contre l'isolement du système</h3>
 
-    <p>Face à un monde qui traite les individus comme des unités de production interchangeables, le film oppose la rencontre entre Charlot et la Gamine&nbsp;: deux êtres jetés hors du système — l'un par la machine, l'autre par la misère — qui recomposent, en marge de l'usine et de l'institution, un <strong>lien humain authentique</strong> fondé sur l'entraide plutôt que sur l'efficacité.</p>
+    <p>Face à un monde qui traite les individus comme des unités de production interchangeables, le film oppose la rencontre entre Charlot et la Gamine&nbsp;: deux êtres jetés hors du système (l'un par la machine, l'autre par la misère) qui recomposent, en marge de l'usine et de l'institution, un <strong>lien humain authentique</strong> fondé sur l'entraide plutôt que sur l'efficacité.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le monde de l'usine</h3>
@@ -366,12 +441,12 @@
           <li>Le travail, loin d'être toujours émancipateur, peut devenir un facteur d'<strong>aliénation</strong> lorsque l'organisation technique du travail dépossède l'homme de la maîtrise de son propre geste.</li>
           <li>La déshumanisation n'est pas seulement physique (le corps happé par la machine)&nbsp;: elle est aussi <strong>psychique</strong>, comme le montre la crise nerveuse de Charlot.</li>
           <li>Le rire et l'invention burlesque constituent, chez Chaplin, une forme de <strong>résistance</strong> qui permet à l'humanité de subsister là où le système cherche à l'effacer.</li>
-          <li>La solidarité entre exclus (Charlot et la Gamine) esquisse une <strong>communauté humaine alternative</strong>, fondée sur l'entraide plutôt que sur la rentabilité — une piste à croiser avec les débats contemporains sur l'automatisation, l'ubérisation et la place de l'humain dans le travail.</li>
+          <li>La solidarité entre exclus (Charlot et la Gamine) esquisse une <strong>communauté humaine alternative</strong>, fondée sur l'entraide plutôt que sur la rentabilité, une piste à croiser avec les débats contemporains sur l'automatisation, l'ubérisation et la place de l'humain dans le travail.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Fritz Lang, <em>Metropolis</em> (1927)&nbsp;: les ouvriers y actionnent une machine géante qui se confond, dans une vision hallucinée, avec la gueule du dieu Moloch — même intuition d'un corps <strong>digéré</strong> par l'appareil industriel que Charlot avalé par les rouages. Mais Chaplin troque le grandiose expressionniste de Lang pour le <strong>burlesque intime</strong>, rendant la critique plus quotidienne et plus universelle.</p>
+        <p>Fritz Lang, <em>Metropolis</em> (1927)&nbsp;: les ouvriers y actionnent une machine géante qui se confond, dans une vision hallucinée, avec la gueule du dieu Moloch, même intuition d'un corps <strong>digéré</strong> par l'appareil industriel que Charlot avalé par les rouages. Mais Chaplin troque le grandiose expressionniste de Lang pour le <strong>burlesque intime</strong>, rendant la critique plus quotidienne et plus universelle.</p>
       </div>
     </div>
   </div>

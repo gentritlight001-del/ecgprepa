@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,65 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Nous ne choisissons pas les choses auxquelles nous croyons ; ce sont elles qui nous choisissent.",
+    "Tous ces enfants souffraient de dégâts cérébraux innés, la plupart sont morts avant l'âge de 12 ans."
+  ];
+  var CITES = ["Lamar Burgess · Minority Report", "Dr Iris Hineman · Minority Report"];
+  var TXT = "STEVEN SPIELBERG" + '<i>\u00a0\u2013\u00a0</i>' + "MINORITY REPORT";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +312,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">3</span><div class="hgg-stat-label">Précogs à l'origine des prédictions</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">0</span><div class="hgg-stat-label">Meurtre commis depuis 6 ans dans la zone Précrime</div></div>
 </div>
-    <p>Sous ses allures de thriller technologique, le film pose une question éminemment philosophique pour le thème de l'Humanité&nbsp;: un homme peut-il être jugé, condamné, voire nié dans son humanité même, pour un acte qu'il n'a pas encore commis — et qu'il pourrait choisir de ne jamais commettre&nbsp;?</p>
+    <p>Sous ses allures de thriller technologique, le film pose une question éminemment philosophique pour le thème de l'Humanité&nbsp;: un homme peut-il être jugé, condamné, voire nié dans son humanité même, pour un acte qu'il n'a pas encore commis, et qu'il pourrait choisir de ne jamais commettre&nbsp;?</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -245,7 +321,7 @@
   <div class="hgg-section" id="s1-1">
     <h3 class="hgg-section-title"><span class="num">2.1</span>Le système Précrime et l'arrestation avant l'acte</h3>
 
-    <p>À la tête d'une unité qui a éradiqué le meurtre dans Washington en interceptant les criminels avant leur passage à l'acte, John Anderton croit fermement en un système où la justice devance le crime. Les trois précogs, plongés dans un bassin sensoriel, transmettent leurs visions, et les noms du futur meurtrier et de sa victime sortent gravés sur des boules de bois, permettant son arrestation immédiate — avant qu'aucun mal n'ait été fait.</p>
+    <p>À la tête d'une unité qui a éradiqué le meurtre dans Washington en interceptant les criminels avant leur passage à l'acte, John Anderton croit fermement en un système où la justice devance le crime. Les trois précogs, plongés dans un bassin sensoriel, transmettent leurs visions, et les noms du futur meurtrier et de sa victime sortent gravés sur des boules de bois, permettant son arrestation immédiate, avant qu'aucun mal n'ait été fait.</p>
     <div class="surligne">Les individus arrêtés par Précrime ne sont jugés coupables d'aucun acte réellement commis&nbsp;: ils sont mis en détention à vie sur la seule foi d'une prédiction, ce qui pose d'emblée la question du statut de leur libre arbitre au moment de l'arrestation.</div>
     <p>Le système repose sur une conviction implicite&nbsp;: l'avenir prédit par les précogs est absolument certain, et l'intention de tuer, une fois visualisée, équivaut au crime lui-même.</p>
   </div>
@@ -256,7 +332,7 @@
     <p>Désigné à son tour comme futur meurtrier d'un inconnu, Anderton s'enfuit et découvre l'existence d'un <strong>«&nbsp;rapport minoritaire&nbsp;»</strong> : lorsque les trois précogs ne s'accordent pas totalement, l'un d'eux peut avoir prédit un avenir différent, aussitôt supprimé pour préserver l'apparence d'infaillibilité du système. Cette faille suggère que l'avenir n'est peut-être jamais aussi figé que le prétend Précrime.</p>
     <div class="carte">
       <div class="etiquette">Le piège qui se referme</div>
-      <p>Face à la scène qui lui a été prédite, Anderton se retrouve en position de choisir de tuer ou non l'homme désigné — situation limite où le film met en scène, presque expérimentalement, la possibilité même du libre arbitre face à une prophétie. Sa décision finale, et la révélation sur les manipulations internes à Précrime, achèvent de démontrer que nul avenir n'est absolument scellé tant qu'un homme conserve la capacité de choisir.</p>
+      <p>Face à la scène qui lui a été prédite, Anderton se retrouve en position de choisir de tuer ou non l'homme désigné, situation limite où le film met en scène, presque expérimentalement, la possibilité même du libre arbitre face à une prophétie. Sa décision finale, et la révélation sur les manipulations internes à Précrime, achèvent de démontrer que nul avenir n'est absolument scellé tant qu'un homme conserve la capacité de choisir.</p>
     </div>
     <div class="surligne">Le programme Précrime est finalement démantelé&nbsp;: le film choisit de faire triompher, contre l'efficacité implacable d'un système prédictif, l'idée qu'une société de justice doit continuer de tenir pour vraie la liberté de choisir de chacun de ses membres.</div>
   </div>
@@ -277,7 +353,7 @@
       </div>
       <div class="carte">
         <h3>La certitude qui écrase le doute</h3>
-        <p>En traitant l'avenir prédit comme absolument certain, le système supprime la possibilité même que l'homme se ravise — au cœur pourtant de toute action morale.</p>
+        <p>En traitant l'avenir prédit comme absolument certain, le système supprime la possibilité même que l'homme se ravise, au cœur pourtant de toute action morale.</p>
       </div>
     </div>
     <div class="surligne">Le film rejoint ici le cœur du thème de l'Humanité&nbsp;: ce qui distingue un homme d'une machine prévisible, c'est précisément sa capacité à se déjuger, à choisir autrement que ce que tout laissait prévoir.</div>
@@ -286,7 +362,7 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>Le corps sous surveillance totale</h3>
 
-    <p>Spielberg multiplie les scènes de <strong>surveillance biométrique</strong> : scanners rétiniens identifiant chaque citoyen dans la rue, publicités personnalisées l'interpellant par son nom, traqueurs mécaniques capables de fouiller un immeuble entier. Le corps humain, dans ce futur, n'est plus un espace privé mais une donnée constamment lisible par le système — au point qu'Anderton doit se faire greffer de nouveaux yeux pour échapper à sa propre identification.</p>
+    <p>Spielberg multiplie les scènes de <strong>surveillance biométrique</strong> : scanners rétiniens identifiant chaque citoyen dans la rue, publicités personnalisées l'interpellant par son nom, traqueurs mécaniques capables de fouiller un immeuble entier. Le corps humain, dans ce futur, n'est plus un espace privé mais une donnée constamment lisible par le système, au point qu'Anderton doit se faire greffer de nouveaux yeux pour échapper à sa propre identification.</p>
     <div class="carte">
       <div class="etiquette">Anderton, traqué par ses propres yeux</div>
       <p>La scène où Anderton échange ses yeux contre ceux d'un inconnu est une métaphore frappante&nbsp;: dans une société de surveillance totale, préserver son humanité et sa liberté peut exiger de se rendre littéralement invisible au système qui prétendait le protéger.</p>
@@ -297,7 +373,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>La minority report, ou la faille qui sauve la liberté</h3>
 
-    <p>L'existence même d'un «&nbsp;rapport minoritaire&nbsp;» — cet avenir divergent aussitôt effacé par le système — révèle que la prédiction n'est jamais unanime ni totalement fiable. Cette faille, loin d'être un simple ressort narratif, constitue l'argument philosophique central du film&nbsp;: tant qu'il subsiste un doute, aussi minime soit-il, sur l'avenir d'un homme, aucune société ne peut légitimement le priver de sa liberté au nom d'un crime non commis.</p>
+    <p>L'existence même d'un «&nbsp;rapport minoritaire&nbsp;» (cet avenir divergent aussitôt effacé par le système) révèle que la prédiction n'est jamais unanime ni totalement fiable. Cette faille, loin d'être un simple ressort narratif, constitue l'argument philosophique central du film&nbsp;: tant qu'il subsiste un doute, aussi minime soit-il, sur l'avenir d'un homme, aucune société ne peut légitimement le priver de sa liberté au nom d'un crime non commis.</p>
     <div class="duo">
       <div class="carte">
         <h3>L'avenir figé</h3>
@@ -305,7 +381,7 @@
       </div>
       <div class="carte pleine">
         <h3>L'avenir en germe</h3>
-        <p>La minority report révèle un futur <strong>pluriel</strong>, dépendant des choix encore à venir — et donc incompatible avec toute condamnation anticipée.</p>
+        <p>La minority report révèle un futur <strong>pluriel</strong>, dépendant des choix encore à venir, et donc incompatible avec toute condamnation anticipée.</p>
       </div>
     </div>
   </div>
@@ -371,7 +447,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Hannah Arendt, <em>Responsabilité et jugement</em> (recueil posthume, 1964-1975)&nbsp;: Arendt insiste sur le fait que la responsabilité morale suppose la <strong>capacité de juger par soi-même</strong>, à chaque instant, y compris contre ce qu'on attendait de nous. Le geste final d'Anderton, qui choisit de ne pas accomplir le meurtre qui lui était prédit, illustre presque littéralement cette idée&nbsp;: c'est la faculté de juger et de se déjuger, au moment même de l'action, qui constitue le socle de la dignité et de la liberté humaines — bien plus que la conformité à un destin annoncé.</p>
+        <p>Hannah Arendt, <em>Responsabilité et jugement</em> (recueil posthume, 1964-1975)&nbsp;: Arendt insiste sur le fait que la responsabilité morale suppose la <strong>capacité de juger par soi-même</strong>, à chaque instant, y compris contre ce qu'on attendait de nous. Le geste final d'Anderton, qui choisit de ne pas accomplir le meurtre qui lui était prédit, illustre presque littéralement cette idée&nbsp;: c'est la faculté de juger et de se déjuger, au moment même de l'action, qui constitue le socle de la dignité et de la liberté humaines, bien plus que la conformité à un destin annoncé.</p>
       </div>
     </div>
   </div>

@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,65 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Messieurs, vous ne pouvez pas vous battre ici ! Vous êtes dans le PC de Guerre.",
+    "Vous ne seriez pas des êtres humains, pardi, si ça ne vous remuait pas les tripes de penser à la bagarre nucléaire."
+  ];
+  var CITES = ["Le président Muffley · Docteur Folamour", "Le commandant Kong · Docteur Folamour"];
+  var TXT = "STANLEY KUBRICK" + '<i>\u00a0\u2013\u00a0</i>' + "DOCTEUR FOLAMOUR";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +312,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">3</span><div class="hgg-stat-label">Rôles interprétés par Peter Sellers</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1</span><div class="hgg-stat-label">Machine apocalyptique programmée pour détruire le monde</div></div>
 </div>
-    <p>Peter Sellers y incarne à lui seul trois personnages — le président américain Merkin Muffley, l'officier britannique Lionel Mandrake et le savant énigmatique Docteur Folamour — soulignant, par ce triple rôle, l'absurdité d'un système où quelques figures interchangeables tiennent entre leurs mains le sort de l'humanité entière.</p>
+    <p>Peter Sellers y incarne à lui seul trois personnages (le président américain Merkin Muffley, l'officier britannique Lionel Mandrake et le savant énigmatique Docteur Folamour) soulignant, par ce triple rôle, l'absurdité d'un système où quelques figures interchangeables tiennent entre leurs mains le sort de l'humanité entière.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -269,7 +345,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>La rationalité militaire poussée jusqu'à la folie</h3>
 
-    <p>Le film met en scène des institutions entières — armée, gouvernement, protocoles de sécurité — fonctionnant chacune de façon parfaitement logique et procédurale, et pourtant incapables collectivement d'empêcher une catastrophe absurde. Kubrick montre ainsi que la <strong>rationalité froide des systèmes</strong> (chaîne de commandement, codes, procédures automatiques) peut produire un résultat profondément irrationnel dès lors qu'aucune conscience individuelle ne vient interrompre l'engrenage.</p>
+    <p>Le film met en scène des institutions entières (armée, gouvernement, protocoles de sécurité) fonctionnant chacune de façon parfaitement logique et procédurale, et pourtant incapables collectivement d'empêcher une catastrophe absurde. Kubrick montre ainsi que la <strong>rationalité froide des systèmes</strong> (chaîne de commandement, codes, procédures automatiques) peut produire un résultat profondément irrationnel dès lors qu'aucune conscience individuelle ne vient interrompre l'engrenage.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le système, aveugle à lui-même</h3>
@@ -289,7 +365,7 @@
     <p>Sous le vernis institutionnel et rationnel des personnages, Kubrick laisse affleurer des <strong>pulsions incontrôlables</strong> : l'obsession paranoïaque du général Ripper pour la pureté de ses «&nbsp;fluides corporels&nbsp;», ou encore la main du Docteur Folamour, ancien scientifique nazi, qui se dresse involontairement en salut hitlérien malgré les efforts du personnage pour la maîtriser. Ces détails suggèrent que les instincts les plus sombres de l'humanité subsistent, tapis, sous l'apparente maîtrise des plus hautes sphères du pouvoir.</p>
     <div class="carte">
       <div class="etiquette">La main de Folamour</div>
-      <p>Ce geste, aussi comique que dérangeant, symbolise à lui seul le propos du film&nbsp;: la civilisation la plus avancée technologiquement — capable de créer l'arme absolue — reste incapable de maîtriser entièrement les pulsions archaïques et destructrices qui l'habitent encore.</p>
+      <p>Ce geste, aussi comique que dérangeant, symbolise à lui seul le propos du film&nbsp;: la civilisation la plus avancée technologiquement (capable de créer l'arme absolue) reste incapable de maîtriser entièrement les pulsions archaïques et destructrices qui l'habitent encore.</p>
     </div>
     <div class="surligne">Cette tension entre <strong>progrès technique</strong> et <strong>pulsions incontrôlées</strong> fait écho aux angoisses contemporaines liées à la maîtrise, ou à la perte de maîtrise, des technologies les plus destructrices créées par l'homme.</div>
   </div>
@@ -305,7 +381,7 @@
       </div>
       <div class="carte pleine">
         <h3>L'horreur derrière le rire</h3>
-        <p>Chaque scène comique repose sur un enjeu d'une gravité absolue — la fin de l'humanité — rappelant que le rire de Kubrick ne minimise jamais la portée du danger qu'il décrit.</p>
+        <p>Chaque scène comique repose sur un enjeu d'une gravité absolue (la fin de l'humanité) rappelant que le rire de Kubrick ne minimise jamais la portée du danger qu'il décrit.</p>
       </div>
     </div>
   </div>

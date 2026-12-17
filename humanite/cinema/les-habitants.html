@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var CITES = [];
+  var TXT = "RAYMOND DEPARDON" + '<i>\u00a0\u2013\u00a0</i>' + "LES HABITANTS";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +311,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1</span><div class="hgg-stat-label">Caravane-studio itinérante à travers la France</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">0</span><div class="hgg-stat-label">Mise en scène&nbsp;: plan fixe et parole libre</div></div>
 </div>
-    <p>Sans voix off, sans musique, sans intervention visible du cinéaste, le film se compose presque exclusivement de plans fixes sur des habitants filmés en couple, en famille ou seuls, parlant de leur travail, de leur couple, de leurs soucis d'argent, de leur solitude ou de leurs espoirs — un dispositif d'une <strong>sobriété radicale</strong> qui fait de l'écoute elle-même le sujet du film.</p>
+    <p>Sans voix off, sans musique, sans intervention visible du cinéaste, le film se compose presque exclusivement de plans fixes sur des habitants filmés en couple, en famille ou seuls, parlant de leur travail, de leur couple, de leurs soucis d'argent, de leur solitude ou de leurs espoirs, un dispositif d'une <strong>sobriété radicale</strong> qui fait de l'écoute elle-même le sujet du film.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -247,13 +322,13 @@
 
     <p>Depardon installe sa caravane sur les places de petites villes françaises, de province en province, et y invite des duos qui se connaissent (couples, amis, parents et enfants), abordés dans la rue, à poursuivre leur conversation assis face à face, de part et d'autre d'une petite table. Le cinéaste, dont on n'entend que rarement la voix hors champ, s'efface presque entièrement pour laisser la parole se déployer sans être orientée ni commentée.</p>
     <div class="surligne">Le choix du plan fixe et de la durée longue, sans coupe ni relance visible, crée les conditions d'une parole rare à l'écran&nbsp;: ni le discours calibré des médias, ni la parole spectacle, mais une confidence ordinaire, parfois hésitante, souvent pudique.</div>
-    <p>Le film accueille ainsi des couples qui se disputent ou se réconcilient devant la caméra, des personnes âgées qui évoquent la solitude, des travailleurs précaires qui parlent d'argent et de dignité, des jeunes qui envisagent l'avenir — une mosaïque de situations qui, mises bout à bout, dessinent un portrait collectif.</p>
+    <p>Le film accueille ainsi des couples qui se disputent ou se réconcilient devant la caméra, des personnes âgées qui évoquent la solitude, des travailleurs précaires qui parlent d'argent et de dignité, des jeunes qui envisagent l'avenir, une mosaïque de situations qui, mises bout à bout, dessinent un portrait collectif.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Une mosaïque de portraits, un pays en creux</h3>
 
-    <p>Aucun de ces témoignages n'est individuellement spectaculaire&nbsp;: ce sont des vies ordinaires, traversées de préoccupations communes — le couple, l'argent, le travail, la maladie, l'isolement, l'espoir pour les enfants. C'est précisément cette absence d'exceptionnalité qui constitue le geste du film&nbsp;: montrer que l'existence de chacun, aussi discrète soit-elle, mérite d'être écoutée avec la même attention.</p>
+    <p>Aucun de ces témoignages n'est individuellement spectaculaire&nbsp;: ce sont des vies ordinaires, traversées de préoccupations communes, le couple, l'argent, le travail, la maladie, l'isolement, l'espoir pour les enfants. C'est précisément cette absence d'exceptionnalité qui constitue le geste du film&nbsp;: montrer que l'existence de chacun, aussi discrète soit-elle, mérite d'être écoutée avec la même attention.</p>
     <div class="carte">
       <div class="etiquette">L'absence de hiérarchie</div>
       <p>Le montage refuse toute hiérarchisation entre les témoignages&nbsp;: un chagrin d'amour succède à une réflexion sur le chômage, sans qu'aucun ne soit présenté comme plus important que l'autre. Cette égalité de traitement, purement formelle, devient elle-même un geste éthique&nbsp;: chaque parole recueillie a la même valeur, quelle que soit la vie qu'elle raconte.</p>
@@ -280,7 +355,7 @@
         <p>Une parole rendue directement à celui qui la prononce, dans sa singularité, sans intermédiaire ni reformulation.</p>
       </div>
     </div>
-    <div class="surligne">Le film suggère qu'écouter véritablement quelqu'un — sans l'interrompre, le juger ni le résumer — est déjà, en soi, une manière de reconnaître pleinement son <strong>humanité</strong>.</div>
+    <div class="surligne">Le film suggère qu'écouter véritablement quelqu'un (sans l'interrompre, le juger ni le résumer) est déjà, en soi, une manière de reconnaître pleinement son <strong>humanité</strong>.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
@@ -297,7 +372,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Un portrait collectif fait de singularités</h3>
 
-    <p>À force d'accumuler des témoignages individuels sans jamais les commenter ni les relier explicitement, le film finit par composer un <strong>portrait collectif</strong> — non pas celui d'une France unifiée par un discours, mais celui d'une multitude de vies singulières traversées par des préoccupations partagées. L'humanité commune apparaît ainsi non comme une essence abstraite, mais comme ce qui se dégage, par contraste et répétition, de la diversité même des existences filmées.</p>
+    <p>À force d'accumuler des témoignages individuels sans jamais les commenter ni les relier explicitement, le film finit par composer un <strong>portrait collectif</strong>, non pas celui d'une France unifiée par un discours, mais celui d'une multitude de vies singulières traversées par des préoccupations partagées. L'humanité commune apparaît ainsi non comme une essence abstraite, mais comme ce qui se dégage, par contraste et répétition, de la diversité même des existences filmées.</p>
     <div class="duo">
       <div class="carte">
         <h3>La singularité</h3>

@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "C'est de l'hébreu, dans le Talmud. Il est écrit : « Quiconque sauve une vie, sauve le monde tout entier. »"
+  ];
+  var CITES = ["Itzhak Stern · La Liste de Schindler"];
+  var TXT = "STEVEN SPIELBERG" + '<i>\u00a0\u2013\u00a0</i>' + "LA LISTE DE SCHINDLER";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -246,19 +321,19 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>Le profiteur de guerre et l'exploitation des ouvriers juifs</h3>
 
     <p>À Cracovie occupée, Oskar Schindler ouvre une usine d'ustensiles de cuisine en s'appuyant sur une main-d'œuvre juive du ghetto, moins chère qu'une main-d'œuvre polonaise libre. Cynique et opportuniste, il cultive les faveurs des officiers SS par la corruption et les mondanités, sans exprimer d'abord la moindre compassion particulière pour le sort des Juifs qu'il emploie.</p>
-    <div class="surligne">Le film montre, en parallèle, la mise en œuvre méthodique de la persécution — ghettoïsation, rafles, puis liquidation du ghetto de Cracovie sous les ordres du commandant Amon Goeth — révélant une entreprise de déshumanisation qui réduit des individus à des numéros et à une force de travail interchangeable.</div>
+    <div class="surligne">Le film montre, en parallèle, la mise en œuvre méthodique de la persécution (ghettoïsation, rafles, puis liquidation du ghetto de Cracovie sous les ordres du commandant Amon Goeth) révélant une entreprise de déshumanisation qui réduit des individus à des numéros et à une force de travail interchangeable.</div>
     <p>C'est en assistant, depuis une colline surplombant la ville, à la liquidation brutale du ghetto que Schindler commence à percevoir, au-delà de son propre intérêt, l'ampleur de ce qui se joue sous ses yeux.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>La liste et le sauvetage</h3>
 
-    <p>Avec l'aide de son comptable juif Itzhak Stern, Schindler établit progressivement une <strong>liste</strong> de travailleurs jugés «&nbsp;indispensables&nbsp;» à son usine, qu'il parvient à faire transférer, moyennant des sommes considérables versées aux autorités nazies, dans une nouvelle fabrique en Tchécoslovaquie — les soustrayant ainsi à la déportation vers les camps d'extermination.</p>
+    <p>Avec l'aide de son comptable juif Itzhak Stern, Schindler établit progressivement une <strong>liste</strong> de travailleurs jugés «&nbsp;indispensables&nbsp;» à son usine, qu'il parvient à faire transférer, moyennant des sommes considérables versées aux autorités nazies, dans une nouvelle fabrique en Tchécoslovaquie, les soustrayant ainsi à la déportation vers les camps d'extermination.</p>
     <div class="carte">
       <div class="etiquette">La liste comme acte moral</div>
       <p>Dresser cette liste n'est plus, à ce stade, un calcul économique&nbsp;: Schindler y inscrit délibérément des noms de personnes qu'il n'emploiera jamais réellement, au seul motif de les arracher à la mort. Le film montre un homme qui, ayant ruiné toute sa fortune dans cette entreprise, finit par regretter, en larmes, de ne pas avoir sauvé davantage de vies encore.</p>
     </div>
-    <div class="surligne">La scène finale, où les survivants et les acteurs déposent des pierres sur la tombe réelle d'Oskar Schindler, ancre le film dans la mémoire vivante&nbsp;: chacun des noms sauvés a engendré, depuis, des générations entières — incarnation concrète de la maxime talmudique selon laquelle sauver une seule vie, c'est sauver un monde entier.</div>
+    <div class="surligne">La scène finale, où les survivants et les acteurs déposent des pierres sur la tombe réelle d'Oskar Schindler, ancre le film dans la mémoire vivante&nbsp;: chacun des noms sauvés a engendré, depuis, des générations entières, incarnation concrète de la maxime talmudique selon laquelle sauver une seule vie, c'est sauver un monde entier.</div>
   </div>
 
 </section>
@@ -297,7 +372,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>La liste, ou l'humanité comptée nom par nom</h3>
 
-    <p>Le titre même du film oppose deux logiques de la liste&nbsp;: celle de l'administration nazie, qui recense pour mieux exterminer, et celle de Schindler, qui recense pour sauver. Dans les deux cas, un nom inscrit sur une liste décide d'une vie ou d'une mort — mais l'intention qui préside à cette écriture change radicalement sa signification morale.</p>
+    <p>Le titre même du film oppose deux logiques de la liste&nbsp;: celle de l'administration nazie, qui recense pour mieux exterminer, et celle de Schindler, qui recense pour sauver. Dans les deux cas, un nom inscrit sur une liste décide d'une vie ou d'une mort, mais l'intention qui préside à cette écriture change radicalement sa signification morale.</p>
     <div class="duo">
       <div class="carte">
         <h3>La liste qui exclut</h3>
@@ -371,7 +446,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Primo Levi, <em>Si c'est un homme</em> (1947)&nbsp;: témoignage de l'intérieur des camps, le récit de Levi montre, du point de vue des victimes, le même mécanisme de déshumanisation administrative que <em>La Liste de Schindler</em> filme du point de vue extérieur — matricule tatoué, réduction à un numéro, dépouillement méthodique de toute identité. Le geste de Schindler, qui rend leur nom à des victimes vouées à disparaître dans l'anonymat des registres, répond presque terme à terme à l'entreprise que décrit Levi, et rappelle que restaurer un nom, c'est déjà restaurer une part d'humanité.</p>
+        <p>Primo Levi, <em>Si c'est un homme</em> (1947)&nbsp;: témoignage de l'intérieur des camps, le récit de Levi montre, du point de vue des victimes, le même mécanisme de déshumanisation administrative que <em>La Liste de Schindler</em> filme du point de vue extérieur, matricule tatoué, réduction à un numéro, dépouillement méthodique de toute identité. Le geste de Schindler, qui rend leur nom à des victimes vouées à disparaître dans l'anonymat des registres, répond presque terme à terme à l'entreprise que décrit Levi, et rappelle que restaurer un nom, c'est déjà restaurer une part d'humanité.</p>
       </div>
     </div>
   </div>

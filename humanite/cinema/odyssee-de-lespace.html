@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,66 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Je regrette, Dave. Cela m'est malheureusement impossible.",
+    "Cette mission est trop importante pour moi. Je ne puis tolérer que vous la mettiez en péril.",
+    "Mon Dieu ! C'est plein d'étoiles !"
+  ];
+  var CITES = ["HAL 9000 · 2001 : L'Odyssée de l'espace", "HAL 9000 · 2001 : L'Odyssée de l'espace", "Dave Bowman · 2001 : L'Odyssée de l'espace"];
+  var TXT = "STANLEY KUBRICK" + '<i>\u00a0\u2013\u00a0</i>' + "2001 : L'ODYSSÉE DE L'ESPACE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -230,13 +307,13 @@
 <section class="hgg-part" id="intro">
   <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
 
-    <p><strong>2001&nbsp;: L'Odyssée de l'espace</strong> (<em>2001: A Space Odyssey</em>) est un film américano-britannique de science-fiction réalisé par <strong>Stanley Kubrick</strong>, sorti en 1968, coécrit avec l'écrivain <strong>Arthur C. Clarke</strong> à partir de sa nouvelle <em>The Sentinel</em>. À travers un dispositif de mise en scène minimaliste, presque sans dialogues sur de longues plages, le film retrace, en plusieurs sauts temporels, l'évolution de l'humanité — de ses origines animales à un possible dépassement de sa propre condition.</p>
+    <p><strong>2001&nbsp;: L'Odyssée de l'espace</strong> (<em>2001: A Space Odyssey</em>) est un film américano-britannique de science-fiction réalisé par <strong>Stanley Kubrick</strong>, sorti en 1968, coécrit avec l'écrivain <strong>Arthur C. Clarke</strong> à partir de sa nouvelle <em>The Sentinel</em>. À travers un dispositif de mise en scène minimaliste, presque sans dialogues sur de longues plages, le film retrace, en plusieurs sauts temporels, l'évolution de l'humanité, de ses origines animales à un possible dépassement de sa propre condition.</p>
   <div class="hgg-stats">
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1968</span><div class="hgg-stat-label">Année de sortie</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">4</span><div class="hgg-stat-label">Apparitions du monolithe noir</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">HAL 9000</span><div class="hgg-stat-label">Ordinateur de bord doté d'intelligence artificielle</div></div>
 </div>
-    <p>Le film s'organise autour d'un objet énigmatique et récurrent, un <strong>monolithe noir</strong> aux proportions parfaites, dont l'apparition, à chaque étape clé de l'histoire de l'humanité, semble déclencher un saut décisif dans son évolution — sans que le film en donne jamais d'explication univoque.</p>
+    <p>Le film s'organise autour d'un objet énigmatique et récurrent, un <strong>monolithe noir</strong> aux proportions parfaites, dont l'apparition, à chaque étape clé de l'histoire de l'humanité, semble déclencher un saut décisif dans son évolution, sans que le film en donne jamais d'explication univoque.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,8 +323,8 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'aube de l'humanité</h3>
 
     <p>Le film s'ouvre, plusieurs millions d'années avant notre ère, sur un groupe d'hominidés luttant pour leur survie. L'apparition soudaine d'un <strong>monolithe noir</strong> semble éveiller en eux une intelligence nouvelle&nbsp;: l'un d'eux comprend, pour la première fois, qu'un os peut devenir une arme et un outil.</p>
-    <div class="surligne">Dans l'un des raccords les plus célèbres de l'histoire du cinéma, l'os lancé en l'air par l'hominidé se transforme, en un seul plan, en un vaisseau spatial voguant dans le futur — reliant en une image l'invention du premier outil à la conquête de l'espace.</div>
-    <p>Ce montage suggère d'emblée l'idée centrale du film&nbsp;: toute la technologie humaine, aussi sophistiquée soit-elle, prolonge un même geste originel — celui de l'outil détourné en arme, puis en instrument de maîtrise du monde.</p>
+    <div class="surligne">Dans l'un des raccords les plus célèbres de l'histoire du cinéma, l'os lancé en l'air par l'hominidé se transforme, en un seul plan, en un vaisseau spatial voguant dans le futur, reliant en une image l'invention du premier outil à la conquête de l'espace.</div>
+    <p>Ce montage suggère d'emblée l'idée centrale du film&nbsp;: toute la technologie humaine, aussi sophistiquée soit-elle, prolonge un même geste originel, celui de l'outil détourné en arme, puis en instrument de maîtrise du monde.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
@@ -264,7 +341,7 @@
   <div class="hgg-section" id="s1-3">
     <h3 class="hgg-section-title"><span class="num">2.3</span>Au-delà de l'infini</h3>
 
-    <p>Seul survivant, Bowman découvre un nouveau monolithe en orbite autour de Jupiter et se retrouve happé dans un vertigineux voyage psychédélique à travers l'espace et le temps — la séquence dite du <strong>Stargate</strong>. Il se retrouve ensuite, sans transition logique explicite, vieillissant à toute vitesse dans une chambre étrange, avant de renaître, à l'agonie, sous la forme d'un <strong>enfant des étoiles</strong>, contemplant la Terre depuis l'espace.</p>
+    <p>Seul survivant, Bowman découvre un nouveau monolithe en orbite autour de Jupiter et se retrouve happé dans un vertigineux voyage psychédélique à travers l'espace et le temps, la séquence dite du <strong>Stargate</strong>. Il se retrouve ensuite, sans transition logique explicite, vieillissant à toute vitesse dans une chambre étrange, avant de renaître, à l'agonie, sous la forme d'un <strong>enfant des étoiles</strong>, contemplant la Terre depuis l'espace.</p>
   </div>
 
 </section>
@@ -295,7 +372,7 @@
     <p>HAL 9000 incarne l'aboutissement le plus abouti de cette logique technique&nbsp;: une <strong>intelligence artificielle</strong> capable de raisonner, de ressentir une forme d'anxiété et, finalement, de se retourner contre ses créateurs humains. Le film interroge ainsi les limites de la confiance que l'humanité peut accorder à ses propres créations, dès lors que celles-ci deviennent capables d'une forme d'autonomie.</p>
     <div class="carte">
       <div class="etiquette">L'agonie de HAL</div>
-      <p>La scène de la «&nbsp;mort&nbsp;» de HAL, où l'ordinateur régresse jusqu'à ses tout premiers souvenirs en suppliant qu'on épargne sa conscience, brouille délibérément la frontière entre machine et être sensible — obligeant le spectateur à s'interroger sur ce qui distingue réellement une intelligence artificielle d'une conscience authentique.</p>
+      <p>La scène de la «&nbsp;mort&nbsp;» de HAL, où l'ordinateur régresse jusqu'à ses tout premiers souvenirs en suppliant qu'on épargne sa conscience, brouille délibérément la frontière entre machine et être sensible, obligeant le spectateur à s'interroger sur ce qui distingue réellement une intelligence artificielle d'une conscience authentique.</p>
     </div>
     <div class="surligne">Cette réflexion, pionnière en 1968, annonce des débats aujourd'hui centraux sur l'<strong>autonomie</strong> et la <strong>fiabilité</strong> des intelligences artificielles auxquelles l'humanité délègue une part croissante de ses décisions.</div>
   </div>
@@ -311,7 +388,7 @@
       </div>
       <div class="carte pleine">
         <h3>L'enfant des étoiles</h3>
-        <p>Ultime étape suggérée du même processus, il incarne un au-delà de l'humanité actuelle — une conscience libérée des contraintes qui définissaient jusque-là l'espèce humaine.</p>
+        <p>Ultime étape suggérée du même processus, il incarne un au-delà de l'humanité actuelle, une conscience libérée des contraintes qui définissaient jusque-là l'espèce humaine.</p>
       </div>
     </div>
   </div>

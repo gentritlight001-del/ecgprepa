@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,64 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    
+  ];
+  var CITES = [];
+  var TXT = "ARI FOLMAN" + '<i>\u00a0\u2013\u00a0</i>' + "VALSE AVEC BACHIR";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = 0;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +311,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">1982</span><div class="hgg-stat-label">Guerre du Liban, événement au cœur du film</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">19</span><div class="hgg-stat-label">Âge de Folman comme jeune soldat</div></div>
 </div>
-    <p>Le titre renvoie à une scène marquante du film, où un soldat israélien danse, sous le feu ennemi et entouré d'affiches du leader phalangiste <strong>Bachir Gemayel</strong>, dans une rue de Beyrouth — image absurde et fascinante de la guerre. À travers une succession d'entretiens avec d'anciens compagnons d'armes, mis en image par une animation stylisée, Folman reconstitue peu à peu ce que sa mémoire avait effacé.</p>
+    <p>Le titre renvoie à une scène marquante du film, où un soldat israélien danse, sous le feu ennemi et entouré d'affiches du leader phalangiste <strong>Bachir Gemayel</strong>, dans une rue de Beyrouth, image absurde et fascinante de la guerre. À travers une succession d'entretiens avec d'anciens compagnons d'armes, mis en image par une animation stylisée, Folman reconstitue peu à peu ce que sa mémoire avait effacé.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,8 +321,8 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>Le rêve de Boaz et le trou noir de la mémoire</h3>
 
     <p>Le film s'ouvre sur le récit d'un cauchemar récurrent que fait <strong>Boaz</strong>, ancien compagnon d'armes de Folman&nbsp;: celui de <strong>26 chiens furieux</strong> qui le poursuivent chaque nuit, souvenir déformé des chiens qu'il devait abattre pendant la guerre pour ne pas alerter l'ennemi de l'arrivée des soldats. Ce récit réveille chez Folman un vide troublant&nbsp;: il réalise qu'il n'a <strong>aucun souvenir</strong> de cette période, et en particulier de la nuit du massacre de Sabra et Chatila, à laquelle il a pourtant assisté de près en tant que jeune soldat.</p>
-    <div class="surligne">Une seule image revient sans cesse à l'esprit de Folman&nbsp;: lui-même, jeune homme, émergeant nu de la mer avec deux autres soldats, sous un ciel éclairé de fusées lumineuses — une image dont il ne sait ni si elle est un vrai souvenir, ni ce qu'elle signifie exactement.</div>
-    <p>Décidé à comprendre, Folman part à la rencontre d'anciens camarades, d'un psychologue et d'un journaliste, dans une véritable <strong>enquête sur sa propre mémoire</strong> — chaque témoignage venant ajouter une pièce au puzzle de cette nuit oubliée.</p>
+    <div class="surligne">Une seule image revient sans cesse à l'esprit de Folman&nbsp;: lui-même, jeune homme, émergeant nu de la mer avec deux autres soldats, sous un ciel éclairé de fusées lumineuses, une image dont il ne sait ni si elle est un vrai souvenir, ni ce qu'elle signifie exactement.</div>
+    <p>Décidé à comprendre, Folman part à la rencontre d'anciens camarades, d'un psychologue et d'un journaliste, dans une véritable <strong>enquête sur sa propre mémoire</strong>, chaque témoignage venant ajouter une pièce au puzzle de cette nuit oubliée.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
@@ -258,7 +333,7 @@
       <div class="etiquette">Le trauma refoulé</div>
       <p>Folman comprend peu à peu que son amnésie n'est pas un hasard, mais un <strong>mécanisme de défense psychique</strong> : incapable d'assumer sur le moment sa proximité avec l'horreur du massacre, son esprit a effacé le souvenir plutôt que de le laisser le détruire. L'image récurrente de la sortie de mer, sous la lumière des fusées éclairantes, le ramène peu à peu à ce qu'il a refoulé&nbsp;: il faisait partie des soldats qui éclairaient le ciel pendant le massacre.</p>
     </div>
-    <div class="surligne">Le film bascule, dans ses toutes dernières secondes, de l'animation à de véritables images d'archives montrant les conséquences du massacre — rupture esthétique brutale qui rappelle que, derrière la reconstitution animée, il y a une réalité historique et des morts bien réels.</div>
+    <div class="surligne">Le film bascule, dans ses toutes dernières secondes, de l'animation à de véritables images d'archives montrant les conséquences du massacre, rupture esthétique brutale qui rappelle que, derrière la reconstitution animée, il y a une réalité historique et des morts bien réels.</div>
   </div>
 
 </section>
@@ -269,7 +344,7 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>L'oubli, une défense de l'humain face à l'insoutenable</h3>
 
-    <p>Le film montre que l'<strong>oubli</strong> n'est pas simplement une faiblesse de la mémoire, mais peut être une stratégie de survie psychique face à un traumatisme trop lourd à porter. En interrogeant ses anciens camarades, Folman découvre que chacun a développé sa propre manière de composer avec ce passé — déni, distanciation, cauchemars récurrents — révélant la diversité des <strong>mécanismes de défense</strong> que l'esprit humain met en place face à la violence de la guerre.</p>
+    <p>Le film montre que l'<strong>oubli</strong> n'est pas simplement une faiblesse de la mémoire, mais peut être une stratégie de survie psychique face à un traumatisme trop lourd à porter. En interrogeant ses anciens camarades, Folman découvre que chacun a développé sa propre manière de composer avec ce passé (déni, distanciation, cauchemars récurrents) révélant la diversité des <strong>mécanismes de défense</strong> que l'esprit humain met en place face à la violence de la guerre.</p>
     <div class="duo">
       <div class="carte">
         <h3>L'amnésie comme protection</h3>
@@ -286,12 +361,12 @@
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>L'animation, un détour esthétique vers la vérité</h3>
 
-    <p>Le choix de l'<strong>animation</strong> pour traiter d'un massacre bien réel peut surprendre&nbsp;: elle introduit une distance, un filtre esthétique entre le spectateur et l'horreur. Mais cette distance n'est pas un évitement — elle permet au contraire d'approcher un traumatisme trop douloureux pour être filmé ou raconté frontalement, en épousant la façon dont la mémoire elle-même travaille&nbsp;: par fragments, par images stylisées, par associations plutôt que par un récit linéaire et réaliste.</p>
+    <p>Le choix de l'<strong>animation</strong> pour traiter d'un massacre bien réel peut surprendre&nbsp;: elle introduit une distance, un filtre esthétique entre le spectateur et l'horreur. Mais cette distance n'est pas un évitement&nbsp;; elle permet au contraire d'approcher un traumatisme trop douloureux pour être filmé ou raconté frontalement, en épousant la façon dont la mémoire elle-même travaille&nbsp;: par fragments, par images stylisées, par associations plutôt que par un récit linéaire et réaliste.</p>
     <div class="carte">
       <div class="etiquette">La bascule finale vers le réel</div>
-      <p>En clôturant le film sur des images d'archives authentiques du massacre, Folman brise soudainement la distance protectrice de l'animation. Ce choix formel rappelle que, quels que soient les détours empruntés par la mémoire et la fiction pour s'approcher d'un événement, il existe un noyau de réalité — des victimes réelles — que l'art ne peut ni inventer, ni dissoudre entièrement.</p>
+      <p>En clôturant le film sur des images d'archives authentiques du massacre, Folman brise soudainement la distance protectrice de l'animation. Ce choix formel rappelle que, quels que soient les détours empruntés par la mémoire et la fiction pour s'approcher d'un événement, il existe un noyau de réalité (des victimes réelles) que l'art ne peut ni inventer, ni dissoudre entièrement.</p>
     </div>
-    <div class="surligne">Cette tension entre <strong>reconstitution artistique</strong> et <strong>vérité historique</strong> fait écho aux débats sur la représentation des grandes violences de l'Histoire — du témoignage littéraire au documentaire.</div>
+    <div class="surligne">Cette tension entre <strong>reconstitution artistique</strong> et <strong>vérité historique</strong> fait écho aux débats sur la représentation des grandes violences de l'Histoire, du témoignage littéraire au documentaire.</div>
   </div>
 
   <div class="hgg-section" id="s2-3">
@@ -305,7 +380,7 @@
       </div>
       <div class="carte pleine">
         <h3>L'homme, sujet moral</h3>
-        <p>Des décennies plus tard, l'adulte Folman ressent le besoin impérieux de comprendre et d'assumer sa part de responsabilité — signe que la conscience morale finit par exiger des comptes, même différés.</p>
+        <p>Des décennies plus tard, l'adulte Folman ressent le besoin impérieux de comprendre et d'assumer sa part de responsabilité, signe que la conscience morale finit par exiger des comptes, même différés.</p>
       </div>
     </div>
   </div>
@@ -366,12 +441,12 @@
           <li>L'<strong>oubli</strong> peut être un mécanisme de protection psychique face à un traumatisme trop violent pour être assumé consciemment.</li>
           <li>La mémoire humaine ne restitue pas fidèlement le réel&nbsp;: elle le <strong>reconstruit</strong>, le déforme et parfois l'efface pour rester vivable.</li>
           <li>La guerre expose des hommes ordinaires à des situations où la frontière entre <strong>témoin passif</strong> et <strong>complice</strong> devient trouble.</li>
-          <li>L'art — ici l'animation — peut constituer un <strong>détour nécessaire</strong> pour approcher une vérité trop douloureuse pour être représentée frontalement.</li>
+          <li>L'art (ici l'animation) peut constituer un <strong>détour nécessaire</strong> pour approcher une vérité trop douloureuse pour être représentée frontalement.</li>
         </ol>
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Primo Levi, <em>Si c'est un homme</em> (1947)&nbsp;: comme Folman, Levi cherche à mettre en mots une expérience-limite que le langage ordinaire peine à contenir. Les deux œuvres partagent l'idée que <strong>témoigner</strong> d'une violence extrême exige de trouver une forme nouvelle — récit, dessin, mémoire fragmentée — capable d'en approcher la vérité sans jamais prétendre l'épuiser tout à fait.</p>
+        <p>Primo Levi, <em>Si c'est un homme</em> (1947)&nbsp;: comme Folman, Levi cherche à mettre en mots une expérience-limite que le langage ordinaire peine à contenir. Les deux œuvres partagent l'idée que <strong>témoigner</strong> d'une violence extrême exige de trouver une forme nouvelle (récit, dessin, mémoire fragmentée) capable d'en approcher la vérité sans jamais prétendre l'épuiser tout à fait.</p>
       </div>
     </div>
   </div>

@@ -26,6 +26,23 @@
   strong { font-weight: 600; color: var(--encre); }
   a { color: inherit; }
 
+  /* ─── Décor des marges (ordinateur seulement), dessiné par le script en bas de page ─── */
+  @media (min-width: 1280px) {
+    body { position: relative; overflow-x: hidden; --col: calc((100vw - 820px) / 2 - 24px); }
+    .decor-g, .decor-d { display: block; position: absolute; top: 0; bottom: 0; width: var(--col); z-index: 0; pointer-events: none; overflow: hidden; }
+    .decor-g { left: 0; } .decor-d { right: 0; }
+    .page, .essentiel, .ch-hero-inner { position: relative; z-index: 1; }
+    .dt { position: absolute; left: 0; right: 0; }
+    .dt span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--titre); font-weight: 800; line-height: 1;
+      font-size: min(calc(var(--col) * 1.05), 380px); letter-spacing: -.04em; color: var(--c); opacity: .07; }
+    .dt.g span { transform: translateX(-50%) rotate(180deg); }
+    .dt.d span { transform: translateX(-50%); }
+    .dt span i { font-style: normal; font-weight: 300; }
+    .dd { position: absolute; left: 10%; right: 10%; text-align: center; transform: translateY(-50%); }
+    .dd q { display: block; quotes: "« " " »"; font-family: var(--corps); font-size: clamp(1.4rem, 2vw, 2.2rem); line-height: 1.3; color: var(--c); opacity: .22; }
+    .dd cite { display: block; margin-top: 18px; font-family: var(--titre); font-style: normal; font-weight: 700; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c); opacity: .4; }
+  }
+
   /* ─── Barre du haut ─── */
   nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -179,6 +196,66 @@
 <link rel="stylesheet" href="../../barre-section.css">
 </head>
 <body>
+<div class="decor-g" id="dg" aria-hidden="true"></div>
+<div class="decor-d" id="dd" aria-hidden="true"></div>
+<script>
+(function () {
+  var CITATIONS = [
+    "Qu'y a-t-il au delà du monde ?",
+    "Nous devons vivre en paix avec ce peuple. Notre survie en dépend.",
+    "Je vous en supplie, faites que l'Amérique commence son histoire de belle façon."
+  ];
+  var CITES = ["Pocahontas · Le Nouveau Monde", "Christopher Newport · Le Nouveau Monde", "Christopher Newport · Le Nouveau Monde"];
+  var TXT = "TERRENCE MALICK" + '<i>\u00a0\u2013\u00a0</i>' + "LE NOUVEAU MONDE";
+  var g = document.getElementById('dg'), d = document.getElementById('dd');
+  function dessiner() {
+    g.innerHTML = ''; d.innerHTML = '';
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
+    var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
+    var el = document.createElement('div');
+    el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
+    g.appendChild(el);
+    var sp = el.firstChild, L = sp.offsetHeight;
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
+    }
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('div');
+      e.className = 'dd';
+      e.style.top = T + 'px';
+      e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>' + CITES[i] + '</cite>';
+      d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
+    }
+  }
+  window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
+  if (document.fonts) document.fonts.ready.then(dessiner);
+})();
+</script>
 
 <!-- NAV -->
 <nav class="sn sn-hum">
@@ -236,7 +313,7 @@
 <div class="hgg-stat-cell"><span class="hgg-stat-num">2</span><div class="hgg-stat-label">Mondes mis en présence&nbsp;: colons européens et peuple Powhatan</div></div>
 <div class="hgg-stat-cell"><span class="hgg-stat-num">2005</span><div class="hgg-stat-label">Année de sortie</div></div>
 </div>
-    <p>Le titre même du film — «&nbsp;le Nouveau Monde&nbsp;» — porte en germe une <strong>ambiguïté</strong> essentielle&nbsp;: une terre n'est «&nbsp;nouvelle&nbsp;» que du point de vue de ceux qui la découvrent, alors qu'elle est depuis toujours habitée, cultivée et habitée de sens par un peuple qui n'a rien demandé à être «&nbsp;découvert&nbsp;». Le film interroge ainsi, dès son titre, ce que devient l'humanité de l'autre lorsque le regard qu'on porte sur lui commence par nier sa présence antérieure.</p>
+    <p>Le titre même du film («&nbsp;le Nouveau Monde&nbsp;») porte en germe une <strong>ambiguïté</strong> essentielle&nbsp;: une terre n'est «&nbsp;nouvelle&nbsp;» que du point de vue de ceux qui la découvrent, alors qu'elle est depuis toujours habitée, cultivée et habitée de sens par un peuple qui n'a rien demandé à être «&nbsp;découvert&nbsp;». Le film interroge ainsi, dès son titre, ce que devient l'humanité de l'autre lorsque le regard qu'on porte sur lui commence par nier sa présence antérieure.</p>
 </section>
 
 <section class="hgg-part" id="p1">
@@ -246,19 +323,19 @@
     <h3 class="hgg-section-title"><span class="num">2.1</span>L'arrivée à Jamestown et la rencontre avec Pocahontas</h3>
 
     <p>Trois navires anglais accostent sur les rives de la baie de Chesapeake pour y fonder une colonie. Envoyé en éclaireur, le capitaine <strong>John Smith</strong> est capturé par les Powhatan et échappe à l'exécution grâce à l'intervention de <strong>Pocahontas</strong>, la fille du chef. Entre les deux naît une relation faite d'émerveillement mutuel, filmée par Malick comme un retour à un état presque édénique, avant tout langage commun et avant tout calcul.</p>
-    <div class="surligne">Malick choisit de filmer cette rencontre presque sans dialogue articulé&nbsp;: gestes, regards, immersion dans la nature — comme si la communication la plus vraie entre les deux mondes se situait avant, ou en dehors, du langage qui les sépare.</div>
+    <div class="surligne">Malick choisit de filmer cette rencontre presque sans dialogue articulé&nbsp;: gestes, regards, immersion dans la nature, comme si la communication la plus vraie entre les deux mondes se situait avant, ou en dehors, du langage qui les sépare.</div>
     <p>Mais très vite, la colonie sombre dans la famine, les conflits internes et l'hostilité croissante envers les Powhatan, qui finissent par rompre leur aide. Pocahontas, bannie par son propre peuple pour avoir aidé les colons, se retrouve elle-même prise entre deux mondes qui ne l'acceptent plus tout à fait ni l'un ni l'autre.</p>
   </div>
 
   <div class="hgg-section" id="s1-2">
     <h3 class="hgg-section-title"><span class="num">2.2</span>Le mariage avec Rolfe et le voyage vers l'Angleterre</h3>
 
-    <p>Séparée de Smith, qui la laisse croire à sa mort pour mieux s'effacer de sa vie, Pocahontas épouse le colon <strong>John Rolfe</strong>, se convertit au christianisme et prend le nom de <strong>Rebecca</strong>. Elle apprend les usages, la langue et les vêtements anglais, avant d'être emmenée en Angleterre où elle est présentée à la cour comme une curiosité — la preuve vivante que le «&nbsp;sauvage&nbsp;» peut être «&nbsp;civilisé&nbsp;».</p>
+    <p>Séparée de Smith, qui la laisse croire à sa mort pour mieux s'effacer de sa vie, Pocahontas épouse le colon <strong>John Rolfe</strong>, se convertit au christianisme et prend le nom de <strong>Rebecca</strong>. Elle apprend les usages, la langue et les vêtements anglais, avant d'être emmenée en Angleterre où elle est présentée à la cour comme une curiosité, la preuve vivante que le «&nbsp;sauvage&nbsp;» peut être «&nbsp;civilisé&nbsp;».</p>
     <div class="carte">
       <div class="etiquette">Le costume comme frontière</div>
       <p>Le basculement de Pocahontas de la robe légère des Powhatan à la robe corsetée anglaise n'est jamais présenté comme un simple changement d'habit&nbsp;: c'est tout un rapport au corps, à la nature et à la liberté de mouvement qui se referme sur elle. Le film suggère qu'une conversion à une autre civilisation se paie toujours d'une part de soi qu'on abandonne en chemin.</p>
     </div>
-    <div class="surligne">Le film se referme sur la mort prématurée de Pocahontas en Angleterre, loin de sa terre natale, tandis que son jeune fils court librement dans les jardins d'un manoir anglais — dernière image ambivalente, entre la promesse d'un avenir métissé et le deuil silencieux d'un monde englouti.</div>
+    <div class="surligne">Le film se referme sur la mort prématurée de Pocahontas en Angleterre, loin de sa terre natale, tandis que son jeune fils court librement dans les jardins d'un manoir anglais, dernière image ambivalente, entre la promesse d'un avenir métissé et le deuil silencieux d'un monde englouti.</div>
   </div>
 
 </section>
@@ -269,27 +346,27 @@
   <div class="hgg-section" id="s2-1">
     <h3 class="hgg-section-title"><span class="num">3.1</span>Le mythe du Nouveau Monde comme Éden perdu</h3>
 
-    <p>Malick filme la nature de Virginie — fleuves, roseaux, lumière rasante — avec une insistance qui la transforme presque en <strong>paradis originel</strong>, un état d'innocence antérieur à toute propriété et à toute hiérarchie. Cette vision, portée par le regard émerveillé de Smith, reste toutefois celle d'un <strong>étranger</strong> projetant sur une terre déjà habitée le fantasme européen d'un monde vierge à conquérir — fantasme que le film met discrètement en question plutôt qu'il ne l'endosse.</p>
+    <p>Malick filme la nature de Virginie, fleuves, roseaux, lumière rasante, avec une insistance qui la transforme presque en <strong>paradis originel</strong>, un état d'innocence antérieur à toute propriété et à toute hiérarchie. Cette vision, portée par le regard émerveillé de Smith, reste toutefois celle d'un <strong>étranger</strong> projetant sur une terre déjà habitée le fantasme européen d'un monde vierge à conquérir, fantasme que le film met discrètement en question plutôt qu'il ne l'endosse.</p>
     <div class="duo">
       <div class="carte">
         <h3>Le regard du colon</h3>
-        <p>Smith découvre chez les Powhatan un mode de vie en harmonie avec la nature qu'il perçoit comme supérieur au sien — sans toujours voir qu'il continue, malgré son admiration, à penser cette terre comme disponible pour lui.</p>
+        <p>Smith découvre chez les Powhatan un mode de vie en harmonie avec la nature qu'il perçoit comme supérieur au sien, sans toujours voir qu'il continue, malgré son admiration, à penser cette terre comme disponible pour lui.</p>
       </div>
       <div class="carte">
         <h3>Un peuple déjà présent</h3>
-        <p>Le film prend soin de montrer l'organisation, les rites et l'autorité du peuple Powhatan — rappelant que la terre dite «&nbsp;nouvelle&nbsp;» possédait déjà sa propre civilisation, pleinement humaine.</p>
+        <p>Le film prend soin de montrer l'organisation, les rites et l'autorité du peuple Powhatan, rappelant que la terre dite «&nbsp;nouvelle&nbsp;» possédait déjà sa propre civilisation, pleinement humaine.</p>
       </div>
     </div>
-    <div class="surligne">Le titre du film porte ainsi sa propre critique&nbsp;: ce «&nbsp;Nouveau Monde&nbsp;» n'est neuf que dans l'œil de celui qui l'ignore encore — signe que la reconnaissance de l'humanité de l'autre commence par renoncer à se croire le premier à le découvrir.</div>
+    <div class="surligne">Le titre du film porte ainsi sa propre critique&nbsp;: ce «&nbsp;Nouveau Monde&nbsp;» n'est neuf que dans l'œil de celui qui l'ignore encore, signe que la reconnaissance de l'humanité de l'autre commence par renoncer à se croire le premier à le découvrir.</div>
   </div>
 
   <div class="hgg-section" id="s2-2">
     <h3 class="hgg-section-title"><span class="num">3.2</span>L'amour comme langage au-delà des mots</h3>
 
-    <p>La relation entre Smith et Pocahontas se noue avant tout par les gestes, les regards et l'attention portée à l'autre, sans que le langage — profondément différent d'une culture à l'autre — vienne jamais s'interposer. Malick semble suggérer que l'humanité la plus élémentaire, celle qui permet la <strong>reconnaissance mutuelle</strong>, ne dépend pas d'abord d'un code linguistique commun mais d'une disposition intérieure à accueillir l'autre.</p>
+    <p>La relation entre Smith et Pocahontas se noue avant tout par les gestes, les regards et l'attention portée à l'autre, sans que le langage (profondément différent d'une culture à l'autre) vienne jamais s'interposer. Malick semble suggérer que l'humanité la plus élémentaire, celle qui permet la <strong>reconnaissance mutuelle</strong>, ne dépend pas d'abord d'un code linguistique commun mais d'une disposition intérieure à accueillir l'autre.</p>
     <div class="carte">
       <div class="etiquette">Deux visages de l'amour</div>
-      <p>L'amour de Smith reste marqué par l'hésitation et le calcul — il choisit finalement sa carrière et laisse croire Pocahontas à sa mort. Celui de Rolfe, plus discret, se construit dans la durée et le respect de ce qu'elle est devenue. Le film oppose ainsi deux manières d'aimer l'autre&nbsp;: l'une qui reste tournée vers soi malgré l'émerveillement initial, l'autre qui accepte de faire une place réelle à l'altérité.</p>
+      <p>L'amour de Smith reste marqué par l'hésitation et le calcul&nbsp;; il choisit finalement sa carrière et laisse croire Pocahontas à sa mort. Celui de Rolfe, plus discret, se construit dans la durée et le respect de ce qu'elle est devenue. Le film oppose ainsi deux manières d'aimer l'autre&nbsp;: l'une qui reste tournée vers soi malgré l'émerveillement initial, l'autre qui accepte de faire une place réelle à l'altérité.</p>
     </div>
     <div class="surligne">Cette idée d'une <strong>communication au-delà du langage</strong> fait écho aux réflexions philosophiques sur l'empathie et la reconnaissance d'autrui comme fondement, plus profond que la parole, du lien humain.</div>
   </div>
@@ -297,7 +374,7 @@
   <div class="hgg-section" id="s2-3">
     <h3 class="hgg-section-title"><span class="num">3.3</span>Devenir «&nbsp;civilisée&nbsp;»&nbsp;: une humanité recomposée ou amputée&nbsp;?</h3>
 
-    <p>La transformation de Pocahontas en «&nbsp;Rebecca&nbsp;» pose frontalement la question de ce que la <strong>civilisation</strong> exige de celui qu'elle intègre. En adoptant la langue, la religion et les usages anglais, Pocahontas gagne une place dans un monde qui, jusque-là, la rejetait comme une curiosité exotique — mais elle perd, dans le même mouvement, une part de son rapport originel à la nature et à son propre peuple.</p>
+    <p>La transformation de Pocahontas en «&nbsp;Rebecca&nbsp;» pose frontalement la question de ce que la <strong>civilisation</strong> exige de celui qu'elle intègre. En adoptant la langue, la religion et les usages anglais, Pocahontas gagne une place dans un monde qui, jusque-là, la rejetait comme une curiosité exotique, mais elle perd, dans le même mouvement, une part de son rapport originel à la nature et à son propre peuple.</p>
     <div class="duo">
       <div class="carte">
         <h3>Pocahontas chez les Powhatan</h3>
@@ -305,7 +382,7 @@
       </div>
       <div class="carte pleine">
         <h3>Rebecca à la cour d'Angleterre</h3>
-        <p>Une existence <strong>codifiée</strong> — costume, étiquette, religion — qui lui offre une reconnaissance sociale au prix d'un exil intérieur.</p>
+        <p>Une existence <strong>codifiée</strong> (costume, étiquette, religion) qui lui offre une reconnaissance sociale au prix d'un exil intérieur.</p>
       </div>
     </div>
     <p>Le film ne tranche pas entre ces deux humanités mais montre leur coût respectif&nbsp;: rester fidèle à son monde d'origine expose à l'exclusion par les siens comme par les autres&nbsp;; l'adopter pleinement suppose de sacrifier une part de ce que l'on était. Cette tension invite à interroger si l'accès à une autre civilisation enrichit nécessairement l'humanité de celui qui s'y intègre, ou s'il peut aussi l'amputer de quelque chose d'essentiel.</p>
@@ -364,7 +441,7 @@
       <div class="carte retenir">
         <div class="etiquette">Idées à retenir</div>
         <ol>
-          <li>Nommer une terre «&nbsp;nouvelle&nbsp;» revient à effacer symboliquement l'humanité de <strong>ceux qui l'habitent déjà</strong> — le regard du découvreur n'est jamais neutre.</li>
+          <li>Nommer une terre «&nbsp;nouvelle&nbsp;» revient à effacer symboliquement l'humanité de <strong>ceux qui l'habitent déjà</strong>, le regard du découvreur n'est jamais neutre.</li>
           <li>La reconnaissance de l'autre peut se nouer par les <strong>gestes et l'attention</strong>, avant même tout langage commun, suggérant un fondement pré-linguistique du lien humain.</li>
           <li>S'intégrer à une autre civilisation suppose souvent d'en payer le prix par le sacrifice d'une part de <strong>son identité d'origine</strong>.</li>
           <li>Le film refuse le manichéisme&nbsp;: ni la nature des Powhatan ni la civilisation anglaise ne sont présentées comme un absolu, chacune ayant sa propre grandeur et ses propres limites.</li>
@@ -372,7 +449,7 @@
       </div>
       <div class="carte rapprocher">
         <div class="etiquette">À rapprocher</div>
-        <p>Jean-Jacques Rousseau et le mythe du <em>bon sauvage</em> : comme Rousseau, Malick idéalise en partie une humanité proche de la nature, non corrompue par les artifices de la société civilisée — mais le film, en montrant la destinée tragique de Pocahontas, refuse de céder à une nostalgie naïve&nbsp;: aucun des deux mondes filmés n'est présenté comme purement innocent ni comme purement coupable.</p>
+        <p>Jean-Jacques Rousseau et le mythe du <em>bon sauvage</em> : comme Rousseau, Malick idéalise en partie une humanité proche de la nature, non corrompue par les artifices de la société civilisée, mais le film, en montrant la destinée tragique de Pocahontas, refuse de céder à une nostalgie naïve&nbsp;: aucun des deux mondes filmés n'est présenté comme purement innocent ni comme purement coupable.</p>
       </div>
     </div>
   </div>
