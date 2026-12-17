@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : le Congrès force la loi sur les fichiers Epstein malgré le veto de Trump",
+"url": "actualites/en/articles/us-congres-veto-epstein-override-2026.html",
+"image": "actualites/en/images/us-congres-veto-epstein-override-2026.webp",
+"date": "2026-12-17T21:29:05+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "G20",
@@ -1424,15 +1433,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/belgique-roi-refuse-demission-de-wever-2026.html",
 "image": "actualites/fr/images/belgique-roi-refuse-demission-de-wever-2026.webp",
 "date": "2026-11-08T08:00:19+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "États-Unis : la rougeole au plus haut depuis 1991",
-"url": "actualites/en/articles/us-rougeole-cdc-5182-cas-2026.html",
-"image": "actualites/en/images/us-rougeole-cdc-5182-cas-2026.webp",
-"date": "2026-11-08T07:36:53+00:00"
 },
 {
 "t": "de",
