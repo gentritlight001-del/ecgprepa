@@ -212,29 +212,46 @@
   var g = document.getElementById('dg'), d = document.getElementById('dd');
   function dessiner() {
     g.innerHTML = ''; d.innerHTML = '';
-    var premier = document.querySelector('.hgg-part-header'), parties = document.querySelectorAll('.hgg-part');
-    if (!premier || !parties.length) return;
-    var debut = premier.getBoundingClientRect().top + window.scrollY;
-    var bas = parties[parties.length - 1].getBoundingClientRect().bottom + window.scrollY;
+    var zone = document.querySelector('.page'), fin = document.querySelector('.fin');
+    if (!zone || !fin) return;
+    var debut = zone.getBoundingClientRect().top + window.scrollY;
+    var bas = fin.getBoundingClientRect().top + window.scrollY;
     var Z = bas - debut;
+    var h1 = document.querySelector('#intro .hgg-part-header');
+    var haut = h1 ? h1.getBoundingClientRect().top + window.scrollY : debut;
+    var Zg = bas - haut;
     var el = document.createElement('div');
     el.className = 'dt g'; el.innerHTML = '<span>' + TXT + '</span>';
     g.appendChild(el);
     var sp = el.firstChild, L = sp.offsetHeight;
-    if (L > Z) {                        /* texte trop long : on réduit la taille */
-      sp.style.fontSize = parseFloat(getComputedStyle(sp).fontSize) * Z / L + 'px'; L = sp.offsetHeight;
-    } else {                            /* sinon on espace les lettres pour que « 1984 » commence au titre 1 et finisse au bas du dernier paragraphe */
-      var par = (Z - L) / sp.textContent.length;
-      sp.style.letterSpacing = 'calc(-.04em + ' + par + 'px)'; sp.style.top = -par + 'px';
+    var marge = 160;
+    if (L > Zg - 2 * marge) {            /* texte trop long : on réduit la taille pour garder du vide aux deux bouts */
+      var f = parseFloat(getComputedStyle(sp).fontSize) * (Zg - 2 * marge) / L;
+      sp.style.fontSize = f + 'px'; L = sp.offsetHeight;
     }
-    el.style.top = debut + 'px'; el.style.height = Z + 'px';
-    var n = Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)));
+    el.style.top = haut + 'px'; el.style.height = L + 'px';
+    var T = haut;       /* haut du titre de gauche : les citations de droite s'y calent */
+    var n = Math.max(1, Math.min(CITATIONS.length - 1, Math.round(Z / 900) - 1));
     for (var i = 0; i < n; i++) {
       var e = document.createElement('div');
       e.className = 'dd';
-      e.style.top = (debut + Z * (i + 0.5) / n) + 'px';
+      e.style.top = T + 'px';
       e.innerHTML = '<q>' + CITATIONS[i] + '</q><cite>George Orwell \u00b7 1984</cite>';
       d.appendChild(e);
+    }
+    /* Les citations de droite occupent exactement la même zone que le titre de gauche :
+       la première commence à son sommet, la dernière finit à son pied, les vides sont égaux. */
+    var qs = d.children, tot, k;
+    function mesurer() { tot = 0; for (k = 0; k < qs.length; k++) tot += qs[k].offsetHeight; }
+    mesurer();
+    while (false) { d.removeChild(d.lastChild); mesurer(); }
+    var vide = qs.length > 1 ? Math.max(0, (L - tot) / (qs.length - 1)) : 0;
+    var y = qs.length > 1 ? T : T + (L - tot) / 2;
+    for (k = 0; k < qs.length; k++) {
+      var hq = qs[k].offsetHeight;
+      /* même écart qu'à l'origine (Z / nombre d'origine), la première citation commence au sommet du titre de gauche */
+      qs[k].style.top = (T + qs[0].offsetHeight / 2 + k * Z / Math.max(1, Math.min(CITATIONS.length, Math.round(Z / 900)))) + 'px';
+      y += hq + vide;
     }
   }
   window.addEventListener('load', dessiner); window.addEventListener('resize', dessiner);
