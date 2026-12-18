@@ -1877,6 +1877,19 @@ propriétaire (règle « maquette d'abord », section 1).
     `250ans-smithsonian.webp` (Commons, Oficial K, CC BY-SA 4.0). Faits écrits de mémoire, à revérifier : votes du 2 et du 4 juillet 1776,
     traité de Paris de 1783, composition et projets de la commission America250, Douglass le 5 juillet 1852, Juneteenth férié depuis 2021,
     Charles III descendant de George III.
+    **Les trois autres grands sujets refaits au même format le 18 décembre 2026** (« fais pour les autres sujets du moment »), écrits à la
+    main, FR et EN, mêmes 10 mots que les anciennes fiches, pas de sujet de concours. **« La guerre en Iran »** (`sujets/la-guerre-en-iran.html`) :
+    47 ans d'hostilité, une guerre en trois temps, qui décide de la guerre (Constitution, loi de 1973, votes de 2026), une guerre impopulaire,
+    son prix, l'Amérique face au monde ; nouvelles images `iran-otages-1979`, `iran-ormuz-iss`, portraits de Kaine et Vance. **« L'Amérique
+    inabordable »** (`sujets/l-amerique-inabordable.html`) : le mot devenu politique, se loger, se soigner, étudier, essence, droits de douane
+    et taux, le coût de la vie dans les urnes ; portrait officiel de Trump (`inabordable-portrait-trump`). **« La Coupe du monde 2026 »**
+    (`sujets/la-coupe-du-monde.html`) : le plus grand Mondial, le soccer en Amérique, le prix des billets, qui peut entrer, le Mondial de
+    Donald Trump, le bilan (dont le projet d'Infantino à 20 milliards) ; images `coupedumonde-bureau-ovale` (Maison-Blanche, domaine public) et
+    `coupedumonde-portrait-infantino` (Bryan Berlin, CC BY-SA 4.0). Faits écrits de mémoire, à revérifier : crise des otages (52 otages,
+    444 jours), accord de Vienne et sortie de 2018, Soleimani, frappes du 22 juin 2025, dernière déclaration de guerre en 1942, inflation de
+    9,1 % en juin 2022, shutdown de 43 jours à l'automne 2025, bourse Pell, arrêt de 2023 sur l'effacement de la dette étudiante, victoire
+    de la candidature commune en 2018 face au Maroc, stade Azteca (1970, 1986), MLS créée en 1996, quatre titres mondiaux de l'équipe
+    féminine américaine, finale au MetLife Stadium.
   - **Fiches de pays : générateur `outils/civi-express/fiche.py`** (6 décembre 2026). Une fiche = un module `outils/civi-express/fiches/<nom>.py`
     (`FICHE` : slug, surlignage, images, mots, article, sources, `site` ; `TEXTE['fr']` et `TEXTE['en']`). `fiche.py <nom> --toile <fr|en> <sortie.dc.html>
     --blobs blobs.json` écrit la planche de la toile (images envoyées en assets) ; `fiche.py <nom> --site` écrit la page du site
