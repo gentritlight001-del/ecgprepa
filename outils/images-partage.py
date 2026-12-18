@@ -566,7 +566,7 @@ def main():
                   document.getElementById('num').textContent = num;
                   const l = document.getElementById('label'); l.textContent = rub; l.style.background = couleur;
                   document.getElementById('filet').style.background = couleur;
-                  const t = document.getElementById('title'); t.textContent = titre; t.style.fontSize = taille + 'px';
+                  const t = document.getElementById('title'); t.innerHTML = titre.replace(/&/g, '&amp;').replace(/</g, '&lt;').split(' ').map(w => w.includes('-') ? '<span style="white-space:nowrap">' + w + '</span>' : w).join(' '); t.style.fontSize = taille + 'px';
                   document.getElementById('meta').textContent = meta;
                   if (!img) { document.body.style.background = 'radial-gradient(circle at 85% 50%, ' + couleur + '55, #0b0b0c 60%)'; return ok(); }
                   document.body.style.background = '#0b0b0c';

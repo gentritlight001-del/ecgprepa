@@ -401,6 +401,8 @@ def main():
         blobs = json.load(open(a[a.index('--blobs') + 1])) if '--blobs' in a else {k: v for k, v in m.FICHE['images'].items()}
         toile(m, a[2], a[3], blobs)
     elif a[1] == '--site':
+        if getattr(m, 'REMPLACEE', False):
+            sys.exit(m.REMPLACEE)
         site(m)
 
 
