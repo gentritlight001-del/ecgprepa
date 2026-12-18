@@ -1,6 +1,60 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "UE / Inde",
+"titre": "UE – Inde : l'accord de libre-échange est signé à Bruxelles après vingt ans de pourparlers",
+"url": "actualites/monde/articles/inde-ue-modi-bruxelles-accord-libre-echange-2026.html",
+"image": "actualites/monde/images/inde-ue-modi-bruxelles-accord-libre-echange-2026.webp",
+"date": "2026-12-18T05:47:02+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Bosnie-Herzégovine",
+"titre": "Republika Srpska : Igor Dodik, fils de Milorad, élu Premier ministre par l'Assemblée nationale",
+"url": "actualites/monde/articles/bosnie-republika-srpska-igor-dodik-premier-ministre-2026.html",
+"image": "actualites/monde/images/bosnie-republika-srpska-igor-dodik-premier-ministre-2026.webp",
+"date": "2026-12-18T05:47:02+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Mémoire : hommage national à Ginette Kolinka, rescapée d'Auschwitz morte à 101 ans, aux Invalides",
+"url": "actualites/fr/articles/france-hommage-ginette-kolinka-2026.html",
+"image": "actualites/fr/images/france-hommage-ginette-kolinka-2026.webp",
+"date": "2026-12-18T05:47:02+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Péages : la hausse moyenne limitée à 2,5 % au 1er février 2027, Vinci réclamait jusqu'à 61,8 %",
+"url": "actualites/fr/articles/france-peages-hausse-2-5-pourcent-fevrier-2027.html",
+"image": "actualites/fr/images/france-peages-hausse-2-5-pourcent-fevrier-2027.webp",
+"date": "2026-12-18T05:47:02+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Royaume-Uni",
+"titre": "G20 : Burnham propose un « Manchester Compact » pour encadrer l'IA à l'échelle mondiale",
+"url": "actualites/en/articles/uk-burnham-g20-manchester-compact-ia-2026.html",
+"image": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp",
+"date": "2026-12-18T05:47:02+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Colombie",
+"titre": "Colombie : « zéro tarif réciproque » avec les États-Unis pour les fleurs, les vêtements et la palme",
+"url": "actualites/es/articles/co-cero-arancel-reciproco-eeuu-acuerdo-2026.html",
+"image": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp",
+"date": "2026-12-18T05:47:02+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1226,15 +1280,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-14T09:05:46+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Monde",
-"titre": "Microsoft : une panne majeure paralyse Outlook, Teams, Microsoft 365 et Copilot dans le monde",
-"url": "actualites/monde/articles/monde-panne-microsoft-365-outlook-teams-2026.html",
-"image": "actualites/monde/images/monde-panne-microsoft-365-outlook-teams-2026.webp",
-"date": "2026-11-14T08:44:58+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1298,15 +1343,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/espagne-greve-generale-logement-11n-2026.html",
 "image": "actualites/es/images/espagne-greve-generale-logement-11n-2026.webp",
 "date": "2026-11-12T17:53:47+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Italie",
-"titre": "Italie : plus de 6 000 écoles visées par des alertes à la bombe, aussi au Royaume-Uni et en France",
-"url": "actualites/monde/articles/italie-alertes-bombe-ecoles-europe-2026.html",
-"image": "actualites/monde/images/italie-alertes-bombe-ecoles-europe-2026.webp",
-"date": "2026-11-12T17:44:42+00:00"
 },
 {
 "t": "de",
@@ -1399,15 +1435,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-10T19:19:02+00:00"
 },
 {
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Australie",
-"titre": "Australie : Albanese annonce un régulateur de la sûreté de l'IA et six garde-fous obligatoires",
-"url": "actualites/en/articles/australia-albanese-regulateur-surete-ia-2026.html",
-"image": "actualites/en/images/australia-albanese-regulateur-surete-ia-2026.webp",
-"date": "2026-11-10T19:11:56+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1478,15 +1505,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/cuba-sanctions-petrole-materiel-militaire-2026.html",
 "image": "actualites/es/images/cuba-sanctions-petrole-materiel-militaire-2026.webp",
 "date": "2026-11-06T14:57:07+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Espagne",
-"titre": "Espagne : l'affaire Koldo, six arrestations",
-"url": "actualites/es/articles/espagne-affaire-koldo-six-arrestations-2026.html",
-"image": "actualites/es/images/espagne-affaire-koldo-six-arrestations-2026.webp",
-"date": "2026-11-06T14:47:42+00:00"
 },
 {
 "t": "de",
