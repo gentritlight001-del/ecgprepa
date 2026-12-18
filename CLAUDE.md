@@ -1870,6 +1870,13 @@ propriétaire (règle « maquette d'abord », section 1).
     cartes », la campagne, la vague bleue, l'électorat, le pouvoir partagé), mêmes 10 mots, article du site et 3 sources ; pas de sujet de
     concours (aucun n'existe). Nouvelles images `midterms26-*.webp` (Commons, domaine public). Faits écrits de mémoire, à revérifier :
     pertes à mi-mandat de 1994, 2006, 2010 et 2018, Proposition 50 (novembre 2025), Missouri et Caroline du Nord, arrêt Rucho (2019).
+    **« Les 250 ans de l'indépendance » refaite au même format le 18 décembre 2026** : `sujets/les-250-ans-de-l-independance.html`, écrite à
+    la main, FR et EN, 6 chapitres (ce que l'on fête, qui organise la fête (America250 contre Task Force 250 et Freedom 250), le grand
+    spectacle de l'été, une fête partisane, la bataille du récit (Smithsonian, jardin des héros, arc, Douglass), ce que révèle
+    l'anniversaire (fierté, Charles III)), mêmes 10 mots, article sur Charles III et 3 sources ; pas de sujet de concours. Nouvelle image
+    `250ans-smithsonian.webp` (Commons, Oficial K, CC BY-SA 4.0). Faits écrits de mémoire, à revérifier : votes du 2 et du 4 juillet 1776,
+    traité de Paris de 1783, composition et projets de la commission America250, Douglass le 5 juillet 1852, Juneteenth férié depuis 2021,
+    Charles III descendant de George III.
   - **Fiches de pays : générateur `outils/civi-express/fiche.py`** (6 décembre 2026). Une fiche = un module `outils/civi-express/fiches/<nom>.py`
     (`FICHE` : slug, surlignage, images, mots, article, sources, `site` ; `TEXTE['fr']` et `TEXTE['en']`). `fiche.py <nom> --toile <fr|en> <sortie.dc.html>
     --blobs blobs.json` écrit la planche de la toile (images envoyées en assets) ; `fiche.py <nom> --site` écrit la page du site
