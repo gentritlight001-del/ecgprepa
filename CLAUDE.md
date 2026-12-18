@@ -1865,6 +1865,11 @@ propriétaire (règle « maquette d'abord », section 1).
     héros, encadrés au style « très IA » (dégradé, filet doré, ombre, pastilles). Faits écrits de mémoire, à revérifier : vote de
     l'autorisation de recourir à la force trois jours après l'attaque, ouverture du mémorial le 11 septembre 2011, blocage des transferts
     de Guantánamo par le Congrès, ministère de la Sécurité intérieure en 2002. Photo de la NSA (`sujets/images/11s25-nsa.webp`, domaine public).
+    **« Les midterms 2026 » refaite au même format le 18 décembre 2026** (« fais pareil pour les midterms ») : `sujets/les-midterms-2026.html`,
+    écrite à la main, FR et EN, 6 chapitres (ce que sont les midterms, la bataille des règles avec un schéma « mêmes électeurs, deux
+    cartes », la campagne, la vague bleue, l'électorat, le pouvoir partagé), mêmes 10 mots, article du site et 3 sources ; pas de sujet de
+    concours (aucun n'existe). Nouvelles images `midterms26-*.webp` (Commons, domaine public). Faits écrits de mémoire, à revérifier :
+    pertes à mi-mandat de 1994, 2006, 2010 et 2018, Proposition 50 (novembre 2025), Missouri et Caroline du Nord, arrêt Rucho (2019).
   - **Fiches de pays : générateur `outils/civi-express/fiche.py`** (6 décembre 2026). Une fiche = un module `outils/civi-express/fiches/<nom>.py`
     (`FICHE` : slug, surlignage, images, mots, article, sources, `site` ; `TEXTE['fr']` et `TEXTE['en']`). `fiche.py <nom> --toile <fr|en> <sortie.dc.html>
     --blobs blobs.json` écrit la planche de la toile (images envoyées en assets) ; `fiche.py <nom> --site` écrit la page du site
