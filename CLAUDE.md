@@ -1852,6 +1852,16 @@ propriétaire (règle « maquette d'abord », section 1).
     Les « 10 words » se jettent d'un clic (＋ / ✓) dans le paquet perso `civi-anglais` des flashcards (`ECGFlashSync`). Faits de mémoire ou de presse
     secondaire à revérifier : date du Patriot Act (26 octobre 2001), DHS 2002, détenus de Guantánamo, votes et 28 pages de la JASTA, explication de la
     section 702 ; photo du mémorial par Jeffrey Zeldman (CC BY 2.0, crédit dans la légende), Camp X-Ray par Shane T. McCoy (US Navy).
+    **Refaite en « cours complet » le 18 décembre 2026** (maquette A validée par le propriétaire, toile https://claude.ai/artifact/2qwu9zrVNhayZPYNeHLjhk,
+    planche `Main.dc.html`) : page **en français seulement**, sans interrupteur EN / FR, **écrite à la main** (le module `vingtcinq911.py` ne
+    la génère plus : `fiche.py --site` refuse). Haut de page : titre, chapô, citation de Bush, photo de Ground Zero, « L'essentiel en 3 idées » ;
+    puis 6 chapitres en cartes blanches (sous-parties numérotées 1.1…, colonne de documents à côté : photos, portraits, chiffres en barres
+    dans des cartes blanches, **jamais un chiffre déjà écrit dans le texte voisin**), chacun fini par un « À retenir » centré ; puis « 10 mots
+    pour ta copie » (flashcards `civi-anglais`), « Pour aller plus loin » (article du site et 3 sources), « Teste-toi sur un sujet de concours ».
+    Refusés par le propriétaire : quiz et « vrai / faux », « mot du prof », sommaire, bloc « Conclusion et copie », problématique dans le
+    héros, encadrés au style « très IA » (dégradé, filet doré, ombre, pastilles). Faits écrits de mémoire, à revérifier : vote de
+    l'autorisation de recourir à la force trois jours après l'attaque, ouverture du mémorial le 11 septembre 2011, blocage des transferts
+    de Guantánamo par le Congrès, ministère de la Sécurité intérieure en 2002. Photo de la NSA (`sujets/images/11s25-nsa.webp`, domaine public).
   - **Fiches de pays : générateur `outils/civi-express/fiche.py`** (6 décembre 2026). Une fiche = un module `outils/civi-express/fiches/<nom>.py`
     (`FICHE` : slug, surlignage, images, mots, article, sources, `site` ; `TEXTE['fr']` et `TEXTE['en']`). `fiche.py <nom> --toile <fr|en> <sortie.dc.html>
     --blobs blobs.json` écrit la planche de la toile (images envoyées en assets) ; `fiche.py <nom> --site` écrit la page du site

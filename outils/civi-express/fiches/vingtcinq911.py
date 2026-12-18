@@ -55,6 +55,9 @@ Correction du texte d'origine : « 11 987 contre 1 160 » (services de police d�
 la formule de la version anglaise « un peu plus qu'en 2000 ».
 """
 
+REMPLACEE = ('La fiche « 25 ans après le 11-Septembre » est devenue un cours complet écrit à la main '
+             '(décembre 2026) : modifier directement deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html.')
+
 FICHE = {
     'slug': '25-ans-apres-le-11-septembre',
     'surligne': 'rgba(179,40,45,.2)',
