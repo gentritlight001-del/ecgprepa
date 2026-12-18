@@ -1853,8 +1853,11 @@ propriétaire (règle « maquette d'abord », section 1).
     secondaire à revérifier : date du Patriot Act (26 octobre 2001), DHS 2002, détenus de Guantánamo, votes et 28 pages de la JASTA, explication de la
     section 702 ; photo du mémorial par Jeffrey Zeldman (CC BY 2.0, crédit dans la légende), Camp X-Ray par Shane T. McCoy (US Navy).
     **Refaite en « cours complet » le 18 décembre 2026** (maquette A validée par le propriétaire, toile https://claude.ai/artifact/2qwu9zrVNhayZPYNeHLjhk,
-    planche `Main.dc.html`) : page **en français seulement**, sans interrupteur EN / FR, **écrite à la main** (le module `vingtcinq911.py` ne
-    la génère plus : `fiche.py --site` refuse). Haut de page : titre, chapô, citation de Bush, photo de Ground Zero, « L'essentiel en 3 idées » ;
+    planche `Main.dc.html`), **écrite à la main** (le module `vingtcinq911.py` ne la génère plus : `fiche.py --site` refuse). Deux versions,
+    `#v-fr` et `#v-en` (même contenu traduit, identifiants préfixés `en-`), interrupteur FR / EN **dans la barre du haut**, entre le fil
+    d'Ariane et l'étoile des favoris (`.a-langues` en tête de `.nav-right`, comme les articles bilingues) ; pas de durée dans « Chapitre N ».
+    Image de partage au modèle des articles (maquette B) grâce à `<meta name="partage-photo" content="<photo>" data-pays="…" data-accent="…">`
+    juste après le `<title>`, lu par `photo_de` de `outils/images-partage.py` (à poser sur toute page qui doit avoir ce modèle). Haut de page : titre, chapô, citation de Bush, photo de Ground Zero, « L'essentiel en 3 idées » ;
     puis 6 chapitres en cartes blanches (sous-parties numérotées 1.1…, colonne de documents à côté : photos, portraits, chiffres en barres
     dans des cartes blanches, **jamais un chiffre déjà écrit dans le texte voisin**), chacun fini par un « À retenir » centré ; puis « 10 mots
     pour ta copie » (flashcards `civi-anglais`), « Pour aller plus loin » (article du site et 3 sources), « Teste-toi sur un sujet de concours ».

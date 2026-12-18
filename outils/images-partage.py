@@ -359,6 +359,9 @@ def insecables(t):
 
 def photo_de(rel, contenu):
     """Article « a-page » : (pays, chemin absolu de la photo de une, couleur d'accent), sinon None."""
+    meta = re.search(r'<meta name="partage-photo" content="([^"]+)" data-pays="([^"]*)" data-accent="([^"]*)">', contenu)
+    if meta:  # autre page qui demande le modèle des articles (grands sujets de l'année de civilisation)
+        return html.unescape(meta.group(2)), os.path.normpath(os.path.join(RACINE, os.path.dirname(rel), meta.group(1))), meta.group(3)
     if 'class="a-page"' not in contenu:
         return None
     img = re.search(r'<img class="a-hero-img" src="([^"]+)"', contenu)
@@ -604,11 +607,12 @@ def main():
                 page_visuel.screenshot(path=RACINE + sortie, type='jpeg', quality=82)
             elif photo:
                 pays, img, accent = photo
+                titre = re.sub(r'\s*·\s*Civilisation \w+$', '', titre)
                 taille = 60 if len(titre) <= 50 else 54 if len(titre) <= 75 else 46 if len(titre) <= 100 else 40
                 page_photo.evaluate("""([lab, titre, img, taille, accent]) => new Promise(ok => {
                   const l = document.getElementById('label'); l.textContent = lab; l.style.background = accent;
                   document.getElementById('filet').style.background = accent;
-                  const t = document.getElementById('title'); t.textContent = titre; t.style.fontSize = taille + 'px';
+                  const t = document.getElementById('title'); t.innerHTML = titre.replace(/&/g, '&amp;').replace(/</g, '&lt;').split(' ').map(w => w.includes('-') ? '<span style="white-space:nowrap">' + w + '</span>' : w).join(' '); t.style.fontSize = taille + 'px';
                   const i = document.getElementById('img'); i.onload = i.onerror = () => ok(); i.src = img; })""",
                                     [pays or 'Actualité', titre, 'file://' + img, taille, accent])
                 page_photo.screenshot(path=RACINE + sortie, type='jpeg', quality=80)
