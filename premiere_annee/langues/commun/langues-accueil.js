@@ -67,11 +67,11 @@
       }
       var suj = [].slice.call(d.querySelectorAll('a.cx-sujet')), s = null;
       if (UNE[l]) s = suj.filter(function (a) { return a.getAttribute('href') === UNE[l]; })[0];
-      /* Un grand sujet annoncé mais pas encore écrit (data-avenir) ne passe qu'en dernier recours, vers la liste. */
+      /* La carte montre la photo et le titre d'un grand sujet (de préférence déjà écrit) et mène à la liste des grands sujets. */
       s = s || suj.filter(function (a) { return !a.hasAttribute('data-avenir'); })[0] || suj[0];
       if (s) {
         var im = s.querySelector('img');
-        o.sujet = { u: s.hasAttribute('data-avenir') ? url + '#sujets' : abs(s.getAttribute('href'), url), img: im ? abs(im.getAttribute('src'), url) : '', titre: txt(s.querySelector('h3')) };
+        o.sujet = { u: url + '#sujets', img: im ? abs(im.getAttribute('src'), url) : '', titre: txt(s.querySelector('h3')) };
       }
       o.pays = [].map.call(d.querySelectorAll('a.cx-tuile'), function (a) {
         var dr = a.querySelector('.drap');
