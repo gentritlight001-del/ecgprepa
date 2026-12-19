@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "Enfants et IA : Google accepte de payer un milliard de dollars à la FTC pour Gemini",
+"url": "actualites/en/articles/us-google-ftc-gemini-enfants-1-milliard-2026.html",
+"image": "actualites/en/images/us-google-ftc-gemini-enfants-1-milliard-2026.webp",
+"date": "2026-12-19T18:52:45+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "UE / Inde",
@@ -1397,15 +1406,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/uk-atlantic-net-drones-sous-marins-russes-2026.html",
 "image": "actualites/en/images/uk-atlantic-net-drones-sous-marins-russes-2026.webp",
 "date": "2026-11-11T12:42:10+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "États-Unis : la Chambre enterre la tentative de destitution du ministre de la Guerre Pete Hegseth",
-"url": "actualites/en/articles/us-destitution-hegseth-massie-2026.html",
-"image": "actualites/en/images/us-destitution-hegseth-massie-2026.webp",
-"date": "2026-11-11T12:05:37+00:00"
 },
 {
 "t": "es",
