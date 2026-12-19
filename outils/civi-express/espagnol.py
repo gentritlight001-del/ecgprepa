@@ -404,17 +404,16 @@ IMAGES = {
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
 SUJETS = [
-    ('../../../actualites/es/articles/espagne-elections-legislatives-29n-droite-majorite-2026.html', 'ÉLECTION', 'Les législatives du 29-N en Espagne', 'Le PP de Feijóo et Vox dépassent la majorité absolue.', ACT + 'espagne-elections-legislatives-29n-droite-majorite-2026.webp', '#e0525f'),
-    ('../../../actualites/es/articles/ar-malvinas-sea-lion-tribunal-mar-2026.html', 'CONFLIT', 'Les Malouines et le projet Sea Lion', 'Le Tribunal du droit de la mer rejette la demande argentine.', ACT + 'ar-malvinas-sea-lion-tribunal-mar-2026.webp', '#6c9be0'),
-    ('../../../actualites/es/articles/latam-25n-feminicides-cepal-2026.html', 'SOCIÉTÉ', 'Le 25-N et les féminicides', 'Des marches dans toute l’Amérique latine, 24 victimes par jour selon la CEPAL.', ACT + 'latam-25n-feminicides-cepal-2026.webp', '#b58ae0'),
-    ('../../../actualites/es/articles/cu-oms-tedros-visite-la-havane-2026.html', 'CRISE', 'Cuba en pleine crise', 'Le directeur de l’OMS visite des hôpitaux pédiatriques de La Havane.', ACT + 'cu-oms-tedros-visite-la-havane-2026.webp', '#e68a4a'),
-    ('../../../actualites/es/articles/el-salvador-bukele-candidature-troisieme-mandat-2027.html', 'ÉLECTION', 'Bukele vise un troisième mandat', 'Sa candidature pour 2027 relance le débat sur le modèle sécuritaire.', ACT + 'el-salvador-bukele-candidature-troisieme-mandat-2027.webp', '#3fc0b8'),
-    ('../../../actualites/es/articles/ve-negociaciones-chavismo-oposicion-cuarta-fase-2026.html', 'DIPLOMATIE', 'Venezuela : le dialogue', 'Quatrième ronde : huit accords, mais pas de date d’élection.', ACT + 've-negociaciones-chavismo-oposicion-cuarta-fase-2026.webp', '#d6b24a'),
-    ('../../../actualites/es/articles/mx-chapo-isidro-arrestation-2026.html', 'SÉCURITÉ', 'L’arrestation de « Chapo Isidro »', 'L’armée capture l’un des dix fugitifs les plus recherchés du FBI.', ACT + 'mx-chapo-isidro-arrestation-2026.webp', '#5fb0e8'),
-    ('../../../actualites/es/articles/co-diez-anos-acuerdo-de-paz-2026.html', 'ANNIVERSAIRE', 'Dix ans après l’accord de paix', 'En Colombie, une paix avec les FARC toujours inachevée.', ACT + 'co-diez-anos-acuerdo-de-paz-2026.webp', '#d77bb0'),
+    ('les-legislatives-du-29-n', 'ÉLECTION', 'Les législatives du 29-N', 'La droite gagne, Feijóo a besoin de Vox pour gouverner.', ACT + 'espagne-elections-legislatives-29n-droite-majorite-2026.webp', '#e0525f'),
+    ('la-droitisation-de-l-amerique-latine', 'POLITIQUE', 'La droitisation de l’Amérique latine', 'Milei, Kast, De la Espriella : pourquoi la droite gagne partout.', ACT + 'chili-escudo-americas.webp', '#6c9be0'),
+    ('la-crise-migratoire', 'SOCIÉTÉ', 'La crise migratoire', 'Canaries, Ceuta, exode vénézuélien et expulsions américaines.', ACT + 'ceuta-crise-migratoire-espagne.webp', '#3fc0b8'),
+    ('le-venezuela-apres-maduro', 'CRISE', 'Le Venezuela après Maduro', 'Maduro capturé, le chavisme reste : une transition sans date.', ACT + 'venezuela-maduro-immunite-refusee-2026.webp', '#d6b24a'),
+    ('la-tentation-bukele', 'SÉCURITÉ', 'La tentation Bukele', 'Le modèle sécuritaire du Salvador et ses imitateurs.', ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp', '#9aa6b8'),
+    ('la-crise-du-logement-en-espagne', 'SOCIÉTÉ', 'La crise du logement en Espagne', 'Loyers, tourisme, fonds : pourquoi se loger est devenu si dur.', 'sujets/images/logement-pah-pancarte.webp', '#d77bb0'),
+    ('cuba-a-bout-de-souffle', 'CRISE', 'Cuba à bout de souffle', 'Coupures, pénuries, exode : un régime en panne.', ACT + 'cuba-sanctions-petrole-materiel-militaire-2026.webp', '#e68a4a'),
+    ('l-amerique-latine-face-a-trump', 'DIPLOMATIE', 'L’Amérique latine face à Trump', 'Force, droits de douane, alliés : le retour de la doctrine Monroe.', ACT + 'perou-escudo-americas.webp', '#b58ae0'),
 ]
-SUJ_PAYS = {('es', 'Institutions'): [0], ('ar', 'Histoire'): [1], ('cu', 'Économie et monde'): [3], ('mx', 'Société'): [6],
-            ('ve', 'Pouvoir et opposition'): [5], ('co', 'Histoire'): [7], ('sv', 'Violence et pouvoir'): [4]}
+SUJ_PAYS = {('es', 'Institutions'): [0], ('es', 'Société'): [5, 2], ('ve', 'Pouvoir et opposition'): [3], ('sv', 'Violence et pouvoir'): [4], ('cu', 'Régime et société'): [6]}
 
 
 def donnees():
