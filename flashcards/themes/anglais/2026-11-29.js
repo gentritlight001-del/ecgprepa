@@ -1722,8 +1722,7 @@ window.ECG_THEMES_DONNEES["anglais/2026-11-29"] = {
     }
   ],
   "difficulte": {
-    "note": 3,
-    "texte": "Des relatives, le plus-que-parfait et le subjonctif à traduire, des citations au discours direct et quelques mots rares (honoris causa, ordonnance judiciaire)."
+    "note": 3
   },
   "image": {
     "src": "actualites/es/images/costa-rica-mexique-albanese-entree-refusee-2026.webp",

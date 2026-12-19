@@ -2417,9 +2417,9 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   vocabulaire** (faux-sens, contresens, gallicismes, barbarismes, chacun à sa couleur), jamais la grammaire ni la conjugaison
   (choix du propriétaire, décembre 2026 : elles restent expliquées dans la copie) ; l'élève coche ce qu'il garde.
 - **Difficulté sur 5 étoiles** (demande du propriétaire, 19 décembre 2026, pour remplir le vide sous la source) : champ `difficulte`
-  `{ note: 1 à 5, texte: une phrase qui dit ce qui rend le thème facile ou dur (grammaire, vocabulaire, longueur) }`, affiché sous la
-  source dans l'en-tête de `theme.html` (`blocDifficulte` de `theme.js`, CSS `.t2-diff` de `themes-2.css`) : étoiles jaunes, niveau
-  (Facile, Abordable, Moyen, Difficile, Très difficile) et la phrase. À mettre dans **chaque** nouveau thème.
+  `{ note: 1 à 5 }`, affiché sous la source dans l'en-tête de `theme.html` (`blocDifficulte` de `theme.js`, CSS `.t2-diff` de
+  `themes-2.css`) : étoiles jaunes et niveau (Facile, Abordable, Moyen, Difficile, Très difficile), **sans phrase d'explication**
+  (jugée inutile par le propriétaire). À mettre dans **chaque** nouveau thème.
 - **Chaque phrase tient sur 1 à 3 lignes** (200 caractères au plus, contrôlé par `outils/theme-controle.py`) : une phrase plus
   longue est raccourcie ou coupée en deux (phrase 1 d'Albanese, 301 caractères, coupée en deux le 13 décembre 2026, et la plus
   courte retirée pour rester à 5).
