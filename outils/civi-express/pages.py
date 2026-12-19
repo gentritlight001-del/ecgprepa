@@ -79,16 +79,17 @@ CADRAGE_EN = CADRAGE = {('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '
 
 # Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
 # L'intelligence artificielle et les questions de genre ont été retirées le 6 décembre 2026 (choix du propriétaire).
+# Le plus récent en premier (les midterms, novembre 2026).
 SUJETS_EN = SUJETS = [
+    ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
     ('25-ans-apres-le-11-septembre', 'ANNIVERSAIRE', '25 ans après le 11 septembre', 'Mémoire et bilan de vingt-cinq ans de guerre contre la terreur.', ACT + '25-ans-11-septembre-2026.webp', '#e0525f'),
     ('les-250-ans-de-l-independance', 'ANNIVERSAIRE', 'Les 250 ans de l’indépendance', 'Les célébrations de 2026 et ce que l’on fête vraiment.', 'etats-unis/images/constitution-independence-hall.webp', '#6c9be0'),
-    ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
     ('la-guerre-en-iran', 'CONFLIT', 'La guerre en Iran', 'Le Congrès peut-il arrêter une guerre lancée par le président ?', ACT + 'us-senat-pouvoirs-de-guerre-iran-2026.webp', '#e68a4a'),
     ('l-amerique-inabordable', 'ENJEU', 'L’Amérique inabordable', 'Logement, santé, études : pourquoi la vie est devenue chère.', ACT + 'fed-hausse-taux-iran-2026.webp', '#3fc0b8'),
     ('la-coupe-du-monde', 'ÉVÉNEMENT', 'La Coupe du monde 2026', 'Billets, villes hôtes, politique : ce que le tournoi dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
-SUJ_US = {'Histoire': [0, 1], 'Institutions': [2], 'Société': [4], 'Le monde': [3]}
+SUJ_US = {'Histoire': [1, 2], 'Institutions': [0], 'Société': [4], 'Le monde': [3]}
 FAITES = {'le-soft-power', 'les-relations-avec-la-chine', 'la-politique-etrangere', 'l-energie', 'le-welfare-state-et-l-austerite', 'le-climat-et-la-politique', 'l-intelligence-artificielle', 'les-medias-et-la-polarisation', 'les-fausses-informations', 'les-reseaux-sociaux', 'les-geants-du-numerique-gafam', 'la-dette-publique', 'les-droits-de-douane', 'le-capitalisme-et-wall-street', 'la-liberte-d-expression', 'la-guerre-culturelle', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-avortement', 'l-ecosse-et-l-independance', 'l-education-et-les-universites', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-identite-anglaise', 'l-immigration', 'l-immigration-et-l-asile', 'l-independance-et-les-peres-fondateurs', 'l-irlande-du-nord-et-la-frontiere', 'la-chambre-des-lords', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-global-britain', 'la-guerre-froide', 'la-justice-penale', 'la-memoire-de-l-empire', 'la-monarchie', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-city-et-l-economie', 'le-levelling-up', 'le-nhs', 'le-logement', 'la-pauvrete-et-le-cout-de-la-vie', 'l-education-et-le-systeme-de-classes', 'les-droits-trans-et-la-guerre-culturelle', 'le-racisme-et-le-multiculturalisme', 'la-segregation-jim-crow', 'la-special-relationship', 'le-11-septembre', 'le-brexit', 'le-commonwealth', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-logement-et-les-sans-abri', 'le-new-deal', 'le-pays-de-galles', 'le-reve-americain', 'le-systeme-de-sante', 'le-systeme-politique', 'les-armes-a-feu', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-opioides', 'les-partis-et-les-elections', 'les-pouvoirs-du-president', 'new-labour-et-tony-blair'}
 
 
