@@ -1,6 +1,33 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Liban",
+"titre": "Liban : l'ONU approuve le retrait progressif de la FINUL en 2027, avec appui à l'armée libanaise",
+"url": "actualites/monde/articles/liban-onu-finul-retrait-progressif-2027-2026.html",
+"image": "actualites/monde/images/liban-onu-finul-retrait-progressif-2027-2026.webp",
+"date": "2026-12-19T19:04:35+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Royaume-Uni",
+"titre": "Royaume-Uni : Andy Burnham présente « Hope for Britain », son plan de dix ans pour 2036",
+"url": "actualites/en/articles/uk-burnham-hope-for-britain-plan-decennal-2026.html",
+"image": "actualites/en/images/uk-burnham-hope-for-britain-plan-decennal-2026.webp",
+"date": "2026-12-19T19:04:35+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "AfD : le Bundesrat vote un groupe de travail Bund-Länder sur une éventuelle interdiction",
+"url": "actualites/de/articles/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.html",
+"image": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp",
+"date": "2026-12-19T19:04:35+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1280,15 +1307,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-14T09:10:56+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Nvidia : Jensen Huang démissionne, sa directrice financière Colette Kress prend l'intérim",
-"url": "actualites/monde/articles/nvidia-jensen-huang-demission-colette-kress-2026.html",
-"image": "actualites/monde/images/nvidia-jensen-huang-demission-colette-kress-2026.webp",
-"date": "2026-11-14T09:05:46+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1397,15 +1415,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-hongrie-magyar-merz-berlin-2026.html",
 "image": "actualites/de/images/allemagne-hongrie-magyar-merz-berlin-2026.webp",
 "date": "2026-11-11T12:58:44+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Royaume-Uni : 90 millions de livres pour des drones et de l'IA contre les sous-marins russes",
-"url": "actualites/en/articles/uk-atlantic-net-drones-sous-marins-russes-2026.html",
-"image": "actualites/en/images/uk-atlantic-net-drones-sous-marins-russes-2026.webp",
-"date": "2026-11-11T12:42:10+00:00"
 },
 {
 "t": "es",
@@ -2019,15 +2028,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/air-liquide-rachat-actions-4-milliards.html",
 "image": "actualites/fr/images/air-liquide-rachat-actions-4-milliards.webp",
 "date": "2026-10-08T17:56:08+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Démographie : l'Allemagne passerait de 83,3 à 81,8 millions d'habitants d'ici 2045",
-"url": "actualites/de/articles/demografische-lage-nation-2045.html",
-"image": "actualites/de/images/demografische-lage-nation-2045.webp",
-"date": "2026-10-07T06:48:15+00:00"
 },
 {
 "t": "fr",
