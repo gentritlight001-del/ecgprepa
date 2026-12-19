@@ -1618,6 +1618,10 @@ window.ECG_THEMES_DONNEES["anglais/2026-12-19"] = {
       ]
     }
   ],
+  "difficulte": {
+    "note": 3,
+    "texte": "Un vocabulaire précis (grades militaires, paris, justice), le passif au prétérit, le plus-que-parfait et des nombres à écrire à l'anglaise."
+  },
   "image": {
     "src": "flashcards/themes/images/2026-12-19-polymarket.webp",
     "alt": "Logo de Polymarket devant des lignes de cotes de paris floues et colorées",

@@ -119,7 +119,7 @@
   function enTete(T, sur, sous) {
     var I = T.image;
     return '<div class="t2-th-tete' + (I ? '' : ' sans-photo') + '"><header><div class="t2-lab bleu">' + t(sur) + '</div><h1>' + t(T.titre) + '</h1>' +
-      (sous ? '<p>' + t(sous) + '</p>' : '') + ligneSource(T) + '</header>' +
+      (sous ? '<p>' + t(sous) + '</p>' : '') + ligneSource(T) + blocDifficulte(T) + '</header>' +
       (I ? '<figure><img src="../' + esc(I.src) + '" alt="' + t(I.alt || '') + '" loading="eager">' +
         (I.legende || I.credit ? '<figcaption>' + t((I.legende || '') + (I.credit ? ' Photo : ' + I.credit : '')) + '</figcaption>' : '') + '</figure>' : '') + '</div>';
   }
@@ -130,6 +130,18 @@
     if (!S || !S.url) return '';
     return '<p class="t2-source">' + t('Source : ' + S.media + ', ') + '<a href="' + esc(S.url) + '" target="_blank" rel="noopener">' +
       t('« ' + S.titre + ' »') + '</a>' + (S.date ? t(', ' + S.date) : '') + '</p>';
+  }
+
+  /* Difficulté du thème sur 5 étoiles (champ `difficulte` : { note: 1 à 5, texte: ce qui rend le thème facile ou dur }) */
+  var NIVEAUX = ['', 'Facile', 'Abordable', 'Moyen', 'Difficile', 'Très difficile'];
+  function blocDifficulte(T) {
+    var D = T.difficulte;
+    if (!D || !D.note) return '';
+    var n = Math.max(1, Math.min(5, Math.round(D.note))), et = '';
+    for (var i = 1; i <= 5; i++) et += '<i class="' + (i <= n ? 'on' : '') + '">★</i>';
+    return '<div class="t2-diff" aria-label="' + t('Difficulté : ' + n + ' sur 5') + '"><div class="t2-diff-l"><span class="t2-lab">' +
+      t('Difficulté') + '</span><span class="t2-etoiles">' + et + '</span><b>' + t(NIVEAUX[n]) + '</b></div>' +
+      (D.texte ? '<p>' + t(D.texte) + '</p>' : '') + '</div>';
   }
 
   /* ─── Le thème à traduire ─── */
