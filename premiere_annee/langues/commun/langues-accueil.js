@@ -67,10 +67,11 @@
       }
       var suj = [].slice.call(d.querySelectorAll('a.cx-sujet')), s = null;
       if (UNE[l]) s = suj.filter(function (a) { return a.getAttribute('href') === UNE[l]; })[0];
-      s = s || suj[0];
+      /* Un grand sujet annoncé mais pas encore écrit (data-avenir) ne passe qu'en dernier recours, vers la liste. */
+      s = s || suj.filter(function (a) { return !a.hasAttribute('data-avenir'); })[0] || suj[0];
       if (s) {
         var im = s.querySelector('img');
-        o.sujet = { u: abs(s.getAttribute('href'), url), img: im ? abs(im.getAttribute('src'), url) : '', titre: txt(s.querySelector('h3')) };
+        o.sujet = { u: s.hasAttribute('data-avenir') ? url + '#sujets' : abs(s.getAttribute('href'), url), img: im ? abs(im.getAttribute('src'), url) : '', titre: txt(s.querySelector('h3')) };
       }
       o.pays = [].map.call(d.querySelectorAll('a.cx-tuile'), function (a) {
         var dr = a.querySelector('.drap');

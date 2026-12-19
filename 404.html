@@ -160,6 +160,9 @@
   var LANGUES = { anglais: 'Civilisation anglophone', espagnol: 'Civilisation hispanophone', allemand: 'Civilisation germanophone' };
   var NOMS = { anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand' };
   var langue = m[1].toLowerCase(), dossier = 'deuxieme_annee/langues/' + langue + '/' + m[2] + '/', fiche = m[3];
+  /* Grand sujet de l'année pas encore écrit : sa carte est dans l'index de la langue. */
+  var sujet = m[2].toLowerCase() === 'sujets';
+  if (sujet) dossier = 'deuxieme_annee/langues/' + langue + '/';
   fetch('/' + dossier + 'index.html', { cache: 'no-cache' }).then(function (r) {
     if (!r.ok) throw new Error('pays');
     return r.text();
@@ -171,14 +174,24 @@
     });
     if (!carte) return;
     var titre = (carte.querySelector('h3') || carte).textContent.trim();
-    var pays = ((d.querySelector('h1') || {}).textContent || m[2]).trim();
+    var pays = sujet ? 'Grands sujets de l\u2019année' : ((d.querySelector('h1') || {}).textContent || m[2]).trim();
     var page = document.getElementById('p4');
     document.title = 'Fiche en préparation — ECG Prépa';
     document.getElementById('fil').innerHTML =
       '<a href="' + document.querySelector('#fil .lien-accueil').getAttribute('href') + '">Accueil</a><span aria-hidden="true">/</span>' +
       '<a href="/deuxieme_annee/langues/' + langue + '/index.html">' + esc(NOMS[langue]) + '</a><span aria-hidden="true">/</span>' +
-      '<a href="/' + esc(dossier) + 'index.html">' + esc(pays) + '</a><span aria-hidden="true">/</span>' +
-      '<span class="current">Fiche en préparation</span>';
+      (sujet ? '' : '<a href="/' + esc(dossier) + 'index.html">' + esc(pays) + '</a><span aria-hidden="true">/</span>') +
+      '<span class="current">' + (sujet ? 'Cours en préparation' : 'Fiche en préparation') + '</span>';
+    if (sujet) {
+      document.title = 'Cours en préparation — ECG Prépa';
+      page.innerHTML =
+        '<div><div class="m" style="color:var(--or)">Grand sujet de l’année</div>' +
+        '<h1 class="grand">Ce cours n’est pas encore écrit</h1>' +
+        '<p class="p4-txt">« ' + esc(titre) + ' » arrive bientôt.</p>' +
+        '<div class="cp-actions"><a class="cp-btn" href="/' + esc(dossier) + 'index.html#sujets">Les grands sujets de l’année →</a></div></div>' +
+        '<p class="p4-signal">Tu as besoin de ce cours vite ? <a href="/contact.html?motif=contenu">Écris-nous</a>.</p>';
+      return;
+    }
     page.innerHTML =
       '<div><div class="m" style="color:var(--or)">Fiche en préparation</div>' +
       '<h1 class="grand">Cette fiche n’est pas encore écrite</h1>' +
