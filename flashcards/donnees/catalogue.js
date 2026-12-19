@@ -12,10 +12,16 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-11-29",
-  "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp",
-  "photo": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp",
+  "maj": "2026-12-19",
+  "img": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp",
+  "photo": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-19",
+    "nom": "Jour 2 · Burnham Proposes a “Manchester Compact” to Rein in AI at the G20",
+    "n": 28,
+    "date": "2026-12-19"
+   },
    {
     "id": "2026-11-29",
     "nom": "Jour 1 · Huawei Found Guilty by a US Jury on 10 of 12 Counts",
@@ -23,8 +29,8 @@ window.ECG_FC_CATALOGUE = [
     "date": "2026-11-29"
    }
   ],
-  "n": 30,
-  "v": "e21a06f398"
+  "n": 58,
+  "v": "c1f1dcf98a"
  },
  {
   "id": "espagnol",
