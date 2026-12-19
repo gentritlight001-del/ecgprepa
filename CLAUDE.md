@@ -1827,7 +1827,7 @@ propriétaire (règle « maquette d'abord », section 1).
     images, sujets du moment, drapeaux ; `python3 outils/civi-express/espagnol.py` écrit `donnees-espagnol.json` avant). Feuille commune :
     `deuxieme_annee/langues/commun/civilisation-express.css`. `pages.py` sans argument refait les deux langues. Les 60 anciens chapitres
     `civi-esp/mexique/cuba/argentine/chili-N`, leurs PDF, leurs sources `outils/fiche-civi/` et les 2 DS (`esp-ds1`, `esp-ds2`) sont supprimés.
-    Les « sujets du moment » hispanophones mènent aux **articles d'actualité du site** (pas de fiche à écrire pour eux). Listes validées :
+    Les grands sujets de l'année hispanophones sont des **cours complets** (voir « Grands sujets hispanophones » plus bas, 19 décembre 2026). Listes validées :
     **Espagne (26)** : *Histoire* (5) : Reconquista, Empire et Siècle d'or ; guerre civile ; franquisme ; Transition ; mémoire historique.
     *Institutions* (5) : système politique ; monarchie ; communautés autonomes ; partis et fragmentation ; corruption. *Territoires* (4) :
     nationalisme catalan ; Pays basque et ETA ; langues de l'Espagne ; España vaciada. *Société* (6) : immigration ; Ceuta, Melilla et le Maroc ;
@@ -1890,6 +1890,15 @@ propriétaire (règle « maquette d'abord », section 1).
     9,1 % en juin 2022, shutdown de 43 jours à l'automne 2025, bourse Pell, arrêt de 2023 sur l'effacement de la dette étudiante, victoire
     de la candidature commune en 2018 face au Maroc, stade Azteca (1970, 1986), MLS créée en 1996, quatre titres mondiaux de l'équipe
     féminine américaine, finale au MetLife Stadium.
+    **Grands sujets hispanophones, refaits le 19 décembre 2026** (demande du propriétaire : les anciens étaient « trop précis ») : huit cours
+    complets au même format que l'anglais, en français et en espagnol (bouton FR / ES dans la barre, identifiants préfixés `es-`, flashcards dans le
+    paquet `civi-espagnol`), écrits à la main dans `deuxieme_annee/langues/espagnol/sujets/` (images `sujets/images/<préfixe>-*.webp`) : les
+    législatives du 29-N, la droitisation de l'Amérique latine, la crise migratoire, le Venezuela après Maduro, la tentation Bukele, la crise du
+    logement en Espagne, Cuba à bout de souffle, l'Amérique latine face à Trump. Liste et rangement dans les pages pays : `SUJETS` et `SUJ_PAYS` de
+    `outils/civi-express/espagnol.py`, puis `pages.py espagnol`. Faits écrits de mémoire (histoire du chavisme, de Cuba, du Salvador, de la
+    doctrine Monroe, chiffres de Milei, de l'immigration en Espagne, du logement) et licences de quelques photos à revérifier : liste dans la
+    réponse de la session du 19 décembre 2026. Deux articles du site se trompent : `kast-politique` (Kast élu à 58,2 % le 14 décembre 2025, pas
+    52,4 %) et `asfura-politique` (Asfura élu face à Nasralla, pas face à Xiomara Castro).
   - **Fiches de pays : générateur `outils/civi-express/fiche.py`** (6 décembre 2026). Une fiche = un module `outils/civi-express/fiches/<nom>.py`
     (`FICHE` : slug, surlignage, images, mots, article, sources, `site` ; `TEXTE['fr']` et `TEXTE['en']`). `fiche.py <nom> --toile <fr|en> <sortie.dc.html>
     --blobs blobs.json` écrit la planche de la toile (images envoyées en assets) ; `fiche.py <nom> --site` écrit la page du site
