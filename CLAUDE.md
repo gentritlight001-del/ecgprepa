@@ -1777,7 +1777,7 @@ propriétaire (règle « maquette d'abord », section 1).
 - **Sujets du moment**, devenus « Les grands sujets de l'année » (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
   **l'événement** (commémorations, mémoire, bilan, enjeux), **jamais le fond historique** qui a déjà sa fiche de pays (la fiche « 25 ans du
   11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Dix sujets, **le plus récent en premier** (liste `SUJETS_EN` de `pages.py`) : les midterms 2026, **« L'IA sous pression »**,
-  **Trump et les contre-pouvoirs**, **Le Canada de Carney face à Trump**, **Le Royaume-Uni de Burnham**, 25 ans après le 11 septembre, les 250 ans de
+  **Trump et les contre-pouvoirs**, **Le Canada de Carney face à Trump**, **Burnham et l'Europe**, 25 ans après le 11 septembre, les 250 ans de
   l'indépendance américaine, la guerre en Iran, l'Amérique inabordable, la Coupe du monde (transversal : index seulement). **Les quatre en gras ont été
   ajoutés le 19 décembre 2026 (choix du propriétaire) : cartes seulement, cours à écrire** (`data-avenir`, 404 « Ce cours n'est pas encore écrit »).
   « L'IA sous pression » (titre voulu court et avec « IA » ; angle : événements de 2026, **pas** la course, la régulation, l'emploi ni les puces, déjà dans les
@@ -1788,7 +1788,7 @@ propriétaire (règle « maquette d'abord », section 1).
   limité aux faits de 2026). Faits tirés des articles du site, à revérifier en écrivant. L'intelligence artificielle générale et les questions de genre ont été
   retirées le 6 décembre 2026. **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de son thème, au début (`SUJ_US` et `SUJ_AUTRES` :
   États-Unis, 11 septembre et 250 ans dans Histoire, midterms et contre-pouvoirs dans Institutions, Amérique inabordable dans Société, guerre en Iran dans
-  Le monde, IA dans Économie numérique climat ; Royaume-Uni, Burnham dans Brexit et le monde et IA dans Économie médias numérique ; Canada, Carney dans
+  Le monde, IA dans Économie numérique climat ; Royaume-Uni, Burnham et l'Europe dans Brexit et le monde et IA dans Économie médias numérique ; Canada, Carney dans
   Économie environnement monde). **Toutes les fiches d'actualité sont gratuites** (décision du 5 décembre 2026, qui remplace « le plus récent gratuit, le
   reste Premium »). Descriptions et dates des maquettes = intentions, **faits non vérifiés** (aucun résultat de scrutin affirmé) : à
   vérifier par recherche web au moment de faire chaque fiche.

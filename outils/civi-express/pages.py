@@ -86,7 +86,7 @@ SUJETS_EN = SUJETS = [
     ('l-ia-sous-pression', 'ENJEU', 'L’IA sous pression', 'Cyberattaques, data centers, mineurs : quand l’IA inquiète.', ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp', '#8fd16a'),
     ('trump-et-les-contre-pouvoirs', 'POUVOIR', 'Trump et les contre-pouvoirs', 'Presse, Congrès, rue : qui peut encore limiter le président ?', ACT + 'trump-interdiction-cnn-politico-2026.jpg', '#e07aa8'),
     ('le-canada-de-carney-face-a-trump', 'ENJEU', 'Le Canada de Carney face à Trump', 'Libre-échange, nouvelle diplomatie, Alberta : comment le Canada se redéfinit.', ACT + 'canada-carney-trump-apec-shenzhen-accord-commercial-2026.webp', '#5fb0e8'),
-    ('le-royaume-uni-de-burnham', 'POLITIQUE', 'Le Royaume-Uni de Burnham', 'Un Premier ministre qui juge le Brexit perdant : vers un retour vers l’Europe ?', ACT + 'uk-burnham-retour-union-europeenne-2026.webp', '#b8c45a'),
+    ('burnham-et-l-europe', 'POLITIQUE', 'Burnham et l’Europe', 'Un Premier ministre qui juge le Brexit perdant : vers un rapprochement ?', ACT + 'uk-burnham-retour-union-europeenne-2026.webp', '#b8c45a'),
     ('25-ans-apres-le-11-septembre', 'ANNIVERSAIRE', '25 ans après le 11 septembre', 'Mémoire et bilan de vingt-cinq ans de guerre contre la terreur.', ACT + '25-ans-11-septembre-2026.webp', '#e0525f'),
     ('les-250-ans-de-l-independance', 'ANNIVERSAIRE', 'Les 250 ans de l’indépendance', 'Les célébrations de 2026 et ce que l’on fête vraiment.', 'etats-unis/images/constitution-independence-hall.webp', '#6c9be0'),
     ('la-guerre-en-iran', 'CONFLIT', 'La guerre en Iran', 'Le Congrès peut-il arrêter une guerre lancée par le président ?', ACT + 'us-senat-pouvoirs-de-guerre-iran-2026.webp', '#e68a4a'),
