@@ -1779,13 +1779,17 @@ propriétaire (règle « maquette d'abord », section 1).
   11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Dix sujets, **le plus récent en premier** (liste `SUJETS_EN` de `pages.py`) : les midterms 2026, **« L'IA sous pression »**,
   **Trump et les contre-pouvoirs**, **Le Canada de Carney face à Trump**, **Burnham et l'Europe**, 25 ans après le 11 septembre, les 250 ans de
   l'indépendance américaine, la guerre en Iran, l'Amérique inabordable, la Coupe du monde (transversal : index seulement). **Les quatre en gras ont été
-  ajoutés le 19 décembre 2026 (choix du propriétaire) : cartes seulement, cours à écrire** (`data-avenir`, 404 « Ce cours n'est pas encore écrit »).
+  ajoutés le 19 décembre 2026 (choix du propriétaire) : cartes seulement, cours à écrire (fait pour « L'IA sous pression »)** (`data-avenir`, 404 « Ce cours n'est pas encore écrit »).
   « L'IA sous pression » (titre voulu court et avec « IA » ; angle : événements de 2026, **pas** la course, la régulation, l'emploi ni les puces, déjà dans les
   fiches de pays) : 6 chapitres validés : 1 de l'enthousiasme à l'inquiétude (Trump minimise les risques, accord d'autorégulation, « AI Force » et « AI Czar »),
   2 l'IA, arme des cyberattaques (DWP, Woolworths, Australia Post, Bunnings, puces Nvidia devant le Sénat), 3 la guerre cognitive (MI6, centre britannique
   contre la désinformation), 4 les data centers : la révolte (marche en Irlande, « taxe énorme » de Trump), 5 les enfants et la justice (OpenAI et Tumbler Ridge,
   Meta condamné à 25 Md$ au Nouveau-Mexique, Australie moins de 16 ans), 6 qui répond ? (autorégulation américaine, régulateur australien, « Manchester Compact » ;
-  limité aux faits de 2026). Faits tirés des articles du site, à revérifier en écrivant. L'intelligence artificielle générale et les questions de genre ont été
+  limité aux faits de 2026). **Cours écrit le 19 décembre 2026** (`sujets/l-ia-sous-pression.html`, FR / EN, même format que les autres ; hors du plan : les puces Nvidia, déjà
+  la carte de la fiche 42 des États-Unis, et le jugement de Meta au Nouveau-Mexique, qui porte sur la vie privée et non sur les enfants, ce que dit le texte). Faits tirés des articles du site
+  et de quelques recherches web ; à revérifier : l'issue de l'audience du 17 décembre sur OpenAI (non trouvée, le cours ne conclut rien), la note de la déclaration de Doral
+  (« Super Intelligence » par respect pour la présidence, issue d'une recherche), le détail du discours de Blaise Metreweli à Doha (presse, pas le texte officiel), et l'adresse euronews
+  des sources (erreur 406 aux robots). Photos : toutes d'articles du site (crédits inconnus). L'intelligence artificielle générale et les questions de genre ont été
   retirées le 6 décembre 2026. **Sur la page d'un pays**, chaque sujet est rangé dans la rangée de son thème, au début (`SUJ_US` et `SUJ_AUTRES` :
   États-Unis, 11 septembre et 250 ans dans Histoire, midterms et contre-pouvoirs dans Institutions, Amérique inabordable dans Société, guerre en Iran dans
   Le monde, IA dans Économie numérique climat ; Royaume-Uni, Burnham et l'Europe dans Brexit et le monde et IA dans Économie médias numérique ; Canada, Carney dans
