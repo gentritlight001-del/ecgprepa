@@ -119,16 +119,15 @@ IMAGES = {
 }
 A = '../../../actualites/de/articles/'
 SUJETS = [
-    (A + 'allemagne-spritpreisdeckel-plafond-prix-carburants-2026.html', 'ÉCONOMIE', 'Le plafond des prix des carburants', 'Le cabinet approuve un « Spritpreisdeckel » renforcé.', ACT + 'allemagne-spritpreisdeckel-plafond-prix-carburants-2026.webp', '#e0525f'),
-    (A + 'allemagne-ford-cologne-fin-production-2028.html', 'INDUSTRIE', 'Ford quitte Cologne', 'La production s\u2019arrête mi-2028 : 2\u00a0300 emplois supprimés.', ACT + 'allemagne-ford-cologne-fin-production-2028.webp', '#6c9be0'),
-    (A + 'allemagne-dobrindt-schattenfront-espionnage-sabotage-2026.html', 'SÉCURITÉ', 'Le « front de l\u2019ombre »', 'Dobrindt alerte sur l\u2019espionnage et le sabotage en Allemagne.', ACT + 'allemagne-dobrindt-schattenfront-espionnage-sabotage-2026.webp', '#b58ae0'),
-    (A + 'allemagne-bundestag-generaldebatte-haushalt-2027-2026.html', 'BUDGET', 'Le budget record de 2027', 'Merz admet « ne plus avoir l\u2019argent pour tout ».', ACT + 'allemagne-bundestag-generaldebatte-haushalt-2027-2026.webp', '#e68a4a'),
-    (A + 'allemagne-igmetall-accord-metallurgie-4-3-2026.html', 'SOCIAL', 'L\u2019accord de la métallurgie', 'L\u2019IG Metall et les employeurs s\u2019accordent sur +4,3\u00a0% de salaires.', ACT + 'allemagne-igmetall-accord-metallurgie-4-3-2026.webp', '#3fc0b8'),
-    (A + 'de-otan-assemblee-parlementaire-berlin-merz-2026.html', 'DÉFENSE', 'L\u2019OTAN à Berlin', 'Rutte promet de défendre « chaque centimètre carré ».', ACT + 'de-otan-assemblee-parlementaire-berlin-merz-2026.webp', '#d6b24a'),
-    (A + 'allemagne-koalition-der-willigen-berlin-2026.html', 'DIPLOMATIE', 'La Coalition des volontaires', 'Merz la réunit à Berlin, en contrepoids au sommet de Shenzhen.', ACT + 'allemagne-koalition-der-willigen-berlin-2026.webp', '#5fb0e8'),
-    (A + 'allemagne-return-hub-ruanda-2026.html', 'MIGRATION', 'Le Return Hub au Rwanda', 'L\u2019Allemagne et quatre partenaires visent un centre de retour en 2027.', ACT + 'allemagne-return-hub-ruanda-2026.webp', '#d77bb0'),
+    ('la-percee-de-l-afd', 'POLITIQUE', 'La percée de l\u2019AfD', 'Première victoire régionale : le «\u00a0mur coupe-feu\u00a0» tient-il encore\u00a0?', ACT + 'victoire-afd-saxe-anhalt.webp', '#e0525f'),
+    ('le-modele-industriel-en-panne', 'ÉCONOMIE', 'Le modèle industriel en panne', 'BASF, Mercedes, Ford : l\u2019industrie allemande décroche-t-elle\u00a0?', ACT + 'basf-crise-industrielle.webp', '#6c9be0'),
+    ('l-allemagne-se-rearme', 'DÉFENSE', 'L\u2019Allemagne se réarme', 'Service militaire, Ukraine, sabotages russes : le tournant en pratique.', ACT + 'jeunesse-wehrpflicht.webp', '#d6b24a'),
+    ('le-gouvernement-merz-a-l-epreuve', 'INSTITUTIONS', 'Le gouvernement Merz à l\u2019épreuve', 'Coalition fragile, budget record et dette : gouverner sans argent.', ACT + 'allemagne-bundestag-generaldebatte-haushalt-2027-2026.webp', '#e68a4a'),
+    ('le-durcissement-migratoire', 'SOCIÉTÉ', 'Le durcissement migratoire', 'Frontières, retours, Rwanda : dix ans après «\u00a0Wir schaffen das\u00a0».', ACT + 'durcissement-migratoire-securitaire.webp', '#d77bb0'),
+    ('l-energie-talon-d-achille', 'ÉNERGIE', 'L\u2019énergie, talon d\u2019Achille', 'Électricité chère, réseaux, gaz : la transition coûte cher.', ACT + 'allemagne-ultranet-autoroute-electrique-2026.webp', '#3fc0b8'),
+    ('l-allemagne-en-europe', 'DIPLOMATIE', 'L\u2019Allemagne en Europe', 'Merz veut prendre la tête de l\u2019Europe : Ukraine, Trump, Chine.', ACT + 'allemagne-koalition-der-willigen-berlin-2026.webp', '#b58ae0'),
 ]
-SUJ_PAYS = {('de', 'Économie et énergie'): [3, 0, 1, 4], ('de', 'Institutions'): [2], ('de', 'Europe et monde'): [5, 6], ('de', 'Société'): [7]}
+SUJ_PAYS = {('de', 'Institutions'): [0, 3], ('de', 'Société'): [4], ('de', 'Économie et énergie'): [1, 5], ('de', 'Europe et monde'): [2, 6]}
 
 
 def donnees():

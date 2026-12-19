@@ -256,7 +256,8 @@ def page_index():
     sj = ''
     for slg, tag, t, ds, img, ac in SUJETS:
         im = f'<img src="{img}" alt="" loading="lazy">' if img else ''
-        sj += (f'<a class="cx-sujet" href="{sujet_href(slg)}" style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
+        fait = slg.startswith('..') or os.path.exists(os.path.join(BASE, sujet_href(slg)))
+        sj += (f'<a class="cx-sujet" href="{sujet_href(slg)}"{"" if fait else " data-avenir"} style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
                f'</div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
     # à la une
     une = ''
