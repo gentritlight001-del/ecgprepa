@@ -67,6 +67,11 @@
     s = s.replace(/[’‘`´ʼ]/g, "'").replace(/[“”«»]/g, ' ');
     s = s.replace(/(\d)\s*%/g, '$1 percent ').replace(/%/g, ' percent ').replace(/\bper ?cent\b/g, 'percent');
     s = s.replace(/(\d)[\s,.](\d{3})\b/g, '$1$2');
+    /* Symboles de devise : « $33,000 » vaut « 33,000 dollars », « €383,000 » ou « 383 000 € » vaut « 383,000 euros » */
+    var DEV = { '$': 'dollars', '€': 'euros', '£': 'pounds' };
+    s = s.replace(/(?:\bus ?)?([$€£])\s*(\d+(?:[.,]\d+)?(?:\s*(?:million|billion|thousand|trillion)\b)?)/g,
+      function (x, d, n) { return ' ' + n + ' ' + DEV[d] + ' '; });
+    s = s.replace(/(\d)\s*([€£])/g, function (x, c, d) { return c + ' ' + DEV[d] + ' '; });
     s = s.replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not')
       .replace(/\bshan't\b/g, 'shall not').replace(/\bain't\b/g, 'is not').replace(/n't\b/g, ' not')
       .replace(/'ve\b/g, ' have').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/\bi'm\b/g, 'i am')

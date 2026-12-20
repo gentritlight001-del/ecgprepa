@@ -1177,7 +1177,8 @@ window.ECG_THEMES_DONNEES["anglais/2026-12-19"] = {
           "pourquoi": "« Soit » (c'est-à-dire, pour une conversion) : or, that is, i.e. On peut écrire 383,000 euros ou €383,000 ; en anglais, la virgule sépare les milliers.",
           "pts": 0.5,
           "ok": [
-            "(or|that is|that is to say|i e|ie|equivalent to|which is|roughly|about|around|some|equal to|worth|approximately|nearly|almost|amounting to|or about|or around|or roughly|or some|equaling|equalling)( about| around| roughly| some| approximately| nearly)? (eur |euros )?(383000|383 thousand|3 hundred (and )?83 thousand)"
+            "(or|that is|that is to say|i e|ie|equivalent to|which is|roughly|about|around|some|equal to|worth|approximately|nearly|almost|amounting to|or about|or around|or roughly|or some|equaling|equalling)( about| around| roughly| some| approximately| nearly)? (eur |euros )?(383000|383 thousand|3 hundred (and )?83 thousand)",
+            "(383000|383 thousand|3 hundred (and )?83 thousand) (euros|eur)"
           ],
           "fautes": [
             {
