@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "cours",
+"rubrique": "Cours",
+"meta": "HGG 2e année · chapitre 7",
+"titre": "Tensions et conflits en Afrique",
+"url": "deuxieme_annee/hgg/chapitre-7-hgg.html",
+"image": "deuxieme_annee/hgg/images/conf-hero.webp",
+"date": "2026-12-20T09:20:28+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Liban",
@@ -2414,15 +2423,6 @@ window.ECG_NOUVEAUTES = [
 "titre": "Décolonisations et Tiers-Monde",
 "url": "premiere_annee/hgg/chapitre-6/chapitre-6-hgg.html",
 "image": "premiere_annee/hgg/chapitre-6/images/conference-bandung-1955.webp",
-"date": "2026-09-11T19:03:33+00:00"
-},
-{
-"t": "cours",
-"rubrique": "Cours",
-"meta": "HGG 1re année · chapitre 7",
-"titre": "Le monde dans les années 1990",
-"url": "premiere_annee/hgg/chapitre-7/chapitre-7-hgg.html",
-"image": "premiere_annee/hgg/chapitre-7/images/tempete-du-desert-1991.webp",
 "date": "2026-09-11T19:03:33+00:00"
 }
 ];
