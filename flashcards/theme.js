@@ -24,7 +24,7 @@
   };
   var TYPES = {
     grammaire: 'Grammaire', 'faux-sens': 'Faux-sens', contresens: 'Contresens', gallicisme: 'Gallicisme',
-    barbarisme: 'Barbarisme', oubli: 'Oubli', orthographe: 'Orthographe'
+    barbarisme: 'Barbarisme', oubli: 'Oubli', orthographe: 'Orthographe', ponctuation: 'Ponctuation'
   };
 
   function esc(s) {
@@ -310,10 +310,11 @@
         }
       });
       r.ortho.forEach(function () { aj('orthographe', C.FRAPPE); });
+      (r.ponct || []).forEach(function () { aj('ponctuation', C.FRAPPE); });
     });
     return ty;
   }
-  var NOMS = { faux: 'Passage faux', orthographe: 'Orthographe' };
+  var NOMS = { faux: 'Passage faux', orthographe: 'Orthographe', ponctuation: 'Ponctuation' };
   function nomType(c) { return NOMS[c] || TYPES[c] || c; }
   function pageCorrige(R) {
     var T = courant.T, L = LANGUES[courant.langue], res = resultats(R), n = total(res);
@@ -325,7 +326,7 @@
     var nFautes = ordre.reduce(function (a, c) { return a + ty[c].n; }, 0), vides = res.filter(function (r) { return r.vide; }).length;
     var phrase = n >= 17 ? 'Excellent thème.' : n >= 14 ? 'Très bon thème.' : n >= 11 ? 'Bon thème.' : n >= 8 ? 'Thème correct, avec des points à reprendre.' : 'Thème difficile : reprends les explications une à une, elles sont faites pour ça.';
     if (nFautes) phrase += ' Tu perds ' + note(C.arrondi((20 - n))) + ' point' + (20 - n > 1 ? 's' : '') + ' sur ' + pl(nFautes, 'faute') + (vides ? ' et ' + pl(vides, 'phrase non traduite', 'phrases non traduites') : '') +
-      ', surtout ' + ({ grammaire: 'en grammaire', faux: 'sur des passages mal traduits', orthographe: 'en orthographe', 'faux-sens': 'en faux-sens', contresens: 'en contresens', gallicisme: 'en gallicismes', barbarisme: 'en barbarismes', oubli: 'en oublis' }[ordre[0]] || '') + '.';
+      ', surtout ' + ({ grammaire: 'en grammaire', faux: 'sur des passages mal traduits', orthographe: 'en orthographe', ponctuation: 'en ponctuation', 'faux-sens': 'en faux-sens', contresens: 'en contresens', gallicisme: 'en gallicismes', barbarisme: 'en barbarismes', oubli: 'en oublis' }[ordre[0]] || '') + '.';
     else if (vides) phrase += ' Tu perds ' + note(C.arrondi(20 - n)) + ' points sur ' + pl(vides, 'phrase non traduite', 'phrases non traduites') + '.';
     else phrase += ' Aucune faute : rien à reprendre.';
     var legende = ordre.map(function (c) {
@@ -386,13 +387,19 @@
         '<s lang="' + L.lang + '">' + esc(o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.juste) + '</em>',
         t('Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.'), '', ''));
     });
+    (r.ponct || []).forEach(function (o) {
+      num++;
+      if (o.passage) zones.push({ passage: o.passage, c: 'ponctuation', n: num });
+      notes.push(noteMarge(L, num, 'ponctuation', nomType('ponctuation'), C.FRAPPE,
+        '<s lang="' + L.lang + '">' + esc(o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.juste) + '</em>', t(o.regle), '', ''));
+    });
     (r.passagesCartes || []).forEach(function (x, k) {
       if (!connue(courant.langue, r.cartes[k])) return;
       zones.push({ passage: x, c: 'bien' });
       var c = (p.cartes || []).filter(function (y) { return y.id === r.cartes[k]; })[0];
       if (c) notes.push('<div class="t2-note bienvu"><span><strong>Bien vu</strong> · <b lang="' + L.lang + '">' + esc(c.en) + '</b>' + t(' : la carte de tes flashcards est bien remployée.') + '</span></div>');
     });
-    var parfait = !r.vide && r.pts === r.total && !r.ortho.length;
+    var parfait = !r.vide && r.pts === r.total && !r.ortho.length && !(r.ponct || []).length;
     if (r.vide) notes.unshift('<div class="t2-note c-faux"><div class="t2-note-t"><strong>' + t('Pas traduite') + '</strong><span>' + t('−' + note(r.total)) + '</span></div></div>');
     else if (parfait) notes.unshift('<div class="t2-note ok">' + t('Parfait, rien à reprendre.') + '</div>');
     return {

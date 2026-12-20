@@ -20,7 +20,7 @@
   var LANGUE = 'anglais', LECONS = '../premiere_annee/langues/anglais/', VISIBLES = 5;
   function choisirLangue(l) { LANGUE = l; LECONS = '../premiere_annee/langues/' + l + '/'; COUL.bleu = ACCENT[l]; }
   var TYPES = { grammaire: 'Grammaire', gallicisme: 'Gallicisme', 'faux-sens': 'Faux-sens', contresens: 'Contresens',
-    barbarisme: 'Barbarisme', oubli: 'Oubli' };
+    barbarisme: 'Barbarisme', oubli: 'Oubli', ponctuation: 'Ponctuation' };
   var COUL = { vert: '#7fd8ac', bleuc: '#9db4ff', orange: '#f59f5b', bleu: '#3b5bdb' };
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
@@ -78,6 +78,12 @@
         var R = resultat(D, faits[k].date, l), nb = Math.max(1, Math.min(T.phrases.length, +R.nb || R.r.length));
         T.phrases.slice(0, nb).forEach(function (p, i) {
           var r = C.corrigerPhrase(p, R.r[i] || '');
+          (r.ponct || []).forEach(function (o) {
+            total++;
+            var g = types.ponctuation = types.ponctuation || { n: 0, ex: null };
+            g.n++;
+            if (!g.ex) g.ex = { type: 'ponctuation', faux: o.faux, juste: o.juste, regle: o.regle };
+          });
           r.morceaux.forEach(function (m) {
             m.fautes.forEach(function (f) {
               total++;

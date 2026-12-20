@@ -2420,6 +2420,12 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   `{ note: 1 à 5 }`, affiché sous la source dans l'en-tête de `theme.html` (`blocDifficulte` de `theme.js`, CSS `.t2-diff` de
   `themes-2.css`) : étoiles jaunes et niveau (Facile, Abordable, Moyen, Difficile, Très difficile), **sans phrase d'explication**
   (jugée inutile par le propriétaire). À mettre dans **chaque** nouveau thème.
+- **Ponctuation : une faute à part** (demande du propriétaire, 20 décembre 2026), type `ponctuation` (jaune), 0,25 point par règle
+  enfreinte dans la phrase. `ponctuation()` de `theme-correcteur.js` la lit sur le texte tapé, avant la mise en forme : milliers avec
+  un point ou une espace (33.000, 33 000 → 33,000), virgule décimale (2,5 → 2.5), espace avant ; : ! ?, espace avant %, guillemets
+  « ». Les symboles de devise valent le mot : $33,000 = 33,000 dollars (€ euros, £ pounds). Pour un thème littéraire (dialogue…),
+  une faute de ponctuation propre à une phrase s'écrit dans ses `fautes` avec `type: "ponctuation"` et `brut: true` (motifs lus sur
+  le texte tel quel, sans tenir compte des majuscules). Règles écrites pour l'anglais : les adapter au premier thème d'une autre langue.
 - **Chaque phrase tient sur 1 à 3 lignes** (200 caractères au plus, contrôlé par `outils/theme-controle.py`) : une phrase plus
   longue est raccourcie ou coupée en deux (phrase 1 d'Albanese, 301 caractères, coupée en deux le 13 décembre 2026, et la plus
   courte retirée pour rester à 5).

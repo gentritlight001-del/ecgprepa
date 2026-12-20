@@ -110,6 +110,15 @@
     return null;
   }
 
+  /* Faute lue sur le texte tel que l'élève l'a tapé (ponctuation d'un dialogue…) : motifs sensibles à la casse près */
+  function trouveBrut(listes, brut) {
+    for (var i = 0; i < listes.length; i++) {
+      var m = new RegExp(listes[i], 'i').exec(String(brut || ''));
+      if (m) return normaliser(m[0]);
+    }
+    return null;
+  }
+
   /* Distance d'édition limitée (0, 1 ou 2 = « plus de 1 ») */
   function distance1(a, b) {
     if (a === b) return 0;
@@ -160,12 +169,38 @@
   var FRAPPE = 0.25;
   function arrondi(x) { return Math.round(x * 4) / 4; }
 
+  /* Ponctuation (faute à part, 0,25 point par règle enfreinte dans la phrase) : lue sur le texte tapé, avant la mise en forme.
+     Règles de l'anglais ; une faute de ponctuation propre à un thème (dialogue…) s'écrit dans ses fautes avec
+     type « ponctuation » et brut: true (motif lu sur le texte tel quel). */
+  var PONCT = [
+    { re: /\b\d{1,3}(?:\.\d{3})+(?![.,]?\d)/g, juste: function (x) { return x.replace(/\./g, ','); },
+      regle: 'En anglais, la virgule sépare les milliers : 33,000. Avec un point, 33.000 se lit « trente-trois virgule zéro ».' },
+    { re: /\b\d{1,3}(?:[  ]\d{3})+(?![.,]?\d)/g, juste: function (x) { return x.replace(/[  ]/g, ','); },
+      regle: 'En anglais, les milliers se séparent par une virgule, pas par une espace : 409,000.' },
+    { re: /\b\d+,\d{1,2}(?!\d)/g, juste: function (x) { return x.replace(',', '.'); },
+      regle: 'En anglais, la décimale se marque par un point : 2.5 percent, pas 2,5.' },
+    { re: /[\w)”'"]+[  ]+[;:!?]/g, juste: function (x) { return x.replace(/[  ]+/, ''); },
+      regle: 'En anglais, pas d’espace avant ; : ! ? (c’est une règle du français).' },
+    { re: /\d[  ]+%/g, juste: function (x) { return x.replace(/[  ]+/, ''); },
+      regle: 'En anglais, le signe % se colle au nombre : 25%.' },
+    { re: /[«»]/g, juste: function (x) { return x === '«' ? '“' : '”'; },
+      regle: 'En anglais, les guillemets s’écrivent “ ” (ou ' + "' ')" + ', jamais « ».' }
+  ];
+  function ponctuation(brut) {
+    var s = String(brut || ''), out = [];
+    PONCT.forEach(function (p) {
+      var m = s.match(p.re);
+      if (m) out.push({ faux: m.join(', '), juste: m.map(p.juste).join(', '), regle: p.regle, passage: normaliser(m[0]) });
+    });
+    return out;
+  }
+
   /* Corrige une phrase. Renvoie { pts, total, morceaux: [{ etat, pts, fautes, passages }], ortho, cartes,
      passagesCartes } ; les passages (texte mis en forme) servent à surligner la traduction de l'élève. */
   function corrigerPhrase(phrase, brut) {
     var total = (phrase.morceaux || []).reduce(function (s, m) { return s + m.pts; }, 0);
     var texte0 = normaliser(brut);
-    if (!texte0) return { pts: 0, total: total, vide: true, ortho: [], cartes: [],
+    if (!texte0) return { pts: 0, total: total, vide: true, ortho: [], ponct: [], cartes: [],
       morceaux: phrase.morceaux.map(function () { return { etat: 'vide', pts: 0, fautes: [] }; }) };
     var cf = corrigerFrappe(phrase, texte0), texte = cf.texte;
     var morceaux = phrase.morceaux.map(function (m) {
@@ -173,7 +208,7 @@
          « scientists estimate », mais c'est bien la faute qu'il faut signaler. */
       var fs = [], passages = [];
       (m.fautes || []).forEach(function (f) {
-        var t = trouve(f.re || [], texte);
+        var t = f.brut ? trouveBrut(f.re || [], brut) : trouve(f.re || [], texte);
         if (t !== null) { fs.push(f); passages.push(t); }
       });
       if (fs.length) {
@@ -184,13 +219,14 @@
       if (ok !== null) return { etat: 'ok', pts: m.pts, fautes: [], passages: [ok] };
       return { etat: 'inconnu', pts: 0, fautes: [], passages: [] };
     });
-    var pts = morceaux.reduce(function (s, m) { return s + m.pts; }, 0) - FRAPPE * cf.ortho.length;
+    var ponct = ponctuation(brut);
+    var pts = morceaux.reduce(function (s, m) { return s + m.pts; }, 0) - FRAPPE * (cf.ortho.length + ponct.length);
     var cartes = [], passagesCartes = [];
     (phrase.cartes || []).forEach(function (c) {
       var t = c.re ? trouve([c.re], texte) : null;
       if (t !== null) { cartes.push(c.id); passagesCartes.push(t); }
     });
-    return { pts: arrondi(Math.max(0, pts)), total: total, morceaux: morceaux, ortho: cf.ortho, cartes: cartes, passagesCartes: passagesCartes };
+    return { pts: arrondi(Math.max(0, pts)), total: total, morceaux: morceaux, ortho: cf.ortho, ponct: ponct, cartes: cartes, passagesCartes: passagesCartes };
   }
 
   /* Repère, dans le texte d'origine de l'élève, les mots qui correspondent à un passage mis en forme.
@@ -208,7 +244,7 @@
     return null;
   }
 
-  var api = { normaliser: normaliser, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
+  var api = { normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.ECGThemeCorrecteur = api;
 })(typeof window !== 'undefined' ? window : this);
