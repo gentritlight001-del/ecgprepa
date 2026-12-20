@@ -1687,7 +1687,7 @@ window.ECG_THEMES_DONNEES["anglais/2026-12-20"] = {
     }
   ],
   "difficulte": {
-    "note": 3
+    "note": 4
   },
   "image": {
     "src": "flashcards/themes/images/2026-12-20-mine-cuivre.webp",
