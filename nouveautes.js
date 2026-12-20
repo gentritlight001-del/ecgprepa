@@ -1,6 +1,16 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "humanite",
+"rubrique": "Humanité",
+"meta": "Cinéma",
+"titre": "NAZA",
+"url": "humanite/cinema/naza.html",
+"image": "humanite/cinema/images/naza-affiche.webp",
+"portrait": true,
+"date": "2026-12-20T09:46:13+00:00"
+},
+{
 "t": "cours",
 "rubrique": "Cours",
 "meta": "HGG 2e année · chapitre 7",
@@ -1937,16 +1947,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/tank-man-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T09:39:29+00:00"
-},
-{
-"t": "humanite",
-"rubrique": "Humanité",
-"meta": "Art",
-"titre": "D'où venons-nous ? Que sommes-nous ? Où allons-nous ?",
-"url": "humanite/art/d-ou-venons-nous.html",
-"image": "humanite/art/images/d-ou-venons-nous-oeuvre.webp",
-"portrait": false,
-"date": "2026-10-20T08:43:46+00:00"
 },
 {
 "t": "fr",
