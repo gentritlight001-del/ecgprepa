@@ -5,6 +5,8 @@
    Chargé avec ?v=<minute> (cache de Cloudflare, voir CLAUDE.md). */
 window.ECG_THEMES = {
   anglais: [
+    { date: "2026-12-20", titre: "Au Chili, une mine de cuivre arrêtée après une pollution", phrases: 5, media: "Le Figaro",
+      cartes: [], aides: 8 },
     { date: "2026-12-19", titre: "Un militaire coupable d'avoir parié sur la chute de Maduro", phrases: 5, media: "franceinfo",
       cartes: ["ddb9b687cc", "6ada058eb0"], aides: 8 },
     { date: "2026-11-29", titre: "Refoulée par le Costa Rica, Francesca Albanese part pour le Mexique", phrases: 5, media: "Le Monde",
