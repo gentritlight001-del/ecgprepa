@@ -344,18 +344,11 @@
     app.innerHTML = html;
   }
   /* Passage non reconnu : les mots de la traduction attendue absents de la phrase de l'élève */
-  var VIDES = { the: 1, a: 1, an: 1, that: 1 };
-  function manquants(en, brut, L) {
-    var eleve = {};
-    C.normaliser(brut).split(' ').forEach(function (w) { if (w) eleve[w] = 1; });
-    var vus = {}, abs = [];
-    String(en).split(/\s+/).forEach(function (w) {
-      var mot = w.replace(/^[^\w]+|[^\w%]+$/g, ''), n = C.normaliser(mot).split(' ').filter(Boolean);
-      if (!n.length || vus[mot.toLowerCase()]) return;
-      if (n.every(function (x) { return VIDES[x]; })) return;
-      if (n.some(function (x) { return !eleve[x]; })) { vus[mot.toLowerCase()] = 1; abs.push(mot); }
-    });
-    if (!abs.length) return t('Tous les mots attendus sont dans ta phrase : c’est leur ordre, leur forme ou un mot en trop qui change le sens ou la construction.');
+  function manquants(p, k, brut, L) {
+    var mc = p.morceaux[k], trop = C.motEnTrop(p, k, brut);
+    if (trop) return t('Mot en trop : ') + '<b lang="' + L.lang + '">' + esc(trop) + '</b>' + t('. Sans lui, ton passage serait juste.');
+    var abs = C.manquantsPassage(p, k, brut).map(function (w) { return w.replace(/\d{4,}/g, function (n) { return Number(n).toLocaleString('en-US'); }); });
+    if (!abs.length) return t('Les mots indispensables sont dans ta phrase : c’est leur ordre, leur forme ou un mot qui change le sens ou la construction.');
     return t(abs.length > 1 ? 'Absents de ta traduction : ' : 'Absent de ta traduction : ') +
       abs.map(function (w) { return '<b lang="' + L.lang + '">' + esc(w) + '</b>'; }).join(', ') + '.';
   }
@@ -376,7 +369,7 @@
       } else if (m.etat === 'inconnu' && !r.vide) {
         num++;
         notes.push(noteMarge(L, num, 'faux', nomType('faux'), mc.pts,
-          t('« ' + mc.fr + ' »') + ' → <em lang="' + L.lang + '">' + esc(mc.en) + '</em>', manquants(mc.en, brut, L),
+          t('« ' + mc.fr + ' »') + ' → <em lang="' + L.lang + '">' + esc(mc.en) + '</em>', manquants(p, k, brut, L),
           mc.pourquoi ? '<p>' + h(mc.pourquoi) + '</p>' : '', ''));
       }
     });

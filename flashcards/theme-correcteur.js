@@ -244,7 +244,78 @@
     return null;
   }
 
-  var api = { normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
+  /* Pour la note d'un passage faux (theme.js) : mot de trop et mots vraiment absents, cherchés dans la zone de la phrase de
+     l'élève où devrait être le passage (entre les passages voisins reconnus). */
+  function texteEleve(phrase, brut) { return corrigerFrappe(phrase, normaliser(brut)).texte; }
+  function lexiqueMorceau(m) {
+    var lex = {};
+    (m.ok || []).forEach(function (p) { (normaliserMotif(p).replace(/\\[a-zA-Z]/g, ' ').match(/[a-z0-9']+/g) || []).forEach(function (y) { lex[y] = 1; }); });
+    return lex;
+  }
+  function zone(phrase, k, brut) {
+    var mots = texteEleve(phrase, brut).split(' ').filter(Boolean), r = corrigerPhrase(phrase, brut);
+    function pos(pass) {
+      var c = String(pass || '').split(' ').filter(Boolean);
+      for (var a = 0; c.length && a + c.length <= mots.length; a++) {
+        var b = 0; while (b < c.length && mots[a + b] === c[b]) b++;
+        if (b === c.length) return [a, a + c.length];
+      }
+      return null;
+    }
+    var deb = 0, fin = mots.length, x, y;
+    for (x = k - 1; x >= 0; x--) { var p1 = (r.morceaux[x].passages || [])[0], q1 = p1 && pos(p1); if (q1) { deb = q1[1]; break; } }
+    for (y = k + 1; y < r.morceaux.length; y++) { var p2 = (r.morceaux[y].passages || [])[0], q2 = p2 && pos(p2); if (q2) { fin = q2[0]; break; } }
+    if (deb > fin) { deb = 0; fin = mots.length; }
+    return { mots: mots, deb: deb, fin: fin, r: r };
+  }
+  /* Un mot dont le retrait suffit à rendre le passage juste (« nearly » dans « nearly more than ») ; d'abord les mots que
+     le passage ne connaît pas. */
+  function motEnTrop(phrase, k, brut, z) {
+    var m = phrase.morceaux[k]; z = z || zone(phrase, k, brut);
+    var fautes = [], lex = lexiqueMorceau(m), cands = [];
+    (m.fautes || []).forEach(function (f) { if (!f.brut) fautes = fautes.concat(f.re || []); });
+    for (var i = z.deb; i < z.fin; i++) cands.push(i);
+    cands.sort(function (a, b) { return (lex[z.mots[a]] ? 1 : 0) - (lex[z.mots[b]] ? 1 : 0); });
+    for (var n = 0; n < cands.length; n++) {
+      var i2 = cands[n], t = z.mots.slice(0, i2).concat(z.mots.slice(i2 + 1)).join(' ');
+      if (trouve(m.ok || [], t) !== null && trouve(fautes, t) === null) return z.mots[i2];
+    }
+    return null;
+  }
+  /* Mots qui manquent à l'élève pour atteindre la tournure acceptée la plus proche de sa phrase (groupes facultatifs
+     ignorés, synonymes acceptés reconnus) ; [] si tous les mots y sont (c'est alors l'ordre ou la forme). */
+  function manquantsPassage(phrase, k, brut) {
+    var m = phrase.morceaux[k], z = zone(phrase, k, brut), eleve = {};
+    for (var i = z.deb; i < z.fin; i++) eleve[z.mots[i]] = 1;
+    /* un mot en trop d'un autre passage n'appartient pas à celui-ci */
+    z.r.morceaux.forEach(function (mm, j) { if (j !== k && mm.etat === 'inconnu') { var t = motEnTrop(phrase, j, brut); if (t) delete eleve[t]; } });
+    function mots(a) { return (a.replace(/⟦\d+⟧/g, ' ').match(/[a-z0-9']+/g) || []); }
+    function manque(p) {
+      var s = normaliserMotif(p).replace(/\\[a-zA-Z]/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/\{\d*,?\d*\}/g, ' '),
+        lab = [], g;
+      while ((g = /\((?:\?:)?([^()]*)\)(\??)/.exec(s))) {
+        var rep = ' ';
+        if (!g[2]) {
+          var alts = g[1].split('|');
+          var ok = alts.some(function (a) { return !/⟦/.test(a) && mots(a).every(function (y) { return eleve[y]; }); });
+          if (!ok) {
+            var a0 = alts[0], l = mots(a0).filter(function (y) { return !eleve[y]; });
+            (a0.match(/⟦(\d+)⟧/g) || []).forEach(function (q) { l = l.concat(lab[+q.slice(1, -1)]); });
+            lab.push(l.length ? l : mots(a0)); rep = ' ⟦' + (lab.length - 1) + '⟧ ';
+          }
+        }
+        s = s.slice(0, g.index) + rep + s.slice(g.index + g[0].length);
+      }
+      var out = mots(s).filter(function (y) { return !eleve[y]; });
+      (s.match(/⟦(\d+)⟧/g) || []).forEach(function (q) { out.push(lab[+q.slice(1, -1)].join(' ')); });
+      return out.filter(function (x, n, t) { return x && t.indexOf(x) === n; });
+    }
+    var best = null;
+    (m.ok || []).forEach(function (p) { var l = manque(p); if (!best || l.length < best.length) best = l; });
+    return best || [];
+  }
+
+  var api = { motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.ECGThemeCorrecteur = api;
 })(typeof window !== 'undefined' ? window : this);
