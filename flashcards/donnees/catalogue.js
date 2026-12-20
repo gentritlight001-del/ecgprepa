@@ -794,6 +794,40 @@ window.ECG_FC_CATALOGUE = [
   "v": "47bc3de18c"
  },
  {
+  "id": "hgg2-ch7",
+  "matiere": "hgg",
+  "annee": 2,
+  "num": 7,
+  "type": "cours",
+  "titre": "Tensions et conflits en Afrique",
+  "court": "Chapitre 7",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "deuxieme_annee/hgg/chapitre-7-hgg.html",
+  "img": "deuxieme_annee/hgg/vignettes/chapitre-7.webp",
+  "photo": "deuxieme_annee/hgg/images/conf-hero.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Des conflits de natures diverses, de plus en plus enchevêtrés",
+    "n": 49
+   },
+   {
+    "id": "II",
+    "nom": "II · Les moteurs et les enjeux des conflits",
+    "n": 16
+   },
+   {
+    "id": "III",
+    "nom": "III · Les enjeux géopolitiques de la paix",
+    "n": 20
+   }
+  ],
+  "n": 85,
+  "v": "48e51ddf45"
+ },
+ {
   "id": "humanite-cours1",
   "matiere": "humanite",
   "annee": 0,
