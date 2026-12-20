@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinéma — NAZA</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+  :root {
+    --c: #2b2d33;          /* couleur de la fiche */
+    --c-soft: #e9e9ec;
+    --fond: #f5f4f0;
+    --carte: #ffffff;
+    --encre: #18181b;
+    --texte: #3f3f46;
+    --discret: #52525b;
+    --ligne: #e4e2dc;
+    --titre: 'Bricolage Grotesque', system-ui, sans-serif;
+    --corps: 'Newsreader', Georgia, serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fond); color: var(--encre); font-family: var(--corps); font-size: 1.125rem; line-height: 1.65; min-height: 100vh; }
+  strong { font-weight: 600; color: var(--encre); }
+  a { color: inherit; }
+
+  /* ─── Barre du haut ─── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 48px; background: var(--carte); border-bottom: 1px solid var(--ligne);
+    position: sticky; top: 0; z-index: 100; font-family: var(--titre);
+  }
+  .nav-logo { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+  .nav-logo a { color: var(--encre); text-decoration: none; }
+  .breadcrumb { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: calc(100% - 420px); display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; overflow: hidden; font-size: 0.85rem; color: var(--discret); }
+  .breadcrumb .current { overflow: hidden; text-overflow: ellipsis; }
+  .breadcrumb a { text-decoration: none; }
+  .breadcrumb a:hover { color: var(--c); }
+  .breadcrumb .sep { color: #a1a1aa; }
+  .breadcrumb .current { color: var(--encre); }
+
+  /* ─── Bandeau ─── */
+  .ch-hero { position: relative; background: var(--c); color: #fff; padding: 56px 48px 84px; overflow: hidden; }
+  .ch-hero-fond { display: none; }
+  .ch-hero-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; }
+  .ch-hero-texte { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .chap-label { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--titre); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .chap-label span { background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 999px; }
+  .ch-hero h1 { font-family: var(--titre); font-weight: 800; font-size: calc(var(--t, 1) * clamp(3rem, 8vw, 6rem)); line-height: 0.95; letter-spacing: -0.02em; }
+  .ch-hero .meta { font-family: var(--titre); font-size: 1.2rem; font-weight: 500; opacity: 0.92; }
+  .ch-hero .pitch { max-width: 620px; font-size: 1.3rem; line-height: 1.5; }
+  .ch-hero-visuel { flex: 0 0 240px; max-width: 100%; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .ch-hero-visuel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ─── L'essentiel ─── */
+  .essentiel {
+    position: relative; max-width: 1040px; margin: -44px auto 0; background: var(--carte); border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(24,24,27,0.10); padding: 28px 32px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px;
+  }
+  .essentiel-wrap { padding: 0 48px; }
+  .essentiel-these { flex: 999 1 420px; min-width: 0; }
+  .etiquette { font-family: var(--titre); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
+  .essentiel-these p { margin-top: 6px; font-size: 1.35rem; line-height: 1.4; font-weight: 600; }
+  .notions { flex: 1 1 300px; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .notions li { font-family: var(--titre); font-size: 0.92rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; background: var(--c-soft); color: var(--c); }
+
+  /* ─── Corps ─── */
+  .page { max-width: 820px; margin: 0 auto; padding: 64px 48px 72px; }
+
+  .content { display: flex; flex-direction: column; gap: 64px; }
+  .hgg-part { scroll-margin-top: 90px; }
+  .hgg-part-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .hgg-part-num { font-family: var(--titre); font-weight: 800; font-size: 2.1rem; line-height: 1.1; color: var(--c); }
+  .hgg-part-title { font-family: var(--titre); font-weight: 800; font-size: 2.1rem; line-height: 1.1; letter-spacing: -0.01em; }
+  .hgg-section { margin-top: 32px; scroll-margin-top: 90px; }
+  .hgg-section-title { font-family: var(--titre); font-weight: 700; font-size: 1.35rem; line-height: 1.25; margin-bottom: 12px; }
+  .hgg-section-title .num { color: var(--c); margin-right: 6px; }
+  .content p { color: var(--texte); margin-bottom: 16px; }
+  .content p:last-child { margin-bottom: 0; }
+
+  .hgg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 8px 0 24px; }
+  .hgg-stat-cell { background: var(--carte); border-radius: 12px; padding: 18px 20px; }
+  .hgg-stat-num { display: block; font-family: var(--titre); font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--c); }
+  .hgg-stat-label { margin-top: 6px; font-family: var(--titre); font-size: 0.88rem; color: var(--discret); }
+
+  .carte { background: var(--carte); border-radius: 14px; padding: 22px 26px; margin: 20px 0; }
+  .carte h3 { font-family: var(--titre); font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .carte p { font-size: 1.05rem; }
+  .carte .etiquette { margin-bottom: 8px; }
+  .surligne { background: var(--c-soft); border-radius: 14px; padding: 20px 24px; margin: 20px 0; color: #1c1d22; font-size: 1.08rem; }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 20px 0; }
+  .duo .carte { margin: 0; }
+  .duo .carte.pleine { background: var(--c); }
+  .duo .carte.pleine h3, .duo .carte.pleine p { color: #fff; }
+  .sujets { background: var(--carte); border-radius: 16px; margin-top: 16px; overflow: hidden; }
+  .sujet + .sujet { border-top: 1px solid var(--ligne); }
+  .sujet summary { list-style: none; display: flex; gap: 14px; align-items: baseline; padding: 16px 22px; cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.08rem; line-height: 1.35; }
+  .sujet summary::-webkit-details-marker { display: none; }
+  .sujet summary .n { flex: 0 0 auto; font-weight: 800; color: var(--c); }
+  .sujet summary .q { flex: 1; }
+  .sujet summary::after { content: '+'; flex: 0 0 auto; font-size: 1.3rem; line-height: 1; color: var(--c); transition: transform 0.2s; }
+  .sujet[open] summary::after { transform: rotate(45deg); }
+  .sujet summary:hover .q { color: var(--c); }
+  .sujet-corps { padding: 0 22px 18px 58px; }
+  .sujet-corps p { font-size: 1.02rem; margin-bottom: 10px; }
+  .sujet-corps .reperes { font-family: var(--titre); font-size: 0.88rem; line-height: 1.5; color: var(--discret); display: flex; flex-direction: column; gap: 4px; }
+  .sujet-corps .reperes b { color: var(--c); font-weight: 700; }
+  .sujet a { color: var(--c); text-decoration: underline; text-underline-offset: 2px; }
+
+  .copie { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+  .copie .carte { margin: 0; }
+  .retenir { flex: 1 1 100%; min-width: 0; }
+  .retenir ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 1.05rem; color: var(--texte); }
+  .rapprocher { flex: 1 1 100%; min-width: 0; background: var(--c) !important; }
+  .rapprocher .etiquette, .rapprocher p, .rapprocher em { color: #fff; }
+  .rapprocher .etiquette { opacity: 0.85; }
+  .rapprocher strong, .rapprocher a, .duo .carte.pleine strong { color: #fff; }
+
+  /* ─── Fin de page ─── */
+  .fin { border-top: 1px solid var(--ligne); background: var(--carte); padding: 24px 48px; }
+  .fin-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--titre); font-size: 0.95rem; }
+  .fin a { text-decoration: none; padding: 12px 0; }
+  .fin a:hover { color: var(--c); }
+  .bouton-lu { font: 700 0.95rem var(--titre); color: #fff; background: var(--c); border: 1.5px solid var(--c); border-radius: 999px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+  .bouton-lu.fait { background: transparent; color: var(--c); }
+
+  .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--encre); color: #fff; border: none; border-radius: 50%; font-size: 1.1rem; cursor: pointer; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; z-index: 99; }
+  .back-to-top.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+  }
+  @media (max-width: 760px) {
+    .breadcrumb { display: none; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 12px 16px; }
+    .breadcrumb { display: none; }
+    .ch-hero { padding: 36px 16px 72px; }
+    .ch-hero-visuel { flex-basis: 160px; }
+    .essentiel-wrap { padding: 0 16px; }
+    .essentiel { padding: 22px 20px; }
+    .page { padding: 40px 16px 56px; }
+    .fin { padding: 20px 16px; }
+    .sujet summary { padding: 14px 16px; }
+    .sujet-corps { padding: 0 16px 16px; }
+    .hgg-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .hgg-stat-cell { padding: 14px 12px; }
+    .hgg-stat-num { font-size: 1.6rem; }
+  }
+
+  @media print {
+    .sujet-corps { display: block !important; }
+    @page { size: A4; margin: 16mm 14mm; }
+    nav, .back-to-top, .fin, .ch-hero-visuel { display: none !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10pt; }
+    .ch-hero { padding: 1rem 1.2rem; }
+    .ch-hero h1 { font-size: 22pt; }
+    .essentiel { margin: 0.6rem 0; box-shadow: none; border: 1pt solid var(--ligne); }
+    .page { display: block; padding: 0.6rem 0; }
+    .content { gap: 1.2rem; }
+    .carte, .hgg-stat-cell { border: 1pt solid var(--ligne); break-inside: avoid; }
+    .surligne, .duo, .sujet { break-inside: avoid; }
+  }
+</style>
+<link rel="stylesheet" href="../../barre-section.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NAZA">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/humanite/humanite-cinema-naza.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NAZA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/humanite/humanite-cinema-naza.jpg">
+<meta name="description" content="De nuit, sur les toits de Tel-Aviv, vingt-quatre militaires israéliens racontent la guerre de Gaza vue des écrans : des cibles choisies par une machine…">
+<link rel="canonical" href="https://ecg-prepa.fr/humanite/cinema/naza.html">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="sn sn-hum">
+  <div class="nav-logo sn-logo"><a href="../../index.html">ECG Prépa</a></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../index.html"><span>Accueil</span></a>
+    <span class="sep">›</span>
+    <a href="../../humanite.html"><span>L'Humanité</span></a>
+    <span class="sep">›</span>
+    <a href="cinema.html"><span>Cinéma</span></a>
+    <span class="sep">›</span>
+    <span class="current">NAZA</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<!-- HERO -->
+<div class="ch-hero">
+  <div class="ch-hero-fond" style="background-image:url('images/naza-affiche.webp')" aria-hidden="true"></div>
+    <div class="ch-hero-inner">
+    <figure class="ch-hero-visuel"><img src="images/naza-affiche.webp" alt="Affiche : NAZA" loading="eager"></figure>
+        <div class="ch-hero-texte">
+      <div class="chap-label"><span>Cinéma</span><span>L'Humanité</span></div>
+      <h1>NAZA</h1>
+      <p class="meta">Yuval Abraham et Rachel Szor · 2026 · Documentaire</p>
+      <p class="pitch">De nuit, sur les toits de Tel-Aviv, vingt-quatre militaires israéliens racontent la guerre de Gaza vue des écrans&nbsp;: des cibles choisies par une machine, des morts comptés en «&nbsp;NAZA&nbsp;».</p>
+    </div>
+  </div>
+</div>
+
+<!-- L'ESSENTIEL -->
+<div class="essentiel-wrap">
+  <section class="essentiel" aria-label="L'essentiel">
+    <div class="essentiel-these">
+      <div class="etiquette">L'essentiel en une phrase</div>
+      <p>Quand un sigle remplace les morts et qu'une machine propose les cibles, la responsabilité se dilue&nbsp;: il faut que des hommes parlent pour qu'elle redevienne humaine.</p>
+    </div>
+    <ul class="notions" aria-label="Notions du thème">
+      <li>La mort réduite à un chiffre</li>
+      <li>La machine et la responsabilité</li>
+      <li>Témoigner contre les siens</li>
+    </ul>
+  </section>
+</div>
+
+<div class="page">
+
+<div class="content">
+
+<section class="hgg-part" id="intro">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
+
+    <p><strong>NAZA</strong> est un film documentaire de <strong>Yuval Abraham</strong> et <strong>Rachel Szor</strong>, deux des quatre réalisateurs palestiniens et israéliens de <em>No Other Land</em>, Oscar du meilleur documentaire en 2025. Produit avec le quotidien britannique <strong>The Guardian</strong> (le cinéaste Jonathan Glazer en est producteur exécutif), il a été présenté en compétition à la <strong>Mostra de Venise</strong> le 10 septembre 2026, seul documentaire en lice, et y a reçu le <strong>Prix spécial du jury</strong> le 12 septembre. Après sa sortie en salles, The Guardian l'a mis en ligne gratuitement.</p>
+  <div class="hgg-stats">
+<div class="hgg-stat-cell"><span class="hgg-stat-num">24</span><div class="hgg-stat-label">Militaires et agents du renseignement interrogés</div></div>
+<div class="hgg-stat-cell"><span class="hgg-stat-num">3 ans</span><div class="hgg-stat-label">D'enquête et de tournage, en secret</div></div>
+<div class="hgg-stat-cell"><span class="hgg-stat-num">80 min</span><div class="hgg-stat-label">Durée du film, en hébreu</div></div>
+</div>
+    <p>Le titre est un <strong>sigle de l'armée israélienne</strong> qui désigne les dommages collatéraux, c'est-à-dire, selon un des témoins, le nombre de civils dont la mort est prévue lors d'une frappe. Le film demande ce que devient l'humanité de ceux qui font la guerre, et de ceux qu'elle tue, quand la mort se compte en sigles et que les cibles sortent d'un ordinateur. Pour le contexte historique, voir le <a href="../../deuxieme_annee/hgg/chapitre-4-hgg.html">chapitre 4 d'HGG de 2e année</a> sur le Proche et le Moyen-Orient.</p>
+</section>
+
+<section class="hgg-part" id="p1">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">2.</span><span class="hgg-part-title">Le dispositif du film</span></h2>
+
+  <div class="hgg-section" id="s1-1">
+    <h3 class="hgg-section-title"><span class="num">2.1</span>Des voix dans la nuit de Tel-Aviv</h3>
+
+    <p>Le film repose presque entièrement sur des <strong>entretiens</strong>. Vingt-quatre anciens soldats, officiers et agents du renseignement parlent dans l'ombre, la nuit, sur des toits et des balcons de Tel-Aviv&nbsp;; leurs visages et leurs voix ont été modifiés pour qu'on ne puisse pas les reconnaître. Derrière eux brillent les tours et les hôtels de la ville, à moins de quatre-vingts kilomètres de Gaza.</p>
+    <div class="surligne">Le décor fait sens&nbsp;: la guerre est racontée depuis une ville en paix, illuminée, par des hommes qui l'ont souvent menée de loin, devant des écrans. Le spectateur ne voit pas les morts&nbsp;; il entend ceux qui les ont comptés.</div>
+    <p>Les témoins parlent tantôt avec honte, tantôt avec fierté. Certains disent leur malaise, l'un se dit «&nbsp;mal à l'aise&nbsp;» d'avoir contribué à un système de ciblage&nbsp;; un autre se justifie&nbsp;: «&nbsp;Si je n'avais pas été là, quelqu'un d'autre l'aurait fait.&nbsp;» Le film ne commente pas, il laisse coexister ces paroles.</p>
+  </div>
+
+  <div class="hgg-section" id="s1-2">
+    <h3 class="hgg-section-title"><span class="num">2.2</span>Un mot pour ne pas dire «&nbsp;morts&nbsp;»</h3>
+
+    <p>Un témoin explique le mot qui donne son titre au film&nbsp;: si une frappe tue quinze civils, on dit «&nbsp;15 NAZA&nbsp;»&nbsp;; on ne dit pas «&nbsp;quinze personnes tuées&nbsp;», encore moins «&nbsp;des femmes et des enfants&nbsp;». Un autre raconte que «&nbsp;vingt NAZA&nbsp;» est devenu <strong>la norme admise</strong> pour viser un simple combattant du Hamas, et se souvient d'une frappe pour laquelle la mort de 500 civils avait été autorisée pour une seule cible.</p>
+    <div class="carte">
+      <div class="etiquette">Le langage qui efface</div>
+      <p>Le sigle transforme des personnes en une quantité, une ligne dans un calcul de coût et de bénéfice. Ce vocabulaire technique ne cache rien&nbsp;: tout le monde sait ce qu'il désigne. Il sert plutôt à rendre la décision supportable pour celui qui la prend, en tenant à distance le visage de ceux qui vont mourir.</p>
+    </div>
+    <div class="surligne">Le film fait ainsi du langage le premier lieu de la déshumanisation&nbsp;: avant d'être tué, l'autre est déjà réduit à un nombre.</div>
+  </div>
+
+</section>
+
+<section class="hgg-part" id="p2">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">3.</span><span class="hgg-part-title">Ce que le film donne à penser</span></h2>
+
+  <div class="hgg-section" id="s2-1">
+    <h3 class="hgg-section-title"><span class="num">3.1</span>La machine qui désigne&nbsp;: qui est responsable&nbsp;?</h3>
+
+    <p>Plusieurs témoins décrivent <strong>Lavender</strong>, un système d'intelligence artificielle qui, à partir des données de surveillance, désigne des combattants présumés du Hamas à frapper. L'un dit qu'il a signalé jusqu'à <strong>70 000 numéros de téléphone</strong>&nbsp;: «&nbsp;Chaque téléphone qu'on localisait, on pouvait le bombarder.&nbsp;» Un officier se dit prêt à accepter que la machine se trompe une fois sur sept environ (15&nbsp;%). Un autre raconte qu'elle a un jour désigné une femme de 80 ans, tuée avec sa famille.</p>
+    <div class="duo">
+      <div class="carte">
+        <h3>La décision fragmentée</h3>
+        <p>La machine propose, l'analyste valide, l'officier autorise, le pilote frappe&nbsp;: chacun n'accomplit qu'un maillon et peut se dire que la décision est ailleurs. «&nbsp;Mon rôle est purement technique&nbsp;», dit l'un d'eux.</p>
+      </div>
+      <div class="carte pleine">
+        <h3>La version de l'armée</h3>
+        <p>L'armée israélienne «&nbsp;rejette catégoriquement&nbsp;» ces accusations, juge invérifiable l'identité des témoins et affirme que les frappes sont décidées par des humains, et non par l'intelligence artificielle.</p>
+      </div>
+    </div>
+    <div class="surligne">Le film pose une question qui dépasse Gaza&nbsp;: une machine ne peut pas être coupable. Si elle choisit et que l'homme ne fait que confirmer, la responsabilité risque de ne plus appartenir à personne. Garder l'humain «&nbsp;dans la boucle&nbsp;» ne suffit pas s'il n'y exerce plus son jugement.</div>
+  </div>
+
+  <div class="hgg-section" id="s2-2">
+    <h3 class="hgg-section-title"><span class="num">3.2</span>La guerre à distance, «&nbsp;comme un jeu vidéo&nbsp;»</h3>
+
+    <p>«&nbsp;Les cibles, c'est comme un jeu vidéo, parce que tout se fait à distance&nbsp;», dit un témoin. Un autre rappelle que chaque immeuble de Gaza est numéroté, chaque étage répertorié. La surveillance donne une connaissance intime des personnes visées&nbsp;: «&nbsp;Je pirate le téléphone d'une fillette de 12 ans&nbsp;», raconte un agent du renseignement, avant d'ajouter qu'on la tue ensuite. Un autre dit avoir entendu «&nbsp;les derniers instants de la vie d'une personne&nbsp;».</p>
+    <div class="carte">
+      <div class="etiquette">Tout savoir sans rien voir</div>
+      <p>Le paradoxe du film tient là&nbsp;: jamais un combattant n'a su autant de choses sur ceux qu'il frappe (leur téléphone, leur maison, leurs proches), et jamais il ne les a aussi peu rencontrés. La distance supprime le face-à-face qui, selon Emmanuel Levinas, fait naître l'interdit de tuer&nbsp;: on connaît une personne par ses données, on ne voit plus son visage.</p>
+    </div>
+    <p>Le film rappelle aussi d'où vient cette guerre. Plusieurs témoins évoquent la colère après le massacre commis par le Hamas le <strong>7 octobre 2023</strong>&nbsp;: «&nbsp;Après le 7 octobre, tout le monde répétait&nbsp;: il n'y a pas d'innocents à Gaza.&nbsp;» La rage collective et la technique se sont ajoutées l'une à l'autre.</p>
+  </div>
+
+  <div class="hgg-section" id="s2-3">
+    <h3 class="hgg-section-title"><span class="num">3.3</span>Parler contre les siens</h3>
+
+    <p>Ces hommes ont accepté de parler en sachant ce qu'ils risquaient. L'un d'eux résume le trouble qui traverse le film&nbsp;: «&nbsp;Je vois toujours les nazis comme le mal&nbsp;; mais alors, moi, qu'est-ce que je suis&nbsp;?&nbsp;» Le témoignage n'efface pas les actes, mais il rend aux morts une existence que le sigle leur retirait&nbsp;: quelqu'un, dans le camp de ceux qui ont tiré, dit qu'ils étaient des personnes.</p>
+    <div class="duo">
+      <div class="carte">
+        <h3>Une parole qui coûte</h3>
+        <p>Le ministre israélien de la Culture a menacé de retirer leur nationalité aux deux réalisateurs pour «&nbsp;trahison&nbsp;»&nbsp;; aucune salle israélienne n'a accepté de projeter le film, et le gouvernement en a diffusé une réponse, <em>Naza&nbsp;: The Real Story</em>.</p>
+      </div>
+      <div class="carte">
+        <h3>Une parole à examiner</h3>
+        <p>Les témoins sont anonymes et leurs récits ne peuvent pas être vérifiés un à un par le spectateur. Le film s'appuie sur trois ans d'enquête et plus de cent sources&nbsp;; l'armée conteste. L'esprit critique consiste à tenir compte des deux.</p>
+      </div>
+    </div>
+    <p>En recevant leur prix à Venise, Yuval Abraham a expliqué le sens de leur démarche&nbsp;: «&nbsp;Nous pensons que le déni d'un crime est ce qui l'aide à durer.&nbsp;» Témoigner contre son propre camp devient alors, pour eux, une manière de rester fidèle à une humanité commune plutôt qu'à une appartenance.</p>
+  </div>
+
+</section>
+
+<section class="hgg-part" id="p3">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">4.</span><span class="hgg-part-title">Pistes pour la dissertation</span></h2>
+
+  <div class="hgg-section" id="s3-1">
+    <h3 class="hgg-section-title">NAZA face à cinq sujets sur l'Humanité</h3>
+    <p>Cliquez sur un sujet pour l'argument à développer, le passage à citer et sa place dans le plan.</p>
+
+    <div class="sujets">
+      <details class="sujet">
+        <summary><span class="n">01</span><span class="q">La technique nous rend-elle inhumains&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>Dans <em>NAZA</em>, un système d'intelligence artificielle, Lavender, propose les cibles à frapper à partir de données de surveillance&nbsp;; des officiers acceptent qu'il se trompe une fois sur sept. La technique n'est pas cruelle par elle-même, mais elle change la place de l'homme&nbsp;: il ne choisit plus, il valide. La distance et la vitesse rendent la décision plus facile à prendre et plus difficile à attribuer. Le film invite à nuancer&nbsp;: ce n'est pas la machine qui déshumanise, c'est l'usage qui fait d'elle un alibi.</p>
+          <div class="reperes"><span><b>Scène à citer&nbsp;:</b> Un témoin explique que chaque téléphone localisé par le système pouvait être bombardé.</span><span><b>Dans le plan&nbsp;:</b> En partie critique&nbsp;: la technique comme alibi qui dilue la responsabilité, plus que comme cause de l'inhumain.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">02</span><span class="q">Les mots peuvent-ils déshumaniser&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>«&nbsp;On dit 15 NAZA, on ne dit pas quinze personnes tuées&nbsp;» : le sigle militaire qui donne son titre au film remplace les morts par une quantité. «&nbsp;Vingt NAZA&nbsp;» devient une norme, un seuil administratif. Ce langage ne cache pas la réalité à ceux qui l'emploient&nbsp;; il la rend supportable. Le film montre que la déshumanisation commence dans le vocabulaire, bien avant l'acte, comme l'avaient déjà relevé les historiens du langage des régimes criminels.</p>
+          <div class="reperes"><span><b>Scène à citer&nbsp;:</b> Un témoin explique le sens du mot NAZA et le seuil de «&nbsp;vingt NAZA&nbsp;» devenu la norme.</span><span><b>Dans le plan&nbsp;:</b> En première partie&nbsp;: le langage comme premier instrument de la déshumanisation.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">03</span><span class="q">Obéir dispense-t-il d'être responsable&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>«&nbsp;Mon rôle est purement technique&nbsp;», «&nbsp;si je n'avais pas été là, quelqu'un d'autre l'aurait fait&nbsp;»&nbsp;: plusieurs témoins se réfugient derrière leur fonction et derrière les ordres officiels. Mais le fait même qu'ils parlent, parfois avec honte, prouve qu'ils savaient juger ce qu'ils faisaient. Le film rejoint la leçon d'Arendt dans <em>Eichmann à Jérusalem</em>&nbsp;: la chaîne de commandement répartit les tâches, elle ne supprime pas la responsabilité de chacun.</p>
+          <div class="reperes"><span><b>Scène à citer&nbsp;:</b> Un témoin se demande, s'il voit toujours les nazis comme le mal, ce qu'il est lui-même.</span><span><b>Dans le plan&nbsp;:</b> En partie de discussion&nbsp;: la responsabilité qui subsiste sous l'obéissance.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">04</span><span class="q">Peut-on être humain en temps de guerre&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>La guerre suspend les règles ordinaires&nbsp;: après le 7 octobre 2023, disent les témoins, «&nbsp;tout le monde répétait qu'il n'y avait pas d'innocents à Gaza&nbsp;». Le droit de la guerre repose pourtant sur cette distinction entre combattants et civils, que le calcul des NAZA rend négociable. Le film montre aussi l'inverse&nbsp;: des soldats qui, après coup, refusent de se taire. On peut le rapprocher de <a href="valse-avec-bachir.html"><em>Valse avec Bachir</em></a>, où un ancien soldat israélien retrouve la mémoire de Sabra et Chatila.</p>
+          <div class="reperes"><span><b>Scène à citer&nbsp;:</b> Un témoin rapporte que la mort de 500 civils avait été autorisée pour une seule cible.</span><span><b>Dans le plan&nbsp;:</b> En dépassement&nbsp;: l'humanité qui revient par la conscience et le témoignage, après l'acte.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">05</span><span class="q">Témoigner, est-ce trahir&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>Les réalisateurs, israéliens, ont été accusés de «&nbsp;trahison&nbsp;» et menacés de perdre leur nationalité&nbsp;; aucune salle de leur pays n'a montré le film. Pour eux, au contraire, «&nbsp;le déni d'un crime est ce qui l'aide à durer&nbsp;». Le film oppose deux fidélités&nbsp;: à son camp, ou à l'humanité commune des victimes. On peut aussi retourner la question&nbsp;: un témoignage anonyme, invérifiable un à un, oblige le spectateur à exercer son propre jugement plutôt qu'à croire sur parole.</p>
+          <div class="reperes"><span><b>Scène à citer&nbsp;:</b> Le discours de Yuval Abraham à Venise, le 12 septembre 2026.</span><span><b>Dans le plan&nbsp;:</b> En élargissement&nbsp;: le témoin comme gardien d'une humanité qui dépasse l'appartenance.</span></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="hgg-section" id="s3-2">
+    <div class="copie">
+      <div class="carte retenir">
+        <div class="etiquette">Idées à retenir</div>
+        <ol>
+          <li>Le <strong>langage technique</strong> («&nbsp;15 NAZA&nbsp;») réduit les morts à une quantité et rend la décision de tuer supportable pour celui qui la prend.</li>
+          <li>Quand une <strong>machine propose les cibles</strong> et que l'homme ne fait que valider, la responsabilité se dilue entre tous et risque de n'appartenir à personne.</li>
+          <li>La <strong>guerre à distance</strong> donne tout savoir de l'autre (ses données, sa maison) sans jamais voir son visage.</li>
+          <li><strong>Témoigner contre son camp</strong> rend aux victimes leur statut de personnes, mais un témoignage anonyme demande aussi l'exercice du jugement critique.</li>
+        </ol>
+      </div>
+      <div class="carte rapprocher">
+        <div class="etiquette">À rapprocher</div>
+        <p>Jonathan Glazer, <em>La Zone d'intérêt</em> (2023)&nbsp;: le producteur exécutif de <em>NAZA</em> filmait la vie paisible de la famille du commandant d'Auschwitz, de l'autre côté du mur du camp, sans jamais montrer les victimes. Les deux films ont en commun le <strong>hors-champ</strong>&nbsp;: l'horreur n'est pas montrée, elle s'entend, dans un décor tranquille (le jardin des Höss, les toits illuminés de Tel-Aviv), et le crime y apparaît comme une affaire d'organisation. La différence éclaire <em>NAZA</em>&nbsp;: Glazer reconstitue un passé par la fiction, alors qu'Abraham et Szor recueillent la parole d'acteurs vivants d'une guerre en cours, qui jugent eux-mêmes ce qu'ils ont fait.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /content -->
+</div><!-- /page -->
+
+<footer class="fin">
+  <div class="fin-inner">
+    <a href="cinema.html">← Toutes les fiches cinéma</a>
+    <button type="button" class="bouton-lu" id="boutonLu">J'ai lu cette fiche</button>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+
+<script>
+  // « J'ai lu cette fiche », gardé dans le navigateur
+  const CLE = 'ecg-humanite-fiches-lues';
+  const ID = 'cinema/naza';
+  const lu = document.getElementById('boutonLu');
+  function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } }
+  function majLu() {
+    const fait = lire().includes(ID);
+    lu.classList.toggle('fait', fait);
+    lu.textContent = fait ? '✓ Fiche lue' : "J'ai lu cette fiche";
+  }
+  lu.addEventListener('click', () => {
+    let l = lire();
+    l = l.includes(ID) ? l.filter(x => x !== ID) : l.concat(ID);
+    try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
+    majLu();
+  });
+  majLu();
+
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
