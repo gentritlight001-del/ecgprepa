@@ -406,7 +406,7 @@ IMAGES = {
 SUJETS = [
     ('les-legislatives-du-29-n', 'ÉLECTION', 'Les législatives du 29-N', 'La droite gagne, Feijóo a besoin de Vox pour gouverner.', ACT + 'espagne-elections-legislatives-29n-droite-majorite-2026.webp', '#e0525f'),
     ('la-droitisation-de-l-amerique-latine', 'POLITIQUE', 'La droitisation de l’Amérique latine', 'Milei, Kast, De la Espriella : pourquoi la droite gagne partout.', ACT + 'chili-escudo-americas.webp', '#6c9be0'),
-    ('la-crise-migratoire', 'SOCIÉTÉ', 'La crise migratoire', 'Canaries, Ceuta, exode vénézuélien et expulsions américaines.', ACT + 'ceuta-crise-migratoire-espagne.webp', '#3fc0b8'),
+    ('la-crise-migratoire', 'SOCIÉTÉ', 'La crise migratoire en Espagne', 'Régularisation, Canaries, Ceuta et législatives du 29-N.', ACT + 'espagne-el-hierro-urgence-sociale-cayucos-2026.webp', '#0e7490'),
     ('le-venezuela-apres-maduro', 'CRISE', 'Le Venezuela après Maduro', 'Maduro capturé, le chavisme reste : une transition sans date.', ACT + 'venezuela-maduro-immunite-refusee-2026.webp', '#d6b24a'),
     ('la-tentation-bukele', 'SÉCURITÉ', 'La tentation Bukele', 'Le modèle sécuritaire du Salvador et ses imitateurs.', ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp', '#9aa6b8'),
     ('la-crise-du-logement-en-espagne', 'SOCIÉTÉ', 'La crise du logement en Espagne', 'Loyers, tourisme, fonds : pourquoi se loger est devenu si dur.', 'sujets/images/logement-pah-pancarte.webp', '#d77bb0'),
