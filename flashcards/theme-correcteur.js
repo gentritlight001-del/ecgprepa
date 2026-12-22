@@ -315,7 +315,10 @@
     return best || [];
   }
 
-  var api = { motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
+  /* Les mots de la phrase de l'élève où devrait être le passage k (entre les passages voisins reconnus), pour le souligner */
+  function zonePassage(phrase, k, brut) { var z = zone(phrase, k, brut); return z.mots.slice(z.deb, z.fin).join(' '); }
+
+  var api = { zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.ECGThemeCorrecteur = api;
 })(typeof window !== 'undefined' ? window : this);
