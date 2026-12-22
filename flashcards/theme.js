@@ -259,6 +259,15 @@
       if (!r) return;
       for (var a = r[0]; a <= r[1]; a++) if (zoneDe[a] == null || zones[zoneDe[a]].c === 'bien') zoneDe[a] = k;
     });
+    /* Passage faux : les mots qui n'ont rien à faire là sont entourés, le mot en trop est entouré et barré */
+    function marque(z, m) {
+      if (!z.lex) return esc(m);
+      var toks = C.normaliser(m).split(' ').filter(Boolean);
+      if (!toks.length) return esc(m);
+      if (z.trop && toks.join(' ') === z.trop) return '<span class="trop">' + esc(m) + '</span>';
+      var etranger = toks.some(function (x) { return !z.lex[x]; });
+      return etranger ? '<span class="entoure">' + esc(m) + '</span>' : esc(m);
+    }
     var out = '', ouvert = null, k = 0;
     function fermer() {
       if (ouvert == null) return;
@@ -275,7 +284,7 @@
         fermer();
         if (z != null) { var c = zones[z].c; out += '<span class="c-' + esc(c) + '"><mark' + (c === 'bien' ? ' class="bien"' : '') + '>'; ouvert = z; }
       }
-      out += esc(m);
+      out += z != null ? marque(zones[z], m) : esc(m);
     });
     fermer();
     return out.replace(/\u0001/g, ' ');
@@ -343,14 +352,10 @@
       apres(res, L) + precedents();
     app.innerHTML = html;
   }
-  /* Passage non reconnu : les mots de la traduction attendue absents de la phrase de l'élève */
+  /* Passage non reconnu : seul le mot en trop est nommé ; le reste se lit sur la copie (passage souligné, mots entourés) */
   function manquants(p, k, brut, L) {
-    var mc = p.morceaux[k], trop = C.motEnTrop(p, k, brut);
-    if (trop) return t('Mot en trop : ') + '<b lang="' + L.lang + '">' + esc(trop) + '</b>' + t('. Sans lui, ton passage serait juste.');
-    var abs = C.manquantsPassage(p, k, brut).map(function (w) { return w.replace(/\d{4,}/g, function (n) { return Number(n).toLocaleString('en-US'); }); });
-    if (!abs.length) return t('Les mots indispensables sont dans ta phrase : c’est leur ordre, leur forme ou un mot qui change le sens ou la construction.');
-    return t(abs.length > 1 ? 'Absents de ta traduction : ' : 'Absent de ta traduction : ') +
-      abs.map(function (w) { return '<b lang="' + L.lang + '">' + esc(w) + '</b>'; }).join(', ') + '.';
+    var trop = C.motEnTrop(p, k, brut);
+    return trop ? t('Mot en trop : ') + '<b lang="' + L.lang + '">' + esc(trop) + '</b>' + t(', barré dans ta copie. Sans lui, ton passage serait juste.') : '';
   }
   function rang(p, r, i, R, L, num) {
     var brut = R.r[i] || '', zones = [], notes = [];
@@ -368,6 +373,13 @@
         });
       } else if (m.etat === 'inconnu' && !r.vide) {
         num++;
+        var zp = C.zonePassage(p, k, brut), lex = C.lexiqueMorceau(mc), trop = C.motEnTrop(p, k, brut), der = zones[zones.length - 1];
+        /* deux passages faux voisins sans passage reconnu entre eux partagent la même zone : un seul soulignement, deux numéros */
+        if (der && der.c === 'faux' && der.passage === zp) {
+          der.n += ', ' + num;
+          Object.keys(lex).forEach(function (x) { der.lex[x] = 1; });
+          der.trop = der.trop || trop;
+        } else if (zp) zones.push({ passage: zp, c: 'faux', n: String(num), lex: lex, trop: trop });
         notes.push(noteMarge(L, num, 'faux', nomType('faux'), mc.pts,
           t('« ' + mc.fr + ' »') + ' → <em lang="' + L.lang + '">' + esc(mc.en) + '</em>', manquants(p, k, brut, L),
           mc.pourquoi ? '<p>' + h(mc.pourquoi) + '</p>' : '', ''));
