@@ -39,6 +39,9 @@ Roosevelt élu quatre fois, mort en avril 1945 ; 22e amendement ratifié le 27 f
 (Johnson, Clinton, Trump deux fois), aucune condamnation.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py president "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'les-pouvoirs-du-president',
     'surligne': 'rgba(200,70,120,.2)',
