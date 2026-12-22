@@ -1,7 +1,9 @@
 /* Espace flashcards d'ECG Prépa (flashcards/index.html).
 
-   - Accueil : les cartes à revoir aujourd'hui et « Mes paquets ». Chaque paquet se révise à part
-     (anglais seul, HGG seule…) : jamais de séance qui mélange plusieurs paquets.
+   - Accueil : le paquet à réviser en premier, puis les autres. Chaque paquet se révise à part
+     (anglais seul, HGG seule…), par séries de 10 cartes : jamais de séance qui mélange plusieurs paquets.
+   - Un paquet est fait de petits paquets (partie de chapitre, texte du jour, thème) que l'élève ouvre quand il
+     les a travaillés ; fermé, un petit paquet ne donne aucune carte.
    - Ajouter un paquet : paquets prêts à l'emploi lus dans donnees/catalogue.js (généré par
      outils/flashcards.py) ; les cartes d'un paquet (donnees/<id>.js) sont chargées à la demande.
      On peut aussi créer un paquet perso (cartes écrites une à une ou liste collée).
@@ -39,6 +41,7 @@
   var JOUR = 86400000;
   var ACQUISE = 7;          // délai (jours) à partir duquel une carte est « acquise »
   var RETOUR = 4;           // une carte ratée revient après ce nombre de cartes
+  var SERIE = 10;           // une séance = une série de 10 cartes au plus
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -145,7 +148,7 @@
       parts.sort().reverse();
       parts = parts.map(function (d) { return { id: d, nom: titreTheme(lt, d), n: q.cartes.filter(function (c) { return dateTheme(c) === d; }).length }; });
     }
-    return { id: q.id, perso: true, titre: q.titre, court: lt ? LIB[lt].court : '', matiere: lt ? 'langues' : 'perso', type: lt ? 'theme' : 'perso', annee: 0, parties: parts, n: q.cartes.length };
+    return { id: q.id, perso: true, titre: q.titre, court: lt ? LIB[lt].court : parentEcrites(id) ? 'Ma carte' : '', matiere: lt || estVocab(parentEcrites(id)) ? 'langues' : 'perso', type: lt ? 'theme' : 'perso', annee: 0, parties: parts, n: q.cartes.length };
   }
   function etiquette(p) {
     if (p.perso) return 'Mes cartes';
@@ -209,8 +212,6 @@
     else cs = ((window.ECG_FC_CARTES || {})[id] || []).concat(cartesDuChapitre(id));
     return cs.filter(function (c) { return !D.ign[id + '/' + c.i]; });
   }
-  /* Parties décochées (D.prefs.exclues) : une partie qui apparaît plus tard (le texte du jour suivant,
-     une nouvelle partie de chapitre) est donc cochée d'office. */
   /* Un mot présent dans plusieurs jours a la même carte (même identifiant) dans chacun : il ne compte et ne sort
      qu'une fois (la copie du jour le plus récent parmi ceux retenus). */
   function uniques(cs) {
@@ -227,22 +228,37 @@
       D.prefs.jours[id] = g ? [g.id] : [];
     }
   }
+  /* Petits paquets ouverts d'un paquet (null : paquet perso, sans petits paquets). Langue : jours choisis. Thèmes : tous sauf
+     ceux refermés. Chapitre : D.prefs.ouvertes ; tant que l'élève n'y a pas touché, les parties où il a déjà vu une carte. */
   function partiesChoisies(id) {
-    if (estVocab(id)) { var j = D.prefs.jours[id]; return Array.isArray(j) ? j : []; }   // langues : jours cochés
-    var ex = D.prefs.exclues[id], p = paquet(id);
-    if (!Array.isArray(ex) || !ex.length || !p) return null;
-    var sel = p.parties.map(function (g) { return g.id; }).filter(function (g) { return ex.indexOf(g) === -1; });
-    return sel.length || langueDuTheme(id) ? sel : null;
+    if (estVocab(id)) { var j = D.prefs.jours[id]; return Array.isArray(j) ? j : []; }
+    var p = paquet(id), ex = D.prefs.exclues[id], ouv = D.prefs.ouvertes[id];
+    if (!p || !p.parties.length) return null;
+    ex = Array.isArray(ex) ? ex : [];
+    var vues = {};
+    if (LIB[id] && !Array.isArray(ouv)) cartesDe(id).forEach(function (c) { if (vue(etat(id, c))) vues[c.g] = 1; });
+    return p.parties.map(function (g) { return g.id; }).filter(function (g) {
+      if (!LIB[id] || g === 'mes') return ex.indexOf(g) === -1;
+      return Array.isArray(ouv) ? ouv.indexOf(g) !== -1 : ex.indexOf(g) === -1 && !!vues[g];
+    });
   }
-  /* Cartes retenues pour réviser : limitées aux parties cochées */
-  function selection(id) {
+  function ouvrirPartie(id, g, oui) {
+    var th = langueDuTheme(id), sans = function (l) { return (Array.isArray(l) ? l : []).filter(function (x) { return x !== g; }); };
+    if (th || g === 'mes') {
+      var ex = sans(D.prefs.exclues[id]);
+      if (!oui) ex.push(g);
+      if (ex.length) D.prefs.exclues[id] = ex; else delete D.prefs.exclues[id];
+    } else {
+      var l = sans(partiesChoisies(id)).filter(function (x) { return x !== 'mes'; });
+      if (oui) l.push(g);
+      D.prefs[estVocab(id) ? 'jours' : 'ouvertes'][id] = l;
+    }
+    if (oui && LIB[id] && !estMien(id)) D.mes.unshift(id);
+  }
+  /* Cartes retenues pour réviser : celles des petits paquets ouverts (ou d'un seul, g) */
+  function selection(id, g) {
     var sel = partiesChoisies(id);
-    var cs = cartesDe(id);
-    if (estVocab(id)) return uniques(cs.filter(function (c) { return sel.indexOf(c.g) !== -1; }));
-    if (!sel) return uniques(cs);
-    if (langueDuTheme(id)) return uniques(cs.filter(function (c) { return sel.indexOf(c.g) !== -1; }));
-    var dans = cs.filter(function (c) { return sel.indexOf(c.g) !== -1; });
-    return uniques(dans.length ? dans : cs);
+    return uniques(cartesDe(id).filter(function (c) { return (!sel || sel.indexOf(c.g) !== -1) && (g == null || c.g === g); }));
   }
 
   /* ─── Les cartes qui reviennent ─── */
@@ -272,16 +288,16 @@
     return o;
   }
   /* Nouvelles cartes du jour de chaque paquet : son rythme, moins celles déjà vues aujourd'hui */
-  function quota(ids, plus) {
+  function quota(ids, plus, g) {
     var q = {};
-    ids.forEach(function (id) { q[id] = Math.min(stats(id).nouv, plus || nouvReste(id)); });
+    ids.forEach(function (id) { q[id] = Math.min(stats(id, selection(id, g)).nouv, plus || nouvReste(id)); });
     return q;
   }
   /* Ordre d'arrivée des cartes jamais vues d'un paquet : d'abord celles des parties déjà commencées
      (une carte au moins vue), pour les finir, de la plus ancienne à la plus récente ; puis les parties
      neuves, dans l'ordre du paquet (langues : le jour le plus récent d'abord ; chapitres : partie I d'abord). */
-  function ordreNouvelles(id) {
-    var cs = selection(id), vues = {}, rang = {}, n = 0;
+  function ordreNouvelles(id, g) {
+    var cs = selection(id, g), vues = {}, rang = {}, n = 0;
     cs.forEach(function (c) {
       if (!(c.g in rang)) rang[c.g] = n++;
       if (vue(etat(id, c))) vues[c.g] = 1;
@@ -366,7 +382,7 @@
   var app = document.getElementById('app');
   var S = null;           // séance en cours
   var vueCourante = '';
-  var recherche = '', limiteListe = 12, partiesOuvertes = false;
+  var recherche = '', limiteListe = 12, partiesOuvertes = false, ecrire = false;
 
   function rendre() {
     var h = location.hash.replace(/^#/, '');
@@ -374,7 +390,7 @@
     var morceaux = h.split('/'), v = morceaux[0], arg = morceaux.slice(1).join('/');
     document.body.classList.toggle('etude', v === 'seance' && !!S);
     if (v !== 'seance') S = null;
-    if (h !== vueCourante) { recherche = ''; limiteListe = 12; partiesOuvertes = false; filtreListe = 'toutes'; }
+    if (h !== vueCourante) { recherche = ''; limiteListe = 12; partiesOuvertes = false; ecrire = false; filtreListe = 'toutes'; }
     vueCourante = h;
     if (LIB[v] || perso(v)) return pagePaquet(v);              // ancien lien : flashcards/#anglais
     if (v === 'paquet') return pagePaquet(arg);
@@ -391,18 +407,16 @@
     c.innerHTML = '<a href="../index.html">Accueil</a><span class="sep">/</span>' +
       (nom ? '<a href="#">Flashcards</a><span class="sep">/</span><span class="current">' + t(nom) + '</span>' : '<span class="current">Flashcards</span>');
   }
-  function jauge(s) {
-    var tt = s.total || 1;
-    return '<span class="jauge"><i class="a" style="width:' + (100 * s.a / tt) + '%"></i><i class="e" style="width:' + (100 * s.e / tt) + '%"></i></span>';
-  }
-
   /* ─── Langues : les cartes gardées après un thème (paquet perso « theme-<langue> », rempli par theme.js) font partie
      du paquet de la langue : même page, même séance (maquette « Un paquet de langue », décembre 2026). ─── */
   function langueDuTheme(id) { var m = /^theme-(.+)$/.exec(id || ''); return m && LIB[m[1]] ? m[1] : ''; }
   function themeDe(id) { return estVocab(id) && perso('theme-' + id) ? 'theme-' + id : ''; }
-  function groupe(id) { var th = themeDe(id); return th ? [id, th] : [id]; }
+  /* Cartes écrites par l'élève dans un paquet prêt à l'emploi : paquet perso « ecrites-<paquet> », montré et révisé avec lui. */
+  function parentEcrites(id) { var m = /^ecrites-(.+)$/.exec(id || ''); return m && LIB[m[1]] ? m[1] : ''; }
+  function parentDe(id) { return langueDuTheme(id) || parentEcrites(id); }
+  function groupe(id) { return [id].concat(themeDe(id) || [], LIB[id] && perso('ecrites-' + id) ? 'ecrites-' + id : []); }
   /* Paquets montrés à l'accueil : les cartes des thèmes sont rangées dans leur langue quand elle est dans « Mes paquets » */
-  function visibles() { return D.mes.filter(function (id) { var l = langueDuTheme(id); return !(l && estMien(l)); }); }
+  function visibles() { return D.mes.filter(function (id) { var l = langueDuTheme(id); return !parentEcrites(id) && !(l && estMien(l)); }); }
   function dateTheme(c) {
     if (c.th) return c.th;
     var m = /(\d{4})(\d{2})(\d{2})/.exec(c.i || '');
@@ -424,155 +438,117 @@
     groupe(id).forEach(function (x) { selection(x).forEach(function (c) { var st = etat(x, c); if (vue(st) && st.d <= fin && st.d < min) min = st.d; }); });
     return min;
   }
-  var COULEURS = { hgg: '#e0a458', philo: '#b18cff', humanite: '#e07a5f', esh: '#4cc3b0', maths: '#6cc0ff', perso: '#8d8d96',
-                   anglais: '#6c8cff', espagnol: '#ef5a5f', allemand: '#e8b931', langues: '#6c8cff' };
-  function couleur(p) { return COULEURS[p.matiere === 'langues' ? p.id : p.matiere] || '#8d8d96'; }
+  /* ─── Les paquets dessinés comme des paquets de cartes (maquettes de décembre 2026) ─── */
   function image(p, grande) { var l = LIB[p.id]; var s = l && (grande ? (l.photo || l.img) : (l.img || l.photo)); return s ? '../' + s : ''; }
   function minutes(n) { return Math.max(1, Math.round(n / 3.5)); }
   function nomCourt(p) { return p.matiere === 'langues' ? p.court : titreCourt(p.titre, 28); }
   function matiereDe(p) { return p.perso ? 'perso' : p.matiere; }
-  function nomMatiere(m) { return m === 'perso' ? 'Mes propres cartes' : MAT[m] ? MAT[m].nom : m; }
-
-  /* ─── Carte « Thème du jour » (theme.html, themes/liste.js), dans la langue choisie de l'élève ─── */
-  function carteTheme() {
-    var T = window.ECG_THEMES || {}, choisies = Array.isArray(D.prefs.langues) && D.prefs.langues.length ? D.prefs.langues : ['anglais', 'espagnol', 'allemand'];
-    var langue = choisies.filter(function (l) { return T[l] && T[l][0]; })[0];
-    if (!langue) return '';
-    var x = T[langue][0], R = (D.prefs.themes || {})[langue + '/' + x.date], fait = R && R.r;
-    var nom = { anglais: 'anglais', espagnol: 'espagnol', allemand: 'allemand' }[langue];
-    return '<section class="fx-carte fx-theme" aria-label="Thème du jour"><span class="fx-pill" style="--c:' + COULEURS[langue] + '">' + t('Thème d’' + nom + ' · du jour') + '</span>' +
-      '<b class="fx-theme-t">' + t(x.titre) + '</b>' +
-      '<p>' + t('Ce que tu coches dans « Et maintenant ? » après la correction rejoint ton paquet d’' + nom + '. Les fautes reviennent dès le lendemain.') + '</p>' +
-      '<a class="fx-lien" href="theme.html#' + esc(langue) + '/' + esc(x.date) + '">' + t(fait ? 'Voir ma correction · ' + String(R.n || 0).replace('.', ',') + ' / 20 →' : 'Faire le thème du jour →') + '</a></section>';
+  function nomMatiere(m) { return m === 'perso' ? 'Mes cartes' : MAT[m] ? MAT[m].nom : m; }
+  /* Tranches de cartes sous un paquet : plus il y a de cartes à réviser, plus il est épais */
+  function tranches(n) {
+    var k = Math.max(2, Math.min(7, Math.round(n / 7))), o = [];
+    for (var i = 1; i <= k; i++) o.push(i * 3 + 'px ' + i * 3 + 'px 0 ' + (i % 2 ? '#cfcab8' : '#e9e5d6'));
+    return ' style="box-shadow:' + o.join(',') + '"';
   }
+  function visuel(src, texte) {
+    return src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '<span class="pq-sans" aria-hidden="true">' + esc(texte) + '</span>';
+  }
+  /* Un paquet sans rien d'ouvert : que faire ? */
+  function aOuvrir(id) { return !!LIB[id] && !statsGroupe(id).total; }
 
-  /* ─── Accueil (maquette « B2 · Par matière », décembre 2026) ─── */
-  var filtreMat = '';
+  /* ─── Accueil (maquette « Le paquet du moment ») ─── */
+  function suggestions(n) {
+    var an = {}, choisies = Array.isArray(D.prefs.langues) && D.prefs.langues.length ? D.prefs.langues : null;
+    D.mes.forEach(function (id) { var l = LIB[id]; if (l && l.type === 'cours' && l.annee) an[l.annee] = (an[l.annee] || 0) + 1; });
+    var annee = (an[2] || 0) > (an[1] || 0) ? 2 : 1, rang = {};
+    return CATALOGUE.filter(function (p) {
+      return !estMien(p.id) && (p.type !== 'vocabulaire' || !choisies || choisies.indexOf(p.id) !== -1);
+    }).map(function (p, k) {
+      var loin = p.type === 'cours' && p.annee && p.annee !== annee ? 1 : 0, c = p.matiere + loin;
+      rang[c] = (rang[c] || 0) + 1;
+      return { p: p, o: loin * 1000 + rang[c] * 50 + k / 100 };       // une matière après l'autre, l'année de l'élève d'abord
+    }).sort(function (a, b) { return a.o - b.o; }).slice(0, n).map(function (x) { return x.p; });
+  }
+  function petitPaquet(x) {
+    var p = x.p, vide = !x.n && aOuvrir(x.id);
+    return '<a class="pq" href="#paquet/' + esc(x.id) + '"' + tranches(x.n) + '>' + visuel(image(p), (p.court || p.titre).slice(0, 2)) +
+      '<b>' + t(p.matiere === 'langues' ? p.court : p.titre) + '</b><span class="pq-bas"><small>' + t(nomMatiere(matiereDe(p))) + '</small>' +
+      (x.n ? '<em>' + x.n + '</em>' : '<small class="' + (vide ? 'go' : '') + '">' + (vide ? 'à ouvrir' : x.s.total ? 'à jour' : 'vide') + '</small>') + '</span></a>';
+  }
+  function propose(p) {
+    return '<div class="pq pq-off"><a href="#paquet/' + esc(p.id) + '">' + visuel(image(p), p.court.slice(0, 2)) + '<b>' + t(p.matiere === 'langues' ? p.court : p.titre) + '</b></a>' +
+      '<span class="pq-bas"><small>' + t(pl(p.n, 'carte')) + '</small><button type="button" data-a="ajouter" data-ouvrir="1" data-id="' + esc(p.id) + '" aria-label="' + esc(typo('Ajouter « ' + p.titre + ' »')) + '">' + ICO.plus + '</button></span></div>';
+  }
+  /* La carte la plus oubliée de tous les paquets ; tant qu'il n'y en a pas, une carte pour essayer */
+  function carteOubliee(tous, essai) {
+    var pire = null, lab = 'Celle que tu oublies le plus', droite = '';
+    tous.forEach(function (x) {
+      selection(x).forEach(function (c) { var st = etat(x, c); if (st && st.l && (!pire || st.l > pire.l)) pire = { c: c, l: st.l }; });
+    });
+    if (pire) droite = 'oubliée ' + (pire.l > 1 ? pire.l + ' fois' : 'une fois');
+    else {
+      var cs = essai ? cartesDe(essai).filter(function (c) { return c.r.length < 70 && c.v.length < 110; }) : [];
+      if (!cs.length) return '';
+      pire = { c: cs[Math.floor(debutJour(Date.now()) / JOUR) % cs.length] };
+      lab = 'Une carte pour essayer'; droite = nomMatiere(matiereDe(paquet(essai)));
+    }
+    return '<section class="ac-carte ac-oubli"><div class="ac-haut"><span>' + lab + '</span><span>' + t(droite) + '</span></div>' +
+      '<b class="ac-q">' + t(pire.c.r) + '</b><p class="ac-r" hidden>' + t(pire.c.v.replace(/\n/g, ' · ')) + '</p><button type="button" data-a="vu">Voir la réponse</button></section>';
+  }
   function pageAccueil() {
-    var ids = visibles(), tous = [];
+    var ids = visibles(), tous = [], sug = suggestions(5);
     ids.forEach(function (id) { tous = tous.concat(groupe(id)); });
-    avecCartes(tous, function () {
+    var deCours = function (id) { return LIB[id] && LIB[id].type === 'cours'; };
+    var essai = ids.filter(deCours)[0] || sug.map(function (p) { return p.id; }).filter(deCours)[0] || ids.filter(function (id) { return LIB[id]; })[0];
+    avecCartes(essai ? tous.concat([essai]) : tous, function () {
       fil('');
       var infos = ids.map(function (id) {
-        var p = paquet(id), s = statsGroupe(id), q = quotaGroupe(id);
-        return { id: id, p: p, s: s, q: q, n: s.due + q, r: retard(id), m: matiereDe(p) };
+        var s = statsGroupe(id), q = quotaGroupe(id);
+        return { id: id, p: paquet(id), s: s, n: s.due + q, r: retard(id) };
       });
-      var due = 0, nouv = 0;
-      infos.forEach(function (x) { due += x.s.due; nouv += x.q; });
-      var aFaire = infos.filter(function (x) { return x.n; }).sort(function (a, b) { return (a.r - b.r) || (b.n - a.n); });
-      var aJour = infos.filter(function (x) { return !x.n; });
-      /* Menu des matières */
-      var mats = MATIERES.filter(function (m) { return CATALOGUE.some(function (p) { return p.matiere === m.id; }); }).map(function (m) { return m.id; }).concat(['perso']);
-      if (filtreMat && mats.indexOf(filtreMat) === -1) filtreMat = '';
-      var menu = '<button type="button" class="fx-mat' + (!filtreMat ? ' actif' : '') + '" data-a="matiere" data-m=""><i style="--c:#e2b866"></i><span><b>Aujourd’hui</b></span>' + (due + nouv ? '<em>' + (due + nouv) + '</em>' : '') + '</button>' +
-        mats.map(function (m) {
-          var dans = infos.filter(function (x) { return x.m === m; }), n = 0;
-          dans.forEach(function (x) { n += x.n; });
-          var sous = dans.length ? dans.map(function (x) { return nomCourt(x.p); }).slice(0, 3).join(', ') + (dans.length > 3 ? '…' : '') : m === 'perso' ? 'aucune carte' : 'aucun paquet';
-          return '<button type="button" class="fx-mat' + (filtreMat === m ? ' actif' : '') + '" data-a="matiere" data-m="' + m + '"><i style="--c:' + (COULEURS[m] || '#8d8d96') + '"></i><span><b>' + t(nomMatiere(m)) + '</b><small>' + t(sous) + '</small></span>' + (n ? '<em>' + n + '</em>' : '') + '</button>';
-        }).join('');
-      var milieu;
-      if (!filtreMat) {
-        var tete;
-        if (!ids.length) {
-          tete = '<div class="fx-jour"><div class="sur">' + t('Tes flashcards') + '</div><h1>' + t('Choisis tes premiers paquets') + '</h1>' +
-            '<p class="hero-txt">' + t('Les chapitres que tu veux apprendre, ou le vocabulaire de tes textes du jour. Chaque jour, le site te montre les cartes à revoir : celles que tu sais reviennent de plus en plus rarement, celles que tu oublies reviennent vite.') + '</p>' +
-            '<div><a class="btn plein gros" href="#ajouter">' + ICO.plus + 'Ajouter un paquet</a></div></div>';
-        } else if (due + nouv) {
-          var date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-          var tps = 0; aFaire.forEach(function (x) { tps += minutes(x.n); });
-          var h1 = due ? pl(due, 'carte') + ' à revoir' : pl(nouv, 'nouvelle carte', 'nouvelles cartes');
-          var sous = (due && nouv ? 'et ' + pl(nouv, 'nouvelle') + ', ' : '') + (aFaire.length > 1 ? 'dans ' + aFaire.length + ' paquets. ' : '') + 'Environ ' + tps + ' min.';
-          var bouton = aFaire.length > 1
-            ? '<button type="button" class="btn plein gros" data-a="enchainer" data-ids="' + esc(aFaire.map(function (x) { return x.id; }).join(',')) + '">' + t('Enchaîner mes ' + aFaire.length + ' paquets →') + '</button>'
-            : '<button type="button" class="btn plein gros" data-a="reviser" data-id="' + esc(aFaire[0].id) + '">' + ICO.jouer + t('Réviser « ' + nomCourt(aFaire[0].p) + ' »') + '</button>';
-          tete = '<div class="fx-jour"><div class="sur">' + t('Aujourd’hui · ' + date) + '</div><div class="fx-jour-l"><div><h1>' + t(h1) + '</h1><p>' + t(sous) + '</p></div>' + bouton + '</div>' +
-            (aFaire.length > 1 ? '<div class="fx-ordre"><span>' + t('Dans cet ordre :') + '</span>' + aFaire.map(function (x, k) {
-              return (k ? '<em aria-hidden="true">→</em>' : '') + '<span><i style="--c:' + couleur(x.p) + '"></i>' + t(nomCourt(x.p) + ' · ' + x.n) + '</span>';
-            }).join('') + '</div>' : '') + '</div>';
-        } else {
-          var prev = prevision(tous);
-          tete = '<div class="fx-jour"><div class="sur">' + t('Aujourd’hui') + '</div><h1>' + t('Tout est à jour') + '</h1><p class="hero-txt">' +
-            t(prev[0] ? 'Rien d’autre à revoir aujourd’hui. Demain : ' + pl(prev[0], 'carte prévue', 'cartes prévues') + '.' : 'Rien à revoir aujourd’hui. Les cartes reviendront d’elles-mêmes au bon moment.') + '</p></div>';
-        }
-        milieu = tete +
-          (aFaire.length ? '<div class="fx-titre"><h2>' + t('À réviser aujourd’hui') + '</h2><span>' + t('Un paquet à la fois. Le plus en retard en premier.') + '</span></div>' + aFaire.map(ligneAccueil).join('') : '') +
-          (aJour.length ? '<div class="fx-titre"><h2>' + t('À jour') + '</h2><span>' + t('Rien à revoir aujourd’hui.') + '</span></div>' + aJour.map(ligneAccueil).join('') : '') +
-          (ids.length ? '<a class="ajout" href="#ajouter">' + ICO.plus + 'Ajouter un paquet</a>' : '');
+      var aFaire = infos.filter(function (x) { return x.n; }).sort(function (a, b) { return a.r === b.r ? b.n - a.n : a.r - b.r; });
+      var reste = infos.filter(function (x) { return !x.n; }).sort(function (a, b) { return (aOuvrir(b.id) ? 1 : 0) - (aOuvrir(a.id) ? 1 : 0); });
+      var rang = aFaire.concat(reste), un = rang[0], autres = rang.slice(1), total = 0, acq = 0;
+      infos.forEach(function (x) { total += x.n; acq += x.s.a; });
+      /* Le paquet du moment */
+      var g;
+      if (!un) {
+        g = { img: image(LIB['humanite-cours1'] || CATALOGUE[0], true), k: 'Tes flashcards', h: 'Choisis tes premiers paquets', n: 20,
+          p: 'Un chapitre à apprendre, ou les mots de tes textes du jour. Ce que tu sais revient de plus en plus rarement, ce que tu oublies revient vite.',
+          b: '<a class="btn plein gros" href="#ajouter">' + t('Voir les ' + CATALOGUE.length + ' paquets') + '</a>' };
       } else {
-        var liste = infos.filter(function (x) { return x.m === filtreMat; }).sort(function (a, b) { return (b.n ? 1 : 0) - (a.n ? 1 : 0) || (a.r - b.r); });
-        milieu = '<div class="fx-titre fx-titre-mat"><h1>' + t(nomMatiere(filtreMat)) + '</h1><span>' + t(liste.length ? pl(liste.length, 'paquet') : 'Aucun paquet pour l’instant') + '</span></div>' +
-          liste.map(ligneAccueil).join('') +
-          (filtreMat === 'perso' ? '<button type="button" class="ajout" data-a="creer">' + ICO.plus + 'Créer un paquet de cartes</button>'
-            : '<a class="ajout" href="#ajouter/' + esc(filtreMat) + '">' + ICO.plus + t('Ajouter un paquet · ' + nomMatiere(filtreMat)) + '</a>');
+        var p = un.p, lien = 'href="#paquet/' + esc(un.id) + '"';
+        g = { img: image(p, true), init: (p.court || p.titre).slice(0, 2), h: p.matiere === 'langues' ? p.court : p.titre, n: un.n, k: un.n ? 'À réviser en premier' : etiquette(p) };
+        if (un.n) { g.p = pl(un.n, 'carte') + ', environ ' + pl(minutes(un.n), 'minute'); g.b = '<button type="button" class="btn plein gros" data-a="reviser" data-id="' + esc(un.id) + '">Réviser ce paquet</button>'; }
+        else if (aOuvrir(un.id)) {
+          g.p = estVocab(un.id) ? 'Aucun texte choisi pour l’instant. Prends ceux que tu as travaillés, leurs mots entrent dans tes révisions.' : 'Aucune partie ouverte pour l’instant. Prends celles que tu as vues en cours, leurs cartes entrent dans tes révisions.';
+          g.b = '<a class="btn plein gros" ' + lien + '>' + (estVocab(un.id) ? 'Choisir mes textes' : 'Choisir mes parties') + '</a>';
+        } else if (!un.s.total) { g.p = 'Ce paquet est encore vide.'; g.b = '<a class="btn plein gros" ' + lien + '>Écrire mes cartes</a>'; }
+        else { g.p = 'Rien à réviser aujourd’hui : tout est à jour.'; g.b = '<a class="btn gros" ' + lien + '>Ouvrir ce paquet</a>'; }
       }
-      /* Colonne de droite */
-      var s0 = { a: 0, total: 0 };
-      infos.forEach(function (x) { s0.a += x.s.a; s0.total += x.s.total; });
+      var droite = autres.slice(0, 4), manque = 4 - droite.length;
+      if (!un) sug = sug.slice(0, 4);
+      var haut = '<section class="ac-haut2"><div class="ac-un"><span class="pq-gros"' + tranches(g.n) + '>' + visuel(g.img, g.init) + '</span>' +
+        '<div class="ac-txt"><span class="ac-k">' + t(g.k) + '</span><h1' + (g.h.length > 60 ? ' class="long"' : '') + '>' + t(g.h) + '</h1><p>' + t(g.p) + '</p><div>' + g.b + '</div></div></div>' +
+        '<div class="ac-quatre">' + droite.map(petitPaquet).join('') + sug.slice(0, manque).map(propose).join('') + '</div></section>' +
+        (autres.length > 4 ? '<div class="ac-suite">' + autres.slice(4).map(petitPaquet).join('') + '</div>' : '');
+      /* La semaine */
       var ser = serie(), sem = '';
       for (var k = 6; k >= 0; k--) {
         var ms = plusJours(Date.now(), -k), fait = !!D.hist[jourCle(ms)];
-        sem += '<span class="fx-j' + (fait ? ' fait' : '') + (k === 0 ? ' auj' : '') + '"><i></i>' + new Date(ms).toLocaleDateString('fr-FR', { weekday: 'narrow' }) + '</span>';
+        sem += '<span class="' + (fait ? 'fait' : k ? '' : 'auj') + '"><i></i>' + new Date(ms).toLocaleDateString('fr-FR', { weekday: 'narrow' }) + '</span>';
       }
-      var jours = [0, 0, 0, 0, 0, 0, 0], now = Date.now();
-      tous.forEach(function (x) {
-        selection(x).forEach(function (c) {
-          var st = etat(x, c);
-          if (!vue(st)) return;
-          var j = Math.max(0, Math.round((debutJour(st.d) - debutJour(now)) / JOUR));
-          if (j < 7) jours[j]++;
-        });
-      });
-      var maxJ = Math.max.apply(null, jours.concat([1]));
-      var barres = jours.map(function (n, j) {
-        var nomJ = j === 0 ? 'auj.' : new Date(plusJours(now, j)).toLocaleDateString('fr-FR', { weekday: 'short' });
-        return '<span class="fx-b' + (j === 0 ? ' auj' : '') + '"><b>' + n + '</b><i style="height:' + Math.round(4 + 76 * n / maxJ) + 'px"></i><small>' + esc(nomJ) + '</small></span>';
-      }).join('');
-      var r = rythme(), pct = s0.total ? s0.a / s0.total : 0, R = 46, L = 2 * Math.PI * R;
-      var droite = (ids.length ? '<section class="fx-carte"><div class="fx-acq"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="' + R + '" class="fond"/><circle cx="52" cy="52" r="' + R + '" class="plein" stroke-dasharray="' + (L * pct).toFixed(1) + ' ' + L.toFixed(1) + '"/></svg><b>' + s0.a + '</b>' +
-          '<div><strong>' + (s0.a > 1 ? 'cartes acquises' : 'carte acquise') + '</strong><span>' + t('sur ' + s0.total + '. Une carte est acquise quand tu la sais encore une semaine après.') + '</span></div></div>' +
-          '<div class="fx-sep"></div><div class="fx-sem-t"><b>Cette semaine</b><span>' + t(ser ? pl(ser, 'jour') + ' de suite' : 'Commence ta série aujourd’hui') + '</span></div><div class="fx-sem">' + sem + '</div></section>' : '') +
-        carteTheme() +
-        (ids.length ? '<section class="fx-carte"><b class="fx-ct">Les 7 prochains jours</b><div class="fx-barres">' + barres + '</div><p>' + t('Cartes déjà vues qui reviennent chaque jour, sans compter les nouvelles.') + '</p></section>' : '') +
-        '<section class="fx-carte"><b class="fx-ct">Mon rythme</b><div class="fx-rythme" role="group" aria-label="Mon rythme">' + RYTHMES.map(function (x) {
-          return '<button type="button" data-a="rythme" data-v="' + x[0] + '" class="' + (x[0] === r ? 'actif' : '') + '" aria-pressed="' + (x[0] === r) + '"><b>' + x[1] + '</b><span>' + x[0] + ' / jour</span></button>';
-        }).join('') + '</div><p>' + t('Nouvelles cartes par jour, dans chaque paquet.') + '</p></section>';
-      app.innerHTML = '<div class="fx-accueil"><nav class="fx-menu" aria-label="Matières"><h2 class="fx-logo">Flashcards</h2><div class="fx-mats">' + menu + '</div>' +
-        '<div class="fx-menu-bas"><a class="fx-lien" href="#ajouter">' + t('+ Ajouter un paquet') + '</a><span>' + t(CATALOGUE.length + ' paquets prêts : textes du jour, chapitres d’HGG, de philo, cours d’Humanité.') + '</span>' +
-        '<button type="button" class="fx-lien" data-a="creer">' + t('+ Créer mes cartes') + '</button></div></nav>' +
-        '<div class="fx-milieu">' + milieu + '</div><aside class="fx-droite">' + droite + '</aside></div>' +
+      var r = rythme();
+      app.innerHTML = '<div class="ac">' + haut +
+        '<div class="ac-ligne"><span>' + t(total ? pl(total, 'carte') + ' aujourd’hui' + (infos.length > 1 ? ' dans tes ' + infos.length + ' paquets' : '') : 'Rien à réviser aujourd’hui') + '</span>' +
+        '<span><a href="#ajouter">Ajouter un paquet</a><button type="button" data-a="creer">Créer mes cartes</button></span></div>' +
+        '<div class="ac-bas"><section class="ac-carte"><div class="ac-ct"><h2>' + t(ser > 1 ? ser + ' jours de suite' : 'Cette semaine') + '</h2><span>' + t(acq ? pl(acq, 'carte acquise', 'cartes acquises') : 'aucune carte acquise') + '</span></div><div class="ac-sem">' + sem + '</div></section>' +
+        carteOubliee(tous, essai) +
+        '<section class="ac-carte"><div class="ac-ct"><h2>Mon rythme</h2><span>' + t('nouvelles cartes par jour') + '</span></div><div class="ac-rythme" role="group" aria-label="Mon rythme">' + RYTHMES.map(function (x) {
+          return '<button type="button" data-a="rythme" data-v="' + x[0] + '" aria-pressed="' + (x[0] === r) + '"><b>' + x[1] + '</b><span>' + x[0] + '</span></button>';
+        }).join('') + '</div></section></div></div>' +
         '<p class="sauvegarde"><span id="fc-synchro">' + t(texteSynchro(SYNC.etat())) + '</span> <button type="button" class="lien" data-a="sauvegarde">Télécharger une sauvegarde</button> · <button type="button" class="lien" data-a="restaurer">Restaurer</button></p>';
     });
-  }
-  function sourcesDe(id) {
-    var l = LIB[id], out = [];
-    if (!l || l.type !== 'vocabulaire') return out;
-    var sel = partiesChoisies(id) || [];
-    l.parties.filter(function (g) { return sel.indexOf(g.id) !== -1; }).slice(0, 2).forEach(function (g) { var m = /^(Jour \d+) · (.*)$/.exec(g.nom); out.push(m ? m[1] + ' · ' + titreCourt(m[2], 22) : titreCourt(g.nom, 30)); });
-    if (sel.length > 2) out.push('+ ' + (sel.length - 2) + ' jours');
-    var th = themeDe(id);
-    if (th) { var n = selection(th).length; if (n) out.push(pl(n, 'carte') + ' de mes thèmes'); }
-    return out;
-  }
-  function ligneAccueil(x) {
-    var p = x.p, s = x.s, img = image(p), col = couleur(p), src = sourcesDe(x.id);
-    var chips = x.n ? (s.due ? '<span class="fx-chip r">' + t(s.due + ' à revoir') + '</span>' : '') + (x.q ? '<span class="fx-chip n">' + t(pl(x.q, 'nouvelle')) + '</span>' : '')
-      : s.total ? '<span class="fx-chip ok">' + t('✓ À jour') + '</span>' : '';
-    var prog = s.total ? jauge(s) + '<span>' + t(pl(s.a, 'acquise') + ' · ' + s.e + ' en cours · ' + s.nouv + ' pas ' + (s.nouv > 1 ? 'vues' : 'vue')) + '</span>'
-      : '<span>' + t(estVocab(x.id) ? 'Aucun jour coché : ouvre le paquet pour choisir tes jours' : 'Aucune carte pour l’instant') + '</span>';
-    var prochain = '';
-    if (!x.n && s.total) {
-      var min = Infinity;
-      groupe(x.id).forEach(function (y) { selection(y).forEach(function (c) { var st = etat(y, c); if (vue(st) && st.d < min) min = st.d; }); });
-      if (min < Infinity) prochain = 'revient ' + dansJours(Math.round((debutJour(min) - debutJour(Date.now())) / JOUR));
-    }
-    return '<div class="fx-ligne' + (x.n ? '' : ' calme') + '" style="--c:' + col + '">' +
-      '<a class="fx-img" href="#paquet/' + esc(x.id) + '" aria-hidden="true" tabindex="-1"' + (img ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '>' + (img ? '' : '<span>' + esc((p.court || p.titre).slice(0, 2)) + '</span>') + '</a>' +
-      '<div class="fx-info"><a href="#paquet/' + esc(x.id) + '"><small>' + t(etiquette(p).replace(/ · (Chapitre|Cours) \d+$/, '')) + '</small><b>' + t(p.matiere === 'langues' ? p.court : p.titre) + '</b></a>' +
-      ((chips || src.length) ? '<div class="fx-chips">' + chips + src.map(function (z) { return '<span class="fx-src">' + t(z) + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="fx-prog">' + prog + '</div></div>' +
-      '<div class="fx-act">' + (x.n ? '<button type="button" class="btn clair" data-a="reviser" data-id="' + esc(x.id) + '">Réviser</button><small>' + t('environ ' + minutes(x.n) + ' min') + '</small>'
-        : '<a class="btn" href="#paquet/' + esc(x.id) + '">' + (s.total ? 'Parcourir' : 'Ouvrir') + '</a>' + (prochain ? '<small>' + t(prochain) + '</small>' : '')) + '</div></div>';
   }
 
   /* ─── Ajouter un paquet ─── */
@@ -596,7 +572,7 @@
         }).join('') + '</div>';
     });
     app.innerHTML = '<a class="retour" href="#">← Mes paquets</a><h1>Ajouter un paquet</h1>' +
-      '<p class="hero-txt">' + t('Choisis les chapitres que tu veux apprendre. Leurs cartes entrent dans ta révision du jour.') + '</p>' +
+      '<p class="hero-txt">' + t('Choisis les chapitres que tu veux apprendre, puis ouvre leurs parties au fur et à mesure du cours.') + '</p>' +
       '<nav class="matieres" aria-label="Matières">' + MATIERES.map(function (m) {
         return parMat[m.id] ? '<a href="#ajouter/' + m.id + '" class="' + (m.id === matiere ? 'actif' : '') + '">' + m.nom + '</a>' : '<span>' + m.nom + ' · bientôt</span>';
       }).join('') + '</nav>' + html +
@@ -604,114 +580,93 @@
       '<button type="button" class="btn clair" data-a="creer">Créer un paquet</button></div>';
   }
 
-  /* ─── Page d'un paquet (maquettes « Un paquet » et « Un paquet de langue », décembre 2026) ─── */
+  /* ─── Page d'un paquet : un paquet fait de petits paquets (décembre 2026) ───
+     Un petit paquet par partie de chapitre, par texte du jour ou par thème. L'élève l'ouvre quand il l'a travaillé ;
+     fermé, il ne donne aucune carte à réviser. */
   var filtreListe = 'toutes';
   function pagePaquet(id) {
-    var l = langueDuTheme(id);
-    if (l) { location.replace('#paquet/' + l); return; }     // les cartes des thèmes vivent dans le paquet de la langue
+    var l = parentDe(id);
+    if (l) { location.replace('#paquet/' + l); return; }     // cartes des thèmes, cartes écrites : dans leur paquet
     var p = paquet(id);
     if (!p) { aller(''); return; }
     avecCartes([id], function () { dessinerPaquet(paquet(id)); });
   }
-  function interrupteur(on, attrs) {
-    return '<label class="fx-switch"><input type="checkbox" ' + attrs + (on ? ' checked' : '') + '><i aria-hidden="true"></i></label>';
+  /* Cartes du jour rangées par petit paquet : la somme fait le total du paquet */
+  function duJour(id) {
+    var o = {}, fin = finJour(Date.now());
+    selection(id).forEach(function (c) { var st = etat(id, c); if (vue(st) && st.d <= fin) o[c.g] = (o[c.g] || 0) + 1; });
+    ordreNouvelles(id).slice(0, nouvReste(id)).forEach(function (c) { o[c.g] = (o[c.g] || 0) + 1; });
+    return o;
+  }
+  function petit(id, g, ouvert, cs, n, img, mot) {
+    var s = stats(id, cs), attrs = ' data-id="' + esc(id) + '" data-g="' + esc(g.id) + '"', titre = '<b>' + t(g.titre) + '</b>';
+    var haut = img ? visuel(img) : g.sous ? '<span class="pt-num">' + t(g.sous) + '</span>' : '';
+    if (!ouvert) return '<div class="pt"><div class="pt-c pt-off' + (img ? '' : ' sans') + '">' + haut + titre + '<span class="pt-bas"><small>' + t(pl(s.total, mot) + ', pas encore dans tes révisions') + '</small></span></div>' +
+      '<div class="pt-act"><button type="button" class="btn" data-a="ouvrir"' + attrs + ' aria-label="' + esc(typo('Ouvrir « ' + g.titre + ' »')) + '">Ouvrir ce petit paquet</button></div></div>';
+    var acq = mot === 'mot' ? 'acquis' : s.a > 1 ? 'acquises' : 'acquise';
+    return '<div class="pt"><div class="pt-c' + (img ? '' : ' sans') + '"' + tranches(n || 7) + '>' + haut + titre + '<span class="pt-bas"><small>' + s.a + ' ' + acq + '<br>sur ' + s.total + '</small>' +
+      (n ? '<span><em>' + n + '</em><small>à réviser</small></span>' : '<small>' + (s.nouv === s.total ? 'à commencer' : 'à jour') + '</small>') + '</span></div>' +
+      '<div class="pt-act">' + (n || s.nouv ? '<button type="button" class="pt-rev" data-a="reviser-petit"' + attrs + '>Réviser ce petit paquet</button>' : '<span></span>') +
+      '<button type="button" class="pt-ref" data-a="refermer"' + attrs + ' aria-label="' + esc(typo('Refermer « ' + g.titre + ' »')) + '">Refermer</button></div></div>';
   }
   function dessinerPaquet(p) {
-    var id = p.id, ids = groupe(id), s = statsGroupe(id), q = quotaGroupe(id), n = s.due + q, vocab = estVocab(id), th = themeDe(id);
-    fil(p.matiere === 'langues' ? p.court : p.titre);
-    var img = image(p, true);
-    var actions = '';
-    if (s.total) {
-      actions = (n ? '<button type="button" class="btn plein gros" data-a="reviser" data-id="' + esc(id) + '">' + t('Réviser · ' + pl(n, 'carte') + ', environ ' + minutes(n) + ' min') + '</button>'
-        : s.nouv ? '<button type="button" class="btn plein gros" data-a="avance" data-id="' + esc(id) + '">Voir 10 nouvelles cartes</button>'
-        : '<span class="btn gros inerte">' + t('À jour : rien à revoir aujourd’hui') + '</span>') +
-        '<button type="button" class="btn gros" data-a="libre" data-id="' + esc(id) + '">Tout parcourir, sans noter</button>';
-    }
-    var nbParties = p.parties.length, sousTitre, tot = 0;
+    var id = p.id, ids = groupe(id), s = statsGroupe(id), n = s.due + quotaGroupe(id), vocab = estVocab(id), th = themeDe(id), mot = vocab ? 'mot' : 'carte', tot = 0;
     ids.forEach(function (x) { tot += uniques(cartesDe(x)).length; });
-    if (vocab) sousTitre = pl(tot, 'carte') + ' : les mots de tes textes du jour' + (th ? ' et ceux que tu as gardés de tes thèmes.' : '.');
-    else sousTitre = pl(tot, 'carte') + (nbParties > 1 ? ' en ' + nbParties + ' parties' : '') + (p.perso ? '' : ' · tirées du cours');
-    var lien = p.lien ? ' · <a href="../' + esc(p.lien) + '">' + t(p.type === 'cours' ? 'Ouvrir le chapitre →' : 'Ouvrir les textes du jour →') + '</a>' : '';
-    var boite = s.total ? '<aside class="fx-ph-box"><span class="fx-lab">' + t('Aujourd’hui dans ce paquet') + '</span>' +
-      '<div class="fx-ph-n"><span><b class="r">' + s.due + '</b><small>' + t((s.due > 1 ? 'cartes à revoir' : 'carte à revoir') + (vocab && th ? fautesDues(th) : '')) + '</small></span>' +
-      '<span><b class="n">' + q + '</b><small>' + t(q > 1 ? 'nouvelles cartes' : 'nouvelle carte') + '</small></span></div>' + jauge(s) +
-      '<span class="fx-leg"><b class="a">' + t(pl(s.a, 'acquise')) + '</b> · <b class="e">' + t(s.e + ' en cours') + '</b> · ' + t(s.nouv + ' pas encore ' + (s.nouv > 1 ? 'vues' : 'vue')) + '</span></aside>' : '';
-    var haut = '<section class="fx-ph' + (img ? '' : ' sans') + '"' + (img ? ' style="--img:url(\'' + esc(img) + '\')"' : '') + '><div class="fx-ph-in"><div class="fx-ph-txt">' +
-      '<a class="retour" href="#">← Mes flashcards</a><div class="sur" style="color:' + couleur(p) + '">' + t(etiquette(p)) + '</div><h1>' + t(vocab ? p.court : p.titre) + '</h1>' +
-      '<p class="fx-ph-sous">' + t(sousTitre) + lien + '</p>' + (actions ? '<div class="fx-ph-act">' + actions + '</div>' : '') + '</div>' + boite + '</div></section>';
-    /* Ce que je révise */
-    var parties = '';
-    if (vocab) {
-      var sel = partiesChoisies(id) || [], brutes = cartesDe(id);
-      var jours = p.parties.slice(0, partiesOuvertes ? 1000 : 6).map(function (g) {
-        var on = sel.indexOf(g.id) !== -1, sg = stats(id, brutes.filter(function (c) { return c.g === g.id; }));
-        return ligneSource(on, 'data-a="partie" data-id="' + esc(id) + '" data-g="' + esc(g.id) + '"', g.nom,
-          (g.date ? new Date(g.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' : '') + (on ? 'dans tes révisions' : 'pas encore dans tes révisions'), pl(sg.total, 'carte'), sg);
-      }).join('') + (p.parties.length > 6 && !partiesOuvertes ? '<button type="button" class="voir-plus" data-a="parties-plus">' + t('Voir les ' + (p.parties.length - 6) + ' autres jours') + '</button>' : '');
-      var themes = '';
-      if (th) {
-        var pt = paquet(th), selT = partiesChoisies(th), bt = cartesDe(th);
-        themes = pt.parties.map(function (g) {
-          var on = !selT || selT.indexOf(g.id) !== -1, cs = bt.filter(function (c) { return c.g === g.id; }), sg = stats(th, cs);
-          var nf = cs.filter(function (c) { return c.f; }).length;
-          return ligneSource(on, 'data-a="partie" data-id="' + esc(th) + '" data-g="' + esc(g.id) + '"', g.nom,
-            (g.id ? new Date(g.id + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' : '') + (nf ? pl(cs.length - nf, 'mot') + ' et ' + pl(nf, 'faute') : pl(cs.length, 'mot')), pl(cs.length, 'carte'), sg);
-        }).join('');
-      }
-      if (!themes) themes = '<p class="fx-src-vide">' + t('Après la correction d’un thème, « Et maintenant ? » te propose de garder les mots utiles du texte et tes fautes de vocabulaire. Ils arrivent ici.') + '</p>';
-      var langue = id;
-      parties = '<section class="bloc"><div class="bloc-tete"><h2>' + t('D’où viennent mes cartes') + '</h2><p>' + t('Rien n’entre tout seul : tu choisis chaque texte et chaque mot.') + '</p></div>' +
-        '<div class="fx-sources"><div class="fx-source"><div class="fx-source-t"><b><i style="--c:#9db4ff"></i>Mes textes du jour</b><span>' + t('Tout le vocabulaire d’un jour. Coche-le ici ou avec le bouton « Ajouter ce jour à mes flashcards » de sa page.') + '</span></div>' + jours + '</div>' +
-        '<div class="fx-source"><div class="fx-source-t"><b><i style="--c:#d9a6f0"></i>Mes thèmes</b><span>' + t('Ce que tu as coché dans « Et maintenant ? » après la correction : les mots utiles et tes fautes de vocabulaire.') + '</span></div>' + themes +
-        '<a class="fx-lien fx-source-lien" href="themes.html#' + esc(langue) + '">' + t('Mes thèmes d’' + p.court.toLowerCase() + ' →') + '</a></div></div></section>';
-    } else if (nbParties > 1) {
-      var selP = partiesChoisies(id), br = cartesDe(id), limite = partiesOuvertes ? 1000 : 8;
-      parties = '<section class="bloc"><div class="bloc-tete"><h2>Ce que je révise</h2><p>' + t('Mets une partie en pause si tu ne l’as pas encore vue en cours.') + '</p></div><div class="fx-parties">' +
-        p.parties.slice(0, limite).map(function (g, k) {
-          var on = !selP || selP.indexOf(g.id) !== -1, cs = br.filter(function (c) { return c.g === g.id; }), sg = stats(id, cs);
-          var num = /^(I{1,3}|IV|VI{0,3}|IX|X)$/.test(g.id) ? g.id : (k + 1);
-          var nom = g.nom.replace(/^(I{1,3}|IV|VI{0,3}|IX|X)\s*[·.—-]\s*/, '');
-          return '<div class="fx-partie' + (on ? '' : ' pause') + '"><span class="fx-pn" style="color:' + couleur(p) + '">' + esc(num) + '</span>' +
-            '<span class="fx-pt"><b>' + t(nom) + '</b><small>' + t(pl(sg.total, 'carte') + (on ? '' : ' · en pause, ne revient pas en révision')) + '</small></span>' +
-            '<span class="fx-pp">' + jauge(sg) + '<small>' + t(pl(sg.a, 'acquise') + ' · ' + sg.e + ' en cours · ' + sg.nouv + ' pas ' + (sg.nouv > 1 ? 'vues' : 'vue')) + '</small></span>' +
-            '<span class="fx-pr">' + t(on ? (sg.due ? sg.due + ' à revoir' : '') : 'en pause') + '</span>' +
-            interrupteur(on, 'data-a="partie" data-id="' + esc(id) + '" data-g="' + esc(g.id) + '" aria-label="' + esc(typo('Réviser « ' + nom + ' »')) + '"') + '</div>';
+    fil(p.matiere === 'langues' ? p.court : p.titre);
+    /* En-tête */
+    var serieN = Math.min(SERIE, n), act = '', dit;
+    if (n) {
+      act = '<button type="button" class="btn plein gros" data-a="reviser" data-id="' + esc(id) + '">Réviser une série</button><small>' + t(pl(serieN, mot) + ', environ ' + minutes(serieN) + ' min') + '</small>';
+      dit = pl(n, mot) + ' à réviser aujourd’hui';
+    } else if (!s.total) dit = !tot ? 'Aucune carte pour l’instant' : vocab ? 'Ouvre les textes que tu as travaillés : leurs mots entrent dans tes révisions.' : 'Ouvre les parties que tu as vues en cours : leurs cartes entrent dans tes révisions.';
+    else if (s.nouv) {
+      act = '<button type="button" class="btn plein gros" data-a="avance" data-id="' + esc(id) + '">Prendre un peu d’avance</button><small>' + t(pl(Math.min(SERIE, s.nouv), 'nouvelle carte', 'nouvelles cartes')) + '</small>';
+      dit = 'C’est tout pour aujourd’hui';
+    } else dit = 'À jour : rien à réviser aujourd’hui';
+    var lien = p.lien ? ' <a href="../' + esc(p.lien) + '">' + (p.type === 'cours' ? 'Ouvrir le cours' : 'Ouvrir les textes du jour') + '</a>' : '';
+    var haut = '<a class="retour pa-retour" href="#">← Mes paquets</a><section class="pa-tete"><span class="pq-gros"' + tranches(tot / 4) + '>' + visuel(image(p, true), (p.court || p.titre).slice(0, 2)) + '</span>' +
+      '<div class="ac-txt"><span class="ac-k">' + t(etiquette(p).replace('Chapitre', 'chapitre').replace('· Cours', '· cours')) + '</span><h1' + (p.titre.length > 60 && !vocab ? ' class="long"' : '') + '>' + t(vocab ? p.court : p.titre) + '</h1><p>' + t(dit) + lien + '</p></div>' +
+      (act ? '<div class="pa-act">' + act + '</div>' : '') + '</section>';
+    /* Les petits paquets */
+    var bloc = '', limite = partiesOuvertes ? 1000 : 6, ouvertes = partiesChoisies(id), jour = duJour(id), brutes = cartesDe(id);
+    if (p.parties.length) {
+      var avecImg = p.parties.some(function (g) { return g.img; });
+      bloc = '<section class="bloc"><div class="bloc-tete"><h2>Les petits paquets</h2><p>' + t(vocab ? 'Un par texte du jour. Ouvre ceux que tu as travaillés.' : 'Ouvre une partie quand tu l’as vue en cours.') + '</p></div><div class="pt-grille">' +
+        p.parties.slice(0, limite).map(function (g) {
+          var m = /^(I{1,3}|IV|VI{0,3}|IX|X)\s*[·.—-]\s*(.*)$/.exec(g.nom);
+          var titre = vocab ? g.nom.replace(/^Jour \d+ · /, '') : m ? m[1] + '. ' + m[2] : g.nom;
+          var img = g.img ? '../' + g.img : avecImg && g.id !== 'mes' ? image(p, true) : '';
+          return petit(id, { id: g.id, titre: titre }, ouvertes.indexOf(g.id) !== -1, brutes.filter(function (c) { return c.g === g.id; }), jour[g.id] || 0, img, mot);
         }).join('') + '</div>' +
-        (p.parties.length > limite ? '<button type="button" class="voir-plus" data-a="parties-plus">' + t('Voir les ' + (p.parties.length - limite) + ' autres parties') + '</button>' : '') + '</section>';
+        (p.parties.length > limite ? '<button type="button" class="voir-plus" data-a="parties-plus">' + t('Voir les ' + (p.parties.length - limite) + ' autres') + '</button>' : '') + '</section>';
     }
-    /* Points faibles : les cartes le plus souvent oubliées */
-    var faibles = [];
-    ids.forEach(function (x) { uniques(cartesDe(x)).forEach(function (c) { var st = etat(x, c); if (st && st.l) faibles.push({ p: x, c: c, st: st }); }); });
-    faibles.sort(function (a, b) { return b.st.l - a.st.l || a.st.d - b.st.d; });
-    var fb = faibles.length ? '<section class="bloc"><div class="bloc-tete"><h2>Mes points faibles</h2><p>' + t('Les cartes que tu as le plus souvent oubliées. Elles passent en premier quand elles reviennent.') + '</p></div><div class="fx-grille">' +
-      faibles.slice(0, 3).map(function (x) {
-        return '<div class="fx-mini"><span class="fx-mini-h"><span class="fx-lab rouge">' + t('Oubliée ' + (x.st.l > 1 ? x.st.l + ' fois' : 'une fois')) + '</span><small>' + t(retourDe(x.st).replace(/^Revient/, 'revient')) + '</small></span>' +
-          '<b>' + t(x.c.r) + '</b><span>' + t(x.c.v.replace(/\n/g, ' · ')) + '</span></div>';
-      }).join('') + '</div></section>' : '';
-    var ajout = !p.perso ? '' :
-      '<section class="bloc"><div class="bloc-tete"><h2>Ajouter une carte</h2><button type="button" class="lien" data-a="importer" data-id="' + esc(id) + '">Coller une liste</button></div>' +
-      '<form class="ajout-carte" data-f="ajout" data-id="' + esc(id) + '"><div class="champ"><label for="a-r">Question</label><textarea id="a-r" name="r" rows="2" required></textarea></div>' +
-      '<div class="champ"><label for="a-v">Réponse</label><textarea id="a-v" name="v" rows="2" required></textarea></div><button type="submit" class="btn plein">Ajouter</button></form></section>';
+    if (vocab) {
+      var liste = '';
+      if (th) {
+        var pt = paquet(th), selT = partiesChoisies(th), bt = cartesDe(th), jt = duJour(th);
+        liste = '<div class="pt-grille">' + pt.parties.map(function (g) {
+          var cs = bt.filter(function (c) { return c.g === g.id; }), nf = cs.filter(function (c) { return c.f; }).length;
+          return petit(th, { id: g.id, titre: g.nom, sous: nf ? pl(cs.length - nf, 'mot') + ' et ' + pl(nf, 'faute') : pl(cs.length, 'mot') }, !selT || selT.indexOf(g.id) !== -1, cs, jt[g.id] || 0, '', 'mot');
+        }).join('') + '</div>';
+      }
+      bloc += '<section class="bloc"><div class="bloc-tete"><h2>Mes thèmes</h2><a class="pa-lien" href="themes.html#' + esc(id) + '">' + t('Tous mes thèmes d’' + p.court.toLowerCase()) + '</a></div>' +
+        (liste || '<p class="pa-note">' + t('Les mots et les fautes que tu gardes après la correction d’un thème arrivent ici.') + '</p>') + '</section>';
+    }
+    var form = '<section class="bloc" id="ecrire"' + (p.perso || ecrire ? '' : ' hidden') + '><div class="bloc-tete"><h2>' + (vocab ? 'Écrire un mot' : 'Écrire une carte') + '</h2>' + (p.perso ? '<button type="button" class="lien" data-a="importer" data-id="' + esc(id) + '">Coller une liste</button>' : '') + '</div>' +
+      '<form class="ajout-carte" data-f="ajout" data-id="' + esc(id) + '"><div class="champ"><label for="a-r">' + (vocab ? 'En français' : 'Question') + '</label><textarea id="a-r" name="r" rows="2" required></textarea></div>' +
+      '<div class="champ"><label for="a-v">' + (vocab ? 'En ' + esc(p.court.toLowerCase()) : 'Réponse') + '</label><textarea id="a-v" name="v" rows="2" required></textarea></div><button type="submit" class="btn plein">Ajouter</button></form></section>';
     var bas = (p.perso ? '<button type="button" class="btn" data-a="renommer" data-id="' + esc(id) + '">Renommer</button>' : '') +
       (s.total - s.nouv ? '<button type="button" class="btn" data-a="zero" data-id="' + esc(id) + '">Recommencer à zéro</button>' : '') +
       (p.perso ? '<button type="button" class="btn danger" data-a="supprimer-paquet" data-id="' + esc(id) + '">Supprimer ce paquet</button>'
         : estMien(id) ? '<button type="button" class="btn danger" data-a="retirer" data-id="' + esc(id) + '">Retirer de mes paquets</button>'
         : '<button type="button" class="btn" data-a="ajouter" data-id="' + esc(id) + '">Ajouter à mes paquets</button>');
-    app.innerHTML = haut + parties + fb + ajout +
-      '<section class="bloc"><div class="bloc-tete"><h2 id="titre-liste">' + (tot ? 'Toutes les cartes' : 'Aucune carte pour l’instant') + '</h2>' +
+    app.innerHTML = '<div class="pa">' + haut + bloc + form +
+      '<section class="bloc"><div class="bloc-tete"><h2 id="titre-liste">' + (tot ? (vocab ? 'Les mots' : 'Les cartes') : 'Aucune carte pour l’instant') + '</h2>' +
       (tot > 8 ? '<label class="chercher">' + ICO.loupe + '<input type="search" data-a="chercher" placeholder="' + (vocab ? 'Chercher un mot' : 'Chercher une carte') + '" aria-label="Chercher une carte" value="' + esc(recherche) + '"></label>' : '') + '</div>' +
-      (tot ? '<div class="fx-filtres" id="filtres"></div>' : '') + '<div id="liste"></div></section>' +
-      '<section class="bas">' + bas + '</section>';
+      (tot ? '<div class="pa-outils"><div class="fx-filtres" id="filtres"></div><span>' + (s.total ? '<button type="button" class="pa-lien" data-a="libre" data-id="' + esc(id) + '">Parcourir sans noter</button>' : '') +
+        (p.perso ? '' : '<button type="button" class="pa-lien" data-a="ecrire">' + (vocab ? 'Écrire un mot' : 'Écrire une carte') + '</button>') + '</span></div>' : '') + '<div id="liste"></div></section>' +
+      '<section class="bas">' + bas + '</section></div>';
     dessinerListe(p);
-  }
-  function fautesDues(th) {
-    var fin = finJour(Date.now()), n = 0;
-    selection(th).forEach(function (c) { var st = etat(th, c); if (c.f && vue(st) && st.d <= fin) n++; });
-    return n ? ', dont ' + pl(n, 'faute') + ' de thème' : '';
-  }
-  function ligneSource(on, attrs, titre, sous, compte, sg) {
-    return '<label class="fx-srow' + (on ? '' : ' off') + '"><input type="checkbox" ' + attrs + (on ? ' checked' : '') + '><i class="fx-coche" aria-hidden="true"></i>' +
-      '<span class="fx-srow-t"><b>' + t(titre) + '</b><small>' + t(sous) + '</small></span><span class="fx-srow-n"><b>' + t(compte) + '</b>' + jauge(sg) + '</span></label>';
   }
   /* Toutes les cartes d'un paquet (langue : celles des textes du jour et celles des thèmes), avec leur état */
   function listeDe(p) {
@@ -729,16 +684,18 @@
   function dessinerListe(p) {
     var box = document.getElementById('liste');
     if (!box) return;
-    var id = p.id, toutes = listeDe(p), q = norme(recherche), vocab = estVocab(id) && themeDe(id);
+    var id = p.id, toutes = listeDe(p), q = norme(recherche), vocab = estVocab(id) && themeDe(id), vocabId = estVocab(id);
     var filtres = [['toutes', 'Toutes', toutes]];
+    var oubli = toutes.filter(function (x) { return x.st && x.st.l; }).sort(function (a, b) { return b.st.l - a.st.l; });
     if (vocab) {
       filtres.push(['textes', 'Textes du jour', toutes.filter(function (x) { return x.p === id; })]);
-      filtres.push(['themes', 'Mes thèmes', toutes.filter(function (x) { return x.p !== id; })]);
+      filtres.push(['themes', 'Mes thèmes', toutes.filter(function (x) { return langueDuTheme(x.p); })]);
     }
     [['revoir', 'À revoir'], ['cours', 'En cours'], ['acquise', 'Acquises'], ['pas', 'Pas vues']].forEach(function (f) {
       var l = toutes.filter(function (x) { return etatDe(x.st) === f[0]; });
       if (l.length) filtres.push([f[0], f[1], l]);
     });
+    if (oubli.length) filtres.push(['oubli', vocabId ? 'Ceux que j’oublie' : 'Celles que j’oublie', oubli]);
     if (!filtres.some(function (f) { return f[0] === filtreListe; })) filtreListe = 'toutes';
     var fbox = document.getElementById('filtres');
     if (fbox) fbox.innerHTML = filtres.map(function (f) {
@@ -748,14 +705,14 @@
     if (q) cs = cs.filter(function (x) { return norme(x.c.r + ' ' + x.c.v + ' ' + (x.c.x || '')).indexOf(q) !== -1; });
     box.className = toutes.length ? 'fx-grille' : '';
     box.innerHTML = cs.slice(0, limiteListe).map(function (x) {
-      var c = x.c, e = ETATS[etatDe(x.st)], deTheme = x.p !== id;
-      var g = deTheme ? 'Thème · ' + titreCourt(titreTheme(id, c.g)) : estVocab(id) ? (function () { var y = p.parties.filter(function (z) { return z.id === c.g; })[0] || { nom: '' }; return (y.nom.match(/^Jour \d+/) || [''])[0] + (y.date ? ' · ' + dateCourte(new Date(y.date + 'T12:00:00').getTime()) : ''); })() : [c.g, c.s].filter(Boolean).join(' · ');
+      var c = x.c, e = ETATS[etatDe(x.st)], deTheme = !!langueDuTheme(x.p), ecrite = !!parentEcrites(x.p);
+      var g = ecrite ? (vocabId ? 'Mon mot' : 'Ma carte') : deTheme ? 'Thème · ' + titreCourt(titreTheme(id, c.g)) : estVocab(id) ? (function () { var y = p.parties.filter(function (z) { return z.id === c.g; })[0] || { nom: '' }; return (y.nom.match(/^Jour \d+/) || [''])[0] + (y.date ? ' · ' + dateCourte(new Date(y.date + 'T12:00:00').getTime()) : ''); })() : [c.g, c.s].filter(Boolean).join(' · ');
       var etiq = deTheme && c.f && e[1] === 'r' ? 'Faute · à revoir' : deTheme && c.f && e[1] !== 'a' ? 'Faute de thème' : e[0];
       var quand = vue(x.st) ? (e[1] === 'r' ? 'aujourd’hui' : retourDe(x.st).replace(/^Revient /, 'revient ')) : 'nouvelle';
       return '<div class="fx-mini"><span class="fx-mini-h"><span class="fx-g' + (deTheme ? ' th' : '') + '">' + t(g) + '</span><span class="fx-etat ' + (deTheme && c.f && e[1] !== 'a' ? 'f' : e[1]) + '">' + t(etiq) + '</span></span>' +
         '<b>' + t(c.r) + '</b><span>' + t(c.v.replace(/\n/g, ' · ')) + '</span><small>' + t('↻ ' + quand) + '</small>' +
-        (p.perso ? '<span class="outils"><button type="button" class="ico" data-a="modifier" data-id="' + esc(id) + '" data-c="' + esc(c.i) + '" aria-label="Modifier la carte">' + ICO.crayon + '</button>' +
-          '<button type="button" class="ico" data-a="supprimer-carte" data-id="' + esc(id) + '" data-c="' + esc(c.i) + '" aria-label="Supprimer la carte">' + ICO.poubelle + '</button></span>' : '') + '</div>';
+        (p.perso || ecrite ? '<span class="outils"><button type="button" class="ico" data-a="modifier" data-id="' + esc(x.p) + '" data-c="' + esc(c.i) + '" aria-label="Modifier la carte">' + ICO.crayon + '</button>' +
+          '<button type="button" class="ico" data-a="supprimer-carte" data-id="' + esc(x.p) + '" data-c="' + esc(c.i) + '" aria-label="Supprimer la carte">' + ICO.poubelle + '</button></span>' : '') + '</div>';
     }).join('') +
       (cs.length > limiteListe ? '<button type="button" class="voir-plus" data-a="plus" data-id="' + esc(id) + '">' + t('Voir les ' + pl(cs.length - limiteListe, 'autre carte', 'autres cartes')) + '</button>' : '') +
       (!cs.length && q ? '<p class="fc-vide">Aucune carte ne correspond.</p>' : '');
@@ -763,8 +720,8 @@
   function titreCourt(s, n) { s = String(s || ''); n = n || 36; return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:·]+\S*$/, '') + '…' : s; }
 
   /* ─── Séance ─── */
-  var SUITE = null;     // paquets à enchaîner après celui-ci (« Enchaîner mes paquets »)
-  function lancer(ids, mode, plus, parts) {
+  /* Une série : 10 cartes au plus. plus : nouvelles cartes en avance ; g : un seul petit paquet. */
+  function lancer(ids, mode, plus, g) {
     ids = ids.filter(function (id) { return paquet(id); });
     if (mode === 'srs') ids.forEach(function (id) { if (!estMien(id)) { ajouterPaquet(id); D.mes.unshift(D.mes.pop()); sauver(); } });
     return chargerCartes(ids).then(function () {
@@ -772,14 +729,14 @@
       if (mode === 'libre') {
         ids.forEach(function (id) { selection(id).forEach(function (c) { file.push({ p: id, c: c }); }); });
       } else {
-        var rev = [], nouv = [], Q = parts || quota(ids, plus);
+        var rev = [], nouv = [], Q = quota(ids, plus, g);
         ids.forEach(function (id) {
           var reste = Q[id] || 0;
-          selection(id).forEach(function (c) {
+          selection(id, g).forEach(function (c) {
             var st = etat(id, c);
             if (vue(st) && st.d <= fin) rev.push({ p: id, c: c, d: debutJour(st.d) });
           });
-          ordreNouvelles(id).forEach(function (c) { if (reste > 0) { nouv.push({ p: id, c: c }); reste--; } });
+          ordreNouvelles(id, g).forEach(function (c) { if (reste > 0) { nouv.push({ p: id, c: c }); reste--; } });
         });
         melanger(rev);
         rev.sort(function (a, b) { return a.d - b.d; });        // les plus en retard d'abord
@@ -787,13 +744,13 @@
         var ratio = nouv.length ? rev.length / nouv.length : 0, r = 0;
         nouv.forEach(function (x, k) { var cible = Math.floor((k + 1) * ratio); while (r < cible && r < rev.length) file.push(rev[r++]); file.push(x); });
         while (r < rev.length) file.push(rev[r++]);
+        file = file.slice(0, SERIE);
       }
-      if (!file.length) { SUITE = null; toast(mode === 'libre' ? 'Aucune carte dans ce paquet.' : 'Rien à revoir pour l’instant.'); return; }
+      if (!file.length) { toast(mode === 'libre' ? 'Aucune carte dans ce paquet.' : 'Rien à revoir pour l’instant.'); return; }
       var p0 = paquet(ids[0]);
       S = { ids: ids, mode: mode, file: file, pos: 0, total: file.length, fait: 0, vues: 0, premier: 0, hesite: 0, rates: {}, vuesC: {}, debut: Date.now(),
-            suite: SUITE, carte: null, retournee: false, annuler: null, titre: p0.matiere === 'langues' ? p0.court : p0.titre,
+            g: g, carte: null, retournee: false, annuler: null, titre: p0.matiere === 'langues' ? p0.court : p0.titre,
             retour: (S && S.retour) || location.hash || '#' };
-      SUITE = null;
       suivante(true);
       if (location.hash !== '#seance') location.hash = 'seance'; else rendre();
     });
@@ -889,26 +846,26 @@
       return;
     }
     var ser = serie(), rates = Object.keys(S.rates), nP = rates.length, nH = S.hesite || 0, nS = S.premier;
-    var lesIds = []; visibles().forEach(function (x) { lesIds = lesIds.concat(groupe(x)); });
-    var prevP = prevision(S.ids), encore = S.ids.some(function (x) { return stats(x).nouv > 0; });
-    /* Paquet suivant : celui de la suite (« Enchaîner mes paquets »), sinon le plus en retard des autres */
-    var autres = (S.suite || []).concat(visibles()).filter(function (x, k, l) { return l.indexOf(x) === k && S.ids.indexOf(x) === -1 && paquet(x); });
+    var prevP = prevision(S.ids), reste = 0, nouvelles = 0;
+    S.ids.forEach(function (x) { var sx = stats(x, selection(x, S.g)); reste += sx.due + Math.min(sx.nouv, nouvReste(x)); nouvelles += sx.nouv; });
+    /* Ce paquet est fini pour aujourd'hui : on propose le suivant */
+    var autres = reste ? [] : visibles().filter(function (x) { return S.ids.indexOf(x) === -1 && paquet(x); });
     var suivant = null;
     autres.some(function (x) { var n = charges(groupe(x)) ? statsGroupe(x).due + quotaGroupe(x) : 0; if (n) { suivant = { id: x, n: n }; return true; } return false; });
     var aRevoir = rates.map(function (k) { return S.vuesC[k]; }).filter(Boolean).slice(0, 4);
     var p0 = paquet(S.ids[0]);
-    app.innerHTML = '<div class="seance"><div class="fx-bilan"><div class="fx-bilan-g"><span class="sur">' + t('Séance terminée · ' + duree + ' min') + '</span>' +
+    app.innerHTML = '<div class="seance"><div class="fx-bilan"><div class="fx-bilan-g"><span class="sur">' + t('Série terminée · ' + duree + ' min') + '</span>' +
       '<h1>' + t(pl(S.total, 'carte revue', 'cartes revues') + '. ' + (nP <= S.total / 4 ? 'Bien joué.' : 'C’est en les ratant qu’on les retient.')) + '</h1>' +
       '<p>' + t((ser > 1 ? 'Ta série passe à ' + ser + ' jours. ' : '') + (nP ? 'Les cartes ratées reviendront en premier demain.' : 'Aucune carte ratée : elles reviendront plus tard, de plus en plus espacées.')) + '</p>' +
-      '<div class="fx-bilan-act">' + (suivant ? '<button type="button" class="btn plein gros" data-a="suivant" data-id="' + esc(suivant.id) + '">' + t('Paquet suivant : ' + nomCourt(paquet(suivant.id)) + ' · ' + pl(suivant.n, 'carte')) + '</button>' : '') +
-      '<button type="button" class="btn gros' + (suivant ? '' : ' plein') + '" data-a="quitter">' + t(suivant ? 'Retour à mes flashcards' : 'Terminer') + '</button>' +
-      (encore ? '<button type="button" class="lien" data-a="encore">10 nouvelles cartes de plus</button>' : '') + '</div></div>' +
+      '<div class="fx-bilan-act">' + (reste ? '<button type="button" class="btn plein gros" data-a="refaire">' + t(reste >= SERIE ? 'Encore ' + SERIE + ' cartes' : 'Les ' + (reste > 1 ? reste + ' dernières cartes' : 'dernière carte')) + '</button>' : suivant ? '<button type="button" class="btn plein gros" data-a="suivant" data-id="' + esc(suivant.id) + '">' + t('Paquet suivant : ' + nomCourt(paquet(suivant.id)) + ' · ' + pl(suivant.n, 'carte')) + '</button>' : '') +
+      '<button type="button" class="btn gros' + (reste || suivant ? '' : ' plein') + '" data-a="quitter">' + t(reste || suivant ? 'M’arrêter là' : 'Terminer') + '</button>' +
+      (!reste && nouvelles ? '<button type="button" class="lien" data-a="encore">10 nouvelles cartes de plus</button>' : '') + '</div></div>' +
       '<div class="fx-bilan-d"><div class="fx-bilan-n"><span><b class="v">' + nS + '</b><small>' + t(nS > 1 ? 'sues du premier coup' : 'sue du premier coup') + '</small></span>' +
       '<span><b class="h">' + nH + '</b><small>' + t('j’ai hésité') + '</small></span><span><b class="r">' + nP + '</b><small>' + t('pas sues du premier coup') + '</small></span></div>' +
       (aRevoir.length ? '<div class="fx-sep"></div><span class="fx-lab">' + t('À retravailler') + '</span><ul class="fx-bilan-l">' + aRevoir.map(function (c) {
         return '<li><b>' + t(c.r) + '</b><span>' + t(c.v.replace(/\n/g, ' · ')) + '</span></li>';
       }).join('') + '</ul>' : '') +
-      '<div class="fx-sep"></div><span class="fx-bilan-dem">' + t(prevP[0] ? 'Demain dans ' + (S.ids.length > 1 || !p0 ? 'ce paquet' : '« ' + nomCourt(p0) + ' »') + ' : ' + pl(prevP[0], 'carte') + ' à revoir.' : 'Rien de prévu demain dans ce paquet : les cartes reviendront d’elles-mêmes au bon moment.') + '</span></div></div></div>';
+      '<div class="fx-sep"></div><span class="fx-bilan-dem">' + t(reste ? 'Encore ' + pl(reste, 'carte') + ' aujourd’hui ' + (S.g != null ? 'dans ce petit paquet.' : 'dans ce paquet.') : prevP[0] ? 'Demain dans ' + (S.ids.length > 1 || !p0 ? 'ce paquet' : '« ' + nomCourt(p0) + ' »') + ' : ' + pl(prevP[0], 'carte') + ' à revoir.' : 'Rien de prévu demain dans ce paquet : les cartes reviendront d’elles-mêmes au bon moment.') + '</span></div></div></div>';
   }
   function quitter() {
     var retour = S ? S.retour : '#';
@@ -1046,26 +1003,35 @@
     var a = b.getAttribute('data-a'), id = b.getAttribute('data-id'), q, annul;
     switch (a) {
       case 'reviser': lancer(groupe(id), 'srs'); break;
-      case 'enchainer':
-        q = b.getAttribute('data-ids').split(',').filter(function (x) { return paquet(x); });
-        if (!q.length) break;
-        SUITE = q.slice(1); lancer(groupe(q[0]), 'srs'); break;
       case 'suivant':
-        SUITE = (S && S.suite || []).filter(function (x) { return x !== id; });
         lancer(groupe(id), 'srs'); break;
-      case 'matiere': filtreMat = b.getAttribute('data-m') || ''; rendre(); window.scrollTo(0, 0); break;
+      case 'reviser-petit':
+        q = b.getAttribute('data-g');
+        lancer([id], 'srs', stats(id, selection(id, q)).due + quota([id], 0, q)[id] ? 0 : SERIE, q); break;
+      case 'ouvrir': case 'refermer':
+        ouvrirPartie(id, b.getAttribute('data-g'), a === 'ouvrir'); sauver(); rendre();
+        q = [].filter.call(app.querySelectorAll('.pt-act [data-g]'), function (x) { return x.getAttribute('data-id') === id && x.getAttribute('data-g') === b.getAttribute('data-g'); })[0];
+        if (q) q.focus({ preventScroll: true });
+        break;
+      case 'vu':
+        q = b.parentNode.querySelector('.ac-r'); q.hidden = !q.hidden;
+        b.parentNode.querySelector('.ac-q').hidden = !q.hidden;
+        b.textContent = q.hidden ? 'Voir la réponse' : 'Revoir la question'; break;
+      case 'ecrire':
+        ecrire = true; q = document.getElementById('ecrire'); q.hidden = false; q.scrollIntoView({ block: 'center' }); document.getElementById('a-r').focus({ preventScroll: true }); break;
       case 'filtre': filtreListe = b.getAttribute('data-f'); limiteListe = 12; q = vueCourante.split('/'); if (paquet(q.slice(1).join('/'))) dessinerListe(paquet(q.slice(1).join('/'))); break;
-      case 'avance': lancer(groupe(id), 'srs', 10); break;
+      case 'avance': lancer(groupe(id), 'srs', SERIE); break;
       case 'libre': lancer(groupe(id), 'libre'); break;
       case 'creer': nommer(null); break;
       case 'renommer': nommer(perso(id)); break;
       case 'rythme': D.prefs.nouv = +b.getAttribute('data-v'); sauver(); rendre(); break;
       case 'ajouter':
         ajouterPaquet(id);
-        sauver(); rendre(); toast('« ' + paquet(id).titre + ' » ajouté à tes paquets.'); break;
+        sauver(); if (b.getAttribute('data-ouvrir')) aller('paquet/' + id); else rendre();
+        toast('« ' + paquet(id).titre + ' » ajouté.' + (estVocab(id) ? '' : ' Ouvre les parties que tu as vues en cours.')); break;
       case 'tout-ajouter':
         b.getAttribute('data-ids').split(',').forEach(function (x) { if (LIB[x] && !estMien(x)) ajouterPaquet(x); });
-        sauver(); rendre(); toast('Paquets ajoutés à ta révision.'); break;
+        sauver(); rendre(); toast('Paquets ajoutés. Ouvre leurs parties quand tu les as vues en cours.'); break;
       case 'retirer':
         annul = annulable('« ' + paquet(id).titre + ' » retiré de tes paquets (ta progression est gardée).');
         D.mes = D.mes.filter(function (x) { return x !== id; });
@@ -1084,6 +1050,7 @@
       case 'zero':
         confirmer('Recommencer ce paquet à zéro ?', 'Toutes ses cartes redeviennent « pas encore vues ».', 'Recommencer à zéro', function () {
           annul = annulable('Progression du paquet effacée.');
+          if (LIB[id] && !estVocab(id)) D.prefs.ouvertes[id] = partiesChoisies(id).filter(function (x) { return x !== 'mes'; });   // les parties restent ouvertes
           Object.keys(D.srs).forEach(function (k) { if (k.indexOf(id + '/') === 0) delete D.srs[k]; });
           sauver(); rendre(); annul();
         });
@@ -1098,13 +1065,14 @@
             var r = f.querySelector('#m-r').value.trim(), v = f.querySelector('#m-v').value.trim();
             if (!r || !v) return false;
             carte.r = r; carte.v = v;
-            sauver(); dessinerListe(paquet(id));
+            sauver(); rendre();
           } }]);
         break;
       case 'supprimer-carte':
         q = perso(id);
         annul = annulable('Carte supprimée.');
         q.cartes = q.cartes.filter(function (c) { return c.i !== b.getAttribute('data-c'); });
+        if (!q.cartes.length && parentEcrites(id)) { D.perso.splice(D.perso.indexOf(q), 1); D.mes = D.mes.filter(function (x) { return x !== id; }); }
         delete D.srs[id + '/' + b.getAttribute('data-c')];
         sauver(); rendre(); annul(); break;
       case 'plus': limiteListe = 100000; dessinerListe(paquet(id)); break;
@@ -1119,26 +1087,9 @@
       case 'precedente': if (S.pos) { S.pos--; suivante(); } break;
       case 'annuler': annuler(); break;
       case 'quitter': quitter(); break;
-      case 'encore': lancer(S.ids, 'srs', 10); break;
-      case 'refaire': lancer(S.ids, S.mode); break;
+      case 'encore': lancer(S.ids, 'srs', SERIE, S.g); break;
+      case 'refaire': lancer(S.ids, S.mode, 0, S.g); break;
     }
-  });
-  app.addEventListener('change', function (e) {
-    var b = e.target;
-    if (b.getAttribute('data-a') !== 'partie') return;
-    var id = b.getAttribute('data-id'), p = paquet(id);
-    var g = b.getAttribute('data-g');
-    if (estVocab(id)) {
-      var js = (D.prefs.jours[id] || []).filter(function (x) { return x !== g; });
-      if (b.checked) js.push(g);
-      D.prefs.jours[id] = js;
-      sauver(); rendre(); return;
-    }
-    var ex = (D.prefs.exclues[id] || []).filter(function (x) { return x !== g; });
-    if (!b.checked) ex.push(g);
-    if (ex.length >= p.parties.length && !langueDuTheme(id)) { b.checked = true; toast('Garde au moins une partie.'); return; }
-    if (ex.length) D.prefs.exclues[id] = ex; else delete D.prefs.exclues[id];
-    sauver(); rendre();
   });
   app.addEventListener('input', function (e) {
     if (e.target.getAttribute('data-a') === 'chercher') {
@@ -1151,9 +1102,14 @@
     var f = e.target;
     if (f.getAttribute('data-f') !== 'ajout') return;
     e.preventDefault();
-    var q = perso(f.getAttribute('data-id'));
+    var id = f.getAttribute('data-id'), q = perso(id) || perso('ecrites-' + id);
     var r = f.r.value.trim(), v = f.v.value.trim();
     if (!r || !v) return;
+    if (!q) {       // première carte écrite dans un paquet prêt à l'emploi
+      q = { id: 'ecrites-' + id, titre: 'Mes cartes · ' + LIB[id].titre, cree: Date.now(), cartes: [] };
+      D.perso.push(q); D.mes.push(q.id);
+      if (!estMien(id)) D.mes.unshift(id);
+    }
     q.cartes.push({ i: uid('c-'), r: r, v: v, x: '' });
     sauver(); rendre();
     var champ = document.getElementById('a-r');

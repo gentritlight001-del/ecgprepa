@@ -36,7 +36,7 @@
   }
   function neuf() {
     return { v: 1, mes: [], perso: [], srs: {}, ign: {}, hist: {}, nouv: {},
-             prefs: { nouv: 30, r2: 1, parties: {}, exclues: {}, jours: {}, sens: {}, saisie: {} } };
+             prefs: { nouv: 30, r2: 1, parties: {}, exclues: {}, ouvertes: {}, jours: {}, sens: {}, saisie: {} } };
   }
   function objet(x) { return x && typeof x === 'object' && !Array.isArray(x); }
 
@@ -61,7 +61,7 @@
   }
   function reconstruire(o) {
     var D = neuf(), mes = [];
-    D.prefs = { parties: {}, exclues: {}, jours: {}, sens: {}, saisie: {} };
+    D.prefs = { parties: {}, exclues: {}, ouvertes: {}, jours: {}, sens: {}, saisie: {} };
     Object.keys(o).forEach(function (k) {
       var i = k.indexOf('/'), type = k.slice(0, i), reste = k.slice(i + 1), v = o[k], j;
       if (type === 'mes') mes.push([v, reste]);
@@ -251,7 +251,7 @@
   function migrer(d, catalogue) {
     if (!objet(d)) return d;
     if (!objet(d.prefs)) d.prefs = neuf().prefs;
-    ['parties', 'exclues', 'jours'].forEach(function (k) { if (!objet(d.prefs[k])) d.prefs[k] = {}; });
+    ['parties', 'exclues', 'ouvertes', 'jours'].forEach(function (k) { if (!objet(d.prefs[k])) d.prefs[k] = {}; });
     var auj = jourCle(), mes = Array.isArray(d.mes) ? d.mes : [];
     (catalogue || []).forEach(function (l) {
       var id = l.id;
@@ -272,7 +272,8 @@
 
   /* ─── Cartes à revoir aujourd'hui ───
      Même règle que la page des flashcards (stats de flashcards.js) : seulement les cartes qui existent encore, dans un
-     paquet de l'élève et une partie cochée. Les cartes d'un thème comptent avec leur langue. donnees/cartes.json (écrit
+     paquet de l'élève et une partie cochée. Les cartes d'un thème comptent avec leur langue, celles
+     écrites par l'élève dans un paquet prêt à l'emploi avec ce paquet. donnees/cartes.json (écrit
      par outils/flashcards.py) donne les cartes de chaque paquet. */
   var INDEX = null;
   function chargerIndex() {
@@ -309,17 +310,17 @@
       if (p && p.id) { perso[p.id] = p; if (mes.indexOf(p.id) === -1) mes.push(p.id); }
     });
     mes.forEach(function (id) {
-      var l = lib[id], q = perso[id], parties, ex = D.prefs.exclues[id], th = /^theme-(.+)$/.exec(id), vus = {}, n = 0;
+      var l = lib[id], q = perso[id], parties, ex = D.prefs.exclues[id], th = /^theme-(.+)$/.exec(id), pere = th || /^ecrites-(.+)$/.exec(id), vus = {}, n = 0;
       ex = Array.isArray(ex) ? ex : [];
+      if (pere && !th && mes.indexOf(pere[1]) === -1) return;     // cartes écrites dans un paquet retiré
       function hors(g) { return ex.indexOf(g.id) === -1; }
-      function libres(ps) { return ps.some(function (g) { return g.c.some(function (i) { return !ign[id + '/' + i]; }); }); }
       if (l && l.type === 'vocabulaire') {
         var j = D.prefs.jours[id] || [];
         parties = l.parties.filter(function (g) { return j.indexOf(g.id) !== -1; });
       } else if (l) {
         var toutes = l.parties.concat([{ id: 'mes', c: cartesEcrites(l.lien) }]);
-        parties = toutes.filter(hors);
-        if (!libres(parties)) parties = toutes;
+        var ouv = D.prefs.ouvertes[id];     // parties ouvertes ; sans ce réglage, celles déjà commencées (cartes vues)
+        parties = toutes.filter(function (g) { return g.id !== 'mes' && Array.isArray(ouv) ? ouv.indexOf(g.id) !== -1 : hors(g); });
       } else if (q) {
         parties = (Array.isArray(q.cartes) ? q.cartes : []).map(function (c) {
           var m = /(\d{4})(\d{2})(\d{2})/.exec(c.i || '');
@@ -335,7 +336,7 @@
           if (st && st.s && st.d <= fin) n++;
         });
       });
-      var cible = th && lib[th[1]] && mes.indexOf(th[1]) !== -1 ? th[1] : id;
+      var cible = pere && lib[pere[1]] && mes.indexOf(pere[1]) !== -1 ? pere[1] : id;
       o.paquets[cible] = (o.paquets[cible] || 0) + n;
       o.total += n;
     });

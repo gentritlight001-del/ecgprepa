@@ -2309,31 +2309,23 @@ Une application de flashcards à la racine : `flashcards/index.html` (`flashcard
 ouverte par « Mes flashcards » dans le menu du compte (`auth.js`, avec la pastille des cartes à réviser
 du jour). L'ancienne adresse `premiere_annee/langues/flashcards/index.html` renvoie vers elle (ancre gardée).
 
-- **Refonte de novembre 2026** (maquette validée par le propriétaire, qui trouvait l'ancien espace incompréhensible :
-  ne pas rajouter d'options). Quatre écrans seulement, fond noir, carte crème, accent doré `#e2b866` :
-  **accueil** (nombre de cartes à revoir aujourd'hui et bouton « Commencer par « <paquet> » » ; **chaque paquet se révise
-  à part**, jamais de séance qui mélange anglais, espagnol, HGG…, choix du propriétaire, novembre 2026 ; série de jours, « Mes paquets »
-  en lignes avec jauge acquises / en cours / pas encore vues, « Mon rythme » : Tranquille 20, Normal 30 ou Intensif 40 nouvelles cartes par jour
-  **dans chaque paquet**, sauvegarde en fichier), **ajouter un paquet** (`#ajouter/<matière>`, un bouton « Ajouter »
-  par chapitre, « Mes propres cartes » : cartes écrites une à une ou liste collée), **un paquet** (`#paquet/<id>` :
-  « Réviser », « Tout parcourir, sans noter », trois compteurs, parties à cocher (chapitres : on garde les parties
-  **décochées**, `D.prefs.exclues`, une nouvelle partie est cochée d'office ; **langues : on garde les jours cochés**,
-  `D.prefs.jours`, et **un nouveau texte n'entre jamais tout seul** dans la révision, choix du propriétaire : l'élève le coche
-  ici ou avec le bouton de sa page ; un paquet de langue ajouté depuis la bibliothèque n'a que le texte le plus récent coché ;
-  conversion des anciens réglages dans `ECGFlashSync.migrer`), liste des cartes avec leur date de
-  retour) et **la révision** (grande carte de 1 100 px sur ordinateur, question en très gros).
-- **Refonte de décembre 2026** (maquettes « B2 · Par matière », « Un paquet », « La séance » et « Un paquet de langue » validées par le
-  propriétaire, toile https://claude.ai/artifact/WESGEpYfjtARV7zGkrRUdw) : feuille `flashcards/flashcards-2.css`, chargée après
-  `flashcards.css`. **Accueil en trois colonnes** : menu des matières (nombre de cartes du jour, clic = filtre de la colonne du milieu) ;
-  « Aujourd'hui » (cartes à revoir et nouvelles, durée, « Enchaîner mes N paquets » : chaque paquet reste une séance à part, le bilan
-  propose le suivant), « À réviser aujourd'hui » du plus en retard au moins en retard, « À jour » ; à droite cartes acquises et semaine,
-  thème du jour de la première langue choisie, « Les 7 prochains jours », « Mon rythme ». **Page d'un paquet** : photo du chapitre en
-  bandeau (champs `img` = vignette `.ci-vig` de l'index de la matière et `photo` = photo du héros, écrits dans le catalogue par
-  `outils/flashcards.py`), « Ce que je révise » (un interrupteur par partie), « Mes points faibles » (cartes oubliées, `srs.l`), « Toutes
-  les cartes » en grille avec filtres. **Bilan de séance** : sues, hésitées, ratées, « À retravailler », demain, « Paquet suivant ».
-  **Langues : un seul paquet par langue.** Les cartes gardées après un thème (paquet perso `theme-<langue>`, rempli par `theme.js`, avec
+- **Refonte du 22 décembre 2026** (maquettes N2 « Le paquet du moment » et P1 / P6 « L'intérieur d'un paquet » validées par le propriétaire, toile
+  https://claude.ai/artifact/MF333ZA1Zfh7gDTAHCZq7X ; ne pas rajouter d'options : l'ancien espace était jugé incompréhensible). Fond noir, or
+  `#e2b866`, **paquets dessinés comme de vrais paquets de cartes** (carte crème `#f3f1e6` posée sur ses tranches, plus épais quand il y a plus
+  à réviser), feuille `flashcards/flashcards-2.css`. **Accueil** : le paquet à réviser en premier en grand (le plus en retard), quatre autres à
+  droite, les suivants dessous, des suggestions à ajouter tant qu'il y en a moins de cinq ; en bas la semaine, **« Celle que tu oublies le plus »** (à la
+  place du thème du jour d'anglais, retiré : l'accueil sert à toutes les matières), « Mon rythme » (20, 30 ou 40 nouvelles cartes par jour
+  **dans chaque paquet**). Chaque paquet se révise à part, jamais de séance qui mélange plusieurs paquets. **Page d'un paquet** : « Les petits
+  paquets », un par partie de chapitre, par texte du jour ou par thème, avec sa photo (champ `img` de la partie, choisi par `images_parties` de
+  `outils/flashcards.py` : une photo mal choisie s'ajoute à `IMAGES_ECARTEES`). **L'élève ouvre un petit paquet quand il l'a travaillé ; fermé, il ne donne aucune
+  carte.** Chapitres : `D.prefs.ouvertes[<paquet>]`, tout est fermé au départ (sans ce réglage, sont ouvertes les parties où l'élève a déjà vu une
+  carte) ; langues : `D.prefs.jours`, un nouveau texte n'entre jamais tout seul (paquet ajouté depuis la bibliothèque : seulement le texte le plus
+  récent) ; thèmes : `D.prefs.exclues`. **Séries de 10 cartes** (`SERIE`), puis « Encore 10 cartes » ou « M'arrêter là ». **La carte de la séance et la
+  liste des cartes gardent leur format d'avant** (demande du propriétaire). « Écrire une carte » dans un paquet prêt à l'emploi : paquet perso
+  `ecrites-<paquet>`, montré, compté et révisé avec lui (`groupe`, `parentDe`).
+- **Langues : un seul paquet par langue.** Les cartes gardées après un thème (paquet perso `theme-<langue>`, rempli par `theme.js`, avec
   `f` = ce que l'élève avait écrit, `ty` = type de faute, `th` = date du thème) sont montrées et révisées avec le paquet de la langue
-  (« D'où viennent mes cartes » : « Mes textes du jour » et « Mes thèmes », chaque thème à cocher), jamais comme un paquet à part
+  (section « Mes thèmes », un petit paquet par thème), jamais comme un paquet à part
   (`#paquet/theme-<langue>` renvoie vers `#paquet/<langue>`) ; au verso d'une faute, « Tu avais écrit ~~…~~ ».
 - **Les cartes qui reviennent** : trois réponses, chacune dit ce qui va se passer. « Je ne savais pas » : la carte revient
   dans la même séance, 4 cartes plus loin, jusqu'à ce qu'elle soit sue. « J'ai hésité » : elle revient demain. « Je
@@ -2381,11 +2373,11 @@ Un thème journalistique à traduire chaque jour, corrigé et noté sur 20 autom
 propriétaire, novembre 2026, maquette validée) : `flashcards/theme.html` (`theme.js`, `themes-2.css`), moteur de correction
 `flashcards/theme-correcteur.js`, données `flashcards/themes/liste.js` (une entrée par thème, **en tête**, avec le même titre,
 les identifiants des cartes employées et le nombre de mots nouveaux) et `flashcards/themes/anglais/<AAAA-MM-JJ>.js` (copier le
-dernier). Carte « Thème du jour » sur l'accueil des flashcards (`carteTheme` de `flashcards.js`). Demande type : « Fais le
+dernier). Plus de carte « Thème du jour » sur l'accueil des flashcards (22 décembre 2026). Demande type : « Fais le
 thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
 - **Nouvelle formule (décembre 2026, maquettes « Mes thèmes · version retenue » et « Thème du jour · version retenue » validées
   par le propriétaire, toile https://claude.ai/artifact/74z6V4LjEws17wTxYZ7aP8)** : feuille `flashcards/themes-2.css` pour les deux
-  pages (`theme.css` ne sert plus qu'à la carte de l'accueil des flashcards). **Tous les anciens thèmes ont été supprimés le
+  pages (`theme.css` supprimée). **Tous les anciens thèmes ont été supprimés le
   13 décembre 2026** à la demande du propriétaire : seul reste celui d'Albanese (`2026-11-29.js`), raccourci, qui sert de modèle.
 - **Espace commun et espaces par langue (13 décembre 2026, planche « ThemesHub » de la toile https://claude.ai/artifact/KoXFVbo3TmnDQMoUSmxhSj)** :
   **chaque langue a ses propres thèmes** (choix du propriétaire : pas un texte commun traduit dans trois langues),
