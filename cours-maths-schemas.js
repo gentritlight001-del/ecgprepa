@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════
    Schémas interactifs des chapitres de maths (cours-maths.css).
    Moteur repris de cours-particuliers/schema.js (fiche « La dérivation »).
-   <div class="fig" data-schema="secante|reference|trigo|pascal|telescope|produit|transposee|suites|toile|integrale|primitive|gauss|droites|venn|fleches|arbre|binomiale|racines|taylor|plan|coordonnees|repartition|densites|escalier" data-titre="…"></div>
+   <div class="fig" data-schema="secante|reference|trigo|pascal|telescope|produit|transposee|suites|toile|integrale|primitive|gauss|droites|venn|fleches|arbre|binomiale|racines|taylor|plan|coordonnees|repartition|densites|escalier|niveau|coupe|partielle|gradient|extremum|plantangent|direction" data-titre="…"></div>
    Le script construit le dessin (SVG), les curseurs, les boutons et les
    valeurs lues. Toutes les écritures mathématiques sont en KaTeX (dans le
    SVG par <foreignObject>). Les couleurs viennent du CSS (classes .fig …).
@@ -18,7 +18,9 @@
     return tex;
   }
   function T(s) {                           /* texte français avec des \( … \) */
-    return String(s).replace(/\\\((.+?)\\\)/g, function (_, m) { return K(m); });
+    return String(s).split(/(\\\(.+?\\\))/).map(function (q, i) {
+      return i % 2 ? K(q.slice(2, -2)) : q.replace(/ (?=[:;!?])/g, '\u00a0');      /* jamais de « : » en début de ligne */
+    }).join('');
   }
   function nb(v, n) {
     if (!isFinite(v)) return '∞';
@@ -1579,7 +1581,352 @@
 
 
   /* ─── fabrique ─── */
+
+  /* ─── fonctions de deux variables : surfaces en perspective, lignes de niveau ───
+     Une surface z = f(x, y) est découpée en mailles. On peint les colonnes de l'arrière vers l'avant et,
+     dans une même colonne, de bas en haut : vue de dessus, c'est l'ordre exact, même avec un plan qui coupe la surface. */
+  function vue3(o) {                         /* o : cx, cy, s (échelle), az (degrés), el (radians), xr, yr, zr, hz (demi-hauteur) */
+    var a = o.az * PI / 180, ca = Math.cos(a), sa = Math.sin(a), e = o.el || 0.45, ce = Math.cos(e), se = Math.sin(e), hz = o.hz || 0.7;
+    var N = function (v, r) { return (2 * v - r[0] - r[1]) / (r[1] - r[0]); };
+    return {
+      o: o, items: [],
+      n: function (x, y, z) { return [N(x, o.xr), N(y, o.yr), N(z, o.zr) * hz]; },
+      p: function (x, y, z) {
+        var q = this.n(x, y, z), d = q[0] * ca + q[1] * sa;
+        return [o.cx + o.s * (q[1] * ca - q[0] * sa), o.cy - o.s * (q[2] * ce - d * se)];
+      },
+      prof: function (x, y) { return N(x, o.xr) * ca + N(y, o.yr) * sa; }
+    };
+  }
+  function pts3(V, L) { return L.map(function (q) { var p = V.p(q[0], q[1], q[2]); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  function sol3(V, tx, ty, tz) {             /* le quadrillage du plan (Oxy), en bas, et les noms des axes */
+    var x = V.o.xr, y = V.o.yr, z0 = V.o.zr[0], g = '', i, u, L = function (a, b) { return '<polyline class="s-sol" points="' + pts3(V, [a, b]) + '"/>'; };
+    for (i = 0; i <= 8; i++) {
+      u = i / 8;
+      g += L([x[0] + u * (x[1] - x[0]), y[0], z0], [x[0] + u * (x[1] - x[0]), y[1], z0]) + L([x[0], y[0] + u * (y[1] - y[0]), z0], [x[1], y[0] + u * (y[1] - y[0]), z0]);
+    }
+    /* côtés avant du sol : là où l'on écrit x et y */
+    var ya = V.prof(0, y[0]) > V.prof(0, y[1]) ? 0 : 1, xa = V.prof(x[0], 0) > V.prof(x[1], 0) ? 0 : 1, k = 1.16;
+    var cx = (x[0] + x[1]) / 2, cy = (y[0] + y[1]) / 2, px = V.p(cx, cy + (y[ya] - cy) * k, z0), py = V.p(cx + (x[xa] - cx) * k, cy, z0);
+    g += lbl(px[0], px[1] + 8, tx || 'x', { an: 'middle', cls: 'g', w: 50 }) + lbl(py[0], py[1] + 8, ty || 'y', { an: 'middle', cls: 'g', w: 50 });
+    /* axe vertical, au coin le plus à gauche de l'écran */
+    var best = null;
+    [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(function (c) { var q = V.p(x[c[0]], y[c[1]], z0); if (!best || q[0] < best.q[0]) best = { q: q, c: c }; });
+    var h = V.p(x[best.c[0]], y[best.c[1]], V.o.zr[1]);
+    return g + '<line class="ax" x1="' + best.q[0].toFixed(1) + '" y1="' + best.q[1].toFixed(1) + '" x2="' + h[0].toFixed(1) + '" y2="' + h[1].toFixed(1) + '"/>' +
+      lbl(h[0], h[1] - 18, tz || 'z', { an: 'middle', cls: 'g', w: 50 });
+  }
+  var MAIL = 22;
+  function peindre(V, f, cls, n) {           /* ajoute les mailles de z = f(x, y) ; cls : 'surf' (ombrée) ou une classe de plan */
+    n = n || MAIL;
+    var x = V.o.xr, y = V.o.yr, dx = (x[1] - x[0]) / n, dy = (y[1] - y[0]) / n;
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+      var x0 = x[0] + i * dx, y0 = y[0] + j * dy, x1 = x0 + dx, y1 = y0 + dy, z = [f(x0, y0), f(x1, y0), f(x1, y1), f(x0, y1)];
+      var m = (z[0] + z[1] + z[2] + z[3]) / 4;
+      if (Math.min.apply(null, z) < V.o.zr[0] - 1e-9 || Math.max.apply(null, z) > V.o.zr[1] + 1e-9) continue;
+      var st = '';
+      if (cls === 'surf') {
+        var A = V.n(x0, y0, z[0]), B = V.n(x1, y1, z[2]), C = V.n(x1, y0, z[1]), D = V.n(x0, y1, z[3]);
+        var u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], v = [D[0] - C[0], D[1] - C[1], D[2] - C[2]];
+        var w = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], nn = Math.sqrt(w[0] * w[0] + w[1] * w[1] + w[2] * w[2]);
+        var lum = (0.45 * w[0] - 0.35 * w[1] + 0.82 * w[2]) / nn;
+        st = ' style="fill:color-mix(in srgb, var(--vert) ' + Math.round(58 - 44 * Math.max(0, lum)) + '%, #fff)"';
+      }
+      V.items.push([V.prof(x0 + dx / 2, y0 + dy / 2), m, '<polygon class="' + cls + '"' + st + ' points="' + pts3(V, [[x0, y0, z[0]], [x1, y0, z[1]], [x1, y1, z[2]], [x0, y1, z[3]]]) + '"/>']);
+    }
+  }
+  function poser(V, x, y, z, svg) {          /* un élément posé dans la colonne de mailles qui le contient, juste au-dessus de z */
+    var n = MAIL, X = V.o.xr, Y = V.o.yr;
+    var i = Math.max(0, Math.min(n - 1, Math.floor((x - X[0]) / (X[1] - X[0]) * n))), j = Math.max(0, Math.min(n - 1, Math.floor((y - Y[0]) / (Y[1] - Y[0]) * n)));
+    V.items.push([V.prof(X[0] + (i + 0.5) * (X[1] - X[0]) / n, Y[0] + (j + 0.5) * (Y[1] - Y[0]) / n) + 0.1, z + 0.12 * (V.o.zr[1] - V.o.zr[0]), svg]);
+  }
+  function ligne3(V, L, cls) {               /* ligne brisée posée sur la surface */
+    for (var i = 1; i < L.length; i++) {
+      var a = L[i - 1], b = L[i];
+      if (Math.min(a[2], b[2]) < V.o.zr[0] - 1e-9 || Math.max(a[2], b[2]) > V.o.zr[1] + 1e-9) continue;
+      poser(V, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, '<polyline class="' + cls + '" points="' + pts3(V, [a, b]) + '"/>');
+    }
+  }
+  function rendre3(V) {
+    var e = 1e-7;
+    V.items.sort(function (a, b) { return Math.abs(a[0] - b[0]) > e ? a[0] - b[0] : a[1] - b[1]; });
+    return V.items.map(function (q) { return q[2]; }).join('');
+  }
+  function pt3(V, x, y, z, cls) { var p = V.p(x, y, z); return '<circle class="' + (cls || 'pt') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="8"/>'; }
+  var ISO = {};
+  function iso(f, c, xr, yr, cle) {          /* ligne de niveau c : petits segments (méthode des carrés) */
+    var k = cle && cle + '|' + c;
+    if (k && ISO[k]) return ISO[k];
+    var n = 70, R = [], dx = (xr[1] - xr[0]) / n, dy = (yr[1] - yr[0]) / n, G = [], i, j;
+    for (i = 0; i <= n; i++) { G.push([]); for (j = 0; j <= n; j++) G[i].push(f(xr[0] + i * dx, yr[0] + j * dy) - c + 1e-9); }
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+      var P = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], S = [];
+      for (var s = 0; s < 4; s++) {
+        var a = P[s], b = P[(s + 1) % 4], va = G[a[0]][a[1]], vb = G[b[0]][b[1]];
+        if ((va > 0) !== (vb > 0)) { var t = va / (va - vb); S.push([xr[0] + (a[0] + t * (b[0] - a[0])) * dx, yr[0] + (a[1] + t * (b[1] - a[1])) * dy]); }
+      }
+      for (s = 0; s + 1 < S.length; s += 2) R.push([S[s], S[s + 1]]);
+    }
+    if (k) ISO[k] = R;
+    return R;
+  }
+  function isoP(r, R, cls) { return '<path class="' + cls + '" d="' + R.map(function (q) { return 'M' + r.X(q[0][0]).toFixed(1) + ',' + r.Y(q[0][1]).toFixed(1) + 'L' + r.X(q[1][0]).toFixed(1) + ',' + r.Y(q[1][1]).toFixed(1); }).join('') + '"/>'; }
+  function cadre(r) { return '<rect class="nv-c" x="' + r.x0 + '" y="' + r.y0 + '" width="' + (r.x1 - r.x0) + '" height="' + (r.y1 - r.y0) + '"/>'; }
+  function carteNiv(r, F) { return cadre(r) + F.niv.map(function (c) { return isoP(r, iso(F.f, c, F.xr, F.yr, F.cle), 'nv'); }).join(''); }
+  function plus(v, tex) { return (v < 0 ? ' - ' : ' + ') + nbC(Math.abs(v)) + (tex || ''); }
+  function coef(v, tex) {                    /* + a·tex, sans écrire 1 ni 0 */
+    v = Math.round(v * 100) / 100;
+    if (!v) return '';
+    return (v < 0 ? ' - ' : ' + ') + (Math.abs(v) === 1 ? '' : nbC(Math.abs(v))) + tex;
+  }
+  function sansPlus(s) { s = s.replace(/^ \+ /, '').replace(/^ - /, '-'); return s || '0'; }
+  var AZ = { k: 'az', t: 'range', tex: '\\text{angle de vue}', min: -180, max: 180, step: 1 };
+
+  /* 26. ligne de niveau : couper la surface par le plan z = c, puis projeter */
+  var NIV = {
+    par: { cle: 'par', tex: 'x^2 + y^2', f: function (x, y) { return x * x + y * y; }, xr: [-2.4, 2.4], yr: [-2.4, 2.4], zr: [-1, 11.6], c: [-1, 9], c0: 3, niv: [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+           dit: function (c) { return c < 0 ? ['\\mathscr{L}(' + nbC(c) + ') = \\varnothing', '\\(x^2 + y^2\\) ne prend aucune valeur strictement négative : la ligne de niveau est vide.'] : c < 0.001 ? ['\\mathscr{L}(0) = \\{(0, 0)\\}', 'Le plan touche la surface en son point le plus bas : la ligne de niveau \\(0\\) est réduite à un point.'] : ['x^2 + y^2 = ' + nbC(c), 'Un cercle de centre \\((0, 0)\\) et de rayon \\(\\sqrt{c} \\approx ' + nbT(Math.sqrt(c), 2) + '\\). Plus les lignes sont serrées, plus la pente est forte.']; } },
+    expo: { cle: 'expo', tex: 'y\\,e^x', f: function (x, y) { return y * Math.exp(x); }, xr: [-2, 1.2], yr: [-2, 2], zr: [-6.7, 6.7], c: [-4, 4], c0: 1, niv: [-4, -3, -2, -1, -0.5, 0, 0.5, 1, 2, 3, 4],
+            dit: function (c) { return Math.abs(c) < 0.001 ? ['y = 0', 'La ligne de niveau \\(0\\) est l\'axe des abscisses, car \\(e^x\\) ne s\'annule jamais.'] : ['y = ' + (c === 1 ? '' : c === -1 ? '-' : nbC(c)) + 'e^{-x}', 'La ligne de niveau \\(c\\) est la courbe de la fonction \\(x \\mapsto c\\,e^{-x}\\).']; } },
+    col: { cle: 'col', tex: 'x^2 - y^2', f: function (x, y) { return x * x - y * y; }, xr: [-2, 2], yr: [-2, 2], zr: [-4, 4], c: [-3, 3], c0: 1, niv: [-3, -2, -1, -0.4, 0, 0.4, 1, 2, 3],
+           dit: function (c) { return Math.abs(c) < 0.001 ? ['x^2 = y^2', 'La ligne de niveau \\(0\\) est la réunion des deux droites \\(y = x\\) et \\(y = -x\\).'] : ['x^2 - y^2 = ' + nbC(c), 'Une réunion de deux courbes (une hyperbole) : une ligne de niveau peut être en plusieurs morceaux.']; } }
+  };
+  function niveau(S) {
+    var F = NIV[S.f], c = S.c, R = iso(F.f, c, F.xr, F.yr);
+    var V = vue3({ cx: 235, cy: 215, s: 145, az: S.az, xr: F.xr, yr: F.yr, zr: F.zr });
+    var g = sol3(V) + '<g>' + R.map(function (q) { return '<polyline class="nv-s" points="' + pts3(V, [[q[0][0], q[0][1], F.zr[0]], [q[1][0], q[1][1], F.zr[0]]]) + '"/>'; }).join('') + '</g>';
+    peindre(V, F.f, 'surf'); peindre(V, function () { return c; }, 'pl-c');
+    R.forEach(function (q) { ligne3(V, [[q[0][0], q[0][1], c], [q[1][0], q[1][1], c]], 'nv-s'); });
+    g += rendre3(V);
+    var r = repere([540, 40, 920, 40 + 380 * (F.yr[1] - F.yr[0]) / (F.xr[1] - F.xr[0])], F.xr, F.yr);
+    if (r.y1 > 420) r = repere([578, 40, 578 + 380 * (F.xr[1] - F.xr[0]) / (F.yr[1] - F.yr[0]), 420], F.xr, F.yr);
+    g += carteNiv(r, F) + axes(r) + isoP(r, R, 'nv-s');
+    if (S.f === 'par' && Math.abs(c) < 0.001) g += point(r, 0, 0);
+    g += lbl(r.x1 - 6, r.Y(0) + 20, 'x', { an: 'end', cls: 'g', w: 40 }) + lbl(r.X(0) + 8, r.y0 + 16, 'y', { cls: 'g', w: 40 });
+    var d = F.dit(c);
+    return {
+      svg: g,
+      infos: [{ lab: 'La fonction', tex: 'f(x, y) = ' + F.tex, cls: '' }, { lab: 'La ligne de niveau \\(c = ' + nbC(c) + '\\)', tex: d[0], cls: 'o' }],
+      note: d[1]
+    };
+  }
+
+  /* 27. fonctions partielles et dérivées partielles : couper la surface par un plan vertical */
+  function cloche(x, y) { return 3 * Math.exp(-(x * x + y * y) / 4); }
+  function coupe3(S) {
+    var x0 = S.x0, y0 = S.y0, un = S.v === 1, f0 = cloche(x0, y0), R = 3, zr = [0, 3.4];
+    var g1 = un ? function (t) { return cloche(t, y0); } : function (t) { return cloche(x0, t); }, t0 = un ? x0 : y0, m = -t0 / 2 * f0;
+    var V = vue3({ cx: 235, cy: 222, s: 145, az: S.az, xr: [-R, R], yr: [-R, R], zr: zr, hz: 0.6 }), g = sol3(V), i, t, L = [], n = 44;
+    peindre(V, cloche, 'surf');
+    var P = function (t, z) { return un ? [t, y0, z] : [x0, t, z]; };
+    for (i = 0; i < MAIL; i++) {             /* le plan vertical, bande par bande */
+      var a = -R + 2 * R * i / MAIL, b = a + 2 * R / MAIL, q = P((a + b) / 2, 0);
+      poser(V, q[0], q[1], 3.4, '<polygon class="pl-v" points="' + pts3(V, [P(a, 0), P(b, 0), P(b, 3.4), P(a, 3.4)]) + '"/>');
+    }
+    for (i = 0; i <= n; i++) { t = -R + 2 * R * i / n; L.push(P(t, g1(t))); }
+    for (i = 1; i < L.length; i++) poser(V, (L[i][0] + L[i - 1][0]) / 2, (L[i][1] + L[i - 1][1]) / 2, 3.6, '<polyline class="nv-s" points="' + pts3(V, [L[i - 1], L[i]]) + '"/>');
+    g += rendre3(V);
+    if (S.tg) { var h = 1.3; g += '<polyline class="tg" points="' + pts3(V, [P(t0 - h, f0 - h * m), P(t0 + h, f0 + h * m)]) + '"/>'; }
+    var pm = V.p(x0, y0, 0);
+    g += '<polyline class="gd" points="' + pts3(V, [[x0, y0, f0], [x0, y0, 0]]) + '"/>' + pt3(V, x0, y0, f0) + pt3(V, x0, y0, 0, 'pt fixe') + lbl(pm[0] + 12, pm[1] + 16, 'M_0', { w: 60, h: 40 });
+    var r = repere([530, 50, 930, 380], [-R, R], [-0.5, 3.6]);
+    g += '<defs>' + clip(r) + '</defs>' + axes(r) + '<g clip-path="url(#' + r.cx + ')">' + courbe(r, g1, [-R, R], 'cv o2') + (S.tg ? droite(r, t0, f0, m, 'tg') : '') + trait(r, t0, 0, t0, f0, 'gd') + point(r, t0, f0) + '</g>' +
+      lbl(r.X(t0), r.Y(0) + 24, un ? 'x_0' : 'y_0', { an: 'middle', cls: 'o', w: 60 }) + lbl(r.x1, r.Y(0) + 24, un ? 'x' : 'y', { an: 'end', cls: 'g', w: 40 }) +
+      lbl(r.x0, r.y0 - 18, un ? '\\text{courbe de } x \\mapsto f(x, y_0)' : '\\text{courbe de } y \\mapsto f(x_0, y)', { cls: 'o', w: 400 });
+    var nom = un ? 'g_{y_0}(x) = f(x, ' + nbC(y0) + ')' : 'h_{x_0}(y) = f(' + nbC(x0) + ', y)';
+    var inf = [{ lab: 'Le plan de coupe', tex: un ? 'y = ' + nbC(y0) : 'x = ' + nbC(x0), cls: '' }, { lab: 'La fonction partielle', tex: nom, cls: 'o' }];
+    if (S.tg) inf.push({ lab: 'Pente de la tangente', tex: (un ? "\\partial_1 f(M_0) = g_{y_0}'(x_0)" : "\\partial_2 f(M_0) = h_{x_0}'(y_0)") + ' \\approx ' + nbT(m, 2), cls: 'tgt' });
+    else inf.push({ lab: 'La hauteur au-dessus de \\(M_0\\)', tex: 'f(M_0) \\approx ' + nbT(f0, 2), cls: '' });
+    return {
+      svg: g, infos: inf,
+      note: S.tg ? (Math.abs(m) < 0.02 ? 'Ici la tangente est horizontale : la dérivée partielle est nulle.' : un ? '\\(y_0\\) est bloqué, seul \\(x\\) varie : on dérive une fonction d\'une seule variable.' : '\\(x_0\\) est bloqué, seul \\(y\\) varie : on dérive une fonction d\'une seule variable.')
+                 : 'Le plan vertical tranche la surface : la courbe orange obtenue est celle de la fonction partielle, dessinée à droite.'
+    };
+  }
+
+  /* 28. gradient : orthogonal aux lignes de niveau, vers les plus grands niveaux */
+  var GRA = {
+    f: { cle: 'gf', nom: 'f', f: function (x, y) { return (x * x + y * y) / 4; }, d: function (x, y) { return [x / 2, y / 2]; }, niv: [0.25, 1, 2, 3, 4, 5, 6, 7, 8], tex: '\\left(\\tfrac{x_0}{2}, \\tfrac{y_0}{2}\\right)' },
+    g: { cle: 'gg', nom: 'g', f: function (x, y) { return -(x * x + y * y) / 4; }, d: function (x, y) { return [-x / 2, -y / 2]; }, niv: [-0.25, -1, -2, -3, -4, -5, -6, -7, -8], tex: '\\left(-\\tfrac{x_0}{2}, -\\tfrac{y_0}{2}\\right)' },
+    h: { cle: 'gh', nom: 'h', f: function (x, y) { return (x * x - y * y) / 4; }, d: function (x, y) { return [x / 2, -y / 2]; }, niv: [-5, -4, -3, -2, -1, -0.25, 0, 0.25, 1, 2, 3, 4, 5], tex: '\\left(\\tfrac{x_0}{2}, -\\tfrac{y_0}{2}\\right)' }
+  };
+  function gradient(S) {
+    var F = GRA[S.f], x = S.x0, y = S.y0, D = F.d(x, y), c = F.f(x, y), nD = Math.sqrt(D[0] * D[0] + D[1] * D[1]), id = 'gr' + (++uid);
+    var r = repere([20, 10, 620, 410], [-6, 6], [-4, 4]);
+    F.xr = r.xr; F.yr = r.yr;
+    var g = '<defs>' + marqueurs(id) + clip(r) + '</defs>' + carteNiv(r, F) + axes(r) + '<g clip-path="url(#' + r.cx + ')">' + isoP(r, iso(F.f, c, r.xr, r.yr), 'nv-g');
+    if (nD > 0.05) {
+      var u = [D[0] / nD, D[1] / nD], w = [-u[1], u[0]], k = 0.3;
+      g += trait(r, x - 1.7 * w[0], y - 1.7 * w[1], x + 1.7 * w[0], y + 1.7 * w[1], 'gd');
+      var q = [[x + k * u[0], y + k * u[1]], [x + k * (u[0] + w[0]), y + k * (u[1] + w[1])], [x + k * w[0], y + k * w[1]]];
+      g += '<polyline class="ad" points="' + q.map(function (p) { return r.X(p[0]).toFixed(1) + ',' + r.Y(p[1]).toFixed(1); }).join(' ') + '"/>';
+      g += fleche(r, x, y, x + D[0], y + D[1], 'vec-w', id + 'w');
+    }
+    g += point(r, x, y, 'pt fixe') + '</g>';
+    if (nD > 0.05) g += lbl(r.X(x + D[0]) + (D[0] >= 0 ? 10 : -10), r.Y(y + D[1]) + (D[1] >= 0 ? -14 : 18), '\\nabla(' + F.nom + ')(M_0)', { an: D[0] >= 0 ? 'start' : 'end', cls: 'o sm', w: 160, h: 40 });
+    g += lbl(r.X(x) + (D[0] >= 0 ? -12 : 12), r.Y(y) + (D[1] >= 0 ? 18 : -18), 'M_0', { an: D[0] >= 0 ? 'end' : 'start', cls: 'sm', w: 60, h: 40 });
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Le gradient en \\(M_0 = (' + nbC(x) + ' ; ' + nbC(y) + ')\\)', tex: '\\nabla(' + F.nom + ')(M_0) = (' + nbC(D[0]) + ' \\,;\\, ' + nbC(D[1]) + ')', cls: 'o' },
+        { lab: 'Le niveau de \\(M_0\\)', tex: F.nom + '(M_0) = ' + nbC(c), cls: 'b' }
+      ],
+      note: nD < 0.05 ? 'En \\((0, 0)\\), le gradient est nul : c\'est un point critique.'
+        : S.f === 'g' ? 'Pour \\(g = -f\\), les lignes de niveau sont les mêmes cercles, mais le gradient change de sens : il pointe vers le centre, où \\(g\\) est la plus grande.'
+        : 'Le gradient est orthogonal à la ligne de niveau de \\(M_0\\) (en couleur) et pointe vers les lignes de plus grand niveau.'
+    };
+  }
+
+  /* 29. extremum local ou global : comparer f(M) et f(M0) dans le disque de rayon r */
+  function bosses(x, y) { return 3 * Math.exp(-1.6 * ((x + 0.9) * (x + 0.9) + (y - 0.7) * (y - 0.7))) + 1.6 * Math.exp(-2.2 * ((x - 1) * (x - 1) + (y + 0.8) * (y + 0.8))); }
+  var BO = (function () {                    /* sommet exact de la petite bosse, par montée de gradient */
+    var x = 1, y = -0.8, e = 1e-4;
+    for (var i = 0; i < 400; i++) { x += 0.1 * (bosses(x + e, y) - bosses(x - e, y)) / (2 * e); y += 0.1 * (bosses(x, y + e) - bosses(x, y - e)) / (2 * e); }
+    return [x, y];
+  })();
+  var EXT = {
+    max: { cle: 'emax', tex: '2 - x^2 - y^2', f: function (x, y) { return 2 - x * x - y * y; }, zr: [-6, 2.4], m: [0, 0], niv: [-5, -4, -3, -2, -1, 0, 1, 1.7], dit: ['\\text{maximum global}', 'Tous les points comparés sont plus bas que \\(M_0\\) (en bleu), quel que soit \\(r\\) : le maximum est global.'] },
+    min: { cle: 'emin', tex: 'x^2 + y^2 - 2', f: function (x, y) { return x * x + y * y - 2; }, zr: [-2.4, 6], m: [0, 0], niv: [5, 4, 3, 2, 1, 0, -1, -1.7], dit: ['\\text{minimum global}', 'Tous les points comparés sont plus hauts que \\(M_0\\) (en orange), quel que soit \\(r\\) : le minimum est global.'] },
+    col: { cle: 'ecol', tex: 'x^2 - y^2', f: function (x, y) { return x * x - y * y; }, zr: [-4, 4], m: [0, 0], niv: [-3, -2, -1, -0.3, 0, 0.3, 1, 2, 3], dit: ['\\text{ni maximum, ni minimum}', 'Même pour \\(r\\) très petit, il y a des points plus hauts (orange) et des points plus bas (bleus) que \\(M_0\\) : c\'est un point col (ou point selle).'] },
+    loc: { cle: 'eloc', tex: '\\text{deux bosses}', f: bosses, zr: [-0.1, 3.3], m: BO, niv: [0.1, 0.4, 0.8, 1.2, 1.5, 2, 2.5, 2.9] }
+  };
+  function extremum(S) {
+    var F = EXT[S.f], R = 2, f0 = F.f(F.m[0], F.m[1]), rr = S.r, haut = 0, bas = 0;
+    F.xr = F.yr = [-R, R];
+    var V = vue3({ cx: 235, cy: 215, s: 150, az: S.az, xr: F.xr, yr: F.yr, zr: F.zr }), g = sol3(V);
+    peindre(V, F.f, 'surf');
+    var L = [];
+    for (var i = 0; i <= 60; i++) { var a = i * PI / 30, x = F.m[0] + rr * Math.cos(a), y = F.m[1] + rr * Math.sin(a); L.push(Math.abs(x) > R || Math.abs(y) > R ? null : [x, y, F.f(x, y)]); }
+    for (i = 1; i < L.length; i++) if (L[i] && L[i - 1]) ligne3(V, [L[i - 1], L[i]], 'nv-s');
+    var pm = V.p(F.m[0], F.m[1], f0);
+    g += rendre3(V) + pt3(V, F.m[0], F.m[1], f0, 'pt fixe') + lbl(pm[0], pm[1] - 26, 'M_0', { an: 'middle', cls: '', w: 60, h: 40 });
+    var r = repere([545, 35, 925, 415], F.xr, F.yr);
+    g += '<defs>' + clip(r) + '</defs>' + carteNiv(r, F) + '<g clip-path="url(#' + r.cx + ')"><circle class="dsq" cx="' + r.X(F.m[0]).toFixed(1) + '" cy="' + r.Y(F.m[1]).toFixed(1) + '" r="' + (rr * (r.x1 - r.x0) / (2 * R)).toFixed(1) + '"/>';
+    /* la maille de points s'adapte au rayon ; au-delà du dessin, on ne compare rien */
+    var pas = rr / Math.max(4, Math.round(rr / 0.2)), N = Math.ceil(rr / pas);
+    for (i = -N; i <= N; i++) for (var j = -N; j <= N; j++) {
+      var dx = i * pas, dy = j * pas, X = F.m[0] + dx, Y = F.m[1] + dy;
+      if ((!i && !j) || dx * dx + dy * dy >= rr * rr || Math.abs(X) > R || Math.abs(Y) > R) continue;
+      var d = F.f(X, Y) - f0, c = Math.abs(d) < 1e-9 ? 'cp0' : d > 0 ? 'cph' : 'cpb';
+      if (c === 'cph') haut++; if (c === 'cpb') bas++;
+      g += '<circle class="' + c + '" cx="' + r.X(X).toFixed(1) + '" cy="' + r.Y(Y).toFixed(1) + '" r="' + Math.min(5, pas * 34).toFixed(1) + '"/>';
+    }
+    g += '</g>' + point(r, F.m[0], F.m[1], 'pt fixe');
+    var D = F.dit || (haut ? ['\\text{maximum local, non global}', 'Le disque atteint maintenant la grande bosse, plus haute que \\(M_0\\) (points orange) : le maximum n\'est pas global. Diminue \\(r\\) pour les faire disparaître.'] : ['\\text{maximum local}', 'Dans ce disque, aucun point n\'est plus haut que \\(M_0\\) : \\(f\\) admet un maximum local en \\(M_0\\). Augmente \\(r\\) pour voir s\'il est global.']);
+    return {
+      svg: g,
+      infos: [{ lab: 'La fonction', tex: F.dit ? 'f(x, y) = ' + F.tex : F.tex, cls: '' }, { lab: 'En \\(M_0\\), \\(f\\) présente', tex: D[0], cls: 'b' }],
+      note: D[1]
+    };
+  }
+
+  /* 30. plan tangent */
+  var PLT = {
+    par: { tex: '2x^2 + y^2', f: function (x, y) { return 2 * x * x + y * y; }, d: function (x, y) { return [4 * x, 2 * y]; }, zr: [-19, 12.1] },
+    col: { tex: 'x^2 - y^2', f: function (x, y) { return x * x - y * y; }, d: function (x, y) { return [2 * x, -2 * y]; }, zr: [-15.5, 15.5] }
+  };
+  function plantangent(S) {
+    var F = PLT[S.f], x0 = S.x0, y0 = S.y0, f0 = F.f(x0, y0), D = F.d(x0, y0);
+    var V = vue3({ cx: 320, cy: 222, s: 170, az: S.az, el: 0.3, xr: [-2, 2], yr: [-2, 2], zr: F.zr, hz: 0.85 }), g = '';
+    peindre(V, F.f, 'surf'); peindre(V, function (x, y) { return f0 + D[0] * (x - x0) + D[1] * (y - y0); }, 'pl-t');
+    g += rendre3(V) + pt3(V, x0, y0, f0);
+    var p = V.p(x0, y0, f0);
+    g += lbl(p[0] + 12, p[1] - 20, 'A', { cls: '', w: 60, h: 40 });
+    var nul = Math.abs(D[0]) < 1e-9 && Math.abs(D[1]) < 1e-9, k = f0 - D[0] * x0 - D[1] * y0;
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Le point \\(M_0\\)', tex: 'M_0 = (' + nbC(x0) + ' \\,;\\, ' + nbC(y0) + ')', cls: '' },
+        { lab: 'Le plan tangent', tex: 'z = ' + sansPlus(coef(D[0], 'x') + coef(D[1], 'y') + (Math.abs(k) > 0.004 ? plus(k) : '')), cls: 'o' }
+      ],
+      note: nul ? 'Le gradient est nul : \\(M_0\\) est un point critique, et le plan tangent est horizontal.'
+        : S.f === 'par' ? 'Près du point \\(A = (x_0, y_0, f(x_0, y_0))\\), la surface et le plan se confondent presque. Fais tourner la figure pour voir le plan passer sous la surface.'
+        : 'Près du point \\(A = (x_0, y_0, f(x_0, y_0))\\), la surface et le plan se confondent presque. Ici, le plan tangent traverse la surface.'
+    };
+  }
+
+  /* 31. dérivée directionnelle : f(x, y) = (x² + 2y²) / 4 en M0 = (2, 1), de gradient (1, 1) */
+  var DIRF = { cle: 'dir', f: function (x, y) { return (x * x + 2 * y * y) / 4; }, xr: [-1, 5], yr: [-2, 4], niv: [0.1, 0.5, 1, 1.5, 2.25, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+  function direction(S) {
+    var c = Math.cos(S.t), s = Math.sin(S.t), m = c + s, id = 'di' + (++uid), F = DIRF;
+    if (Math.abs(m) < 1e-9) m = 0;
+    var r = repere([30, 40, 400, 410], F.xr, F.yr), g = '<defs>' + marqueurs(id) + clip(r) + '</defs>' + carteNiv(r, F) + axes(r) + '<g clip-path="url(#' + r.cx + ')">' +
+      isoP(r, iso(F.f, 1.5, F.xr, F.yr), 'nv-g') + trait(r, 2 - 9 * c, 1 - 9 * s, 2 + 9 * c, 1 + 9 * s, 'gd') + fleche(r, 2, 1, 3, 2, 'vec-w', id + 'w') + fleche(r, 2, 1, 2 + 1.4 * c, 1 + 1.4 * s, 'vec-u', id + 'u') + point(r, 2, 1, 'pt fixe') + '</g>';
+    g += lbl(r.X(3) + 8, r.Y(2) - 14, '\\nabla(f)(M_0)', { cls: 'o sm', w: 150, h: 40 });
+    if (Math.abs(S.t - PI / 4) > 0.35) g += lbl(r.X(2 + 1.3 * c + 0.42 * s), r.Y(1 + 1.3 * s - 0.42 * c), 'u', { an: 'middle', cls: 'sm', w: 40, h: 40 });
+    var G = repere([500, 40, 930, 410], [-2, 2], [-0.8, 5]), gt = function (t) { return F.f(2 + t * c, 1 + t * s); };
+    g += '<defs>' + clip(G) + '</defs>' + axes(G) + '<g clip-path="url(#' + G.cx + ')">' + courbe(G, gt, [-2, 2], 'cv') + droite(G, 0, 1.5, m, 'tg') + point(G, 0, 1.5, 'pt fixe') + '</g>' +
+      lbl(G.x1, G.Y(0) + 24, 't', { an: 'end', cls: 'g', w: 40 }) + lbl(G.x0, G.y0 - 18, 't \\mapsto f(M_0 + tu)', { cls: 'b', w: 300 });
+    var q = Math.round(S.t * 4 / PI), rem = Math.abs(S.t - q * PI / 4) < 1e-6;
+    return {
+      svg: g,
+      infos: [
+        { lab: 'Le vecteur \\(u = (\\cos \\theta, \\sin \\theta)\\)', tex: 'u ' + (rem && q % 2 === 0 ? '= ' : '\\approx ') + '(' + nbC(c) + ' \\,;\\, ' + nbC(s) + ')', cls: '' },
+        { lab: 'La dérivée dans la direction \\(u\\)', tex: "f'_u(M_0) = \\cos \\theta + \\sin \\theta" + (rem && (q % 2 === 0 || m === 0) ? ' = ' : ' \\approx ') + nbC(m), cls: 'tgt' }
+      ],
+      note: rem && q === 1 ? '\\(u\\) a la direction et le sens du gradient : la pente est la plus forte possible, \\(\\|\\nabla(f)(M_0)\\| = \\sqrt{2}\\).'
+        : rem && q === 5 ? '\\(u\\) est opposé au gradient : c\'est la plus forte descente, de pente \\(-\\sqrt{2}\\).'
+        : m === 0 ? '\\(u\\) est orthogonal au gradient, donc tangent à la ligne de niveau de \\(M_0\\) : la pente est nulle.'
+        : rem && (q === 0 || q === 8) ? '\\(u = (1, 0)\\) : on retrouve la dérivée partielle \\(\\partial_1 f(M_0) = 1\\).'
+        : rem && q === 2 ? '\\(u = (0, 1)\\) : on retrouve la dérivée partielle \\(\\partial_2 f(M_0) = 1\\).'
+        : 'Tourne \\(u\\) : dans quelle direction la pente (en couleur, à droite) est-elle la plus forte ? Et quand est-elle nulle ?'
+    };
+  }
+
+  var CPV = { t: 'choix', k: 'v', q: 'Bloquer une variable', opts: [[1, 'y = y_0'], [2, 'x = x_0']] };
+  var CPD = { t: 'choix', k: 'v', q: 'Choisis la dérivée partielle', opts: [[1, '\\partial_1 f'], [2, '\\partial_2 f']] };
+  var CPX = { k: 'x0', t: 'range', tex: 'x_0', min: -2.4, max: 2.4, step: 0.1, aimant: [0] }, CPY = { k: 'y0', t: 'range', tex: 'y_0', min: -2.4, max: 2.4, step: 0.1, aimant: [0] };
+
   var TYPES = {
+    niveau: {
+      etat: function () { return { f: 'par', c: NIV.par.c0, az: -55 }; },
+      ctl: function (S) {
+        var F = NIV[S.f];
+        return [{ t: 'choix', k: 'f', q: 'Choisis une fonction', opts: [['par', 'x^2 + y^2'], ['expo', 'y\\,e^x'], ['col', 'x^2 - y^2']], apres: function () { S.c = NIV[S.f].c0; return true; } },
+                { k: 'c', t: 'range', tex: 'c', min: F.c[0], max: F.c[1], step: 0.1, aimant: [0] }, AZ];
+      },
+      norm: function (S) { S.c = Math.round(S.c * 100) / 100; },
+      draw: niveau, hauteur: 440
+    },
+    coupe: {
+      etat: function () { return { v: 1, x0: 0.8, y0: 1, az: -60, tg: false }; },
+      ctl: function () { return [CPV, CPX, CPY, AZ]; },
+      draw: coupe3, hauteur: 440
+    },
+    partielle: {
+      etat: function () { return { v: 1, x0: 1, y0: 0.6, az: -60, tg: true }; },
+      ctl: function () { return [CPD, CPX, CPY, AZ]; },
+      draw: coupe3, hauteur: 440
+    },
+    gradient: {
+      etat: function () { return { f: 'f', x0: 2, y0: 1.5 }; },
+      ctl: function () {
+        return [{ t: 'choix', k: 'f', q: 'Choisis une fonction', opts: [['f', 'f = \\tfrac{1}{4}(x^2 + y^2)'], ['g', 'g = -f'], ['h', 'h = \\tfrac{1}{4}(x^2 - y^2)']] },
+                { k: 'x0', t: 'range', tex: 'x_0', min: -3.5, max: 3.5, step: 0.1, aimant: [0] }, { k: 'y0', t: 'range', tex: 'y_0', min: -2.5, max: 2.5, step: 0.1, aimant: [0] }];
+      },
+      draw: gradient, hauteur: 420, largeur: 640
+    },
+    extremum: {
+      etat: function () { return { f: 'max', r: 0.8, az: -50 }; },
+      ctl: function () {
+        return [{ t: 'choix', k: 'f', q: 'Choisis une surface', opts: [['max', '\\text{sommet}'], ['min', '\\text{cuvette}'], ['col', '\\text{col}'], ['loc', '\\text{deux bosses}']] },
+                { k: 'r', t: 'range', tex: 'r', min: 0.2, max: 3, step: 0.05 }, AZ];
+      },
+      draw: extremum, hauteur: 440
+    },
+    plantangent: {
+      etat: function () { return { f: 'par', x0: 1, y0: 1, az: -60 }; },
+      ctl: function () {
+        return [{ t: 'choix', k: 'f', q: 'Choisis une fonction', opts: [['par', '2x^2 + y^2'], ['col', 'x^2 - y^2']] },
+                { k: 'x0', t: 'range', tex: 'x_0', min: -1.2, max: 1.2, step: 0.1, aimant: [0] }, { k: 'y0', t: 'range', tex: 'y_0', min: -1.2, max: 1.2, step: 0.1, aimant: [0] }, AZ];
+      },
+      draw: plantangent, hauteur: 430, largeur: 640
+    },
+    direction: {
+      etat: function () { return { t: 0 }; },
+      ctl: function () { return [{ k: 't', t: 'range', tex: '\\theta', min: 0, max: 6.28, step: 0.01, aimant: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { return k * PI / 4; }) }]; },
+      draw: direction, hauteur: 440
+    },
     secante: {
       etat: function () { return { h: 1.6 }; },
       ctl: function () { return [{ k: 'h', t: 'range', tex: 'h', min: -1.4, max: 2.4, step: 0.01 }]; },

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<script src="../../auth.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECG Prépa — Maths Chapitre 5 : Fonctions de plusieurs variables</title>
+<link href="../../fonts/fonts.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../../cours-maths.css">
+<link href="../../barre-section.css" rel="stylesheet"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<meta name="description" content="Maths 2e année ECG, chapitre 5 : fonctions de plusieurs variables, lignes de niveau, dérivées partielles, gradient, classe C1 et C2, points critiques et extrema, plan tangent, dérivées directionnelles.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fonctions de plusieurs variables">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/cours/deuxieme_annee-maths-chapitre5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fonctions de plusieurs variables">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/cours/deuxieme_annee-maths-chapitre5.jpg">
+<link rel="canonical" href="https://ecg-prepa.fr/deuxieme_annee/maths/chapitre5.html">
+</head>
+<body class="fx pal-cobalt">
+
+<nav class="sn sn-cours sn-maths">
+  <div><a class="sn-logo" href="../../index.html">ECG Prépa</a></div>
+  <div class="sn-fil"><a href="../../index.html">Accueil</a><span class="sep">/</span><a href="../index.html">2e année</a><span class="sep">/</span><a href="index.html">Mathématiques</a><span class="sep">/</span><b aria-current="page">Chapitre 5</b></div>
+  <div class="nav-right"></div>
+</nav>
+
+<header class="fx-tete">
+  <div class="fx-tete-in">
+    <div class="fx-tete-haut">
+      <div class="fx-titre">
+        <div class="fx-badges"><span class="fx-badge">Chapitre 5</span><span class="fx-meta">Mathématiques approfondies · 2e année</span><span class="fx-auteur">Cours de <b>Aurélien Lascroux</b></span></div>
+        <h1>Fonctions de plusieurs variables&nbsp;(1)</h1>
+        <p>Des surfaces à la place des courbes&nbsp;: on les lit avec leurs lignes de niveau, on les dérive une variable à la fois, et le gradient dit où sont les sommets, les creux et les plus fortes pentes.</p>
+      </div>
+    </div>
+    <ol class="fx-ess" aria-label="L'essentiel">
+      <li><span><b>Dériver</b>&nbsp;: \(\partial_i f\) s'obtient en dérivant par rapport à la <span style="white-space:nowrap">\(i\)<sup>e</sup></span> variable, les autres étant constantes. Le <b>gradient</b> \(\nabla(f)(M_0)\) rassemble ces dérivées partielles&nbsp;: il est orthogonal aux lignes de niveau.</span></li>
+      <li><span><b>Extrema</b>&nbsp;: si \(f\) admet un extremum local en \(M_0\), alors \(\nabla(f)(M_0) = 0\) (<b>point critique</b>). La réciproque est fausse&nbsp;: il faut étudier le signe de \(f(M) - f(M_0)\).</span></li>
+      <li><span><b>Ordre 1</b>, si \(f\) est de classe \(\mathscr{C}^1\)&nbsp;: \(f(M_0 + H) \approx\) \(f(M_0) + \langle \nabla(f)(M_0), H \rangle\) (<b>plan tangent</b>), et la dérivée dans la direction \(u\) est \(\langle \nabla(f)(M_0), u \rangle\).</span></li>
+    </ol>
+  </div>
+</header>
+
+<main class="fx-corps" id="cours">
+
+<!-- ═══ Partie 1 ═══ -->
+<section class="fx-partie" id="part1">
+  <div class="fx-p-tete"><span class="fx-num">1</span><h2>Généralités sur les fonctions de plusieurs variables</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+      <p class="fx-intro">Les quantités étudiées en sciences ou en économie dépendent bien souvent de plusieurs paramètres&nbsp;: un prix, un coût ou une température ne sont presque jamais fonction d'une seule variable. Ce chapitre apprend à représenter ces fonctions, à les dériver, puis à chercher leurs extrema.</p>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · cadre et notations</div>
+        <div class="bloc-c"><p>Dans tout le chapitre, on considère l'espace vectoriel \(\mathbb{R}^n\), avec \(n \in \mathbb{N}^*\), muni de son <b>produit scalaire usuel</b> \(\langle \cdot, \cdot \rangle\) et de la <b>norme euclidienne</b> associée \(\|\cdot\|\). Pour tous \(x = (x_1, \dots, x_n)\) et \(y = (y_1, \dots, y_n)\) de \(\mathbb{R}^n\),</p><div class="formules"><span class="formule">\(\langle x, y \rangle = \sum\limits_{k=1}^{n} x_k y_k = {}^tXY\)</span><span class="formule">\(\|x\| = \sqrt{\sum\limits_{k=1}^{n} x_k^2} = \sqrt{{}^tXX}\)</span></div><p>où \(X\) et \(Y\) sont les matrices colonnes des vecteurs \(x\) et \(y\) dans la base canonique de \(\mathbb{R}^n\).</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemples · des fonctions de plusieurs variables, partout</div>
+        <div class="bloc-c"><ul><li><b>L'aire d'un rectangle</b> \(ABCD\) dont les côtés \(AB\) et \(BC\) ont pour longueurs \(x\) et \(y\)&nbsp;: c'est la fonction \(\mathscr{A}\) définie sur \(\mathbb{R}_+ \times \mathbb{R}_+\) par \(\mathscr{A}(x, y) = xy\).</li><li><b>L'indice de masse corporelle</b> d'un individu de taille \(\ell\) (en mètres) et de poids \(m\) (en kilogrammes)&nbsp;: \(f(m, \ell) = \dfrac{m}{\ell^2}\), définie sur \(\mathbb{R}_+^* \times \mathbb{R}_+^*\).</li><li><b>La norme euclidienne</b>, fonction de \(n\) variables&nbsp;: \(N(x_1, \dots, x_n)\) \(= \sqrt{\sum_{k=1}^{n} x_k^2} = \|x\|\).</li><li><b>Les gaz parfaits.</b> La pression \(P\), le volume \(V\) et la température \(T\) de \(n\) moles de gaz vérifient \(PV = nRT\), où \(R\) est une constante. On peut voir la température comme une fonction de \(P\) et \(V\), \(T = f(P, V) = \dfrac{PV}{nR}\), mais aussi la pression comme une fonction de \(T\) et \(V\), \(P = g(T, V) = \dfrac{nRT}{V}\), ou le volume comme une fonction de \(T\) et \(P\), \(V = h(T, P) = \dfrac{nRT}{P}\). On définit ainsi trois fonctions de deux variables (et l'on observe que \(g = h\)).</li><li><b>Une fonction de trois variables réelles</b>&nbsp;: \(f(x, y, z)\) \(= \dfrac{e^{-(x + y + z)} \ln\big((xy)^2 + 1\big)}{|x - z| + 2}\), définie sur \(\mathbb{R}^3\).</li></ul></div>
+      </div>
+      <h3 class="fx-sous" id="s1-1"><i>1.1</i><span>Fonctions affines, fonctions polynomiales</span></h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · fonction affine</div>
+        <div class="bloc-c"><p>Les <b>fonctions affines</b> de \(\mathbb{R}^n\) dans \(\mathbb{R}\) sont les fonctions de la forme</p><div class="formules"><span class="formule">\(f(x_1, \dots, x_n) = \sum\limits_{k=1}^{n} \alpha_k x_k + \beta\)</span></div><p>où \(\alpha_1, \dots, \alpha_n\) et \(\beta\) sont des réels. En posant \(u = (\alpha_1, \dots, \alpha_n)\), on a \(f(x) = \langle x, u \rangle + \beta\) pour tout \(x \in \mathbb{R}^n\). Lorsque \(\beta = 0\), \(f\) est une forme linéaire.</p></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · fonction polynomiale</div>
+        <div class="bloc-c"><p>On appelle <b>fonction polynomiale</b> de \(\mathbb{R}^2\) dans \(\mathbb{R}\) toute combinaison linéaire de fonctions du type \((x, y) \mapsto x^i y^j\), où \(i\) et \(j\) sont des entiers naturels.</p><p>De même, une fonction polynomiale de \(\mathbb{R}^3\) dans \(\mathbb{R}\) est une combinaison linéaire de fonctions du type \((x, y, z) \mapsto x^i y^j z^k\), où \(i\), \(j\) et \(k\) sont des entiers naturels. On étend naturellement cette définition à \(\mathbb{R}^n\). Les fonctions affines sont des fonctions polynomiales particulières.</p></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · applications coordonnées</div>
+        <div class="bloc-c"><p>Soit \(i \in [\![1, n]\!]\). La <span style="white-space:nowrap">\(i\)<sup>e</sup></span> <b>application coordonnée</b> (ou <span style="white-space:nowrap">\(i\)<sup>e</sup></span> projection) est la fonction \(p_i\) définie sur \(\mathbb{R}^n\) par \(p_i(x_1, \dots, x_n) = x_i\). C'est une fonction affine, donc une fonction polynomiale de \(n\) variables.</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · reconnaître le type d'une fonction</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f(x, y, z) = 3x - y + 2z - \sqrt{2}\) est une fonction <b>affine</b> sur \(\mathbb{R}^3\)&nbsp;: \(f(x, y, z) = \langle (x, y, z), u \rangle + \beta\), avec \(u = (3, -1, 2)\) et \(\beta = -\sqrt{2}\).</span></li><li><span>\(f(x, y) = 2x^3y - 4xy^2 + x - 6\) est une fonction <b>polynomiale</b> de deux variables&nbsp;: combinaison linéaire de \(x^3y\), \(xy^2\), \(x\) et \(1\). Elle n'est pas affine.</span></li><li><span>\(f(x, y) = y\,e^x\) n'est pas polynomiale&nbsp;: si elle l'était, \(x \mapsto f(x, 1) = e^x\) serait un polynôme en \(x\), ce qui est faux.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Le terme \(xy\) n'est pas «&nbsp;du premier degré&nbsp;»&nbsp;: \((x, y) \mapsto xy\) est polynomiale, mais <b>pas affine</b>. Une fonction affine ne contient ni carré ni produit de variables.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Affine&nbsp;: \(f(x) = \langle x, u \rangle + \beta\). Polynomiale&nbsp;: combinaison linéaire de produits de puissances des variables. Les fonctions \(p_i\) sont les briques de base.</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-2"><i>1.2</i><span>Graphe d'une fonction de plusieurs variables</span></h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · graphe d'une fonction de plusieurs variables</div>
+        <div class="bloc-c"><p>Soit \(f : \mathbb{R}^2 \to \mathbb{R}\). Le <b>graphe</b> de \(f\), ou <b>surface représentative</b> de \(f\), est le sous-ensemble de \(\mathbb{R}^3\) défini par&nbsp;:</p><div class="formules"><span class="formule">\(\begin{aligned} \mathscr{G} & = \{(x, y, z) \in \mathbb{R}^3 \,;\, z = f(x, y)\} \\ & = \{(x, y, f(x, y)) \,;\, (x, y) \in \mathbb{R}^2\} \end{aligned}\)</span></div><p>Plus généralement, le graphe de \(f : \mathbb{R}^n \to \mathbb{R}\) est le sous-ensemble de \(\mathbb{R}^{n+1}\) formé des \((x_1, \dots, x_n, x_{n+1})\) tels que \(x_{n+1} = f(x_1, \dots, x_n)\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque · le cas d'une seule variable</div>
+        <div class="bloc-c"><p>Une fonction \(f : \mathbb{R} \to \mathbb{R}\) a pour graphe \(\{(x, y) \in \mathbb{R}^2 \,;\, y = f(x)\}\)&nbsp;: ce n'est autre que sa courbe représentative.</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · le graphe d'une fonction affine de deux variables est un plan</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(\mathscr{P}\) le graphe de \(f(x, y) = 2x - 3y + 1\). Le point \(A = (0, 0, 1)\) lui appartient. Plus généralement, un point \(A = (x_A, y_A, z_A)\) de \(\mathscr{P}\) vérifie \(2x_A - 3y_A - z_A + 1 = 0\).</span></li><li><span>Soient \(\vec{n} = (2, -3, -1)\) et \(M = (x, y, z)\). En retranchant membre à membre l'égalité vérifiée par \(A\), \(M \in \mathscr{P}\) équivaut à \(2(x - x_A) - 3(y - y_A)\) \(- (z - z_A) = 0\).</span></li><li><span>Donc \(M \in \mathscr{P}\) \(\iff \langle \overrightarrow{AM}, \vec{n} \rangle = 0\) \(\iff \overrightarrow{AM} \in (\text{Vect}(\vec{n}))^{\perp}\)&nbsp;: \(\mathscr{P}\) est le plan passant par \(A\) et admettant \(\vec{n}\) pour <b>vecteur normal</b>.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · le paraboloïde de révolution</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>La fonction polynomiale \(f(x, y) = x^2 + y^2\) a pour graphe la surface d'équation \(z = x^2 + y^2\).</span></li><li><span>\(z\) ne dépend que de la distance \(\sqrt{x^2 + y^2}\) à l'axe \((Oz)\)&nbsp;: la surface est invariante par rotation autour de cet axe.</span></li><li><span>On l'obtient en faisant tourner autour de \((Oz)\) la parabole d'équation \(z = x^2\)&nbsp;: à titre culturel, c'est un <b>paraboloïde de révolution</b> (premier schéma de 1.3).</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Le graphe d'une fonction de <b>deux</b> variables est une partie de \(\mathbb{R}^3\), pas de \(\mathbb{R}^2\). Pour trois variables, il est dans \(\mathbb{R}^4\)&nbsp;: on ne peut plus le dessiner.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Le graphe de \((x, y) \mapsto ax + by + c\) est le plan d'équation \(z = ax + by + c\), de vecteur normal \((a, b, -1)\). On s'en servira pour le plan tangent (4.2).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-3"><i>1.3</i><span>Lignes de niveau</span></h3>
+      <p class="fx-intro">Il est difficile de représenter la surface d'une fonction \(f : \mathbb{R}^2 \to \mathbb{R}\). On recourt donc à un outil bien connu des géographes&nbsp;: les <b>lignes de niveau</b>. Sur une carte IGN, on joint par une même ligne tous les points d'altitude 500 m, puis tous les points d'altitude 600 m, etc. Avec un seul plan, de dimension 2, la lecture de ces lignes permet de reconstituer mentalement le paysage en trois dimensions&nbsp;: des lignes qui se referment les unes dans les autres entourent un sommet (ou un cratère, comme sur les puys d'Auvergne), et des lignes serrées signalent une forte pente.</p>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · ligne de niveau</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^2 \to \mathbb{R}\) et \(c \in \mathbb{R}\). On appelle <b>ligne de niveau</b> \(c\) de \(f\) le sous-ensemble \(\mathscr{L}(c)\) de \(\mathbb{R}^2\) défini par&nbsp;:</p><div class="formules"><span class="formule">\(\mathscr{L}(c) = \{(x, y) \in \mathbb{R}^2 \,;\, f(x, y) = c\}\)</span></div><p>C'est la projection sur le plan \((Oxy)\) de l'intersection du graphe de \(f\) et du plan affine d'équation \(z = c\). Autrement dit, on «&nbsp;tranche&nbsp;» le graphe par le plan horizontal d'équation \(z = c\), et l'on projette la courbe (ou la réunion de courbes) obtenue sur le plan d'équation \(z = 0\).</p></div>
+      </div>
+      <div class="fig" data-schema="niveau" data-titre="Trancher la surface par le plan \(z = c\), puis projeter : la ligne de niveau \(c\)"></div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · les lignes de niveau de \(f(x, y) = x^2 + y^2\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Si \(c \lt 0\)&nbsp;: \(x^2 + y^2 = c\) est impossible, donc \(\mathscr{L}(c) = \varnothing\).</span></li><li><span>Si \(c = 0\)&nbsp;: \(x^2 + y^2 = 0\) équivaut à \(x = y = 0\), donc \(\mathscr{L}(0) = \{(0, 0)\}\).</span></li><li><span>Si \(c \gt 0\)&nbsp;: \(\mathscr{L}(c)\) est le <b>cercle</b> de centre \((0, 0)\) et de rayon \(\sqrt{c}\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · les lignes de niveau de \(g(x, y) = y\,e^x\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(c \in \mathbb{R}\). On cherche les couples \((x, y)\) tels que \(y\,e^x = c\).</span></li><li><span>Comme \(e^x \neq 0\), cela équivaut à \(y = c\,e^{-x}\).</span></li><li><span>\(\mathscr{L}(c)\) est donc la courbe de la fonction \(x \mapsto c\,e^{-x}\). Pour \(c = 0\), c'est l'axe des abscisses.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Une ligne de niveau est une partie de \(\mathbb{R}^2\), pas de \(\mathbb{R}^3\). Et ce n'est pas toujours «&nbsp;une ligne&nbsp;»&nbsp;: elle peut être vide, réduite à un point, ou formée de plusieurs courbes.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Pour déterminer \(\mathscr{L}(c)\)&nbsp;: résoudre \(f(x, y) = c\) en discutant selon \(c\). Deux lignes de niveaux différents ne se coupent jamais.</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-4"><i>1.4</i><span>Fonctions partielles</span></h3>
+      <p class="fx-intro">Une fonction de deux variables est parfois compliquée à étudier. On peut s'en faire une meilleure idée en étudiant des fonctions d'une seule variable réelle, qui nous sont plus familières&nbsp;: il suffit de bloquer l'une des variables.</p>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · fonctions partielles</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^2 \to \mathbb{R}\) et \(M_0 = (x_0, y_0)\) un point de \(\mathbb{R}^2\).</p><ul><li>La fonction \(g_{y_0} : \mathbb{R} \to \mathbb{R}\), \(x \mapsto f(x, y_0)\), est appelée <b>première fonction partielle</b> de \(f\) au point \(M_0\).</li><li>La fonction \(h_{x_0} : \mathbb{R} \to \mathbb{R}\), \(y \mapsto f(x_0, y)\), est appelée <b>seconde fonction partielle</b> de \(f\) au point \(M_0\).</li></ul><p>On généralise sans difficulté aux fonctions de \(\mathbb{R}^n\) dans \(\mathbb{R}\)&nbsp;: on bloque toutes les variables sauf une.</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque · interprétation géométrique et notations</div>
+        <div class="bloc-c"><p>Le graphe de \(g_{y_0}\) (une courbe) est l'intersection du graphe de \(f\) (une surface) et du <b>plan vertical</b> d'équation \(y = y_0\). De même, la courbe de \(h_{x_0}\) s'obtient en «&nbsp;tranchant&nbsp;» le graphe de \(f\) par le plan vertical d'équation \(x = x_0\).</p><p>Les notations \(g_{y_0}\) et \(h_{x_0}\) ne sont pas universelles&nbsp;: on note parfois \(f(\cdot, y_0)\) la première et \(f(x_0, \cdot)\) la seconde.</p></div>
+      </div>
+      <div class="fig" data-schema="coupe" data-titre="Trancher la surface par un plan vertical : la courbe d'une fonction partielle"></div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · les fonctions partielles de \(f(x, y) = x^2y - 3y\,e^x\) au point \((0, 2)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>On bloque \(y = 2\)&nbsp;: la première fonction partielle est \(g_2 : x \mapsto 2x^2 - 6e^x\).</span></li><li><span>On bloque \(x = 0\)&nbsp;: la seconde fonction partielle est \(h_0 : y \mapsto -3y\).</span></li><li><span>Les deux valent \(f(0, 2) = -6\) au point étudié&nbsp;: \(g_2(0) = h_0(2) = -6\).</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>La première fonction partielle, \(g_{y_0}\), est indexée par \(y_0\)&nbsp;: c'est la variable <b>bloquée</b> qui figure en indice, et c'est \(x\) qui varie.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Fonction partielle = une seule variable bouge, les autres sont figées. Sur le graphe, c'est une coupe par un plan vertical.</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s1-5"><i>1.5</i><span>Continuité</span></h3>
+      <p class="fx-intro">Ce paragraphe peut être laissé de côté en première lecture&nbsp;: il s'adresse en priorité à celles et ceux qui sont déjà à l'aise avec les autres notions.</p>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · continuité en un point, continuité sur \(\mathbb{R}^n\)</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) et \(M_0 \in \mathbb{R}^n\). On dit que \(f\) est <b>continue en \(M_0\)</b> si, pour tout \(\varepsilon \gt 0\), il existe \(\alpha \gt 0\) tel que, pour tout \(M \in \mathbb{R}^n\),</p><div class="formules"><span class="formule">\(\begin{aligned} & \|M - M_0\| \lt \alpha \\ & \implies |f(M) - f(M_0)| \lt \varepsilon \end{aligned}\)</span></div><p>On dit que \(f\) est <b>continue sur \(\mathbb{R}^n\)</b> si elle est continue en tout point \(M_0\) de \(\mathbb{R}^n\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque · la même définition qu'en première année</div>
+        <div class="bloc-c"><p>Pour \(f : \mathbb{R} \to \mathbb{R}\), la continuité en \(x_0\) s'écrit&nbsp;: pour tout \(\varepsilon \gt 0\), il existe \(\alpha \gt 0\) tel que, pour tout réel \(x\), \(|x - x_0| \lt \alpha\) implique \(|f(x) - f(x_0)| \lt \varepsilon\). On a simplement remplacé la valeur absolue par la norme euclidienne de \(\mathbb{R}^n\)&nbsp;: l'intervalle \(]x_0 - \alpha, x_0 + \alpha[\) devient, dans le plan, un disque de centre \(M_0\) et de rayon \(\alpha\).</p></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · continuité des applications coordonnées</div>
+        <div class="bloc-c"><p>Pour tout \(i \in [\![1, n]\!]\), l'application coordonnée \(p_i : (x_1, \dots, x_n) \mapsto x_i\) est continue sur \(\mathbb{R}^n\).</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Pour \(p_1 : (x, y) \mapsto x\) et \(p_2 : (x, y) \mapsto y\) sur \(\mathbb{R}^2\)</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(M_0 = (x_0, y_0)\). Pour tout \(M = (x, y)\), \(|p_1(M) - p_1(M_0)| = |x - x_0|\) \(= \sqrt{(x - x_0)^2}\) \(\leq \sqrt{(x - x_0)^2 + (y - y_0)^2}\) \(= \|M - M_0\|\).</span></li><li><span>Soit \(\varepsilon \gt 0\). En prenant \(\alpha = \varepsilon\), \(\|M - M_0\| \lt \varepsilon\) implique \(|p_1(M) - p_1(M_0)| \lt \varepsilon\)&nbsp;: \(p_1\) est continue en \(M_0\).</span></li><li><span>\(M_0\) étant quelconque, \(p_1\) est continue sur \(\mathbb{R}^2\). De même pour \(p_2\), et pour chaque \(p_i\) sur \(\mathbb{R}^n\).</span></li></ol></div>
+      </details>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · opérations sur les fonctions continues (admise)</div>
+        <div class="bloc-c"><ul><li>Les combinaisons linéaires, produits, quotients (dont le dénominateur ne s'annule pas) de fonctions continues de \(\mathbb{R}^n\) dans \(\mathbb{R}\) sont encore continus.</li><li>Si \(f : \mathbb{R}^n \to \mathbb{R}\) et \(\varphi : I \subset \mathbb{R} \to \mathbb{R}\) sont continues, et si \(f(\mathbb{R}^n) \subset I\), alors la composée \(\varphi \circ f\) est continue.</li></ul></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Conséquences · les fonctions continues à connaître</div>
+        <div class="bloc-c"><ul><li>Les fonctions <b>affines</b> sont continues sur \(\mathbb{R}^n\) (combinaisons linéaires d'applications coordonnées).</li><li>Plus généralement, <b>les fonctions polynomiales sont continues sur \(\mathbb{R}^n\)</b> (combinaisons linéaires de produits d'applications coordonnées).</li><li>La <b>norme</b> \(N : x \mapsto \sqrt{\sum_{k=1}^{n} x_k^2}\) est continue sur \(\mathbb{R}^n\)&nbsp;: \(x \mapsto \sum_{k=1}^{n} x_k^2\) est polynomiale, à valeurs dans \([0, +\infty[\), où la racine carrée est continue.</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · continuité de \(f(x, y) = \arctan\Big(\dfrac{3\ln(1 + |x|e^y)}{1 + x^2y^4}\Big)\) sur \(\mathbb{R}^2\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span><b>Le dénominateur.</b> \((x, y) \mapsto 1 + x^2y^4\) est polynomiale, donc continue, à valeurs dans \([1, +\infty[\), où \(t \mapsto \frac{1}{t}\) est continue. Par composition, \((x, y) \mapsto \dfrac{1}{1 + x^2y^4}\) est continue.</span></li><li><span><b>Le numérateur.</b> \((x, y) \mapsto |x|\) et \((x, y) \mapsto e^y\) sont continues (composées des applications coordonnées par la valeur absolue et l'exponentielle). Donc \((x, y) \mapsto 1 + |x|e^y\) l'est aussi, à valeurs dans \([1, +\infty[\), où \(\ln\) est continue&nbsp;: \((x, y) \mapsto 3\ln(1 + |x|e^y)\) est continue.</span></li><li><span><b>Conclusion.</b> Le quotient est continu comme produit de fonctions continues, à valeurs dans \(\mathbb{R}\), où \(\arctan\) est continue&nbsp;: par composition, \(f\) est continue sur \(\mathbb{R}^2\). Dans la pratique, on ne détaillera pas autant à chaque fois.</span></li></ol></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · continuité et fonctions partielles</div>
+        <div class="bloc-c"><p>Si une fonction de \(n\) variables est continue, alors chacune de ses fonctions partielles est continue. <b>La réciproque est fausse.</b></p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Pour deux variables&nbsp;: si \(f\) est continue en \(M_0 = (x_0, y_0)\), alors \(g_{y_0}\) est continue en \(x_0\)</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(\varepsilon \gt 0\). Il existe \(\alpha \gt 0\) tel que \(\|M - M_0\| \lt \alpha\) implique \(|f(M) - f(M_0)| \lt \varepsilon\).</span></li><li><span>Pour \(M = (x, y_0)\), \(\|M - M_0\| = |x - x_0|\).</span></li><li><span>Donc \(|x - x_0| \lt \alpha\) implique \(|g_{y_0}(x) - g_{y_0}(x_0)| \lt \varepsilon\)&nbsp;: \(g_{y_0}\) est continue en \(x_0\). De même pour \(h_{x_0}\).</span></li></ol></div>
+      </details>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · des fonctions partielles continues en un point où \(f\) ne l'est pas</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(f\) la fonction égale à \(1\) sur les deux axes (si \(x = 0\) ou \(y = 0\)) et à \(0\) partout ailleurs. Les fonctions partielles en \((0, 0)\), \(x \mapsto f(x, 0)\) et \(y \mapsto f(0, y)\), sont constantes égales à \(1\), donc continues.</span></li><li><span>Pourtant, pour tout \(\alpha \gt 0\), le disque de centre \((0, 0)\) et de rayon \(\alpha\) contient des points hors des axes, par exemple \(M = \big(\frac{\alpha}{2}, \frac{\alpha}{2}\big)\), où \(f(M) = 0\).</span></li><li><span>On a alors \(|f(M) - f(0, 0)| = 1\)&nbsp;: la définition est en défaut pour \(\varepsilon = \frac{1}{2}\), et \(f\) est <b>discontinue</b> en \((0, 0)\).</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Vérifier que \(x \mapsto f(x, y_0)\) et \(y \mapsto f(x_0, y)\) sont continues ne prouve pas que \(f\) l'est&nbsp;: on n'a testé que deux directions, alors que \(M\) peut s'approcher de \(M_0\) de n'importe où.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Rédaction type&nbsp;: «&nbsp;\(f\) est continue sur \(\mathbb{R}^2\) comme somme, produit, quotient (dont le dénominateur ne s'annule pas) et composée de fonctions continues&nbsp;».</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Partie 2 ═══ -->
+<section class="fx-partie" id="part2">
+  <div class="fx-p-tete"><span class="fx-num">2</span><h2>Dérivées partielles</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+      <p class="fx-intro">Pour une fonction de plusieurs variables, on ne peut pas former de taux d'accroissement&nbsp;: diviser par un vecteur n'a pas de sens. L'idée est de dériver une variable à la fois, en passant par les fonctions partielles.</p>
+      <h3 class="fx-sous" id="s2-1"><i>2.1</i><span>Dérivées partielles premières</span></h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · dérivées partielles premières en un point</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^2 \to \mathbb{R}\) et \(M_0 = (x_0, y_0)\) un point de \(\mathbb{R}^2\).</p><ul><li>Si la fonction partielle \(g_{y_0} : x \mapsto f(x, y_0)\) est dérivable en \(x_0\), on dit que \(f\) admet en \(M_0\) une <b>dérivée partielle première selon sa première variable</b>, et l'on note \(\partial_1 f(x_0, y_0) = g_{y_0}'(x_0)\).</li><li>Si la fonction partielle \(h_{x_0} : y \mapsto f(x_0, y)\) est dérivable en \(y_0\), on dit que \(f\) admet en \(M_0\) une <b>dérivée partielle première selon sa deuxième variable</b>, et l'on note \(\partial_2 f(x_0, y_0) = h_{x_0}'(y_0)\).</li></ul></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · dérivées partielles premières sur \(\mathbb{R}^2\)</div>
+        <div class="bloc-c"><p>On dit que \(f : \mathbb{R}^2 \to \mathbb{R}\) admet des dérivées partielles premières sur \(\mathbb{R}^2\) si, pour tout réel \(y\), \(x \mapsto f(x, y)\) est dérivable et si, pour tout réel \(x\), \(y \mapsto f(x, y)\) est dérivable. On définit alors deux nouvelles fonctions de \(\mathbb{R}^2\) dans \(\mathbb{R}\), les <b>dérivées partielles premières</b> de \(f\)&nbsp;:</p><div class="formules"><span class="formule">\(\partial_1 f : (x, y) \mapsto \partial_1 f(x, y)\)</span><span class="formule">\(\partial_2 f : (x, y) \mapsto \partial_2 f(x, y)\)</span></div></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque · notations et généralisation</div>
+        <div class="bloc-c"><p>Le réel \(\partial_1 f(x_0, y_0)\) est souvent noté \(\dfrac{\partial f}{\partial x}(x_0, y_0)\), surtout par les physiciens, mais aussi par les mathématiciens. Conformément au programme, on privilégie la notation \(\partial_1 f(x_0, y_0)\).</p><p>On définit de même la dérivée partielle d'une fonction \(f : \mathbb{R}^n \to \mathbb{R}\) en un point \(M_0\) selon sa <span style="white-space:nowrap">\(j\)<sup>e</sup></span> variable, notée \(\partial_j f(M_0)\), pour \(j \in [\![1, n]\!]\).</p></div>
+      </div>
+      <div class="fig" data-schema="partielle" data-titre="La dérivée partielle est la pente de la tangente à la courbe de la fonction partielle"></div>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · calculer des dérivées partielles</div>
+        <div class="bloc-c"><ol class="etapes"><li><span><b>Justifier</b>&nbsp;: à \(y\) fixé, \(x \mapsto f(x, y)\) est dérivable sur \(\mathbb{R}\) (sommes, produits, composées de fonctions dérivables). De même à \(x\) fixé.</span></li><li><span>Pour \(\partial_1 f(x, y)\), dériver par rapport à \(x\) en traitant \(y\) <b>comme une constante</b>.</span></li><li><span>Pour \(\partial_2 f(x, y)\), dériver par rapport à \(y\) en traitant \(x\) <b>comme une constante</b>.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = x^2y - 3y\,e^x\) \(+ \sqrt{2}\,x - \cos y + 1\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>À \(y\) fixé, \(x \mapsto f(x, y)\) est dérivable sur \(\mathbb{R}\), et à \(x\) fixé, \(y \mapsto f(x, y)\) aussi&nbsp;: sommes et produits de fonctions dérivables. \(f\) admet des dérivées partielles en tout point.</span></li><li><span>On dérive par rapport à \(x\), \(y\) étant une constante&nbsp;: \(\partial_1 f(x, y) = 2xy - 3y\,e^x + \sqrt{2}\).</span></li><li><span>On dérive par rapport à \(y\), \(x\) étant une constante&nbsp;: \(\partial_2 f(x, y) = x^2 - 3e^x + \sin y\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(g(x_1, \dots, x_n) = \sum\limits_{k=1}^{n} x_k^2\) sur \(\mathbb{R}^n\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(i \in [\![1, n]\!]\). On fixe toutes les variables sauf \(x_i\)&nbsp;: \(x_i \mapsto x_i^2 + \text{constante}\) est dérivable sur \(\mathbb{R}\).</span></li><li><span>Un seul terme de la somme dépend de \(x_i\)&nbsp;: tous les autres ont une dérivée nulle.</span></li><li><span>Donc, pour tout \(i\), \(\partial_i g(x_1, \dots, x_n) = 2x_i\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(h(x, y) = \varphi(y\arctan x - x\,e^y)\), avec \(\varphi : \mathbb{R} \to \mathbb{R}\) dérivable</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Posons \(w(x, y) = y\arctan x - x\,e^y\). À une variable fixée, \(h = \varphi \circ w\) est une composée de fonctions dérivables d'une variable réelle.</span></li><li><span>À \(y\) fixé&nbsp;: \(\partial_1 h(x, y) =\) \(\Big(\dfrac{y}{1 + x^2} - e^y\Big)\) \(\times\, \varphi'(y\arctan x - x\,e^y)\).</span></li><li><span>À \(x\) fixé&nbsp;: \(\partial_2 h(x, y) =\) \((\arctan x - x\,e^y)\) \(\times\, \varphi'(y\arctan x - x\,e^y)\).</span></li></ol></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Attention · des dérivées partielles n'entraînent pas la continuité</div>
+        <div class="bloc-c"><p>L'existence de dérivées partielles premières de \(f\) en un point \(M_0\) n'implique <b>pas</b> la continuité de \(f\) en \(M_0\). Reprenons la fonction \(f\) égale à \(1\) si \(x = 0\) ou \(y = 0\), et à \(0\) sinon. En \((0, 0)\), ses deux fonctions partielles sont constantes, donc dérivables&nbsp;: \(\partial_1 f(0, 0) = \partial_2 f(0, 0) = 0\). Pourtant, \(f\) est discontinue en \((0, 0)\) (voir 1.5).</p><p>La situation est plus délicate que pour une fonction d'une seule variable réelle, où la dérivabilité en \(x_0\) implique la continuité en \(x_0\).</p></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Dans \(\partial_1 f(x, y)\), un terme qui ne contient pas \(x\) <b>disparaît</b> (\(\cos y\) a pour dérivée \(0\)), mais \(y\) reste en facteur dans \(x^2y\), qui donne \(2xy\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\partial_1 f\)&nbsp;: dériver en \(x\), à \(y\) constant. \(\partial_2 f\)&nbsp;: dériver en \(y\), à \(x\) constant. Pour une composée, \(\partial_i(\varphi \circ w) = \partial_i w \times \varphi' \circ w\).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s2-2"><i>2.2</i><span>Vecteur gradient</span></h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · vecteur gradient</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) et \(M_0\) un point de \(\mathbb{R}^n\). Si \(f\) admet en \(M_0\) des dérivées partielles premières par rapport à chacune de ses variables, on appelle <b>gradient de \(f\) au point \(M_0\)</b> le vecteur de \(\mathbb{R}^n\) défini par&nbsp;:</p><div class="formules"><span class="formule">\(\nabla(f)(M_0) = (\partial_1 f(M_0), \dots, \partial_n f(M_0))\)</span></div><p>En particulier, pour \(n = 2\), \(\nabla(f)(M_0) = (\partial_1 f(M_0), \partial_2 f(M_0))\), vecteur de \(\mathbb{R}^2\). Le gradient est aussi noté \(\overrightarrow{\text{grad}}\,f(M_0)\).</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = \dfrac{1}{4}(x^2 + y^2)\) et \(g = -f\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Pour tout \(M_0 = (x_0, y_0)\), \(\nabla(f)(M_0) = \big(\frac{x_0}{2}, \frac{y_0}{2}\big)\) et \(\nabla(g)(M_0) = \big(-\frac{x_0}{2}, -\frac{y_0}{2}\big)\).</span></li><li><span>Si \(M_0\) est sur la ligne de niveau \(1\) de \(f\), alors \(x_0^2 + y_0^2 = 4\)&nbsp;: c'est le cercle de centre \(O\) et de rayon \(2\). C'est aussi la ligne de niveau \(-1\) de \(g\).</span></li><li><span>\(\nabla(f)(M_0) = \frac{1}{2}\overrightarrow{OM_0}\)&nbsp;: il est porté par un rayon, donc orthogonal au cercle, et dirigé vers l'extérieur, où \(f\) est plus grande. \(\nabla(g)(M_0)\) est dirigé vers le centre, où \(g\) est plus grande.</span></li></ol></div>
+      </div>
+      <div class="fig" data-schema="gradient" data-titre="Le gradient, les lignes de niveau et le sens dans lequel la fonction augmente"></div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Ce que dit le gradient</div>
+        <div class="bloc-c"><p>Lorsqu'il n'est pas nul, <b>le vecteur gradient est orthogonal aux lignes de niveau</b>, et <b>il pointe vers les lignes de plus grand niveau</b>. Sur une carte de montagne, il indique la direction de la plus forte montée. On l'observe ici&nbsp;; la partie 4.3 permet de le comprendre.</p></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Le gradient est un vecteur du <b>plan</b> \((Oxy)\) (de \(\mathbb{R}^2\)), pas un vecteur tangent à la surface dans \(\mathbb{R}^3\). Et \(\nabla(f)(M_0)\) dépend du point \(M_0\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\nabla(f)(M_0)\) est la liste des dérivées partielles en \(M_0\). Orthogonal aux lignes de niveau, dirigé vers les plus grandes valeurs de \(f\).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s2-3"><i>2.3</i><span>Dérivées partielles d'ordre 2</span></h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · dérivées partielles d'ordre 2</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\), \(M_0 \in \mathbb{R}^n\), et \(i\), \(j\) deux entiers compris entre \(1\) et \(n\). On suppose que \(f\) admet sur \(\mathbb{R}^n\) une dérivée partielle première par rapport à sa <span style="white-space:nowrap">\(j\)<sup>e</sup></span> variable&nbsp;: la fonction \(\partial_j f\) est donc définie sur \(\mathbb{R}^n\).</p><p>Si \(\partial_j f\) admet en \(M_0\) une dérivée partielle première par rapport à sa <span style="white-space:nowrap">\(i\)<sup>e</sup></span> variable, on dit que \(f\) admet en \(M_0\) une <b>dérivée partielle seconde par rapport à sa <span style="white-space:nowrap">\(j\)<sup>e</sup></span> variable, puis par rapport à sa <span style="white-space:nowrap">\(i\)<sup>e</sup></span> variable</b>. C'est le réel&nbsp;:</p><div class="formules"><span class="formule">\(\partial^2_{i,j}(f)(M_0) = \partial_i(\partial_j(f))(M_0)\)</span></div></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y, z) = x^3 + y^2 + z^2 + 2xy + yz\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f\) est polynomiale&nbsp;: toutes ses dérivées partielles existent. \(\partial_1 f = 3x^2 + 2y\), \(\partial_2 f = 2y + 2x + z\), \(\partial_3 f = 2z + y\) (au point \((x, y, z)\)).</span></li><li><span>On dérive chacune trois fois. Termes «&nbsp;carrés&nbsp;»&nbsp;: \(\partial^2_{1,1}f = 6x\), \(\partial^2_{2,2}f = 2\), \(\partial^2_{3,3}f = 2\).</span></li><li><span>Termes «&nbsp;croisés&nbsp;»&nbsp;: \(\partial^2_{1,2}f = \partial^2_{2,1}f = 2\), \(\partial^2_{1,3}f = \partial^2_{3,1}f = 0\), \(\partial^2_{2,3}f = \partial^2_{3,2}f = 1\).</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Une fonction de \(\mathbb{R}^3\) dans \(\mathbb{R}\) a \(3\) dérivées partielles premières, mais \(3^2 = 9\) dérivées partielles secondes (et \(2^2 = 4\) sur \(\mathbb{R}^2\)). On lit \(\partial^2_{i,j}\) de droite à gauche&nbsp;: \(j\) d'abord, \(i\) ensuite.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(\partial^2_{i,j}(f) = \partial_i(\partial_j(f))\). Dans l'exemple, l'ordre ne change rien&nbsp;: ce n'est pas un hasard (théorème de Schwarz, 2.4).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s2-4"><i>2.4</i><span>Fonctions de classe \(\mathscr{C}^1\), de classe \(\mathscr{C}^2\)</span></h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · fonction de classe \(\mathscr{C}^1\), de classe \(\mathscr{C}^2\)</div>
+        <div class="bloc-c"><p>Soit \(f : \mathbb{R}^n \to \mathbb{R}\).</p><ul><li>\(f\) est <b>de classe \(\mathscr{C}^1\)</b> sur \(\mathbb{R}^n\) si elle admet en tout point de \(\mathbb{R}^n\) des dérivées partielles par rapport à chacune de ses variables et si ces dérivées partielles sont <b>continues</b> sur \(\mathbb{R}^n\).</li><li>\(f\) est <b>de classe \(\mathscr{C}^2\)</b> sur \(\mathbb{R}^n\) si elle admet en tout point de \(\mathbb{R}^n\) des dérivées partielles d'ordre 2 par rapport à chacune de ses variables et si ces dérivées partielles secondes \(\partial^2_{i,j}(f)\) sont <b>continues</b> sur \(\mathbb{R}^n\).</li></ul></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · opérations sur les fonctions de classe \(\mathscr{C}^1\) et de classe \(\mathscr{C}^2\)</div>
+        <div class="bloc-c"><p>Soit \(p \in \{1, 2\}\).</p><ul><li>Les combinaisons linéaires, produits, quotients (dont le dénominateur ne s'annule pas) de fonctions de \(\mathbb{R}^n\) dans \(\mathbb{R}\) de classe \(\mathscr{C}^p\) sont encore de classe \(\mathscr{C}^p\).</li><li>Si \(f : \mathbb{R}^n \to \mathbb{R}\) et \(\varphi : I \subset \mathbb{R} \to \mathbb{R}\) sont de classe \(\mathscr{C}^p\), et si \(f(\mathbb{R}^n) \subset I\), alors la composée \(\varphi \circ f\) est de classe \(\mathscr{C}^p\) sur \(\mathbb{R}^n\).</li></ul></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">Le cas de la classe \(\mathscr{C}^1\)&nbsp;: produit et composée</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span><b>Produit.</b> À toutes les variables fixées sauf la <span style="white-space:nowrap">\(i\)<sup>e</sup></span>, on dérive un produit de fonctions d'une variable&nbsp;: \(\partial_i(fg) =\) \(\partial_i(f)\,g + f\,\partial_i(g)\).</span></li><li><span><b>Composée.</b> De même, \(\partial_i(\varphi \circ f) =\) \(\partial_i(f) \times (\varphi' \circ f)\).</span></li><li><span>\(f\) et \(g\) étant continues (une fonction de classe \(\mathscr{C}^1\) est continue, voir 4.2), ces dérivées partielles sont des sommes, produits et composées de fonctions continues&nbsp;: elles sont continues. Même principe pour les combinaisons linéaires et les quotients, puis pour la classe \(\mathscr{C}^2\).</span></li></ol></div>
+      </details>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · montrer qu'une fonction est de classe \(\mathscr{C}^1\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>L'application coordonnée \((x, y) \mapsto x\) admet en tout point des dérivées partielles, \(1\) et \(0\)&nbsp;: constantes, donc continues. Elle est de classe \(\mathscr{C}^1\) sur \(\mathbb{R}^2\), et \((x, y) \mapsto y\) aussi.</span></li><li><span>Par produits et sommes, \((x, y) \mapsto x^2y\) et \((x, y) \mapsto x + y\) sont de classe \(\mathscr{C}^1\) sur \(\mathbb{R}^2\).</span></li><li><span>\(\exp\) et \(\arctan\) sont de classe \(\mathscr{C}^1\) sur \(\mathbb{R}\)&nbsp;: par composition et somme, \((x, y) \mapsto\) \(\exp(x^2y) + \arctan(x + y)\) est de classe \(\mathscr{C}^1\) sur \(\mathbb{R}^2\).</span></li></ol></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Conséquence · affines et polynomiales</div>
+        <div class="bloc-c"><p>Les fonctions affines à \(n\) variables sont de classe \(\mathscr{C}^2\) sur \(\mathbb{R}^n\). Plus généralement, <b>les fonctions polynomiales à \(n\) variables sont de classe \(\mathscr{C}^2\) sur \(\mathbb{R}^n\)</b>.</p></div>
+      </div>
+      <p class="fx-intro">Dans l'exemple de 2.3, on a observé que \(\partial^2_{i,j}f = \partial^2_{j,i}f\) pour tout couple \((i, j)\). Ce résultat est vrai pour toute fonction de classe \(\mathscr{C}^2\)&nbsp;:</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Théorème de Schwarz (admis)</div>
+        <div class="bloc-c"><p>Soit \(f : \mathbb{R}^n \to \mathbb{R}\) une fonction <b>de classe \(\mathscr{C}^2\)</b>. Alors, pour tout \(M_0 \in \mathbb{R}^n\) et pour tout couple \((i, j) \in [\![1, n]\!]^2\),</p><div class="formules"><span class="formule">\(\partial^2_{i,j}(f)(M_0) = \partial^2_{j,i}(f)(M_0)\)</span></div></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Contre-exemple <em>(à dérouler)</em></span><span class="dm-e">Pour aller plus loin (hors programme)&nbsp;: sans la classe \(\mathscr{C}^2\), l'égalité peut être fausse</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(f(x, y) = x^2\arctan\frac{y}{x} - y^2\arctan\frac{x}{y}\) si \(x \neq 0\) et \(y \neq 0\), et \(f(x, y) = 0\) si \(x = 0\) ou \(y = 0\).</span></li><li><span>Pour \(x \neq 0\), quand \(y \to 0\), \(\frac{f(x, y) - f(x, 0)}{y} =\) \(x^2\,\frac{\arctan(y/x)}{y} - y\arctan\frac{x}{y}\) \(\to x\). Donc \(\partial_2 f(x, 0) = x\), ce qui reste vrai pour \(x = 0\). De même, \(\partial_1 f(0, y) = -y\).</span></li><li><span>En dérivant&nbsp;: \(\partial^2_{1,2}(f)(0, 0) = 1\), mais \(\partial^2_{2,1}(f)(0, 0) = -1\). Ces deux nombres existent sans être égaux. On n'étudiera pas cette année de telles fonctions.</span></li></ol></div>
+      </details>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>«&nbsp;\(f\) admet des dérivées partielles&nbsp;» ne suffit pas pour la classe \(\mathscr{C}^1\)&nbsp;: il faut qu'elles soient <b>continues</b>. Et le théorème de Schwarz demande la classe \(\mathscr{C}^2\)&nbsp;: le dire avant de l'utiliser.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Polynomiale \(\Rightarrow\) classe \(\mathscr{C}^2\) \(\Rightarrow\) classe \(\mathscr{C}^1\) \(\Rightarrow\) continue. Schwarz&nbsp;: si \(f\) est \(\mathscr{C}^2\), \(\partial^2_{1,2}(f) = \partial^2_{2,1}(f)\), un bon moyen de vérifier ses calculs.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Partie 3 ═══ -->
+<section class="fx-partie" id="part3">
+  <div class="fx-p-tete"><span class="fx-num">3</span><h2>Extrema</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+      <h3 class="fx-sous" id="s3-1"><i>3.1</i><span>Définitions</span></h3>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · maximum global, minimum global</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) et \(M_0 \in \mathbb{R}^n\).</p><ul><li>\(f\) admet un <b>maximum global</b> en \(M_0\) si, pour tout \(M \in \mathbb{R}^n\), \(f(M) \leq f(M_0)\). On dit alors que \(f(M_0)\) est le maximum de \(f\) sur \(\mathbb{R}^n\) (atteint en \(M_0\)).</li><li>\(f\) admet un <b>minimum global</b> en \(M_0\) si, pour tout \(M \in \mathbb{R}^n\), \(f(M) \geq f(M_0)\). On dit alors que \(f(M_0)\) est le minimum de \(f\) sur \(\mathbb{R}^n\) (atteint en \(M_0\)).</li></ul></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · maximum local, minimum local</div>
+        <div class="bloc-c"><ul><li>\(f\) admet un <b>maximum local</b> en \(M_0\) s'il existe \(r \gt 0\) tel que, pour tout \(M \in \mathbb{R}^n\), \(\|M - M_0\| \lt r\) \(\implies f(M) \leq f(M_0)\).</li><li>\(f\) admet un <b>minimum local</b> en \(M_0\) s'il existe \(r \gt 0\) tel que, pour tout \(M \in \mathbb{R}^n\), \(\|M - M_0\| \lt r\) \(\implies f(M) \geq f(M_0)\).</li></ul><p>On dit alors que \(f(M_0)\) est un maximum local (respectivement un minimum local) de \(f\), atteint en \(M_0\). Un <b>extremum</b> est un maximum ou un minimum.</p></div>
+      </div>
+      <div class="fig" data-schema="extremum" data-titre="Comparer \(f(M)\) à \(f(M_0)\) dans le disque de rayon \(r\) : extremum local, global, ou point col"></div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques · vocabulaire</div>
+        <div class="bloc-c"><ul><li>Rechercher les extrema de \(f\), c'est chercher si \(f\) admet un minimum ou un maximum, local ou global, sur \(\mathbb{R}^n\). Un extremum global est local, mais la réciproque est fausse (voir la surface à deux bosses).</li><li>Dans la définition d'un extremum local, on peut remplacer l'inégalité stricte \(\|M - M_0\| \lt r\) par l'inégalité large \(\|M - M_0\| \leq r\).</li><li>L'ensemble des points \(M\) de \(\mathbb{R}^n\) tels que \(\|M - M_0\| \lt r\) est la <b>boule ouverte</b> de centre \(M_0\) et de rayon \(r\)&nbsp;; avec \(\|M - M_0\| \leq r\), c'est la <b>boule fermée</b>. Pour \(n = 2\), on parle de <b>disque</b> ouvert ou fermé.</li><li>L'extremum (local ou global) est <b>strict</b> lorsque les inégalités sont strictes sauf pour \(M = M_0\). Par exemple, \(f\) présente un <b>minimum local strict</b> en \(M_0\) s'il existe \(r \gt 0\) tel que, pour tout \(M \neq M_0\) vérifiant \(\|M - M_0\| \lt r\), \(f(M) \gt f(M_0)\).</li><li>Lorsqu'il y a des points plus hauts et des points plus bas que \(M_0\) aussi près qu'on veut de lui, comme pour \(x^2 - y^2\) en \((0, 0)\), on parle de <b>point col</b> (comme un col de montagne) ou de <b>point selle</b> (comme une selle de cheval).</li></ul></div>
+      </div>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · étudier un extremum en \(M_0\) avec la définition</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Former la différence \(f(M) - f(M_0)\) et étudier son <b>signe</b>, souvent en l'écrivant comme une somme de carrés.</span></li><li><span>Signe constant pour tout \(M\)&nbsp;: extremum <b>global</b>. Signe constant seulement près de \(M_0\)&nbsp;: extremum <b>local</b>. Si la différence ne s'annule qu'en \(M_0\), il est strict.</span></li><li><span>Pour montrer qu'il n'y a <b>pas</b> d'extremum local&nbsp;: trouver, aussi près qu'on veut de \(M_0\), des points où \(f(M) \lt f(M_0)\) (pas de minimum) et des points où \(f(M) \gt f(M_0)\) (pas de maximum).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x) = \|x\|^2\) sur \(\mathbb{R}^n\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Pour tout \((x_1, \dots, x_n) \in \mathbb{R}^n\), \(f(x_1, \dots, x_n) = \sum_{k=1}^{n} x_k^2\) \(\geq 0 = f(0, \dots, 0)\).</span></li><li><span>\(0\) est donc le minimum global de \(f\), atteint en \((0, \dots, 0)\).</span></li><li><span>\(\|x\|^2 = 0\) équivaut à \(x = (0, \dots, 0)\) (propriété de séparation de la norme)&nbsp;: le minimum n'est atteint qu'en ce point, il est <b>strict</b>.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = x^2 - xy + 2y^2 - 3\) en \((0, 0)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f(x, y) - f(0, 0) = x^2 - xy + 2y^2\). On met sous forme canonique en \(x\)&nbsp;: \(x^2 - xy = \big(x - \frac{y}{2}\big)^2 - \frac{y^2}{4}\).</span></li><li><span>Donc \(f(x, y) - f(0, 0) =\) \(\big(x - \frac{y}{2}\big)^2 + \frac{7}{4}y^2 \geq 0\) pour tout \((x, y)\)&nbsp;: \(-3\) est le minimum <b>global</b>.</span></li><li><span>La somme des carrés est nulle si et seulement si \(y = 0\) et \(x = \frac{y}{2}\), c'est-à-dire \((x, y) = (0, 0)\)&nbsp;: le minimum est strict.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = x^2 - y^2\) n'a pas d'extremum local en \((0, 0)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f(0, 0) = 0\). Pour tout \(t \neq 0\), \(f(t, 0) = t^2 \gt 0\)&nbsp;: il y a des points aussi proches qu'on veut de \((0, 0)\) où \(f\) est plus grande. Pas de maximum local.</span></li><li><span>Pour tout \(t \neq 0\), \(f(0, t) = -t^2 \lt 0\)&nbsp;: il y a aussi des points aussi proches qu'on veut où \(f\) est plus petite. Pas de minimum local.</span></li><li><span>\(f\) ne présente donc pas d'extremum local en \((0, 0)\)&nbsp;: c'est un point col.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Ne pas confondre le <b>point</b> et la <b>valeur</b>&nbsp;: \(f\) admet un maximum <b>en</b> \(M_0\) (un point de \(\mathbb{R}^n\)), et ce maximum <b>vaut</b> \(f(M_0)\) (un réel).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Tout se joue sur le signe de \(f(M) - f(M_0)\)&nbsp;: pour tout \(M\), c'est global&nbsp;; dans une boule autour de \(M_0\), c'est local&nbsp;; deux signes contraires tout près de \(M_0\), pas d'extremum.</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s3-2"><i>3.2</i><span>Condition nécessaire d'ordre 1 pour la recherche d'extrema</span></h3>
+      <p class="fx-intro">Rappelons d'abord ce résultat sur les fonctions d'une seule variable réelle.</p>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · extrema et points critiques, pour une variable</div>
+        <div class="bloc-c"><p>Soient \(I\) un intervalle de \(\mathbb{R}\) non trivial (non vide et non réduit à un point), \(x_0\) un élément de \(I\) <b>qui n'est pas une extrémité de \(I\)</b>, et \(f : I \to \mathbb{R}\) une fonction dérivable en \(x_0\).</p><p>Si \(f\) admet un extremum (local) en \(x_0\), alors \(f'(x_0) = 0\).</p><p><b>La réciproque est fausse</b>&nbsp;: \(f : x \mapsto x^3\) vérifie \(f'(0) = 0\), mais \(f(x) \lt 0\) pour \(x \lt 0\) et \(f(x) \gt 0\) pour \(x \gt 0\)&nbsp;: pas d'extremum en \(0\).</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">On encadre \(f'(x_0)\) avec le taux d'accroissement à gauche et à droite</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Supposons que \(f\) admet un maximum local en \(x_0\) (pour un minimum, on raisonne avec \(-f\)). Comme \(x_0\) n'est pas une extrémité, il existe \(r \gt 0\) tel que \(]x_0 - r, x_0 + r[ \subset I\) et \(f(x_0 + h) \leq f(x_0)\) si \(|h| \lt r\).</span></li><li><span>Pour \(0 \lt h \lt r\), \(\frac{f(x_0 + h) - f(x_0)}{h} \leq 0\). En faisant tendre \(h\) vers \(0^+\)&nbsp;: \(f'(x_0) \leq 0\).</span></li><li><span>Pour \(-r \lt h \lt 0\), le même quotient est \(\geq 0\) (on divise par un nombre négatif). En faisant tendre \(h\) vers \(0^-\)&nbsp;: \(f'(x_0) \geq 0\). Donc \(f'(x_0) = 0\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Interprétation · une inclusion, pas une égalité</div>
+        <div class="bloc-c"><p>Pour chercher les extrema d'une fonction d'une variable réelle, on cherche d'abord les réels où \(f'\) s'annule, appelés <b>points critiques</b> de \(f\). En notant \(\mathring{I}\) l'intervalle \(I\) privé de ses extrémités, l'ensemble des \(x \in \mathring{I}\) où \(f\) admet un extremum local est <b>inclus</b> dans l'ensemble des points critiques de \(f\) sur \(\mathring{I}\). Un résultat analogue vaut pour plusieurs variables.</p></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · point critique</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) et \(M_0 \in \mathbb{R}^n\). On suppose que le gradient de \(f\) en \(M_0\) existe. On dit que \(M_0\) est un <b>point critique</b> de \(f\) si \(\nabla(f)(M_0) = 0_{\mathbb{R}^n}\).</p></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · condition nécessaire d'existence d'un extremum</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) et \(M_0 \in \mathbb{R}^n\). On suppose que le gradient de \(f\) en \(M_0\) existe.</p><p>Si \(f\) admet un extremum (local) en \(M_0\), alors \(M_0\) est un point critique de \(f\)&nbsp;:</p><div class="formules"><span class="formule">\(\nabla(f)(M_0) = 0_{\mathbb{R}^n}\)</span></div></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">On se ramène à une variable avec les fonctions partielles</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Notons \(M_0 = (a_1, \dots, a_n)\) et supposons que \(f\) admet un maximum local en \(M_0\)&nbsp;: il existe \(r \gt 0\) tel que \(f(M) \leq f(M_0)\) dès que \(\|M - M_0\| \lt r\).</span></li><li><span>Soit \(i \in [\![1, n]\!]\). La fonction partielle \(g : t \mapsto\) \(f(a_1, \dots, t, \dots, a_n)\) (avec \(t\) à la <span style="white-space:nowrap">\(i\)<sup>e</sup></span> place) vérifie \(g(t) \leq g(a_i)\) dès que \(|t - a_i| \lt r\)&nbsp;: elle admet un maximum local en \(a_i\).</span></li><li><span>\(g\) est dérivable en \(a_i\), qui n'est pas une extrémité de \(\mathbb{R}\)&nbsp;: \(\partial_i f(M_0) = g'(a_i) = 0\). C'est vrai pour tout \(i\), donc \(\nabla(f)(M_0) = 0_{\mathbb{R}^n}\). Pour un minimum, on raisonne avec \(-f\).</span></li></ol></div>
+      </details>
+      <div class="bloc methode">
+        <div class="bloc-t">Méthode · chercher les extrema de \(f\) sur \(\mathbb{R}^n\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Justifier que \(f\) admet des dérivées partielles premières en tout point (polynomiale, classe \(\mathscr{C}^1\)…) et les calculer.</span></li><li><span><b>Chercher les points critiques</b>&nbsp;: résoudre \(\nabla(f)(M) = 0\). Aucun point critique&nbsp;: aucun extremum.</span></li><li><span>En chaque point critique \(M_0\), étudier le signe de \(f(M_0 + H) - f(M_0)\)&nbsp;: carrés pour conclure à un extremum, deux directions de signes contraires pour l'exclure.</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = x + y^3\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f\) est polynomiale, donc de classe \(\mathscr{C}^1\) sur \(\mathbb{R}^2\)&nbsp;: \(\partial_1 f(x, y) = 1\) et \(\partial_2 f(x, y) = 3y^2\).</span></li><li><span>\(\partial_1 f\) ne s'annule jamais&nbsp;: \(f\) n'a <b>aucun point critique</b>.</span></li><li><span>\(f\) n'admet donc aucun extremum, ni local ni global, sur \(\mathbb{R}^2\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = x^2 + 5y^2 + 2xy\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(\partial_1 f(x, y) = 2x + 2y\) et \(\partial_2 f(x, y) = 10y + 2x\).</span></li><li><span>Point critique&nbsp;: \(x = -y\), puis \(10y - 2y = 0\), donc \(y = 0\) et \(x = 0\). Le seul point critique est \((0, 0)\), et \(f(0, 0) = 0\).</span></li><li><span>\(f(x, y) = (x + y)^2 + 4y^2 \geq 0\), avec égalité seulement si \(y = 0\) et \(x = 0\)&nbsp;: \(f\) admet en \((0, 0)\) un <b>minimum global strict</b>, égal à \(0\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = -x^2 + xy - y^2 + y - 1\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(\partial_1 f(x, y) = -2x + y\) et \(\partial_2 f(x, y) = x - 2y + 1\). Point critique&nbsp;: \(y = 2x\), puis \(x - 4x + 1 = 0\), donc \(M_0 = \big(\frac{1}{3}, \frac{2}{3}\big)\), et \(f(M_0) = -\frac{2}{3}\).</span></li><li><span>On pose \(x = \frac{1}{3} + h\) et \(y = \frac{2}{3} + k\). Les termes du premier degré disparaissent (point critique)&nbsp;: \(f(x, y) - f(M_0) =\) \(-h^2 + hk - k^2\) \(= -\big(h - \frac{k}{2}\big)^2 - \frac{3}{4}k^2\).</span></li><li><span>Cette différence est négative, et nulle seulement si \(h = k = 0\)&nbsp;: \(f\) admet en \(M_0\) un <b>maximum global strict</b>, égal à \(-\frac{2}{3}\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x, y) = x^2 - xy + y + 1\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(\partial_1 f(x, y) = 2x - y\) et \(\partial_2 f(x, y) = -x + 1\). Point critique&nbsp;: \(x = 1\), puis \(y = 2\), donc \(M_0 = (1, 2)\), et \(f(M_0) = 2\).</span></li><li><span>On pose \(x = 1 + h\) et \(y = 2 + k\)&nbsp;: \(f(x, y) - f(M_0) = h^2 - hk\) \(= h(h - k)\).</span></li><li><span>Pour \(k = 0\), elle vaut \(h^2 \gt 0\)&nbsp;; pour \(k = 2h\), elle vaut \(-h^2 \lt 0\) (avec \(h \neq 0\) aussi petit qu'on veut). Il n'y a <b>pas d'extremum</b> en \(M_0\)&nbsp;: c'est un point col.</span></li></ol></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>«&nbsp;\(M_0\) est un point critique, donc \(f\) admet un extremum en \(M_0\)&nbsp;» est <b>faux</b>&nbsp;: \(x^2 - y^2\) en \((0, 0)\). La condition est nécessaire, pas suffisante.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>Extremum \(\Rightarrow\) point critique. Pour trouver les points éventuels où \(f\) admet des extrema, on commence par chercher les points critiques&nbsp;; ensuite seulement, on étudie chacun d'eux.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Partie 4 ═══ -->
+<section class="fx-partie" id="part4">
+  <div class="fx-p-tete"><span class="fx-num">4</span><h2>Développement limité à l'ordre 1 d'une fonction de classe \(\mathscr{C}^1\) et dérivées directionnelles</h2></div>
+  <div class="fx-grille">
+    <div class="fx-cours">
+      <h3 class="fx-sous" id="s4-1"><i>4.1</i><span>Retour sur le cas d'une fonction d'une variable réelle</span></h3>
+      <div class="bloc propriete">
+        <div class="bloc-t">Rappel · développement limité à l'ordre 1</div>
+        <div class="bloc-c"><p>Soient \(I\) un intervalle de \(\mathbb{R}\) non trivial, \(x_0\) un élément de \(I\), \(f : I \to \mathbb{R}\) une fonction dérivable en \(x_0\), et \(I_0\) l'ensemble des réels \(h\) tels que \(x_0 + h\) appartienne à \(I\). Par définition de la dérivabilité, \(f\) admet un développement limité à l'ordre 1 en \(x_0\)&nbsp;: pour tout \(h \in I_0\),</p><div class="formules"><span class="formule">\(f(x_0 + h) = f(x_0) + f'(x_0)h + h\,\varepsilon(h)\)</span></div><p>où \(\varepsilon : I_0 \to \mathbb{R}\) est une fonction nulle en \(0\) et continue en \(0\). De façon équivalente, pour \(x \in I\),</p><div class="formules"><span class="formule">\(\begin{aligned} f(x) = f(x_0) & + f'(x_0)(x - x_0) \\ & + \underset{x \to x_0}{o}(x - x_0) \end{aligned}\)</span></div><p>Autrement dit, on approche <b>localement</b>, au voisinage de \(x_0\), la fonction \(f\) par la fonction affine \(x \mapsto f(x_0) + f'(x_0)(x - x_0)\). Graphiquement, on approche la courbe de \(f\) par la droite d'équation \(y = f'(x_0)(x - x_0) + f(x_0)\).</p><p>L'unicité des coefficients du développement limité montre que, parmi toutes les droites passant par le point \((x_0, f(x_0))\), celle-ci est la plus proche de la courbe au voisinage de \(x_0\). Pour cette raison, on l'appelle <b>tangente</b> à la courbe de \(f\) au point d'abscisse \(x_0\).</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · \(f(x) = \sqrt{x}\) au voisinage de \(4\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f\) est dérivable en \(4\), avec \(f(4) = 2\) et \(f'(4) = \dfrac{1}{2\sqrt{4}} = \dfrac{1}{4}\).</span></li><li><span>Développement limité&nbsp;: \(\sqrt{4 + h} = 2 + \dfrac{h}{4} + h\,\varepsilon(h)\). La tangente a pour équation \(y = 2 + \dfrac{x - 4}{4}\).</span></li><li><span>Pour \(h = 0{,}1\)&nbsp;: l'approximation donne \(2{,}025\), et la valeur exacte est \(\sqrt{4{,}1} \approx 2{,}0248\).</span></li></ol></div>
+      </div>
+      <h3 class="fx-sous" id="s4-2"><i>4.2</i><span>Développement limité pour une fonction de classe \(\mathscr{C}^1\)</span></h3>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · développement limité à l'ordre 1</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) une fonction <b>de classe \(\mathscr{C}^1\)</b> et \(M_0 = (a_1, \dots, a_n) \in \mathbb{R}^n\). Alors, pour tout \(H = (h_1, \dots, h_n) \in \mathbb{R}^n\),</p><div class="formules"><span class="formule">\(\begin{aligned} & f(M_0 + H) \\ & = f(M_0) + \langle \nabla(f)(M_0), H \rangle \\ & \quad + \|H\|\,\varepsilon(H) \\ & = f(M_0) + \sum\limits_{i=1}^{n} \partial_i(f)(M_0)\,h_i \\ & \quad + \|H\|\,\varepsilon(H) \end{aligned}\)</span></div><p>où \(\varepsilon : \mathbb{R}^n \to \mathbb{R}\) est une fonction nulle en \(0_{\mathbb{R}^n}\) et continue en \(0_{\mathbb{R}^n}\). De façon équivalente, pour tout \(M = (x_1, \dots, x_n) \in \mathbb{R}^n\),</p><div class="formules"><span class="formule">\(\begin{aligned} & f(M) = f(M_0) \\ & + \sum\limits_{i=1}^{n} \partial_i(f)(M_0)\,(x_i - a_i) \\ & + \|M - M_0\|\,\varepsilon(M - M_0) \end{aligned}\)</span></div><p><b>Unicité.</b> Les coefficients de ce développement limité sont uniques&nbsp;: s'il existe des réels \(\alpha_1, \dots, \alpha_n\) et \(\beta\) tels que, pour tout \(H\), \(f(M_0 + H) =\) \(\beta + \sum_{i=1}^{n} \alpha_i h_i + \|H\|\,\varepsilon(H)\), avec \(\varepsilon\) nulle et continue en \(0_{\mathbb{R}^n}\), alors \(\beta = f(M_0)\) et, pour tout \(i \in [\![1, n]\!]\), \(\alpha_i = \partial_i(f)(M_0)\).</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">L'unicité des coefficients (l'existence est admise)</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Pour \(H = 0_{\mathbb{R}^n}\), l'égalité donne directement \(\beta = f(M_0)\).</span></li><li><span>Soit \(e_i\) le <span style="white-space:nowrap">\(i\)<sup>e</sup></span> vecteur de la base canonique. Pour \(H = t\,e_i\) avec \(t \neq 0\), \(\|H\| = |t|\)&nbsp;: \(\frac{f(M_0 + t\,e_i) - f(M_0)}{t} =\) \(\alpha_i + \frac{|t|}{t}\,\varepsilon(t\,e_i)\).</span></li><li><span>\(\big|\frac{|t|}{t}\,\varepsilon(t\,e_i)\big| = |\varepsilon(t\,e_i)| \to 0\) quand \(t \to 0\). Le membre de gauche tend vers \(\partial_i(f)(M_0)\), le membre de droite vers \(\alpha_i\)&nbsp;: ils sont égaux.</span></li></ol></div>
+      </details>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · plan tangent</div>
+        <div class="bloc-c"><p>Pour \(n = 2\), le développement limité permet d'approcher <b>localement</b>, au voisinage de \(M_0 = (x_0, y_0)\), la fonction \(f\) par la fonction affine \(g_{M_0} : M \mapsto\) \(f(M_0) + \langle \nabla(f)(M_0), M - M_0 \rangle\). On approche donc la surface représentative de \(f\) par le plan affine d'équation&nbsp;:</p><div class="formules"><span class="formule">\(\begin{aligned} z = f(x_0, y_0) & + \partial_1 f(x_0, y_0)(x - x_0) \\ & + \partial_2 f(x_0, y_0)(y - y_0) \end{aligned}\)</span></div><p>C'est le plan passant par le point \((x_0, y_0, f(x_0, y_0))\) et admettant pour vecteur normal \(\vec{n} =\) \((\partial_1 f(x_0, y_0), \partial_2 f(x_0, y_0), -1)\) (voir 1.2). Par unicité du développement limité, c'est, parmi tous les plans passant par ce point, le plus proche de la surface au voisinage de ce point. On l'appelle <b>plan tangent</b> à la surface de \(f\) au point \((x_0, y_0, f(x_0, y_0))\).</p></div>
+      </div>
+      <div class="fig" data-schema="plantangent" data-titre="Le plan tangent : la surface, vue de tout près, ressemble à un plan"></div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque · en un point critique</div>
+        <div class="bloc-c"><p>En un point critique, les deux dérivées partielles sont nulles&nbsp;: le plan tangent a pour équation \(z = f(x_0, y_0)\). C'est un plan «&nbsp;horizontal&nbsp;», parallèle au plan \((Oxy)\).</p></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · plan tangent au graphe de \(f(x, y) = 2x^2 + y^2\) au point \(M_0 = (1, 1)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f\) est polynomiale, donc de classe \(\mathscr{C}^1\). \(\partial_1 f(x, y) = 4x\) et \(\partial_2 f(x, y) = 2y\).</span></li><li><span>En \(M_0\)&nbsp;: \(f(1, 1) = 3\), \(\partial_1 f(1, 1) = 4\) et \(\partial_2 f(1, 1) = 2\).</span></li><li><span>Équation du plan tangent&nbsp;: \(z = 3 + 4(x - 1) + 2(y - 1)\), c'est-à-dire \(z = 4x + 2y - 3\).</span></li></ol></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · développement limité de \(f(x_1, \dots, x_n) = \sum\limits_{i=1}^{n-1} x_i x_{i+1}\) en \(M_0 = (1, \dots, 1)\), avec \(n \geq 2\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>\(f\) est polynomiale, donc de classe \(\mathscr{C}^1\), et \(f(M_0) = n - 1\)&nbsp;: une somme de \(n - 1\) termes égaux à \(1\).</span></li><li><span>\(x_1\) n'apparaît que dans \(x_1x_2\)&nbsp;: \(\partial_1 f = x_2\). De même, \(\partial_n f = x_{n-1}\). Pour \(2 \leq i \leq n - 1\), \(x_i\) apparaît dans \(x_{i-1}x_i\) et \(x_ix_{i+1}\)&nbsp;: \(\partial_i f = x_{i-1} + x_{i+1}\). En \(M_0\), on trouve \(1\), \(1\) et \(2\).</span></li><li><span>Pour tout \(H = (h_1, \dots, h_n)\)&nbsp;: \(f(M_0 + H) =\) \(n - 1 + h_1 + h_n\) \(+\, 2\sum\limits_{i=2}^{n-1} h_i + \|H\|\,\varepsilon(H)\), avec \(\varepsilon\) nulle et continue en \(0_{\mathbb{R}^n}\).</span></li></ol></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · classe \(\mathscr{C}^1\) et continuité</div>
+        <div class="bloc-c"><p>Soit \(f : \mathbb{R}^n \to \mathbb{R}\). Si \(f\) est de classe \(\mathscr{C}^1\), alors \(f\) est continue.</p></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">C'est une conséquence du développement limité à l'ordre 1</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Soit \(M_0 \in \mathbb{R}^n\). Pour tout \(H\), \(f(M_0 + H) - f(M_0) =\) \(\langle \nabla(f)(M_0), H \rangle\) \(+ \|H\|\,\varepsilon(H)\).</span></li><li><span>D'après l'inégalité triangulaire et l'inégalité de Cauchy-Schwarz (chapitre 2), \(|f(M_0 + H) - f(M_0)| \leq\) \(\|H\|\,\big(\|\nabla(f)(M_0)\| + |\varepsilon(H)|\big)\).</span></li><li><span>\(\varepsilon(H)\) tend vers \(0\) quand \(\|H\|\) tend vers \(0\)&nbsp;: le majorant tend donc vers \(0\), et \(f\) est continue en \(M_0\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque · pourquoi supposer \(f\) de classe \(\mathscr{C}^1\)&nbsp;?</div>
+        <div class="bloc-c"><p>Pour une fonction d'une seule variable réelle, la dérivabilité suffit pour écrire un développement limité à l'ordre 1. Avec plusieurs variables, l'existence des dérivées partielles <b>ne suffit pas</b>&nbsp;: la fonction égale à \(1\) si \(x = 0\) ou \(y = 0\), et à \(0\) sinon, admet des dérivées partielles premières en \((0, 0)\), mais pas de développement limité à l'ordre 1 en ce point, puisqu'elle n'y est pas continue.</p></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>Dans l'équation du plan tangent, les dérivées partielles se calculent <b>au point \(M_0\)</b>&nbsp;: ce sont des nombres. Si \(x^2\) ou \(xy\) apparaît dans la réponse, ce n'est pas l'équation d'un plan.</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(f(M_0 + H) \approx\) \(f(M_0) + \langle \nabla(f)(M_0), H \rangle\)&nbsp;: le gradient joue le rôle de \(f'(x_0)\), et le produit scalaire celui du produit \(f'(x_0)h\).</p></div></div>
+      </div>
+
+      <h3 class="fx-sous" id="s4-3"><i>4.3</i><span>Dérivées directionnelles</span></h3>
+      <p class="fx-intro">Les dérivées partielles mesurent la pente de la surface dans deux directions seulement, celles des axes. Pour la mesurer dans une direction quelconque, il faut d'abord savoir se déplacer le long d'une droite.</p>
+      <div class="bloc propriete">
+        <div class="bloc-t">Paramétrage d'une droite du plan</div>
+        <div class="bloc-c"><p>En première année, on a vu qu'une droite vectorielle de \(\mathbb{R}^2\) peut être décrite par une <b>équation</b>, par exemple \(D = \{(x, y) \in \mathbb{R}^2 \,;\, 3x + 2y = 0\}\), ou par une <b>famille génératrice</b> réduite à un vecteur&nbsp;:</p><div class="formules"><span class="formule">\(\begin{aligned} D & = \Big\{\Big(x, -\frac{3}{2}x\Big) \,;\, x \in \mathbb{R}\Big\} \\ & = \text{Vect}\Big(\Big(1, -\frac{3}{2}\Big)\Big) = \text{Vect}((2, -3)) \end{aligned}\)</span></div><p>Examinons maintenant une droite <b>affine</b>, par exemple \(\mathscr{D} = \{(x, y) \in \mathbb{R}^2 \,;\, 3x + 2y + 1 = 0\}\). On peut la <b>paramétrer</b> ainsi&nbsp;:</p><div class="formules"><span class="formule">\(\begin{aligned} \mathscr{D} & = \Big\{\Big(x, -\frac{3}{2}x - \frac{1}{2}\Big) \,;\, x \in \mathbb{R}\Big\} \\ & = \Big\{\Big(0, -\frac{1}{2}\Big) + t(2, -3) \,;\, t \in \mathbb{R}\Big\} \end{aligned}\)</span></div><p>En posant \(A = \big(0, -\frac{1}{2}\big)\) et \(u = (2, -3)\), \(\mathscr{D} = \{A + tu \,;\, t \in \mathbb{R}\}\) est la droite passant par \(A\) et de <b>vecteur directeur</b> \(u\). Tout point \(M\) de \(\mathscr{D}\) s'écrit de façon unique \(M = A + tu\).</p><p>On peut penser à \(t\) comme au temps qui passe&nbsp;: à l'instant \(t = 0\), \(M\) est en \(A\)&nbsp;; quand \(t\) grandit, \(M\) s'éloigne de \(A\) dans la direction du vecteur \(u\).</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarque · droites de \(\mathbb{R}^n\)</div>
+        <div class="bloc-c"><p>Si \(n \geq 3\), on ne peut plus décrire une droite de \(\mathbb{R}^n\) par une seule équation linéaire&nbsp;: une équation linéaire non triviale définit un hyperplan (vectoriel ou affine). En revanche, le paramétrage reste aussi simple&nbsp;: une droite affine de \(\mathbb{R}^n\) s'écrit \(\mathscr{D} = \{A + tu \,;\, t \in \mathbb{R}\}\), où \(A\) est un point de \(\mathbb{R}^n\) et \(u\) un vecteur non nul de \(\mathbb{R}^n\).</p></div>
+      </div>
+      <div class="bloc definition">
+        <div class="bloc-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Définition · dérivée directionnelle première</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) une fonction, \(M_0\) un point de \(\mathbb{R}^n\) et \(u\) un vecteur non nul de \(\mathbb{R}^n\). On dit que \(f\) est <b>dérivable en \(M_0\) dans la direction \(u\)</b> si la fonction d'une seule variable réelle</p><div class="formules"><span class="formule">\(g_{M_0,u} : t \mapsto f(M_0 + tu)\)</span></div><p>est dérivable en \(0\). Dans ce cas, on note \(f'_u(M_0) = g_{M_0,u}'(0)\), et l'on appelle ce réel la <b>dérivée de \(f\) en \(M_0\) dans la direction \(u\)</b>.</p></div>
+      </div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques · trois façons de la voir</div>
+        <div class="bloc-c"><ul><li><b>Géométriquement</b>, pour \(n = 2\), on coupe la surface représentative de \(f\) par le plan affine «&nbsp;vertical&nbsp;» passant par \(M_0\) et dirigé par le plan vectoriel \(\text{Vect}(u, (0, 0, 1))\) (où \(u = (a, b)\) est identifié à \((a, b, 0)\)). Si \(u\) est de norme \(1\), la courbe obtenue est celle de \(g_{M_0,u}\).</li><li><b>Dans la direction d'un axe</b>, on retrouve une dérivée partielle. Si \(e_1 = (1, 0, \dots, 0)\), alors \(f'_{e_1}(M_0) = \partial_1 f(M_0)\) (quand elle existe). De même, \(f'_{e_2}(M_0) = \partial_2 f(M_0)\) pour \(e_2 = (0, 1, 0, \dots, 0)\), etc.</li><li><b>Une fonction peut être dérivable dans certaines directions et pas dans d'autres</b>, comme le montre l'exemple suivant.</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · la fonction égale à \(1\) sur les axes et à \(0\) ailleurs, en \((0, 0)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span>Dans les directions \((1, 0)\) et \((0, 1)\), \(t \mapsto f(tu)\) est constante égale à \(1\)&nbsp;: les dérivées directionnelles existent et sont nulles (ce sont les dérivées partielles).</span></li><li><span>Soit \(u = (a, b)\) avec \(a \neq 0\) et \(b \neq 0\). Pour tout \(t \neq 0\), \(\dfrac{f(ta, tb) - f(0, 0)}{t} = \dfrac{0 - 1}{t}\).</span></li><li><span>Ce quotient tend vers \(-\infty\) quand \(t \to 0^+\)&nbsp;: \(f\) n'admet de dérivée directionnelle dans <b>aucune</b> de ces directions.</span></li></ol></div>
+      </div>
+      <div class="bloc theoreme">
+        <div class="bloc-t">Proposition · dérivée directionnelle et gradient</div>
+        <div class="bloc-c"><p>Soient \(f : \mathbb{R}^n \to \mathbb{R}\) une fonction <b>de classe \(\mathscr{C}^1\)</b>, \(M_0\) un point de \(\mathbb{R}^n\) et \(u\) un vecteur non nul de \(\mathbb{R}^n\). Alors la fonction \(g_{M_0,u} : t \mapsto f(M_0 + tu)\) est de classe \(\mathscr{C}^1\) et, pour tout \(t \in \mathbb{R}\),</p><div class="formules"><span class="formule">\(g_{M_0,u}'(t) = \langle \nabla(f)(M_0 + tu), u \rangle\)</span></div><p>En particulier, pour \(t = 0\), \(f\) admet en \(M_0\) une dérivée dans la direction de \(u = (u_1, \dots, u_n)\), égale à&nbsp;:</p><div class="formules"><span class="formule">\(\begin{aligned} f'_u(M_0) & = \langle \nabla(f)(M_0), u \rangle \\ & = \sum\limits_{i=1}^{n} \partial_i(f)(M_0)\,u_i \end{aligned}\)</span></div></div>
+      </div>
+      <details class="bloc demo option">
+        <summary class="bloc-t"><span class="dm"><span class="dm-t">Démonstration <em>(à dérouler)</em></span><span class="dm-e">On applique le développement limité à l'ordre 1 au point \(M_0 + tu\)</span></span></summary>
+        <div class="bloc-c"><ol class="etapes"><li><span>Notons \(g = g_{M_0,u}\), fixons \(t \in \mathbb{R}\) et posons \(M = M_0 + tu\). Pour \(s \neq 0\), le développement limité de \(f\) en \(M\), avec \(H = su\), donne \(g(t + s) - g(t) =\) \(f(M + su) - f(M) =\) \(s\,\langle \nabla(f)(M), u \rangle\) \(+ |s|\,\|u\|\,\varepsilon(su)\).</span></li><li><span>On divise par \(s\)&nbsp;: \(\frac{g(t + s) - g(t)}{s} =\) \(\langle \nabla(f)(M), u \rangle\) \(+ \frac{|s|}{s}\,\|u\|\,\varepsilon(su)\). Le dernier terme tend vers \(0\) quand \(s \to 0\)&nbsp;: \(g\) est dérivable en \(t\), et \(g'(t) = \langle \nabla(f)(M_0 + tu), u \rangle\).</span></li><li><span>\(g'(t) = \sum_{i=1}^{n} u_i\,\partial_i(f)(M_0 + tu)\). Les \(\partial_i(f)\) sont continues, et \(\|(M_0 + tu) - (M_0 + t_0u)\|\) \(= |t - t_0|\,\|u\|\) tend vers \(0\) quand \(t \to t_0\)&nbsp;: \(g'\) est continue, donc \(g\) est de classe \(\mathscr{C}^1\).</span></li></ol></div>
+      </details>
+      <div class="bloc propriete">
+        <div class="bloc-t">Remarques · retenir et utiliser la formule</div>
+        <div class="bloc-c"><ul><li><b>Moyen mnémotechnique.</b> Pour une fonction \(f\) d'une seule variable réelle, dérivable sur \(\mathbb{R}\), \(g : t \mapsto f(x_0 + tu)\) a pour dérivée \(g'(t) = f'(x_0 + tu)\,u\). On remplace \(f'(x_0 + tu)\) par le gradient \(\nabla(f)(M_0 + tu)\), et le produit de deux réels par le produit scalaire \(\langle \nabla(f)(M_0 + tu), u \rangle\).</li><li>Si \(M_0\) est un <b>point critique</b> de \(f\), alors \(f'_u(M_0) = 0\) pour tout vecteur non nul \(u\) de \(\mathbb{R}^n\).</li><li>Si \(f\) est de classe \(\mathscr{C}^1\), il suffit de connaître ses \(n\) dérivées partielles premières en \(M_0\) pour connaître ses dérivées directionnelles dans <b>toutes</b> les directions. On vient de voir que c'est faux si l'on suppose seulement l'existence des dérivées partielles.</li></ul></div>
+      </div>
+      <div class="bloc exemple">
+        <div class="bloc-t">Exemple · dérivée de \(f(x, y, z) = x^3 - 3yz + 1\) en \(M_0 = (1, 2, 1)\) dans la direction \(u = (1, 1, 1)\)</div>
+        <div class="bloc-c"><ol class="etapes"><li><span><b>Par la définition.</b> \(g(t) = f(1 + t, 2 + t, 1 + t)\) \(= (1 + t)^3 - 3(2 + t)(1 + t) + 1\), donc \(g'(t) = 3(1 + t)^2 - 3(3 + 2t)\) et \(f'_u(M_0) = g'(0) = 3 - 9 = -6\).</span></li><li><span><b>Par le gradient.</b> \(f\) est polynomiale, donc de classe \(\mathscr{C}^1\), et \(\nabla(f)(x, y, z) =\) \((3x^2, -3z, -3y)\). En \(M_0\)&nbsp;: \(\nabla(f)(M_0) = (3, -3, -6)\).</span></li><li><span>\(f'_u(M_0) = \langle (3, -3, -6), (1, 1, 1) \rangle\) \(= 3 - 3 - 6 = -6\). Les deux méthodes concordent, et la seconde sert pour toutes les directions à la fois.</span></li></ol></div>
+      </div>
+      <div class="fig" data-schema="direction" data-titre="Tourner autour de \(M_0\) : la pente dépend de la direction, et le gradient donne la plus forte"></div>
+      <div class="bloc propriete">
+        <div class="bloc-t">Application · pourquoi le gradient indique la plus forte pente</div>
+        <div class="bloc-c"><p>Soient \(f\) de classe \(\mathscr{C}^1\) et \(M_0\) un point qui n'est pas critique. Pour tout vecteur \(u\) de norme \(1\), l'inégalité de Cauchy-Schwarz donne \(f'_u(M_0) = \langle \nabla(f)(M_0), u \rangle\) \(\leq \|\nabla(f)(M_0)\|\).</p><p>Il y a égalité si et seulement si \(u\) est colinéaire au gradient et de même sens&nbsp;: <b>le gradient donne la direction de la plus forte pente</b>, et cette pente vaut \(\|\nabla(f)(M_0)\|\). Si \(u\) est orthogonal au gradient, la pente est nulle&nbsp;: c'est la direction de la ligne de niveau, le long de laquelle \(f\) ne varie pas. On retrouve les observations de 2.2.</p></div>
+      </div>
+      <div class="notes">
+        <div class="note piege"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><span class="fx-lab">Piège à éviter</span><p>La formule \(f'_u(M_0) = \langle \nabla(f)(M_0), u \rangle\) demande que \(f\) soit de classe \(\mathscr{C}^1\). Et \(f'_u(M_0)\) dépend de la <b>norme</b> de \(u\), pas seulement de sa direction&nbsp;: \(f'_{2u}(M_0) = 2f'_u(M_0)\).</p></div></div>
+        <div class="note retenir"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><span class="fx-lab">À retenir</span><p>\(f'_u(M_0)\) est la dérivée en \(0\) de \(t \mapsto f(M_0 + tu)\). Si \(f\) est \(\mathscr{C}^1\), c'est \(\langle \nabla(f)(M_0), u \rangle\)&nbsp;: tout est dans le gradient.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="fx-fin"><a href="chapitre4.html">← Chapitre 4 · Variables discrètes</a><span class="f-credit">Cours rédigé par <b>Aurélien Lascroux</b></span><a href="index.html">Tous les chapitres de maths</a></div>
+
+</main>
+
+<script src="../../cours-maths-schemas.js"></script>
+<script src="../../cours-maths.js"></script>
+</body>
+</html>
