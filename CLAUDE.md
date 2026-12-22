@@ -577,7 +577,7 @@ page pays ou région :
   (pièges).
 - **Mode focus des notions de philo de 2e année** (maquette « A · La fiche » validée par le propriétaire le 22 décembre 2026, toile
   https://claude.ai/artifact/PbNPGXenw69R1GF2NyoZUA ; fait pour `deuxieme_annee/philosophie/notion-2-bonheur.html`, qui
-  sert de modèle, et `notion-1-morale.html`, refaite en entier au même style le même jour : une couleur `--a` par notion, bonheur bordeaux `#7a1f2b`, morale bleu `#1f4468` ;
+  sert de modèle, et `notion-1-morale.html`, refaite en entier au même style le même jour : une couleur `--a` par notion, bonheur bordeaux `#7a1f2b`, morale bleu `#1f4468`, État vert `#2b5a40` (`notion-3-letat.html`), culture brun orangé `#8a4b12` (`notion-4-culture.html`) ;
   cours construit autour d'un problème en 4 parties, pas une liste d'auteurs) : interrupteur « Cours complet / Mode focus » sous le chapeau (`.fb-sw`, choix gardé dans `ecg-cours:focus`), bloc `section.fb#focus`
   juste avant `main.cours`. Il ne contient que **les définitions** (la notion en grand, puis 3 mots voisins) et **les auteurs avec leur thèse**, du plus
   ancien au plus récent : portrait (`images/focus-<nom>.webp`, 360 px, carré), nom, œuvre, thèse en une phrase, puis 4 ou 5 lignes simples et explicites
