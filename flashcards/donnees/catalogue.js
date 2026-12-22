@@ -60,10 +60,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Espagnol",
   "lien": "premiere_annee/langues/espagnol/quotidien/index.html",
   "revoir": "ecg-espagnol-quotidien-a-revoir",
-  "maj": "2026-10-27",
-  "img": "actualites/es/images/argentine-marche-universitaire-2026.webp",
-  "photo": "actualites/es/images/argentine-marche-universitaire-2026.webp",
+  "maj": "2026-12-23",
+  "img": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp",
+  "photo": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-23",
+    "nom": "Jour 2 · Colombia: «cero arancel recíproco» con Estados Unidos para flores, confecciones y aceite de palma",
+    "n": 30,
+    "date": "2026-12-23",
+    "img": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp"
+   },
    {
     "id": "2026-10-27",
     "nom": "Jour 1 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
@@ -72,8 +79,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/es/images/argentine-marche-universitaire-2026.webp"
    }
   ],
-  "n": 32,
-  "v": "244c5ef72b"
+  "n": 62,
+  "v": "baa157afbf"
  },
  {
   "id": "allemand",
