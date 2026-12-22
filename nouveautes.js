@@ -1,6 +1,42 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "ONU",
+"titre": "ONU : sans accord sur le successeur de Guterres, le Conseil propose une intérimaire",
+"url": "actualites/monde/articles/onu-secretaire-general-interim-pollard-succession-guterres-2026.html",
+"image": "actualites/monde/images/onu-secretaire-general-interim-pollard-succession-guterres-2026.webp",
+"date": "2026-12-22T09:25:12+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "France : Barrot entre à Gaza, Macron propose au Liban une mission après la Finul",
+"url": "actualites/fr/articles/france-barrot-gaza-macron-liban-apres-finul-2026.html",
+"image": "actualites/fr/images/france-barrot-gaza-macron-liban-apres-finul-2026.webp",
+"date": "2026-12-22T09:25:12+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Canada",
+"titre": "Canada : face aux cyberattaques, Ottawa demande de garder du liquide et 72 h de réserves",
+"url": "actualites/en/articles/canada-cyberattaques-preparation-menages-72-heures-2026.html",
+"image": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp",
+"date": "2026-12-22T09:25:12+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : Rubio qualifie Cuba d'« État failli » et Washington resserre l'étau",
+"url": "actualites/en/articles/us-rubio-cuba-etat-failli-pression-2026.html",
+"image": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp",
+"date": "2026-12-22T09:25:12+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1281,15 +1317,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-17T18:34:11+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Chine",
-"titre": "Trump, Xi et Poutine : une première rencontre à trois attendue en marge de l'APEC à Shenzhen",
-"url": "actualites/monde/articles/monde-trump-xi-poutine-trilaterale-apec-shenzhen-2026.html",
-"image": "actualites/monde/images/monde-trump-xi-poutine-trilaterale-apec-shenzhen-2026.webp",
-"date": "2026-11-17T18:27:41+00:00"
-},
-{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Suisse",
@@ -1326,15 +1353,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-14T09:23:31+00:00"
 },
 {
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Irlande",
-"titre": "Irlande : première marche nationale contre les data centers, dans une mobilisation européenne",
-"url": "actualites/en/articles/irlande-manifestation-data-centers-2026.html",
-"image": "actualites/en/images/irlande-manifestation-data-centers-2026.webp",
-"date": "2026-11-14T09:10:56+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1351,15 +1369,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-mercedes-arret-investissements-2026.html",
 "image": "actualites/de/images/allemagne-mercedes-arret-investissements-2026.webp",
 "date": "2026-11-14T08:30:03+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : Mark Carney, seul non-Européen à s'exprimer au sommet de la CPE à Dublin",
-"url": "actualites/en/articles/canada-carney-dublin-cpe-2026.html",
-"image": "actualites/en/images/canada-carney-dublin-cpe-2026.webp",
-"date": "2026-11-14T08:20:56+00:00"
 },
 {
 "t": "humanite",
