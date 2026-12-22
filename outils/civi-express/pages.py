@@ -25,8 +25,8 @@ CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 IMAGES_EN = IMAGES = {
     'us': {1: 'etats-unis/images/histoire-declaration.webp', 2: 'etats-unis/images/esclavage-fort-sumter.webp', 3: 'etats-unis/images/segregation-fontaine.webp',
            4: 'etats-unis/images/newdeal-social-security-act.webp', 5: 'etats-unis/images/guerrefroide-mur-berlin.webp',
-           6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constit-we-the-people.webp',
-           8: 'etats-unis/images/fede-capitole-texas.webp', 9: 'etats-unis/images/pres-nixon-depart.webp',
+           6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constit-we-the-people-2.webp',
+           8: 'etats-unis/images/fede-capitole-texas-2.webp', 9: 'etats-unis/images/pres-nixon-depart-2.webp',
            10: 'etats-unis/images/congres-etat-union-2019.webp', 11: 'etats-unis/images/cour-salle-audience.webp',
            12: 'etats-unis/images/elec-file-brooklyn.webp', 13: 'etats-unis/images/argent-k-street.webp',
            14: 'etats-unis/images/vote-panneau-madison.webp', 15: 'etats-unis/images/polar-heros.webp', 16: 'etats-unis/images/relig-heros.webp',
