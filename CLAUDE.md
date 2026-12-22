@@ -1975,6 +1975,49 @@ propriétaire (règle « maquette d'abord », section 1).
     (`Keisha Lance Bottoms.jpg`, « Official portrait, 2022 », auteur et licence non lus : à vérifier). Aucune photo de Plessy n'existe (le propriétaire de la fiche n'en a pas mis). Faits de l'ancienne fiche repris (vérifiés le 15 décembre 2026).
     **De mémoire, à revérifier** : les « Rédempteurs », la séparation qui ne marque aucune infériorité sauf si les Noirs la ressentent ainsi (opinion de Plessy), le test d'interprétation de la Constitution au Mississippi, la clause du grand-père (avant 1867),
     la date du retrait de Rankin (« fin juillet 2026 » : l'article est du 30 juillet), le titre de « Red Shirts » à Wilmington, des États qui ferment leurs écoles après Brown, « près de 58 % » de Noirs au Mississippi, Hayes président de 1877 à 1881.
+    **Fiches 04 à 10 refaites en « cours complet » le 23 décembre 2026** (demande « fais fiche 4 à 10 », même méthode que les fiches 01 à 03 :
+    `python3 outils/civi-express/cours/bati.py <module>`, modules `newdeal.py`, `guerrefroide.py`, `onzeseptembre.py`, `constitution.py`, `federalisme.py`,
+    `president.py`, `congres.py` ; pages `le-new-deal`, `la-guerre-froide`, `le-11-septembre`, `la-constitution`, `le-federalisme`, `les-pouvoirs-du-president`,
+    `le-congres` ; anciens modules marqués `REMPLACEE`). Les mots (10 par fiche), l'article du site et les 3 sources de chaque ancienne fiche sont repris ; les
+    photos sont recadrées en 3:2 sous un nouveau nom (`-2.webp`) quand l'original était vertical ou trop large, et les originaux devenus inutiles sont supprimés.
+    **Piège** : avant de supprimer une image de `etats-unis/images/`, chercher ses références (`grep -rl <nom>` sur html, js, py) : `pages.py` (`IMAGES_EN`, cartes de
+    l'index et de la page États-Unis : relancer `python3 outils/civi-express/pages.py anglais` puis `outils/images-partage.py`, qui remet les balises `og:` que `pages.py`
+    efface) et les grands sujets (`sujets/la-guerre-en-iran.html` utilise `congres-portrait-nixon.webp`, `sujets/25-ans-apres-le-11-septembre.html` utilise `11s-bush-ground-zero`,
+    `11s-pompiers-ground-zero` et `11s-statue-saddam`). Accents : New Deal vert `#1f6b4a`, guerre froide brun orangé `#b4531a`, 11 septembre bleu nuit `#243f6b`,
+    Constitution brun `#7a4a1c`, fédéralisme bleu-vert `#2f6a78`, président bordeaux `#8a2a3a`, Congrès violet `#5a3d8a`.
+    **Équilibre** (mesure `bas du texte moins bas de la colonne de côté` à 1280 px, FR et EN) : le texte français fait souvent 40 à 60 px de plus que l'anglais ; viser FR entre
+    +20 et +60 et EN entre −30 et +30 ; ajouter ou retirer une carte ou une phrase plutôt que de changer le CSS.
+    **04 Le New Deal** : 6 chapitres (crise de 1929-1932 ; Cent Jours ; CCC, WPA, TVA ; Social Security, Wagner Act, Flint ; limites ; héritage). Photos ajoutées (Commons,
+    domaine public) : portraits de Pecora et de Hopkins, affiche WPA recadrée. Vérifié par recherche : Wagner Act signé le 5 juillet 1935, Banking Act du 16 juin 1933 (dépôts
+    garantis à 5 000 dollars), TVA du 18 mai 1933, CCC (près de 3 millions de jeunes, 30 dollars par mois), REA du 11 mai 1935 (environ une ferme sur dix électrifiée). **De mémoire,
+    à revérifier** : jeudi noir du 24 octobre 1929, banque publique de 1932 (RFC), élection de novembre 1932, investiture du 4 mars 1933 et pause bancaire, loi Glass-Steagall,
+    SEC en 1934, arrêt Schechter du 27 mai 1935 (la date de l'arrêt Humphrey n'a pas pu être confirmée), recrutement de la WPA par Harry Hopkins, loi de 1938 sur le salaire minimum
+    et le travail des enfants, reconnaissance du syndicat par General Motors en février 1937, Medicare et Medicaid de 1965 et discours de Reagan du 20 janvier 1981, réforme de
+    l'aide sociale de Clinton en 1996, fin du chômage par les commandes de guerre.
+    **05 La guerre froide** : 6 chapitres (endiguement ; peur rouge ; équilibre de la terreur ; Vietnam ; superpuissance permanente ; victoire puis traités défaits). Nouvelles
+    photos : recadrages 3:2 du mur de Berlin et de la marche sur le Pentagone. Vérifié (docstring de l'ancien module) : discours de Truman du 12 mars 1947, McCarthy à Wheeling le
+    9 février 1950, Têt (30-31 janvier 1968), SALT I du 26 mai 1972, SDI du 23 mars 1983, New START expiré le 5 février 2026, OTAN à Ankara. **De mémoire** : pont aérien de Berlin
+    (1948-1949), télégramme de Kennan, crise de Cuba (missiles à environ 150 km de la Floride, B-59 et Arkhipov), traité de 1963, dominos, Kent State, « empire du mal », Spoutnik,
+    discours d'Eisenhower de 1961, Fukuyama, début de la guerre de Corée en 1950, première guerre « limitée ».
+    **06 Le 11 septembre** : 6 chapitres (la journée ; l'alerte ignorée ; union nationale et Afghanistan ; Irak ; ère Obama ; vingt ans après). Périmètre : rien du Patriot Act, de
+    Guantánamo, de la JASTA ni de la section 702 (fiche d'actualité « 25 ans après »). Nouvelle photo : évacuation de Kaboul, août 2021 (Commons, nom trouvé par l'agent de lecture
+    web, 19 août 2021 d'après le nom de fichier `Operation Allies Refuge 210819-F-DT970-0040.jpg`, auteur et licence non lus). **De mémoire** : « mur » entre la CIA et le FBI,
+    directeur du renseignement national fin 2004 et « plus grande réorganisation depuis 1947 », Massoud tué le 9 septembre, armée afghane effondrée « en quelques jours »,
+    frappes au titre de l'autorisation de 2001 en Syrie, au Yémen et en Somalie, Gander et l'opération Yellow Ribbon, retrait d'Afghanistan achevé en août 2021.
+    **07 La Constitution** : 6 chapitres (texte bref ; séparation des pouvoirs ; droits ; révision ; interprétation ; débats actuels). Rien de la Convention de Philadelphie ni des
+    trois cinquièmes (fiche 01), de Marbury ni d'Obergefell (fiche 11). **De mémoire** : texte de l'article V (deux tiers et trois quarts), 10e amendement, 14e amendement de 1868, 19e de
+    1920, 26e de 1971, 27e de 1992, IEEPA de 1977 (loi d'urgence), Miranda de 1966, Scalia juge de 1986 à 2016, formule « Si les hommes étaient des anges » (Fédéraliste n° 51).
+    **08 Le fédéralisme** : 6 chapitres (pouvoir partagé ; laboratoires ; argent fédéral ; Cour suprême ; arme partisane ; un pays, cinquante politiques). Nouvelles photos : recadrages
+    3:2 du Capitole du Texas, du dispensaire de Denver, de Reagan et Michael Jackson, de la manifestation de Dobbs. **De mémoire** : formule de Brandeis de 1932, Goodridge de
+    novembre 2003, légalisation du cannabis en 2012, 23 États sans peine de mort, loi de 1984 sur l'âge de l'alcool et South Dakota v. Dole de 1987, Wickard de 1942, Lopez de 1995,
+    Murphy de 2018, Dobbs du 24 juin 2022, loi de 1878 (Posse Comitatus). Eagle Pass : le 22 janvier 2024, 5 voix contre 4 (vérifié).
+    **09 Les pouvoirs du président** : 6 chapitres (exécutif fort sans les clés de l'État ; guerre sans déclaration ; présidence impériale ; décrets ; exécutif unitaire ; changements de
+    mains). **De mémoire** : investiture de Washington le 30 avril 1789, 11 déclarations de guerre (dernière en 1942), Corée en 1950, loi sur les pouvoirs de guerre de novembre 1973 (48 heures
+    et 60 jours), Youngstown de 1952, Watergate de 1972 à 1974, 22e amendement de 1951, quatre procès en destitution sans condamnation.
+    **10 Le Congrès** : 6 chapitres (deux chambres ; bourse ; Sénat ; surveillance ; effacement ; paralysie). **De mémoire** : compromis du Connecticut (16 juillet 1787, 5 contre 4,
+    vérifié), 435 représentants et 100 sénateurs, 17e amendement (1913), seuil de clôture abaissé en 1975, Sherman seul signataire des quatre documents fondateurs, Butterfield le
+    16 juillet 1973, 27 contre 11 à la commission judiciaire (27 juillet 1974), loi budgétaire du 12 juillet 1974, Tonkin (88 contre 2 et 416 contre 0, CFR). Nouvelles photos : recadrages
+    3:2 du Sénat de 1867, de Mesa Verde, de Monsieur Smith, de l'enquête de 1974 et du Tonkin.
     **Fiche 04 « Le New Deal » en ligne** (6 décembre 2026, Premium, module `fiches/newdeal.py`, images `etats-unis/images/newdeal-*.webp`,
     affiche WPA de Vera Bock en héros) : faite et mise en ligne directement, comme la fiche 03 ; « À la une » (`une={'us': 4}`).
     **Fiche 05 « La guerre froide » en ligne** (6 décembre 2026, Premium, module `fiches/guerrefroide.py`, images

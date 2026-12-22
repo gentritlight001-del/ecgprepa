@@ -78,6 +78,9 @@ Portraits (Wikimedia Commons, domaine public) : Madison par John Vanderlyn (1816
 (Steve Petteway, travail d'un agent fédéral) ; Alice Paul, Taylor Studio, Bibliothèque du Congrès (vers 1900).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py constitution "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-constitution',
     'surligne': 'rgba(30,120,140,.22)',

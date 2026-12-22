@@ -57,6 +57,9 @@ Portraits (tous dans le domaine public) : Truman (vers 1947, Archives nationales
 « Official Portrait of President Reagan 1981.jpg ») ; Johnson : portrait de la fiche 03 (`segregation-portrait-johnson.webp`).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py guerrefroide "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-guerre-froide',
     'surligne': 'rgba(160,40,60,.2)',
