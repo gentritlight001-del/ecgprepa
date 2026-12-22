@@ -315,10 +315,35 @@
     return best || [];
   }
 
+  /* Mots oubliés (un ou deux) : ceux dont l'ajout, à un endroit de la zone du passage, rend le passage juste. Renvoie
+     [{ mots, apres }] : « apres » = les mots de l'élève (mis en forme) juste avant l'endroit où il manquent ('' = au début). */
+  function oublis(phrase, k, brut) {
+    var m = phrase.morceaux[k], z = zone(phrase, k, brut), fautes = [];
+    (m.fautes || []).forEach(function (f) { if (!f.brut) fautes = fautes.concat(f.re || []); });
+    var manque = manquantsPassage(phrase, k, brut);
+    if (!manque.length || manque.length > 2) return [];
+    function ok(t) { return trouve(m.ok || [], t) !== null && trouve(fautes, t) === null; }
+    function apres(i) { return z.mots.slice(Math.max(0, i - 3), i).join(' '); }
+    var a, b;
+    if (manque.length === 1) {
+      for (a = z.deb; a <= z.fin; a++)
+        if (ok(z.mots.slice(0, a).concat([manque[0]], z.mots.slice(a)).join(' '))) return [{ mots: manque[0], apres: apres(a) }];
+      return [];
+    }
+    for (var o = 0; o < 2; o++) {
+      var w1 = manque[o], w2 = manque[1 - o];
+      for (a = z.deb; a <= z.fin; a++) for (b = a; b <= z.fin; b++) {
+        var t = z.mots.slice(0, a).concat([w1], z.mots.slice(a, b), [w2], z.mots.slice(b)).join(' ');
+        if (ok(t)) return a === b ? [{ mots: w1 + ' ' + w2, apres: apres(a) }] : [{ mots: w1, apres: apres(a) }, { mots: w2, apres: apres(b) }];
+      }
+    }
+    return [];
+  }
+
   /* Les mots de la phrase de l'élève où devrait être le passage k (entre les passages voisins reconnus), pour le souligner */
   function zonePassage(phrase, k, brut) { var z = zone(phrase, k, brut); return z.mots.slice(z.deb, z.fin).join(' '); }
 
-  var api = { zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
+  var api = { oublis: oublis, zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.ECGThemeCorrecteur = api;
 })(typeof window !== 'undefined' ? window : this);
