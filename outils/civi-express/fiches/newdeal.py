@@ -57,6 +57,9 @@ Portraits : Perkins (Library of Congress, vers 1933, domaine public) ; Bethune p
 Hoover (portrait peint signé « Chandor » (auteur non vérifié), Commons « Herbert Hoover 1929-1933.jpg », domaine public selon Commons) ; Roosevelt par Elias Goldensky (Commons « FDR in 1933.jpg », Library of Congress, domaine public) ; Wagner (Library of Congress LCCN2016862639, domaine public).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py newdeal "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-new-deal',
     'surligne': 'rgba(200,110,30,.22)',
