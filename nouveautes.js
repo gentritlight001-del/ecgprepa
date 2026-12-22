@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : le Sénat confirme 103 nominations de Trump avant de passer aux démocrates",
+"url": "actualites/en/articles/us-senat-103-nominations-trump-lame-duck-2026.html",
+"image": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp",
+"date": "2026-12-22T09:14:43+00:00"
+},
+{
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Cinéma",
@@ -1361,15 +1370,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/le-voyageur-mer-de-nuages-oeuvre.webp",
 "portrait": false,
 "date": "2026-11-14T08:01:25+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Royaume-Uni : à la COP31, première représentante spéciale du pays pour la sécurité climatique",
-"url": "actualites/en/articles/uk-alessandri-securite-climatique-cop31-2026.html",
-"image": "actualites/en/images/uk-alessandri-securite-climatique-cop31-2026.webp",
-"date": "2026-11-13T19:24:37+00:00"
 },
 {
 "t": "humanite",
