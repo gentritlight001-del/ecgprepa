@@ -12,10 +12,16 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-12-19",
-  "img": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp",
-  "photo": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp",
+  "maj": "2026-12-22",
+  "img": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp",
+  "photo": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-22",
+    "nom": "Jour 3 · Canada Tells Households to Keep Cash and 72 Hours of Supplies Against Cyberattacks",
+    "n": 30,
+    "date": "2026-12-22"
+   },
    {
     "id": "2026-12-19",
     "nom": "Jour 2 · Burnham Proposes a “Manchester Compact” to Rein in AI at the G20",
@@ -29,8 +35,8 @@ window.ECG_FC_CATALOGUE = [
     "date": "2026-11-29"
    }
   ],
-  "n": 58,
-  "v": "c1f1dcf98a"
+  "n": 87,
+  "v": "2da429086f"
  },
  {
   "id": "espagnol",
