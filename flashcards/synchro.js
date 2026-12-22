@@ -16,11 +16,14 @@
    ECGFlashSync.enregistrer(D)   → écrit D dans le navigateur, puis l'envoie (quelques secondes après)
    ECGFlashSync.synchroniser()   → Promise : fusionne navigateur et compte tout de suite
    ECGFlashSync.surChangement(f) → f(D) quand une synchronisation a changé les données locales
+   ECGFlashSync.compte           → { total, paquets: { <id>: n } } : cartes à revoir aujourd'hui (null avant calcul) ;
+                                   événement « ecg:flashcards » sur document quand il change. Seul calcul du site.
    ECGFlashSync.surEtat(f)       → f(etat) : 'non-connecte', 'en-cours', 'ok', 'hors-ligne' */
 (function () {
   'use strict';
   if (window.ECGFlashSync) return;
 
+  var ICI = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
   var TABLE = 'flashcards';
   var DELAI = 3000;          // envoi groupé quelques secondes après la dernière modification
 
@@ -145,7 +148,7 @@
     ETAT.t = D && objet(D.tps) ? Object.assign({}, D.tps) : {};
   }
   function ecrireLocal(D) {
-    try { localStorage.setItem(cle(), JSON.stringify(D)); return true; } catch (e) { return false; }
+    try { localStorage.setItem(cle(), JSON.stringify(D)); recompter(); return true; } catch (e) { return false; }
   }
   function charger() {
     var D = lireLocal();
@@ -219,6 +222,7 @@
         if (w.error) throw w.error;
       });
     }).then(function () {
+      recompter();
       annoncer('ok');
     }, function (e) {
       annoncer(e && e.message === 'non-connecte' ? 'non-connecte' : 'hors-ligne');
@@ -266,7 +270,96 @@
     return d;
   }
 
+  /* ─── Cartes à revoir aujourd'hui ───
+     Même règle que la page des flashcards (stats de flashcards.js) : seulement les cartes qui existent encore, dans un
+     paquet de l'élève et une partie cochée. Les cartes d'un thème comptent avec leur langue. donnees/cartes.json (écrit
+     par outils/flashcards.py) donne les cartes de chaque paquet. */
+  var INDEX = null;
+  function chargerIndex() {
+    if (!INDEX) INDEX = fetch(ICI + 'donnees/cartes.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('cartes.json ' + r.status);
+      return r.json();
+    }).catch(function (e) { INDEX = null; throw e; });
+    return INDEX;
+  }
+  function cartesEcrites(lien) {      // « + Ma carte » d'un chapitre
+    var ids = [];
+    try {
+      for (var k = 0; k < localStorage.length; k++) {
+        var c = localStorage.key(k);
+        if (!c || c.indexOf('ecg-hl:v1:') !== 0) continue;
+        var p = c.slice(10);
+        try { p = decodeURIComponent(p); } catch (e) { /* tel quel */ }
+        if (p.replace(/^\/+/, '').replace(/\.html$/, '') !== lien.replace(/\.html$/, '')) continue;
+        var d = JSON.parse(localStorage.getItem(c) || 'null'), cs = d && d.sheet && d.sheet.cards;
+        (Array.isArray(cs) ? cs : []).forEach(function (x) { if (x && x.q && x.a) ids.push('m-' + x.id); });
+      }
+    } catch (e) { /* stockage indisponible */ }
+    return ids;
+  }
+  function calculer(D, index) {
+    var o = { total: 0, paquets: {} };
+    if (!objet(D)) return o;
+    D = migrer(JSON.parse(JSON.stringify(D)), index);
+    var lib = {}, fin = new Date(), srs = objet(D.srs) ? D.srs : {}, ign = objet(D.ign) ? D.ign : {};
+    fin.setHours(23, 59, 59, 999); fin = fin.getTime();
+    index.forEach(function (l) { lib[l.id] = l; });
+    var mes = (Array.isArray(D.mes) ? D.mes : []).slice(), perso = {};
+    (Array.isArray(D.perso) ? D.perso : []).forEach(function (p) {
+      if (p && p.id) { perso[p.id] = p; if (mes.indexOf(p.id) === -1) mes.push(p.id); }
+    });
+    mes.forEach(function (id) {
+      var l = lib[id], q = perso[id], parties, ex = D.prefs.exclues[id], th = /^theme-(.+)$/.exec(id), vus = {}, n = 0;
+      ex = Array.isArray(ex) ? ex : [];
+      function hors(g) { return ex.indexOf(g.id) === -1; }
+      function libres(ps) { return ps.some(function (g) { return g.c.some(function (i) { return !ign[id + '/' + i]; }); }); }
+      if (l && l.type === 'vocabulaire') {
+        var j = D.prefs.jours[id] || [];
+        parties = l.parties.filter(function (g) { return j.indexOf(g.id) !== -1; });
+      } else if (l) {
+        var toutes = l.parties.concat([{ id: 'mes', c: cartesEcrites(l.lien) }]);
+        parties = toutes.filter(hors);
+        if (!libres(parties)) parties = toutes;
+      } else if (q) {
+        parties = (Array.isArray(q.cartes) ? q.cartes : []).map(function (c) {
+          var m = /(\d{4})(\d{2})(\d{2})/.exec(c.i || '');
+          return { id: c.th || (m ? m[1] + '-' + m[2] + '-' + m[3] : ''), c: [c.i] };
+        });
+        if (th && lib[th[1]]) parties = parties.filter(hors);
+      } else return;
+      parties.forEach(function (g) {
+        g.c.forEach(function (i) {
+          var k = id + '/' + i, st = srs[k];
+          if (vus[i] || ign[k]) return;
+          vus[i] = 1;
+          if (st && st.s && st.d <= fin) n++;
+        });
+      });
+      var cible = th && lib[th[1]] && mes.indexOf(th[1]) !== -1 ? th[1] : id;
+      o.paquets[cible] = (o.paquets[cible] || 0) + n;
+      o.total += n;
+    });
+    return o;
+  }
+  var attente = 0;
+  function recompter() {      // regroupé : plusieurs écritures de suite ne font qu'un calcul
+    clearTimeout(attente);
+    attente = setTimeout(function () {
+      if (!utilisateur()) return;
+      chargerIndex().then(function (index) {
+        var c = calculer(lireLocal(), index);
+        if (memes(c, window.ECGFlashSync.compte)) return;
+        window.ECGFlashSync.compte = c;
+        document.dispatchEvent(new CustomEvent('ecg:flashcards', { detail: c }));
+      }).catch(function (e) { console.warn('[flashcards] compteur :', e && (e.message || e)); });
+    }, 50);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === cle()) recompter(); });   // révision dans un autre onglet
+
   window.ECGFlashSync = {
+    compte: null,
+    recompter: recompter,
+    _calculer: calculer,
     migrer: migrer,
     cle: cle,
     neuf: neuf,
@@ -279,4 +372,5 @@
     etat: function () { return etatCourant; },
     _fusionner: fusionner, _aplatir: aplatir, _reconstruire: reconstruire
   };
+  recompter();
 })();

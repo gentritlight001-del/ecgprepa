@@ -3065,28 +3065,20 @@
     rafraichir();
     document.addEventListener('ecg:favoris', rafraichir);
 
-    /* Pastille « Mes flashcards » : cartes déjà vues dont la révision tombe aujourd'hui
-       (données de flashcards/flashcards.js). */
+    /* Pastille « Mes flashcards » : cartes à revoir aujourd'hui, comptées par flashcards/synchro.js (chargé par
+       favoris.js), qui prévient à chaque synchronisation et à chaque carte révisée. */
     var pastilleFc = wrap.querySelector('#ecg-fc-count');
     function aReviser() {
-      var n = 0;
-      try {
-        var d = JSON.parse(localStorage.getItem('ecg-flashcards:v1:' + s.email) || 'null');
-        if (d && d.srs && Array.isArray(d.mes)) {
-          var fin = new Date(); fin.setHours(23, 59, 59, 999); fin = fin.getTime();
-          var mes = {};
-          d.mes.forEach(function (id) { mes[id] = 1; });
-          Object.keys(d.srs).forEach(function (k) {
-            var st = d.srs[k];
-            if (st && st.s && st.d <= fin && mes[k.split('/')[0]] && !(d.ign && d.ign[k])) n++;
-          });
-        }
-      } catch (e) {}
+      var c = window.ECGFlashSync && window.ECGFlashSync.compte, n = c ? c.total : 0;
       pastilleFc.textContent = n ? n + ' à revoir' : '';
       pastilleFc.style.display = n ? 'inline-block' : 'none';
     }
     aReviser();
-    btn.addEventListener('click', aReviser);
+    document.addEventListener('ecg:flashcards', aReviser);
+    btn.addEventListener('click', function () {      // ouverture du menu : ce qui a été fait sur un autre appareil
+      var S = window.ECGFlashSync;
+      if (S) { S.recompter(); S.synchroniser(); }
+    });
   }
 })();
 

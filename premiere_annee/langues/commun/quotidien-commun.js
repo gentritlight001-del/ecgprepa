@@ -45,11 +45,9 @@
     return liste[0] || null;
   }
   function resultatTheme(D, l, date) { var R = D.prefs.themes[l + '/' + date]; return R && Array.isArray(R.r) ? R : null; }
-  function aRevoir(D, l) {
-    if (D.mes.indexOf(l) === -1) return null;
-    var fin = new Date(); fin.setHours(23, 59, 59, 999); var n = 0;
-    Object.keys(D.srs).forEach(function (k) { var st = D.srs[k]; if (k.split('/')[0] === l && st && st.s && st.d <= fin.getTime() && !(D.ign && D.ign[k])) n++; });
-    return n;
+  function aRevoir(l) {      // compteur commun de flashcards/synchro.js ; null : paquet pas ajouté ou pas encore compté
+    var c = SYNC && SYNC.compte;
+    return c && l in c.paquets ? c.paquets[l] : null;
   }
 
   /* ─── Blocs ─── */
@@ -75,7 +73,7 @@
         (R ? '<b class="lq-note" style="color:' + couleurNote(R.n || 0) + '">' + note(R.n || 0) + '<small> / 20</small></b>' : '<a class="lq-btn creux" href="' + hr + '">Faire le thème</a>') + '</div>';
     } else th += '<p class="lq-gris">' + t('Pas encore de thème ' + I.de + ' : le premier arrive bientôt.') + '</p>';
     h += th + '</div>';
-    var n = aRevoir(D, l);
+    var n = aRevoir(l);
     h += '<a class="lq-bloc lq-ligne lq-fc" href="' + R0 + 'flashcards/index.html#paquet/' + l + '"><span><span class="lq-lab">Mes flashcards</span><span>' +
       (n ? '<b>' + n + '</b>' + t(n > 1 ? ' cartes à revoir aujourd\'hui' : ' carte à revoir aujourd\'hui') : n === 0 ? t('Rien à revoir aujourd\'hui') : t('Les mots des textes, à garder en mémoire')) +
       '</span></span><i aria-hidden="true">→</i></a>';
@@ -191,6 +189,7 @@
   Promise.all(ML.TOUTES.map(chargerJours).concat([chargerThemes()])).then(function () {
     rendre();
     if (SYNC && SYNC.surChangement) SYNC.surChangement(rendre);
+    document.addEventListener('ecg:flashcards', rendre);
     if (SYNC && SYNC.synchroniser) SYNC.synchroniser();
   });
 })();

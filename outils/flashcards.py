@@ -397,12 +397,15 @@ def main():
     os.makedirs(SORTIE, exist_ok=True)
     paquets = paquets_langues() + paquets_chapitres()
     catalogue = []
+    index = []    # cartes.json : identifiants des cartes, pour le compteur « à revoir » de synchro.js
     gardes = {'catalogue.js'}
     for p in paquets:
         cartes = p.pop('cartes')
         p['n'] = len({c['i'] for c in cartes})   # un mot présent dans plusieurs jours compte une fois
         p['v'] = cle(json.dumps(cartes, ensure_ascii=False))   # change quand le paquet change
         catalogue.append(p)
+        index.append({'id': p['id'], 'type': p['type'], 'lien': p['lien'],
+                      'parties': [{'id': g['id'], 'c': [c['i'] for c in cartes if c['g'] == g['id']]} for g in p['parties']]})
         nom = p['id'] + '.js'
         gardes.add(nom)
         with open(SORTIE + nom, 'w', encoding='utf-8') as f:
@@ -414,6 +417,8 @@ def main():
     with open(SORTIE + 'catalogue.js', 'w', encoding='utf-8') as f:
         f.write(ENTETE)
         f.write('window.ECG_FC_CATALOGUE = %s;\n' % json.dumps(catalogue, ensure_ascii=False, indent=1))
+    with open(SORTIE + 'cartes.json', 'w', encoding='utf-8') as f:
+        json.dump(index, f, ensure_ascii=False, separators=(',', ':'))
     for vieux in glob.glob(SORTIE + '*.js'):
         if os.path.basename(vieux) not in gardes:
             os.remove(vieux)
