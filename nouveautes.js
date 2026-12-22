@@ -2143,7 +2143,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 10",
 "titre": "La Justice",
 "url": "deuxieme_annee/philosophie/notion-10-justice.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/justice-prudhon.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2278,7 +2278,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 7",
 "titre": "La Conscience",
 "url": "deuxieme_annee/philosophie/notion-7-conscience.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/conscience-narcisse.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2287,7 +2287,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 8",
 "titre": "La Technique",
 "url": "deuxieme_annee/philosophie/notion-8-technique.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/technique-turner.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2296,7 +2296,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 9",
 "titre": "La Vérité",
 "url": "deuxieme_annee/philosophie/notion-9-verite.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/verite-tricheur.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
