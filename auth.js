@@ -384,7 +384,7 @@
 
   /* Pages réservées aux administrateurs : un membre connecté qui
      connaît l'adresse est arrêté et renvoyé vers l'accueil. */
-  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html', 'mon-planning.html'];
+  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html'];
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (file.indexOf('.') === -1) file = file + '.html';
@@ -2885,7 +2885,6 @@
     ct: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
     adm: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
     idee: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
-    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     out: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>'
   };
   function item(id, ic, texte, aide, apres, cls) {
@@ -2977,8 +2976,7 @@
       (admin ? '<div class="titre admin">Administration</div>' +
         item('ecg-admin', 'adm', 'Espace administrateur') +
         item('ecg-idees', 'idee', 'Idées pour le site') +
-        item('ecg-mes-nl', 'nl', 'Mes newsletters') +
-        item('ecg-planning', 'cal', 'Mon planning') : '') +
+        item('ecg-mes-nl', 'nl', 'Mes newsletters') : '') +
       '<div class="titre">Mon compte</div>' +
       item('ecg-newsletter', 'nl', 'Ma newsletter') +
       item('ecg-abonnement', 'ab', 'Mon abonnement', admin ? '' : 'Gratuit · Premium bientôt') +
@@ -3054,7 +3052,6 @@
     if (admin) wrap.querySelector('#ecg-admin').addEventListener('click', function () { location.href = ADMIN_URL; });
     if (admin) wrap.querySelector('#ecg-idees').addEventListener('click', function () { location.href = BASE + 'idees-articles.html'; });
     if (admin) wrap.querySelector('#ecg-mes-nl').addEventListener('click', function () { location.href = BASE + 'mes-newsletters.html'; });
-    if (admin) wrap.querySelector('#ecg-planning').addEventListener('click', function () { location.href = BASE + 'mon-planning.html'; });
     menuParticuliers(wrap, s, admin);
     wrap.querySelector('#ecg-logout').addEventListener('click', function () { Auth.logout(); });
 

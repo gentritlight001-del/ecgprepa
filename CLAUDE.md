@@ -59,19 +59,14 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
 - **Pages du compte et pages annexes (15 décembre 2026, maquettes validées par le propriétaire, toile https://claude.ai/artifact/ApDKmyMm7VgiyNFpakpwen)** : feuille commune `compte.css` (fond noir, cartes `#141416`, or `#e2b866`, pied `.cp-pied`). `abonnement.html` : carte des déblocages (`ECGAuth.deblocages.etat()` / `.detail()`), « Premium arrive bientôt » vers `contact.html`, « Mes contenus débloqués » (titres lus dans `recherche-index.json`), code d'accès. `newsletter.html` « Mes newsletters » : une carte à interrupteur par rubrique, raccourcis Tout / Rien / Mes langues ; la rubrique **« Actualité francophone » (`fr`) remplace la culture générale** (`RUBRIQUES` de `auth.js`). `tarifs.html` : « Premium arrive bientôt », deux cartes Gratuit / Premium (Premium : tous les cours de toutes les matières, civilisation comprise ; tout L'Humanité ; toutes les archives de l'actualité ; textes du jour et thèmes de langues ; plus rien à débloquer ; jamais de dossiers de CG ni de « leçons »), encadré « Besoin de quelque chose en particulier ? » vers le contact ; l'ancienne offre Stripe est dans l'historique git. `404.html` : grand « 404 », recherche préremplie avec les mots de l'adresse, 4 rubriques ; pour une fiche de civilisation pas encore écrite (`deuxieme_annee/langues/<langue>/<pays>/<fiche>.html`), « Cette fiche n'est pas encore écrite » avec son titre (lu dans la page du pays) et 3 fiches déjà en ligne. Pages légales (mentions, CGU, CGV, confidentialité, désinscription) : `main.lg-page`, onglets des 5 documents, sommaire numéroté à gauche construit par `legal.js` (`legal.css` supprimée). **L'accueil (`index.html`) refait sur la même toile n'est pas en ligne** (choix du propriétaire).
 - **Pied de page commun (15 décembre 2026, maquette validée, même toile, planches 7 à 10)** : `pied.css`, posé par `python3 outils/pied-de-page.py` entre `<!-- pied:debut -->` et `<!-- pied:fin -->` (logo, phrase et pastille « Version bêta » ; colonnes Le site, Ton compte, Informations ; « © 2026 ECG Prépa » et « Signale-la »). Ne jamais le modifier dans une page : changer le gabarit du script et le relancer ; une nouvelle page qui doit l'avoir s'ajoute à `PAGES` du script. Pour un membre connecté, `auth.js` (fin du fichier) remplace Créer un compte / Se connecter / Les newsletters par Mon abonnement / Mes newsletters / Mes favoris, et « Signale-la » mène à `contact.html?motif=erreur&page=<chemin>`. `contact.html` lit `?motif=` (`erreur`, `contenu`, `premium`, `compte`, `donnees`) et `?page=`, et remplit l'e-mail du compte ; motifs : Erreur dans une fiche, Compte et connexion, Demander un contenu, Premium et déblocages, Mes données, Autre chose. `newsletters.html` (page publique) refaite : six éditions, trois étapes. `hors-ligne.html` (servie par `sw.js` sans réseau, tout son style dans la page) liste les pages déjà ouvertes sur l'appareil (cache du service worker). `accueil.html` (visiteurs) : bandeau du compte gratuit avec bouton, 4e porte « Suivre facilement l’actualité du monde entier », 3e « Le thème de culture générale de 2e année ».
 - Pages réservées à l'administrateur : `PAGES_ADMIN` dans `auth.js` (`admin.html`,
-  `idees-articles.html`, `mes-newsletters.html`, `mon-planning.html`). Exception : `mes-eleves.html`, fermée par
-  `pageParticuliers` au seul propriétaire (voir « Espace de cours particuliers »). `mon-planning.html` : agenda
-  personnel du propriétaire (refait le 28 novembre 2026 sur la maquette « planning sombre » validée, toile https://claude.ai/artifact/DAo7gwBiTYjq7YXZZcBH9V : fond sombre, cartes gris foncé, une couleur d'accent, catégories en pastilles de couleur, vues Jour / Semaine / Mois, panneau de droite Ajouter, Aujourd'hui, En retard, À planifier, « Au quotidien » et « Depuis le site » repliés ; **pas d'italique** ; bouton « Personnaliser » = tiroir à droite, appliqué en direct et rangé dans `reglages.apparence` de `planning.json`, donc synchronisé : couleur d'accent, fond Noir / Graphite / Ardoise / Nuit, catégories à renommer, recolorer, ajouter ou supprimer (« Autre » reste et reçoit les lignes d'une catégorie supprimée), heures de la journée, vue à l'ouverture, densité, premier jour lundi ou dimanche, week-end affiché, ligne de l'heure ; répétitions : chaque jour, chaque semaine, toutes les 2 semaines, chaque mois),
-  synchronisé dans `planning/planning.json` du bucket privé `newsletters` (photos attachées dans `planning/photos/`) ; interrupteurs « Au quotidien »
-  (anglais, espagnol, allemand, et « Thème d'anglais du jour », lien `flashcards/theme.html#anglais/<date>` lu dans
-  `flashcards/themes/liste.js`, sinon vers `flashcards/themes.html`) qui ajoutent une ligne par jour. Sa recherche « Depuis le site » lit
-  `recherche-index.json` (7e champ : image de la page) et `a-faire.json` (« Contenus à créer » : liens vers des pages
-  qui n'existent pas encore, œuvres `a-venir`, fiches auteurs sans fiche…), tous deux écrits par `outils/recherche.py`
-  (ne jamais les modifier à la main). Une nouvelle page admin s'ajoute à cette
+  `idees-articles.html`, `mes-newsletters.html`). Exception : `mes-eleves.html`, fermée par
+  `pageParticuliers` au seul propriétaire (voir « Espace de cours particuliers »). **`mon-planning.html`
+  supprimée le 22 décembre 2026 à la demande du propriétaire** (avec `a-faire.json`, qui ne servait qu'à elle) : ne pas la refaire.
+  `recherche-index.json` (7e champ : image de la page) est écrit par `outils/recherche.py` (ne jamais le modifier à la main). Une nouvelle page admin s'ajoute à cette
   liste et au menu admin de `auth.js`, dans le même style que `idees-articles.html`.
   `admin.html` : habillage « poste de pilotage » (maquette A validée par le propriétaire, novembre 2026) : barre
   `sn sn-cours`, **menu latéral** qui regroupe tout l'espace admin (onglets de la page : Comptes, Sessions, Journal,
-  Statistiques, Premium, Newsletter, Réglages, et liens vers les 3 autres pages admin ; rangée qui défile sur téléphone),
+  Statistiques, Premium, Newsletter, Réglages, et liens vers les autres pages admin ; rangée qui défile sur téléphone),
   **« Vue d'ensemble »** à l'ouverture (À traiter, chiffres de 7 jours, pages vues sur 30 jours, en ligne, pages les plus
   lues, journal, comptes à valider), adresse `admin.html#comptes`, `#lecture`… Une nouvelle page admin s'ajoute aussi à ce menu.
   Menu non collant (pas de barre de défilement propre). Onglets refaits sur maquettes validées (novembre 2026) : **Comptes**
@@ -1189,8 +1184,7 @@ minutes**. Un schéma, pas une carte.
   clair » (maquette validée, novembre 2026), plus l'atlas nocturne. Héros « Penser l'humanité » (boutons « Commencer par le
   cours 1 → » et « Fiches auteurs », photos des cours en tirages de travers), « 01 · Le programme du cours » (une ligne
   `li.cr-cours` par cours : grand numéro, photo, « Cours N », titre, phrase, boutons ; cours pas encore en ligne :
-  `.bientot`, étiquette « Bientôt en ligne » sur la photo, « Cours en préparation », titre en `h3.ci-prochain` lu par
-  `outils/recherche.py` pour « Contenus à créer »), « 02 · Avec le cours » (Fiches auteurs, Les œuvres). Pas de cadre de
+  `.bientot`, étiquette « Bientôt en ligne » sur la photo, « Cours en préparation », titre en `h3.ci-prochain`), « 02 · Avec le cours » (Fiches auteurs, Les œuvres). Pas de cadre de
   chiffres. Un nouveau cours : copier une ligne, et mettre à jour sa carte dans le carrousel de `humanite.html`.
 
 ### Index de la culture générale (`culture-generale.html`)
@@ -2484,7 +2478,7 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
 
 - **Supprimé le 14 novembre 2026 à la demande du propriétaire** : l'espace `premiere_annee/hgg/quotidien/` (8 fiches,
   index, `fiche.css`, `fiche.js`), ses images de partage, `outils/hgg-quotidien-sujets.json`, le bouton et la carte « La fiche
-  du jour » de l'index HGG de 1re année et l'interrupteur « Fiche HGG » de `mon-planning.html`. Ne plus faire de fiche HGG du
+  du jour » de l'index HGG de 1re année et l'interrupteur « Fiche HGG » de l'ancien planning. Ne plus faire de fiche HGG du
   jour. L'ancien contenu reste dans l'historique git.
 
 ### Dossiers de langues (DS)
