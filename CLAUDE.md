@@ -1923,6 +1923,28 @@ propriétaire (règle « maquette d'abord », section 1).
     du propriétaire : une toile propre, l'ancienne est trop chargée). **Fiche 01 « L'indépendance et les Pères fondateurs » en ligne**
     (6 décembre 2026, gratuite) : elle est « À la une » de l'index et de la page États-Unis (`une` dans `pages.py` = dernière fiche faite,
     `une_texte` pour la phrase de l'index). Gratuité : `FICHES_CIVI_GRATUITES` de `auth.js` (fiche n° 1 de chaque pays, toutes langues).
+    **Fiche 01 refaite en « cours complet » le 22 décembre 2026** (demande « faisons la civi anglophone, commence par la fiche 1 » : les
+    fiches des pays passent une à une du format express au format des grands sujets, sur demande, `fiche.py --site` refuse celles qui sont refaites :
+    `REMPLACEE`). Même page, même adresse, **écrite à la main** par `python3 outils/civi-express/cours/bati.py <module>` (module de contenu dans le
+    même dossier, ici `independance.py` : `META`, `HERO`, `CHAPS`, `MOTS`, `ARTICLE`, `SOURCES`, textes en couples (fr, en) ; la page doit exister, le script reprend
+    sa barre et ses balises `og:` et la réécrit entière, ne pas la modifier à la main). Mêmes règles que les grands sujets (6 chapitres de 3 sous-parties à titre-thèse,
+    paragraphes de 60 à 80 mots, bouton FR / EN dans la barre, 10 mots, article du site, 3 sources, « À retenir » centré, aucune carte qui répète un chiffre
+    du texte voisin, légendes honnêtes sans « image du site »). **Équilibre** : mesurer pour chaque chapitre « bas du texte moins bas de la colonne de
+    côté » à 1280 px (cible −30 à +60) ; les photos de la colonne de côté sont toujours cadrées en 3:2 par le CSS (recadrer l'image elle-même pour choisir le cadrage), une
+    carte `pers` fait au moins 88 px (4 lignes de légende : 108 px), une carte de données environ 170 px (2 lignes) à 230 px (3 lignes). Fiche 01 : 6 chapitres (treize colonies et
+    négligence salutaire, de l'impôt à la rupture 1765-1775, 1776 et la Déclaration, la guerre jusqu'à Yorktown et au traité de Paris, Washington et la Confédération et la naissance
+    des partis, l'esclavage et les exclus et l'héritage disputé), ancien article « No Kings » gardé, 10 mots inchangés (les cartes de flashcards restent). Photos neuves (domaine
+    public, Wikimedia Commons) : « Join, or Die » (Franklin, 1754), gravure de Paul Revere (1770, recadrée), traversée du Delaware (Leutze, 1851, légende : le drapeau étoilé n'existait pas
+    encore), Washington remet sa commission (Trumbull) ; supprimées : `independance-no-kings.webp` et le portrait de Paine, plus utilisés. **Faits vérifiés par recherche le 22 décembre 2026** :
+    Tea Act (thé moins cher, taxe de Townshend gardée, 342 caisses le 16 décembre 1773), loyalistes (un cinquième des colons selon NPR, 15 à 30 % selon les historiens ; 60 000 à 100 000 partis),
+    morts de la guerre (plus de 25 000 en service selon Peckham, dont environ 17 000 de maladie ; non repris dans le cours), démission de Washington à Annapolis le 23 décembre 1783 et mot de
+    George III rapporté par le peintre Benjamin West (source de seconde main : « aurait dit »), Articles de la Confédération sans pouvoir de lever l'impôt et révolte de Shays (1786-1787). **De mémoire, à revérifier** :
+    la loi du timbre de 1765 et son abrogation en 1766 (Declaratory Act), les taxes de 1767 et la fusillade de Boston (cinq morts), les lois « intolérables » de 1774 et le premier Congrès continental, Lexington
+    et Concord le 19 avril 1775, vote du 2 juillet et adoption du 4 juillet 1776, statue du roi abattue à New York le 9 juillet, Saratoga (octobre 1777), alliance française de février 1778, entrée de l'Espagne et
+    des Pays-Bas, bataille des caps de Virginie, Trenton (26 décembre 1776), traité de Paris du 3 septembre 1783 et frontière au Mississippi, Manchester et Birmingham sans député avant 1832 (retiré du cours),
+    proclamation de 1763 et armée maintenue en Amérique, plan d'union rejeté en 1754, vote réservé aux hommes blancs propriétaires dans la plupart des États, lettre d'Abigail Adams de mars 1776, mot de la
+    Déclaration sur les « sauvages impitoyables », Tea Party de 2009, comédie musicale *Hamilton*. Correction : l'ancienne fiche disait « la majorité » des esclaves de Mount Vernon hors du testament ; ils sont 153 sur
+    317 (près de la moitié). Les Premium et la gratuité ne changent pas (première fiche des États-Unis).
     **Fiche 02 « L'esclavage et la guerre de Sécession » en ligne** (6 décembre 2026, Premium, module `fiches/esclavage.py`, images
     `etats-unis/images/esclavage-*.webp`) : elle est à son tour « À la une » (`une={'us': 2}` dans `pages.py`). Ordre de travail : planche FR sur
     la toile, validation, puis anglais, page du site et mise en ligne ; garder le module dans le dépôt dès la planche FR (un redémarrage du
