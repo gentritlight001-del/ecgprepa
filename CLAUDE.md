@@ -2350,6 +2350,9 @@ du jour). L'ancienne adresse `premiere_annee/langues/flashcards/index.html` renv
   récente gagne, une suppression compte comme une modification ; synchronisation à l'ouverture, au retour sur l'onglet et
   3 s après un changement. Toute écriture de ces données passe par `ECGFlashSync.enregistrer(D)` (jamais
   `localStorage.setItem` direct, sinon le changement n'est pas daté et se perd à la fusion).
+  **Progression des langues remise à zéro pour tous le 22 décembre 2026** (choix du propriétaire, anciens mots supprimés) : `RAZ` et
+  `remettreAZero` de `synchro.js` effacent, au passage de chaque élève, les cartes d'anglais, d'espagnol et d'allemand notées avant cette
+  heure (navigateur et compte), rien d'autre. Ne pas les retirer : un appareil resté longtemps fermé ramènerait l'ancienne progression.
 - **Pages du jour de langues** : sous les listes de vocabulaire, le cadre `.fc-ajout` (`quotidien.js`, `quotidien.css`) **coche
   ce jour** dans le paquet de la langue (et ajoute le paquet à « Mes paquets » s'il n'y est pas) : bouton « Ajouter ce jour à
   mes flashcards », puis « Jour N ajouté à vos flashcards » et « Réviser mes flashcards → ».

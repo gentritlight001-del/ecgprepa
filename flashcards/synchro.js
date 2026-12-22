@@ -100,10 +100,44 @@
     return { f: f, t: t };
   }
 
+  /* ─── Remise à zéro des langues (22 décembre 2026) ───
+     Les anciens textes du jour ont été supprimés : la progression des cartes d'anglais, d'espagnol et d'allemand
+     enregistrée avant RAZ est effacée, dans le navigateur comme dans le compte. Chaque clé effacée prend l'heure
+     RAZ : une vieille copie sur un autre appareil ne peut pas la ramener. Rien d'autre n'est touché (autres matières,
+     paquets perso, thèmes, favoris, série de jours). Renvoie true si quelque chose a été effacé. */
+  var RAZ = 1797945108000, RAZ_LANGUES = { anglais: 1, espagnol: 1, allemand: 1 };
+  function remettreAZero(D) {
+    if (!objet(D)) return false;
+    var t = objet(D.tps) ? D.tps : {}, fait = false;
+    function effacer(o, k, cleTps) {
+      if ((t[cleTps] || 0) >= RAZ) return;
+      delete o[k]; t[cleTps] = RAZ; fait = true;
+    }
+    ['srs', 'ign'].forEach(function (n) {
+      if (objet(D[n])) Object.keys(D[n]).forEach(function (k) {
+        if (RAZ_LANGUES[k.split('/')[0]] === 1) effacer(D[n], k, n + '/' + k);
+      });
+    });
+    if (objet(D.nouv)) Object.keys(D.nouv).forEach(function (j) {
+      if (objet(D.nouv[j])) Object.keys(D.nouv[j]).forEach(function (p) {
+        if (RAZ_LANGUES[p] === 1) effacer(D.nouv[j], p, 'nouv/' + j + '/' + p);
+      });
+    });
+    if (fait) D.tps = t;
+    return fait;
+  }
+
   /* ─── Navigateur ─── */
   var ETAT = { cle: null, dernier: {}, t: {} };
   function lireLocal() {
-    try { var d = JSON.parse(localStorage.getItem(cle()) || 'null'); return objet(d) ? d : null; } catch (e) { return null; }
+    var d;
+    try { d = JSON.parse(localStorage.getItem(cle()) || 'null'); } catch (e) { return null; }
+    if (!objet(d)) return null;
+    if (remettreAZero(d)) {
+      ecrireLocal(d);
+      try { Object.keys(RAZ_LANGUES).forEach(function (l) { localStorage.removeItem('ecg-' + l + '-quotidien-a-revoir'); }); } catch (e) { /* rien */ }
+    }
+    return d;
   }
   function adopter(D) {        // D devient l'état de référence (rien de neuf à horodater)
     ETAT.cle = cle();
@@ -162,6 +196,7 @@
     }).then(function (r) {
       if (r.error) throw r.error;
       var distant = r.data && objet(r.data.donnees) ? r.data.donnees : null;
+      var nettoye = remettreAZero(distant);     // à renvoyer au compte même si rien d'autre n'a changé
       var local = lireLocal();
       if (!local && !distant) return null;      // rien nulle part : pas de ligne vide à créer
       if (ETAT.cle !== cle()) adopter(local);
@@ -171,7 +206,7 @@
       var D = reconstruire(M.f);
       D.tps = M.t;
       var localChange = !local || !memes(M.f, A.f);
-      var distantChange = !distant || !memes(M.f, B.f) || !memes(M.t, B.t);
+      var distantChange = !distant || nettoye || !memes(M.f, B.f) || !memes(M.t, B.t);
       if (localChange || !memes(M.t, A.t)) {
         if (local) Object.keys(local).forEach(function (k) { if (!(k in D)) D[k] = local[k]; });
         ecrireLocal(D);
