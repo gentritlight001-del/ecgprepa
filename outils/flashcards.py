@@ -181,7 +181,7 @@ def paquets_langues():
                 dans.add(k)
                 cartes.append(dict(mots_[k], g=gid, s=rub))
             parties.append({'id': gid, 'nom': 'Jour %d · %s' % (j['numero'], j['titre']), 'n': len(dans),
-                            'date': j['date']})
+                            'date': j['date'], 'img': j['img']})
         paquets.append({
             'id': langue, 'matiere': 'langues', 'annee': 1, 'type': 'vocabulaire',
             'titre': '%s au quotidien' % nom, 'court': nom,
@@ -329,6 +329,40 @@ def photo_cours(chemin, texte):
     return ''
 
 
+def images_parties(chemin, texte, nb):
+    """Une photo par grande partie du chapitre (petits paquets de l'espace flashcards) : la photo de la partie, sinon sa
+    première photo en paysage (ni carte, ni portrait, ni couverture), jamais deux fois la même."""
+    from PIL import Image
+    debuts = [m.start() for m in re.finditer(r'class="[^"]*\bhgg-part-title\b', texte)]
+    if len(debuts) != nb:
+        return [''] * nb
+    out = []
+    for k, d in enumerate(debuts):
+        zone = texte[d:debuts[k + 1] if k + 1 < nb else len(texte)]
+        zone = re.split(r'<section class="(?:bilan|plus2)', zone)[0]
+        choix = ''
+        for m in re.finditer(r'<img[^>]*>', zone):
+            src = re.search(r'src="([^"]+)"', m.group(0))
+            if not src or 'object-fit:contain' in m.group(0):
+                continue
+            src = src.group(1).replace('%20', ' ')
+            if re.search(r'carte|map|portrait|affiche|couverture|vignettes|civilisations|pivot|communautes|\.svg|^data:', src):
+                continue
+            img = image_site(chemin, src)
+            if not img or img in out or os.path.basename(img) in IMAGES_ECARTEES:
+                continue
+            w, h = Image.open(os.path.join(RACINE, img)).size
+            if w >= 500 and w > 1.2 * h or 'hgg-part-photo' in m.group(0):
+                choix = img
+                break
+        out.append(choix)
+    return out
+
+
+# Photos trop peu parlantes en petit : on prend la suivante de la partie
+IMAGES_ECARTEES = set()
+
+
 def paquet_chapitre(chemin):
     texte = open(chemin, encoding='utf-8').read()
     deck = litteral(texte, 'DECK')
@@ -368,6 +402,9 @@ def paquet_chapitre(chemin):
             ordre.append(c['g'])
     parties = [{'id': g, 'nom': propre(parts.get(g, 'Partie ' + g)), 'n': sum(1 for c in cartes if c['g'] == g)}
                for g in ordre]
+    for g, img in zip(parties, images_parties(chemin, texte, len(parties))):
+        if img:
+            g['img'] = img
     return {
         'id': pid, 'matiere': matiere, 'annee': annee, 'num': num, 'type': 'cours',
         'titre': titre, 'court': court, 'sous': '',

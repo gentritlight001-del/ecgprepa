@@ -20,19 +20,22 @@ window.ECG_FC_CATALOGUE = [
     "id": "2026-12-22",
     "nom": "Jour 3 · Canada Tells Households to Keep Cash and 72 Hours of Supplies Against Cyberattacks",
     "n": 30,
-    "date": "2026-12-22"
+    "date": "2026-12-22",
+    "img": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp"
    },
    {
     "id": "2026-12-19",
     "nom": "Jour 2 · Burnham Proposes a “Manchester Compact” to Rein in AI at the G20",
     "n": 28,
-    "date": "2026-12-19"
+    "date": "2026-12-19",
+    "img": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp"
    },
    {
     "id": "2026-11-29",
     "nom": "Jour 1 · Huawei Found Guilty by a US Jury on 10 of 12 Counts",
     "n": 30,
-    "date": "2026-11-29"
+    "date": "2026-11-29",
+    "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
    }
   ],
   "n": 87,
@@ -58,7 +61,8 @@ window.ECG_FC_CATALOGUE = [
     "id": "2026-10-27",
     "nom": "Jour 1 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
     "n": 32,
-    "date": "2026-10-27"
+    "date": "2026-10-27",
+    "img": "actualites/es/images/argentine-marche-universitaire-2026.webp"
    }
   ],
   "n": 32,
@@ -84,7 +88,8 @@ window.ECG_FC_CATALOGUE = [
     "id": "2026-10-27",
     "nom": "Jour 1 · Zwei Schläge zum Auftakt der Wiesn",
     "n": 30,
-    "date": "2026-10-27"
+    "date": "2026-10-27",
+    "img": "actualites/de/images/ouverture-oktoberfest-munich.webp"
    }
   ],
   "n": 30,
@@ -108,17 +113,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · La géopolitique classique",
-    "n": 20
+    "n": 20,
+    "img": "premiere_annee/hgg/chapitre-1/images/buste-herodote.webp"
    },
    {
     "id": "II",
     "nom": "II · Les relations internationales",
-    "n": 9
+    "n": 9,
+    "img": "premiere_annee/hgg/chapitre-1/images/traites-de-westphalie-1648.webp"
    },
    {
     "id": "III",
     "nom": "III · Le renouveau de la géopolitique",
-    "n": 6
+    "n": 6,
+    "img": "premiere_annee/hgg/chapitre-1/images/delta-fleuve-rouge.webp"
    }
   ],
   "n": 35,
@@ -142,7 +150,8 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Première mondialisation",
-    "n": 19
+    "n": 19,
+    "img": "premiere_annee/hgg/chapitre-2/images/ellis-island-1902.webp"
    },
    {
     "id": "II",
@@ -152,7 +161,8 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "III",
     "nom": "III · Un ordre européen en crise",
-    "n": 12
+    "n": 12,
+    "img": "premiere_annee/hgg/chapitre-2/images/tanger-1905.webp"
    }
   ],
   "n": 40,
@@ -176,17 +186,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Un monde recomposé mais divisé",
-    "n": 19
+    "n": 19,
+    "img": "premiere_annee/hgg/chapitre-3/images/conseil-des-quatre-1919.webp"
    },
    {
     "id": "II",
     "nom": "II · Un monde déstabilisé par la crise de 1929",
-    "n": 16
+    "n": 16,
+    "img": "premiere_annee/hgg/chapitre-3/images/reims-ruines.webp"
    },
    {
     "id": "III",
     "nom": "III · Un monde agressé, déjà en guerre",
-    "n": 7
+    "n": 7,
+    "img": "premiere_annee/hgg/chapitre-3/images/guernica-1937.webp"
    }
   ],
   "n": 42,
@@ -210,17 +223,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Un monde traumatisé",
-    "n": 15
+    "n": 15,
+    "img": "premiere_annee/hgg/chapitre-4/images/birkenau-gate.webp"
    },
    {
     "id": "II",
     "nom": "II · Nouvelle hiérarchie des puissances",
-    "n": 18
+    "n": 18,
+    "img": "premiere_annee/hgg/chapitre-4/images/yalta-1945.webp"
    },
    {
     "id": "III",
     "nom": "III · Un monde post-westphalien",
-    "n": 14
+    "n": 14,
+    "img": "premiere_annee/hgg/chapitre-4/images/nuremberg-1945.webp"
    }
   ],
   "n": 47,
@@ -244,17 +260,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Un monde bipolaire",
-    "n": 23
+    "n": 23,
+    "img": "premiere_annee/hgg/chapitre-5/images/pont-aerien-berlin-1948.webp"
    },
    {
     "id": "II",
     "nom": "II · Le temps de la Détente",
-    "n": 13
+    "n": 13,
+    "img": "premiere_annee/hgg/chapitre-5/images/prague-aout-1968.webp"
    },
    {
     "id": "III",
     "nom": "III · La fin du monde bipolaire",
-    "n": 9
+    "n": 9,
+    "img": "premiere_annee/hgg/chapitre-5/images/ambassade-teheran-1979.webp"
    }
   ],
   "n": 45,
@@ -278,12 +297,14 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Aux sources des décolonisations",
-    "n": 8
+    "n": 8,
+    "img": "premiere_annee/hgg/chapitre-6/images/marche-du-sel-1930.webp"
    },
    {
     "id": "II",
     "nom": "II · Entre violence et négociations",
-    "n": 16
+    "n": 16,
+    "img": "premiere_annee/hgg/chapitre-6/images/proclamation-indonesie-1945.webp"
    },
    {
     "id": "III",
@@ -312,17 +333,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · L'hyperpuissance américaine",
-    "n": 14
+    "n": 14,
+    "img": "premiere_annee/hgg/chapitre-7/images/bucarest-1989.webp"
    },
    {
     "id": "II",
     "nom": "II · L'illusion unipolaire",
-    "n": 12
+    "n": 12,
+    "img": "premiere_annee/hgg/chapitre-7/images/mogadiscio-1993.webp"
    },
    {
     "id": "III",
     "nom": "III · Un monde plus démocratique et pacifique ?",
-    "n": 18
+    "n": 18,
+    "img": "premiere_annee/hgg/chapitre-7/images/chili-non-1988.webp"
    }
   ],
   "n": 44,
@@ -346,12 +370,14 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Nouvelles formes de conflictualités",
-    "n": 22
+    "n": 22,
+    "img": "premiere_annee/hgg/chapitre-8/images/marioupol-2022.webp"
    },
    {
     "id": "II",
     "nom": "II · Un monde interdépendant et polycentrique",
-    "n": 18
+    "n": 18,
+    "img": "premiere_annee/hgg/chapitre-8/images/wtc-2001.webp"
    }
   ],
   "n": 40,
@@ -375,17 +401,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Une gouvernance de 1945 dans l'impasse",
-    "n": 16
+    "n": 16,
+    "img": "premiere_annee/hgg/chapitre-9/images/fondation-gates-seattle.webp"
    },
    {
     "id": "II",
     "nom": "II · Une gouvernance redéfinie par les émergents",
-    "n": 10
+    "n": 10,
+    "img": "premiere_annee/hgg/chapitre-9/images/baii-pekin.webp"
    },
    {
     "id": "III",
     "nom": "III · Les défis de la gouvernance mondiale",
-    "n": 10
+    "n": 10,
+    "img": "premiere_annee/hgg/chapitre-9/images/berlaymont-bruxelles.webp"
    }
   ],
   "n": 36,
@@ -409,17 +438,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · La diversité des modèles (1945-1970)",
-    "n": 21
+    "n": 21,
+    "img": "premiere_annee/hgg/chapitre-10/images/krefeld-1947.webp"
    },
    {
     "id": "II",
     "nom": "II · Des modèles en crise (années 1970)",
-    "n": 7
+    "n": 7,
+    "img": "premiere_annee/hgg/chapitre-10/images/penurie-essence-1974.webp"
    },
    {
     "id": "III",
     "nom": "III · Des modèles qui convergent (1980-1990)",
-    "n": 13
+    "n": 13,
+    "img": "premiere_annee/hgg/chapitre-10/images/ever-given-rotterdam.webp"
    }
   ],
   "n": 41,
@@ -443,17 +475,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Mondialisation et pandémie de Covid-19",
-    "n": 19
+    "n": 19,
+    "img": "premiere_annee/hgg/chapitre-11/images/bergame-2020.webp"
    },
    {
     "id": "II",
     "nom": "II · Épistémologie et approches",
-    "n": 10
+    "n": 10,
+    "img": "premiere_annee/hgg/chapitre-11/images/portulan-mediterranee.webp"
    },
    {
     "id": "III",
     "nom": "III · Combien de mondialisations ?",
-    "n": 5
+    "n": 5,
+    "img": "premiere_annee/hgg/chapitre-11/images/ever-given-rotterdam.webp"
    }
   ],
   "n": 34,
@@ -477,17 +512,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Les acteurs économiques",
-    "n": 21
+    "n": 21,
+    "img": "premiere_annee/hgg/chapitre-12/images/onu-assemblee.webp"
    },
    {
     "id": "II",
     "nom": "II · Les acteurs politiques",
-    "n": 8
+    "n": 8,
+    "img": "premiere_annee/hgg/chapitre-12/images/parlement-europeen.webp"
    },
    {
     "id": "III",
     "nom": "III · Les stratégies des populations",
-    "n": 9
+    "n": 9,
+    "img": "premiere_annee/hgg/chapitre-12/images/rainbow-warrior.webp"
    }
   ],
   "n": 38,
@@ -511,17 +549,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Centres et périphéries",
-    "n": 23
+    "n": 23,
+    "img": "premiere_annee/hgg/chapitre-13/images/shanghai-pudong.webp"
    },
    {
     "id": "II",
     "nom": "II · Des frontières en mutation",
-    "n": 16
+    "n": 16,
+    "img": "premiere_annee/hgg/chapitre-13/images/panmunjom.webp"
    },
    {
     "id": "III",
     "nom": "III · Mer, espace et cyberespace",
-    "n": 15
+    "n": 15,
+    "img": "premiere_annee/hgg/chapitre-13/images/porte-conteneurs.webp"
    }
   ],
   "n": 54,
@@ -545,17 +586,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Du développement durable au changement climatique",
-    "n": 40
+    "n": 40,
+    "img": "premiere_annee/hgg/chapitre-14/images/tuvalu-atoll.webp"
    },
    {
     "id": "II",
     "nom": "II · Un monde inégalitaire et en croissance démographique",
-    "n": 10
+    "n": 10,
+    "img": "premiere_annee/hgg/chapitre-14/images/dharavi-bombay.webp"
    },
    {
     "id": "III",
     "nom": "III · L'économie verte, nouvel horizon ?",
-    "n": 7
+    "n": 7,
+    "img": "premiere_annee/hgg/chapitre-14/images/dunhuang-solaire.webp"
    }
   ],
   "n": 57,
@@ -579,17 +623,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Des ressources surexploitées",
-    "n": 19
+    "n": 19,
+    "img": "premiere_annee/hgg/chapitre-15/images/lithium-uyuni.webp"
    },
    {
     "id": "II",
     "nom": "II · Le contrôle des ressources, enjeu de puissance",
-    "n": 15
+    "n": 15,
+    "img": "premiere_annee/hgg/chapitre-15/images/chalutier.webp"
    },
    {
     "id": "III",
     "nom": "III · Vers une exploitation durable ?",
-    "n": 8
+    "n": 8,
+    "img": "premiere_annee/hgg/chapitre-15/images/doha-west-bay.webp"
    }
   ],
   "n": 42,
@@ -613,17 +660,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Un modèle singulier en mutation",
-    "n": 25
+    "n": 25,
+    "img": "premiere_annee/hgg/chapitre-16/images/pantheon-coupole.webp"
    },
    {
     "id": "II",
     "nom": "II · Soft et hard power français",
-    "n": 15
+    "n": 15,
+    "img": "premiere_annee/hgg/chapitre-16/images/pas-de-tir-kourou.webp"
    },
    {
     "id": "III",
     "nom": "III · L'Europe, levier d'Archimède",
-    "n": 8
+    "n": 8,
+    "img": "premiere_annee/hgg/chapitre-16/images/quai-d-orsay.webp"
    }
   ],
   "n": 48,
@@ -647,17 +697,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Un continent fortement contrasté",
-    "n": 37
+    "n": 37,
+    "img": "deuxieme_annee/hgg/images/paraisopolis-tuca-vieira-2004.webp"
    },
    {
     "id": "II",
     "nom": "II · Des formes d'intégration plurielles",
-    "n": 19
+    "n": 19,
+    "img": "deuxieme_annee/hgg/images/iqaluit-nunavut.webp"
    },
    {
     "id": "III",
     "nom": "III · Des tensions à toutes les échelles",
-    "n": 30
+    "n": 30,
+    "img": "deuxieme_annee/hgg/images/la-moneda-11-septembre-1973.webp"
    }
   ],
   "n": 86,
@@ -681,17 +734,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Le « pouvoir de »",
-    "n": 80
+    "n": 80,
+    "img": "deuxieme_annee/hgg/images/american-progress-gast.webp"
    },
    {
     "id": "II",
     "nom": "II · Le « pouvoir sur »",
-    "n": 35
+    "n": 35,
+    "img": "deuxieme_annee/hgg/images/pentagone-arlington.webp"
    },
    {
     "id": "III",
     "nom": "III · Le « pouvoir limité »",
-    "n": 22
+    "n": 22,
+    "img": "deuxieme_annee/hgg/images/katrina-nouvelle-orleans-inondee.webp"
    }
   ],
   "n": 137,
@@ -715,17 +771,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Une émergence heurtée",
-    "n": 68
+    "n": 68,
+    "img": "deuxieme_annee/hgg/images/potosi-gravure-mine-argent.webp"
    },
    {
     "id": "II",
     "nom": "II · Des problèmes structurels",
-    "n": 25
+    "n": 25,
+    "img": "deuxieme_annee/hgg/images/lac-maracaibo-satellite.webp"
    },
    {
     "id": "III",
     "nom": "III · Des émergences très diverses",
-    "n": 19
+    "n": 19,
+    "img": "deuxieme_annee/hgg/images/santa-fe-mexico.webp"
    }
   ],
   "n": 112,
@@ -749,17 +808,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Territoires, sociétés et cultures",
-    "n": 69
+    "n": 69,
+    "img": "deuxieme_annee/hgg/images/gerome-bonaparte-egypte.webp"
    },
    {
     "id": "II",
     "nom": "II · Une région au cœur de la géoéconomie",
-    "n": 46
+    "n": 46,
+    "img": "deuxieme_annee/hgg/images/ras-tanura-1949.webp"
    },
    {
     "id": "III",
     "nom": "III · Conflits et jeu des puissances",
-    "n": 40
+    "n": 40,
+    "img": "deuxieme_annee/hgg/images/mossoul-al-nouri-2019.webp"
    }
   ],
   "n": 155,
@@ -783,17 +845,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Des territoires inventés, puis appropriés",
-    "n": 28
+    "n": 28,
+    "img": "deuxieme_annee/hgg/images/afr-sahel-bandiagara.webp"
    },
    {
     "id": "II",
     "nom": "II · Des sociétés plurielles",
-    "n": 22
+    "n": 22,
+    "img": "deuxieme_annee/hgg/images/afr-tifinagh.webp"
    },
    {
     "id": "III",
     "nom": "III · Pouvoir, gouvernance et démocratie",
-    "n": 25
+    "n": 25,
+    "img": "deuxieme_annee/hgg/images/afr-houphouet.webp"
    }
   ],
   "n": 75,
@@ -817,17 +882,20 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Des conflits de natures diverses, de plus en plus enchevêtrés",
-    "n": 49
+    "n": 49,
+    "img": "deuxieme_annee/hgg/images/afr-fleuve-congo.webp"
    },
    {
     "id": "II",
     "nom": "II · Les moteurs et les enjeux des conflits",
-    "n": 16
+    "n": 16,
+    "img": "deuxieme_annee/hgg/images/afr-abidjan.webp"
    },
    {
     "id": "III",
     "nom": "III · Les enjeux géopolitiques de la paix",
-    "n": 20
+    "n": 20,
+    "img": "deuxieme_annee/hgg/images/conf-minusca.webp"
    }
   ],
   "n": 85,
@@ -851,32 +919,38 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Définir l'humanité : une notion polysémique et aporétique",
-    "n": 11
+    "n": 11,
+    "img": "humanite/cours-humanite/Cours/images/diogene-gerome.webp"
    },
    {
     "id": "II",
     "nom": "II · Devenir humain : l'éducation, les humanités et l'héritage de la Renaissance",
-    "n": 9
+    "n": 9,
+    "img": "humanite/cours-humanite/Cours/images/erasme-holbein.webp"
    },
    {
     "id": "III",
     "nom": "III · Le sujet moderne entre arrachement et enracinement",
-    "n": 7
+    "n": 7,
+    "img": "humanite/cours-humanite/Cours/images/friedrich-voyageur.webp"
    },
    {
     "id": "IV",
     "nom": "IV · La « mort de l'homme » ? Sciences humaines et maîtres du soupçon",
-    "n": 8
+    "n": 8,
+    "img": "humanite/cours-humanite/Cours/images/astronome-vermeer.webp"
    },
    {
     "id": "V",
     "nom": "V · Le regard et la reconnaissance : l'humanité à l'épreuve de la déshumanisation",
-    "n": 5
+    "n": 5,
+    "img": "humanite/cours-humanite/Cours/images/retour-fils-prodigue.webp"
    },
    {
     "id": "VI",
     "nom": "VI · L'humilité et la toute-puissance : l'humanité face à son dépassement",
-    "n": 6
+    "n": 6,
+    "img": "humanite/cours-humanite/Cours/images/promethee-rubens.webp"
    }
   ],
   "n": 46,
@@ -900,27 +974,32 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "I",
     "nom": "I · Penser le progrès : naissance d'une idée moderne",
-    "n": 12
+    "n": 12,
+    "img": "premiere_annee/philosophie/images/bacon-novum-organum.webp"
    },
    {
     "id": "II",
     "nom": "II · Les Lumières : la raison, l'histoire et la perfectibilité",
-    "n": 8
+    "n": 8,
+    "img": "premiere_annee/philosophie/images/wright-pompe-a-air.webp"
    },
    {
     "id": "III",
     "nom": "III · Le siècle du progrès : industrie, positivisme et foi dans la technique",
-    "n": 8
+    "n": 8,
+    "img": "premiere_annee/philosophie/images/coalbrookdale.webp"
    },
    {
     "id": "IV",
     "nom": "IV · Le progrès en procès : de Rousseau à Hiroshima",
-    "n": 11
+    "n": 11,
+    "img": "premiere_annee/philosophie/images/goya-sommeil-de-la-raison.webp"
    },
    {
     "id": "V",
     "nom": "V · Penser la puissance : responsabilité, limites et intelligence artificielle",
-    "n": 8
+    "n": 8,
+    "img": "premiere_annee/philosophie/images/earthrise.webp"
    }
   ],
   "n": 47,
