@@ -2242,7 +2242,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 3",
 "titre": "L'État",
 "url": "deuxieme_annee/philosophie/notion-3-letat.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/etat-lorenzetti.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
