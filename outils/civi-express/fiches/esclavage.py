@@ -56,6 +56,10 @@ c1868-69 (cropped).jpg ») ; John Brown, 1859, atelier de Martin M. Lawrence (do
 1859-face crop.jpg »). Le portrait de Stephens est recadré à 400 px sur la vignette de 960 px : définition modeste.
 """
 
+# Fiche refaite en « cours complet » le 22 décembre 2026, écrite à la main : voir outils/civi-express/cours/esclavage.py
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py esclavage "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'l-esclavage-et-la-guerre-de-secession',
     'surligne': 'rgba(40,100,170,.22)',
