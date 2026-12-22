@@ -1949,6 +1949,18 @@ propriétaire (règle « maquette d'abord », section 1).
     `etats-unis/images/esclavage-*.webp`) : elle est à son tour « À la une » (`une={'us': 2}` dans `pages.py`). Ordre de travail : planche FR sur
     la toile, validation, puis anglais, page du site et mise en ligne ; garder le module dans le dépôt dès la planche FR (un redémarrage du
     conteneur efface le scratchpad). Les images de la toile se récupèrent avec `read_asset` (blobs).
+    **Fiche 02 refaite en « cours complet » le 22 décembre 2026** (même méthode que la fiche 01 : `python3 outils/civi-express/cours/bati.py esclavage`, module
+    `outils/civi-express/cours/esclavage.py`, ancien module marqué `REMPLACEE`). 6 chapitres : le coton fait de l'esclavage une richesse ; un pays qui se coupe en deux (Ouest, fugitifs, Kansas, Dred Scott) ;
+    1860-1861 la sécession pour l'esclavage ; une guerre qui change de but (émancipation, soldats noirs) ; une liberté sans égalité 1865-1877 (arrêt à 1877, la suite est la fiche 03) ; une mémoire qui divise encore
+    (Cause perdue, monuments, Arlington, Fort Bragg, President's House). Cartes de données : esclaves aux recensements, 14e amendement aujourd'hui (arrêt du 30 juin 2026, article « birthright citizenship » gardé), sondage Pew de 2011.
+    Portraits ajoutés (domaine public) : Jefferson Davis, Robert E. Lee, Hiram Revels, Braxton Bragg ; photos neuves : « Slaves Waiting for Sale » d'Eyre Crowe (1861), « A Ride for Liberty » d'Eastman Johnson (vers 1862).
+    Noms de fichiers Commons trouvés par l'agent de lecture web (la recherche de Commons est bloquée) : `Crowe-Slaves Waiting for Sale - Richmond, Virginia.jpg`, `A Ride for Liberty -- The Fugitive Slaves (recto) Eastman Johnson.jpg`.
+    **Vérifié par recherche le 22 décembre 2026** : commerce intérieur de 800 000 à un million de personnes (Walter Johnson, Fogel et Engerman), interdiction de la traite en 1808, proclamation d'émancipation limitée aux régions en rébellion,
+    Black Codes de 1865-1866, 14e amendement (1868), 15e (1870), Revels sénateur en 1870, compromis de 1877, valeur des esclaves en 1860 (environ 3 milliards de dollars, estimations de 2,7 à 4 ; non repris), sondage Pew de 2011 (48 % droits des États, 38 % esclavage, 9 % les deux),
+    discours de Stephens (21 mars 1861). **De mémoire, à revérifier** : recensements de 1820 (1 538 022) et de 1840 (2 487 355), égreneuse de 1793, Nouvelle-Orléans premier marché, loi de 1850 sur les fugitifs, *La Case de l'oncle Tom* (1852),
+    compromis du Missouri (1820) et de 1850, Kansas-Nebraska (1854), Dred Scott (1857, contenu de l'arrêt), élection de 1860 (nom absent du bulletin dans dix États), sept États partis avant l'investiture et quatre après Sumter, quatre États frontaliers,
+    Antietam (1862), Gettysburg (juillet 1863), Fort Monroe (mai 1861), Sherman et la terre annulée par Johnson (cité par une seule source), Ku Klux Klan, élection de 1876, base Fort Bragg nommée en 1918 d'après Braxton Bragg, 54e du Massachusetts (solde),
+    Douglass et Tubman (dates des portraits). Chiffres de l'ancienne fiche repris : recensement de 1860 (carte), 61 % du coton (texte, « plus de 60 % »), 179 000 soldats noirs (« près de 180 000 »), plus de 600 000 morts.
     **Fiche 03 « La ségrégation (Jim Crow) » en ligne** (6 décembre 2026, Premium, module `fiches/segregation.py`, images
     `etats-unis/images/segregation-*.webp`) : faite et mise en ligne directement à la demande du propriétaire (« à faire et à mettre en
     ligne »), sans planche sur la toile ; « À la une » (`une={'us': 3}`). Photos Commons : la recherche par l'API est souvent bloquée (429),
