@@ -2134,7 +2134,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 1",
 "titre": "La Morale",
 "url": "deuxieme_annee/philosophie/notion-1-morale.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/morale-hercule.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
