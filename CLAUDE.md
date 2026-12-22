@@ -2410,8 +2410,9 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   (la phrase et ses mots nouveaux à gauche, « Ta traduction » à droite, coche verte quand elle est écrite). **Le corrigé est une
   copie annotée** : note entourée de rouge, légende des types de faute présents (nombre et points perdus), chaque faute
   **soulignée en vagues à la couleur de son type** et numérotée, et dans la marge, au même numéro : type, points, la forme de
-  l'élève barrée → la bonne, la règle, « Pourquoi ? » à déplier (pourquoi, exemple), la leçon. Couleurs : grammaire orange,
-  gallicisme violet, faux-sens et contresens rose, barbarisme turquoise, oubli sable, orthographe gris, passage faux rouge.
+  l'élève barrée → la bonne, la règle, « Pourquoi ? » à déplier (pourquoi, exemple), la leçon. Couleurs (refaites le 22 décembre 2026, toutes différentes et de teintes éloignées, variables de `.t2` dans `themes-2.css`) :
+  passage faux rouge `#ff4f4f`, grammaire orange `#ff9a2e`, ponctuation jaune `#ffe14d`, contresens citron `#c3e34b`, barbarisme cyan `#22d3ee`,
+  oubli bleu `#5b8cff`, gallicisme violet `#a78bfa`, faux-sens rose `#ff6ec7`, orthographe gris `#9aa3b2` ; le vert reste aux cartes bien remployées.
   « La proposition » se déplie sous chaque phrase. **« Et maintenant ? »** : à gauche « Les mots utiles du texte » (aides et
   cartes, « ✓ dans tes cartes » pour celles que l'élève connaît déjà), à droite « Les mots où tu t'es trompé » : **seulement le
   vocabulaire** (faux-sens, contresens, gallicismes, barbarismes, chacun à sa couleur), jamais la grammaire ni la conjugaison
