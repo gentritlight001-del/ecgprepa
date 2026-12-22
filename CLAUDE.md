@@ -1965,6 +1965,16 @@ propriétaire (règle « maquette d'abord », section 1).
     `etats-unis/images/segregation-*.webp`) : faite et mise en ligne directement à la demande du propriétaire (« à faire et à mettre en
     ligne »), sans planche sur la toile ; « À la une » (`une={'us': 3}`). Photos Commons : la recherche par l'API est souvent bloquée (429),
     la page `Special:MediaSearch` et les pages `File:` répondent, puis télécharger l'original sur upload.wikimedia.org avec des pauses.
+    **Fiche 03 refaite en « cours complet » le 22 décembre 2026** (même méthode que les fiches 01 et 02 : `python3 outils/civi-express/cours/bati.py segregation`, module
+    `outils/civi-express/cours/segregation.py`, ancien module marqué `REMPLACEE`, page `la-segregation-jim-crow.html`). 6 chapitres : 1877, le Nord laisse faire le Sud (compromis, Rédempteurs, Jim Crow de Thomas Rice) ;
+    la Cour suprême donne sa caution (Plessy, « séparés mais égaux », Sweatt) ; le vote confisqué (plan du Mississippi, grand-père de Louisiane, Wilmington) ; la terreur et la fuite vers le Nord (Wells, Grande Migration,
+    clauses restrictives) ; le démantèlement 1954-1965 (Brown, Till, Montgomery, Selma, Civil Rights Act, Voting Rights Act) ; une ségrégation qui ne dit plus son nom (écoles de Rankin, arrêt Callais, élus noirs, Bottoms).
+    Cartes de côté : élection de 1876, Sweatt (Houston contre Austin), électeurs de Louisiane, lynchages (EJI), élus noirs à la Chambre. Les chiffres de Mississippi (6,7 % puis 59,8 %) et de la Grande Migration (6 millions)
+    de l'ancienne fiche ne sont plus dans le cours (colonnes trop longues). Photos neuves (Commons, domaine public, noms trouvés par l'agent de lecture web) : Hayes, Marshall et Nabrit devant la Cour suprême en 1954
+    (`George Edward Chalmer Hayes, Thurgood Marshall, and James Nabrit in 1954 winning Brown case.jpg`, date exacte non lue), portrait de Rutherford Hayes (`President Rutherford Hayes 1870 - 1880 Restored.jpg`), portrait de Keisha Lance Bottoms
+    (`Keisha Lance Bottoms.jpg`, « Official portrait, 2022 », auteur et licence non lus : à vérifier). Aucune photo de Plessy n'existe (le propriétaire de la fiche n'en a pas mis). Faits de l'ancienne fiche repris (vérifiés le 15 décembre 2026).
+    **De mémoire, à revérifier** : les « Rédempteurs », la séparation qui ne marque aucune infériorité sauf si les Noirs la ressentent ainsi (opinion de Plessy), le test d'interprétation de la Constitution au Mississippi, la clause du grand-père (avant 1867),
+    la date du retrait de Rankin (« fin juillet 2026 » : l'article est du 30 juillet), le titre de « Red Shirts » à Wilmington, des États qui ferment leurs écoles après Brown, « près de 58 % » de Noirs au Mississippi, Hayes président de 1877 à 1881.
     **Fiche 04 « Le New Deal » en ligne** (6 décembre 2026, Premium, module `fiches/newdeal.py`, images `etats-unis/images/newdeal-*.webp`,
     affiche WPA de Vera Bock en héros) : faite et mise en ligne directement, comme la fiche 03 ; « À la une » (`une={'us': 4}`).
     **Fiche 05 « La guerre froide » en ligne** (6 décembre 2026, Premium, module `fiches/guerrefroide.py`, images
