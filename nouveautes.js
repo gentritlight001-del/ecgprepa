@@ -2260,7 +2260,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 5",
 "titre": "Le Langage",
 "url": "deuxieme_annee/philosophie/notion-5-langage.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/langage-salon.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
