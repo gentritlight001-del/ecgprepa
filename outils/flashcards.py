@@ -320,7 +320,7 @@ def image_cours(chemin, texte):
 
 def photo_cours(chemin, texte):
     """Grande photo du chapitre (héros), pour l'en-tête du paquet dans l'espace flashcards."""
-    for motif in (r'class="ch-hero-media[^"]*"[^>]*>.*?<img[^>]+src="([^"]+)"', r'class="t-photo[^"]*"[^>]*><img[^>]+src="([^"]+)"'):
+    for motif in (r'<img class="ch-hero-media"[^>]*src="([^"]+)"', r'class="ch-hero-media[^"]*"[^>]*>.*?<img[^>]+src="([^"]+)"', r'class="t-photo[^"]*"[^>]*><img[^>]+src="([^"]+)"'):
         m = re.search(motif, texte, re.S)
         if m:
             img = image_site(chemin, m.group(1))

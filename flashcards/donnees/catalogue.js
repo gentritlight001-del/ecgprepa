@@ -1018,7 +1018,7 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Réponse",
   "lien": "deuxieme_annee/philosophie/notion-6-liberte.html",
   "img": "deuxieme_annee/philosophie/vignettes/chapitre-6.webp",
-  "photo": "deuxieme_annee/philosophie/vignettes/chapitre-6.webp",
+  "photo": "deuxieme_annee/philosophie/images/liberte-delacroix.webp",
   "parties": [
    {
     "id": "D",
@@ -1047,6 +1047,6 @@ window.ECG_FC_CATALOGUE = [
    }
   ],
   "n": 30,
-  "v": "6b2e0db224"
+  "v": "90e69badc6"
  }
 ];
