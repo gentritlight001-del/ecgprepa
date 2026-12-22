@@ -12,10 +12,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-12-22",
-  "img": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp",
-  "photo": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp",
+  "maj": "2026-12-23",
+  "img": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp",
+  "photo": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-23",
+    "nom": "Jour 4 · Cuba Is a “Failed State,” Says Rubio as Washington Tightens the Screws",
+    "n": 30,
+    "date": "2026-12-23",
+    "img": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp"
+   },
    {
     "id": "2026-12-22",
     "nom": "Jour 3 · Canada Tells Households to Keep Cash and 72 Hours of Supplies Against Cyberattacks",
@@ -38,8 +45,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
    }
   ],
-  "n": 87,
-  "v": "2da429086f"
+  "n": 116,
+  "v": "e46c6a4979"
  },
  {
   "id": "espagnol",
