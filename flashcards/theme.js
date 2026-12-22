@@ -268,7 +268,16 @@
       var etranger = toks.some(function (x) { return !z.lex[x]; });
       return etranger ? '<span class="entoure">' + esc(m) + '</span>' : esc(m);
     }
-    var out = '', ouvert = null, k = 0;
+    /* Mots oubliés : un signe d'insertion et le mot, à l'endroit où il manque (après le mot d'indice « apres » ; -1 = au début) */
+    var ajouts = {};
+    zones.forEach(function (z) {
+      (z.oublis || []).forEach(function (o) {
+        var i = -1;
+        if (o.apres) { var r = C.situer(brut, o.apres); if (!r) return; i = r[1]; }
+        (ajouts[i] = ajouts[i] || []).push('<span class="oubli c-' + esc(z.c) + '" title="Mot oublié">' + esc(o.mots) + '</span>');
+      });
+    });
+    var out = (ajouts[-1] || []).join(' ') + ((ajouts[-1] || []).length ? ' ' : ''), ouvert = null, k = 0;
     function fermer() {
       if (ouvert == null) return;
       var z = zones[ouvert], espace = /\u0001$/.test(out);
@@ -285,6 +294,7 @@
         if (z != null) { var c = zones[z].c; out += '<span class="c-' + esc(c) + '"><mark' + (c === 'bien' ? ' class="bien"' : '') + '>'; ouvert = z; }
       }
       out += z != null ? marque(zones[z], m) : esc(m);
+      if (ajouts[k - 1]) out += ' ' + ajouts[k - 1].join(' ');
     });
     fermer();
     return out.replace(/\u0001/g, ' ');
@@ -354,7 +364,9 @@
   }
   /* Passage non reconnu : seul le mot en trop est nommé ; le reste se lit sur la copie (passage souligné, mots entourés) */
   function manquants(p, k, brut, L) {
-    var trop = C.motEnTrop(p, k, brut);
+    var trop = C.motEnTrop(p, k, brut), oub = C.oublis(p, k, brut);
+    if (!trop && oub.length) return t(oub.length > 1 || / /.test(oub[0].mots) ? 'Mots oubliés : ' : 'Mot oublié : ') +
+      oub.map(function (o) { return '<b lang="' + L.lang + '">' + esc(o.mots) + '</b>'; }).join(', ') + t(', ajouté en rouge dans ta copie.');
     return trop ? t('Mot en trop : ') + '<b lang="' + L.lang + '">' + esc(trop) + '</b>' + t(', barré dans ta copie. Sans lui, ton passage serait juste.') : '';
   }
   function rang(p, r, i, R, L, num) {
@@ -375,11 +387,13 @@
         num++;
         var zp = C.zonePassage(p, k, brut), lex = C.lexiqueMorceau(mc), trop = C.motEnTrop(p, k, brut), der = zones[zones.length - 1];
         /* deux passages faux voisins sans passage reconnu entre eux partagent la même zone : un seul soulignement, deux numéros */
+        var oub = C.oublis(p, k, brut);
         if (der && der.c === 'faux' && der.passage === zp) {
+          der.oublis = (der.oublis || []).concat(oub);
           der.n += ', ' + num;
           Object.keys(lex).forEach(function (x) { der.lex[x] = 1; });
           der.trop = der.trop || trop;
-        } else if (zp) zones.push({ passage: zp, c: 'faux', n: String(num), lex: lex, trop: trop });
+        } else if (zp) zones.push({ passage: zp, c: 'faux', n: String(num), lex: lex, trop: trop, oublis: oub });
         notes.push(noteMarge(L, num, 'faux', nomType('faux'), mc.pts,
           t('« ' + mc.fr + ' »') + ' → <em lang="' + L.lang + '">' + esc(mc.en) + '</em>', manquants(p, k, brut, L),
           mc.pourquoi ? '<p>' + h(mc.pourquoi) + '</p>' : '', ''));
