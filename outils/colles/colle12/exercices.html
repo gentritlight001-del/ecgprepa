@@ -1,0 +1,79 @@
+<div class="top">Colle n° {{NUM}} · 2ECG1 · Mathématiques</div>
+<h1>Exercices traités</h1>
+<div class="sub">{{THEME}}</div>
+
+<div class="bloc">
+<h2><span class="n">1</span>Espérance de la loi binomiale, de deux manières <span class="ref">(ex. 3.2 q. 3, remarque 1 p. 6)</span></h2>
+<p><b>Énoncé.</b> Soit \(X \hookrightarrow \mathscr{B}(n, p)\), \(q = 1 - p\). \(X(\Omega)\) est fini, donc \(X\) admet une espérance.</p>
+<p><b>Avec la définition.</b> Pour \(k \in [\![1, n]\!]\), \(k\binom{n}{k} = n\binom{n-1}{k-1}\) (formule « du pion »). Le terme \(k = 0\) est nul, d'où, en posant \(j = k - 1\) puis par la formule du binôme :
+\[\mathbb{E}(X) = \sum_{k=1}^{n} k\binom{n}{k} p^k q^{n-k} = np \sum_{j=0}^{n-1} \binom{n-1}{j} p^j q^{n-1-j} = np\,(p + q)^{n-1} = np.\]</p>
+<p><b>Avec la linéarité.</b> Soient \(X_1, \dots, X_n\) indépendantes de même loi \(\mathscr{B}(p)\) : \(S = X_1 + \dots + X_n\) suit la loi \(\mathscr{B}(n, p)\), donc \(X\) et \(S\) ont même loi, donc même espérance (l'espérance ne dépend que de la loi). Par linéarité :
+\[\mathbb{E}(X) = \mathbb{E}(S) = \mathbb{E}(X_1) + \dots + \mathbb{E}(X_n) = n \times p.\]</p>
+<p class="ccl">\(\mathbb{E}(X) = np\).</p>
+<div class="attn">On n'écrit pas \(X = X_1 + \dots + X_n\) : \(X\) est donnée, on sait seulement qu'elle a <b>même loi</b> qu'une telle somme. La linéarité ne demande pas l'indépendance ; c'est la loi de \(S\) qui l'utilise.</div>
+</div>
+
+<div class="bloc">
+<h2><span class="n">2</span>Simuler une variable de loi géométrique avec <code>rd.random()</code> <span class="ref">(rappels de cours, ex. 2.2)</span></h2>
+<p><b>Idée.</b> Si \(U\) suit la loi uniforme sur \([0, 1]\), \(\mathbb{P}(U &lt; p) = p\) : le test <code>rd.random() &lt; p</code> réalise une épreuve de Bernoulli de paramètre \(p\), et des appels successifs donnent des épreuves indépendantes. On répète jusqu'au premier succès et l'on renvoie son rang : c'est la situation typique de la loi \(\mathscr{G}(p)\).</p>
+<pre>import numpy.random as rd
+
+def geometrique(p):
+    n = 1                      # rang de l'épreuve en cours
+    while rd.random() &gt;= p:    # échec (probabilité 1 - p)
+        n = n + 1              # on passe à l'épreuve suivante
+    return n                   # rang du premier succès</pre>
+<p class="ccl">La fonction renvoie une réalisation d'une variable de loi \(\mathscr{G}(p)\).</p>
+<div class="attn">Compter à partir de 1, pas de 0 (\(\mathscr{G}(p)\) prend ses valeurs dans \(\mathbb{N}^*\)) ; et tirer un <b>nouveau</b> nombre à chaque tour (appeler <code>rd.random()</code> dans la condition de la boucle, pas une seule fois avant). La boucle s'arrête presque sûrement.</div>
+</div>
+
+<div class="bloc">
+<h2><span class="n">3</span>Les lapereaux : \(\mathbb{E}(X)\) par la formule de l'espérance totale <span class="ref">(ex. 3.6)</span></h2>
+<p><b>Énoncé.</b> \(N \hookrightarrow \mathscr{P}(\lambda)\) est le nombre de lapereaux d'un couple de lapins ; chaque naissance donne une femelle avec la probabilité \(p \in \, ]0, 1[\), les sexes étant mutuellement indépendants. \(X\) est le nombre de femelles. Calculer \(\mathbb{E}(X)\).</p>
+<p><b>Système complet.</b> \(N(\Omega) = \mathbb{N}\), donc \(\big((N = n)\big)_{n \in \mathbb{N}}\) est un système complet d'événements, tous de probabilité \(e^{-\lambda}\frac{\lambda^n}{n!} \neq 0\).</p>
+<p><b>Loi de \(X\) sachant \((N = n)\).</b> Soit \(n \in \mathbb{N}^*\). Sachant \((N = n)\), \(X\) compte les succès (« c'est une femelle ») dans \(n\) épreuves de Bernoulli indépendantes de paramètre \(p\) : \(X\) suit la loi \(\mathscr{B}(n, p)\) pour la probabilité \(\mathbb{P}_{(N = n)}\), donc \(\mathbb{E}(X \mid N = n) = np\). Pour \(n = 0\), \(X\) est nulle et \(\mathbb{E}(X \mid N = 0) = 0 = 0 \times p\) : la formule reste vraie.</p>
+<p><b>Convergence.</b> \(X\) est à valeurs positives, donc \(|X| = X\), et \(\mathbb{E}(X \mid N = n)\,\mathbb{P}(N = n) = p \times n\,\mathbb{P}(N = n)\). La série \(\sum n\,\mathbb{P}(N = n)\) converge, car \(N\) admet une espérance, égale à \(\lambda\). Donc \(X\) admet une espérance et :
+\[\mathbb{E}(X) = \sum_{n=0}^{+\infty} \mathbb{E}(X \mid N = n)\,\mathbb{P}(N = n) = p \sum_{n=0}^{+\infty} n\,\mathbb{P}(N = n) = p\,\mathbb{E}(N).\]</p>
+<p class="ccl">\(\mathbb{E}(X) = \lambda p\).</p>
+<div class="attn">Ne pas écrire « \(X \hookrightarrow \mathscr{B}(N, p)\) » : \(N\) est aléatoire. C'est seulement <b>sachant</b> \((N = n)\) que \(X\) suit une loi binomiale. Et ne pas oublier le cas \(n = 0\).</div>
+</div>
+
+<div class="bloc">
+<h2><span class="n">4</span>Loi du nombre d'échecs avant le 2<sup>e</sup> succès <span class="ref">(ex. 12, cas \(r = 2\))</span></h2>
+<p><b>Énoncé.</b> On répète des épreuves de Bernoulli indépendantes de même paramètre \(p \in \, ]0, 1[\), \(q = 1 - p\). \(X\) est le nombre d'échecs obtenus avant le 2<sup>e</sup> succès. Déterminer la loi de \(X\).</p>
+<p><b>Traduire l'événement.</b> \(X\) prend ses valeurs dans \(\mathbb{N}\). Soit \(n \in \mathbb{N}\). \((X = n)\) signifie que le 2<sup>e</sup> succès arrive après \(n\) échecs et 1 succès, donc à l'épreuve de rang \(n + 2\). Autrement dit :</p>
+<ul>
+<li>les \(n + 1\) premières épreuves donnent <b>exactement un succès</b> (événement \(A_n\)) ;</li>
+<li>l'épreuve de rang \(n + 2\) est un succès (événement \(S_{n+2}\)).</li>
+</ul>
+<div class="mx" style="justify-content:center"><div style="flex:0 0 auto"><svg width="330" height="62" viewBox="0 0 330 62"><rect x="8" y="6" width="46" height="24" rx="3" fill="#f1f2f4" stroke="#474d57" stroke-width="0.8"/><text x="31" y="22" text-anchor="middle" style="font-family:Arial;font-style:normal;font-size:9px;fill:#474d57">échec</text><rect x="60" y="6" width="46" height="24" rx="3" fill="#f1f2f4" stroke="#474d57" stroke-width="0.8"/><text x="83" y="22" text-anchor="middle" style="font-family:Arial;font-style:normal;font-size:9px;fill:#474d57">échec</text><rect x="112" y="6" width="46" height="24" rx="3" fill="#474d57" stroke="#474d57" stroke-width="0.8"/><text x="135" y="22" text-anchor="middle" style="font-family:Arial;font-style:normal;font-size:9px;fill:#fff">succès</text><rect x="164" y="6" width="46" height="24" rx="3" fill="#f1f2f4" stroke="#474d57" stroke-width="0.8"/><text x="187" y="22" text-anchor="middle" style="font-family:Arial;font-style:normal;font-size:9px;fill:#474d57">échec</text><rect x="216" y="6" width="46" height="24" rx="3" fill="#f1f2f4" stroke="#474d57" stroke-width="0.8"/><text x="239" y="22" text-anchor="middle" style="font-family:Arial;font-style:normal;font-size:9px;fill:#474d57">échec</text><rect x="268" y="6" width="46" height="24" rx="3" fill="#474d57" stroke="#474d57" stroke-width="0.8"/><text x="291" y="22" text-anchor="middle" style="font-family:Arial;font-style:normal;font-size:9px;fill:#fff">succès</text><path d="M8 36 v5 H262 v-5" fill="none" stroke="#474d57" stroke-width="0.8"/><text x="135" y="54" text-anchor="middle">n + 1 épreuves, un seul succès (ici n = 4)</text><text x="291" y="44" text-anchor="middle">rang n + 2</text></svg></div></div>
+<p><b>Calcul.</b> Le nombre de succès au cours des \(n + 1\) premières épreuves suit la loi \(\mathscr{B}(n + 1, p)\), donc \(\mathbb{P}(A_n) = \binom{n+1}{1} p\,q^n = (n + 1)\,p\,q^n\). Les épreuves étant indépendantes, \(A_n\) et \(S_{n+2}\) le sont aussi :
+\[\mathbb{P}(X = n) = \mathbb{P}(A_n \cap S_{n+2}) = (n + 1)\,p\,q^n \times p.\]</p>
+<p class="ccl">\(X(\Omega) = \mathbb{N}\) et, pour tout \(n \in \mathbb{N}\), \(\mathbb{P}(X = n) = (n + 1)\,p^2 q^n\).</p>
+<p><b>Vérification.</b> Série géométrique dérivée, avec \(0 &lt; q &lt; 1\) : \(\sum_{n=0}^{+\infty} (n + 1)q^n = \frac{1}{(1 - q)^2} = \frac{1}{p^2}\), donc \(\sum_{n=0}^{+\infty} \mathbb{P}(X = n) = 1\). L'événement « moins de deux succès dans toute la suite d'épreuves » est donc de probabilité nulle.</p>
+<div class="attn">Le coefficient est \(\binom{n+1}{1}\), pas \(\binom{n+2}{2}\) : la dernière épreuve est forcément un succès, seule la place du <b>premier</b> succès est libre.</div>
+</div>
+
+<div class="bloc">
+<h2><span class="n">5</span>Variance de la loi binomiale <span class="ref">(prop. 12, point 3)</span></h2>
+<p><b>Idée.</b> Calculer \(\mathbb{E}\big(X(X - 1)\big)\) par transfert : le facteur \(k(k - 1)\) se simplifie avec \(\binom{n}{k}\).</p>
+<p><b>Calcul.</b> Soit \(X \hookrightarrow \mathscr{B}(n, p)\), \(q = 1 - p\). \(X(\Omega)\) est fini : \(X\) admet une variance. On suppose \(n \geqslant 2\). En appliquant deux fois \(k\binom{n}{k} = n\binom{n-1}{k-1}\), on a, pour \(k \in [\![2, n]\!]\), \(k(k - 1)\binom{n}{k} = n(n - 1)\binom{n-2}{k-2}\). Les termes \(k = 0\) et \(k = 1\) sont nuls ; on pose \(j = k - 2\) :
+\[\begin{aligned}\mathbb{E}\big(X(X - 1)\big) &= \sum_{k=2}^{n} k(k - 1)\binom{n}{k} p^k q^{n-k} = n(n - 1)p^2 \sum_{j=0}^{n-2} \binom{n-2}{j} p^j q^{n-2-j} \\ &= n(n - 1)p^2\,(p + q)^{n-2} = n(n - 1)p^2.\end{aligned}\]
+Pour \(n = 1\), \(X(X - 1) = 0\) : la formule reste vraie.</p>
+<p><b>Conclusion.</b> \(X^2 = X(X - 1) + X\), donc \(\mathbb{E}(X^2) = n(n - 1)p^2 + np\). Par la formule de Koenig-Huygens :
+\[\mathbb{V}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2 = n^2p^2 - np^2 + np - n^2p^2 = np - np^2 = np(1 - p).\]</p>
+<p class="ccl">\(\mathbb{V}(X) = np(1 - p) = npq\).</p>
+</div>
+
+<div class="bloc">
+<h2><span class="n">6</span>Variance de la loi de Poisson <span class="ref">(prop. 12, point 5)</span></h2>
+<p><b>Idée.</b> La même : \(n(n - 1)\) se simplifie avec \(n!\). On suppose connu \(\mathbb{E}(X) = \lambda\).</p>
+<p><b>Existence et calcul.</b> Soit \(X \hookrightarrow \mathscr{P}(\lambda)\). Pour \(n \geqslant 2\) :
+\[n(n - 1)\,\mathbb{P}(X = n) = e^{-\lambda}\,n(n - 1)\frac{\lambda^n}{n!} = \lambda^2 e^{-\lambda}\,\frac{\lambda^{n-2}}{(n - 2)!}.\]
+C'est, à une constante près, le terme général d'une série exponentielle convergente ; les termes étant positifs, la convergence est absolue. Par le théorème de transfert, \(X(X - 1)\) admet une espérance et, les termes \(n = 0\) et \(n = 1\) étant nuls :
+\[\mathbb{E}\big(X(X - 1)\big) = \lambda^2 e^{-\lambda} \sum_{n=2}^{+\infty} \frac{\lambda^{n-2}}{(n - 2)!} = \lambda^2 e^{-\lambda}\,e^{\lambda} = \lambda^2.\]</p>
+<p><b>Conclusion.</b> \(X^2 = X(X - 1) + X\) admet une espérance comme somme de deux variables qui en admettent une, donc \(X\) admet une variance, et \(\mathbb{E}(X^2) = \lambda^2 + \lambda\). Par la formule de Koenig-Huygens :
+\[\mathbb{V}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2 = \lambda^2 + \lambda - \lambda^2 = \lambda.\]</p>
+<p class="ccl">\(\mathbb{V}(X) = \lambda\).</p>
+<div class="attn">Justifier la convergence <b>avant</b> d'écrire la somme infinie : \(X(\Omega) = \mathbb{N}\) est infini, l'existence de la variance n'est pas automatique (contrairement à la loi binomiale).</div>
+</div>
