@@ -94,10 +94,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Allemand",
   "lien": "premiere_annee/langues/allemand/quotidien/index.html",
   "revoir": "ecg-allemand-quotidien-a-revoir",
-  "maj": "2026-10-27",
-  "img": "actualites/de/images/ouverture-oktoberfest-munich.webp",
-  "photo": "actualites/de/images/ouverture-oktoberfest-munich.webp",
+  "maj": "2026-12-23",
+  "img": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp",
+  "photo": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-23",
+    "nom": "Jour 2 · Der Bundesrat will ein AfD-Verbot prüfen lassen",
+    "n": 30,
+    "date": "2026-12-23",
+    "img": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp"
+   },
    {
     "id": "2026-10-27",
     "nom": "Jour 1 · Zwei Schläge zum Auftakt der Wiesn",
@@ -106,8 +113,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/de/images/ouverture-oktoberfest-munich.webp"
    }
   ],
-  "n": 30,
-  "v": "c4d0b36245"
+  "n": 60,
+  "v": "59e0e4c3d6"
  },
  {
   "id": "hgg1-ch1",
