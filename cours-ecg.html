@@ -381,20 +381,13 @@
     montrer(l);
   });
 
-  // ─── Mes flashcards : cartes à revoir aujourd'hui (même calcul que la pastille du menu, auth.js) ───
-  try {
-    var moi = window.ECGAuth && ECGAuth.current && ECGAuth.current();
-    var fc = moi && moi.email && lireJSON('ecg-flashcards:v1:' + moi.email, null), n = 0;
-    if (fc && fc.srs && Array.isArray(fc.mes)) {
-      var fin = new Date(); fin.setHours(23, 59, 59, 999); fin = fin.getTime();
-      var mes = {}; fc.mes.forEach(function (id) { mes[id] = 1; });
-      Object.keys(fc.srs).forEach(function (k) {
-        var st = fc.srs[k];
-        if (st && st.s && st.d <= fin && mes[k.split('/')[0]] && !(fc.ign && fc.ign[k])) n++;
-      });
-      $('fc-action').textContent = n ? n + ' à revoir →' : 'Réviser →';
-    } else if (!fc || !fc.mes || !fc.mes.length) $('fc-action').textContent = 'Découvrir →';
-  } catch (e) {}
+  // ─── Mes flashcards : cartes à revoir aujourd'hui (compteur commun de flashcards/synchro.js) ───
+  function fcAction() {
+    var c = window.ECGFlashSync && ECGFlashSync.compte;
+    if (c) $('fc-action').textContent = c.total ? c.total + ' à revoir →' : Object.keys(c.paquets).length ? 'Réviser →' : 'Découvrir →';
+  }
+  fcAction();
+  document.addEventListener('ecg:flashcards', fcAction);
 })();
 </script>
 </body>

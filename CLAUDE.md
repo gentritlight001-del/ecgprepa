@@ -2353,6 +2353,10 @@ du jour). L'ancienne adresse `premiere_annee/langues/flashcards/index.html` renv
   **Progression des langues remise à zéro pour tous le 22 décembre 2026** (choix du propriétaire, anciens mots supprimés) : `RAZ` et
   `remettreAZero` de `synchro.js` effacent, au passage de chaque élève, les cartes d'anglais, d'espagnol et d'allemand notées avant cette
   heure (navigateur et compte), rien d'autre. Ne pas les retirer : un appareil resté longtemps fermé ramènerait l'ancienne progression.
+  **« N à revoir » : un seul calcul pour tout le site** (22 décembre 2026) : `ECGFlashSync.compte` (`calculer` de `synchro.js`, même règle que
+  `stats` de `flashcards.js` : cartes qui existent encore, parties cochées, thèmes comptés avec leur langue), lu par la pastille du menu,
+  `cours-ecg.html` et les espaces de langues, et annoncé par l'événement `ecg:flashcards`. Il lit `donnees/cartes.json`, écrit par
+  `outils/flashcards.py`. Ne jamais recompter `D.srs` ailleurs.
 - **Pages du jour de langues** : sous les listes de vocabulaire, le cadre `.fc-ajout` (`quotidien.js`, `quotidien.css`) **coche
   ce jour** dans le paquet de la langue (et ajoute le paquet à « Mes paquets » s'il n'y est pas) : bouton « Ajouter ce jour à
   mes flashcards », puis « Jour N ajouté à vos flashcards » et « Réviser mes flashcards → ».
