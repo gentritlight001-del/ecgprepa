@@ -1,0 +1,212 @@
+"""Cours complet « Le Brésil et le Mercosur » (fiche 09 de l'Argentine), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py armercosur`. Base : ancien chapitre civi-argentine-9 et
+recherches de décembre 2026 (dont le sommet de Montevideo des 3 et 4 décembre).
+"""
+IM = 'images/'
+ACT = '../../../../actualites/es/images/'
+
+META = dict(fichier='le-bresil-et-le-mercosur', langue='espagnol', dossier='Argentine', fil=('Argentine', 'Mercosur'),
+  titre=("Le Brésil et le Mercosur · Civilisation hispanophone", "Brasil y el Mercosur · Civilización hispánica"),
+  og="Le Brésil et le Mercosur", photo=IM + 'mercosur-heros.webp', pays='Argentine', accent='#1b5e5e', gauche=3,
+  desc=("Cours complet sur l'Argentine et le Brésil : rivalité, Mercosur, échanges, accord avec l'Union européenne "
+        "et duel Lula-Milei, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=44,
+  kick=('Civilisation hispanophone · Argentine · Fiche 09', 'Civilización hispánica · Argentina · Ficha 09'),
+  h1=("Le Brésil<br>et le Mercosur", 'Brasil<br>y el Mercosur'),
+  chapo=("Longtemps rivaux, l'Argentine et le Brésil se sont rapprochés dans les années 1980 et ont fondé le <strong>Mercosur</strong> en 1991. Le voisin reste son premier partenaire sud-américain. Aujourd'hui, Lula et Milei s'opposent sur tout, y compris sur le droit de négocier seul.",
+         "Durante mucho tiempo rivales, Argentina y Brasil se acercaron en los años ochenta y fundaron el <strong>Mercosur</strong> en 1991. El vecino sigue siendo su primer socio sudamericano. Hoy Lula y Milei discrepan en todo, incluso sobre el derecho a negociar por separado."),
+  quote=("« Qui veut faire partie du Mercosur doit <span style=\"white-space: nowrap\">le respecter. »</span>",
+         "«Quien quiera formar parte del Mercosur debe <span style=\"white-space: nowrap\">respetarlo».</span>"),
+  qsrc=("Lula, le 5 décembre 2026, d'après la presse (traduit)", "Lula, el 5 de diciembre de 2026, según la prensa"),
+  img=IM + 'mercosur-heros.webp', pos='50% 30%',
+  alt=("Vue aérienne d'un grand bâtiment blanc au bord de l'eau", "Vista aérea de un gran edificio blanco junto al agua"),
+  cap=("Le siège du Mercosur, à Montevideo.", "La sede del Mercosur, en Montevideo."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("De rivaux à partenaires", "De rivales a socios"), ("Le Mercosur depuis 1991.", "El Mercosur desde 1991.")),
+    (("Un bloc imparfait", "Un bloque imperfecto"), ("Union douanière à exceptions.", "Unión aduanera con excepciones.")),
+    (("Un duel politique", "Un pulso político"), ("Lula contre Milei.", "Lula contra Milei.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("La rivalité", "La rivalidad"),
+  subs=[
+    (("Deux géants voisins", "Dos gigantes vecinos"),
+     ["Le Brésil, ancienne colonie portugaise, et l'Argentine, héritière de l'Espagne, ont longtemps rivalisé pour la <strong>primauté</strong> en Amérique du Sud. Leurs armées se méfiaient l'une de l'autre et construisaient des plans de guerre. La frontière, les fleuves du bassin de la Plata et le prestige nourrissaient ce face-à-face, qui freinait les échanges entre deux marchés pourtant voisins. La méfiance dure des décennies.",
+      "Brasil, antigua colonia portuguesa, y Argentina, heredera de España, rivalizaron durante mucho tiempo por la <strong>primacía</strong> en América del Sur. Sus ejércitos desconfiaban el uno del otro y preparaban planes de guerra. La frontera, los ríos de la cuenca del Plata y el prestigio alimentaban ese pulso, que frenaba el comercio entre dos mercados vecinos. La desconfianza dura décadas. Era tensión."]),
+    (("La course au nucléaire", "La carrera nuclear"),
+     ["Dans les années 1970, les deux pays développent des programmes <strong>nucléaires</strong> sous dictature, soupçonnés de viser l'arme. Le rapprochement commence quand la démocratie revient : la déclaration d'Iguaçu de 1985, signée par Alfonsín et Sarney, ouvre la confiance. Des visites réciproques des installations et un système commun de contrôle transforment une menace en coopération. C'est un tournant majeur de la région.",
+      "En los años setenta ambos países desarrollan programas <strong>nucleares</strong> bajo dictadura, sospechosos de buscar el arma. El acercamiento empieza con la democracia: la Declaración de Iguazú de 1985, firmada por Alfonsín y Sarney, abre la confianza. Visitas mutuas a las instalaciones y un sistema común de control convierten una amenaza en cooperación. Es un giro decisivo para la región. Fue histórico."]),
+    (("Le traité de 1991", "El Tratado de 1991"),
+     ["Le <strong>26 mars 1991</strong>, l'Argentine, le Brésil, le Paraguay et l'Uruguay signent à Asunción la création du Mercosur, le marché commun du Sud. L'objectif est la libre circulation des biens, des services et des facteurs de production. La Bolivie est devenue membre à part entière en 2024 ; le Venezuela, entré en 2012, est suspendu depuis 2016 pour ses manquements.",
+      "El <strong>26 de marzo de 1991</strong> Argentina, Brasil, Paraguay y Uruguay firman en Asunción la creación del Mercosur, el Mercado Común del Sur. El objetivo es la libre circulación de bienes, servicios y factores de producción. Bolivia es miembro pleno desde 2024; Venezuela, que entró en 2012, está suspendida desde 2016 por sus incumplimientos. El bloque crece despacio. Sigue creciendo."]),
+  ],
+  side=[
+    ('fig', IM + 'mercosur-atucha.webp', ("Une centrale nucléaire au bord d'un fleuve", "Una central nuclear junto a un río"),
+       ("La centrale nucléaire d'Atucha, en Argentine.", "La central nuclear de Atucha, en Argentina.")),
+    ('lignes', ("Membres", "Miembros"),
+       [(("Fondateurs (1991)", "Fundadores (1991)"), ("4", "4"), 100, '#1b5e5e'), (("Bolivie (2024)", "Bolivia (2024)"), ("+1", "+1"), 25, '#9db4de')],
+       ("Venezuela suspendu", "Venezuela suspendida")),
+    ('texte', ("Mercosur", "Mercosur"),
+       [("Marché commun du Sud, bloc d'intégration économique sud-américain", "Mercado Común del Sur, bloque de integración sudamericano")],
+       ("Définition", "Definición")),
+  ],
+  ret=("La démocratie transforme deux rivaux en partenaires.",
+       "La democracia convierte a dos rivales en socios."),
+),
+dict(
+  t=("Un bloc imparfait", "Un bloque imperfecto"),
+  subs=[
+    (("Une union douanière", "Una unión aduanera"),
+     ["Le Mercosur applique un <strong>tarif extérieur commun</strong> aux produits venus d'ailleurs, mais avec de nombreuses exceptions. Il n'y a ni monnaie unique, ni parlement aux pouvoirs forts, ni cour de justice comparable à celle de l'Union européenne. Les décisions se prennent par consensus des gouvernements. Le bloc est souvent décrit comme une union douanière « imparfaite ». Les réformes restent bloquées.",
+      "El Mercosur aplica un <strong>arancel externo común</strong> a los productos de fuera, pero con muchas excepciones. No hay moneda única, ni un parlamento con grandes poderes, ni un tribunal comparable al de la Unión Europea. Las decisiones se toman por consenso de los gobiernos. Se lo describe a menudo como una unión aduanera «imperfecta». Las reformas siguen bloqueadas. Es una limitación."]),
+    (("L'automobile, moteur", "El automóvil como motor"),
+     ["Le commerce entre les deux grands est dominé par l'<strong>automobile</strong> : voitures, camions et pièces circulent sous un régime spécial. Une usine argentine fournit des composants à un montage brésilien et inversement. Cette dépendance est une force et une fragilité : quand l'un entre en récession, l'autre souffre aussitôt. La concurrence chinoise bouscule aujourd'hui ce lien. Le commerce reste très sensible aux crises.",
+      "El comercio entre los dos grandes está dominado por el <strong>automóvil</strong>: coches, camiones y piezas circulan bajo un régimen especial. Una fábrica argentina suministra piezas a un montaje brasileño y viceversa. Esa dependencia es fuerza y fragilidad: cuando uno entra en recesión, el otro sufre enseguida. La competencia china está sacudiendo hoy el vínculo. El comercio sigue muy sensible a las crisis."]),
+    (("Les frictions", "Las fricciones"),
+     ["Les crises monétaires cassent l'élan : la dévaluation brésilienne de <strong>1999</strong> puis l'effondrement argentin de 2001 font chuter les échanges. Chaque pays protège alors ses industries par des licences d'importation ou des quotas, contraires à l'esprit du bloc. Le Paraguay et l'Uruguay se plaignent de peser peu face aux deux géants et réclament de la flexibilité. Les tensions sont permanentes.",
+      "Las crisis monetarias frenan el impulso: la devaluación brasileña de <strong>1999</strong> y el hundimiento argentino de 2001 desploman el comercio. Cada país protege entonces sus industrias con licencias o cupos, contrarios al espíritu del bloque. Paraguay y Uruguay se quejan de pesar poco frente a los dos gigantes y piden flexibilidad. Las tensiones son permanentes. Vuelven a menudo cada año."]),
+  ],
+  side=[
+    ('lignes', ("Brésil vers Argentine", "De Brasil a Argentina"),
+       [(("Exportations 2025", "Exportaciones de 2025"), ("18,1 Md$", "18 100 M"), 100, '#1b5e5e'), (("Hausse sur un an", "Alza anual"), ("31,4 %", "31,4 %"), 31, '#9db4de')],
+       ("Ministère brésilien du Commerce", "Ministerio de Comercio de Brasil")),
+    ('texte', ("Tarif extérieur commun", "Arancel externo común"),
+       [("Même droit de douane appliqué par tous les membres aux produits extérieurs", "El mismo arancel que aplican todos los miembros a los productos de fuera")],
+       ("Définition", "Definición")),
+    ('fig', IM + 'mercosur-cumbre06.webp', ("Une grande salle de sommet avec une longue table", "Una gran sala de cumbre con una larga mesa"),
+       ("Un sommet du Mercosur à Córdoba, en 2006.", "Una cumbre del Mercosur en Córdoba, en 2006.")),
+  ],
+  ret=("Le Mercosur intègre les échanges sans devenir une Union.",
+       "El Mercosur integra el comercio sin convertirse en una Unión."),
+),
+dict(
+  t=("Des cycles politiques", "Ciclos políticos"),
+  subs=[
+    (("Kirchner et Lula", "Kirchner y Lula"),
+     ["Dans les années 2000, <strong>Néstor Kirchner</strong> et <strong>Lula</strong> partagent une vision : intégration régionale et méfiance envers Washington. Au sommet de Mar del Plata, en 2005, ils rejettent la zone de libre-échange des Amériques voulue par les États-Unis. Le Mercosur devient un forum politique, avec le Venezuela de Chávez, mais avance peu sur le commerce extérieur. La priorité est politique.",
+      "En los años 2000 <strong>Néstor Kirchner</strong> y <strong>Lula</strong> comparten una visión: integración regional y recelo ante Washington. En la cumbre de Mar del Plata, en 2005, rechazan el Área de Libre Comercio de las Américas impulsada por Estados Unidos. El Mercosur se vuelve foro político, con la Venezuela de Chávez, pero avanza poco en el comercio exterior. La prioridad es política. La economía viene después."]),
+    (("Le virage libéral", "El giro liberal"),
+     ["Avec Mauricio Macri et Michel Temer, après 2015, la priorité redevient l'ouverture. Le Venezuela est suspendu au nom de la <strong>clause démocratique</strong>. Les négociations avec l'Union européenne reprennent et aboutissent à un premier accord politique en 2019, bloqué ensuite par des critiques environnementales et agricoles, notamment de la France, et des désaccords entre Européens. Les négociations durent depuis plus de vingt ans.",
+      "Con Mauricio Macri y Michel Temer, después de 2015, vuelve la prioridad de la apertura. Se suspende a Venezuela en nombre de la <strong>cláusula democrática</strong>. Las negociaciones con la Unión Europea se reanudan y logran en 2019 un primer acuerdo político, bloqueado luego por críticas ambientales y agrícolas, sobre todo de Francia, y por divisiones europeas. Las negociaciones duran más de veinte años. La ratificación sigue pendiente."]),
+    (("L'accord avec l'Europe", "El acuerdo con Europa"),
+     ["L'accord UE-Mercosur, conclu politiquement en décembre 2024, est signé à Asunción le <strong>17 janvier 2026</strong>. Le Parlement européen saisit alors la Cour de justice, ce qui retarde la ratification définitive, mais le volet commercial s'applique de façon provisoire depuis le 1er mai 2026. Les quotas agricoles partagés entre les quatre fondateurs restent un sujet de dispute. Le dossier reste ouvert.",
+      "El acuerdo UE-Mercosur, concluido políticamente en diciembre de 2024, se firma en Asunción el <strong>17 de enero de 2026</strong>. El Parlamento Europeo recurre entonces al Tribunal de Justicia, lo que retrasa la ratificación definitiva, pero la parte comercial se aplica provisionalmente desde el 1 de mayo de 2026. El reparto de los cupos agrícolas entre los cuatro fundadores sigue en disputa. El acuerdo todavía genera recelos en Europa."]),
+  ],
+  side=[
+    ('lignes', ("Accord UE-Mercosur", "Acuerdo UE-Mercosur"),
+       [(("Premier accord politique", "Primer acuerdo"), ("2019", "2019"), 40, '#9db4de'), (("Signature", "Firma"), ("janv. 2026", "ene. 2026"), 90, '#1b5e5e'), (("Application provisoire", "Aplicación provisional"), ("mai 2026", "mayo 2026"), 100, '#14213d')],
+       ("Union européenne", "Unión Europea")),
+    ('texte', ("Clause démocratique", "Cláusula democrática"),
+       [("Le protocole d'Ushuaia (1998) permet de suspendre un membre qui rompt l'ordre démocratique", "El Protocolo de Ushuaia (1998) permite suspender a un miembro que rompa el orden democrático")],
+       ("Définition", "Definición")),
+    ('texte', ("ALCA", "ALCA"),
+       [("Zone de libre-échange des Amériques, projet américain rejeté en 2005", "Área de Libre Comercio de las Américas, proyecto estadounidense rechazado en 2005")],
+       ("Sigle", "Sigla")),
+  ],
+  ret=("Le bloc avance ou recule selon la couleur des gouvernements.",
+       "El bloque avanza o retrocede según el color de los gobiernos."),
+),
+dict(
+  t=("Lula contre Milei", "Lula contra Milei"),
+  subs=[
+    (("Une rupture personnelle", "Una ruptura personal"),
+     ["Javier Milei traite Lula de « communiste » et de « corrompu » et a longtemps évité de le rencontrer. Lula, <strong>réélu en octobre 2026</strong> avec 51,8 % des voix contre Flávio Bolsonaro, ne lui pardonne pas. Au sommet de Montevideo, les 3 et 4 décembre 2026, les deux hommes siègent à la même table sans se saluer. Les ambassades continuent pourtant à travailler.",
+      "Javier Milei llama a Lula «comunista» y «corrupto» y ha evitado reunirse con él. Lula, <strong>reelegido en octubre de 2026</strong> con el 51,8 % frente a Flávio Bolsonaro, no se lo perdona. En la cumbre de Montevideo, el 3 y 4 de diciembre de 2026, se sientan a la misma mesa sin saludarse. Las embajadas siguen trabajando, sin embargo. El clima es tenso."]),
+    (("Négocier seul ?", "¿Negociar solo?"),
+     ["Milei a signé en février 2026 un accord de commerce avec les États-Unis et réclame l'adhésion à un grand traité du Pacifique. Le Brésil juge ces démarches incompatibles avec le tarif commun et menace de négocier <strong>seul</strong> à son tour et de durcir les règles d'origine. Milei refuse qu'un partenaire dispose d'un droit de veto. La déclaration finale évite le sujet.",
+      "Milei firmó en febrero de 2026 un acuerdo comercial con Estados Unidos y pide ingresar en un gran tratado del Pacífico. Brasil considera esos pasos incompatibles con el arancel común y amenaza con negociar <strong>solo</strong> a su vez y endurecer las reglas de origen. Milei rechaza que un socio tenga derecho de veto. La declaración final evita el tema. El desacuerdo queda pendiente. Nadie cede por ahora."]),
+    (("La présidence tournante", "La presidencia rotativa"),
+     ["À Montevideo, l'Uruguay transmet la présidence du bloc à l'<strong>Argentine</strong> pour six mois. Milei pourra proposer plus de flexibilité, mais il a besoin des autres pour agir. Le Paraguay soutient plutôt le Brésil ; l'Uruguay, petit pays, réclame de l'oxygène sans quitter le bloc. Personne ne propose officiellement d'en sortir : le coût serait trop élevé. L'équilibre est fragile. La suite reste ouverte.",
+      "En Montevideo Uruguay traspasa la presidencia del bloque a <strong>Argentina</strong> por seis meses. Milei podrá proponer más flexibilidad, pero necesita a los demás para actuar. Paraguay apoya más bien a Brasil; Uruguay, país pequeño, pide oxígeno sin salir del bloque. Nadie propone oficialmente abandonarlo: el coste sería demasiado alto. El equilibrio es frágil. El coste sería enorme y el riesgo también. Por eso nadie rompe del todo."]),
+  ],
+  side=[
+    ('fig', ACT + 'mercosur-sommet-montevideo-2026.webp', ("Les dirigeants du Mercosur en sommet", "Los dirigentes del Mercosur en cumbre"),
+       ("Le sommet de Montevideo, en décembre 2026.", "La cumbre de Montevideo, en diciembre de 2026.")),
+    ('texte', ("Règles d'origine", "Reglas de origen"),
+       [("Critères qui disent si un produit vient bien d'un pays membre et peut circuler sans droit", "Criterios que definen si un producto es de un país miembro y circula sin arancel")],
+       ("Définition", "Definición")),
+    ('lignes', ("Lula, 25 octobre 2026", "Lula, 25 de octubre de 2026"),
+       [(("Lula", "Lula"), ("51,79 %", "51,79 %"), 100, '#1b5e5e'), (("Flávio Bolsonaro", "Flávio Bolsonaro"), ("48,21 %", "48,21 %"), 93, '#9db4de')],
+       ("Second tour au Brésil", "Segunda vuelta en Brasil")),
+  ],
+  ret=("Le désaccord politique n'efface pas l'interdépendance.",
+       "El desacuerdo político no borra la interdependencia."),
+),
+dict(
+  t=("Les autres voisins", "Los otros vecinos"),
+  subs=[
+    (("L'Uruguay", "Uruguay"),
+     ["Avec l'Uruguay, petit partenaire très lié, les relations ont connu une crise : à partir de 2006, des habitants argentins bloquent un pont contre une usine de pâte à papier construite sur la rive uruguayenne. La <strong>Cour internationale de justice</strong> tranche en 2010 : l'Uruguay a manqué à son devoir d'information, mais la pollution n'est pas prouvée. L'affaire montre les limites de l'intégration.",
+      "Con Uruguay, socio pequeño y muy unido, las relaciones vivieron una crisis: desde 2006 vecinos argentinos cortan un puente contra una planta de celulosa en la orilla uruguaya. La <strong>Corte Internacional de Justicia</strong> falla en 2010: Uruguay incumplió su deber de informar, pero la contaminación no quedó probada. El caso muestra los límites de la integración. Fue un aviso serio."]),
+    (("Le Paraguay et le Paraná", "Paraguay y el Paraná"),
+     ["Avec le Paraguay, l'Argentine partage le barrage de <strong>Yacyretá</strong> sur le Paraná, qui produit de l'électricité pour les deux pays. La voie fluviale Paraguay-Paraná sert à exporter le soja et le maïs des trois pays riverains vers l'océan. Les péages et le dragage provoquent des disputes, car ces infrastructures décident de la compétitivité des agriculteurs et des ports, et des recettes des États.",
+      "Con Paraguay, Argentina comparte la represa de <strong>Yacyretá</strong> sobre el Paraná, que produce electricidad para los dos países. La hidrovía Paraguay-Paraná sirve para exportar la soja y el maíz de los ribereños hacia el océano. Los peajes y el dragado generan disputas, porque esas obras deciden la competitividad de agricultores y puertos, y los ingresos de los Estados. Es estratégico."]),
+    (("Le Chili et la Bolivie", "Chile y Bolivia"),
+     ["Le <strong>Chili</strong> n'est pas membre à part entière du Mercosur, mais il partage une très longue frontière andine. En 1978, les deux pays ont frôlé la guerre pour le canal de Beagle, avant une médiation du Vatican et un traité en 1984. La Bolivie, membre depuis 2024, apporte du gaz et du lithium. Ces voisins rappellent que la région ne se résume pas au duo Argentine-Brésil.",
+      "<strong>Chile</strong> no es miembro pleno del Mercosur, pero comparte una larguísima frontera andina. En 1978 los dos países rozaron la guerra por el canal de Beagle, antes de la mediación del Vaticano y de un tratado en 1984. Bolivia, miembro desde 2024, aporta gas y litio. Estos vecinos recuerdan que la región no se reduce al dúo Argentina-Brasil. Conviene recordarlo."]),
+  ],
+  side=[
+    ('lignes', ("Repères", "Referencias"),
+       [(("Paix avec le Chili", "Paz con Chile"), ("1984", "1984"), 50, '#1b5e5e'), (("Arrêt de la CIJ", "Fallo de la CIJ"), ("2010", "2010"), 80, '#14213d'), (("Bolivie membre", "Bolivia miembro"), ("2024", "2024"), 100, '#9db4de')],
+       ("Argentine et voisins", "Argentina y vecinos")),
+    ('texte', ("Hidrovía", "Hidrovía"),
+       [("Voie navigable du Paraguay et du Paraná, essentielle aux exportations agricoles", "Vía navegable del Paraguay y el Paraná, clave para las exportaciones agrícolas")],
+       ("Définition", "Definición")),
+    ('texte', ("Binationale", "Binacional"),
+       [("Entreprise ou ouvrage géré par deux États à parts convenues", "Empresa u obra gestionada por dos Estados en partes acordadas")],
+       ("Vocabulaire", "Vocabulario")),
+  ],
+  ret=("Le Mercosur, c'est aussi des fleuves, des barrages et des frontières.",
+       "El Mercosur también son ríos, represas y fronteras."),
+),
+dict(
+  t=("Et l'avenir ?", '¿Y el futuro?'),
+  subs=[
+    (('Le poids de la Chine', 'El peso de China'),
+     ["La <strong>Chine</strong> est devenue un partenaire central pour les deux pays : acheteur de soja et de minerais, vendeur de machines et de voitures. Elle concurrence l'industrie argentine au Brésil et pousse chacun à chercher ses propres accords. Le Mercosur doit répondre : s'ouvrir en bloc pour peser davantage, ou laisser chacun négocier selon ses intérêts. Les usines locales s'en inquiètent.",
+      '<strong>China</strong> se ha vuelto un socio central para ambos: compra soja y minerales y vende máquinas y coches. Compite con la industria argentina en Brasil y empuja a cada uno a buscar sus propios acuerdos. El Mercosur debe responder: abrirse en bloque para pesar más o dejar que cada uno negocie según sus intereses. Las fábricas locales se preocupan. Es clave.']),
+    (('Intégration ou zone libre', '¿Integración o zona de libre comercio?'),
+     ["Deux modèles s'affrontent. Pour le Brésil et le Paraguay, un bloc qui négocie <strong>ensemble</strong> pèse plus lourd face à l'Europe, à la Chine ou aux États-Unis. Pour l'Argentine de Milei, le tarif commun enferme les économies et empêche de saisir des occasions. Une zone de libre-échange sans union douanière serait une forme de repli, sans rupture officielle. La décision appartiendra aux gouvernements.",
+      'Se enfrentan dos modelos. Para Brasil y Paraguay, un bloque que negocia <strong>unido</strong> pesa más ante Europa, China o Estados Unidos. Para la Argentina de Milei, el arancel común encierra a las economías y les impide aprovechar oportunidades. Una zona de libre comercio sin unión aduanera sería un repliegue sin ruptura oficial. La decisión corresponderá a los gobiernos. Es decisivo.']),
+    (('Pour une copie', 'Para una redacción'),
+     ["Explique pourquoi deux pays qui se sont combattus ont intérêt à coopérer. Puis montre les limites d'une intégration où les <strong>gouvernements</strong> décident au consensus. Compare avec l'Union européenne : les institutions communes permettent de survivre aux alternances. Conclus par une nuance : le commerce tient le bloc plus solidement que les discours des présidents. Ton exemple renforcera l'argument. Cela compte.",
+      'Explica por qué dos países que se enfrentaron tienen interés en cooperar. Muestra después los límites de una integración en la que los <strong>gobiernos</strong> deciden por consenso. Compara con la Unión Europea: las instituciones comunes permiten sobrevivir a las alternancias. Concluye con un matiz: el comercio sostiene el bloque más que los discursos. Tu ejemplo reforzará el argumento. Eso cuenta.']),
+  ],
+  side=[
+    ('texte', ('PTPGP', 'CPTPP'),
+       [('Partenariat transpacifique global : grand traité commercial des deux rives du Pacifique', 'Tratado Integral y Progresista de Asociación Transpacífico, gran acuerdo comercial'), ("Le Royaume-Uni l'a rejoint en 2024", 'El Reino Unido se sumó en 2024')],
+       ('Sigle', 'Sigla')),
+    ('texte', ('Interdépendance', 'Interdependencia'),
+       [("Deux économies qui dépendent l'une de l'autre : la crise de l'une touche l'autre", 'Dos economías que dependen una de otra: la crisis de una alcanza a la otra'), ('Elle rend la rupture coûteuse', 'Hace costosa la ruptura'), ("Le commerce passe surtout par l'automobile", 'El comercio pasa sobre todo por el automóvil')],
+       ('Définition', 'Definición')),
+    ('pers', IM + 'mercosur-lula.webp', ('Portrait de Lula', 'Retrato de Lula'),
+       ('Lula, président du Brésil depuis 2023, réélu en 2026.', 'Lula, presidente de Brasil desde 2023, reelegido en 2026.')),
+  ],
+  ret=('Le Mercosur survit par intérêt, plus que par enthousiasme.', 'El Mercosur sobrevive por interés más que por entusiasmo.'),
+),
+]
+
+MOTS = [('la integración', "l'intégration"), ('el arancel', 'le droit de douane'), ('el socio', 'le partenaire'), ('el bloque', 'le bloc'), ('la cumbre', 'le sommet'), ('el acuerdo', "l'accord"), ('la rivalidad', 'la rivalité'), ('el consenso', 'le consensus'), ('el libre comercio', 'le libre-échange'), ('el veto', 'le veto')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/mercosur-sommet-montevideo-2026.html',
+  img='../../../../actualites/es/images/mercosur-sommet-montevideo-2026.webp',
+  alt=('Les dirigeants du Mercosur au sommet de Montevideo', 'Los dirigentes del Mercosur en la cumbre de Montevideo'),
+  meta=('Amérique latine · décembre 2026', 'América Latina · diciembre de 2026'),
+  titre=("Mercosur : au sommet de Montevideo, Lula et Milei s'opposent sur le droit de négocier seul", 'Mercosur: en la cumbre de Montevideo, Lula y Milei chocan por el derecho a negociar por separado'),
+  resume=('Le dernier épisode du duel : la <strong>déclaration finale</strong> évite le sujet (article en français et en espagnol).', 'El último episodio del pulso: la <strong>declaración final</strong> evita el tema (artículo en francés y en español).'))
+
+SOURCES = [
+  (('2026', '2026'), 'Bundesregierung', '#e3eefb', '#1d4fa0',
+   ("La signature de l'accord UE-Mercosur (en anglais).", 'La firma del acuerdo UE-Mercosur (en inglés).'),
+   'https://www.bundesregierung.de/breg-en/issues/mercosur-launch-2403122', ('Bundesregierung : ouvrir la source', 'Bundesregierung: abrir la fuente')),
+  (('Référence', 'Referencia'), 'Cancillería', '#dff1ee', '#0b6158',
+   ('La page du Mercosur au ministère argentin (en espagnol).', 'El Mercosur según la Cancillería argentina.'),
+   'https://www.cancilleria.gob.ar/es/mercosur', ('Cancillería : ouvrir la source', 'Cancillería: abrir la fuente')),
+  (('2026', '2026'), 'Elcano', '#efe6f6', '#6a3490',
+   ('Le Parlement européen saisit la Cour de justice.', 'El Parlamento Europeo recurre al Tribunal de Justicia.'),
+   'https://www.realinstitutoelcano.org/en/commentaries/the-european-parliament-halts-the-eu-mercosur-agreement-in-court-what-is-at-stake/', ('Real Instituto Elcano : ouvrir la source', 'Real Instituto Elcano: abrir la fuente')),
+]
