@@ -95,7 +95,7 @@ dict(
     ('fig', IM + 'memoire-cuelgamuros.webp', ("La basilique et ses arcades devant une colline surmontée d'une croix", "La basílica y sus arcadas ante un monte coronado por una cruz"),
        ("Le Valle de Cuelgamuros, ancien Valle de los Caídos, dans la sierra de Guadarrama.", "El Valle de Cuelgamuros, antiguo Valle de los Caídos, en la sierra de Guadarrama.")),
     ('lignes', ("Corps retrouvés (bilans officiels)", "Cuerpos recuperados (balances oficiales)"),
-       [(("Depuis 2019, jusqu'à fin 2025", "Desde 2019, hasta finales de 2025"), ("8 941", "8941"), 100, '#14213d'), (("Cuelgamuros : familles qui réclament un proche", "Cuelgamuros: familias que reclaman a un allegado"), ("216", "216"), 2, '#14213d'), (("Cuelgamuros : corps retrouvés", "Cuelgamuros: cuerpos hallados"), ("602", "602"), 7, '#b3282d'), (("Cuelgamuros : identifiés et rendus", "Cuelgamuros: identificados y entregados"), ("25", "25"), 1, '#b3282d')],
+       [(("Depuis 2019, jusqu'à fin 2025", "Desde 2019, hasta finales de 2025"), ("8 941", "8941"), 100, '#14213d'), (("Cuelgamuros : familles qui réclament un proche", "Cuelgamuros: familias que reclaman a un allegado"), ("≈ 220", "≈ 220"), 2, '#14213d'), (("Cuelgamuros : corps retrouvés", "Cuelgamuros: cuerpos hallados"), ("602", "602"), 7, '#b3282d'), (("Cuelgamuros : identifiés et rendus", "Cuelgamuros: identificados y entregados"), ("25", "25"), 1, '#b3282d')],
        ("Bilans repris par la presse (Que.es, Infobae/EFE, 2026)", "Balances recogidos por la prensa (Que.es, Infobae/EFE, 2026)")),
   ],
   ret=("Avec 2019 et 2022, l'État prend en charge la mémoire des victimes sans pouvoir juger les coupables.",
