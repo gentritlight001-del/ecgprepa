@@ -70,6 +70,9 @@ de Polanski sur les loyers et l'impôt sur les grandes fortunes ; Farage ancien 
 Labour au centre ; l'impopularité rapide du gouvernement Starmer.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py partis_uk "
+              "(module outils/civi-express/cours/partis_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'les-partis-et-les-elections',
     'surligne': 'rgba(18,170,190,.22)',
