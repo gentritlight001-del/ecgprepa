@@ -74,6 +74,9 @@ granuleuse, recadrée serré, à remplacer si une meilleure image libre apparaî
 (Franz Jantzen, 25 mai 2017, domaine public) ; McBride, portrait officiel (Ike Hayman, House Creative Services, domaine public).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py lgbt "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'les-droits-lgbtq',
     'surligne': 'rgba(200,90,230,.18)',

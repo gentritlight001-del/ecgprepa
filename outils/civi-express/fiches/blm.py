@@ -74,6 +74,9 @@ la vidéo « The Movement Moment » de Citizen University (CitizenUCon16, 18 mar
 faible) ; Karen Bass, portrait officiel de la Chambre (113e Congrès, 2013, domaine public) ; Biden : `front-portrait-biden.webp` ;
 Trump : `pres-portrait-trump.webp`.
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py blm "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'black-lives-matter-et-les-violences-policieres',
     'surligne': 'rgba(60,60,70,.16)',
