@@ -44,6 +44,10 @@ l'aéroport de Schiphol, 12 octobre 1949 (Joop van Bilsen / Anefo, Archives nati
 2025 (G. Edward Johnson, CC BY 4.0). Les photos d'Armstrong au Ghana (1956) ont été écartées : licence incertaine.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py softpower "
+              "(module outils/civi-express/cours/softpower.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
+
 FICHE = {
     'slug': 'le-soft-power',
     'surligne': 'rgba(255,105,180,.2)',

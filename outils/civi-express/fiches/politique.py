@@ -40,6 +40,9 @@ incendiés du Koweït, 1991 (US Air Force, domaine public) ; caricature « The B
 1904 (domaine public ; on ne sait pas si la couleur est d'origine) ; Trump, Vance et Zelensky dans le Bureau ovale, 28 février 2025
 (Maison-Blanche, image tirée d'une vidéo, domaine public). La photo de Maduro capturé, sous les yeux bandés, a été écartée.
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py politique "
+              "(module outils/civi-express/cours/politique.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'la-politique-etrangere',

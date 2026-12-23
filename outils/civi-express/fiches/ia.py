@@ -42,6 +42,9 @@ Silva, CC BY 2.0) ; siège de Nvidia, Santa Clara, 4 août 2018 (Coolcaesar, CC 
 Michigan, Ann Arbor, 30 janvier 2018 (University of Michigan School for Environment and Sustainability, CC BY 2.0) ; piquet de grève
 des scénaristes, 21 juin 2023 (ufcw770, CC BY 2.0).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py ia "
+              "(module outils/civi-express/cours/ia.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'l-intelligence-artificielle',

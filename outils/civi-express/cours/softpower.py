@@ -1,0 +1,218 @@
+"""Cours complet « Le soft power » (fiche 47 des États-Unis), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py softpower`. Notes de vérification : voir CLAUDE.md.
+Périmètre : l'influence par l'attraction (le concept de Joseph Nye, la culture de masse, la diplomatie culturelle de la guerre froide, les échanges universitaires, l'érosion de 2025-2026).
+Ne reprend pas le plan Marshall (fiche 05), les géants du numérique (fiche 38), les étudiants étrangers et les chiffres d'Open Doors (fiches 32 et 46), le rêve américain (fiche 17),
+la grève des scénaristes (fiche 42), la politique étrangère et l'OTAN (fiche 45) ni la Chine en général (fiche 46).
+"""
+IM = 'images/'
+AM = '../../../../actualites/monde/images/'
+
+META = dict(fichier='le-soft-power',
+  titre=("Le soft power · Civilisation anglophone", "Soft power · Civilisation anglophone"),
+  og="Le soft power", photo=IM + 'soft-eurodisney-2.webp', pays='États-Unis', accent='#0891b2', gauche=4,
+  desc=("Cours complet sur le soft power américain : le concept de Joseph Nye, la culture de masse, la diplomatie culturelle de la guerre froide, les échanges universitaires, "
+        "l'érosion de l'image des États-Unis, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=72,
+  kick=('Civilisation anglophone · États-Unis · Fiche 47', 'Civilisation · United States · Fiche 47'),
+  h1=("Le soft power", 'Soft power'),
+  chapo=("La puissance ne se mesure pas seulement en <strong>soldats</strong> et en dollars. Une grande part de l'influence américaine tient à ce que le monde regarde, écoute et désire : films, musique, marques, universités, valeurs. Cette <strong>séduction</strong> ouvre des portes que la force ne peut pas enfoncer. Mais elle dépend de l'image que le pays donne de lui-même, et elle se perd plus vite qu'elle ne se gagne.",
+         "Power is not measured only in <strong>soldiers</strong> and dollars. A large part of American influence comes from what the world watches, listens to and desires: films, music, brands, universities, values. This <strong>attraction</strong> opens doors that force cannot break down. But it depends on the image the country gives of itself, and it is lost faster than it is won."),
+  quote=("« C'est la capacité d'obtenir ce que l'on veut par l'attraction plutôt que par la contrainte ou l'<span style=\"white-space: nowrap\">argent. »</span>",
+         "“It is the ability to get what you want through attraction rather than coercion or <span style=\"white-space: nowrap\">payments.”</span>"),
+  qsrc=("Joseph Nye, Soft Power: The Means to Success in World Politics, 2004 (traduit)", "Joseph Nye, Soft Power: The Means to Success in World Politics, 2004"),
+  img=IM + 'soft-heros.webp',
+  alt=("Une place éclairée la nuit par des écrans géants et des enseignes lumineuses, avec des foules et des taxis jaunes", "A square lit at night by giant screens and neon signs, with crowds and yellow taxis"),
+  cap=("New York, 26 juillet 2019 : Times Square la nuit, entre écrans géants et enseignes de marques mondiales.", "New York, 26 July 2019: Times Square at night, between giant screens and signs of global brands."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Séduire plutôt que contraindre", "Attract rather than coerce"), ("Joseph Nye invente le mot en 1990 : un pays peut obtenir ce qu'il veut parce qu'on l'admire.", "Joseph Nye coins the word in 1990: a country can get what it wants because it is admired.")),
+    (("Une influence bâtie par la société et par l'État", "Influence built by society and by the state"), ("Hollywood, le jazz, les bourses Fulbright : le marché et les ministères ont longtemps travaillé dans le même sens.", "Hollywood, jazz, Fulbright scholarships: the market and the ministries long worked in the same direction.")),
+    (("Une image qui s'effondre en 2025-2026", "An image that collapses in 2025-2026"), ("Aide démantelée, radio d'État bâillonnée : la Chine est mieux vue que les États-Unis presque partout.", "Aid dismantled, state radio muzzled: China is better seen than the United States almost everywhere.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("La puissance ne se réduit pas à la force : un pays peut aussi séduire", "Power is not only force: a country can also attract"),
+  subs=[
+    (("Nye invente le mot en 1990 pour nommer l'attraction", "Nye coins the word in 1990 to name attraction"),
+     ["En 1990, le politologue Joseph Nye forge l'expression <strong>soft power</strong> : la capacité d'obtenir ce que l'on veut par l'attraction plutôt que par la contrainte ou l'argent. Un pays séduit quand les autres admirent ce qu'il est et ce qu'il fait, et veulent lui ressembler. Ils suivent alors ses choix de leur plein gré, sans qu'il faille les menacer ni les payer, ce qui coûte bien moins cher.",
+      "In 1990 the political scientist Joseph Nye coins the expression <strong>soft power</strong>: the ability to get what you want through attraction rather than coercion or payment. A country attracts when others admire what it is and what it does, and want to resemble it. They then follow its choices willingly, without having to be threatened or paid, which is far cheaper and lasts longer."]),
+    (("Le soft power complète la force, il ne la remplace pas", "Soft power complements force, it does not replace it"),
+     ["Nye insiste : le soft power n'est pas le contraire de la force. Il y a la contrainte, ou <strong>hard power</strong>, qui passe par l'armée et les sanctions, et l'attraction, qui passe par la culture et les valeurs. Les deux se renforcent : un pays admiré a besoin de moins de soldats pour obtenir ce qu'il veut. Savoir doser les deux, c'est ce que Nye appelle le <strong>smart power</strong>, un art de gouverner.",
+      "Nye insists: soft power is not the opposite of force. There is coercion, or <strong>hard power</strong>, which works through the army and sanctions, and attraction, which works through culture and values. The two reinforce each other: an admired country needs fewer soldiers to get what it wants. Knowing how to blend the two is called <strong>smart power</strong>, and it is the goal of any strategy."]),
+    (("Pour les États-Unis, l'attraction vient surtout de la société", "For the United States, attraction comes mostly from society"),
+     ["Pour les États-Unis, l'attraction vient d'abord de la société : les films, la musique, les marques, les universités, la langue anglaise et l'idée d'un pays où l'on peut réussir. L'État n'y est pour presque rien. C'est une force, car elle ne coûte rien au gouvernement. C'est aussi une faiblesse : il ne la contrôle pas, et il peut la <strong>ternir</strong> d'un seul geste.",
+      "For the United States, attraction comes first from society: films, music, brands, universities, the English language and the idea of a country where one can succeed. The state has almost no part in it. It is a strength, because it costs the government nothing. It is also a weakness: the government does not control it, and it can <strong>tarnish</strong> it with a single gesture, whatever its intentions."]),
+  ],
+  side=[
+    ('fig', IM + 'soft-nye-2.webp', ("Joseph Nye, un homme chauve en costume sombre et cravate rouge, de profil à demi, devant un fond bleu-gris", "Joseph Nye, a bald man in a dark suit and red tie, half in profile, in front of a blue-grey backdrop"),
+       ("Londres, 10 mai 2011 : le politologue Joseph Nye lors d'une conférence à Chatham House.", "London, 10 May 2011: the political scientist Joseph Nye during a conference at Chatham House.")),
+    ('texte', ("Trois sources d'attraction", "Three sources of attraction"),
+       [("Pour Nye, le soft power repose sur la culture, les valeurs politiques et la politique étrangère.", "For Nye, soft power rests on culture, political values and foreign policy.")],
+       ("Joseph Nye, 2004", "Joseph Nye, 2004")),
+    ('texte', ("Un mot qui a voyagé", "A word that travelled"),
+       [("Beaucoup de pays parlent aujourd'hui de leur soft power : la Corée du Sud, le Japon, la France.", "Many countries now speak of their soft power: South Korea, Japan, France.")],
+       ("Usage courant", "Common usage")),
+  ],
+  ret=("Le soft power, c'est obtenir par l'attraction ce que d'autres obtiennent par la force, et pour l'Amérique il vient surtout de sa société.",
+       "Soft power is getting through attraction what others get by force, and for America it comes mostly from its society."),
+),
+dict(
+  t=("La culture de masse exporte un mode de vie, sans que l'État s'en mêle", "Mass culture exports a way of life, without the state getting involved"),
+  subs=[
+    (("Le marché fait plus pour l'image du pays qu'un ministère", "The market does more for the image than a ministry"),
+     ["Des films de Hollywood au rap, des séries aux jeux vidéo, la culture américaine se vend sur tous les continents. Un spectateur de Séoul ou de Lagos n'achète pas une idéologie : il achète une histoire, un style, une musique. Mais ces produits portent aussi, sans le dire, une <strong>image</strong> de l'Amérique faite de liberté, de consommation et d'énergie, qui fait rêver bien au-delà des frontières.",
+      "From Hollywood films to rap, from series to video games, American culture sells on every continent. A viewer in Seoul or Lagos does not buy an ideology: he buys a story, a style, a piece of music. But these products also carry, without saying so, an <strong>image</strong> of America made of freedom, consumption and energy, which makes people dream far beyond its borders."]),
+    (("Cette culture irrite autant qu'elle séduit", "This culture irritates as much as it attracts"),
+     ["À l'ouverture d'Euro Disney, près de Paris, en avril 1992, la metteuse en scène Ariane Mnouchkine est associée au mot « <strong>Tchernobyl culturel</strong> ». Beaucoup de Français y voient une invasion. La France défend alors l'<strong>exception culturelle</strong> : la culture ne serait pas une marchandise comme une autre, et l'État peut aider ses films et ses artistes, notamment dans les négociations commerciales de 1993.",
+      "At the opening of Euro Disney, near Paris, in April 1992, the director Ariane Mnouchkine is associated with the phrase “<strong>cultural Chernobyl</strong>”. Many French people see an invasion. France then defends the <strong>cultural exception</strong>: culture would not be a commodity like any other, and the state may support its films and its artists, notably in the trade negotiations of 1993."]),
+    (("Un succès immense, mais les cultures locales résistent", "An immense success, but local cultures resist"),
+     ["L'attraction n'est pas un raz-de-marée. En France, les films américains arrivent derrière les films français aux entrées en 2025 : l'exception culturelle a protégé le cinéma local. Mais le marché américain reste puissant. Le 19 novembre 2026, le jeu vidéo <strong>GTA VI</strong> bat un record de ventes en un jour, et chaque pays conserve en parallèle ses propres succès, souvent exportés à leur tour.",
+      "Attraction is not a tidal wave. In France, American films come behind French films in admissions in 2025: the cultural exception has protected local cinema. But the American market remains powerful. On 19 November 2026 the video game <strong>GTA VI</strong> sets a one-day sales record, and each country keeps its own hits, which are often exported in turn, so influence now runs both ways."]),
+  ],
+  side=[
+    ('fig', IM + 'soft-eurodisney-2.webp', ("Des visiteurs en cirés jaunes marchent sous un grand portique en bois marqué « Frontierland », sur un sol mouillé", "Visitors in yellow raincoats walk under a large wooden gate marked “Frontierland”, on wet ground"),
+       ("Marne-la-Vallée, 10 novembre 1992 : des visiteurs entrent à Frontierland, à Euro Disney, sept mois après son ouverture.", "Marne-la-Vallée, 10 November 1992: visitors enter Frontierland, at Euro Disney, seven months after its opening.")),
+    ('lignes', ("Entrées au cinéma, France 2025", "Cinema admissions, France 2025"),
+       [(("Films français", "French films"), ("37,7", "37.7"), 100, '#14213d'),
+        (("Films américains", "American films"), ("35,8", "35.8"), 95, '#0891b2'),
+        (("Autres films", "Other films"), ("26,5", "26.5"), 70, '#9db4de')],
+       ("CNC, estimations de décembre 2025", "CNC, December 2025 estimates")),
+  ],
+  ret=("La culture de masse séduit par le marché plutôt que par l'État, mais elle suscite des résistances, comme l'exception culturelle française.",
+       "Mass culture attracts through the market rather than through the state, but it provokes resistance, such as the French cultural exception."),
+),
+dict(
+  t=("Pendant la guerre froide, l'État fait de la culture une arme", "During the Cold War, the state turns culture into a weapon"),
+  subs=[
+    (("Washington crée des agences pour porter son image au monde", "Washington creates agencies to carry its image to the world"),
+     ["En 1953, Eisenhower crée l'agence d'information des États-Unis (USIA), qui finance bibliothèques, expositions et émissions. La <strong>Voix de l'Amérique</strong>, née pendant la Seconde Guerre mondiale, diffuse en dizaines de langues, jusque derrière le rideau de fer. En 1961, Kennedy fonde l'USAID pour l'aide au développement. L'idée est de gagner les <strong>esprits</strong> autant que les territoires.",
+      "In 1953 Eisenhower creates the United States Information Agency (USIA), which funds libraries, exhibitions and broadcasts. The <strong>Voice of America</strong>, born during the Second World War, broadcasts in dozens of languages, even behind the Iron Curtain. In 1961 Kennedy founds USAID for development aid. The idea is to win <strong>minds</strong> as much as territory, and to do so against Moscow."]),
+    (("Les ambassadeurs du jazz envoient la liberté jouer à l'étranger", "The jazz ambassadors send freedom to play abroad"),
+     ["En 1956, le département d'État envoie le trompettiste Dizzy Gillespie jouer en <strong>Iran</strong>, puis dans plusieurs pays : ces « ambassadeurs du jazz » doivent incarner la liberté face à Moscou. Le paradoxe est cruel : ces musiciens noirs représentent un pays encore ségrégué. En 1957, Louis Armstrong renonce à une tournée en URSS pour protester contre la crise de <strong>Little Rock</strong>.",
+      "In 1956 the State Department sends the trumpeter Dizzy Gillespie to play in <strong>Iran</strong>, then in several countries: these “jazz ambassadors” are meant to embody freedom against Moscow. The paradox is cruel: these Black musicians represent a country that is still segregated. In 1957 Louis Armstrong gives up a tour of the USSR to protest against the <strong>Little Rock</strong> crisis, at home."]),
+    (("Les échanges universitaires attachent des élites à l'Amérique", "University exchanges bind elites to America"),
+     ["En 1946, la loi du sénateur William Fulbright finance des bourses d'échange avec le monde entier : plus de 400 000 personnes en ont bénéficié. Les anciens boursiers, devenus ministres, chercheurs ou chefs d'entreprise, gardent un lien affectif avec l'Amérique. C'est un <strong>investissement</strong> à très long terme, dont les résultats se mesurent sur une génération, et que l'on ne peut pas improviser.",
+      "In 1946 Senator William Fulbright's law funds exchange scholarships with the whole world: more than 400,000 people have benefited. Former fellows, who became ministers, researchers or business leaders, keep an emotional tie with America. It is a very long-term <strong>investment</strong>, whose results are measured over a generation, and which cannot be improvised or bought on short notice."]),
+  ],
+  side=[
+    ('fig', IM + 'soft-armstrong-2.webp', ("Louis Armstrong souffle dans sa trompette, un manteau sombre sur les épaules, face à une femme coiffée d'un chapeau", "Louis Armstrong blows into his trumpet, a dark coat on his shoulders, facing a woman in a hat"),
+       ("Amsterdam, 12 octobre 1949 : Louis Armstrong joue de la trompette à son arrivée à l'aéroport de Schiphol.", "Amsterdam, 12 October 1949: Louis Armstrong plays the trumpet on arriving at Schiphol airport, in the Netherlands.")),
+    ('fig', IM + 'soft-fulbright-2.webp', ("J. William Fulbright, en costume sombre et cravate, regarde l'objectif, devant un rideau brun", "J. William Fulbright, in a dark suit and tie, looks at the camera, in front of a brown curtain"),
+       ("Washington, 1960 : le sénateur de l'Arkansas J. William Fulbright, qui a donné son nom au programme d'échanges.", "Washington, 1960: the senator from Arkansas J. William Fulbright, who gave his name to the exchange programme.")),
+  ],
+  ret=("Pendant la guerre froide, radios, jazz et bourses d'échange servent d'armes douces contre Moscou, avec l'État pour chef d'orchestre.",
+       "During the Cold War, radio, jazz and exchange scholarships serve as soft weapons against Moscow, with the state as conductor."),
+),
+dict(
+  t=("Depuis 2025, l'Amérique démantèle une partie de ses outils d'influence", "Since 2025, America is dismantling part of its tools of influence"),
+  subs=[
+    (("L'aide au développement est démantelée", "Development aid is dismantled"),
+     ["En 2025, le gouvernement démantèle l'USAID, l'agence d'aide au développement créée en 1961. Marco Rubio annonce le 10 mars que la plupart de ses programmes sont annulés et que le reste passe au département d'État. L'aide servait à secourir comme à se faire des <strong>amis</strong> : sa disparition prive Washington d'un instrument d'influence ancien, que d'autres pays pourraient bien reprendre.",
+      "In 2025 the government dismantles USAID, the development aid agency created in 1961. Marco Rubio announces on 10 March that most of its programmes are cancelled and that the rest passes to the State Department. Aid served to rescue as well as to make <strong>friends</strong>: its disappearance deprives Washington of a long-standing instrument of influence, which other countries may well take over."]),
+    (("La Voix de l'Amérique est bâillonnée, puis protégée", "The Voice of America is silenced, then protected"),
+     ["La Voix de l'Amérique, radio d'État créée pour parler au monde, est réduite au silence par sa nouvelle direction, menée par Kari Lake. Au printemps 2026, un juge fédéral annule ces décisions et ordonne le retour des émissions. En novembre, une cour d'appel juge <strong>illégal</strong> le licenciement de son directeur. La justice protège ainsi un instrument que le pouvoir politique avait voulu éteindre.",
+      "The Voice of America, a state radio created to speak to the world, is silenced by its new management, led by Kari Lake. In spring 2026 a federal judge voids these decisions and orders broadcasts to resume. In November an appeals court rules the dismissal of its director <strong>illegal</strong>. The courts thus protect an instrument that the political power had wanted to switch off, but the damage is done."]),
+    (("Les bourses Fulbright perdent leur indépendance", "Fulbright scholarships lose their independence"),
+     ["Le 11 juin 2025, onze des douze membres du conseil du programme Fulbright démissionnent pour dénoncer l'ingérence du gouvernement dans le choix des boursiers. Jusque-là, le programme tirait sa valeur de son <strong>indépendance</strong>. Un échange que l'on soupçonne d'être piloté par le pouvoir perd une grande partie de son crédit : c'est le paradoxe du soft power d'État.",
+      "On 11 June 2025, eleven of the twelve members of the Fulbright programme's board resign to denounce the government's interference in the choice of fellows. Until then, the programme drew its value from its <strong>independence</strong>. An exchange suspected of being steered by those in power loses much of its credit: this is the paradox of state-run soft power, and it is hard to undo."]),
+  ],
+  side=[
+    ('fig', IM + 'soft-usaid-2.webp', ("Une main touche l'enseigne ronde de l'Agence des États-Unis pour le développement international, recouverte de ruban adhésif", "A hand touches the round sign of the United States Agency for International Development, covered in tape"),
+       ("Washington, 7 février 2025 : l'enseigne de l'USAID est recouverte de ruban adhésif.", "Washington, 7 February 2025: the USAID sign is covered with tape.")),
+    ('lignes', ("Programmes de l'USAID (%)", "USAID programmes (%)"),
+       [(("Supprimés", "Cancelled"), ("83", "83"), 100, '#0891b2'),
+        (("Maintenus", "Kept"), ("17", "17"), 20, '#14213d')],
+       ("Département d'État, mars 2025", "State Department, March 2025")),
+    ('texte', ("Un retour imposé", "A court-ordered return"),
+       [("Décisions annulées le 7 mars 2026, retour des émissions ordonné le 17 mars.", "Decisions voided on 7 March 2026, return of broadcasts ordered on 17 March.")],
+       ("NPR", "NPR")),
+  ],
+  ret=("En 2025, Washington démantèle l'aide, bâillonne sa radio d'État et affaiblit ses bourses : trois outils d'influence anciens sont touchés.",
+       "In 2025 Washington dismantles aid, muzzles its state radio and weakens its scholarships: three long-standing tools of influence are hit."),
+),
+dict(
+  t=("L'image de l'Amérique s'effondre dans les opinions étrangères", "America's image collapses in foreign opinion"),
+  subs=[
+    (("Un soft power encore premier, mais en chute", "A soft power still first, but falling"),
+     ["Le classement Brand Finance de 2026 garde les États-Unis premiers du soft power, mais avec la plus forte baisse des 193 pays étudiés. La Chine, deuxième, se rapproche. Le pays reste connu partout, seul critère qui ne baisse pas, mais sa <strong>réputation</strong> recule. Il demeure un géant culturel, universitaire et technologique, dont l'image souffre surtout de la politique de son gouvernement.",
+      "The 2026 Brand Finance ranking keeps the United States first in soft power, but with the steepest fall of the 193 countries studied. China, second, is closing in. The country remains known everywhere, the only criterion that does not fall, but its <strong>reputation</strong> declines. It remains a cultural, academic and technological giant, whose image suffers above all from its government's policy."]),
+    (("Les sondages montrent des alliés déçus", "Polls show disappointed allies"),
+     ["En 2026, l'enquête de Pew dans 36 pays donne aux États-Unis une opinion favorable médiane de 37 %. Les Européens sont les plus sévères. En France, l'opinion favorable est au plus bas depuis le début de la série, plus bas même qu'au moment de la guerre d'Irak en 2003. Cette <strong>désaffection</strong> touche d'abord des alliés historiques, longtemps parmi les plus favorables.",
+      "In 2026 Pew's survey in 36 countries gives the United States a median favorable opinion of 37%. Europeans are the harshest. In France, favorable opinion is at its lowest since the start of the series, lower even than at the time of the Iraq war in 2003. This <strong>disaffection</strong> hits historic allies first, long among the most favorable, and who feel betrayed."]),
+    (("En vingt ans, la Chine passe devant les États-Unis", "In twenty years, China moves ahead of the United States"),
+     ["Selon Pew, la Chine est désormais mieux vue que les États-Unis dans la plupart des 36 pays sondés, une première depuis près de vingt ans. Le Council on Foreign Relations y voit un déclin américain plus qu'un élan chinois. La Chine progresse surtout dans les pays émergents ; chez certains de ses voisins proches, les États-Unis gardent l'avantage, car la <strong>proximité</strong> de Pékin inquiète.",
+      "According to Pew, China is now better seen than the United States in most of the 36 countries surveyed, a first in nearly twenty years. The Council on Foreign Relations sees an American decline more than a Chinese surge. China progresses mostly in emerging countries; among some of its close neighbors the United States keeps the advantage, since Beijing's <strong>proximity</strong> worries them."]),
+  ],
+  side=[
+    ('lignes', ("Classement du soft power", "Soft power ranking"),
+       [(("États-Unis, 2025", "United States, 2025"), ("79,5", "79.5"), 100, '#14213d'),
+        (("États-Unis, 2026", "United States, 2026"), ("74,9", "74.9"), 94, '#0891b2'),
+        (("Chine, 2026", "China, 2026"), ("73,5", "73.5"), 92, '#9db4de')],
+       ("Brand Finance, janvier 2026", "Brand Finance, January 2026")),
+    ('lignes', ("Opinion favorable, France (%)", "Favorable opinion, France (%)"),
+       [(("2002", "2002"), ("63", "63"), 85, '#14213d'),
+        (("2003", "2003"), ("31", "31"), 42, '#14213d'),
+        (("2009", "2009"), ("74", "74"), 100, '#14213d'),
+        (("2026", "2026"), ("27", "27"), 36, '#0891b2')],
+       ("Pew Research Center", "Pew Research Center")),
+  ],
+  ret=("En 2026, les États-Unis restent premiers du soft power mais reculent partout, et la Chine est mieux vue qu'eux dans la plupart des pays sondés.",
+       "In 2026 the United States remains first in soft power but declines everywhere, and China is better seen than it in most countries surveyed."),
+),
+dict(
+  t=("Le soft power se perd plus vite qu'il ne se gagne", "Soft power is lost faster than it is won"),
+  subs=[
+    (("Il repose sur la crédibilité, pas sur la propagande", "It rests on credibility, not on propaganda"),
+     ["Pour Nye, le soft power naît de la <strong>crédibilité</strong> : un pays séduit quand ses actes ressemblent à ses discours. Le centre de recherche Carnegie estime, dans une étude de septembre 2026, que les États-Unis dilapident leur attraction, avec des dégâts qui pourraient ne pas être réparés avant des décennies. Cette lecture est discutée, mais elle résume l'inquiétude d'une partie des experts.",
+      "For Nye, soft power is born of <strong>credibility</strong>: a country attracts when its actions match its words. The Carnegie research centre estimates, in a September 2026 study, that the United States is squandering its attraction, with damage that may not be repaired for decades. This reading is debated, but it sums up the concern of part of the experts, who fear lasting harm."]),
+    (("La société continue de séduire, le gouvernement de repousser", "Society keeps attracting, the government keeps repelling"),
+     ["Le soft power américain reste double. D'un côté, la société continue d'attirer : les jeux vidéo, les films, la musique et les universités gardent leur public mondial. De l'autre, le gouvernement <strong>repousse</strong> par ses choix, et ses alliés le disent. Les deux images divergent : l'Amérique que l'on aime n'est pas toujours celle de ses dirigeants, et c'est cet écart qui explique le paradoxe des chiffres.",
+      "American soft power remains double. On one side, society keeps attracting: video games, films, music and universities keep their worldwide audience. On the other, the government <strong>repels</strong> by its choices, and its allies say so. The two images diverge: the America people love is not always that of its leaders, and it is this gap that explains the paradox of the figures."]),
+    (("Rien n'est définitif : l'opinion peut se retourner vite", "Nothing is final: opinion can turn quickly"),
+     ["L'histoire invite à la prudence. Après la guerre d'Irak, l'image de l'Amérique s'effondre, puis remonte en quelques années avec l'élection de Barack Obama : l'opinion mondiale est plus mobile que les rapports de force militaires. Mais un rebond demande des <strong>gestes</strong> crédibles, et reconstruire des institutions démantelées, comme l'aide ou la radio publique, prend beaucoup plus de temps.",
+      "History invites caution. After the Iraq war America's image collapses, then recovers within a few years with the election of Barack Obama: world opinion is more mobile than military balances of power. But a rebound requires credible <strong>gestures</strong>, and rebuilding dismantled institutions, such as aid or the public radio, takes much longer, and some will never return."]),
+  ],
+  side=[
+    ('lignes', ("Partenaire fiable (%)", "Reliable partner (%)"),
+       [(("Suède, 2022", "Sweden, 2022"), ("83", "83"), 100, '#14213d'),
+        (("Suède, 2026", "Sweden, 2026"), ("31", "31"), 37, '#0891b2'),
+        (("Canada, 2022", "Canada, 2022"), ("83", "83"), 100, '#14213d'),
+        (("Canada, 2026", "Canada, 2026"), ("35", "35"), 42, '#0891b2')],
+       ("Pew, d'après le CFR", "Pew, via CFR")),
+    ('texte', ("Où l'Amérique garde l'avantage", "Where America keeps the edge"),
+       [("Seuls six pays jugent encore les États-Unis plus favorablement que la Chine : l'Inde, le Japon, les Philippines, la Corée du Sud, Israël et la Pologne. Quatre sont dans l'Indo-Pacifique.", "Only six countries still judge the United States more favorably than China: India, Japan, the Philippines, South Korea, Israel and Poland. Four of them are in the Indo-Pacific, close to China.")],
+       ("Council on Foreign Relations, juillet 2026", "Council on Foreign Relations, July 2026")),
+  ],
+  ret=("Le soft power repose sur la crédibilité : l'Amérique garde une société qui attire, mais son gouvernement doit rebâtir ce qu'il a défait.",
+       "Soft power rests on credibility: America keeps a society that attracts, but its government must rebuild what it has undone."),
+),
+]
+
+MOTS = [('the power of attraction', 'le pouvoir d’attraction'), ('smart power', 'la puissance « intelligente »'), ('cultural exports', 'les exportations culturelles'), ('a blockbuster', 'un film à grand succès'),
+        ('cultural imperialism', 'l’impérialisme culturel'), ('public diplomacy', 'la diplomatie publique'), ('a propaganda tool', 'un instrument de propagande'), ('an exchange program', 'un programme d’échange'),
+        ('development aid', 'l’aide au développement'), ('global standing', 'le prestige international')]
+
+ARTICLE = dict(href='../../../../actualites/monde/articles/gta-vi-lancement-record-2026.html', img=AM + 'gta-vi-lancement-record-2026.webp',
+  alt=("Une immense affiche publicitaire de Grand Theft Auto VI, avec la date du 19 novembre 2026, sur un immeuble de Leipzig, au-dessus d'un tramway rouge", "A huge advertising poster for Grand Theft Auto VI, with the date of 19 November 2026, on a building in Leipzig, above a red tram"),
+  meta=("États-Unis · novembre 2026", "United States · November 2026"),
+  titre=("GTA VI : record historique, 3,79 milliards de dollars de ventes en un jour selon Take-Two", "GTA VI: historic record, $3.79 billion in sales in one day according to Take-Two"),
+  resume=("Le 19 novembre 2026, <strong>Grand Theft Auto VI</strong> rapporte environ 3,79 milliards de dollars en un jour, un record pour le divertissement selon son éditeur.",
+          "On 19 November 2026, <strong>Grand Theft Auto VI</strong> earns about $3.79 billion in one day, an entertainment record according to its publisher."))
+
+SOURCES = [
+  (("10 nov. 2026", "10 Nov. 2026"), 'The Washington Post', '#e6f2ec', '#1f6b4a',
+   ("Une cour d'appel juge <strong>illégal</strong> le licenciement du directeur de la Voix de l'Amérique.",
+    "An appeals court rules the firing of the Voice of America director <strong>illegal</strong>."),
+   'https://adn.com/nation-world/2026/11/10/appeals-court-says-voice-of-america-director-was-fired-illegally-by-former-head-kari-lake', ("Washington Post: VOA director was fired illegally", "Washington Post: VOA director was fired illegally")),
+  (("29 sept. 2026", "29 Sept. 2026"), 'Carnegie Endowment', '#e8eef8', '#1f4e96',
+   ("L'étude « Squandering Attraction » juge que les États-Unis <strong>dilapident</strong> leur attraction.",
+    "The study “Squandering Attraction” judges that the United States is <strong>squandering</strong> its attraction."),
+   'https://carnegieendowment.org/research/2026/09/squandering-attraction-how-the-second-trump-administration-is-undermining-american-soft-power', ("Carnegie: Squandering attraction", "Carnegie: Squandering attraction")),
+  (("27 juil. 2026", "27 July 2026"), 'CFR', '#fbeee4', '#a3520f',
+   ("La Chine est mieux vue que les États-Unis dans la <strong>plupart</strong> des pays sondés par Pew.",
+    "China is better seen than the United States in <strong>most</strong> of the countries surveyed by Pew."),
+   'https://www.cfr.org/articles/china-now-outranks-the-united-states-in-global-favorability-what-happened', ("CFR: China now outranks the U.S. in favorability", "CFR: China now outranks the U.S. in favorability")),
+]

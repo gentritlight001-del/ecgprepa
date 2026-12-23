@@ -43,6 +43,9 @@ devant son puits, après 1859 (auteur inconnu, ministère de l'Énergie, domaine
 (Quintin Soloviev, CC BY 4.0) ; parc éolien de Roscoe (Texas), 7 octobre 2014 (Matthew T. Rader, CC BY-SA 4.0) ; tours de
 refroidissement du réacteur n° 2 de Three Mile Island, 1er février 2014 (Z22, CC BY-SA 3.0).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py energie "
+              "(module outils/civi-express/cours/energie.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'l-energie',
