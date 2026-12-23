@@ -1849,7 +1849,7 @@ propriétaire (règle « maquette d'abord », section 1).
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les 26 fiches de l'Espagne sont écrites (ci-dessous) ; les autres pays hispanophones mènent encore à la 404.
+    Kast a gagné le 14 décembre 2025 avec 58,2 % (proclamation du Tricel, 5 janvier 2026), investi le 11 mars 2026). Les fiches de l'Espagne, du Mexique, de Cuba, de l'Argentine et du Chili sont écrites (ci-dessous) ; les 14 autres pays hispanophones mènent encore à la 404.
     **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
     fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
     (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
@@ -1922,6 +1922,13 @@ propriétaire (règle « maquette d'abord », section 1).
     mandat, le Mercosur (09) les voisins. À actualiser : inflation, pauvreté, chômage, réserves et FMI, Malouines au Sénat,
     $LIBRA, élections de 2027, accord UE-Mercosur. **Attention** : ne pas retoucher ces modules par remplacement de texte sur
     `SOURCES` sans relire le fichier (incident du 23 décembre : cinq fichiers tronqués puis restaurés).
+    **Chili, les 10 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `clhistoire`,
+    `clallende`, `cldictature`, `clmodele`, `clinegalites`, `clestallido`, `clmapuche`, `cltransition`, `clconstitution`,
+    `clboric`, images `Chili/images/`, `une={'cl': 10}`. Périmètres : l'histoire (01) s'arrête à 1970, Allende (02) au coup d'État,
+    la dictature (03) la répression et la sortie, le modèle (04) l'économie, les inégalités (05) la société, l'estallido (06)
+    2019, les Mapuches (07), la transition (08) 1988-2019, le processus constitutionnel (09) 2019-2023, Boric et Kast (10)
+    depuis 2022. À actualiser : popularité et gouvernement de Kast, récession et cuivre, expulsions, budget du plan de recherche
+    des disparus, grâces. L'article `kast-politique` du site dit à tort 52,4 % pour Kast (58,2 %).
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
