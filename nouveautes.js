@@ -2188,7 +2188,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 15",
 "titre": "Le Temps",
 "url": "deuxieme_annee/philosophie/notion-15-temps.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/temps-danse.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2197,7 +2197,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 16",
 "titre": "La Religion",
 "url": "deuxieme_annee/philosophie/notion-16-religion.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/religion-angelus.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2206,7 +2206,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 17",
 "titre": "La Science",
 "url": "deuxieme_annee/philosophie/notion-17-science.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/science-newton.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2215,7 +2215,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 18",
 "titre": "Le Devoir",
 "url": "deuxieme_annee/philosophie/notion-18-devoir.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/devoir-leonidas.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2224,7 +2224,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 19",
 "titre": "La Raison",
 "url": "deuxieme_annee/philosophie/notion-19-raison.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/raison-ulysse.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
