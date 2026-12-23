@@ -75,6 +75,9 @@ Editing1088, 25 mars 2019, CC BY-SA 4.0 (attribution et partage dans les mêmes 
 Tadiello), 30 novembre 2018, CC BY 2.0 (recadrage carré).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py genre "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'les-inegalites-de-genre',
     'surligne': 'rgba(240,110,180,.22)',
