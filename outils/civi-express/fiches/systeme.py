@@ -65,6 +65,9 @@ Premier ministre, vers 2010-2012 (UK Parliament, image tirée de YouTube, CC BY 
 suprême, 23 septembre 2017 (Paul the Archivist, CC BY-SA 4.0).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py systeme_uk "
+              "(module outils/civi-express/cours/systeme_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-systeme-politique',
     'surligne': 'rgba(150,120,200,.22)',

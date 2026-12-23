@@ -61,6 +61,9 @@ World Economic Forum, CC BY-SA 2.0) ; Mandelson, 8 février 2025 (FCDO, CC BY 2.
 (Foreign & Commonwealth Office, attribution exigée) ; Giddens, Budapest, octobre 2004 (Szusi, CC BY-SA 3.0 / GFDL).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py newlabour "
+              "(module outils/civi-express/cours/newlabour.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'new-labour-et-tony-blair',
     'surligne': 'rgba(230,60,90,.16)',
