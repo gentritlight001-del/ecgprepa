@@ -42,6 +42,9 @@ garage HP à Palo Alto, 11 avril 2009 (Calrosl, CC BY-SA 3.0) ; panneau du sièg
 Archives, CC BY 4.0) ; tribunal fédéral E. Barrett Prettyman à Washington, 27 octobre 2024 (Toohool, CC BY-SA 4.0) ; drapeaux
 européens devant le Berlaymont à Bruxelles, 22 janvier 2009 (Hlynz, CC BY-SA 3.0).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py gafam "
+              "(module outils/civi-express/cours/gafam.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'les-geants-du-numerique-gafam',

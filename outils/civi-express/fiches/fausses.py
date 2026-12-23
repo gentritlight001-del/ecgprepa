@@ -52,6 +52,9 @@ inconnu, domaine public) ; médailles d'honneur de l'Air Force, de l'armée de t
 America, domaine public) ; portrait officiel de Robert F. Kennedy Jr., 2025 (département de la Santé, domaine public) ; Mark
 Zuckerberg, 23 septembre 2025 (Jeff Sainlar / Meta, CC BY-SA 4.0).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py fausses "
+              "(module outils/civi-express/cours/fausses.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'les-fausses-informations',
