@@ -1,0 +1,216 @@
+"""Cours complet « L'identité anglaise » (fiche 12 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py anglaise_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : une identité anglaise longtemps fondue dans le britannique, Euro 96 et la croix de Saint-Georges, la « question anglaise » après la dévolution, le vote anglais du Brexit, Southgate et l'Angleterre diverse, l'été des drapeaux de 2025, la loi de 2026 et Banksy.
+Ne reprend ni le système politique (05), ni l'Écosse (09), ni le pays de Galles (10), ni le Brexit en général (13), ni l'immigration (18), ni Windrush et les émeutes de 2024 (19).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-identite-anglaise', dossier='royaume-uni',
+  titre=("L'identité anglaise · Civilisation anglophone", "English identity · English-speaking civilisation"),
+  og="L'identité anglaise", photo=IM + 'anglaise-southrepps-saint-georges-2.webp', pays='Royaume-Uni', accent='#b0306a', gauche=4,
+  desc=("Cours complet sur l'identité anglaise : l'Angleterre et le Royaume-Uni, la question anglaise, le vote du Brexit, Southgate, "
+        "l'été des drapeaux de 2025, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=66,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 12', 'Civilisation · United Kingdom · Fiche 12'),
+  h1=("L'identité anglaise", 'English identity'),
+  chapo=("L'Angleterre est le plus grand pays du Royaume-Uni, mais son identité a longtemps été noyée dans celle de la <strong>Grande-Bretagne</strong>. Depuis la dévolution, depuis le Brexit et depuis les drapeaux de 2025, elle revient au centre du débat public, sous des visages très différents : celui de l'équipe de football de Gareth Southgate, ouverte et fière, et celui des drapeaux accrochés aux lampadaires, que beaucoup jugent hostiles. L'identité anglaise est devenue un enjeu politique à part entière.",
+         "England is the biggest country in the United Kingdom, but its identity was long drowned in that of <strong>Great Britain</strong>. Since devolution, since Brexit and since the flags of 2025, it is back at the centre of public debate, under very different faces: that of Gareth Southgate's football team, open and proud, and that of the flags hung on lampposts, which many consider hostile. English identity has become a political issue in its own right."),
+  quote=("« L'Angleterre est peut-être le seul grand pays dont les intellectuels ont honte de leur propre <span style=\"white-space: nowrap\">nationalité. »</span>",
+         "“England is perhaps the only great country whose intellectuals are ashamed of their own <span style=\"white-space: nowrap\">nationality.”</span>"),
+  qsrc=("George Orwell, The Lion and the Unicorn, 1941 (traduit)", "George Orwell, The Lion and the Unicorn, 1941"),
+  img=IM + 'anglaise-kew-road-drapeaux.webp', pos='50% 35%',
+  alt=("Un Union Jack et une croix de Saint-Georges pendent côte à côte à la fenêtre d'un immeuble de Londres", "A Union Jack and a St George's cross hang side by side from the window of a London building"),
+  cap=("Kew Road, sud-ouest de Londres, 10 octobre 2025 : l'Union Jack et la croix de Saint-Georges, côte à côte sur une façade.", "Kew Road, south-west London, 10 October 2025: the Union Jack and the St George's cross, side by side on a facade."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une identité longtemps cachée", "An identity long hidden"), ("Absorbée dans le britannique, l'identité anglaise n'a ni parlement ni gouvernement propres, et la dévolution écossaise et galloise la fait ressurgir.", "Absorbed into Britishness, English identity has no parliament or government of its own, and Scottish and Welsh devolution makes it resurface.")),
+    (("Un vote anglais en 2016", "An English vote in 2016"), ("L'Angleterre fait gagner le Brexit, et ceux qui se sentent d'abord anglais ont plus souvent voté pour partir.", "England makes Brexit win, and those who feel English first more often voted to leave.")),
+    (("Un drapeau qui divise", "A flag that divides"), ("La croix de Saint-Georges est tantôt celle des supporters de Southgate, tantôt celle de l'été des drapeaux de 2025.", "The St George's cross is sometimes that of Southgate's supporters, sometimes that of the flag summer of 2025.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Britannique ou anglais ? Une identité longtemps cachée", "British or English? An identity long hidden"),
+  subs=[
+    (("L'Angleterre n'a ni parlement ni gouvernement à elle", "England has no parliament or government of its own"),
+     ["L'Angleterre rassemble l'immense majorité des habitants du Royaume-Uni, mais elle n'a ni parlement, ni gouvernement, ni hymne qui lui soient propres : c'est le Parlement de Westminster qui légifère pour elle, en même temps que pour les autres nations. Pendant des siècles, être <strong>anglais</strong> et être <strong>britannique</strong> a donc paru la même chose, et personne n'a ressenti le besoin de distinguer les deux.",
+      "England holds the vast majority of the United Kingdom's inhabitants, but it has no parliament, no government and no anthem of its own: the Westminster Parliament legislates for it, at the same time as for the other nations. For centuries, being <strong>English</strong> and being <strong>British</strong> therefore seemed the same thing, and nobody felt the need to tell the two apart."]),
+    (("Une gauche gênée, une droite qui garde le drapeau", "An uneasy left, a right that keeps the flag"),
+     ["Au XXe siècle, l'identité anglaise paraît liée à l'<strong>Empire</strong> et à ses conquêtes, ce qui gêne beaucoup d'intellectuels et une bonne partie de la gauche. Le patriotisme anglais est alors laissé à la droite, parfois à ses franges les plus dures, tandis que l'on dit « britannique » pour ne froisser personne. George Orwell décrivait déjà cette gêne dès 1941, en pleine guerre.",
+      "In the twentieth century English identity seems tied to the <strong>Empire</strong> and its conquests, which embarrasses many intellectuals and a good part of the left. English patriotism is then left to the right, sometimes to its harshest fringes, while people say “British” so as not to offend anyone. George Orwell was already describing this unease in 1941, in the middle of the war."]),
+    (("Quand le questionnaire change, l'identité aussi", "When the questionnaire changes, so does identity"),
+     ["Les Anglais disent « britannique » presque sans y penser, même pour parler de leur équipe de football, ce qui agace les Écossais et les Gallois. Au <strong>recensement</strong> de 2021, l'identité « anglaise seulement » s'effondre. Mais l'office de statistiques y voit surtout l'effet d'un changement du questionnaire : « britannique » est désormais la première case à cocher, au lieu de la cinquième.",
+      "The English say “British” almost without thinking, even to talk about their football team, which irritates the Scots and the Welsh. In the 2021 <strong>census</strong> the “English only” identity collapses in England. But the national statistics office sees this mostly as the effect of a change in the questionnaire: “British” has become the first box to tick, instead of the fifth."]),
+  ],
+  side=[
+    ('lignes', ("Une seule identité déclarée", "A single declared identity"),
+       [(("Anglaise, 2011", "English, 2011"), ("60,4 %", "60.4%"), 100, '#b0306a'), (("Anglaise, 2021", "English, 2021"), ("15,3 %", "15.3%"), 25, '#b0306a'),
+        (("Britannique, 2011", "British, 2011"), ("19,2 %", "19.2%"), 32, '#9db4de'), (("Britannique, 2021", "British, 2021"), ("56,8 %", "56.8%"), 94, '#9db4de')],
+       ("ONS, Angleterre, recensements", "ONS, England, censuses")),
+    ('pers', IM + 'anglaise-portrait-orwell.webp', ("Portrait de George Orwell", "Portrait of George Orwell"),
+       ("<b>George Orwell</b>, écrivain, auteur de <i>The Lion and the Unicorn</i> (1941)", "<b>George Orwell</b>, writer, author of <i>The Lion and the Unicorn</i> (1941)")),
+    ('texte', ("Un poids écrasant", "An overwhelming weight"),
+       [("Angleterre <b>56,5 millions</b> ; Écosse 5,4 ; pays de Galles 3,1 ; Irlande du Nord 1,9.", "England <b>56.5 million</b>; Scotland 5.4; Wales 3.1; Northern Ireland 1.9.")],
+       ("Recensements de 2021 et 2022", "2021 and 2022 censuses")),
+  ],
+  ret=("Longtemps fondue dans le britannique, l'identité anglaise n'a ni institutions ni mots à elle, ce qui la rend difficile à dire.",
+       "Long melted into Britishness, English identity has no institutions or words of its own, which makes it hard to express."),
+),
+dict(
+  t=("Euro 96 et la question anglaise", "Euro 96 and the English question"),
+  subs=[
+    (("1996 : la croix de Saint-Georges remplace l'Union Jack", "1996: the St George's cross replaces the Union Jack"),
+     ["En 1996, l'Angleterre accueille le championnat d'Europe de football. Dans les tribunes, les supporters laissent l'Union Jack et brandissent la <strong>croix de Saint-Georges</strong>, croix rouge sur fond blanc, qui devient le drapeau du football anglais. Le drapeau d'un saint patron, longtemps discret, reprend ainsi une place dans la vie populaire, loin de l'Empire et de la politique.",
+      "In 1996 England hosts the European football championship. In the stands supporters set aside the Union Jack and wave the <strong>St George's cross</strong> instead, a red cross on a white field, which becomes the flag of English football and of its fans. The flag of a patron saint, long discreet, thus regains a place in popular life, far from the Empire and from official politics."]),
+    (("La dévolution réveille une question : et l'Angleterre ?", "Devolution awakens a question: what about England?"),
+     ["En 1999, l'Écosse et le pays de Galles obtiennent leur propre parlement. Les Anglais constatent qu'ils sont les seuls à ne pas avoir d'assemblée à eux, et que des députés écossais continuent de voter à Westminster sur des lois qui ne concernent que l'<strong>Angleterre</strong>. Cette injustice, que l'on appelle la « question anglaise », est posée dès les années 1970, mais elle n'a jamais été vraiment tranchée.",
+      "In 1999 Scotland and Wales win their own parliaments. The English note that they alone have no assembly of their own, and that Scottish MPs still vote at Westminster on laws that concern only <strong>England</strong>. This injustice, known as the “English question”, was raised as early as the 1970s, but it has never really been settled, and it returns whenever devolution is debated."]),
+    (("Des réponses partielles qui ne convainquent pas", "Partial answers that fail to convince"),
+     ["Plusieurs solutions sont tentées. En 2004, le Nord-Est de l'Angleterre refuse par référendum de créer une <strong>assemblée régionale</strong>, et l'idée d'un parlement par région meurt avec ce vote. De 2015 à 2021, la règle des « votes anglais pour les lois anglaises » réserve aux députés d'Angleterre le dernier mot sur certains textes, puis elle est abandonnée, faute de résultats nets.",
+      "Several solutions are tried. In 2004 the North East of England refuses by referendum to create a <strong>regional assembly</strong>, and the idea of one parliament per region dies with that vote. From 2015 to 2021 the rule of “English votes for English laws” gives England's MPs the last word on certain bills, then it is dropped, for lack of clear results."]),
+  ],
+  side=[
+    ('fig', IM + 'anglaise-southrepps-saint-georges.webp', ("Une croix de Saint-Georges flotte au sommet d'un mât, sous un ciel gris", "A St George's cross flies at the top of a pole under a grey sky"),
+       ("Une croix de Saint-Georges, croix rouge sur fond blanc, hissée au sommet d'un mât.", "A St George's cross, a red cross on a white field, hoisted at the top of a pole.")),
+    ('pers', IM + 'anglaise-portrait-dalyell.webp', ("Portrait de Tam Dalyell", "Portrait of Tam Dalyell"),
+       ("<b>Tam Dalyell</b>, député écossais qui pose la « question de West Lothian » dès 1977", "<b>Tam Dalyell</b>, Scottish MP who raises the “West Lothian question” as early as 1977")),
+    ('texte', ("Le Nord-Est dit non", "The North East says no"),
+       [("Référendum du <b>4 novembre 2004</b> : près de <b>78 %</b> de non, pour moins de la moitié de participation.", "Referendum of <b>4 November 2004</b>: nearly <b>78%</b> against, with under half turning out.")],
+       ("Commission électorale", "Electoral Commission")),
+  ],
+  ret=("Quand l'Écosse et le pays de Galles ont un parlement et que l'Angleterre n'en a pas, la question de son identité devient politique.",
+       "When Scotland and Wales have a parliament and England has none, the question of its identity becomes political."),
+),
+dict(
+  t=("Le vote anglais du Brexit", "The English vote of Brexit"),
+  subs=[
+    (("L'Angleterre et le pays de Galles votent pour sortir", "England and Wales vote to leave"),
+     ["Le 23 juin 2016, le Royaume-Uni vote pour quitter l'Union européenne, mais les quatre nations ne votent pas pareil. L'<strong>Angleterre</strong> et le pays de Galles choisissent de partir, tandis que l'Écosse et l'Irlande du Nord choisissent de rester. Comme l'Angleterre pèse de très loin le plus lourd en nombre d'électeurs, c'est elle qui fait basculer le résultat, et le Brexit apparaît à beaucoup comme un choix anglais.",
+      "On 23 June 2016 the United Kingdom votes to leave the European Union, but the four nations do not vote alike. <strong>England</strong> and Wales choose to leave, while Scotland and Northern Ireland choose to stay. As England weighs by far the heaviest in number of voters, it is England that tips the result, and Brexit looks to many like an English choice."]),
+    (("Se sentir anglais, c'est plus souvent voter pour partir", "Feeling English means more often voting to leave"),
+     ["Des politistes de plusieurs universités ont montré, en 2017, que l'identité pèse dans le vote : les électeurs qui se disent <strong>plus anglais que britanniques</strong> ont plus souvent voté pour sortir de l'Union. Pour eux, Bruxelles paraît lointaine, tout comme Westminster. Le Brexit est ainsi lu par certains comme l'expression d'une identité longtemps tue, qui réclame d'être entendue.",
+      "Political scientists from several universities showed in 2017 that identity weighs on the vote: voters who call themselves <strong>more English than British</strong> more often voted to leave the European Union. For them Brussels seems distant, just as Westminster does. Brexit is thus read by some as the expression of a long-silenced identity that asks at last to be heard."]),
+    (("Deux Angleterre face à face", "Two Englands face to face"),
+     ["L'Angleterre sort du vote coupée en deux. Londres et les grandes villes universitaires votent pour rester, alors que les petites villes, les zones côtières et une grande partie du nord et des Midlands votent pour partir. Cette fracture, qui recoupe l'âge et le diplôme, nourrit pendant des années la défiance entre ceux qui se disent <strong>citoyens du monde</strong> et ceux qui veulent « reprendre le contrôle ».",
+      "England leaves the vote cut in two. London and the big university cities vote to stay, while small towns, coastal areas and much of the north and the Midlands vote to leave. This divide, which overlaps with age and education, feeds for years the mistrust between those who call themselves <strong>citizens of the world</strong> and those who want to “take back control”."]),
+  ],
+  side=[
+    ('fig', IM + 'anglaise-we-voted-leave.webp', ("Une femme tient une pancarte rouge « We Voted Leave » devant un bus rouge à Westminster", "A woman holds a red “We Voted Leave” sign in front of a red bus in Westminster"),
+       ("Westminster : une manifestante pro-Brexit, pancarte « Nous avons voté pour sortir » à la main.", "Westminster: a pro-Brexit demonstrator holding a “We Voted Leave” sign.")),
+    ('lignes', ("Vote pour partir, par nation", "Leave vote, by nation"),
+       [(("Angleterre", "England"), ("53,4 %", "53.4%"), 100, '#b0306a'), (("Pays de Galles", "Wales"), ("52,5 %", "52.5%"), 98, '#2b7a2e'), (("Irlande du Nord", "Northern Ireland"), ("44,2 %", "44.2%"), 83, '#5a6b1a'), (("Écosse", "Scotland"), ("38,0 %", "38.0%"), 71, '#0b4f8a')],
+       ("Commission électorale, 2016", "Electoral Commission, 2016")),
+  ],
+  ret=("Le Brexit est en partie un vote anglais : celui d'une nation qui se sent peu entendue, à Westminster comme à Bruxelles.",
+       "Brexit is partly an English vote: that of a nation that feels little heard, at Westminster as in Brussels."),
+),
+dict(
+  t=("Southgate et l'Angleterre diverse", "Southgate and a diverse England"),
+  subs=[
+    (("Un sélectionneur qui change le ton", "A manager who changes the tone"),
+     ["Nommé en 2016, l'entraîneur Gareth Southgate mène l'équipe en demi-finale de la Coupe du monde 2018, puis en finale de l'Euro 2020. Il construit avec ses joueurs, issus de toutes les origines, un discours de <strong>fierté ouverte</strong> : on peut aimer l'Angleterre, y affirmer ses racines et refuser l'intolérance. Beaucoup y voient une manière nouvelle, moderne, d'être anglais.",
+      "Appointed in 2016, manager Gareth Southgate leads the team to the semi-final of the 2018 World Cup, then to the final of Euro 2020. With his players, who come from every background, he builds a discourse of <strong>open pride</strong>: one can love England, assert one's roots there and reject intolerance. Many see in it a new, modern way of being English."]),
+    (("« Dear England » : un patriotisme qui parle d'égalité", "“Dear England”: a patriotism that speaks of equality"),
+     ["Le 8 juin 2021, à la veille de l'Euro, Southgate publie une lettre intitulée « Dear England ». Il y affirme que ses joueurs ne doivent pas « se contenter de football » et qu'ils ont le devoir de parler d'<strong>égalité</strong> et de justice raciale. Il défend aussi le geste de ses joueurs, qui mettent un genou à terre avant les matchs pour dénoncer le racisme, ce qui montre que le patriotisme divise.",
+      "On 8 June 2021, on the eve of the Euros, Southgate publishes a letter entitled “Dear England”. In it he says his players should not “just stick to football” and that they have a duty to speak about <strong>equality</strong> and racial justice. He also defends the gesture of his players, who take a knee before matches to denounce racism, which shows that patriotism divides."]),
+    (("La finale perdue, la haine en ligne, puis la solidarité", "The lost final, online hatred, then solidarity"),
+     ["L'Angleterre perd la finale aux tirs au but contre l'Italie. Trois joueurs noirs qui ont manqué leur tir, Marcus Rashford, Jadon Sancho et Bukayo Saka, subissent aussitôt une avalanche d'insultes racistes en ligne. À Manchester, la fresque de Rashford est dégradée, puis couverte de messages de soutien par des habitants, ce qui montre que le pays est <strong>partagé</strong> sur ce que doit être l'Angleterre.",
+      "England loses the final on penalties to Italy. Three Black players who missed their kicks, Marcus Rashford, Jadon Sancho and Bukayo Saka, immediately suffer an avalanche of racist abuse online. In Manchester, the Rashford mural is defaced, then covered with messages of support by residents, which shows that the country is <strong>divided</strong> over what England should be."]),
+  ],
+  side=[
+    ('fig', IM + 'anglaise-southgate-2018.webp', ("Gareth Southgate salue de la main en avant d'un groupe de joueurs anglais à l'entraînement", "Gareth Southgate waves, ahead of a group of England players in training"),
+       ("Gareth Southgate et les joueurs anglais à l'entraînement, avant la Coupe du monde 2018.", "Gareth Southgate and the England players in training, before the 2018 World Cup.")),
+    ('pers', IM + 'anglaise-portrait-southgate.webp', ("Portrait de Gareth Southgate", "Portrait of Gareth Southgate"),
+       ("<b>Gareth Southgate</b>, sélectionneur de l'Angleterre de 2016 à 2024", "<b>Gareth Southgate</b>, England manager from 2016 to 2024")),
+    ('pers', IM + 'anglaise-portrait-saka.webp', ("Portrait de Bukayo Saka", "Portrait of Bukayo Saka"),
+       ("<b>Bukayo Saka</b>, ailier d'Arsenal, visé par des insultes racistes en 2021", "<b>Bukayo Saka</b>, Arsenal winger, targeted by racist abuse in 2021")),
+    ('texte', ("Des sifflets avant l'Euro", "Boos before the Euros"),
+       [("À Middlesbrough, en juin 2021 : <b>deux matchs</b> sifflés.", "In Middlesbrough, June 2021: <b>two matches</b> booed.")],
+       ("Presse sportive", "Sports press")),
+  ],
+  ret=("Avec Southgate, l'Angleterre se voit pour la première fois comme une nation diverse, mais une partie du pays le refuse.",
+       "With Southgate, England sees itself for the first time as a diverse nation, but part of the country rejects it."),
+),
+dict(
+  t=("L'été des drapeaux de 2025", "The flag summer of 2025"),
+  subs=[
+    (("Une campagne née à Birmingham", "A campaign born in Birmingham"),
+     ["En août 2025, une campagne en ligne, <strong>Operation Raise the Colours</strong>, pousse à accrocher drapeaux anglais et britanniques aux lampadaires et à peindre des croix de Saint-Georges sur les ronds-points. Elle démarre dans des quartiers de Birmingham, puis gagne de nombreuses villes. Elle arrive en plein débat sur l'hébergement des demandeurs d'asile, et beaucoup y voient une inquiétude face à l'immigration.",
+      "In August 2025 an online campaign, <strong>Operation Raise the Colours</strong>, urges people to hang English and British flags on lampposts and to paint St George's crosses on roundabouts. It starts in districts of Birmingham, then spreads to many towns. It comes in the middle of the debate on housing asylum seekers, and many see in it an anxiety about immigration."]),
+    (("Les mairies décrochent, les juges tranchent", "Councils take them down, judges rule"),
+     ["Plusieurs mairies, comme Birmingham et Tower Hamlets, font retirer les drapeaux en invoquant la sécurité, car le poids des fixations peut fragiliser les mâts. D'autres refusent, comme York. Des conflits juridiques s'ensuivent : la Haute Cour accorde des <strong>injonctions</strong> contre les drapeaux attachés sans autorisation, à Oxford et à Birmingham. En décembre 2026, Bristol annonce à son tour leur retrait.",
+      "Several councils, such as Birmingham and Tower Hamlets, have the flags removed on safety grounds, since the weight of the fixings can weaken the poles. Others refuse, like York. Legal disputes follow: the High Court grants <strong>injunctions</strong> against flags attached without permission, in Oxford and Birmingham. In December 2026 Bristol announces in turn that they will be removed."]),
+    (("Un drapeau devenu clivant", "A flag become divisive"),
+     ["Le sens du drapeau a changé, et avec lui ce qu'il dit du pays. Selon un sondage YouGov de novembre 2025, près de la moitié des adultes y voient d'abord un message hostile aux migrants ou aux minorités, et un quart seulement de la fierté. Le même sondage montre que l'<strong>Union Jack</strong>, lui, n'est pas jugé raciste par la majorité des personnes interrogées, blanches ou issues des minorités.",
+      "The meaning of the flag has changed, and with it what it says about the country. According to a YouGov poll of November 2025, nearly half of adults see in it mainly a message hostile to migrants or minorities, and only a quarter see pride. The same poll shows that the <strong>Union Jack</strong>, for its part, is not judged racist by most of those questioned, white or from minorities."]),
+  ],
+  side=[
+    ('fig', IM + 'anglaise-bermondsey-2025-2.webp', ("Une croix de Saint-Georges est fixée au balcon d'un grand immeuble de briques rouges", "A St George's cross is fixed to the balcony of a large red-brick block"),
+       ("Bermondsey, Londres, 2025 : une croix de Saint-Georges au balcon d'un immeuble.", "Bermondsey, London, 2025: a St George's cross on a block's balcony.")),
+    ('lignes', ("La croix jugée raciste", "The cross judged racist"),
+       [(("Adultes issus des minorités", "Adults from minorities"), ("52 %", "52%"), 100, '#b0306a'), (("Adultes blancs", "White adults"), ("36 %", "36%"), 69, '#9db4de')],
+       ("YouGov, 21 novembre 2025", "YouGov, 21 November 2025")),
+    ('texte', ("Des drapeaux retirés", "Flags removed"),
+       [("Derby : près de <b>950</b> drapeaux ; Surrey : plus de <b>1 000</b>.", "Derby: nearly <b>950</b> flags; Surrey: over <b>1,000</b>.")],
+       ("Presse locale, 2025", "Local press, 2025")),
+  ],
+  ret=("En 2025, le drapeau anglais cesse d'être celui du football : il devient, pour beaucoup, le signe d'un camp.",
+       "In 2025 the English flag stops being that of football: for many it becomes the sign of a camp."),
+),
+dict(
+  t=("Une identité qui cherche ses institutions", "An identity looking for its institutions"),
+  subs=[
+    (("2026 : l'État répond par le local", "2026: the state answers locally"),
+     ["En avril 2026, une loi sur la décentralisation en Angleterre reçoit la sanction royale. Elle crée des <strong>autorités stratégiques</strong>, dirigées par des maires élus, et leur donne des pouvoirs sur les transports, le logement et l'urbanisme. L'Angleterre n'aura donc pas de parlement à elle : la réponse à la « question anglaise » est locale, région par région, et non nationale, donc à moitié réglée.",
+      "In April 2026 a new law on devolution within England receives royal assent. It creates <strong>strategic authorities</strong>, led by elected mayors, and gives them powers over transport, housing and planning. England will therefore have no parliament of its own: the answer to the “English question” is local, region by region, and not national, so only half answered."]),
+    (("Banksy : l'homme aveuglé par son drapeau", "Banksy: the man blinded by his flag"),
+     ["Une statue apparaît en pleine nuit à Waterloo Place, à Londres : un homme en costume porte un drapeau qui lui retombe sur le visage, et il s'avance vers le vide, au bord de son socle. <strong>Banksy</strong> confirme qu'il en est l'auteur. L'œuvre est lue comme une critique du nationalisme aveugle, à deux pas de Downing Street, et la mairie n'a pas encore décidé de son sort.",
+      "A statue appears in the dead of night at Waterloo Place in London: a man in a suit carries a flag that falls over his face, and he steps towards the void, off the edge of his plinth. <strong>Banksy</strong> confirms that he made it. The work is read as a critique of blind nationalism, a stone's throw from Downing Street, and the council has not yet decided its fate."]),
+    (("Anglais et britannique : deux identités qui s'ajoutent", "English and British: two identities that add up"),
+     ["Pour la plupart des habitants de l'Angleterre, être anglais et être britannique ne s'oppose pas : ils se réclament de l'une, de l'autre ou des deux. Le vrai débat n'est donc pas « anglais ou britannique », mais <strong>quelle Angleterre</strong> : celle des équipes de Southgate, ouverte à tous, ou celle des drapeaux de 2025, que beaucoup perçoivent comme fermée. Cette question divisera encore les prochaines élections.",
+      "For most residents of England, being English and being British is not a contradiction: they claim one, the other or both. The real debate is therefore not “English or British”, but <strong>which England</strong>: that of Southgate's teams, open to all, or that of the 2025 flags, which many see as closed. This question will still divide voters at the next general elections."]),
+  ],
+  side=[
+    ('fig', IM + 'anglaise-communes-2010.webp', ("La Chambre des communes pendant un débat, avec ses bancs verts remplis de députés", "The House of Commons during a debate, its green benches full of MPs"),
+       ("Londres : la Chambre des communes, où siègent 650 députés pour tout le Royaume-Uni.", "London: the House of Commons, where 650 MPs sit for the whole United Kingdom.")),
+    ('texte', ("Un droit d'achat", "A right to buy"),
+       [("Les habitants ont la <b>priorité</b> pour racheter un bien d'intérêt communautaire mis en vente.", "Residents get <b>first refusal</b> to buy a community asset put up for sale.")],
+       ("GOV.UK", "GOV.UK")),
+    ('texte', ("Une identité partagée", "A shared identity"),
+       [("<b>90,3 %</b> des habitants d'Angleterre et du pays de Galles se réclament d'au moins une identité du Royaume-Uni.", "<b>90.3%</b> of residents of England and Wales claim at least one UK identity.")],
+       ("ONS, recensement 2021", "ONS, 2021 census")),
+  ],
+  ret=("L'identité anglaise ne se joue plus entre « anglais » et « britannique », mais entre deux visions de ce que doit être l'Angleterre.",
+       "English identity is no longer played out between “English” and “British”, but between two visions of what England should be."),
+),
+]
+
+MOTS = [('Englishness', "l'identité anglaise, l'« anglicité »"), ('Britishness', "l'identité britannique"), ("the St George's cross", 'la croix de Saint-Georges, le drapeau anglais'),
+        ('the English question', 'la « question anglaise »'), ('a regional assembly', 'une assemblée régionale'), ('national pride', 'la fierté nationale'),
+        ('to fly a flag', 'arborer, hisser un drapeau'), ('to reclaim a symbol', 'se réapproprier un symbole'), ('the far right', "l'extrême droite"),
+        ('inclusive', 'inclusif, ouvert à tous')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/banksy-statue-2026.html', img=A + 'banksy-statue-2026.webp',
+  alt=("Statue de Banksy à Waterloo Place, Londres, avril 2026", "Banksy statue at Waterloo Place, London, April 2026"),
+  meta=("Royaume-Uni · avril 2026", "United Kingdom · April 2026"),
+  titre=("Banksy et l'homme aveuglé par son drapeau : une statue politique au cœur de Londres", "Banksy and the man blinded by his flag: a political statue in the heart of London"),
+  resume=("En avril 2026, Banksy installe à Londres la statue d'un homme <strong>aveuglé par son drapeau</strong>, charge contre le nationalisme à deux pas de Downing Street.",
+          "In April 2026 Banksy installs in London the statue of a man <strong>blinded by his flag</strong>, an attack on nationalism a stone's throw from Downing Street."))
+
+SOURCES = [
+  (("29 avr. 2026", "29 Apr. 2026"), 'GOV.UK', '#e7eefb', '#1d4f9c',
+   ("La loi de décentralisation reçoit la sanction royale et crée des <strong>autorités stratégiques</strong>.",
+    "The devolution act receives royal assent and creates <strong>strategic authorities</strong>."),
+   'https://www.gov.uk/government/news/english-devolution-bill-receives-royal-assent', ("GOV.UK : English Devolution Bill receives Royal Assent", "GOV.UK: English Devolution Bill receives Royal Assent")),
+  (("21 nov. 2025", "21 Nov. 2025"), 'YouGov', '#fbe7ea', '#a3122c',
+   ("Pour <strong>52 %</strong> des adultes issus des minorités, la croix de Saint-Georges est devenue un symbole raciste.",
+    "For <strong>52%</strong> of adults from minorities, the St George's cross has become a racist symbol."),
+   'https://yougov.com/en-gb/articles/53457-england-flag-has-become-a-racist-symbol-say-ethnic-minority-adults', ("YouGov : the England flag and racism", "YouGov: the England flag and racism")),
+  (("29 nov. 2022", "29 Nov. 2022"), 'ONS', '#e4f2ef', '#16705f',
+   ("L'ONS attribue une large part de la chute de l'identité anglaise à l'<strong>ordre des cases</strong> du questionnaire.",
+    "The ONS attributes much of the fall in English identity to the <strong>order of the boxes</strong> in the questionnaire."),
+   'https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/ethnicity/bulletins/nationalidentityenglandandwales/census2021', ("ONS : National identity, Census 2021", "ONS: National identity, Census 2021")),
+]

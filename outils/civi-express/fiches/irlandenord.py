@@ -85,6 +85,9 @@ CC BY 4.0 ; Paisley, Parlement européen, 1994, licence du Parlement européen (
 2018, CC BY 2.0 ; O'Neill, recadré de la photo de l'idée 5 (ambassade des États-Unis, domaine public).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py irlande_nord_uk "
+             "(module outils/civi-express/cours/irlande_nord_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'l-irlande-du-nord-et-la-frontiere',
     'surligne': 'rgba(255,136,62,.22)',

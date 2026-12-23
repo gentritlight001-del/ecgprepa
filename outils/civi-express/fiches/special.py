@@ -74,6 +74,9 @@ Macmillan, Anefo / Nationaal Archief, 7 octobre 1959, CC0 (une rayure du négati
 2012, domaine public ; Trump, portrait officiel de 2025 (Maison-Blanche), domaine public ; Blair repris de newlabour.py.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py special_uk "
+             "(module outils/civi-express/cours/special_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-special-relationship',
     'surligne': 'rgba(150,30,60,.17)',
