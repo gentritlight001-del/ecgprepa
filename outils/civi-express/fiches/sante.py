@@ -66,6 +66,9 @@ Hillary Clinton, Romney, Biden : fichiers déjà utilisés par d'autres fiches (
 `polar-portrait-clinton`, `pauv-portrait-romney`, `front-portrait-biden`).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py sante "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-systeme-de-sante',
     'surligne': 'rgba(80,190,180,.26)',

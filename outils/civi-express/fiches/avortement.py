@@ -63,6 +63,9 @@ Hyde, portrait officiel du Congrès, 4 décembre 2001 (domaine public, Commons �
 (HazteOir.org, **CC BY-SA 2.0**, Commons « Nellie Gray in 2012.jpg » : attribution exigée, photo de faible qualité : elle baisse les yeux).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py avortement "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'l-avortement',
     'surligne': 'rgba(214,90,160,.2)',

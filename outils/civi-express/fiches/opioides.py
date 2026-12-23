@@ -71,6 +71,9 @@ Portraits (Wikimedia Commons) : Neil Gorsuch, portrait officiel de 2017 par Fran
 Angus Deaton, 2015, par Bengt Nyman (CC BY-SA 4.0, à créditer) ; Trump, réutilisé de la fiche 09.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py opioides "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'les-opioides',
     'surligne': 'rgba(255,140,110,.24)',
