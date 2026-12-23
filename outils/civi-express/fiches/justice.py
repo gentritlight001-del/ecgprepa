@@ -62,6 +62,9 @@ fichier de 383 x 500 px, définition faible) ; Nixon, Reagan et Trump : fichiers
 `fede-portrait-reagan`, `pres-portrait-trump`).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py justice "
+              "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-justice-penale',
     'surligne': 'rgba(110,90,70,.22)',

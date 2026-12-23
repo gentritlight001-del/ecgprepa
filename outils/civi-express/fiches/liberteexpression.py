@@ -42,6 +42,9 @@ Washington, 4 juillet 2020 (Kyle Tsui, CC BY 2.0) ; cinéma El Capitan, Hollywoo
 campement de Columbia, 17 avril 2024 (BoasHurstonFreyreSaid, CC BY-SA 4.0).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py liberteexpression "
+              "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-liberte-d-expression',
     'surligne': 'rgba(0,180,130,.2)',

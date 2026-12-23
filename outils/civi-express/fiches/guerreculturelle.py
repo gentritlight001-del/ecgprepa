@@ -42,6 +42,9 @@ CC BY-SA 2.0) ; table de livres interdits à la bibliothèque Hackley de Muskego
 canette de Bud Light, 2 juin 2024 (Sarah Stierch, CC BY 4.0).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py guerreculturelle "
+              "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-guerre-culturelle',
     'surligne': 'rgba(235,80,40,.2)',
