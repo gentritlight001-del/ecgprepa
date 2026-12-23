@@ -1,0 +1,217 @@
+"""Cours complet « Les inégalités de genre » (fiche 20 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py egalite_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : le vote des femmes (suffragistes, suffragettes, lois de 1918 et 1928), l'égalité salariale (Dagenham, loi de 1970), l'écart de salaire d'aujourd'hui, le travail, la maternité et la retraite (WASPI), les violences faites aux femmes (Sarah Everard), la place des femmes au pouvoir.
+Ne reprend rien de la fiche 24 des États-Unis (Friedan, Title IX, #MeToo, plafond de verre, pénalité de maternité), ni de la fiche 08 (partis et élections de 2024), ni de la fiche 19 (rapport Fairfield).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='les-inegalites-de-genre', dossier='royaume-uni',
+  titre=("Les inégalités de genre · Civilisation anglophone", "Gender inequality · English-speaking civilisation"),
+  og="Les inégalités de genre", photo=IM + 'genre-suffragettes-1908.webp', pays='Royaume-Uni', accent='#d1496b', gauche=4,
+  desc=("Cours complet sur les inégalités de genre au Royaume-Uni : du vote des femmes à Sarah Everard, de l'écart de salaire aux violences, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=62,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 20', 'Civilisation · United Kingdom · Fiche 20'),
+  h1=("Les inégalités de genre", 'Gender inequality'),
+  chapo=("Le Royaume-Uni a été l'un des berceaux du combat pour le vote des femmes, puis l'un des premiers pays à voter une loi sur l'égalité salariale. Pourtant, <strong>l'égalité de droit</strong> n'a pas supprimé l'égalité de fait : un écart de salaire demeure, la maternité pèse sur les carrières et les violences faites aux femmes restent massives. En 2026, le pays compte plus de femmes au Parlement que jamais, mais le sentiment de ne pas être protégées est fort.",
+         "The United Kingdom was one of the cradles of the fight for women's suffrage, then one of the first countries to pass an equal-pay law. Yet <strong>equality in law</strong> has not removed inequality in fact: a pay gap remains, motherhood weighs on careers and violence against women stays massive. In 2026 the country has more women in Parliament than ever, but the feeling of not being protected is strong."),
+  quote=("« Nous sommes ici non parce que nous enfreignons la loi, mais parce que nous voulons <span style=\"white-space: nowrap\">la faire. »</span>",
+         "“We are here not because we are law-breakers; we are here in our efforts to become law-<span style=\"white-space: nowrap\">makers.”</span>"),
+  qsrc=("Emmeline Pankhurst, tribunal de Bow Street, Londres, octobre 1908 (traduit)", "Emmeline Pankhurst, Bow Street court, London, October 1908"),
+  img=IM + 'genre-fawcett.webp', pos='50% 30%',
+  alt=("La statue de bronze de Millicent Fawcett, qui tient une pancarte « Courage calls to courage everywhere », sur la place du Parlement", "The bronze statue of Millicent Fawcett, holding a banner “Courage calls to courage everywhere”, in Parliament Square"),
+  cap=("Londres, mai 2018 : la statue de la suffragiste Millicent Fawcett, première statue de femme sur la place du Parlement.", "London, May 2018: the statue of the suffragist Millicent Fawcett, the first statue of a woman in Parliament Square."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un droit conquis de haute lutte", "A right won through struggle"), ("Entre 1897 et 1928, suffragistes et suffragettes obtiennent le vote pour toutes les femmes, au prix de la prison.", "Between 1897 and 1928 suffragists and suffragettes win the vote for all women, at the price of prison.")),
+    (("Une égalité de droit, pas de fait", "Equality in law, not in fact"), ("Les lois de 1970 et de 2010 interdisent la discrimination, mais l'écart de salaire et le coût de la garde persistent.", "The laws of 1970 and 2010 ban discrimination, but the pay gap and the cost of childcare persist.")),
+    (("Des institutions à réformer", "Institutions to reform"), ("L'affaire Everard montre qu'une police peut faillir, tandis que le Parlement accueille un nombre record de femmes.", "The Everard case shows that a police force can fail, while Parliament welcomes a record number of women.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Gagner le vote, 1897-1928", "Winning the vote, 1897-1928"),
+  subs=[
+    (("Deux méthodes pour un même but", "Two methods for a single goal"),
+     ["En 1897, Millicent Fawcett réunit les associations de femmes dans l'Union nationale pour le droit de vote des femmes. Ces <strong>suffragistes</strong> choisissent la pétition, la persuasion et la patience. En 1903, Emmeline Pankhurst juge cette voie trop lente et fonde, à Manchester, l'Union sociale et politique des femmes, qui adopte la devise « Deeds, not words » : ces <strong>suffragettes</strong> passent à l'action directe.",
+      "In 1897 Millicent Fawcett brings together women's associations in the National Union of Women's Suffrage Societies. These <strong>suffragists</strong> choose petitions, persuasion and patience. In 1903 Emmeline Pankhurst judges this path too slow and founds, in Manchester, the Women's Social and Political Union, which adopts the motto “Deeds, not words”: these <strong>suffragettes</strong> turn to direct action."]),
+    (("La violence, la prison, la grève de la faim", "Violence, prison, the hunger strike"),
+     ["Les suffragettes brisent des vitrines, incendient des boîtes aux lettres et se font arrêter par centaines. En prison, elles font la <strong>grève de la faim</strong>, et les autorités les nourrissent de force. Pour éviter qu'elles ne meurent en cellule, le gouvernement vote une loi qui permet de les libérer quand elles sont affaiblies, puis de les arrêter de nouveau, au point que la presse la surnomme « du chat et de la souris ».",
+      "The suffragettes break shop windows, set fire to postboxes and are arrested by the hundreds. In prison they go on <strong>hunger strike</strong>, and the authorities force-feed them. To avoid their dying in custody the government passes a law that allows them to be released when weakened, then arrested again, so that the press nicknames it the “Cat and Mouse” Act."]),
+    (("1918 et 1928 : un vote conquis par étapes", "1918 and 1928: a vote won in stages"),
+     ["Pendant la Première Guerre mondiale, la plupart des suffragettes suspendent leur campagne, et des milliers de femmes remplacent les hommes dans les usines. En 1918, une loi donne le <strong>droit de vote</strong> aux femmes de plus de 30 ans qui remplissent des conditions de propriété, alors que tous les hommes votent dès 21 ans. L'égalité complète n'arrive qu'en 1928, pour toutes les femmes dès 21 ans.",
+      "During the First World War most suffragettes suspend their campaign, and thousands of women replace men in factories and offices, which weakens the argument that they cannot serve the nation. In 1918 a law grants the <strong>right to vote</strong> to women over 30 who meet property conditions, whereas all men vote from 21. Full equality comes only in 1928, for all women from 21."]),
+  ],
+  side=[
+    ('fig', IM + 'genre-suffragettes-1908.webp', ("Une foule de femmes en robes claires et chapeaux, derrière une bannière, défile à Hyde Park", "A crowd of women in light dresses and hats, behind a banner, parade in Hyde Park"),
+       ("Hyde Park, 21 juin 1908 : Emmeline Pankhurst (au centre) en tête du grand défilé des suffragettes, le « Women's Sunday ».", "Hyde Park, 21 June 1908: Emmeline Pankhurst (centre) leading the great suffragette march, the “Women's Sunday”.")),
+    ('pers', IM + 'egalite-portrait-pankhurst.webp', ("Portrait d'Emmeline Pankhurst", "Portrait of Emmeline Pankhurst"),
+       ("<b>Emmeline Pankhurst</b>, fondatrice des suffragettes", "<b>Emmeline Pankhurst</b>, founder of the suffragettes")),
+    ('texte', ("Deux dates de 1913", "Two dates in 1913"),
+       [("Le <b>25 avril</b>, la loi « du chat et de la souris ». Le <b>4 juin</b>, Emily Davison est renversée par le cheval du roi, au Derby d'Epsom.", "On <b>25 April</b>, the “Cat and Mouse” Act. On <b>4 June</b>, Emily Davison is struck by the king's horse at the Epsom Derby.")],
+       ("Parlement britannique", "UK Parliament")),
+  ],
+  ret=("Le vote des femmes se gagne en trente ans, par la pétition puis par la violence, et n'est complet qu'en 1928.",
+       "Women's suffrage is won in thirty years, by petition then by violence, and is complete only in 1928."),
+),
+dict(
+  t=("Dagenham et l'égalité de salaire", "Dagenham and equal pay"),
+  subs=[
+    (("Juin 1968 : des couturières se mettent en grève", "June 1968: seamstresses go on strike"),
+     ["En juin 1968, dans l'usine Ford de Dagenham, à l'est de Londres, 187 ouvrières cousent les housses des sièges des voitures. Leur emploi est classé comme « non qualifié », et elles gagnent nettement moins que leurs collègues masculins. Elles se mettent en <strong>grève</strong>, ce qui bloque la production des voitures. Pour la première fois, l'égalité des salaires devient un sujet de négociation nationale.",
+      "In June 1968, in the Ford plant at Dagenham, in east London, 187 women machinists sew the seat covers of cars. Their job is classed as “unskilled”, and they earn clearly less than their male colleagues, even though their work is essential. They go on <strong>strike</strong>, which blocks car production. For the first time equal pay becomes a subject of national negotiation."]),
+    (("Barbara Castle, ministre et législatrice", "Barbara Castle, minister and legislator"),
+     ["La ministre du Travail, Barbara Castle, reçoit les grévistes et négocie un accord avec Ford. Elle fait ensuite voter l'<strong>Equal Pay Act</strong>, qui reçoit la sanction royale le 29 mai 1970 : il interdit de payer moins une femme qui fait le même travail qu'un homme, ou un travail de même valeur. Les employeurs ont plusieurs années pour s'adapter, et la loi n'entre en vigueur qu'en 1975.",
+      "The Secretary of State for Employment, Barbara Castle, receives the strikers and negotiates an agreement with Ford. She then has the <strong>Equal Pay Act</strong> passed, which receives royal assent on 29 May 1970: it bans paying a woman less for the same work as a man, or work of equal value. Employers have several years to adapt, and the law only comes into force in 1975."]),
+    (("Une série de lois qui s'additionnent", "A series of laws that add up"),
+     ["Après la loi sur l'égalité de salaire, d'autres textes élargissent la protection. Une loi contre la <strong>discrimination</strong> sexuelle interdit de traiter une femme différemment à l'embauche, à l'école ou dans les services, et crée une commission pour veiller à son application. Plus tard, une loi sur l'égalité regroupe tous ces textes en un seul. Mais la loi ne dit pas qui, dans une entreprise, doit prouver l'égalité des salaires.",
+      "After the equal-pay law other texts widen the protection. A law against sex <strong>discrimination</strong> bans treating a woman differently in recruitment, at school or in services, and creates a commission to oversee its application. Later an equality law brings all these texts together in one. But the law does not say who, in a firm, must prove pay equality."]),
+  ],
+  side=[
+    ('fig', IM + 'genre-castle-2.webp', ("Barbara Castle, de profil, souriante, en veste sombre et collier de perles", "Barbara Castle, in profile, smiling, in a dark jacket and pearl necklace"),
+       ("1965 : Barbara Castle, alors ministre du Développement outre-mer, lors d'une rencontre avec le ministre des Finances du Malawi.", "1965: Barbara Castle, then Minister of Overseas Development, during a meeting with the Finance Minister of Malawi.")),
+    ('lignes', ("Deux lois après 1970", "Two laws after 1970"),
+       [(("Sex Discrimination Act", "Sex Discrimination Act"), ("1975", "1975"), 68, '#d1496b'), (("Equality Act", "Equality Act"), ("2010", "2010"), 100, '#d1496b')],
+       ("Parlement britannique", "UK Parliament")),
+    ('texte', ("Un film en 2010", "A film in 2010"),
+       [("<i>Made in Dagenham</i> raconte la grève des couturières de Ford.", "<i>Made in Dagenham</i> tells the story of the Ford machinists' strike.")],
+       ("Film de Nigel Cole, 2010", "Film by Nigel Cole, 2010")),
+  ],
+  ret=("La grève de Dagenham transforme un conflit d'usine en loi nationale : à travail égal, salaire égal.",
+       "The Dagenham strike turns a factory dispute into a national law: equal work, equal pay."),
+),
+dict(
+  t=("L'écart de salaire aujourd'hui", "The pay gap today"),
+  subs=[
+    (("Un écart divisé par plus de deux, mais pas effacé", "A gap divided by more than two, but not erased"),
+     ["Depuis 2001, l'écart de salaire horaire entre femmes et hommes à temps plein a été <strong>divisé par plus de deux</strong>, selon l'Office national des statistiques. Mais, en 2026, l'écart pour l'ensemble des salariés reste de 12,3 %. La différence s'explique par le temps partiel, plus souvent occupé par des femmes, et par la rareté des femmes dans les postes les mieux payés, où l'écart à temps plein est le plus fort.",
+      "Since 2001 the hourly pay gap between women and men in full-time work has been <strong>divided by more than two</strong>, according to the Office for National Statistics. But, in 2026, the gap across all employees remains 12.3%. The difference is explained by part-time work, more often done by women, and by the scarcity of women in the best-paid posts, where the full-time gap is largest."]),
+    (("Un écart rendu public par la loi", "A gap made public by law"),
+     ["Depuis avril 2017, les entreprises de 250 salariés et plus doivent <strong>publier</strong> l'écart de salaire entre leurs femmes et leurs hommes. Les premiers rapports tombent en avril 2018, et les écarts apparaissent au grand jour. À la BBC, en janvier 2018, la journaliste Carrie Gracie démissionne de son poste de rédactrice en chef pour la Chine, car elle gagne moins que ses collègues masculins qui ont des postes équivalents.",
+      "Since April 2017 firms with 250 employees or more must <strong>publish</strong> the pay gap between their women and men. The first reports come out in April 2018, and the gaps appear in broad daylight. At the BBC, in January 2018, the journalist Carrie Gracie resigns from her post as China editor, because she earns less than her male colleagues in equivalent posts."]),
+    (("Birmingham : quand l'égalité salariale ruine une ville", "Birmingham: when pay equality bankrupts a city"),
+     ["Le coût de l'inégalité passée est parfois énorme. En septembre 2023, la ville de Birmingham se déclare en faillite, notamment à cause de milliers de plaintes d'employées, aides à domicile, cantinières, personnel de nettoyage, qui touchaient moins que des hommes à postes de même valeur. La <strong>dette salariale</strong> est estimée entre 650 et 760 millions de livres. Pour 2026, la Fawcett Society note que l'égalité recule encore, en moyenne.",
+      "The cost of past inequality is sometimes enormous. In September 2023 the city of Birmingham declares itself bankrupt, notably because of thousands of claims from women employees, home carers, school cooks, cleaning staff, who earned less than men in posts of equal value. The <strong>pay debt</strong> is estimated at between £650 and £760 million. For 2026 the Fawcett Society notes that equality is slipping back, on average."]),
+  ],
+  side=[
+    ('fig', IM + 'genre-gracie.webp', ("Carrie Gracie, journaliste, devant un fond clair, regarde vers l'objectif", "Carrie Gracie, a journalist, in front of a light background, looking toward the lens"),
+       ("2019 : Carrie Gracie, ancienne rédactrice en chef Chine de la BBC.", "2019: Carrie Gracie, former BBC China editor.")),
+    ('lignes', ("Écart horaire médian à temps plein", "Median hourly gap, full-time"),
+       [(("En 2001", "In 2001"), ("16,4 %", "16.4%"), 100, '#9db4de'), (("En 2026", "In 2026"), ("6,8 %", "6.8%"), 41, '#d1496b')],
+       ("ONS, 22 octobre 2026", "ONS, 22 October 2026")),
+    ('texte', ("L'Equal Pay Day recule", "Equal Pay Day moves back"),
+       [("Sur la mesure de la moyenne, la Fawcett Society note <b>deux jours</b> de recul en 2026.", "On the measure of the mean, the Fawcett Society notes a setback of <b>two days</b> in 2026.")],
+       ("Fawcett Society, 20 nov. 2026", "Fawcett Society, 20 Nov. 2026")),
+  ],
+  ret=("L'écart de salaire baisse lentement, mais le temps partiel et les emplois de bas salaires continuent à pénaliser les femmes.",
+       "The pay gap falls slowly, but part-time work and low-wage jobs continue to penalise women."),
+),
+dict(
+  t=("Travail, maternité et retraite", "Work, motherhood and pensions"),
+  subs=[
+    (("La maternité, un moment qui ralentit les carrières", "Motherhood, a moment that slows careers"),
+     ["Pour beaucoup de femmes, l'arrivée d'un enfant marque un tournant : elles réduisent leur temps de travail ou renoncent à une promotion, car la <strong>garde d'enfants</strong> coûte très cher. Pour alléger cette charge, le gouvernement étend progressivement la garde gratuite des tout-petits aux parents qui travaillent. Cette politique vise autant à soutenir les familles qu'à permettre aux mères de rester en emploi.",
+      "For many women the arrival of a child marks a turning point: they reduce their working hours or give up a promotion, because <strong>childcare</strong> is very expensive. To ease this burden the government is gradually extending free childcare for toddlers to working parents. This policy aims as much to support families as to allow mothers to stay in work."]),
+    (("Un congé parental partagé qui attire peu de pères", "A shared parental leave that attracts few fathers"),
+     ["Pour mieux répartir les tâches, le gouvernement crée un congé parental que les deux parents peuvent se partager après la naissance. Mais le dispositif est <strong>compliqué</strong> et moins bien indemnisé qu'un congé maternité, donc très peu de pères en profitent. Les hommes qui s'arrêtent de travailler pour s'occuper d'un enfant restent rares, et la charge de la famille retombe presque toujours sur les mères.",
+      "To share tasks better the government creates a parental leave that both parents can share after the birth. But the scheme is <strong>complicated</strong> and less well paid than maternity leave, so very few fathers take advantage of it. Men who stop working to look after a child remain rare, and the burden of the family falls almost always on mothers."]),
+    (("Les femmes WASPI : une retraite repoussée sans prévenir", "The WASPI women: a pension delayed without warning"),
+     ["Une autre inégalité touche les femmes nées dans les années 1950. Pour aligner l'âge de la retraite des femmes sur celui des hommes, l'État le <strong>repousse</strong> de 60 à 66 ans. Beaucoup de ces femmes affirment avoir été prévenues trop tard et se sont retrouvées sans ressources. Le médiateur parlementaire juge l'information insuffisante, mais le gouvernement refuse de les indemniser.",
+      "Another inequality affects women born in the 1950s. To align the women's pension age with men's, the state <strong>pushes it back</strong> from 60 to 66. Many of these women say they were told too late and found themselves without resources. The parliamentary ombudsman judges the information insufficient, but the government refuses to compensate them."]),
+  ],
+  side=[
+    ('texte', ("Garde gratuite", "Free childcare"),
+       [("Depuis septembre 2025, <b>30 heures</b> par semaine dès les <b>9 mois</b> de l'enfant.", "Since September 2025, <b>30 hours</b> a week from the child's <b>9 months</b>.")],
+       ("Gouvernement britannique", "UK government")),
+    ('texte', ("Congé parental partagé", "Shared parental leave"),
+       [("Créé le <b>5 avril 2015</b>, il ouvre un congé partageable entre les deux parents.", "Created on <b>5 April 2015</b>, it opens a leave that can be shared between both parents.")],
+       ("Gouvernement britannique", "UK government")),
+    ('texte', ("Les femmes WASPI", "The WASPI women"),
+       [("Le gouvernement refuse leur indemnisation en <b>décembre 2024</b>, puis le <b>29 janvier 2026</b>.", "The government refuses to compensate them in <b>December 2024</b>, then on <b>29 January 2026</b>.")],
+       ("Gouvernement britannique", "UK government")),
+  ],
+  ret=("Maternité, congé et retraite : la vie des femmes reste plus marquée que celle des hommes par les politiques sociales.",
+       "Motherhood, leave and pensions: women's lives remain more marked than men's by social policy."),
+),
+dict(
+  t=("Les violences faites aux femmes", "Violence against women"),
+  subs=[
+    (("Sarah Everard : un policier enlève et tue une jeune femme", "Sarah Everard: a police officer abducts and kills a woman"),
+     ["Le 3 mars 2021, Sarah Everard, 33 ans, disparaît à Londres alors qu'elle rentre chez elle à pied. Son meurtrier est <strong>Wayne Couzens</strong>, un policier de la Metropolitan Police, qui a utilisé son statut pour l'arrêter. Il est condamné à la prison à vie. Des veillées sont organisées dans tout le pays, et la police disperse celle de Clapham Common, ce qui provoque une immense colère.",
+      "On 3 March 2021 Sarah Everard, 33, disappears in London while walking home. Her murderer is <strong>Wayne Couzens</strong>, a Metropolitan Police officer, who used his status to arrest her. He is sentenced to life in prison. Vigils are organised across the country, and the police disperse the one at Clapham Common, which provokes immense anger."]),
+    (("29 avril 2021 : la loi sur les violences conjugales", "29 April 2021: the domestic abuse law"),
+     ["Le même printemps, le Parlement vote la loi sur les <strong>violences conjugales</strong>. Elle donne pour la première fois une définition légale de ces violences, qui comprend non seulement les coups, mais aussi le contrôle coercitif et les violences économiques. Les victimes ont droit à des protections nouvelles, et un commissaire indépendant est chargé de surveiller leur application dans tout le pays.",
+      "That same spring Parliament passes the <strong>domestic abuse</strong> law. For the first time it gives a legal definition of this violence, which includes not only blows but also coercive control and economic abuse. Victims are entitled to new protections, and an independent commissioner is tasked with monitoring their application across the country."]),
+    (("Une police à réformer, une stratégie à dix ans", "A police force to reform, a ten-year strategy"),
+     ["En mars 2023, un rapport de la baronne Casey juge la police de Londres rongée par la <strong>misogynie</strong>, le racisme et l'homophobie. En décembre 2025, le gouvernement présente une stratégie qui veut réduire de moitié en dix ans les violences faites aux femmes et aux filles. Le Royaume-Uni se donne un objectif ambitieux, mais personne ne sait si les moyens suivront.",
+      "In March 2023 a report by Baroness Casey judges the London police riddled with <strong>misogyny</strong>, racism and homophobia. In December 2025 the government presents a strategy that aims to halve violence against women and girls in ten years. The United Kingdom sets itself an ambitious goal, but nobody knows whether the means will follow."]),
+  ],
+  side=[
+    ('fig', IM + 'genre-everard.webp', ("Une femme dépose un bouquet de fleurs sur un tas d'hommages lors d'une veillée en plein air", "A woman lays a bunch of flowers on a pile of tributes at an open-air vigil"),
+       ("Sheffield, 13 mars 2021 : une femme dépose des fleurs à la veillée en mémoire de Sarah Everard.", "Sheffield, 13 March 2021: a woman lays flowers at the vigil in memory of Sarah Everard.")),
+    ('pers', IM + 'egalite-portrait-phillips.webp', ("Portrait de Jess Phillips", "Portrait of Jess Phillips"),
+       ("<b>Jess Phillips</b>, ministre chargée de la protection des femmes de juillet 2024 à mai 2026", "<b>Jess Phillips</b>, minister for safeguarding women from July 2024 to May 2026")),
+    ('lignes', ("Victimes de violences conjugales", "Victims of domestic abuse"),
+       [(("Femmes", "Women"), ("11,5 %", "11.5%"), 100, '#d1496b'), (("Hommes", "Men"), ("7,6 %", "7.6%"), 66, '#9db4de')],
+       ("ONS, année à mars 2026", "ONS, year to March 2026")),
+  ],
+  ret=("Après Sarah Everard, le pays regarde la violence faite aux femmes comme une affaire d'institutions autant que de personnes.",
+       "After Sarah Everard the country looks at violence against women as a matter of institutions as much as of individuals."),
+),
+dict(
+  t=("Les femmes et le pouvoir", "Women and power"),
+  subs=[
+    (("Du premier siège aux Communes en 1919", "From the first seat in the Commons in 1919"),
+     ["La première femme à siéger aux Communes, Nancy Astor, prend son siège le 1er décembre 1919. Pendant des décennies, les femmes restent très peu <strong>nombreuses</strong> au Parlement : les partis choisissent surtout des hommes, et les femmes qui se présentent sont souvent placées dans des circonscriptions que leur parti ne peut pas gagner. Il faudra des règles précises pour que cela change.",
+      "The first woman to sit in the Commons, Nancy Astor, takes her seat on 1 December 1919. For decades women remain very few in Parliament: parties choose mostly men, and women who stand are often placed in constituencies their party cannot win. Even after women win the vote, the parties' selection habits keep them out, and precise rules will be needed for this to change."]),
+    (("Des listes réservées aux femmes", "Women-only shortlists"),
+     ["Dans les années 1990, le Parti travailliste réserve certaines circonscriptions à des candidates, en limitant les listes aux <strong>femmes</strong>. Un tribunal juge cette pratique illégale en 1996, mais le parti en a déjà tiré un résultat : en 1997, 101 femmes travaillistes sont élues. Une loi de 2002 autorise de nouveau cette pratique, et les autres partis s'en inspirent peu à peu.",
+      "In the 1990s the Labour Party reserves certain constituencies for female candidates, by limiting shortlists to <strong>women</strong>. A tribunal judges this practice illegal in 1996, but the party has already drawn a result: in 1997, 101 Labour women are elected. A law of 2002 again allows this practice, and the other parties, seeing its effect, gradually follow suit."]),
+    (("De Thatcher à Reeves : des femmes au sommet", "From Thatcher to Reeves: women at the top"),
+     ["Le Royaume-Uni a eu trois femmes Premières ministres : Margaret Thatcher de 1979 à 1990, Theresa May et Liz Truss. Rachel Reeves devient en 2024 la première femme <strong>chancelière</strong> de l'Échiquier. En juillet 2026, le gouvernement d'Andy Burnham la remplace par John Healey. Thatcher ne se disait pas féministe : sa réussite n'a pas changé à elle seule la place des femmes.",
+      "The United Kingdom has had three women Prime Ministers: Margaret Thatcher from 1979 to 1990, Theresa May and Liz Truss. Rachel Reeves became in 2024 the first woman <strong>Chancellor</strong> of the Exchequer. In July 2026 Andy Burnham's government replaces her with John Healey. Thatcher did not call herself a feminist: her success alone did not change women's place."]),
+  ],
+  side=[
+    ('fig', IM + 'genre-communes-2024.webp', ("La Chambre des communes pendant un débat, avec des députés sur les bancs verts", "The House of Commons during a debate, with MPs on the green benches"),
+       ("Chambre des communes, 6 mars 2024 : sur le banc de l'opposition travailliste, Rachel Reeves (en bleu) et Angela Rayner, quatre mois avant la victoire.", "House of Commons, 6 March 2024: on the Labour opposition bench, Rachel Reeves (in blue) and Angela Rayner, four months before the victory.")),
+    ('pers', IM + 'egalite-portrait-reeves.webp', ("Portrait de Rachel Reeves", "Portrait of Rachel Reeves"),
+       ("<b>Rachel Reeves</b>, première femme chancelière de l'Échiquier, de 2024 à 2026", "<b>Rachel Reeves</b>, first woman Chancellor of the Exchequer, from 2024 to 2026")),
+    ('lignes', ("Femmes élues aux Communes", "Women elected to the Commons"),
+       [(("En 1997", "In 1997"), ("120", "120"), 46, '#9db4de'), (("En 2024", "In 2024"), ("263", "263"), 100, '#d1496b')],
+       ("Bibliothèque des Communes", "House of Commons Library")),
+  ],
+  ret=("Les femmes sont maintenant 40 % des députés, mais cette progression a demandé des règles et des quotas, pas seulement du temps.",
+       "Women are now 40% of MPs, but this progress has required rules and quotas, not just time."),
+),
+]
+
+MOTS = [('a suffragette', 'une suffragette'), ("women's suffrage", 'le droit de vote des femmes'),
+        ('sex discrimination', 'la discrimination fondée sur le sexe'), ('to close the gap', "réduire l'écart"),
+        ('pay transparency', 'la transparence salariale'), ('shared parental leave', 'le congé parental partagé'),
+        ('childcare costs', "le coût de la garde d'enfants"), ('domestic abuse', 'les violences conjugales'),
+        ('coercive control', 'le contrôle coercitif'), ('gender parity', 'la parité')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/abortion-usa-2026.html', img=A + '1abortion-usa-2026.webp',
+  alt=("Des manifestantes lèvent des pancartes pour le droit à l'avortement devant une grande banderole, aux États-Unis", "Women protesters raise signs for abortion rights in front of a large banner, in the United States"),
+  meta=("États-Unis · avril 2026", "United States · April 2026"),
+  titre=("La question de l'avortement aux États-Unis : de Roe v. Wade à l'ère post-Dobbs", "The abortion question in the United States: from Roe v. Wade to the post-Dobbs era"),
+  resume=("Depuis la fin de Roe en 2022, l'avortement dépend de chaque État américain : un contraste avec le Royaume-Uni, qui a cessé en 2026 de <strong>poursuivre</strong> les femmes pour leur propre avortement.",
+          "Since the end of Roe in 2022 abortion depends on each American state: a contrast with the United Kingdom, which in 2026 stopped <strong>prosecuting</strong> women for their own abortion."))
+
+SOURCES = [
+  (("25 nov. 2026", "25 Nov. 2026"), 'ONS', '#e4eef8', '#1d4f8a',
+   ("Plus d'<strong>une femme sur dix</strong> a subi des violences conjugales dans l'année, en Angleterre et au pays de Galles.",
+    "More than <strong>one woman in ten</strong> suffered domestic abuse in the year, in England and Wales."),
+   'https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/articles/domesticabuseprevalenceandtrendsenglandandwales/yearendingmarch2026', ("ONS : domestic abuse in England and Wales, 2026", "ONS: domestic abuse in England and Wales, 2026")),
+  (("20 nov. 2026", "20 Nov. 2026"), 'Fawcett Society', '#f1e6f6', '#6e2a8c',
+   ("Sur la mesure de l'écart moyen, l'<strong>Equal Pay Day</strong> recule de deux jours en 2026.",
+    "On the measure of the mean gap, <strong>Equal Pay Day</strong> moves back two days in 2026."),
+   'https://www.fawcettsociety.org.uk/news/press-release-equal-pay-day-moves-backwards-as-gender-pay-gap-widens', ("Fawcett Society : Equal Pay Day moves backwards", "Fawcett Society: Equal Pay Day moves backwards")),
+  (("15 nov. 2026", "15 Nov. 2026"), 'Ministry of Justice', '#e6f3ef', '#16674f',
+   ("Les femmes condamnées pour avoir mis fin à leur propre grossesse sont <strong>graciées</strong> automatiquement.",
+    "Women convicted for ending their own pregnancy are <strong>pardoned</strong> automatically."),
+   'https://www.gov.uk/government/news/women-pardoned-for-abortion-offences-relating-to-their-own-pregnancy', ("Ministry of Justice : women pardoned for abortion offences", "Ministry of Justice: women pardoned for abortion offences")),
+]

@@ -73,6 +73,9 @@ Commons « PSVI_DAY_TWO_523 ») ; Burnham, portrait officiel par Alecsandra Drag
 la déclaration de No 10 sur Flickr ; Commons mentionne aussi une licence CC BY-NC-ND, à vérifier).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py memoire_uk "
+             "(module outils/civi-express/cours/memoire_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-memoire-de-l-empire',
     'surligne': 'rgba(150,100,40,.2)',
