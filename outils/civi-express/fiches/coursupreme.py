@@ -59,6 +59,9 @@ Thomas, portraits officiels de la Cour suprême des États-Unis (Roberts et Thom
 of the United States) ; Obama par Pete Souza, Maison-Blanche, 6 décembre 2012 (déjà utilisé par la fiche 06).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py coursupreme "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-cour-supreme',
     'surligne': 'rgba(170,50,170,.18)',
