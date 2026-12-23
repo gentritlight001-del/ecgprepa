@@ -70,6 +70,9 @@ Maison-Blanche du 11 février 2025 (Margo Martin, domaine public) ; Abramoff, re
 2.0, attribution exigée) ; Kennedy et Obama réutilisés (fiches 11 et 06).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py argent "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'l-argent-en-politique-et-le-lobbying',
     'surligne': 'rgba(70,150,70,.24)',

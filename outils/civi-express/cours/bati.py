@@ -43,7 +43,7 @@ def side_item(it, lazy=True):
         rows = ''.join('<div class="bar"><span style="flex-basis: 104px">%s</span><i><u style="width: %d%%; background: %s"></u></i><b>−%d</b></div>' % (t(l), round(v / mx * 100), c, v) for l, v, c in it[2])
         return '<div %s><div class="kick">%s</div>%s%s</div>' % (BOX, t(it[1]), rows, SRC % t(it[3]))
     if k == 'lignes':
-        rows = ''.join('<div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font: 600 14px/1.3 Inter, sans-serif; color: #26304a">%s</span><b style="font: 700 20px Fraunces, serif; color: %s; white-space: nowrap">%s</b></div><div style="height: 12px; background: #ece7db; border-radius: 4px; margin-top: 6px"><div style="width: %d%%; min-width: 4px; height: 12px; background: %s; border-radius: 4px"></div></div></div>' % (t(l), c if c != '#9db4de' else '#14213d', v, p, c) for l, v, p, c in it[2])
+        rows = ''.join('<div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font: 600 14px/1.3 Inter, sans-serif; color: #26304a">%s</span><b style="font: 700 20px Fraunces, serif; color: %s; white-space: nowrap">%s</b></div><div style="height: 12px; background: #ece7db; border-radius: 4px; margin-top: 6px"><div style="width: %d%%; min-width: 4px; height: 12px; background: %s; border-radius: 4px"></div></div></div>' % (t(l), c if c != '#9db4de' else '#14213d', t(v), p, c) for l, v, p, c in it[2])
         return '<div %s><div class="kick">%s</div>%s%s</div>' % (BOX, t(it[1]), rows, SRC % t(it[3]))
     if k == 'texte':
         rows = ''.join('<li style="padding: 9px 0; border-top: 1px solid #ece7db; font: 400 14.5px/1.45 Inter, sans-serif; color: #26304a">%s</li>' % t(x) for x in it[2])

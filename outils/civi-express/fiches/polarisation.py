@@ -70,6 +70,9 @@ Liens des sources (Gallup, Pew, UC Davis) non testables depuis la session (sites
 recherche. Vidéo PBS NewsHour vérifiée par oEmbed.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py polarisation "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-polarisation-democrates-republicains',
     'surligne': 'rgba(220,60,50,.18)',
