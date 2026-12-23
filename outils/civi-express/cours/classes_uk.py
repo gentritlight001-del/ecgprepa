@@ -1,0 +1,216 @@
+"""Cours complet « L'éducation et le système de classes » (fiche 22 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py classes_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : le tri à onze ans (loi Butler, grammar schools), les comprehensive schools et la sélection par le logement, l'université payée à crédit (2010), la classe mesurée par l'argent, les relations et la culture, les public schools et l'élite, la TVA sur le privé et l'écart de réussite en 2026.
+Ne reprend rien de la fiche 32 des États-Unis (financement local, tests, dette étudiante américaine, Harvard), ni de la fiche 03 (Thatcher en général) ni de la fiche 04 (New Labour), ni de la fiche 12 (citation d'Orwell), ni de la fiche 19 (valeurs britanniques à l'école).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-education-et-le-systeme-de-classes', dossier='royaume-uni',
+  titre=("L'éducation et le système de classes · Civilisation anglophone", "Education and the class system · English-speaking civilisation"),
+  og="L'éducation et le système de classes", photo=IM + 'classes-harrow-1927.webp', pays='Royaume-Uni', accent='#b8860b', gauche=4,
+  desc=("Cours complet sur l'école et la classe sociale au Royaume-Uni : du tri à onze ans à la TVA sur les écoles privées, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=50,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 22', 'Civilisation · United Kingdom · Fiche 22'),
+  h1=("L'éducation et le système de classes", 'Education and the class system'),
+  chapo=("Au Royaume-Uni, l'école est le lieu où la classe sociale se <strong>transmet</strong> autant qu'elle se corrige. Le pays a inventé des écoles privées d'élite qui forment ses dirigeants depuis des siècles, et il a tenté, depuis 1944, de les contrebalancer par une école publique ouverte à tous. Le résultat est un système où l'origine sociale pèse encore lourd sur le diplôme, le métier et le salaire.",
+         "In the United Kingdom, school is the place where social class is <strong>passed on</strong> as much as corrected. The country invented elite private schools that have trained its leaders for centuries, and has tried, since 1944, to counterbalance them with a state school open to all. The result is a system where social origin still weighs heavily on qualifications, career and pay."),
+  quote=("« La lutte des classes est terminée, mais le combat pour une véritable égalité ne fait que <span style=\"white-space: nowrap\">commencer. »</span>",
+         "“The class war is over, but the struggle for true equality has only just <span style=\"white-space: nowrap\">begun.”</span>"),
+  qsrc=("Tony Blair, congrès du Parti travailliste, Bournemouth, 28 septembre 1999 (traduit)", "Tony Blair, Labour Party conference, Bournemouth, 28 September 1999"),
+  img=IM + 'classes-harrow-1927.webp', pos='50% 40%',
+  alt=("Des élèves de Harrow en canotier, veste sombre et pantalon clair marchent au pas en rangs, précédés d'un officier", "Harrow pupils in straw boaters, dark jackets and light trousers march in step in ranks, led by an officer"),
+  cap=("Harrow, novembre 1927 : les élèves de la public school, coiffés de leur canotier, font l'exercice militaire sous les ordres d'un sergent-major.", "Harrow, November 1927: the pupils of the public school, in their straw boaters, drill under a sergeant major."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Trier tôt, trier mal", "Sorting early, sorting badly"), ("De 1944 à nos jours, chaque réforme tente de supprimer le tri à onze ans, et la sélection renaît par le logement ou par l'argent.", "From 1944 to today, every reform tries to end sorting at eleven, and selection comes back through housing or money.")),
+    (("La classe se mesure autrement", "Class is measured differently"), ("Elle ne tient plus au seul métier : elle dépend de l'argent, des relations et de la culture, et se transmet de génération en génération.", "It no longer depends on occupation alone: it depends on money, connections and culture, and passes from generation to generation.")),
+    (("L'élite reste privée", "The elite stays private"), ("Une minorité d'élèves des écoles privées occupe une grande part des postes de pouvoir, et la TVA de 2025 tente de rééquilibrer le système.", "A minority of private-school pupils holds a large share of positions of power, and the 2025 VAT tries to rebalance the system.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Le tri à onze ans", "Sorting at eleven"),
+  subs=[
+    (("1944 : la loi Butler rend le secondaire gratuit", "1944: the Butler Act makes secondary school free"),
+     ["La loi Butler, du nom du ministre de l'Éducation Rab Butler, reçoit la sanction royale le 3 août 1944. Elle rend l'enseignement <strong>secondaire gratuit</strong> pour tous les enfants. Mais elle repose sur l'idée, tirée du rapport Norwood de 1943, qu'il existe trois sortes d'enfants et qu'il faut trois sortes d'écoles : les lycées d'enseignement général, les écoles techniques et les écoles « modernes ».",
+      "The Butler Act, named after the education minister Rab Butler, receives royal assent on 3 August 1944. It makes <strong>secondary education free</strong> for all children. But it rests on the idea, taken from the 1943 Norwood report, that there are three kinds of children and that three kinds of schools are needed: grammar schools, technical schools and “modern” schools."]),
+    (("L'examen de onze ans décide d'un parcours", "The eleven-plus decides a path"),
+     ["Le tri se fait par un examen passé à onze ans, l'<strong>eleven-plus</strong>. Une minorité d'élèves entre dans un grammar school, qui prépare à l'université, et la grande majorité va dans une secondary modern, qui prépare à un métier manuel. Très peu d'écoles techniques sont construites, si bien que le système tripartite se réduit en pratique à deux voies.",
+      "The sorting is done by an exam taken at eleven, the <strong>eleven-plus</strong>. A minority of pupils enters a grammar school, which prepares for university, and the great majority goes to a secondary modern, which prepares for manual work. Very few technical schools are built, so that the tripartite system comes down in practice to two tracks."]),
+    (("Une « parité d'estime » qui n'arrive jamais", "A “parity of esteem” that never comes"),
+     ["Le système promet une parité d'estime entre les trois types d'écoles, mais elle ne se réalise jamais. Les grammar schools gardent le prestige et les meilleurs professeurs, et un échec à onze ans ferme la porte de l'<strong>université</strong>. Dans les années 1960, ce tri précoce est de plus en plus contesté, surtout à gauche, qui y voit une machine à reproduire la hiérarchie sociale.",
+      "The system promises a parity of esteem between the three types of school, but it never comes about. Grammar schools keep the prestige and the best teachers, and failing at eleven closes the door to <strong>university</strong>. In the 1960s this early sorting is increasingly contested, above all on the left, which sees it as a machine for reproducing the social hierarchy."]),
+  ],
+  side=[
+    ('fig', IM + 'classes-classe-1943.webp', ("Une classe de collégiens à leur pupitre, les vitres de la salle collées de bandes de papier", "A class of schoolchildren at their desks, the classroom windows taped with strips of paper"),
+       ("Enfield, 1943 : un cours d'histoire à l'Albany Senior School, vitres scotchées contre le souffle des bombes, un an avant la loi Butler.", "Enfield, 1943: a history lesson at Albany Senior School, windows taped against bomb blast, a year before the Butler Act.")),
+    ('pers', IM + 'classes-portrait-butler.webp', ("Portrait de Rab Butler", "Portrait of Rab Butler"),
+       ("<b>Rab Butler</b>, ministre de l'Éducation de 1941 à 1945", "<b>Rab Butler</b>, Education Minister from 1941 to 1945")),
+    ('lignes', ("Où vont les élèves après 1944", "Where pupils go after 1944"),
+       [(("Grammar school", "Grammar school"), ("environ 1 sur 4", "about 1 in 4"), 25, '#b8860b'), (("Secondary modern", "Secondary modern"), ("environ 7 sur 10", "about 7 in 10"), 70, '#d9b86a')],
+       ("Wikipédia, note des Communes SN01398", "Wikipedia, Commons Library note SN01398")),
+  ],
+  ret=("Le Royaume-Uni donne l'école secondaire à tous en 1944, mais la divise en filières dès onze ans.",
+       "The United Kingdom gives secondary school to all in 1944, but divides it into tracks from the age of eleven."),
+),
+dict(
+  t=("Les comprehensive schools", "Comprehensive schools"),
+  subs=[
+    (("1965 : le gouvernement demande de supprimer le tri", "1965: the government asks to end sorting"),
+     ["Le 12 juillet 1965, le ministre de l'Éducation Anthony Crosland envoie aux collectivités locales la circulaire 10/65 : il leur <strong>demande</strong> de passer à des écoles « comprehensive », ouvertes à tous les enfants d'un quartier sans examen. Il ne peut pas l'imposer, mais il refuse des crédits de construction aux comtés qui ne se réorganisent pas. En quelques années, la plupart des élèves y entrent.",
+      "On 12 July 1965 the education minister Anthony Crosland sends local authorities circular 10/65: he <strong>asks</strong> them to move to “comprehensive” schools, open to all children of a neighbourhood without an exam. He cannot impose it, but he refuses building funds to counties that do not reorganise. Within a few years the great majority of pupils end up in this type of school."]),
+    (("Thatcher ferme plus de grammar schools que quiconque", "Thatcher closes more grammar schools than anyone"),
+     ["Les conservateurs reviennent au pouvoir en 1970 et annulent la circulaire par une autre, la 10/70, qui laisse chaque collectivité libre de choisir. Pourtant, la ministre de l'Éducation, <strong>Margaret Thatcher</strong>, approuve plus de neuf plans de réorganisation sur dix. Elle ferme ainsi plus de grammar schools que tout autre ministre de l'Éducation, car les élus locaux lui ont demandé de le faire.",
+      "The Conservatives return to power in 1970 and cancel the circular with another, 10/70, which leaves each authority free to choose. Yet the education secretary, <strong>Margaret Thatcher</strong>, approves more than nine reorganisation plans out of ten. She thus closes more grammar schools than any other education minister, because local councillors asked her to do so."]),
+    (("La sélection se déplace vers le logement", "Selection moves to housing"),
+     ["Il reste 163 grammar schools entièrement sélectifs en Angleterre. Ailleurs, la sélection se déplace vers le <strong>logement</strong> : les bonnes comprehensive schools recrutent dans leur quartier, et les familles aisées achètent une maison à proximité. Le tri social ne disparaît donc pas, il change de forme, et on parle de « sélection par l'emprunt ».",
+      "163 fully selective grammar schools remain in England. Elsewhere selection moves to <strong>housing</strong>: good comprehensive schools recruit in their neighbourhood, and wealthy families buy a house nearby. Social sorting therefore does not disappear, it changes form, and people speak of “selection by mortgage”."]),
+  ],
+  side=[
+    ('fig', IM + 'classes-comprehensive.webp', ("Une grande salle de classe avec des tables et des élèves au travail dans une école secondaire de quartier", "A large classroom with tables and pupils at work in a neighbourhood secondary school"),
+       ("Mansfield, février 2006 : la Sherwood Hall Comprehensive School, un établissement public ouvert à tous les élèves du quartier.", "Mansfield, February 2006: Sherwood Hall Comprehensive School, a state school open to all pupils of the neighbourhood.")),
+    ('pers', IM + 'classes-portrait-crosland.webp', ("Portrait d'Anthony Crosland", "Portrait of Anthony Crosland"),
+       ("<b>Anthony Crosland</b>, ministre de l'Éducation de 1965 à 1967", "<b>Anthony Crosland</b>, Education Minister from 1965 to 1967")),
+    ('lignes', ("Part d'élèves aux repas gratuits", "Share of pupils on free school meals"),
+       [(("500 meilleures écoles", "Top 500 schools"), ("9,4 %", "9.4%"), 55, '#b8860b'), (("Moyenne nationale", "National average"), ("17,2 %", "17.2%"), 100, '#d9b86a')],
+       ("Sutton Trust, Selective Comprehensives, 2017", "Sutton Trust, Selective Comprehensives, 2017")),
+  ],
+  ret=("Les comprehensive schools remplacent le tri à onze ans, mais le quartier et le prix des maisons trient à leur tour.",
+       "Comprehensive schools replace sorting at eleven, but the neighbourhood and house prices sort in their turn."),
+),
+dict(
+  t=("L'université à crédit", "University on credit"),
+  subs=[
+    (("L'université s'ouvre, l'État ne peut plus tout payer", "University opens up, the state can no longer pay for everything"),
+     ["Depuis la fin du XXe siècle, une part de plus en plus grande de jeunes entre à l'université. L'État ne peut plus financer seul cette expansion, et il fait peser une partie du coût sur les étudiants, par des frais d'inscription créés en 1998 puis relevés. Pour ne pas fermer l'<strong>université</strong> aux plus pauvres, les frais sont payés par un prêt, remboursé plus tard sur le salaire.",
+      "Since the end of the twentieth century a growing share of young people enters university. The state can no longer fund this expansion alone, and it puts part of the cost on students, through tuition fees created in 1998 then raised. To avoid closing <strong>university</strong> to the poorest, the fees are paid by a loan, repaid later out of salary. The student, not the state, now carries the risk."]),
+    (("9 décembre 2010 : les frais triplent", "9 December 2010: fees triple"),
+     ["Le 9 décembre 2010, les Communes votent le triplement du plafond des frais, de 3 290 à 9 000 livres par an, par 323 voix contre 302. La coalition compte les libéraux-démocrates de <strong>Nick Clegg</strong>, qui avaient promis pendant la campagne de voter contre toute hausse. Des manifestations éclatent, dont l'occupation d'un immeuble du Parti conservateur à Londres, et Clegg présente ses excuses en septembre 2012.",
+      "On 9 December 2010 the Commons vote to triple the fee cap, from £3,290 to £9,000 a year, by 323 votes to 302. The coalition includes the Liberal Democrats of <strong>Nick Clegg</strong>, who had promised during the campaign to vote against any rise. Protests break out, including the occupation of a Conservative Party building in London, and Clegg apologises in September 2012."]),
+    (("Un prêt qui pèse sur plusieurs décennies", "A loan that weighs for decades"),
+     ["Les frais atteignent désormais le plafond de 9 790 livres en 2026-2027. L'étudiant ne paie rien en entrant, mais il rembourse un pourcentage de son salaire pendant des décennies, après quoi la dette est effacée. Pour beaucoup de diplômés, ce prélèvement est vécu comme un <strong>impôt</strong> supplémentaire, d'autant qu'il touche surtout ceux qui sortent de familles sans patrimoine.",
+      "Fees now reach the cap of £9,790 in 2026-2027. The student pays nothing on entry, but repays a percentage of salary for decades, after which the debt is written off. For many graduates this deduction is experienced as an extra <strong>tax</strong>, all the more as it mostly hits those from families without wealth."]),
+  ],
+  side=[
+    ('fig', IM + 'classes-frais-2010.webp', ("Des manifestants sur le toit d'un immeuble de bureaux, drapeaux et pancartes levés, devant des policiers en contrebas", "Protesters on the roof of an office building, flags and placards raised, in front of police below"),
+       ("Londres, 10 novembre 2010 : des manifestants sur le toit de 30 Millbank, siège du Parti conservateur.", "London, 10 November 2010: protesters on the roof of 30 Millbank, the Conservative Party headquarters.")),
+    ('pers', IM + 'partis-portrait-clegg.webp', ("Portrait de Nick Clegg", "Portrait of Nick Clegg"),
+       ("<b>Nick Clegg</b>, vice-Premier ministre de 2010 à 2015", "<b>Nick Clegg</b>, Deputy Prime Minister from 2010 to 2015")),
+    ('texte', ("Le prêt « Plan 5 »", "The “Plan 5” loan"),
+       [("On rembourse <b>9 %</b> de ce qu'on gagne au-dessus de <b>25 000 £</b> par an. La dette est effacée au bout de <b>40 ans</b>.", "You repay <b>9%</b> of what you earn above <b>£25,000</b> a year. The debt is written off after <b>40 years</b>.")],
+       ("GOV.UK, Institute for Government", "GOV.UK, Institute for Government")),
+  ],
+  ret=("L'université de masse est payée à crédit : l'étudiant s'endette, et l'État se décharge.",
+       "Mass university is paid for on credit: the student takes on debt, and the state steps back."),
+),
+dict(
+  t=("La classe, l'argent, les relations, la culture", "Class, money, connections, culture"),
+  subs=[
+    (("Une classe ne se mesure plus au seul métier", "A class is no longer measured by occupation alone"),
+     ["En 2013, la BBC et des sociologues, dont Mike Savage et Fiona Devine, publient une grande enquête en ligne, le Great British Class Survey. Elle mesure la classe non par le seul métier, mais par l'argent, les relations et la culture. Elle y trouve <strong>sept classes</strong>, de l'élite aux précaires, au lieu des trois classes d'autrefois : haute, moyenne et ouvrière.",
+      "In 2013 the BBC and sociologists, including Mike Savage and Fiona Devine, publish a large online survey of Britons, the Great British Class Survey. It measures class not by occupation alone, but by money, connections and culture. It finds <strong>seven classes</strong>, from the elite to the insecure precariat, instead of the three traditional ones: upper, middle and working."]),
+    (("Le « plafond de classe » dans les carrières", "The “class ceiling” in careers"),
+     ["Même dans une carrière réussie, l'origine sociale continue de peser. Dans <strong>The Class Ceiling</strong>, les sociologues Sam Friedman et Daniel Laurison montrent qu'à poste égal, les enfants de milieux populaires gagnent moins que ceux de milieux favorisés. Ils l'expliquent par l'aide des parents, les relations et les codes culturels qu'on ne voit pas sur un curriculum vitae.",
+      "Even in a successful career, social origin continues to weigh. In <strong>The Class Ceiling</strong>, the sociologists Sam Friedman and Daniel Laurison show that, in the same job, children from working-class backgrounds earn less than those from privileged ones. They explain it by parents' help, connections and cultural codes that do not appear on a curriculum vitae."]),
+    (("La mobilité sociale se bloque sur le logement", "Social mobility stalls on housing"),
+     ["Le rapport 2026 de la Commission de la mobilité sociale donne un tableau en deux temps. Les enfants de familles sans diplômé accèdent bien plus souvent à l'<strong>université</strong> qu'en 1991. Mais devenir propriétaire, quand on a grandi locataire, devient beaucoup plus rare : l'école ouvre une porte, le logement la referme. La mobilité sociale dépend donc autant du prix des maisons que des notes.",
+      "The Social Mobility Commission's 2026 report gives a picture in two stages. Children of families with no graduate go to <strong>university</strong> far more often than in 1991. But becoming an owner, after growing up a tenant, has become much rarer: school opens a door, housing closes it again. Social mobility therefore depends as much on the price of houses as on exam grades."]),
+  ],
+  side=[
+    ('fig', IM + 'classes-ascot-2006.webp', ("La foule devant la grande tribune de l'hippodrome pendant une course, chapeaux et costumes en tribune", "The crowd in front of the main grandstand of the racecourse during a race, hats and suits in the stand"),
+       ("Ascot, juin 2006 : la foule devant la grande tribune de Royal Ascot.", "Ascot, June 2006: the crowd in front of the grandstand at Royal Ascot.")),
+    ('texte', ("Great British Class Survey", "Great British Class Survey"),
+       [("<b>161 400</b> réponses ; l'élite <b>6 %</b>, le précariat <b>15 %</b>.", "<b>161,400</b> responses; elite <b>6%</b>, precariat <b>15%</b>.")],
+       ("BBC Lab UK, Sociology, 3 avril 2013", "BBC Lab UK, Sociology, 3 April 2013")),
+    ('lignes', ("Devenir propriétaire", "Becoming an owner"),
+       [(("Hommes, 1991", "Men, 1991"), ("67 %", "67%"), 67, '#b8860b'), (("Hommes, 2021", "Men, 2021"), ("37 %", "37%"), 37, '#d9b86a')],
+       ("Social Mobility Commission, 2026", "Social Mobility Commission, 2026")),
+  ],
+  ret=("La classe ne se lit plus au seul métier : l'argent, les relations et la culture la transmettent d'une génération à l'autre.",
+       "Class is no longer read from occupation alone: money, connections and culture pass it from one generation to the next."),
+),
+dict(
+  t=("Les public schools et l'élite", "Public schools and the elite"),
+  subs=[
+    (("Eton, une école pour gouverner", "Eton, a school for governing"),
+     ["Fondée en 1440, l'école d'Eton forme depuis des siècles une partie de l'élite. Vingt Premiers ministres y ont étudié, dont David Cameron et Boris Johnson. Ces <strong>public schools</strong>, qui sont en réalité des écoles privées très chères, offrent de petites classes, de bons professeurs et surtout un réseau : on s'y fait des amis et des alliés pour la vie.",
+      "Founded in 1440, Eton has trained part of the elite for centuries. Twenty Prime Ministers studied there, including David Cameron and Boris Johnson. These <strong>public schools</strong>, which are in fact very expensive private schools, offer small classes, good teachers and above all a network: you make friends and allies there for life."]),
+    (("Un petit nombre d'écoles, beaucoup de pouvoir", "A few schools, a lot of power"),
+     ["Le Sutton Trust mesure depuis des années qui occupe les postes de pouvoir. En 2025, les anciens élèves du privé y sont <strong>plusieurs fois plus nombreux</strong> que dans la population, et une large part des pairs de la Chambre des lords en viennent. Les chiffres reculent lentement, mais le privé reste le chemin le plus sûr vers les sommets de l'État, de la justice et des médias.",
+      "The Sutton Trust has measured for years who holds positions of power. In 2025 former private-school pupils are <strong>several times more numerous</strong> there than in the population, and a large share of the peers of the House of Lords come from them. The figures fall slowly, but private school remains the surest path to the summits of the state, the judiciary and the media."]),
+    (("Oxford et Cambridge, le dernier filtre", "Oxford and Cambridge, the last filter"),
+     ["Les universités d'Oxford et de Cambridge, les « Oxbridge », ouvrent le chemin du pouvoir. Elles recrutent désormais une majorité d'élèves de l'enseignement public, 66,2 % à Oxford en 2024 et 72,5 % à Cambridge en 2025. Mais les clubs étudiants où se nouent les relations, comme le Bullingdon Club où ont dîné Cameron et Johnson, restent le monde d'une <strong>élite</strong> très fermée.",
+      "The universities of Oxford and Cambridge, “Oxbridge”, open the road to power. They now recruit a majority of state-school pupils, 66.2% at Oxford in 2024 and 72.5% at Cambridge in 2025. But the student clubs where connections are made, like the Bullingdon Club where Cameron and Johnson dined, remain the world of a very closed <strong>elite</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'classes-eton.webp', ("La chapelle d'Eton, bâtiment de brique et de pierre à haute nef, vue depuis une pelouse", "Eton College Chapel, a tall brick and stone building, seen from a lawn"),
+       ("Eton, juillet 2009 : la chapelle du collège fondé en 1440 par Henri VI.", "Eton, July 2009: the chapel of the college founded in 1440 by Henry VI.")),
+    ('pers', IM + 'partis-portrait-johnson.webp', ("Portrait de Boris Johnson", "Portrait of Boris Johnson"),
+       ("<b>Boris Johnson</b>, Premier ministre de 2019 à 2022, ancien d'Eton", "<b>Boris Johnson</b>, Prime Minister from 2019 to 2022, an Old Etonian")),
+    ('lignes', ("Part d'anciens élèves du privé", "Share of former private-school pupils"),
+       [(("Population", "Population"), ("7 %", "7%"), 19, '#d9b86a'), (("Postes de pouvoir", "Positions of power"), ("36 %", "36%"), 100, '#b8860b')],
+       ("Sutton Trust, Elitist Britain 2025", "Sutton Trust, Elitist Britain 2025")),
+  ],
+  ret=("Une minorité d'élèves du privé occupe un grand nombre de postes de pouvoir, et les clubs d'élite prolongent l'école.",
+       "A minority of private-school pupils holds a large number of positions of power, and elite clubs extend school."),
+),
+dict(
+  t=("2025-2026 : la TVA et l'écart qui reste", "2025-2026: VAT and the gap that remains"),
+  subs=[
+    (("1er janvier 2025 : la TVA sur les frais du privé", "1 January 2025: VAT on private school fees"),
+     ["Depuis le 1er janvier 2025, les frais des écoles privées sont soumis à la TVA. Le gouvernement travailliste veut financer ainsi des enseignants supplémentaires pour l'école publique, et la Haute Cour juge la mesure légale en juin 2025. Les écoles privées dénoncent une attaque contre les familles, tandis que le gouvernement y voit la fin d'un <strong>avantage fiscal</strong>.",
+      "Since 1 January 2025 private school fees are subject to VAT. The Labour government wants to fund extra teachers for state schools this way, and the High Court rules the measure lawful in June 2025. Private schools denounce an attack on families, while the government sees the end of a <strong>tax advantage</strong>."]),
+    (("Un écart de réussite qui reste à un record", "An attainment gap that stays at a record"),
+     ["À l'école publique, les enfants défavorisés ont des mois de retard sur les autres, et cet écart s'accroît à mesure qu'ils avancent dans leur scolarité. L'Education Policy Institute le chiffre à la fin du primaire, puis au GCSE, l'examen de seize ans. En 2025, il est au plus haut depuis le début de la série en 2013 : l'école ne <strong>corrige</strong> pas les inégalités, elle les creuse.",
+      "In state schools, disadvantaged children are months behind the others, and this gap grows as they advance through their schooling. The Education Policy Institute measures it at the end of primary school, then at GCSE, the exam at sixteen. In 2025 it is at its highest since the series began in 2013: school does not <strong>correct</strong> inequalities, it widens them."]),
+    (("Des mesures d'urgence et un débat sans fin", "Emergency measures and an endless debate"),
+     ["Le gouvernement répond par des mesures sociales : depuis la rentrée 2026, plus de trois millions d'enfants de familles au crédit universel ont droit aux repas scolaires gratuits. Le Premier ministre Andy Burnham annonce aussi un plan pour les jeunes qui ne sont ni en emploi, ni en études, ni en formation. Reste à savoir si ces aides réduiront l'écart ou le <strong>compenseront</strong> seulement.",
+      "The government answers with social measures: since the 2026 autumn term, more than three million children of Universal Credit families are entitled to free school meals. Prime Minister Andy Burnham also announces a plan for young people who are not in employment, education or training. It remains to be seen whether these aids will narrow the gap or only <strong>offset</strong> it."]),
+  ],
+  side=[
+    ('texte', ("TVA sur les frais du privé", "VAT on private fees"),
+       [("Taux de <b>20 %</b> ; <b>526 611</b> élèves dans le privé en 2026 (−3,5 % en un an), environ <b>30 000</b> de moins depuis la TVA.", "A <b>20%</b> rate; <b>526,611</b> pupils in private schools in 2026 (−3.5% in a year), about <b>30,000</b> fewer since VAT.")],
+       ("Independent Schools Council, 2026", "Independent Schools Council, 2026")),
+    ('lignes', ("Retard des élèves défavorisés, en mois", "Lag of disadvantaged pupils, in months"),
+       [(("Fin du primaire", "End of primary"), ("10,0 mois", "10.0 months"), 53, '#d9b86a'), (("GCSE, à seize ans", "GCSE, at sixteen"), ("19,0 mois", "19.0 months"), 100, '#b8860b')],
+       ("Education Policy Institute, 2026", "Education Policy Institute, 2026")),
+    ('texte', ("Les promesses de l'État", "The state's promises"),
+       [("Le produit de la TVA doit financer <b>6 500</b> enseignants de plus à l'école publique.", "The VAT proceeds are meant to fund <b>6,500</b> more teachers in state schools.")],
+       ("Schools Week, 2025", "Schools Week, 2025")),
+  ],
+  ret=("En 2026, l'État taxe le privé et nourrit les élèves pauvres, mais l'écart de réussite reste à un record.",
+       "In 2026 the state taxes private schools and feeds poor pupils, but the attainment gap stays at a record."),
+),
+]
+
+MOTS = [('a public school', 'une école privée d’élite'), ('a grammar school', 'un lycée public sélectif'),
+        ('the eleven-plus', "l'examen de sélection à 11 ans"), ('a comprehensive school', 'un établissement public non sélectif'),
+        ('Oxbridge', 'Oxford et Cambridge'), ('social mobility', 'la mobilité sociale'),
+        ('the attainment gap', "l'écart de réussite scolaire"), ('free school meals', 'les repas scolaires gratuits'),
+        ('the old boys’ network', 'le réseau des anciens élèves'), ('a working-class background', 'un milieu populaire')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-burnham-brexit-neet-plan-jeunes-2026.html', img=A + 'uk-burnham-brexit-neet-plan-jeunes-2026.webp',
+  alt=("Andy Burnham, Premier ministre britannique, prononce un discours", "Andy Burnham, British Prime Minister, delivers a speech"),
+  meta=("Royaume-Uni · novembre 2026", "United Kingdom · November 2026"),
+  titre=("Royaume-Uni : Burnham juge le Brexit perdant et annonce un plan pour les jeunes NEET", "United Kingdom: Burnham judges Brexit a loser and announces a plan for NEET youth"),
+  resume=("Plus d'un million de jeunes ne sont ni en emploi, ni en études, ni en formation : le gouvernement promet une <strong>garantie</strong> pour les 16-24 ans.",
+          "More than a million young people are neither in employment, education nor training: the government promises a <strong>guarantee</strong> for 16-24 year-olds."))
+
+SOURCES = [
+  (("29 oct. 2026", "29 Oct. 2026"), 'Social Mobility Commission', '#e6f3ef', '#16674f',
+   ("Les enfants de familles sans diplômé vont plus souvent à l'université, mais <strong>deviennent moins</strong> souvent propriétaires.",
+    "Children of families with no graduate go to university more often, but <strong>become owners</strong> less often."),
+   'https://www.gov.uk/government/publications/state-of-the-nation-2026-whos-getting-ahead', ("Social Mobility Commission : State of the Nation 2026", "Social Mobility Commission: State of the Nation 2026")),
+  (("1er sept. 2026", "1 Sept. 2026"), 'Department for Education', '#e7eefb', '#25509a',
+   ("Plus de <strong>trois millions</strong> d'enfants ont droit aux repas scolaires gratuits depuis la rentrée 2026.",
+    "More than <strong>three million</strong> children are entitled to free school meals since autumn 2026."),
+   'https://www.gov.uk/government/news/breathing-space-for-families-as-government-eases-school-costs', ("GOV.UK : free school meals for 3 million children", "GOV.UK: free school meals for 3 million children")),
+  (("14 juil. 2026", "14 July 2026"), 'Education Policy Institute', '#f3ecfb', '#6a3a9a',
+   ("L'écart des élèves défavorisés est au <strong>plus haut</strong> depuis le début de la série, en 2013.",
+    "The disadvantaged pupils' gap is at its <strong>highest</strong> since the series began, in 2013."),
+   'https://epi.org.uk/annual-report-disadvantage-2026', ("Education Policy Institute : the disadvantage gap, Annual Report 2026", "Education Policy Institute: the disadvantage gap, Annual Report 2026")),
+]

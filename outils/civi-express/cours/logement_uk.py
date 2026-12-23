@@ -1,0 +1,217 @@
+"""Cours complet « Le logement » (fiche 25 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py logement_uk` (suffixe _uk : cours/logement.py est le cours américain). Notes de vérification : voir CLAUDE.md.
+Périmètre : le logement social bâti par les communes (loi Addison, Becontree), le Right to Buy (1980), l'essor de la location privée et du buy-to-let (1996), Grenfell (2017) et les alertes ignorées, les sans-abri (« Cathy Come Home », loi de 1977, record de 2026), la loi sur les droits des locataires et l'objectif de 1,5 million de logements (2026).
+Ne reprend pas les chiffres du Right to Buy de la fiche 03, ni la « bedroom tax » de la fiche 24, ni la fiche américaine 26 (zonage, Housing First).
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='le-logement', dossier='royaume-uni',
+  titre=("Le logement · Civilisation anglophone", "Housing · English-speaking civilisation"),
+  og="Le logement au Royaume-Uni", photo=IM + 'logement-tentes-camden-2024.webp', pays='Royaume-Uni', accent='#5b6fb0', gauche=4,
+  desc=("Cours complet sur le logement au Royaume-Uni : des logements sociaux de 1919 à la loi sur les locataires de 2026, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=62,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 25', 'Civilisation · United Kingdom · Fiche 25'),
+  h1=("Le logement", 'Housing'),
+  chapo=("Au Royaume-Uni, le logement est devenu en un siècle le premier <strong>marqueur</strong> des inégalités entre générations et entre régions. L'État a d'abord construit des logements pour les ouvriers, puis il a vendu une partie de ce parc, et il laisse aujourd'hui le marché loger la majorité des jeunes. Les prix, les loyers et le nombre de sans-abri en font en 2026 un enjeu politique central.",
+         "In the United Kingdom, housing has in a century become the first <strong>marker</strong> of inequality between generations and between regions. The state first built homes for workers, then sold part of this stock, and today lets the market house the majority of young people. Prices, rents and the number of homeless people make it in 2026 a central political issue."),
+  quote=("« Quelle est notre tâche ? Faire de la Grande-Bretagne un pays digne des héros qui <span style=\"white-space: nowrap\">l'habitent. »</span>",
+         "“What is our task? To make Britain a fit country for heroes to <span style=\"white-space: nowrap\">live in.”</span>"),
+  qsrc=("David Lloyd George, discours de Wolverhampton, 23 novembre 1918 (traduit)", "David Lloyd George, speech at Wolverhampton, 23 November 1918"),
+  img=IM + 'logement-tentes-camden-2024.webp', pos='50% 50%',
+  alt=("Une rangée de tentes vertes et bleues sur un trottoir mouillé de Londres, devant des vitrines et un mur couvert de graffitis", "A row of green and blue tents on a wet London pavement, in front of shop windows and a wall covered in graffiti"),
+  cap=("Londres, 4 avril 2024 : des tentes de sans-abri alignées sur le trottoir de Tottenham Court Road, dans le quartier de Camden.", "London, 4 April 2024: homeless people's tents lined up on the pavement of Tottenham Court Road, in Camden."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("L'État a construit, puis vendu", "The state built, then sold"), ("Les logements des communes (1919) sont vendus à leurs locataires (1980), et rarement remplacés.", "Council homes (1919) are sold to their tenants (1980), and rarely replaced.")),
+    (("Le marché locatif a pris le relais", "The rental market took over"), ("Le buy-to-let (1996) et l'accès difficile à la propriété font des jeunes une « génération locataire ».", "Buy-to-let (1996) and difficult access to ownership make young people “Generation Rent”.")),
+    (("La loi corrige après les drames", "The law corrects after tragedies"), ("Grenfell, Awaab Ishak et les records de sans-abri poussent l'État à protéger les locataires en 2026.", "Grenfell, Awaab Ishak and record homelessness push the state to protect tenants in 2026.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("1919 : des logements pour les héros", "1919: homes for heroes"),
+  subs=[
+    (("Lloyd George promet un pays digne de ses héros", "Lloyd George promises a country fit for heroes"),
+     ["Après la Première Guerre mondiale, le Premier ministre David Lloyd George promet de faire de la Grande-Bretagne un pays digne de ses héros, et d'abord de les loger. Avant 1914, presque toutes les familles ouvrières louent un logement privé, souvent insalubre. Le Housing Act de 1919, dit loi Addison, reçoit la sanction royale le 31 juillet : l'État finance des logements bâtis par les <strong>communes</strong>.",
+      "After the First World War, Prime Minister David Lloyd George promises to make Britain a country fit for its heroes, and first of all to house them. Before 1914 almost all working-class families rent a private home, often unhealthy. The 1919 Housing Act, known as the Addison Act, receives royal assent on 31 July: the state funds homes built by <strong>local councils</strong>."]),
+    (("Une promesse tenue à moitié", "A promise half kept"),
+     ["La loi promet 500 000 logements en trois ans, mais seuls 213 000 sont construits, et le programme s'arrête à l'été 1921, victime des économies. Le ministre qui a donné son nom à la loi, Christopher Addison, démissionne en juillet 1921. Le principe reste : l'État peut financer des <strong>logements sociaux</strong>, appelés « council houses », que les communes louent à des loyers modérés.",
+      "The law promises 500,000 homes in three years, but only 213,000 are built, and the programme stops in the summer of 1921, a victim of spending cuts. The minister who gave his name to the law, Christopher Addison, resigns in July 1921. The principle remains: the state can fund <strong>social housing</strong>, called “council houses”, which councils let at moderate rents."]),
+    (("Becontree, la plus grande cité du pays", "Becontree, the largest estate in the country"),
+     ["Le plus grand lotissement communal du pays est Becontree, dans l'est de Londres, construit de 1921 à 1935 par le London County Council. Plus de cent mille habitants y vivent, souvent venus des taudis de l'East End. Conçu comme une ville de jardins, le lotissement manque pourtant longtemps de transports, d'écoles et de <strong>commerces</strong>.",
+      "The largest council estate in the country is Becontree, in east London, built from 1921 to 1935 by the London County Council. More than a hundred thousand people live there, often coming from the slums of the East End. Designed as a garden city, the estate nevertheless lacks for a long time transport, schools and <strong>shops</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'logement-becontree-dagenham.webp', ("Une rue de maisons jumelées en brique dans le lotissement de Becontree", "A street of semi-detached brick houses in the Becontree estate"),
+       ("Dagenham, 2005 : des maisons du lotissement de Becontree.", "Dagenham, 2005: houses of the Becontree estate.")),
+    ('pers', IM + 'lords-portrait-lloydgeorge.webp', ("Portrait de David Lloyd George", "Portrait of David Lloyd George"),
+       ("<b>David Lloyd George</b>, Premier ministre de 1916 à 1922", "<b>David Lloyd George</b>, Prime Minister from 1916 to 1922")),
+    ('texte', ("Becontree en chiffres", "Becontree in figures"),
+       [("Environ <b>25 000</b> logements ; le premier bloc est achevé le <b>7 novembre 1921</b>.", "About <b>25,000</b> homes; the first block is completed on <b>7 November 1921</b>.")],
+       ("London County Council, Historic England", "London County Council, Historic England")),
+  ],
+  ret=("Dès 1919, l'État accepte de financer des logements bâtis par les communes, même si la promesse est tenue à moitié.",
+       "From 1919 the state agrees to fund homes built by councils, even if the promise is only half kept."),
+),
+dict(
+  t=("1980 : le Right to Buy", "1980: the Right to Buy"),
+  subs=[
+    (("Le droit d'acheter son logement social", "The right to buy one's council home"),
+     ["Avec le Housing Act de 1980, entré en vigueur le 3 octobre, les locataires des logements communaux ont le <strong>droit d'acheter</strong> leur logement avec une forte remise. Le gouvernement de Margaret Thatcher veut faire des ouvriers des propriétaires, et il y voit aussi un moyen de gagner leurs voix. Des centaines de milliers de familles achètent leur maison.",
+      "With the 1980 Housing Act, in force from 3 October, tenants of council homes have the <strong>right to buy</strong> their home at a large discount. Margaret Thatcher's government wants to turn workers into owners, and also sees it as a way to win their votes. Hundreds of thousands of families buy their house."]),
+    (("Une bonne affaire pour les acheteurs, pas pour le parc social", "A good deal for buyers, not for the social stock"),
+     ["Pour les familles qui achètent, c'est une bonne affaire : elles deviennent propriétaires à bas prix. Mais les communes n'ont pas le droit de réinvestir librement l'argent des ventes, et les logements vendus ne sont presque jamais remplacés. Le <strong>parc social</strong> se réduit donc, et une partie des maisons vendues se retrouve plus tard louée par des propriétaires privés.",
+      "For the families who buy, it is a good deal: they become owners at a low price. But councils are not allowed to freely reinvest the sale proceeds, and the homes sold are almost never replaced. The <strong>social stock</strong> therefore shrinks, and some of the houses sold are later let by private landlords."]),
+    (("Un droit restreint, puis supprimé ailleurs", "A right restricted, then abolished elsewhere"),
+     ["Le Right to Buy est supprimé en Écosse en 2016 et au pays de Galles en 2019. En Angleterre, il existe toujours, mais les remises sont fortement plafonnées depuis novembre 2024 : elles dépassaient cent mille livres, et elles ne vont plus au-delà de quelques dizaines de milliers de livres, selon les communes. Le droit d'acheter <strong>recule</strong> partout.",
+      "The Right to Buy is abolished in Scotland in 2016 and in Wales in 2019. In England it still exists, but discounts have been heavily capped since November 2024: they exceeded a hundred thousand pounds, and they no longer go beyond a few tens of thousands of pounds, depending on the council. The right to buy is <strong>receding</strong> everywhere."]),
+  ],
+  side=[
+    ('fig', IM + 'logement-alverthorpe-1959.webp', ("Une rangée de maisons communales en brique avec des jardins devant", "A row of brick council houses with front gardens"),
+       ("Alverthorpe (Wakefield), 1959 : un lotissement de maisons communales.", "Alverthorpe (Wakefield), 1959: an estate of council houses.")),
+    ('pers', IM + 'thatcher-portrait-thatcher.webp', ("Portrait de Margaret Thatcher", "Portrait of Margaret Thatcher"),
+       ("<b>Margaret Thatcher</b>, Première ministre de 1979 à 1990", "<b>Margaret Thatcher</b>, Prime Minister from 1979 to 1990")),
+    ('lignes', ("Part du logement social", "Share of social housing"),
+       [(("Avant 1980", "Before 1980"), ("31 %", "31%"), 100, '#5b6fb0'), (("2025-2026", "2025-2026"), ("16 %", "16%"), 52, '#a8b4da')],
+       ("City, University of London ; EHS", "City, University of London; EHS")),
+  ],
+  ret=("Le Right to Buy transforme des locataires en propriétaires, mais vide le parc social sans le remplacer.",
+       "The Right to Buy turns tenants into owners, but empties the social stock without replacing it."),
+),
+dict(
+  t=("1996 : le buy-to-let et la « génération locataire »", "1996: buy-to-let and “Generation Rent”"),
+  subs=[
+    (("Le buy-to-let : louer comme un placement", "Buy-to-let: renting as an investment"),
+     ["Le Housing Act de 1988 crée des baux de courte durée, en vigueur depuis le 15 janvier 1989, qui permettent au propriétaire de reprendre son logement sans donner de motif : c'est la <strong>section 21</strong>. En 1996 apparaissent des prêts conçus pour acheter un logement afin de le louer, le « buy-to-let ». Posséder un logement pour le louer devient un placement ordinaire.",
+      "The 1988 Housing Act creates short-term tenancies, in force since 15 January 1989, which let the landlord take back his property without giving a reason: this is <strong>section 21</strong>. In 1996 loans appear that are specifically designed to buy a home in order to rent it out, “buy-to-let”. Owning a home to let becomes an ordinary investment for many private individuals."]),
+    (("Une location privée qui double", "Private renting doubles"),
+     ["Depuis le début des années 2000, la proportion de ménages qui louent dans le <strong>secteur privé</strong> a doublé, après être restée autour de 10 % dans les années 1980 et 1990. Les jeunes adultes sont les premiers touchés : de moins en moins de 25-34 ans sont propriétaires. On parle de « génération locataire », qui consacre au loyer environ un tiers de son revenu et voit la propriété s'éloigner.",
+      "Since the early 2000s the proportion of households renting in the <strong>private sector</strong> in England has doubled, after staying around 10% in the 1980s and 1990s. Young adults are the first hit: fewer and fewer 25-34 year-olds own a home. People speak of “Generation Rent”, a generation of young tenants who devote about a third of their income to rent, and who see ownership move out of reach."]),
+    (("Londres et le reste du pays", "London and the rest of the country"),
+     ["Le rapport entre le prix des logements et les salaires reste très élevé à Londres et bas dans le nord-est de l'Angleterre. Cet écart entre régions d'un même pays explique que l'accès à la propriété soit un rêve lointain dans la capitale, et plus accessible ailleurs. Depuis 2021, les salaires ont augmenté d'environ 25 % et les prix des logements d'environ 5 %, ce qui soulage un peu les <strong>acheteurs</strong>.",
+      "The ratio of house prices to earnings remains very high in London and low in the north-east of England. This gap between regions of the same country explains why access to ownership is a distant dream in the capital, and more accessible elsewhere. Since 2021 average wages have risen by about 25% and house prices by about 5%, which relieves <strong>buyers</strong> a little."]),
+  ],
+  side=[
+    ('fig', IM + 'logement-panneaux-streatham-2026.webp', ("Des panneaux d'agences immobilières, « Let By » et « Sold », devant une résidence", "Estate agents' boards, “Let By” and “Sold”, in front of a block of flats"),
+       ("Streatham (Londres), juillet 2026 : des panneaux « Let By » et « Sold ».", "Streatham (London), July 2026: “Let By” and “Sold” boards.")),
+    ('lignes', ("Propriétaires, 25-34 ans", "Owners, aged 25-34"),
+       [(("2003-2004", "2003-2004"), ("59 %", "59%"), 100, '#a8b4da'), (("2025-2026", "2025-2026"), ("43 %", "43%"), 73, '#5b6fb0')],
+       ("English Housing Survey", "English Housing Survey")),
+    ('texte', ("Prix et salaires, 2025", "Prices and earnings, 2025"),
+       [("Rapport prix-salaire de <b>10,6</b> à Londres, <b>5,0</b> dans le Nord-Est.", "Price-to-earnings ratio of <b>10.6</b> in London, <b>5.0</b> in the North East.")],
+       ("ONS, 26 mars 2026", "ONS, 26 March 2026")),
+  ],
+  ret=("Le buy-to-let et la hausse des prix font du logement un placement pour les uns et un loyer pour les autres.",
+       "Buy-to-let and rising prices make housing an investment for some and a rent for others."),
+),
+dict(
+  t=("2017 : Grenfell et les alertes ignorées", "2017: Grenfell and the ignored warnings"),
+  subs=[
+    (("14 juin 2017 : une tour de logements sociaux en flammes", "14 June 2017: a social housing tower on fire"),
+     ["Dans la nuit du 14 juin 2017, un incendie ravage la tour Grenfell, un immeuble de logements sociaux de l'ouest de Londres. Soixante-douze personnes meurent. La propagation des flammes par la façade, recouverte d'un revêtement isolant, choque le pays : les <strong>habitants</strong> avaient averti depuis des années que le bâtiment n'était pas sûr.",
+      "On the night of 14 June 2017 a fire ravages Grenfell Tower, a social housing block in west London. Seventy-two people die. The spread of the flames across the facade, covered with insulating cladding, shocks the country: <strong>residents</strong> had warned for years that the building was not safe."]),
+    (("Le rapport final : toutes les morts étaient évitables", "The final report: all the deaths were avoidable"),
+     ["L'enquête publique remet son rapport final le 4 septembre 2024. Elle conclut que toutes les morts étaient évitables et décrit des « décennies d'échecs » de l'État, ainsi qu'une <strong>malhonnêteté</strong> systématique de plusieurs fabricants de matériaux. Le drame devient le symbole du mépris envers les locataires sociaux, et d'une sécurité sacrifiée aux économies.",
+      "The public inquiry delivers its final report on 4 September 2024. It concludes that all the deaths were avoidable and describes “decades of failure” by the state, as well as systematic <strong>dishonesty</strong> by several materials manufacturers. The tragedy becomes the symbol of contempt for social tenants, and of safety sacrificed to savings."]),
+    (("Lakanal House et Awaab Ishak : des signaux ignorés", "Lakanal House and Awaab Ishak: signals ignored"),
+     ["Avant Grenfell, l'incendie de Lakanal House, en 2009, avait déjà causé la mort de plusieurs personnes, et les recommandations du coroner n'avaient pas été appliquées. De même, la mort d'Awaab Ishak, un tout jeune enfant dont le décès est lié à la moisissure de son logement de Rochdale, conduit à la <strong>loi Awaab</strong>. Deux fois, il faut un drame pour que la règle change.",
+      "Before Grenfell, the fire at Lakanal House, in 2009, had already caused several deaths, and the coroner's recommendations had not been applied. Likewise, the death of Awaab Ishak, a very young child whose death is linked to the mould in his Rochdale home, leads to <strong>Awaab's law</strong>. Twice, it takes a tragedy for the rule to change."]),
+  ],
+  side=[
+    ('fig', IM + 'logement-grenfell.webp', ("La tour Grenfell, noircie par l'incendie, vue au-dessus des toits d'un quartier voisin", "Grenfell Tower, blackened by the fire, seen above the roofs of a neighbouring district"),
+       ("Londres, juin 2017 : la tour Grenfell, noircie par l'incendie.", "London, June 2017: Grenfell Tower, blackened by the fire.")),
+    ('texte', ("Lakanal House", "Lakanal House"),
+       [("Le <b>3 juillet 2009</b>, Camberwell : <b>14 étages</b>, <b>6 morts</b>.", "On <b>3 July 2009</b>, Camberwell: <b>14 storeys</b>, <b>6 deaths</b>.")],
+       ("London Fire Brigade", "London Fire Brigade")),
+    ('texte', ("La loi Awaab", "Awaab's law"),
+       [("Loi en vigueur le <b>27 octobre 2025</b> pour les bailleurs sociaux.", "Law in force on <b>27 October 2025</b> for social landlords.")],
+       ("judiciary.uk, GOV.UK", "judiciary.uk, GOV.UK")),
+  ],
+  ret=("Grenfell et Awaab Ishak montrent que la sécurité des locataires sociaux n'a été prise au sérieux qu'après la mort.",
+       "Grenfell and Awaab Ishak show that the safety of social tenants was only taken seriously after death."),
+),
+dict(
+  t=("Les sans-abri, de 1966 à 2026", "The homeless, from 1966 to 2026"),
+  subs=[
+    (("1966 : « Cathy Come Home » révèle le sans-abrisme", "1966: “Cathy Come Home” reveals homelessness"),
+     ["En novembre 1966, la BBC diffuse « Cathy Come Home », un téléfilm de Ken Loach. Il suit une jeune famille qui perd son logement, glisse vers la rue et se voit retirer ses enfants. Vu par des millions de spectateurs, le film choque l'opinion et fait du <strong>sans-abrisme</strong> un sujet politique, alors que l'État-providence passait pour avoir réglé la question.",
+      "In November 1966 the BBC broadcasts “Cathy Come Home”, a television play by Ken Loach. It follows a young family who lose their home, slide onto the street and have their children taken from them. Seen by millions of viewers, the film shocks public opinion and makes <strong>homelessness</strong> a political subject, at a time when the welfare state was thought to have settled the question."]),
+    (("1977 : un devoir de reloger", "1977: a duty to rehouse"),
+     ["Onze ans plus tard, la loi de 1977 sur les personnes sans domicile impose aux communes un <strong>devoir</strong> : reloger certaines catégories de personnes sans abri, comme les familles avec enfants. Pour la première fois, le sans-abri a un droit, et c'est la commune qui doit y répondre. Ce devoir reste au cœur du système aujourd'hui, mais sans les logements sociaux pour le satisfaire.",
+      "Eleven years later the 1977 law on homeless persons imposes a <strong>duty</strong> on councils: to rehouse certain categories of homeless people, such as families with children. For the first time the homeless person has a right, and it is the council that must meet it. This duty remains at the heart of the system today, but without the social homes to satisfy it."]),
+    (("2026 : un record d'hébergement temporaire", "2026: a record of temporary accommodation"),
+     ["Aujourd'hui, ce devoir pèse sur les communes, qui logent des familles dans des chambres d'hôtel ou des logements provisoires faute de logements sociaux. Le nombre de ménages en hébergement temporaire atteint un record en juin 2026, et l'association Shelter dresse un bilan alarmant du nombre de personnes sans domicile en Angleterre. Le manque de logements sociaux se paie en <strong>hébergement d'urgence</strong>.",
+      "Today this duty weighs on councils, which house families in hotel rooms or temporary housing for lack of social homes. The number of households in temporary accommodation reaches a record in June 2026, and the charity Shelter draws up an alarming account of the number of homeless people in England. The lack of social homes is paid for in <strong>emergency accommodation</strong>."]),
+  ],
+  side=[
+    ('lignes', ("Ménages en hébergement temporaire", "Households in temporary accommodation"),
+       [(("Total, 30 juin 2026", "Total, 30 June 2026"), ("136 280", "136,280"), 100, '#5b6fb0'), (("Dont avec enfants", "Of which with children"), ("86 840", "86,840"), 64, '#a8b4da')],
+       ("Statistiques officielles, 26 novembre 2026", "Official statistics, 26 November 2026")),
+    ('texte', ("La loi de 1977", "The 1977 law"),
+       [("Sanction royale le <b>28 juillet 1977</b>, en vigueur le <b>1er décembre 1977</b> en Angleterre et au pays de Galles.", "Royal assent on <b>28 July 1977</b>, in force on <b>1 December 1977</b> in England and Wales.")],
+       ("legislation.gov.uk", "legislation.gov.uk")),
+    ('texte', ("Selon Shelter", "According to Shelter"),
+       [("<b>403 378</b> personnes sans domicile en Angleterre, dont <b>181 355</b> enfants, soit une personne sur <b>146</b>.", "<b>403,378</b> homeless people in England, including <b>181,355</b> children, one person in <b>146</b>.")],
+       ("Shelter, 10 décembre 2026", "Shelter, 10 December 2026")),
+  ],
+  ret=("De « Cathy Come Home » à Shelter, le droit à un toit existe depuis 1977, mais manque de logements pour le satisfaire.",
+       "From “Cathy Come Home” to Shelter, the right to a roof has existed since 1977, but there are not enough homes to meet it."),
+),
+dict(
+  t=("2026 : les locataires et le pari de 1,5 million", "2026: tenants and the 1.5 million bet"),
+  subs=[
+    (("1er mai 2026 : la fin des expulsions sans motif", "1 May 2026: the end of no-fault evictions"),
+     ["Le Renters' Rights Act, qui reçoit la sanction royale le 27 octobre 2025, supprime au 1er mai 2026 la section 21, ce qui met fin aux <strong>expulsions sans motif</strong>. Les baux deviennent sans durée fixe, et le loyer ne peut plus être relevé qu'une fois par an. La réforme concerne environ onze millions de locataires du privé en Angleterre. Les propriétaires doivent désormais justifier une reprise du logement.",
+      "The Renters' Rights Act, which receives royal assent on 27 October 2025, abolishes section 21 on 1 May 2026, which ends <strong>no-fault evictions</strong>. Tenancies become open-ended, and the rent can no longer be raised more than once a year. The reform concerns about eleven million private tenants in England. Landlords must now give a ground to take a home back."]),
+    (("Un objectif de 1,5 million de logements", "A target of 1.5 million homes"),
+     ["Le gouvernement s'est donné pour objectif 1,5 million de logements neufs pendant la législature. La loi sur l'urbanisme et les infrastructures, promulguée le 18 décembre 2025, doit accélérer les permis. Mais le rythme reste inférieur à la <strong>cible</strong> : environ 478 500 logements ont été ajoutés depuis juillet 2024, et les chiffres officiels de novembre 2026 montrent même un léger recul sur un an.",
+      "The government has set itself a target of 1.5 million new homes during the parliament. The Planning and Infrastructure Act, enacted on 18 December 2025, is meant to speed up permits. But the pace remains below the <strong>target</strong>: about 478,500 net homes have been added since July 2024, and the official figures of November 2026 even show a slight fall over a year, in 2025-2026."]),
+    (("Des villes nouvelles pour construire plus vite", "New towns to build faster"),
+     ["En mars 2026, le gouvernement propose sept sites de villes nouvelles, dont Tempsford, jusqu'à 40 000 logements, pour environ 191 000 au total, à confirmer après consultation. Le précédent est celui des villes d'après 1946, comme Stevenage et Milton Keynes. Le pari est politiquement difficile, car chaque site doit convaincre les <strong>habitants</strong> voisins.",
+      "In March 2026 the government proposes seven new-town sites, including Tempsford, up to 40,000 homes, for about 191,000 in all, to be confirmed after consultation. The precedent is that of the post-1946 towns, like Stevenage and Milton Keynes. The bet is politically difficult, because each site has to convince the neighbouring <strong>residents</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'logement-chantier-coxhoe-2024.webp', ("Le chantier d'un lotissement de maisons neuves, avec des fondations et des maisons en briques rouges", "The site of an estate of new houses, with foundations and red-brick houses"),
+       ("Coxhoe (comté de Durham), février 2024 : un lotissement en chantier.", "Coxhoe (County Durham), February 2024: an estate under construction.")),
+    ('pers', IM + 'logement-portrait-rayner.webp', ("Portrait d'Angela Rayner", "Portrait of Angela Rayner"),
+       ("<b>Angela Rayner</b>, ministre du Logement de juillet 2024 à septembre 2025", "<b>Angela Rayner</b>, Housing Secretary from July 2024 to September 2025")),
+    ('lignes', ("Logements neufs en Angleterre", "New homes in England"),
+       [(("Objectif annuel", "Annual target"), ("300 000", "300,000"), 100, '#a8b4da'), (("Ajoutés en 2025-26", "Added in 2025-26"), ("203 690", "203,690"), 68, '#5b6fb0')],
+       ("MHCLG, 26 novembre 2026", "MHCLG, 26 November 2026")),
+  ],
+  ret=("En 2026, la loi protège mieux les locataires, mais l'objectif de construire 1,5 million de logements reste hors de portée.",
+       "In 2026 the law protects tenants better, but the aim of building 1.5 million homes remains out of reach."),
+),
+]
+
+MOTS = [('council housing', 'les logements sociaux des communes'), ('a council estate', 'une cité de logements sociaux'),
+        ('a housing association', 'un organisme de logement social'), ('a tower block', 'une tour d’habitation'),
+        ('cladding', 'le revêtement de façade'), ('buy-to-let', "l'achat d'un logement pour le louer"),
+        ('Generation Rent', 'la « génération locataire »'), ('a no-fault eviction', 'une expulsion sans motif'),
+        ('temporary accommodation', "l'hébergement temporaire"), ('to get on the property ladder', 'devenir propriétaire')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/espagne-greve-generale-logement-11n-2026.html', img=A + 'espagne-greve-generale-logement-11n-2026.webp',
+  alt=("Une manifestante crie en brandissant une banderole orange « 11/11 Cerrado por huelga general », entourée de personnes qui lèvent des clés", "A woman protester shouts while holding an orange banner “11/11 Cerrado por huelga general”, surrounded by people raising keys"),
+  meta=("Espagne · novembre 2026", "Spain · November 2026"),
+  titre=("Espagne : grève générale pour le logement et les salaires, la première depuis 14 ans", "Spain: general strike for housing and wages, the first in 14 years"),
+  resume=("Le 11 novembre 2026, l'Espagne connaît sa première <strong>grève générale</strong> depuis 2012, contre la crise du logement : le loyer moyen y frôle le salaire d'un jeune.",
+          "On 11 November 2026, Spain has its first <strong>general strike</strong> since 2012, against the housing crisis: the average rent there comes close to a young person's wage."))
+
+SOURCES = [
+  (("10 déc. 2026", "10 Dec. 2026"), 'Shelter', '#fbe9ee', '#a3244a',
+   ("Plus de <strong>400 000</strong> personnes sans domicile en Angleterre, dont 181 355 enfants.",
+    "Over <strong>400,000</strong> homeless people in England, including 181,355 children."),
+   'https://england.shelter.org.uk/media/press_release/403378_people_homeless_in_england_today_', ("Shelter : 403,378 people homeless in England today", "Shelter: 403,378 people homeless in England today")),
+  (("26 nov. 2026", "26 Nov. 2026"), 'Ministry of Housing (MHCLG)', '#e7eefb', '#25509a',
+   ("<strong>203 690</strong> logements nets ajoutés en 2025-2026, en baisse de 2 %.",
+    "<strong>203,690</strong> net additional homes in 2025-2026, down 2%."),
+   'https://www.gov.uk/government/statistics/housing-supply-net-additional-dwellings-england-2025-to-2026/housing-supply-net-additional-dwellings-england-2025-to-2026', ("GOV.UK : net additional dwellings, 2025 to 2026", "GOV.UK: net additional dwellings, 2025 to 2026")),
+  (("26 mars 2026", "26 March 2026"), 'Office for National Statistics', '#e6f3ef', '#16674f',
+   ("Le rapport prix-salaire est de <strong>7,6</strong> en Angleterre, le plus bas depuis 2015.",
+    "The price-to-earnings ratio is <strong>7.6</strong> in England, the lowest since 2015."),
+   'https://www.ons.gov.uk/peoplepopulationandcommunity/housing/bulletins/housingaffordabilityinenglandandwales/2025', ("ONS : housing affordability in England and Wales, 2025", "ONS: housing affordability in England and Wales, 2025")),
+]

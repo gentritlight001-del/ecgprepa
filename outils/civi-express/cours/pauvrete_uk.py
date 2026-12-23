@@ -1,0 +1,216 @@
+"""Cours complet « La pauvreté et le coût de la vie » (fiche 23 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py pauvrete_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : la mesure de la pauvreté (Booth, Rowntree), la pauvreté des enfants devenue test des gouvernements (Blair, limite des deux enfants), la pauvreté des travailleurs et le salaire minimum, les banques alimentaires, la crise du coût de la vie de 2022, le bilan de 2026.
+Ne reprend rien de la fiche 18 des États-Unis (seuil américain, Roosevelt, « Migrant Mother »), ni de la fiche 22 (repas gratuits de 2026), ni de la fiche 04 (salaire minimum de 1999). Laisse à la fiche 24 Beveridge, Attlee, le crédit universel et l'austérité, à la fiche 25 le logement, à la fiche 26 le NHS.
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='la-pauvrete-et-le-cout-de-la-vie', dossier='royaume-uni',
+  titre=("La pauvreté et le coût de la vie · Civilisation anglophone", "Poverty and the cost of living · English-speaking civilisation"),
+  og="La pauvreté et le coût de la vie", photo=IM + 'pauvrete-jarrow-1936.webp', pays='Royaume-Uni', accent='#a33b3b', gauche=4,
+  desc=("Cours complet sur la pauvreté et le coût de la vie au Royaume-Uni : de Booth et Rowntree à la crise de 2022 et à la fin de la limite des deux enfants, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=52,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 23', 'Civilisation · United Kingdom · Fiche 23'),
+  h1=("La pauvreté et le coût de la vie", 'Poverty and the cost of living'),
+  chapo=("Le Royaume-Uni est l'un des pays qui ont <strong>inventé</strong> la mesure de la pauvreté, il y a plus d'un siècle. Pourtant, des millions de personnes, dont beaucoup d'enfants et de travailleurs, y vivent encore sous le seuil de pauvreté, et la crise de 2022 a rendu cette réalité visible pour tous. La pauvreté des enfants est devenue le test sur lequel chaque gouvernement accepte d'être jugé.",
+         "The United Kingdom is one of the countries that <strong>invented</strong> the measurement of poverty, over a century ago. Yet millions of people, many of them children and workers, still live below the poverty line there, and the 2022 crisis made this reality visible to all. Child poverty has become the test on which every government accepts to be judged."),
+  quote=("« Il ne s'agit pas de politique ; il s'agit <span style=\"white-space: nowrap\">d'humanité. »</span>",
+         "“This is not about politics; this is about <span style=\"white-space: nowrap\">humanity.”</span>"),
+  qsrc=("Marcus Rashford, lettre ouverte aux députés sur les repas scolaires, 15 juin 2020 (traduit)", "Marcus Rashford, open letter to MPs on school meals, 15 June 2020"),
+  img=IM + 'pauvrete-jarrow-1936.webp', pos='50% 45%',
+  alt=("Une douzaine d'hommes en casquette et costume de travail, insigne au revers, marchent sur une route de campagne avec un chien en laisse", "A dozen men in caps and work suits, a badge on the lapel, walk on a country road with a dog on a lead"),
+  cap=("Octobre 1936 : des chômeurs de Jarrow, ville des chantiers navals du nord-est de l'Angleterre, marchent jusqu'à Londres pour réclamer du travail.", "October 1936: unemployed men from Jarrow, a shipbuilding town of north-east England, march to London to demand work."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Mesurer, c'est agir", "To measure is to act"), ("Booth et Rowntree donnent au pays une mesure de la pauvreté, et la mesure devient un objet de politique publique.", "Booth and Rowntree give the country a measure of poverty, and the measure becomes an object of public policy.")),
+    (("Les enfants, premier test", "Children, the first test"), ("Depuis 1999, la pauvreté des enfants est le chiffre sur lequel les gouvernements se jugent, et se contredisent.", "Since 1999, child poverty has been the figure by which governments judge themselves, and contradict one another.")),
+    (("Travailler ne suffit pas", "Working is not enough"), ("La pauvreté touche d'abord des familles où quelqu'un travaille, et la crise de 2022 l'a rendue visible.", "Poverty first hits families where someone works, and the 2022 crisis made it visible.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Mesurer la pauvreté", "Measuring poverty"),
+  subs=[
+    (("Booth cartographie Londres rue par rue", "Booth maps London street by street"),
+     ["Dans les années 1880, l'armateur Charles Booth veut vérifier les chiffres alarmants d'une enquête socialiste, qu'il juge exagérés. Pendant dix-sept ans, il fait enquêter sur chaque rue de Londres et dessine une <strong>carte</strong> en sept couleurs, du jaune des riches au noir des plus pauvres. Le résultat lui donne tort : la part des pauvres est encore plus grande que celle qu'il contestait.",
+      "In the 1880s the shipowner Charles Booth wants to check the alarming figures of a socialist survey, which he thinks exaggerated. For seventeen years he has every street of London surveyed and draws a seven-colour <strong>map</strong>, from the yellow of the rich to the black of the poorest. The result proves him wrong: the share of poor people is even larger than the one he disputed."]),
+    (("Rowntree distingue deux pauvretés", "Rowntree distinguishes two kinds of poverty"),
+     ["En 1899, Seebohm Rowntree, fils d'un fabricant de chocolat, mène la même enquête à York, une ville moyenne, pour vérifier que la pauvreté n'est pas propre à Londres. Dans <strong>Poverty: A Study of Town Life</strong>, publié en 1901, il distingue la pauvreté primaire, où le revenu ne suffit pas à vivre, et la pauvreté secondaire, où l'on pourrait s'en sortir sans dépenses inutiles.",
+      "In 1899 Seebohm Rowntree, son of a chocolate manufacturer, carries out the same survey in York, an average town, to check that poverty is not peculiar to London. In <strong>Poverty: A Study of Town Life</strong>, published in 1901, he distinguishes primary poverty, where income is not enough to live on, from secondary poverty, where one could manage without wasteful spending."]),
+    (("Une mesure qui devient une politique", "A measure that becomes a policy"),
+     ["Ces enquêtes imposent une idée neuve : la pauvreté tient aux revenus, non à la paresse ou à la morale. Rowntree refait son enquête en 1936, puis en 1950, où il ne trouve plus que 1,5 % de pauvres, un chiffre discuté depuis. Pour la première fois, l'État dispose d'un instrument de mesure, et la lutte contre la <strong>pauvreté</strong> devient un objet de politique publique.",
+      "These surveys impose a new idea: poverty comes from income, not from laziness or morals. Rowntree repeats his survey in 1936, then in 1950, when he finds only 1.5% of poor people, a figure disputed ever since. For the first time the state has a measuring instrument, and the fight against <strong>poverty</strong> becomes an object of public policy."]),
+  ],
+  side=[
+    ('fig', IM + 'pauvrete-carte-booth.webp', ("Une carte de Londres dont les rues sont colorées du jaune au noir selon la pauvreté des habitants", "A map of London whose streets are coloured from yellow to black according to the poverty of the inhabitants"),
+       ("Carte de la pauvreté de Charles Booth, exposée à Toynbee Hall (Londres, 2023).", "Charles Booth's poverty map, exhibited at Toynbee Hall (London, 2023).")),
+    ('pers', IM + 'pauvrete-portrait-rowntree.webp', ("Portrait de Seebohm Rowntree", "Portrait of Seebohm Rowntree"),
+       ("<b>Seebohm Rowntree</b>, sociologue et industriel (1871-1954)", "<b>Seebohm Rowntree</b>, sociologist and industrialist (1871-1954)")),
+    ('lignes', ("Part de pauvres selon les enquêtes", "Share of poor people in the surveys"),
+       [(("Londres, Booth", "London, Booth"), ("30,7 %", "30.7%"), 100, '#a33b3b'), (("York, Rowntree", "York, Rowntree"), ("27,8 %", "27.8%"), 91, '#d49a9a')],
+       ("LSE, Rowntree Society", "LSE, Rowntree Society")),
+  ],
+  ret=("Booth et Rowntree donnent au pays un chiffre de la pauvreté, et ce chiffre devient ensuite un enjeu politique.",
+       "Booth and Rowntree give the country a figure for poverty, and this figure then becomes a political stake."),
+),
+dict(
+  t=("La pauvreté des enfants, test des gouvernements", "Child poverty, the governments' test"),
+  subs=[
+    (("1999 : Blair promet d'en finir en vingt ans", "1999: Blair promises to end it in twenty years"),
+     ["Le 18 mars 1999, à Toynbee Hall, un centre social de l'est de Londres, Tony Blair prononce la conférence Beveridge. Il s'engage à mettre fin à la <strong>pauvreté des enfants</strong> en vingt ans. L'objectif est inédit : un Premier ministre accepte d'être jugé sur un chiffre précis, et la pauvreté des enfants devient le test de tous les gouvernements suivants.",
+      "On 18 March 1999, at Toynbee Hall, a social centre in east London, Tony Blair gives the Beveridge lecture. He pledges to end <strong>child poverty</strong> within twenty years. The goal is unprecedented: a Prime Minister agrees to be judged on a precise figure, and child poverty becomes the test of all the governments that follow."]),
+    (("Des objectifs manqués puis abandonnés", "Targets missed then abandoned"),
+     ["Les travaillistes fixent des étapes : un quart de moins en 2004-2005, la moitié en 2010-2011. Ils manquent de peu la première et loin la seconde, même si le nombre d'enfants pauvres baisse nettement. Le Child Poverty Act de 2010 fixe un objectif pour 2020, que le gouvernement conservateur <strong>abandonne</strong> en 2016, dans une loi sur la réforme des aides sociales.",
+      "Labour sets milestones: a quarter fewer by 2004-2005, half by 2010-2011. They narrowly miss the first and miss the second by a wide margin, even though the number of poor children falls sharply. The Child Poverty Act of 2010 sets a target for 2020, which the Conservative government <strong>abandons</strong> in 2016, in a law on welfare reform."]),
+    (("2017 : la limite des deux enfants", "2017: the two-child limit"),
+     ["Le 6 avril 2017 entre en vigueur la limite des deux enfants : certaines aides ne sont plus versées pour le troisième enfant ni les suivants. Annoncée par le chancelier George Osborne en 2015, elle permet d'économiser de l'argent public. Elle frappe surtout des familles où au moins un adulte <strong>travaille</strong>, et devient le symbole de l'austérité.",
+      "On 6 April 2017 the two-child limit comes into force: certain benefits are no longer paid for the third child or any after. Announced by Chancellor George Osborne in 2015, it saves public money. It hits mostly families where at least one adult <strong>works</strong>, and becomes the symbol of austerity."]),
+  ],
+  side=[
+    ('fig', IM + 'pauvrete-toynbee-hall.webp', ("La façade en brique de Toynbee Hall, centre d'action sociale de l'est de Londres", "The brick facade of Toynbee Hall, a social action centre in east London"),
+       ("Londres, juillet 2020 : Toynbee Hall, où Blair prend l'engagement de 1999.", "London, July 2020: Toynbee Hall, where Blair makes the 1999 pledge.")),
+    ('pers', IM + 'newlabour-portrait-blair.webp', ("Portrait de Tony Blair", "Portrait of Tony Blair"),
+       ("<b>Tony Blair</b>, Premier ministre de 1997 à 2007", "<b>Tony Blair</b>, Prime Minister from 1997 to 2007")),
+    ('lignes', ("Enfants pauvres, avant coût du logement", "Poor children, before housing costs"),
+       [(("1998-1999", "1998-1999"), ("3,4 millions", "3.4 million"), 100, '#a33b3b'), (("2010-2011", "2010-2011"), ("2,3 millions", "2.3 million"), 68, '#d49a9a')],
+       ("Institute for Fiscal Studies", "Institute for Fiscal Studies")),
+  ],
+  ret=("Blair fait de la pauvreté des enfants un chiffre sur lequel un gouvernement se juge, et ses successeurs s'en éloignent.",
+       "Blair makes child poverty a figure by which a government judges itself, and his successors move away from it."),
+),
+dict(
+  t=("Travailler ne suffit pas", "Working is not enough"),
+  subs=[
+    (("Un emploi ne protège plus de la pauvreté", "A job no longer protects from poverty"),
+     ["Au Royaume-Uni, travailler ne suffit plus à échapper à la pauvreté. Près de trois enfants pauvres sur quatre vivent dans un foyer où au moins un adulte a un emploi. Le problème vient de salaires trop bas, d'horaires incertains et d'un coût du logement qui absorbe l'essentiel du revenu. La <strong>pauvreté des travailleurs</strong> est devenue un enjeu aussi important que celle des chômeurs.",
+      "In the United Kingdom, working is no longer enough to escape poverty. Nearly three poor children out of four live in a household where at least one adult has a job. The problem comes from wages that are too low, uncertain hours and a cost of housing that absorbs most of the income. <strong>In-work poverty</strong> has become as important an issue as that of the unemployed."]),
+    (("Du Living Wage au National Living Wage", "From the Living Wage to the National Living Wage"),
+     ["La campagne du « Living Wage » naît en 2001 dans l'est de Londres, portée par des églises, des mosquées et des écoles, avant de devenir une fondation en 2011. En 2015, le chancelier George Osborne annonce un <strong>National Living Wage</strong> obligatoire, en vigueur en avril 2016. Son niveau est pourtant inférieur à celui que calcule la fondation, qui estime ce qu'il faut pour vivre décemment.",
+      "The “Living Wage” campaign is born in 2001 in east London, carried by churches, mosques and schools, before becoming a foundation in 2011. In 2015 Chancellor George Osborne announces a compulsory <strong>National Living Wage</strong>, in force from April 2016. Its level is nevertheless lower than the one the foundation calculates, which estimates what is needed to live decently."]),
+    (("Des contrats sans horaire ni revenu garanti", "Contracts with no guaranteed hours or income"),
+     ["Les travailleurs pauvres sont souvent aussi les plus précaires. En 2016, l'enquête sur l'entreprise Sports Direct révèle des fouilles de fin de poste non payées et des retenues de salaire pour quelques minutes de retard, et son patron est entendu par les députés. Les contrats <strong>zéro heure</strong>, qui n'offrent aucun horaire garanti, alimentent le même sentiment d'incertitude chez ceux qui gagnent déjà peu.",
+      "Working poor people are often also the most insecure. In 2016 the inquiry into the company Sports Direct reveals unpaid end-of-shift searches and pay deductions for a few minutes' lateness, and its boss is questioned by MPs. <strong>Zero-hours</strong> contracts, which offer no guaranteed hours, feed the same feeling of uncertainty among those who already earn little."]),
+  ],
+  side=[
+    ('fig', IM + 'pauvrete-greve-fast-food-2018.webp', ("Des salariés de la restauration rapide en grève devant Leicester Square, pancartes à la main", "Fast-food workers on strike in front of Leicester Square, placards in hand"),
+       ("Londres, octobre 2018 : grève de la restauration rapide à Leicester Square.", "London, October 2018: a fast-food strike at Leicester Square.")),
+    ('lignes', ("Salaire minimum, avril 2016", "Minimum wage, April 2016"),
+       [(("National Living Wage", "National Living Wage"), ("7,20 £", "£7.20"), 92, '#a33b3b'), (("Living Wage Foundation", "Living Wage Foundation"), ("7,85 £", "£7.85"), 100, '#d49a9a')],
+       ("GOV.UK, City AM", "GOV.UK, City AM")),
+    ('texte', ("Dix ans plus tard", "Ten years later"),
+       [("Le taux de base est de <b>12,71 £</b> de l'heure depuis le 1er avril 2026.", "The basic rate is <b>£12.71</b> an hour since 1 April 2026.")],
+       ("GOV.UK", "GOV.UK")),
+  ],
+  ret=("Le travail ne protège plus de la pauvreté : bas salaires, contrats précaires et coût du logement vont ensemble.",
+       "Work no longer protects against poverty: low wages, insecure contracts and housing costs go together."),
+),
+dict(
+  t=("Les banques alimentaires", "Food banks"),
+  subs=[
+    (("Salisbury, 2000 : la première banque alimentaire", "Salisbury, 2000: the first food bank"),
+     ["L'association Trussell naît en 1997, fondée par Paddy et Carol Henderson pour aider des enfants des rues de Sofia, grâce à un legs. En 2000, une mère de Salisbury leur demande de l'aide pour nourrir ses enfants, et le couple ouvre dans son garage la première <strong>banque alimentaire</strong> britannique. Le réseau se structure en 2004 et couvre aujourd'hui tout le pays.",
+      "The Trussell charity is born in 1997, founded by Paddy and Carol Henderson to help street children in Sofia, thanks to a bequest. In 2000 a mother from Salisbury asks them for help to feed her children, and the couple opens in their garage the first British <strong>food bank</strong>. The network is structured in 2004 and today covers the whole country."]),
+    (("Un réseau qui grandit avec l'austérité", "A network that grows with austerity"),
+     ["En 2010, les banques alimentaires distribuent encore peu de colis. Après les années d'austérité, leur nombre explose et atteint un record en 2023-2024, avant de reculer en 2025. Elles reposent sur des <strong>bénévoles</strong> et des dons, et comblent les aides qui arrivent trop tard ou trop peu, ce qui pose une question : une aide caritative peut-elle remplacer l'État ?",
+      "In 2010 food banks still distribute few parcels. After the years of austerity their number explodes and reaches a record in 2023-2024, before falling back in 2025. They rely on <strong>volunteers</strong> and donations, and fill the gaps of benefits that arrive too late or too little, which raises a question: can charity replace the state?"]),
+    (("2020 : Rashford oblige l'État à nourrir les enfants l'été", "2020: Rashford forces the state to feed children in summer"),
+     ["En juin 2020, le footballeur Marcus Rashford, dont la mère travaillait au salaire minimum sans que cela suffise, adresse une lettre ouverte aux députés pour que les repas scolaires gratuits soient maintenus pendant les vacances. Le gouvernement refuse, puis recule dès le lendemain avec <strong>120 millions de livres</strong>. Il recule de nouveau en novembre, après une pétition d'un million de signatures.",
+      "In June 2020 the footballer Marcus Rashford, whose mother worked on the minimum wage without it being enough, sends an open letter to MPs asking for free school meals to be kept during the holidays. The government refuses, then backs down the next day with <strong>£120 million</strong>. It backs down again in November, after a petition of a million signatures."]),
+  ],
+  side=[
+    ('fig', IM + 'pauvrete-banque-alimentaire.webp', ("Une caisse de dons avec des conserves, des paquets et des vêtements, dans une église", "A donation crate with tins, packets and clothes, in a church"),
+       ("St Ives, octobre 2026 : une caisse de dons pour la banque alimentaire dans l'église St Ia.", "St Ives, October 2026: a donation crate for the food bank in St Ia church.")),
+    ('pers', IM + 'pauvrete-portrait-rashford.webp', ("Portrait de Marcus Rashford", "Portrait of Marcus Rashford"),
+       ("<b>Marcus Rashford</b>, footballeur international anglais", "<b>Marcus Rashford</b>, England international footballer")),
+    ('lignes', ("Colis alimentaires distribués", "Food parcels distributed"),
+       [(("2010-2011", "2010-2011"), ("61 468", "61,468"), 3, '#d49a9a'), (("2023-2024", "2023-2024"), ("3 121 404", "3,121,404"), 100, '#a33b3b')],
+       ("Trussell", "Trussell")),
+  ],
+  ret=("Les banques alimentaires passent d'un geste marginal à un maillon du filet social, sans que l'État l'ait décidé.",
+       "Food banks go from a marginal gesture to a link in the safety net, without the state having decided it."),
+),
+dict(
+  t=("La crise du coût de la vie de 2022", "The 2022 cost-of-living crisis"),
+  subs=[
+    (("Une inflation inconnue depuis quarante ans", "An inflation unknown for forty years"),
+     ["En 2022, la reprise après le Covid et la guerre en Ukraine font monter les prix de l'énergie et de l'alimentation. L'inflation atteint 11,1 % en octobre, son niveau le plus élevé depuis octobre 1981, et elle frappe d'abord les ménages modestes, qui dépensent beaucoup pour se chauffer et manger, alors que les salaires ne suivent pas. Le Royaume-Uni entre dans une <strong>crise du coût de la vie</strong>.",
+      "In 2022 the recovery after Covid and the war in Ukraine push up energy and food prices. Inflation reaches 11.1% in October, its highest level since October 1981, and it hits modest households first, who spend a lot on heating and eating while wages do not keep pace. The United Kingdom enters, within a few months, what the press calls a <strong>cost-of-living crisis</strong>."]),
+    (("Un plafond de l'énergie qui explose", "An energy price cap that explodes"),
+     ["Le plafond des prix de l'énergie, fixé par le régulateur Ofgem, bondit au printemps puis à l'automne 2022. En mai, le chancelier Rishi Sunak annonce 15 milliards de livres d'aides aux ménages, après avoir d'abord refusé de taxer les profits pétroliers et gaziers, avant d'y créer une taxe exceptionnelle. À partir du 1er octobre, l'État plafonne la <strong>facture</strong> annuelle d'un foyer type à environ 2 500 livres.",
+      "The energy price cap, set by the regulator Ofgem, jumps in the spring then in the autumn of 2022. In May Chancellor Rishi Sunak announces £15 billion of support for households, after first refusing to tax oil and gas profits, then creating a one-off levy on them. From 1 October the state caps the annual <strong>bill</strong> of a typical household at about £2,500."]),
+    (("« Banques chaudes » : se chauffer ou manger", "“Warm banks”: heat or eat"),
+     ["À l'hiver 2022, des milliers de lieux accueillent ceux qui ne peuvent plus payer le chauffage : bibliothèques, églises, salles communales, les « banques chaudes ». L'expression <strong>« heat or eat »</strong>, se chauffer ou manger, résume le choix imposé à des ménages modestes qui consacrent à l'énergie et à l'alimentation une grande part de leur budget. Le réseau Warm Welcome en recense plus de 3 000.",
+      "In winter 2022, thousands of places welcome those who can no longer pay for heating: libraries, churches, community halls, the “warm banks”. The expression <strong>“heat or eat”</strong> sums up the choice forced on modest households that devote a large share of their budget to energy and food. The Warm Welcome network lists more than 3,000 of them."]),
+  ],
+  side=[
+    ('fig', IM + 'pauvrete-manifestation-2022.webp', ("Des manifestants derrière une banderole « Cut Energy Bills » près de la place du Parlement", "Protesters behind a “Cut Energy Bills” banner near Parliament Square"),
+       ("Londres, février 2022 : manifestation contre la vie chère.", "London, February 2022: a protest against the cost of living.")),
+    ('pers', IM + 'asile-portrait-sunak.webp', ("Portrait de Rishi Sunak", "Portrait of Rishi Sunak"),
+       ("<b>Rishi Sunak</b>, chancelier de l'Échiquier de 2020 à 2022", "<b>Rishi Sunak</b>, Chancellor of the Exchequer from 2020 to 2022")),
+    ('lignes', ("Plafond annuel de la facture d'énergie", "Annual energy bill cap"),
+       [(("Janvier 2022", "January 2022"), ("1 277 £", "£1,277"), 36, '#d49a9a'), (("Avril 2022", "April 2022"), ("1 971 £", "£1,971"), 56, '#c06565'), (("Octobre 2022", "October 2022"), ("3 549 £", "£3,549"), 100, '#a33b3b')],
+       ("Ofgem", "Ofgem")),
+  ],
+  ret=("En 2022, l'énergie et l'alimentation font entrer la pauvreté dans des foyers qui s'en croyaient protégés.",
+       "In 2022 energy and food bring poverty into households that thought themselves protected."),
+),
+dict(
+  t=("2026 : le bilan", "2026: the balance sheet"),
+  subs=[
+    (("6 avril 2026 : la limite des deux enfants est supprimée", "6 April 2026: the two-child limit is scrapped"),
+     ["Le 27 novembre 2025, le gouvernement Starmer annonce la fin de la limite des deux enfants, qu'il qualifie d'« expérience sociale ratée ». Une loi reçoit la sanction royale le 18 mars 2026, et la mesure disparaît le 6 avril. Elle touchait près de 1,7 million d'enfants dans quelque 470 000 foyers, dont une <strong>majorité</strong> travaille.",
+      "On 27 November 2025 the Starmer government announces the end of the two-child limit, which it calls a “failed social experiment”. A law receives royal assent on 18 March 2026, and the measure disappears on 6 April. It affected nearly 1.7 million children in some 470,000 households, a <strong>majority</strong> of which are in work."]),
+    (("Les premiers effets", "The first effects"),
+     ["Les chiffres officiels de novembre 2026 donnent une première mesure. Dès mai 2026, plusieurs centaines de milliers d'enfants de moins sont en pauvreté relative après coût du logement, selon le ministère du Travail. Le gouvernement vise, avec l'ensemble de sa <strong>stratégie</strong> publiée en décembre 2025, 550 000 enfants de moins dans la pauvreté en 2030.",
+      "The official figures of November 2026 give a first measure. As early as May 2026, several hundred thousand fewer children are in relative poverty after housing costs, according to the Department for Work and Pensions. The government aims, with its whole <strong>strategy</strong> published in December 2025, at 550,000 fewer children in poverty in 2030."]),
+    (("Une pauvreté qui reste profonde", "A poverty that remains deep"),
+     ["Malgré cette mesure, la pauvreté reste massive. Le nombre de personnes en pauvreté très profonde, très en dessous du seuil de pauvreté, atteint un record selon la Joseph Rowntree Foundation. Le système d'aides lui-même reste fragile : en décembre 2026, une cyberattaque ferme les <strong>services en ligne</strong> du ministère du Travail, sans arrêter les paiements quotidiens.",
+      "Despite this measure, poverty remains massive. The number of people in very deep poverty, far below the poverty line, reaches a record according to the Joseph Rowntree Foundation. The benefit system itself remains fragile: in December 2026 a cyberattack shuts the <strong>online services</strong> of the Department for Work and Pensions, without stopping daily payments."]),
+  ],
+  side=[
+    ('lignes', ("Enfants sortis de la pauvreté", "Children lifted out of poverty"),
+       [(("Objectif d'ici 2029-2030", "Target by 2029-2030"), ("450 000", "450,000"), 100, '#d49a9a'), (("Constaté en mai 2026", "Observed in May 2026"), ("301 720", "301,720"), 67, '#a33b3b')],
+       ("GOV.UK, DWP", "GOV.UK, DWP")),
+    ('texte', ("La pauvreté relative en 2024-2025", "Relative poverty in 2024-2025"),
+       [("<b>27 %</b> des enfants et <b>20 %</b> de la population, après coût du logement.", "<b>27%</b> of children and <b>20%</b> of the population, after housing costs.")],
+       ("DWP, 26 mars 2026", "DWP, 26 March 2026")),
+    ('texte', ("La pauvreté très profonde", "Very deep poverty"),
+       [("<b>6,8 millions</b> de personnes en 2023-2024, un record.", "<b>6.8 million</b> people in 2023-2024, a record.")],
+       ("Joseph Rowntree Foundation, 2026", "Joseph Rowntree Foundation, 2026")),
+  ],
+  ret=("En 2026, la limite des deux enfants tombe, mais la pauvreté très profonde atteint un record.",
+       "In 2026 the two-child limit falls, but very deep poverty reaches a record."),
+),
+]
+
+MOTS = [('child poverty', 'la pauvreté des enfants'), ('in-work poverty', 'la pauvreté des travailleurs'),
+        ('a food bank', 'une banque alimentaire'), ('a food parcel', 'un colis alimentaire'),
+        ('to heat or eat', 'se chauffer ou manger'), ('fuel poverty', 'la précarité énergétique'),
+        ('soaring prices', 'la flambée des prix'), ('a zero-hours contract', 'un contrat zéro heure'),
+        ('on the breadline', 'au seuil de la misère'), ('the two-child limit', 'la limite des deux enfants')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.html', img=A + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp',
+  alt=("Andy Burnham en gros plan, lunettes à monture d'écaille et costume sombre, sur fond noir", "Andy Burnham in close-up, tortoiseshell glasses and dark suit, on a black background"),
+  meta=("Royaume-Uni · décembre 2026", "United Kingdom · December 2026"),
+  titre=("Cyberattaque du DWP : Burnham met en garde contre un « point de bascule » de l'IA", "DWP cyberattack: Burnham warns of an AI “tipping point”"),
+  resume=("Une cyberattaque ferme les services en ligne du ministère qui verse les <strong>prestations sociales</strong> ; ses 2,5 millions de paiements par jour continuent.",
+          "A cyberattack shuts the online services of the department that pays <strong>welfare benefits</strong>; its 2.5 million payments a day continue."))
+
+SOURCES = [
+  (("17 nov. 2026", "17 Nov. 2026"), 'Department for Work and Pensions', '#e6f3ef', '#16674f',
+   ("Fin de la limite des deux enfants : des <strong>centaines de milliers</strong> d'enfants de moins en pauvreté relative en mai 2026.",
+    "End of the two-child limit: <strong>hundreds of thousands</strong> fewer children in relative poverty in May 2026."),
+   'https://www.gov.uk/government/statistics/statistics-on-the-impact-of-removing-the-2-child-limit-from-universal-credit-may-2026', ("GOV.UK : removing the two-child limit, May 2026", "GOV.UK: removing the two-child limit, May 2026")),
+  (("11 mars 2026", "11 March 2026"), 'Trussell', '#fbeee4', '#a14d12',
+   ("Les banques alimentaires distribuent plus de <strong>2,6 millions</strong> de colis en 2025, en baisse de 12 %.",
+    "Food banks distribute over <strong>2.6 million</strong> parcels in 2025, down 12%."),
+   'https://www.trussell.org.uk/news-and-research/news/food-banks-provide-over-2.6-million-food-parcels', ("Trussell : over 2.6 million food parcels in 2025", "Trussell: over 2.6 million food parcels in 2025")),
+  (("27 janv. 2026", "27 Jan. 2026"), 'Joseph Rowntree Foundation', '#eef0fb', '#3b3f9a',
+   ("La pauvreté très profonde touche un <strong>record</strong> de personnes en 2023-2024.",
+    "Very deep poverty affects a <strong>record</strong> number of people in 2023-2024."),
+   'https://www.jrf.org.uk/understanding-poverty/uk-poverty-2026-the-essential-guide-to-understanding-poverty-in-the-uk', ("JRF : UK Poverty 2026", "JRF: UK Poverty 2026")),
+]
