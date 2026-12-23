@@ -61,6 +61,9 @@ Mayor's Office, 10 octobre 2026, extraite d'une vidéo YouTube, **CC BY 4.0**, a
 « Mayor Zohran Mamdani October 2026.jpg ».
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py logement "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-logement-et-les-sans-abri',
     'surligne': 'rgba(170,120,90,.22)',

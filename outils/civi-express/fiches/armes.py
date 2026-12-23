@@ -66,6 +66,9 @@ jeune qu'en 2000) ; Giffords, portrait officiel du Congrès (2010) ; Murthy, por
 Dickey, portrait officiel du Congrès (Biographical Directory, 175 x 214 px en noir et blanc : définition faible, agrandi à 350 px).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py armes "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'les-armes-a-feu',
     'surligne': 'rgba(130,170,210,.26)',
