@@ -2152,7 +2152,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 11",
 "titre": "L'Inconscient",
 "url": "deuxieme_annee/philosophie/notion-11-inconscient.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/inconscient-reve.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2161,7 +2161,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 12",
 "titre": "Le Travail",
 "url": "deuxieme_annee/philosophie/notion-12-travail.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/travail-raboteurs.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2170,7 +2170,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 13",
 "titre": "L'Art",
 "url": "deuxieme_annee/philosophie/notion-13-art.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/art-menines.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2179,7 +2179,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 14",
 "titre": "La Nature",
 "url": "deuxieme_annee/philosophie/notion-14-nature.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/nature-hokusai.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
