@@ -1,0 +1,211 @@
+"""Cours complet « Le Pays basque et l'ETA » (fiche 12 de l'Espagne), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py eta`. Base : l'ancien chapitre « Le Pays basque et l'ETA »
+(vérifié en novembre 2026) et des recherches de décembre 2026.
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='le-pays-basque-et-l-eta', langue='espagnol', dossier='Espagne', fil=('Espagne', "Pays basque"),
+  titre=("Le Pays basque et l'ETA · Civilisation hispanophone", "El País Vasco y ETA · Civilización hispánica"),
+  og="Le Pays basque et l'ETA", photo=IM + 'eta-hommage-miguel-angel-blanco.webp', pays='Espagne', accent='#1d6b4f', gauche=4,
+  desc=("Cours complet sur le Pays basque et l'ETA : le nationalisme basque, la lutte armée, la violence en démocratie, le GAL, "
+        "la fin de l'organisation et la mémoire, avec 10 mots pour ta copie. En français et en espagnol."))
+
+HERO = dict(h1size=64,
+  kick=('Civilisation hispanophone · Espagne · Fiche 12', 'Civilización hispánica · España · Ficha 12'),
+  h1=("Le Pays<br>basque<br>et l'ETA", 'El País<br>Vasco<br>y ETA'),
+  chapo=("Née sous Franco, l'organisation <strong>ETA</strong> réclame l'indépendance par les armes. Elle tue surtout <strong>après</strong> le retour de la démocratie, alors que le Pays basque obtient une large autonomie. Vaincue par la police, la justice et le rejet de la société, elle annonce la fin de la violence en 2011, puis se <strong>dissout</strong> en 2018. La mémoire, elle, divise encore.",
+         "Nacida bajo Franco, la organización <strong>ETA</strong> exige la independencia por las armas. Mata sobre todo <strong>después</strong> del regreso de la democracia, cuando el País Vasco obtiene una amplia autonomía. Derrotada por la policía, la justicia y el rechazo social, anuncia el fin de la violencia en 2011 y se <strong>disuelve</strong> en 2018. La memoria sigue dividiendo."),
+  quote=("« ETA a décidé la cessation définitive <span style=\"white-space: nowrap\">de son activité armée. »</span>",
+         "«ETA ha decidido el cese definitivo <span style=\"white-space: nowrap\">de su actividad armada».</span>"),
+  qsrc=("Communiqué de l'organisation ETA, 20 octobre 2011 (traduit)", "Comunicado de la organización ETA, 20 de octubre de 2011"),
+  img=IM + 'eta-hommage-miguel-angel-blanco.webp', pos='22% 50%',
+  alt=("Un élu parle devant une grande photo de mains blanches levées", "Un cargo público habla ante una gran foto de manos blancas en alto"),
+  cap=("Madrid, juillet 2019 : hommage à Miguel Ángel Blanco, devant la photo des mains blanches levées contre l'ETA en 1997.",
+       "Madrid, julio de 2019: homenaje a Miguel Ángel Blanco ante la foto de las manos blancas alzadas contra ETA en 1997."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Une violence politique", "Una violencia política"), ("L'ETA veut l'indépendance d'un « grand » Pays basque.", "ETA quiere la independencia de una gran Euskal Herria.")),
+    (("Une démocratie attaquée", "Una democracia atacada"), ("Ses crimes continuent après la mort de Franco.", "Sus crímenes continúan tras la muerte de Franco.")),
+    (("Une fin sans accord", "Un final sin acuerdo"), ("La police, la justice et la société l'ont vaincue.", "La policía, la justicia y la sociedad la derrotaron.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Aux origines du nationalisme basque", "Los orígenes del nacionalismo vasco"),
+  subs=[
+    (("Une langue et des droits anciens", "Una lengua y unos derechos antiguos"),
+     ["Le Pays basque se distingue par sa langue, l'<strong>euskera</strong>, qui n'appartient à aucune famille connue d'Europe. Ses provinces ont longtemps gardé des droits propres, les <strong>fueros</strong> : impôts, justice, exemptions. Après les guerres carlistes, Madrid les supprime en 1876. Il en reste un privilège fiscal négocié en 1878, le <strong>Concierto Económico</strong>. La nostalgie des libertés perdues nourrit le nationalisme basque.",
+      "El País Vasco se distingue por su lengua, el <strong>euskera</strong>, que no pertenece a ninguna familia conocida de Europa. Sus provincias conservaron largo tiempo derechos propios, los <strong>fueros</strong>: impuestos, justicia, exenciones. Tras las guerras carlistas, Madrid los suprime en 1876. Queda un privilegio fiscal negociado en 1878, el <strong>Concierto Económico</strong>. La nostalgia de las libertades perdidas alimenta el nacionalismo vasco."]),
+    (("Sabino Arana fonde le nationalisme moderne", "Sabino Arana funda el nacionalismo moderno"),
+     ["À la fin du XIXe siècle, la Biscaye s'industrialise avec la sidérurgie et attire des ouvriers venus d'autres régions. En 1895, Sabino Arana fonde le <strong>Parti nationaliste basque</strong> (PNV), catholique et conservateur. Sa vision de la nation repose sur la langue et sur des critères <strong>ethniques</strong>, qui excluent les nouveaux venus. Le parti abandonne ensuite ce discours et devient la force dominante, plutôt modérée, de la région.",
+      "A finales del siglo XIX, Vizcaya se industrializa con la siderurgia y atrae a obreros de otras regiones. En 1895, Sabino Arana funda el <strong>Partido Nacionalista Vasco</strong> (PNV), católico y conservador. Su idea de nación se basa en la lengua y en criterios <strong>étnicos</strong> que excluyen a los recién llegados. El partido abandona más tarde ese discurso y se convierte en la fuerza dominante, más bien moderada, de la región."]),
+    (("La guerre civile laisse une blessure", "La Guerra Civil deja una herida"),
+     ["En 1937, la ville de <strong>Guernica</strong>, symbole des libertés basques, est détruite par l'aviation allemande alliée de Franco. Vainqueur, le dictateur punit les provinces fidèles à la République : la Biscaye et le Guipuscoa perdent leur autonomie fiscale, tandis que l'Alava, qui l'a soutenu, la conserve. L'<strong>euskera</strong> est chassé de l'espace public. Le PNV survit en exil, et cette humiliation pèse sur la génération suivante.",
+      "En 1937, la villa de <strong>Guernica</strong>, símbolo de las libertades vascas, es destruida por la aviación alemana aliada de Franco. Vencedor, el dictador castiga a las provincias fieles a la República: Vizcaya y Guipúzcoa pierden su autonomía fiscal, mientras Álava, que le apoyó, la conserva. El <strong>euskera</strong> es expulsado del espacio público. El PNV sobrevive en el exilio, y esa humillación pesa sobre la generación siguiente."]),
+  ],
+  side=[
+    ('pers', IM + 'eta-portrait-arana.webp', ("Portrait photographique d'un homme barbu", "Retrato fotográfico de un hombre con barba"),
+       ("Sabino Arana (1865-1903), qui a aussi dessiné le drapeau basque, l'ikurriña.", "Sabino Arana (1865-1903), que diseñó además la bandera vasca, la ikurriña.")),
+    ('fig', IM + 'autonomies-arbre-gernika.webp', ("Un tronc d'arbre ancien sous un petit temple de colonnes", "Un tronco de árbol antiguo bajo un templete de columnas"),
+       ("Guernica : le tronc du vieil arbre sous lequel on jurait les fueros.", "Guernica: el tronco del viejo árbol bajo el que se juraban los fueros.")),
+    ('texte', ("Euskal Herria : sept provinces", "Euskal Herria: siete provincias"),
+       [("En Espagne : <b>Alava, Biscaye, Guipuscoa</b> et <b>Navarre</b>", "En España: <b>Álava, Vizcaya, Guipúzcoa</b> y <b>Navarra</b>"), ("En France : <b>Labourd, Basse-Navarre</b> et <b>Soule</b>", "En Francia: <b>Labort, Baja Navarra</b> y <b>Sola</b>")],
+       ("Le territoire revendiqué par les nationalistes", "El territorio reivindicado por los nacionalistas")),
+  ],
+  ret=("Langue, droits anciens et mémoire de la répression forment l'identité basque.",
+       "La lengua, los derechos antiguos y el recuerdo de la represión forman la identidad vasca."),
+),
+dict(
+  t=("ETA naît sous la dictature", "ETA nace bajo la dictadura"),
+  subs=[
+    (("Des étudiants rompent avec le PNV", "Unos estudiantes rompen con el PNV"),
+     ["En 1959, de jeunes nationalistes jugent le PNV en exil trop <strong>passif</strong> et fondent ETA, « Pays basque et liberté ». D'abord tournée vers la propagande, l'organisation s'inspire dans les années 1960 des luttes de <strong>décolonisation</strong> : le Pays basque serait une colonie à libérer. La violence, pensent ses dirigeants, provoquera une répression qui soulèvera le peuple. Ce schéma guidera longtemps ses actions.",
+      "En 1959, jóvenes nacionalistas consideran al PNV en el exilio demasiado <strong>pasivo</strong> y fundan ETA, «Patria Vasca y Libertad». Al principio se dedica a la propaganda, pero en los años sesenta se inspira en las luchas de <strong>descolonización</strong>: el País Vasco sería una colonia que liberar. La violencia, piensan sus dirigentes, provocará una represión que levantará al pueblo. Ese esquema guiará sus acciones mucho tiempo."]),
+    (("La lutte armée commence en 1968", "La lucha armada empieza en 1968"),
+     ["En 1968, un militant tue un garde civil lors d'un contrôle routier, puis ETA assassine de manière préméditée un commissaire de la police politique réputé <strong>tortionnaire</strong>. La dictature répond par l'état d'exception et les arrestations. Aux yeux d'une partie de l'opposition, les militants deviennent des <strong>résistants</strong>. Ce prestige, acquis contre Franco, sera difficile à effacer quand la violence continuera en démocratie.",
+      "En 1968, un militante mata a un guardia civil en un control de carretera y después ETA asesina de forma premeditada a un comisario de la policía política con fama de <strong>torturador</strong>. La dictadura responde con el estado de excepción y detenciones. Para parte de la oposición, los militantes se convierten en <strong>resistentes</strong>. Ese prestigio, ganado contra Franco, costará borrarlo cuando la violencia siga en democracia."]),
+    (("Un attentat ébranle le régime", "Un atentado sacude el régimen"),
+     ["En décembre 1973, ETA tue l'amiral <strong>Carrero Blanco</strong>, chef du gouvernement et garant désigné de la continuité du franquisme, avec une charge placée sous une rue de Madrid. La dictature perd son héritier politique et se durcit. En septembre 1975, deux membres d'ETA sont fusillés avec trois militants d'un autre groupe, malgré les <strong>protestations</strong> internationales. Franco meurt deux mois plus tard.",
+      "En diciembre de 1973, ETA mata al almirante <strong>Carrero Blanco</strong>, jefe del Gobierno y garante designado de la continuidad del franquismo, con una carga colocada bajo una calle de Madrid. La dictadura pierde a su heredero político y se endurece. En septiembre de 1975, dos miembros de ETA son fusilados junto a tres militantes de otro grupo, pese a las <strong>protestas</strong> internacionales. Franco muere dos meses después."]),
+  ],
+  side=[
+    ('texte', ("Le procès de Burgos, 1970", "El proceso de Burgos, 1970"),
+       [("Seize militants jugés par un tribunal militaire", "Dieciséis militantes juzgados por un tribunal militar"), ("Six condamnations à mort", "Seis condenas a muerte"), ("Peines <b>commuées</b> après la mobilisation internationale", "Penas <b>conmutadas</b> tras la movilización internacional"), ("La sentence tombe en <b>décembre 1970</b>", "La sentencia se dicta en <b>diciembre de 1970</b>")],
+       ("Un procès qui fait connaître ETA", "Un juicio que da a conocer a ETA")),
+    ('fig', IM + 'eta-carrero-blanco-1973.webp', ("Une voiture accidentée sur une terrasse, photo en noir et blanc", "Un coche destrozado en una terraza, foto en blanco y negro"),
+       ("Décembre 1973 : la voiture de Carrero Blanco retombée sur une terrasse.", "Diciembre de 1973: el coche de Carrero Blanco caído en una terraza.")),
+  ],
+  ret=("Sous Franco, ETA passe à la violence et gagne un prestige de résistante.",
+       "Bajo Franco, ETA pasa a la violencia y gana fama de resistente."),
+),
+dict(
+  t=("La démocratie n'arrête pas la violence", "La democracia no frena la violencia"),
+  subs=[
+    (("Le Pays basque obtient une large autonomie", "El País Vasco logra una amplia autonomía"),
+     ["La Transition apporte une amnistie et, en 1979, le <strong>statut de Guernica</strong>, approuvé par référendum. La région reçoit un parlement, un gouvernement, sa propre police et le Concierto Económico. Le <strong>PNV</strong> la dirige dès 1980. Pour ETA, cette autonomie est pourtant une trahison : seule l'indépendance compte. Paradoxe central, les années les plus meurtrières de l'organisation suivent justement la conquête des libertés.",
+      "La Transición trae una amnistía y, en 1979, el <strong>Estatuto de Guernica</strong>, aprobado en referéndum. La región recibe parlamento, gobierno, policía propia y el Concierto Económico. El <strong>PNV</strong> la gobierna desde 1980. Para ETA, sin embargo, esa autonomía es una traición: solo importa la independencia. Paradoja central, los años más sangrientos de la organización siguen justamente a la conquista de las libertades."]),
+    (("Les années de plomb visent toute la société", "Los años de plomo golpean a toda la sociedad"),
+     ["ETA frappe des militaires, des policiers, mais aussi des civils. En 1980, près d'une centaine de personnes sont tuées. L'organisation pratique l'<strong>extorsion</strong>, avec l'« impôt révolutionnaire » exigé des entrepreneurs, et des menaces contre les élus, les juges et les journalistes. Des milliers de personnes, élus comme journalistes, vivent alors sous <strong>escorte</strong>. Dans certains villages, la peur impose le silence et divise les familles.",
+      "ETA golpea a militares y policías, pero también a civiles. En 1980 mueren cerca de un centenar de personas. La organización practica la <strong>extorsión</strong>, con el «impuesto revolucionario» exigido a los empresarios, y amenaza a cargos electos, jueces y periodistas. Miles de personas, tanto cargos como periodistas, viven entonces con <strong>escolta</strong>. En algunos pueblos, el miedo impone el silencio y divide a las familias."]),
+    (("La « guerre sale » de l'État lui profite", "La «guerra sucia» del Estado la favorece"),
+     ["De 1983 à 1987, les <strong>GAL</strong>, des escadrons liés à des responsables de l'État, assassinent 27 personnes, surtout du côté français. Certaines n'ont aucun lien avec ETA. Le scandale atteint le gouvernement socialiste de Felipe González : un ancien ministre de l'Intérieur est condamné. En répondant au terrorisme par le crime, l'État a offert à ETA son meilleur <strong>argument</strong> : celui d'un conflit entre deux camps.",
+      "De 1983 a 1987, los <strong>GAL</strong>, escuadrones ligados a responsables del Estado, asesinan a 27 personas, sobre todo en el lado francés. Algunas no tienen nada que ver con ETA. El escándalo alcanza al Gobierno socialista de Felipe González: un exministro del Interior es condenado. Al responder al terrorismo con el crimen, el Estado dio a ETA su mejor <strong>argumento</strong>: el de un conflicto entre dos bandos."]),
+  ],
+  side=[
+    ('lignes', ("Deux attentats de 1987", "Dos atentados de 1987"),
+       [(("Hipercor, Barcelone", "Hipercor, Barcelona"), ("21 morts", "21 muertos"), 100, '#b3282d'), (("Caserne de Saragosse", "Cuartel de Zaragoza"), ("11 morts", "11 muertos"), 52, '#14213d')],
+       ("Parmi les attentats les plus meurtriers", "Entre los atentados más sangrientos")),
+    ('fig', IM + 'eta-ertzaintza.webp', ("Des policiers avec casques rouges et boucliers dans une rue", "Policías con cascos rojos y escudos en una calle"),
+       ("2005 : l'Ertzaintza, police basque créée en 1982.", "2005: la Ertzaintza, policía vasca creada en 1982.")),
+    ('texte', ("La violence de rue", "La violencia callejera"),
+       [("<b>Kale borroka</b> : émeutes et dégradations des proches d'ETA, surtout dans les années 1990", "<b>Kale borroka</b>: disturbios y sabotajes del entorno de ETA, sobre todo en los años noventa")],
+       ("Un harcèlement quotidien", "Un acoso cotidiano")),
+  ],
+  ret=("Le terrorisme survit à l'autonomie, et les crimes des GAL lui donnent un prétexte.",
+       "El terrorismo sobrevive a la autonomía, y los crímenes de los GAL le dan un pretexto."),
+),
+dict(
+  t=("La société se retourne contre ETA", "La sociedad se vuelve contra ETA"),
+  subs=[
+    (("Un assassinat réveille la rue", "Un asesinato despierta la calle"),
+     ["En juillet 1997, ETA enlève <strong>Miguel Ángel Blanco</strong>, jeune conseiller municipal du Parti populaire, et menace de le tuer si ses prisonniers ne sont pas rapprochés. Des foules immenses défilent, les mains peintes en blanc. Il est abattu après deux jours, malgré les appels du monde entier. Ce crime provoque « l'<strong>esprit d'Ermua</strong> », du nom de sa commune : beaucoup de Basques osent désormais manifester contre ETA au grand jour, à visage découvert.",
+      "En julio de 1997, ETA secuestra a <strong>Miguel Ángel Blanco</strong>, joven concejal del Partido Popular, y amenaza con matarlo si no se acerca a sus presos. Multitudes inmensas desfilan con las manos pintadas de blanco. Es asesinado al cabo de dos días, pese a las peticiones del mundo entero. El crimen provoca el <strong>espíritu de Ermua</strong>, por el nombre de su pueblo: muchos vascos se atreven ya a manifestarse contra ETA a cara descubierta."]),
+    (("La loi et la police serrent l'étau", "La ley y la policía cierran el cerco"),
+     ["En 2002, la <strong>loi sur les partis</strong> permet d'interdire les formations liées au terrorisme ; Batasuna, proche d'ETA, est dissoute en 2003. La coopération avec la <strong>France</strong> prive peu à peu l'organisation de son refuge. Les chefs sont arrêtés les uns après les autres, et la peur commence à changer de camp. Ces mesures, parfois critiquées pour leur sévérité, ont été validées en 2009 par la Cour européenne des droits de l'homme, saisie par les partis interdits.",
+      "En 2002, la <strong>Ley de Partidos</strong> permite ilegalizar a las formaciones ligadas al terrorismo; Batasuna, cercana a ETA, es disuelta en 2003. La cooperación con <strong>Francia</strong> priva poco a poco a la organización de su refugio. Los jefes son detenidos uno tras otro, y el miedo empieza a cambiar de bando. Estas medidas, criticadas a veces por su dureza, fueron avaladas en 2009 por el Tribunal Europeo de Derechos Humanos, al que recurrieron los partidos ilegalizados."]),
+    (("Les trêves échouent l'une après l'autre", "Las treguas fracasan una tras otra"),
+     ["ETA annonce plusieurs <strong>cessez-le-feu</strong>, mais les rompt à chaque fois. En 2006, le gouvernement de Zapatero ouvre un processus de dialogue. En décembre, une bombe détruit un parking de l'aéroport de Madrid et tue deux personnes : le processus s'arrête. La leçon retenue par la société basque est que l'organisation n'obtiendra rien par les armes. Ses propres soutiens politiques commencent alors à douter de l'utilité de la <strong>violence</strong>.",
+      "ETA anuncia varias <strong>treguas</strong>, pero las rompe cada vez. En 2006, el Gobierno de Zapatero abre un proceso de diálogo. En diciembre, una bomba destruye un aparcamiento del aeropuerto de Madrid y mata a dos personas: el proceso se detiene. La lección que saca la sociedad vasca es que la organización no conseguirá nada por las armas. Sus propios apoyos políticos empiezan entonces a dudar de la utilidad de la <strong>violencia</strong>."]),
+  ],
+  side=[
+    ('texte', ("Les trêves d'ETA", "Las treguas de ETA"),
+       [("<b>1989</b> : négociations à Alger, rompues", "<b>1989</b>: conversaciones en Argel, rotas"), ("<b>1998-1999</b> : trêve après le pacte de Lizarra", "<b>1998-1999</b>: tregua tras el pacto de Lizarra"), ("<b>2006</b> : trêve permanente annoncée en mars", "<b>2006</b>: «alto el fuego permanente» en marzo")],
+       ("Trois tentatives sans suite", "Tres intentos sin resultado")),
+    ('fig', IM + 'eta-barajas-2006.webp', ("Une colonne de fumée noire au-dessus d'un aéroport", "Una columna de humo negro sobre un aeropuerto"),
+       ("30 décembre 2006 : la fumée de l'attentat à l'aéroport de Madrid-Barajas.", "30 de diciembre de 2006: el humo del atentado en el aeropuerto de Madrid-Barajas.")),
+    ('lignes', ("Enlèvements et assassinats", "Secuestros y asesinatos"),
+       [(("Assassinats", "Asesinatos"), ("850", "850"), 100, '#b3282d'), (("Enlèvements", "Secuestros"), ("86", "86"), 10, '#14213d')],
+       ("Ordres de grandeur, de 1968 à 2010", "Órdenes de magnitud, de 1968 a 2010")),
+  ],
+  ret=("Mobilisation civique, justice et coopération avec la France affaiblissent ETA.",
+       "La movilización cívica, la justicia y la cooperación con Francia debilitan a ETA."),
+),
+dict(
+  t=("La fin sans négociation", "El final sin negociación"),
+  subs=[
+    (("La gauche indépendantiste rompt avec les armes", "La izquierda abertzale rompe con las armas"),
+     ["Décapitée par les arrestations, ETA tue pour la dernière fois en 2010 un gendarme français. La gauche indépendantiste, menée par <strong>Arnaldo Otegi</strong>, choisit la voie des urnes. En octobre 2011, après une conférence internationale à Saint-Sébastien, ETA annonce la fin définitive de la violence. Contrairement à l'Irlande du Nord, cette fin ne repose sur aucun <strong>accord de paix</strong> avec l'État.",
+      "Descabezada por las detenciones, ETA mata por última vez en 2010 a un gendarme francés. La izquierda abertzale, liderada por <strong>Arnaldo Otegi</strong>, opta por las urnas. En octubre de 2011, tras una conferencia internacional en San Sebastián, ETA anuncia el fin definitivo de la violencia. A diferencia de Irlanda del Norte, este final no se basa en ningún <strong>acuerdo de paz</strong> con el Estado."]),
+    (("Le désarmement précède la dissolution", "El desarme precede a la disolución"),
+     ["Le gouvernement de Mariano Rajoy refuse toute contrepartie. ETA se désarme seule, avec des <strong>intermédiaires</strong> de la société civile, puis annonce sa dissolution à Cambo-les-Bains, dans le Pays basque français. Sa lettre de 2018 ne demande pardon qu'à certaines victimes, celles sans lien direct avec le « conflit ». Les associations de victimes y voient une façon de justifier les meurtres de <strong>policiers</strong>.",
+      "El Gobierno de Mariano Rajoy rechaza cualquier contrapartida. ETA se desarma sola, con <strong>intermediarios</strong> de la sociedad civil, y anuncia su disolución en Cambo-les-Bains, en el País Vasco francés. Su carta de 2018 solo pide perdón a algunas víctimas, las que no tenían relación directa con el «conflicto». Las asociaciones de víctimas lo ven como una forma de justificar los asesinatos de <strong>policías</strong>."]),
+    (("La question des prisonniers reste sensible", "La cuestión de los presos sigue siendo sensible"),
+     ["Pendant des années, les prisonniers d'ETA sont dispersés loin du Pays basque. Le gouvernement Sánchez les rapproche, jusqu'à la fin de la <strong>dispersion</strong> en 2023, et depuis 2021 la région gère elle-même ses prisons. Certains détenus obtiennent aussi la semi-liberté avant la fin de leur peine. Pour les victimes, c'est une <strong>amnistie déguisée</strong> ; pour la gauche abertzale, une application normale de la loi pénitentiaire.",
+      "Durante años, los presos de ETA están dispersados lejos del País Vasco. El Gobierno de Sánchez los acerca hasta poner fin a la <strong>dispersión</strong> en 2023, y desde 2021 la región gestiona sus propias cárceles. Además, algunos de esos presos obtienen la semilibertad. Para las víctimas es una <strong>amnistía encubierta</strong>; para la izquierda abertzale, la aplicación normal de la ley penitenciaria."]),
+  ],
+  side=[
+    ('texte', ("La fin d'ETA en quatre dates", "El final de ETA en cuatro fechas"),
+       [("<b>16 mars 2010</b> : dernier meurtre, en région parisienne", "<b>16 de marzo de 2010</b>: último asesinato, cerca de París"), ("<b>20 octobre 2011</b> : fin de la violence", "<b>20 de octubre de 2011</b>: fin de la violencia"), ("<b>8 avril 2017</b> : désarmement", "<b>8 de abril de 2017</b>: desarme"), ("<b>3 mai 2018</b> : dissolution", "<b>3 de mayo de 2018</b>: disolución")],
+       ("Une fin par étapes", "Un final por etapas")),
+    ('fig', IM + 'eta-arnaldo-otegi.webp', ("Portrait d'un homme souriant en chemise blanche", "Retrato de un hombre sonriente con camisa blanca"),
+       ("Arnaldo Otegi en 2016, peu après sa sortie de prison.", "Arnaldo Otegi en 2016, poco después de salir de la cárcel.")),
+  ],
+  ret=("ETA disparaît sans accord : la société a gagné, mais le pardon reste incomplet.",
+       "ETA desaparece sin acuerdo: la sociedad ha ganado, pero el perdón sigue incompleto."),
+),
+dict(
+  t=("Un Pays basque apaisé, une mémoire disputée", "Un País Vasco en paz, una memoria disputada"),
+  subs=[
+    (("Les victimes demandent vérité et reconnaissance", "Las víctimas piden verdad y reconocimiento"),
+     ["Plus de 300 assassinats n'ont toujours pas d'auteur condamné. Les <strong>hommages</strong> publics rendus à d'anciens membres à leur sortie de prison choquent les familles. À Vitoria, un <strong>Centre mémorial</strong> des victimes du terrorisme transmet cette histoire, que beaucoup de jeunes connaissent mal. Le roman <strong>Patria</strong>, de Fernando Aramburu (2016), adapté en série, a fait découvrir ces déchirures familiales et sociales à un large public, bien au-delà du Pays basque.",
+      "Más de 300 asesinatos siguen sin autor condenado. Los <strong>homenajes</strong> públicos a antiguos miembros al salir de la cárcel hieren a las familias. En Vitoria, un <strong>Centro Memorial</strong> de las Víctimas del Terrorismo transmite esta historia, que muchos jóvenes conocen mal. La novela <strong>Patria</strong>, de Fernando Aramburu (2016), convertida en serie, dio a conocer estas fracturas familiares y sociales a un amplio público, mucho más allá del País Vasco."]),
+    (("La gauche abertzale s'installe dans les urnes", "La izquierda abertzale se instala en las urnas"),
+     ["<strong>EH Bildu</strong>, coalition légale héritière de cette gauche, progresse à chaque élection. Aux élections basques de 2024, elle fait jeu égal avec le PNV au Parlement régional. En novembre 2026, aux législatives, elle le dépasse même pour la première fois en nombre de sièges. Elle n'est pas ETA : elle a renoncé à la violence. Mais ses adversaires lui reprochent de ne pas <strong>condamner</strong> clairement le passé terroriste.",
+      "<strong>EH Bildu</strong>, coalición legal heredera de esa izquierda, avanza en cada elección. En las elecciones vascas de 2024 iguala al PNV en el Parlamento regional. En noviembre de 2026, en las generales, incluso lo supera por primera vez en número de escaños. No es ETA: ha renunciado a la violencia. Pero sus adversarios le reprochan que no <strong>condene</strong> claramente el pasado terrorista."]),
+    (("L'autonomie reste le terrain de négociation", "La autonomía sigue siendo el terreno de negociación"),
+     ["Grâce au Concierto, la région lève ses impôts et compte parmi les plus <strong>riches</strong> d'Espagne. Le PNV, avec les socialistes, discute un <strong>nouveau statut</strong> où EH Bildu veut inscrire un « droit à décider ». L'arrivée d'un gouvernement du PP avec Vox inquiète les nationalistes. La leçon basque, à retenir pour une copie : une démocratie peut vaincre le terrorisme par la loi, mais la mémoire reste à construire.",
+      "Gracias al Concierto, la región recauda sus impuestos y es de las más <strong>ricas</strong> de España. El PNV, con los socialistas, negocia un <strong>nuevo estatuto</strong> donde EH Bildu quiere incluir un «derecho a decidir». La llegada de un Gobierno del PP con Vox inquieta a los nacionalistas. La lección vasca, que conviene retener para una redacción: una democracia puede derrotar al terrorismo con la ley, pero la memoria aún está por construir."]),
+  ],
+  side=[
+    ('lignes', ("Parlement basque, 2024", "Parlamento vasco, 2024"),
+       [(("PNV", "PNV"), ("27", "27"), 100, '#14213d'), (("EH Bildu", "EH Bildu"), ("27", "27"), 100, '#b3282d')],
+       ("Sièges sur 75, élections d'avril 2024", "Escaños sobre 75, elecciones de abril de 2024")),
+    ('lignes', ("Congrès, 29 novembre 2026", "Congreso, 29 de noviembre de 2026"),
+       [(("EH Bildu", "EH Bildu"), ("7", "7"), 100, '#b3282d'), (("PNV", "PNV"), ("3", "3"), 43, '#14213d')],
+       ("Sièges sur 350", "Escaños sobre 350")),
+    ('fig', IM + 'eta-guggenheim-bilbao.webp', ("Un musée aux courbes métalliques au bord d'une rivière", "Un museo de curvas metálicas junto a un río"),
+       ("Le musée Guggenheim de Bilbao (1997), symbole d'une ville reconvertie.", "El museo Guggenheim de Bilbao (1997), símbolo de una ciudad reconvertida.")),
+  ],
+  ret=("La violence est finie, mais le débat sur les victimes et l'autonomie continue.",
+       "La violencia ha terminado, pero siguen los debates sobre las víctimas y la autonomía."),
+),
+]
+
+MOTS = [('el terrorismo', 'le terrorisme'), ('el atentado', "l'attentat"), ('la banda armada', 'le groupe armé'),
+        ('la tregua', 'la trêve'), ('el desarme', 'le désarmement'), ('la disolución', 'la dissolution'),
+        ('el acercamiento de presos', 'le rapprochement des prisonniers'), ('la escolta', "l'escorte, la protection"),
+        ('la izquierda abertzale', 'la gauche indépendantiste basque'), ('la memoria de las víctimas', 'la mémoire des victimes')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/espagne-elections-legislatives-29n-droite-majorite-2026.html', img=A + 'espagne-elections-legislatives-29n-droite-majorite-2026.webp',
+  alt=("Des dirigeants du Parti populaire saluent depuis un balcon", "Dirigentes del Partido Popular saludan desde un balcón"),
+  meta=("Espagne · novembre 2026", "España · noviembre de 2026"),
+  titre=("Espagne : le PP de Feijóo remporte les législatives du 29-N", "España: el PP de Feijóo gana las generales del 29-N"),
+  resume=("La droite l'emporte et <strong>EH Bildu</strong> obtient 7 sièges, plus que le <strong>PNV</strong> : un nouveau rapport de force au Pays basque.",
+          "La derecha gana y <strong>EH Bildu</strong> logra 7 escaños, más que el <strong>PNV</strong>: un nuevo equilibrio en el País Vasco."))
+
+SOURCES = [
+  (("28 juin 2002", "28 junio 2002"), 'BOE', '#fbe9ea', '#a3232a',
+   ("La <strong>loi sur les partis</strong> qui permet d'interdire ceux liés au terrorisme.",
+    "La <strong>Ley de Partidos</strong> que permite ilegalizar a los ligados al terrorismo."),
+   'https://www.boe.es/buscar/act.php?id=BOE-A-2002-12756', ("BOE : loi organique 6/2002", "BOE: Ley Orgánica 6/2002")),
+  (("Décembre 2026", "Diciembre 2026"), 'Centro Memorial', '#dff1ee', '#0b6158',
+   ("Le centre de Vitoria qui documente l'histoire des <strong>victimes</strong> du terrorisme.",
+    "El centro de Vitoria que documenta la historia de las <strong>víctimas</strong> del terrorismo."),
+   'https://www.memorialvt.com/', ("Centro Memorial de las Víctimas del Terrorismo", "Centro Memorial de las Víctimas del Terrorismo")),
+  (("20 décembre 2026", "20 diciembre 2026"), 'El Español', '#efe6f6', '#6a3490',
+   ("Otegi dresse le bilan des <strong>prisonniers</strong> sous les gouvernements Sánchez.",
+    "Otegi hace balance de la política de <strong>presos</strong> en la era Sánchez."),
+   'https://www.elespanol.com/espana/politica/20261220/otegi-hacemos-balance-positivo-sanchez-no-puede-negar-enorme-avance-politica-penitenciaria/1003744501435_0.html', ("El Español : entrevista de Otegi en Gara", "El Español: entrevista de Otegi en Gara")),
+]
