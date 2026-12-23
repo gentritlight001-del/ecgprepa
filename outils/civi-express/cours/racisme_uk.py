@@ -1,0 +1,218 @@
+"""Cours complet « Le racisme et le multiculturalisme » (fiche 19 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py racisme_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : l'arrivée des Caribéens (Windrush, 1948), les premières violences (Notting Hill, 1958), Powell et les lois contre la discrimination, Brixton et Stephen Lawrence (racisme institutionnel), les émeutes de 2001, le multiculturalisme remis en cause (Cameron, Sewell), le scandale Windrush (2018), les émeutes de 2024, les chiffres de 2026.
+Ne reprend rien de la fiche 18 (traversées de la Manche, plan Rwanda, hôtels, réforme Mahmood) ni de la fiche 12 (drapeaux de 2025, Southgate), ni de la fiche 17 (esclavage et statues).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-racisme-et-le-multiculturalisme', dossier='royaume-uni',
+  titre=("Le racisme et le multiculturalisme · Civilisation anglophone", "Racism and multiculturalism · English-speaking civilisation"),
+  og="Le racisme et le multiculturalisme", photo=IM + 'racisme-carnaval.webp', pays='Royaume-Uni', accent='#7a2e8e', gauche=4,
+  desc=("Cours complet sur le racisme et le multiculturalisme au Royaume-Uni : de Windrush à Stephen Lawrence, de Cameron aux émeutes de 2024, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=54,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 19', 'Civilisation · United Kingdom · Fiche 19'),
+  h1=("Le racisme et le multiculturalisme", 'Racism and multiculturalism'),
+  chapo=("Depuis 1948, le Royaume-Uni est devenu un pays où une personne sur cinq appartient à une minorité ethnique. Cette histoire n'a rien eu de simple : <strong>émeutes</strong>, lois contre la discrimination, enquêtes sur la police, scandales administratifs. Le pays se dit fier de son modèle multiculturel, mais il découvre régulièrement que l'égalité ne se décrète pas. En 2026, le racisme reste un sujet brûlant, et les Britanniques pensent qu'il a augmenté.",
+         "Since 1948 the United Kingdom has become a country where one person in five belongs to an ethnic minority. This history has been anything but simple: <strong>riots</strong>, laws against discrimination, inquiries into the police, administrative scandals. The country says it is proud of its multicultural model, but it regularly discovers that equality cannot be decreed. In 2026 racism remains a burning subject, and Britons believe it has increased."),
+  quote=("« L'échec collectif d'une organisation à fournir un service approprié et professionnel aux personnes en raison de leur couleur, de leur culture ou de leur origine <span style=\"white-space: nowrap\">ethnique. »</span>",
+         "“The collective failure of an organisation to provide an appropriate and professional service to people because of their colour, culture or ethnic <span style=\"white-space: nowrap\">origin.”</span>"),
+  qsrc=("Rapport Macpherson sur la mort de Stephen Lawrence, définition du racisme institutionnel, février 1999 (traduit)", "Macpherson report on the death of Stephen Lawrence, definition of institutional racism, February 1999"),
+  img=IM + 'racisme-carnaval.webp', pos='50% 40%',
+  alt=("Une danseuse en costume de plumes orange et des musiciens en bleu défilent dans une rue de Notting Hill", "A dancer in an orange feather costume and musicians in blue parade down a Notting Hill street"),
+  cap=("Londres, 28 août 2006 : le carnaval de Notting Hill, grande fête des communautés caribéennes de la capitale.", "London, 28 August 2006: the Notting Hill carnival, the great festival of the capital's Caribbean communities."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un pays qui appelle, puis qui se ferme", "A country that calls, then closes"), ("Après 1948, on recrute des Caribéens, puis les violences de 1958 et la loi de 1962 changent le ton.", "After 1948 Caribbeans are recruited, then the violence of 1958 and the law of 1962 change the tone.")),
+    (("Du racisme dans les institutions", "Racism within institutions"), ("L'affaire Stephen Lawrence (1993) et le scandale Windrush (2018) montrent que l'État lui-même peut discriminer.", "The Stephen Lawrence case (1993) and the Windrush scandal (2018) show that the state itself can discriminate.")),
+    (("Un multiculturalisme contesté", "A contested multiculturalism"), ("Cameron en 2011 puis les émeutes de 2024 relancent le débat : vivre ensemble ou côte à côte ?", "Cameron in 2011 then the riots of 2024 revive the debate: living together or side by side?")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("1948-1963 : appelés, puis mal accueillis", "1948-1963: called, then badly received"),
+  subs=[
+    (("L'Empire Windrush : un pays qui recrute dans son Empire", "The Empire Windrush: a country that recruits in its Empire"),
+     ["Le 22 juin 1948, l'Empire Windrush accoste à Tilbury avec environ un millier de passagers venus des Caraïbes. Le pays, ruiné par la guerre, manque de bras pour ses hôpitaux, ses transports et ses usines. Une loi de 1948 reconnaît aux habitants du Commonwealth le droit de s'installer. Ils viennent comme <strong>citoyens britanniques</strong>, mais beaucoup découvrent qu'on ne les traite pas comme tels.",
+      "On 22 June 1948 the Empire Windrush docks at Tilbury with about a thousand passengers from the Caribbean. The country, ruined by the war, lacks hands for its hospitals, transport and factories. A law of 1948 grants inhabitants of the Empire and Commonwealth the right to settle. Britain calls them as <strong>British citizens</strong>, but many discover that they are not treated as such."]),
+    (("Notting Hill, 1958 : la première émeute raciale", "Notting Hill, 1958: the first race riot"),
+     ["Les arrivants subissent la discrimination dans le logement, avec des annonces « pas de Noirs, pas d'Irlandais, pas de chiens ». Fin août 1958, à Notting Hill, des bandes de jeunes Blancs attaquent des habitants caribéens pendant plusieurs nuits. Plus de 140 personnes sont arrêtées. L'événement révèle que le <strong>racisme</strong> n'est pas un accident, et la communauté organise sa propre défense, puis son propre carnaval.",
+      "The newcomers suffer discrimination in housing, with notices stating “no Blacks, no Irish, no dogs”. In late August 1958, in Notting Hill, gangs of white youths attack Caribbean residents over several nights. More than 140 people are arrested. The event reveals that <strong>racism</strong> is not an accident, and it pushes the community to organise its own defence, then its own carnival."]),
+    (("1963 : le boycott des bus de Bristol", "1963: the Bristol bus boycott"),
+     ["À Bristol, la compagnie de bus refuse d'embaucher des conducteurs noirs ou asiatiques. En 1963, des habitants, avec le jeune militant Paul Stephenson, organisent un <strong>boycott</strong> des bus qui dure plusieurs mois, et la compagnie finit par supprimer cette barrière. C'est l'un des premiers succès de la lutte contre la discrimination, et il prépare la première loi britannique sur les relations raciales, en 1965.",
+      "In Bristol the bus company refuses to hire Black or Asian drivers. In 1963 residents, with the young activist Paul Stephenson, organise a <strong>boycott</strong> of the buses that lasts several months, and the company finally drops this barrier. It is one of the first successes of the fight against discrimination, and it prepares the first British law on race relations, in 1965."]),
+  ],
+  side=[
+    ('fig', IM + 'immigration-windrush-1948.webp', ("Le paquebot Empire Windrush, vu de profil, avec sa cheminée et ses ponts, en mer", "The liner Empire Windrush, seen from the side, with its funnel and decks, at sea"),
+       ("L'Empire Windrush, le navire arrivé des Caraïbes en 1948, photographié par la Royal Navy.", "The Empire Windrush, the ship that arrived from the Caribbean in 1948, photographed by the Royal Navy.")),
+    ('texte', ("Les troubles de 1958", "The 1958 disturbances"),
+       [("Du <b>29 août</b> au <b>5 septembre</b>, plus de <b>140</b> arrestations.", "From <b>29 August</b> to <b>5 September</b>, more than <b>140</b> arrests.")],
+       ("Archives nationales", "National Archives")),
+    ('texte', ("Un boycott victorieux", "A victorious boycott"),
+       [("Le boycott de Bristol <b>aboutit</b> à l'été 1963, après plusieurs mois.", "The Bristol boycott <b>succeeds</b> in the summer of 1963, after several months.")],
+       ("Musée de Bristol", "Bristol Museums")),
+  ],
+  ret=("Les Caribéens sont appelés pour reconstruire le pays, mais ils découvrent le racisme des logements, de la rue et du travail.",
+       "Caribbeans are called to rebuild the country, but they discover racism in housing, in the street and at work."),
+),
+dict(
+  t=("Powell, les lois et Brixton", "Powell, the laws and Brixton"),
+  subs=[
+    (("20 avril 1968 : le discours de Powell", "20 April 1968: Powell's speech"),
+     ["Le 20 avril 1968, à Birmingham, le député conservateur Enoch Powell prédit que l'immigration conduira à la violence, et il compare l'avenir du pays au Tibre « écumant de beaucoup de sang ». Son discours, dit « <strong>Rivers of Blood</strong> », choque, mais il trouve aussi un vrai écho populaire, notamment chez les dockers de Londres. Le chef de son parti, Edward Heath, le renvoie aussitôt de son poste.",
+      "On 20 April 1968, in Birmingham, the Conservative MP Enoch Powell predicts that immigration will lead to violence, and compares the country's future to the Tiber “foaming with much blood”. His speech, famous as “<strong>Rivers of Blood</strong>”, shocks, but it also meets a real popular echo, notably among London dockers. The leader of his party, Edward Heath, immediately dismisses him from his post."]),
+    (("Trois lois pour interdire la discrimination", "Three laws to ban discrimination"),
+     ["Face aux discriminations, le Parlement vote trois lois. Celle de 1965 interdit la discrimination dans les lieux publics, celle de 1968 l'étend au logement et à l'emploi, et celle de 1976 crée la <strong>Commission pour l'égalité raciale</strong> et définit la discrimination indirecte. Dans le même temps, l'État restreint l'immigration du Commonwealth : la loi de 1962 puis celle de 1968 réduisent le droit de s'installer.",
+      "Faced with discrimination, Parliament passes three laws. The one of 1965 bans discrimination in public places, that of 1968 extends it to housing and employment, and that of 1976 creates the <strong>Commission for Racial Equality</strong> and defines indirect discrimination. At the same time the state restricts Commonwealth immigration: the law of 1962 then that of 1968 reduce the right to settle."]),
+    (("1981 : Brixton s'embrase", "1981: Brixton goes up in flames"),
+     ["Les lois ne suppriment pas les violences policières. Le 11 avril 1981, à Brixton, dans le sud de Londres, des affrontements éclatent entre de jeunes Noirs et la police, après une opération de contrôle de masse. Le juge Scarman, chargé d'enquêter, reconnaît que des <strong>pratiques policières</strong> ont joué un rôle, tout en niant que la police soit institutionnellement raciste. Il faudra attendre 1999 pour entendre ce mot.",
+      "Laws do not remove police violence. On 11 April 1981, in Brixton, in south London, clashes break out between young Black people and the police, after a mass stop-and-search operation. Judge Scarman, tasked with investigating, recognises that <strong>police practices</strong> played a role, while denying that the police are institutionally racist. It will take until 1999 to hear that word."]),
+  ],
+  side=[
+    ('fig', IM + 'racisme-powell.webp', ("Enoch Powell, en costume, assis devant un fond sombre, le regard vers l'objectif", "Enoch Powell, in a suit, seated in front of a dark background, looking toward the lens"),
+       ("Londres, 1987 : Enoch Powell photographié chez Allan Warren, à Chelsea.", "London, 1987: Enoch Powell photographed at Allan Warren's, in Chelsea.")),
+    ('pers', IM + 'racisme-portrait-powell.webp', ("Portrait d'Enoch Powell", "Portrait of Enoch Powell"),
+       ("<b>Enoch Powell</b>, député conservateur de Wolverhampton", "<b>Enoch Powell</b>, Conservative MP for Wolverhampton")),
+    ('lignes', ("Trois lois contre la discrimination", "Three laws against discrimination"),
+       [(("Lieux publics", "Public places"), ("1965", "1965"), 38, '#7a2e8e'), (("Logement, emploi", "Housing, jobs"), ("1968", "1968"), 62, '#7a2e8e'), (("Commission", "Commission"), ("1976", "1976"), 100, '#7a2e8e')],
+       ("Parlement britannique", "UK Parliament")),
+  ],
+  ret=("Au pays de Powell, la loi interdit la discrimination, mais elle ne change ni les logements ni les commissariats.",
+       "In Powell's country the law bans discrimination, but it changes neither housing nor police stations."),
+),
+dict(
+  t=("Stephen Lawrence et le racisme institutionnel", "Stephen Lawrence and institutional racism"),
+  subs=[
+    (("22 avril 1993 : un meurtre à un arrêt de bus", "22 April 1993: a murder at a bus stop"),
+     ["Le 22 avril 1993, Stephen Lawrence, 18 ans, étudiant noir qui rêve de devenir architecte, est tué à coups de couteau par un groupe de jeunes Blancs, à un arrêt de bus d'Eltham, dans le sud-est de Londres. L'enquête de la police est <strong>bâclée</strong> : les agents tardent à secourir le jeune homme, soupçonnent d'abord sa famille et laissent les suspects tranquilles. Ses parents se battent des années pour obtenir la vérité.",
+      "On 22 April 1993 Stephen Lawrence, 18, a Black student who dreams of becoming an architect, is stabbed to death by a group of white youths at a bus stop in Eltham, south-east London. The police investigation is <strong>botched</strong>: officers are slow to help the young man, suspect his family at first and leave the suspects alone. The young man's parents fight for years to obtain the truth."]),
+    (("1999 : le rapport Macpherson et un mot nouveau", "1999: the Macpherson report and a new word"),
+     ["En février 1999, le rapport de l'enquête présidée par William Macpherson conclut que la police de Londres est « institutionnellement raciste ». L'expression désigne non pas des policiers racistes, mais l'<strong>échec collectif</strong> d'une organisation à servir tous les citoyens de la même façon. Le rapport propose environ soixante-dix mesures, et le Parlement étend en 2000 la loi de 1976 aux services publics, dont la police.",
+      "In February 1999 the report of the inquiry chaired by William Macpherson concludes that the Metropolitan Police is “institutionally racist”. The phrase designates not racist officers but the <strong>collective failure</strong> of an organisation to serve all citizens in the same way. The report proposes about seventy measures, and it pushes Parliament to extend the 1976 law to public services, including the police, in 2000."]),
+    (("2012 : justice enfin rendue, dix-neuf ans plus tard", "2012: justice at last, nineteen years later"),
+     ["Il faut attendre le 3 janvier 2012 pour que deux des suspects, Gary Dobson et David Norris, soient condamnés pour meurtre, grâce à de nouvelles analyses scientifiques. Les trois autres n'ont jamais été condamnés. L'affaire a marqué la mémoire britannique : <strong>Doreen Lawrence</strong>, la mère de la victime, est devenue pair à vie, et une plaque commémore le jeune homme.",
+      "It takes until 3 January 2012 for two of the suspects, Gary Dobson and David Norris, to be convicted of murder thanks to new scientific analysis. The judges sentence them to long prison terms. The three other suspects have never been convicted. The case has marked British memory: <strong>Doreen Lawrence</strong>, the victim's mother, became a life peer, and a plaque commemorates the young man."]),
+  ],
+  side=[
+    ('fig', IM + 'racisme-lawrence-2.webp', ("Une plaque de pierre sombre à la mémoire de Stephen Lawrence, couverte de bouquets de fleurs", "A dark stone plaque in memory of Stephen Lawrence, covered with bunches of flowers"),
+       ("Eltham, 23 avril 2023 : des fleurs autour de la plaque à la mémoire de Stephen Lawrence, trente ans après sa mort.", "Eltham, 23 April 2023: flowers around the plaque in memory of Stephen Lawrence, thirty years after his death.")),
+    ('pers', IM + 'racisme-portrait-lawrence.webp', ("Portrait de Stephen Lawrence", "Portrait of Stephen Lawrence"),
+       ("<b>Stephen Lawrence</b>, tué le 22 avril 1993, à 18 ans", "<b>Stephen Lawrence</b>, killed on 22 April 1993, aged 18")),
+    ('texte', ("Une condamnation tardive", "A late conviction"),
+       [("Dobson et Norris sont condamnés le <b>3 janvier 2012</b>, dix-neuf ans après le meurtre.", "Dobson and Norris are convicted on <b>3 January 2012</b>, nineteen years after the murder.")],
+       ("Ministère de la Justice", "Ministry of Justice")),
+  ],
+  ret=("L'affaire Lawrence invente un mot et une idée : le racisme peut être dans le fonctionnement d'une institution, pas seulement chez des individus.",
+       "The Lawrence case invents a word and an idea: racism can lie in the functioning of an institution, not only in individuals."),
+),
+dict(
+  t=("Le multiculturalisme en procès", "Multiculturalism on trial"),
+  subs=[
+    (("2001 : « vies parallèles » dans le Nord", "2001: “parallel lives” in the North"),
+     ["Au printemps et à l'été 2001, des émeutes éclatent à Oldham, Burnley et Bradford, entre jeunes d'origine pakistanaise et bangladaise, extrême droite et police. Le rapport de Ted Cantle sur ces événements décrit des quartiers où les communautés mènent des « <strong>vies parallèles</strong> » : écoles, lieux de travail et amitiés restent séparés. Le gouvernement de Tony Blair fait alors de la « cohésion communautaire » un objectif.",
+      "In spring and summer 2001 riots break out in Oldham, Burnley and Bradford, between young people of Pakistani and Bangladeshi origin, the far right and the police. Ted Cantle's report on these events describes neighbourhoods where communities lead “<strong>parallel lives</strong>”: schools, workplaces and friendships stay separate. Tony Blair's government then makes “community cohesion” an objective."]),
+    (("2011 : Cameron juge le multiculturalisme d'État en échec", "2011: Cameron judges state multiculturalism a failure"),
+     ["Le 5 février 2011, à la conférence de Munich sur la sécurité, David Cameron affirme que le <strong>multiculturalisme d'État</strong> a échoué. Selon lui, cette politique a encouragé les cultures à vivre séparément, ce qui a favorisé la radicalisation. Il appelle à un « libéralisme musclé » qui défend des valeurs communes. Ses adversaires estiment que ce discours désigne les musulmans comme un problème.",
+      "On 5 February 2011, at the Munich security conference, David Cameron states that <strong>state multiculturalism</strong> has failed. In his view this policy has encouraged cultures to live separately, which has favoured radicalisation. He calls for a “muscular liberalism” that defends common values. His opponents consider that this speech singles out Muslims as a problem."]),
+    (("2021 : le rapport Sewell et une querelle sur les chiffres", "2021: the Sewell report and a dispute over figures"),
+     ["Le 31 mars 2021, la commission dirigée par Tony Sewell conclut qu'on ne voit plus un pays dont le système est truqué contre les minorités, et que le milieu social pèse plus que l'origine. Le rapport est <strong>vivement critiqué</strong>, y compris par des experts de l'ONU. Le recensement de la même année montre un pays toujours plus divers : 81,7 % de Blancs en Angleterre et au pays de Galles.",
+      "On 31 March 2021 the commission led by Tony Sewell concludes that one no longer sees a country whose system is rigged against minorities, and that social background weighs more than origin. The report is <strong>fiercely criticised</strong>, including by UN experts. The census of the same year shows an ever more diverse country: 81.7% white in England and Wales."]),
+  ],
+  side=[
+    ('fig', IM + 'racisme-cameron.webp', ("David Cameron, devant un pupitre, parle à la conférence de Munich", "David Cameron, in front of a lectern, speaks at the Munich conference"),
+       ("Munich, 5 février 2011 : David Cameron à la conférence sur la sécurité, où il juge que le multiculturalisme d'État a échoué.", "Munich, 5 February 2011: David Cameron at the security conference, where he judges that state multiculturalism has failed.")),
+    ('pers', IM + 'brexit-portrait-cameron.webp', ("Portrait de David Cameron", "Portrait of David Cameron"),
+       ("<b>David Cameron</b>, Premier ministre de 2010 à 2016", "<b>David Cameron</b>, Prime Minister from 2010 to 2016")),
+    ('lignes', ("Recensement de 2021", "2021 census"),
+       [(("Blancs", "White"), ("81,7 %", "81.7%"), 100, '#7a2e8e'), (("Autres origines", "Other groups"), ("18,3 %", "18.3%"), 22, '#c9a0d6')],
+       ("ONS, Angleterre et pays de Galles", "ONS, England and Wales")),
+  ],
+  ret=("Le multiculturalisme est mis en cause tantôt par la droite, qui dénonce des vies séparées, tantôt par la gauche, qui dénonce des inégalités.",
+       "Multiculturalism is challenged sometimes by the right, which denounces separate lives, sometimes by the left, which denounces inequalities."),
+),
+dict(
+  t=("Le scandale Windrush, 2012-2024", "The Windrush scandal, 2012-2024"),
+  subs=[
+    (("2012 : un « environnement hostile » pour les sans-papiers", "2012: a “hostile environment” for the undocumented"),
+     ["En 2012, la ministre de l'Intérieur Theresa May annonce vouloir créer un « <strong>environnement hostile</strong> » pour les sans-papiers : propriétaires, employeurs, banques et hôpitaux doivent contrôler les papiers de leurs clients. En juillet 2013, des camionnettes sillonnent des quartiers de Londres avec le message « Go home or face arrest ». La mesure est abandonnée après de vives critiques.",
+      "In 2012 the Home Secretary Theresa May announces she wants to create a “<strong>hostile environment</strong>” for the undocumented: landlords, employers, banks and hospitals must check their customers' papers. A campaign is launched and, in July 2013, vans tour London neighbourhoods with the message “Go home or face arrest”. The measure is dropped after sharp criticism."]),
+    (("2018 : des citoyens privés de tout, faute de papiers", "2018: citizens deprived of everything, for lack of papers"),
+     ["Les premières victimes sont des Caribéens arrivés avant 1973, enfants de la génération Windrush, qui n'ont jamais eu de papiers officiels. Ils perdent leur emploi, leur logement, parfois l'accès aux soins, et certains sont <strong>expulsés</strong> ou menacés de l'être. Le scandale éclate dans la presse en 2018 : le 17 avril, Theresa May s'excuse, et la ministre de l'Intérieur Amber Rudd démissionne le 29.",
+      "The first victims are Caribbeans who arrived before 1973, children of the Windrush generation, who never had official papers. They lose their jobs, their homes, sometimes access to care, and some are <strong>deported</strong> or threatened with it. The scandal breaks in the press in 2018. On 17 April Theresa May apologises, and the Home Secretary Amber Rudd resigns on 29 April."]),
+    (("Une réparation lente et partielle", "A slow and partial reparation"),
+     ["Un programme d'indemnisation est créé en 2019. Mais les victimes se plaignent de la complexité des démarches et de la lenteur des paiements : certaines meurent avant d'avoir reçu un centime. En juin 2024, environ 88,6 millions de livres ont été versés. Le scandale reste un symbole : un État peut traiter des <strong>citoyens</strong> comme des étrangers, et les excuses ne suffisent pas à réparer.",
+      "A compensation scheme is created in 2019. But victims complain of the complexity of the procedures and the slowness of payments: some die before receiving a penny. By June 2024 about £88.6 million had been paid. The scandal remains a symbol: a state can treat <strong>citizens</strong> as foreigners, and apologies are not enough to repair."]),
+  ],
+  side=[
+    ('pers', IM + 'global-portrait-may.webp', ("Portrait de Theresa May", "Portrait of Theresa May"),
+       ("<b>Theresa May</b>, ministre de l'Intérieur de 2010 à 2016", "<b>Theresa May</b>, Home Secretary from 2010 to 2016")),
+    ('texte', ("Les camionnettes de 2013", "The 2013 vans"),
+       [("Elles portent le message « <b>Go home</b> or face arrest » en juillet 2013.", "They carry the message “<b>Go home</b> or face arrest” in July 2013.")],
+       ("Home Office", "Home Office")),
+    ('lignes', ("Indemnisation des victimes", "Compensation of victims"),
+       [(("Versé en juin 2024", "Paid by June 2024"), ("88,6 M£", "£88.6m"), 100, '#7a2e8e')],
+       ("Home Office, juin 2024", "Home Office, June 2024")),
+    ('texte', ("Une démission rapide", "A quick resignation"),
+       [("Amber Rudd quitte le gouvernement le <b>29 avril 2018</b>.", "Amber Rudd leaves the government on <b>29 April 2018</b>.")],
+       ("Gouvernement britannique", "UK government")),
+  ],
+  ret=("Le scandale Windrush est celui d'une administration qui a cessé de voir des citoyens pour ne plus voir que des dossiers.",
+       "The Windrush scandal is that of an administration that stopped seeing citizens and saw only files."),
+),
+dict(
+  t=("2024-2026 : un pays qui se sent plus tendu", "2024-2026: a country that feels more tense"),
+  subs=[
+    (("Southport, l'été 2024 : de la rumeur à l'émeute", "Southport, summer 2024: from rumour to riot"),
+     ["Le 29 juillet 2024, à Southport, trois fillettes sont tuées lors d'un cours de danse. Sur les réseaux sociaux, une fausse rumeur désigne un <strong>demandeur d'asile</strong> musulman, alors que l'auteur est un adolescent né au Royaume-Uni. Dès le lendemain, des émeutes visent des mosquées et des hôtels d'accueil dans plusieurs villes. Après un an, 1 876 personnes avaient été arrêtées, et 1 110 poursuivies.",
+      "On 29 July 2024, in Southport, three little girls are killed at a dance class. On social media a false rumour points to a Muslim <strong>asylum seeker</strong>, whereas the attacker is a teenager born in the United Kingdom. The very next day riots target mosques and asylum hotels in several towns. After a year 1,876 people had been arrested, and 1,110 charged."]),
+    (("2026 : des chiffres de haine en hausse", "2026: hate figures on the rise"),
+     ["Les statistiques policières confirment cette tension. Dans l'année qui s'achève en mars 2026, l'Angleterre et le pays de Galles enregistrent 146 825 infractions motivées par la <strong>haine</strong>, soit 7 % de plus que l'année précédente. Les infractions à caractère racial et religieux atteignent des niveaux jamais vus. Une part de la hausse peut venir d'une meilleure déclaration des faits, mais personne n'en doute : la tension est réelle.",
+      "Police statistics confirm this tension. In the year ending March 2026 England and Wales record 146,825 offences motivated by <strong>hatred</strong>, 7% more than the previous year. Racial and religious offences reach levels never seen before. Part of the increase may come from better reporting, but nobody doubts it: the tension is real."]),
+    (("Un pays qui se croit plus raciste, et une police en question", "A country that thinks it is more racist, and a police force in question"),
+     ["Une enquête de King's College London et de YouGov, publiée le 20 novembre 2026, montre que 60 % des Britanniques pensent qu'il y a plus de racisme qu'il y a trois ans. Cinq jours plus tard, l'examen de Gillian Fairfield conclut que la police de Londres reste <strong>institutionnellement</strong> raciste, misogyne et homophobe, près de trois ans après le rapport Casey. Elle a promis de suivre toutes les recommandations.",
+      "A King's College London and YouGov survey, published on 20 November 2026, shows that 60% of Britons think there is more racism than three years ago. Five days later Gillian Fairfield's review concludes that the London police remains <strong>institutionally</strong> racist, misogynistic and homophobic, nearly three years after the Casey report. It has promised to follow all the recommendations."]),
+  ],
+  side=[
+    ('fig', IM + 'racisme-liverpool-2024-2.webp', ("Des manifestants brandissent des pancartes, face à un policier en gilet jaune fluo, dans une rue de Liverpool", "Protesters hold up signs, facing a police officer in a high-visibility yellow vest, in a Liverpool street"),
+       ("Liverpool, 3 août 2024 : manifestants d'extrême droite face à la police, pendant les émeutes.", "Liverpool, 3 August 2024: far-right protesters facing the police, during the riots.")),
+    ('pers', IM + 'asile-portrait-starmer.webp', ("Portrait de Keir Starmer", "Portrait of Keir Starmer"),
+       ("<b>Keir Starmer</b>, Premier ministre au moment des émeutes de 2024", "<b>Keir Starmer</b>, Prime Minister at the time of the 2024 riots")),
+    ('texte', ("Une opinion inquiète", "An anxious public"),
+       [("<b>60 %</b> des Britanniques voient plus de racisme qu'il y a trois ans, et <b>43 %</b> qu'il y a vingt ans.", "<b>60%</b> of Britons see more racism than three years ago, and <b>43%</b> than twenty years ago.")],
+       ("King's College London, YouGov", "King's College London, YouGov")),
+  ],
+  ret=("En 2026, le Royaume-Uni compte davantage de faits de haine, et son opinion juge que le racisme a progressé.",
+       "In 2026 the United Kingdom records more hate incidents, and its public thinks racism has grown."),
+),
+]
+
+MOTS = [('the Windrush generation', 'la génération Windrush'), ('race relations', 'les relations entre communautés'),
+        ('racial discrimination', 'la discrimination raciale'), ('institutional racism', 'le racisme institutionnel'),
+        ('an ethnic minority', 'une minorité ethnique'), ('to integrate', "s'intégrer"),
+        ('community cohesion', 'la cohésion entre communautés'), ('the hostile environment', "l'« environnement hostile »"),
+        ('a race riot', 'une émeute raciale'), ('a far-right riot', "une émeute d'extrême droite")]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-nemesis-london-2026.html', img=A + 'uk-nemesis-london-2026.webp',
+  alt=("Le rassemblement « Unite the Kingdom » à Londres, en mai 2026", "The “Unite the Kingdom” rally in London, in May 2026"),
+  meta=("Royaume-Uni · mai 2026", "United Kingdom · May 2026"),
+  titre=("Le Collectif Némésis sur la scène de la haine : quand l'extrême droite française s'internationalise à Londres", "The Némésis Collective on the stage of hatred: when the French far right goes international in London"),
+  resume=("Au rassemblement de Tommy Robinson à Londres, des militantes identitaires françaises montent sur scène : l'<strong>extrême droite</strong> européenne se rassemble contre l'islam et l'immigration.",
+          "At Tommy Robinson's rally in London, French identitarian activists take the stage: the European <strong>far right</strong> gathers against Islam and immigration."))
+
+SOURCES = [
+  (("25 nov. 2026", "25 Nov. 2026"), 'PinkNews', '#fbe6ef', '#b0306a',
+   ("La revue Fairfield conclut que la police de Londres reste <strong>institutionnellement raciste</strong>, misogyne et homophobe.",
+    "The Fairfield review concludes that the Met remains <strong>institutionally racist</strong>, misogynistic and homophobic."),
+   'https://www.thepinknews.com/2026/11/25/met-police-review-2026/', ("PinkNews : the Met still institutionally racist", "PinkNews: the Met still institutionally racist")),
+  (("20 nov. 2026", "20 Nov. 2026"), "King's College London", '#e4eef8', '#1d4f8a',
+   ("Selon une enquête YouGov, <strong>60 %</strong> des Britanniques voient plus de racisme qu'il y a trois ans.",
+    "According to a YouGov survey, <strong>60%</strong> of Britons see more racism than three years ago."),
+   'https://www.kcl.ac.uk/news/misperceptions-of-race-and-religion-widespread-as-public-say-racism-has-risen', ("King's College : the public says racism has risen", "King's College: the public says racism has risen")),
+  (("8 oct. 2026", "8 Oct. 2026"), 'Home Office', '#e6f3ef', '#16674f',
+   ("Les infractions de haine atteignent <strong>146 825</strong> cas dans l'année à mars 2026, un record pour le racial et le religieux.",
+    "Hate offences reach <strong>146,825</strong> cases in the year to March 2026, a record for racial and religious ones."),
+   'https://www.gov.uk/government/statistics/hate-crime-england-and-wales-year-ending-march-2026/hate-crime-england-and-wales-year-ending-march-2026', ("Home Office : hate crime statistics 2026", "Home Office: hate crime statistics 2026")),
+]

@@ -51,6 +51,9 @@ Movement, Wikipédia : abrogation à confirmer sur legislation.gov.uk).
 De mémoire : les camions et le tunnel avant les canots ; l'obligation de loger les demandeurs d'asile sans ressources.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py asile_uk "
+             "(module outils/civi-express/cours/asile_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'l-immigration-et-l-asile',
     'surligne': 'rgba(60,140,190,.2)',

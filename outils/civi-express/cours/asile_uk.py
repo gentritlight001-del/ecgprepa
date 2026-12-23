@@ -1,0 +1,215 @@
+"""Cours complet « L'immigration et l'asile » (fiche 18 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py asile_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : l'immigration légale après le Brexit (système à points, pic puis chute du solde migratoire), les traversées de la Manche, le plan Rwanda, l'hébergement des demandeurs d'asile (hôtels, barge, Epping), le durcissement travailliste (livre blanc, réforme Mahmood, « un pour un »), l'enjeu politique (Reform UK, Farage et Bardella).
+Ne reprend rien de la fiche 19 (Windrush, multiculturalisme, émeutes de 2024), de la fiche 01 (visas BN(O)), de la fiche 13 (référendum de 2016, « take back control ») ni de la fiche 08 (élections de 2024 et 2026).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-immigration-et-l-asile', dossier='royaume-uni',
+  titre=("L'immigration et l'asile · Civilisation anglophone", "Immigration and asylum · English-speaking civilisation"),
+  og="L'immigration et l'asile", photo=IM + 'asile-heros.webp', pays='Royaume-Uni', accent='#1b8a9c', gauche=4,
+  desc=("Cours complet sur l'immigration et l'asile au Royaume-Uni : l'immigration légale après le Brexit, les traversées de la Manche, "
+        "le plan Rwanda, l'hébergement et le durcissement de 2025-2026, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=62,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 18', 'Civilisation · United Kingdom · Fiche 18'),
+  h1=("L'immigration et l'asile", 'Immigration and asylum'),
+  chapo=("L'immigration est devenue, depuis le Brexit, l'un des sujets qui divisent le plus le Royaume-Uni. Le pays a connu un record d'<strong>immigration légale</strong>, puis une chute spectaculaire, tandis que les traversées de la Manche en canots alimentent la colère. Les gouvernements successifs ont tout essayé : le plan Rwanda, l'hébergement en hôtels, un accord avec la France, un statut de réfugié plus précaire. En 2026, les traversées baissent, mais le débat reste très vif.",
+         "Since Brexit, immigration has become one of the subjects that divide the United Kingdom most. The country has known a record of <strong>legal immigration</strong>, then a spectacular fall, while Channel crossings in small boats feed anger. Successive governments have tried everything: the Rwanda plan, housing in hotels, an agreement with France, a more precarious refugee status. In 2026 crossings fall, but the debate remains very heated."),
+  quote=("« Nous risquons de devenir une île d'étrangers, et non une nation qui avance <span style=\"white-space: nowrap\">ensemble. »</span>",
+         "“We risk becoming an island of strangers, not a nation that walks forward <span style=\"white-space: nowrap\">together.”</span>"),
+  qsrc=("Keir Starmer, présentation du livre blanc sur l'immigration, 12 mai 2025 (traduit)", "Keir Starmer, presentation of the immigration white paper, 12 May 2025"),
+  img=IM + 'asile-heros.webp', pos='60% 50%',
+  alt=("Des agents de la Border Force et un homme en gilet de sauvetage rouge sur le pont d'un patrouilleur, devant de gros boudins noirs, avec un canot sur l'eau derrière eux", "Border Force officers and a man in a red life jacket on the deck of a patrol boat, in front of large black fenders, with a boat on the water behind them"),
+  cap=("Détroit du Pas-de-Calais, juin 2023 : des agents de la Border Force sur un patrouilleur, devant un canot d'interception.", "Strait of Dover, June 2023: Border Force officers on a patrol boat, in front of an interception dinghy."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une immigration légale en dents de scie", "Legal immigration on a rollercoaster"), ("Après un record en 2023, le solde migratoire s'effondre en 2026 : le pays a fermé la porte du travail.", "After a record in 2023, net migration collapses in 2026: the country has closed the door to work.")),
+    (("Les canots, au cœur du débat", "The dinghies, at the heart of the debate"), ("Les traversées de la Manche battent des records en 2022 et en 2025, et le plan Rwanda échoue devant les tribunaux.", "Channel crossings hit records in 2022 and 2025, and the Rwanda plan fails before the courts.")),
+    (("Un durcissement qui change le statut de réfugié", "A tightening that changes refugee status"), ("En 2025-2026, la protection devient provisoire et le délai pour s'installer passe à vingt ans.", "In 2025-2026 protection becomes temporary and the wait to settle rises to twenty years.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("L'immigration légale après le Brexit", "Legal immigration after Brexit"),
+  subs=[
+    (("2021 : un système à points remplace la libre circulation", "2021: a points system replaces free movement"),
+     ["Avec le Brexit, la libre circulation des Européens prend fin le 1er janvier 2021. Elle est remplacée par un système à points, qui attribue des visas selon le métier, le salaire et la maîtrise de l'anglais. Le gouvernement veut ainsi <strong>reprendre le contrôle</strong> des entrées, comme il l'avait promis. Mais le système ouvre largement la porte à des travailleurs non européens, venus d'Inde, du Nigeria ou du Pakistan.",
+      "With Brexit, free movement for Europeans ends on 1 January 2021. It is replaced by a points system, which grants visas according to occupation, salary and command of English. The government thus wants to <strong>take back control</strong> of entries, as it had promised. But the system opens the door wide to non-European workers, coming from India, Nigeria or Pakistan."]),
+    (("2023 : un record d'arrivées, porté par les soignants", "2023: a record of arrivals, driven by carers"),
+     ["Après la pandémie, les arrivées explosent : étudiants étrangers, mais aussi aides-soignants recrutés pour les maisons de retraite et les hôpitaux. Le solde migratoire, c'est-à-dire la différence entre entrées et sorties, atteint un <strong>record</strong> en 2023. En mars 2024, le gouvernement interdit aux aides-soignants de venir avec leur famille, et, en juillet 2025, il ferme ce visa aux candidats venus de l'étranger.",
+      "After the pandemic arrivals soar: foreign students, but also care workers recruited for care homes and hospitals. Net migration, that is the difference between arrivals and departures, hits a <strong>record</strong> in 2023. In March 2024 the government bans care workers from coming with their families, and, in July 2025, it closes this visa to applicants from abroad."]),
+    (("2026 : le solde migratoire s'effondre", "2026: net migration collapses"),
+     ["Ces mesures, et le départ d'étudiants et de travailleurs arrivés les années précédentes, font <strong>chuter</strong> le solde migratoire. D'après l'office national des statistiques, il tombe en 2026 à son plus bas niveau depuis 1997, hors période de pandémie. Le chiffre le plus élevé a, lui, été révisé à la hausse. Pour les employeurs de santé et de services, la pénurie de main-d'œuvre devient la nouvelle inquiétude.",
+      "These measures, and the departure of students and workers who arrived in previous years, make net migration <strong>plunge</strong>. According to the national statistics office, it falls in 2026 to its lowest level since 1997, excluding the pandemic period. The highest figure has, for its part, been revised upwards. For health and service employers, the shortage of labour becomes the new worry."]),
+  ],
+  side=[
+    ('fig', IM + 'asile-heathrow.webp', ("L'entrée du contrôle des passeports d'un grand aéroport, avec ses panneaux bleus et ses plafonds ronds", "The entrance to the passport control of a large airport, with its blue signs and round ceilings"),
+       ("Aéroport de Heathrow, avril 2018 : l'entrée du contrôle des passeports de la UK Border.", "Heathrow airport, April 2018: the entrance to UK Border passport control.")),
+    ('lignes', ("Le solde migratoire", "Net migration"),
+       [(("Année à mars 2023", "Year to March 2023"), ("944 000", "944,000"), 100, '#1b8a9c'), (("Année à juin 2026", "Year to June 2026"), ("77 000", "77,000"), 8, '#9db4de')],
+       ("ONS, novembre 2025 et 2026", "ONS, November 2025 and 2026")),
+    ('texte', ("Les soignants, en 2023", "Care workers, in 2023"),
+       [("<b>100 000</b> demandes de visas d'aides-soignants, et <b>120 000</b> de leurs proches.", "<b>100,000</b> care-worker visa applications, and <b>120,000</b> from their dependants.")],
+       ("Gouvernement britannique", "UK government")),
+  ],
+  ret=("Après le Brexit, l'immigration légale monte très haut puis s'effondre : le pays ajuste ses besoins par des visas, au prix d'une pénurie de main-d'œuvre.",
+       "After Brexit legal immigration rises very high then collapses: the country adjusts its needs by visas, at the price of a labour shortage."),
+),
+dict(
+  t=("Les traversées de la Manche", "Channel crossings"),
+  subs=[
+    (("Des camions aux canots : pourquoi la route change", "From lorries to dinghies: why the route changes"),
+     ["Jusqu'à la fin des années 2010, les migrants qui veulent rejoindre le Royaume-Uni se cachent surtout dans des camions ou dans le tunnel sous la Manche. Les contrôles renforcés dans les ports et le tunnel poussent les passeurs vers une autre voie : les <strong>canots pneumatiques</strong>. Les premiers chiffres officiels, en 2018, comptent quelques centaines de traversées, et le phénomène devient vite l'un des plus visibles du débat.",
+      "Until the end of the 2010s migrants wanting to reach the United Kingdom mostly hide in lorries or in the Channel Tunnel. The tightened checks in ports and the tunnel push smugglers towards another route: <strong>inflatable dinghies</strong>. The first official figures, in 2018, count a few hundred crossings, and the phenomenon quickly becomes one of the most visible in the debate."]),
+    (("2021-2022 : le drame du 24 novembre et un premier record", "2021-2022: the tragedy of 24 November and a first record"),
+     ["Le 24 novembre 2021, un canot chavire dans la Manche : 27 personnes meurent, le naufrage le plus meurtrier dans ces eaux. Il n'arrête pas les traversées. En 2022, elles atteignent un <strong>premier record</strong>, malgré les promesses du gouvernement de Boris Johnson. Les passeurs entassent de plus en plus de monde dans des bateaux fragiles, ce qui augmente le risque de tragédie.",
+      "On 24 November 2021 a dinghy capsizes in the Channel: 27 people die, the deadliest shipwreck in these waters. It does not stop the crossings. In 2022 they reach a <strong>first record</strong>, despite the promises of Boris Johnson's government. Smugglers pack more and more people into fragile boats, which increases the risk of tragedy."]),
+    (("2025 et 2026 : un deuxième record, puis une baisse", "2025 and 2026: a second record, then a fall"),
+     ["En 2025, le nombre de traversées dépasse de nouveau les 40 000, ce qui fait de cette année la deuxième plus élevée de l'histoire. En 2026, il <strong>baisse</strong> d'environ un tiers par rapport à l'année précédente, selon les chiffres du ministère de l'Intérieur, et le pays connaît l'une de ses années les plus calmes depuis 2020. Mais le record d'une seule journée est battu le 5 décembre, preuve que les passeurs ne renoncent pas.",
+      "In 2025 the number of crossings again passes 40,000, making that year the second highest in history. In 2026 it <strong>falls</strong> by about a third compared with the previous year, according to Home Office figures, and the country has one of its calmest years since 2020. But the record for a single day is broken on 5 December, proof that smugglers are not giving up."]),
+  ],
+  side=[
+    ('fig', IM + 'asile-bateaux.webp', ("Des responsables en manteaux debout derrière un canot pneumatique noir échoué sur une plage", "Officials in coats standing behind a black inflatable boat stranded on a beach"),
+       ("Nord de la France, février 2025 : Yvette Cooper et Bruno Retailleau devant un canot pneumatique saisi aux passeurs.", "Northern France, February 2025: Yvette Cooper and Bruno Retailleau in front of an inflatable boat seized from smugglers.")),
+    ('lignes', ("Traversées en canot, par année", "Small boat crossings, by year"),
+       [(("2018", "2018"), ("299", "299"), 1, '#9db4de'), (("2022", "2022"), ("45 774", "45,774"), 100, '#1b8a9c'), (("2025", "2025"), ("41 472", "41,472"), 91, '#1b8a9c'), (("2026, au 16 déc.", "2026, to 16 Dec."), ("25 100", "25,100"), 55, '#9db4de')],
+       ("Home Office, Migration Observatory", "Home Office, Migration Observatory")),
+  ],
+  ret=("Les traversées en canot, quelques centaines en 2018, culminent à plus de 45 000 en 2022 : le Royaume-Uni découvre qu'une île n'est pas à l'abri.",
+       "Small boat crossings, a few hundred in 2018, peak at over 45,000 in 2022: the United Kingdom discovers that an island is not safe."),
+),
+dict(
+  t=("Le plan Rwanda : externaliser l'asile", "The Rwanda plan: offshoring asylum"),
+  subs=[
+    (("« Stop the boats » : la promesse de Sunak", "“Stop the boats”: Sunak's promise"),
+     ["En avril 2022, Boris Johnson conclut avec le Rwanda un accord : les personnes arrivées illégalement au Royaume-Uni y seront envoyées, et le Rwanda examinera leur demande d'asile. Son successeur Rishi Sunak en fait l'un de ses cinq engagements, le 4 janvier 2023, sous le slogan « <strong>Stop the boats</strong> ». La loi de juillet 2023 interdit à ceux qui arrivent illégalement de demander l'asile.",
+      "In April 2022 Boris Johnson concludes an agreement with Rwanda: people arriving illegally in the United Kingdom will be sent there, and Rwanda will examine their asylum claim. His successor Rishi Sunak makes it one of his government's five pledges, on 4 January 2023, under the slogan “<strong>Stop the boats</strong>”. The law of July 2023 forbids those who arrive illegally from claiming asylum."]),
+    (("Des tribunaux qui bloquent le plan", "Courts that block the plan"),
+     ["Le premier vol, en juin 2022, est bloqué après l'intervention de la <strong>Cour européenne des droits de l'homme</strong>. Le 15 novembre 2023, la Cour suprême britannique juge le plan illégal, car le Rwanda n'est pas un pays sûr pour les réfugiés. Pour contourner cette décision, le gouvernement fait voter, en avril 2024, une loi qui déclare le Rwanda sûr, ce qui provoque une nouvelle bataille juridique.",
+      "The first flight, in June 2022, is blocked after the intervention of the <strong>European Court of Human Rights</strong>. On 15 November 2023 the British Supreme Court judges the plan unlawful, because Rwanda is not a safe country for refugees. To get round this decision the government has a law passed, in April 2024, declaring Rwanda safe, which provokes a new legal battle."]),
+    (("« Mort et enterré » : l'abandon par Starmer", "“Dead and buried”: Starmer abandons it"),
+     ["Après les élections de juillet 2024, Keir Starmer abandonne le plan, qu'il juge « mort et enterré ». Il n'a conduit à aucune <strong>expulsion forcée</strong> : seules quelques personnes sont parties volontairement vers le Rwanda, contre de l'argent. Pour la ministre de l'Intérieur Yvette Cooper, le coût atteint plusieurs centaines de millions de livres, l'un des échecs les plus chers de la politique migratoire.",
+      "After the July 2024 elections Keir Starmer abandons the plan, which he judges “dead and buried”. It led to no <strong>forced removal</strong>: only a few people left voluntarily for Rwanda, in exchange for a sum of money. For the new Home Secretary, Yvette Cooper, the cost is several hundred million pounds, which makes it one of the most expensive failures of migration policy."]),
+  ],
+  side=[
+    ('fig', IM + 'immigration-sunak-stop-the-boats-2024.webp', ("Rishi Sunak parle derrière un pupitre portant l'inscription « Stop the boats », devant des drapeaux", "Rishi Sunak speaks behind a lectern bearing the words “Stop the boats”, in front of flags"),
+       ("Londres, 22 avril 2024 : Rishi Sunak défend le plan Rwanda derrière un pupitre « Stop the boats », avant le vote de la loi qui déclare le Rwanda sûr.", "London, 22 April 2024: Rishi Sunak defends the Rwanda plan behind a “Stop the boats” lectern, before the vote on the law declaring Rwanda safe.")),
+    ('pers', IM + 'asile-portrait-sunak.webp', ("Portrait de Rishi Sunak", "Portrait of Rishi Sunak"),
+       ("<b>Rishi Sunak</b>, Premier ministre conservateur de 2022 à 2024", "<b>Rishi Sunak</b>, Conservative Prime Minister from 2022 to 2024")),
+    ('texte', ("Un bilan en deux chiffres", "A record in two figures"),
+       [("<b>700 millions</b> de livres dépensés pour <b>quatre</b> départs, tous volontaires.", "<b>£700 million</b> spent for <b>four</b> departures, all voluntary.")],
+       ("Yvette Cooper, 22 juillet 2024", "Yvette Cooper, 22 July 2024")),
+  ],
+  ret=("Le plan Rwanda échoue : il se heurte aux juges, coûte très cher et ne dissuade pas les traversées.",
+       "The Rwanda plan fails: it collides with the judges, costs a great deal and does not deter crossings."),
+),
+dict(
+  t=("Hôtels, barge, Epping : où loger les demandeurs ?", "Hotels, barge, Epping: where to house applicants?"),
+  subs=[
+    (("Des demandeurs qui attendent, des hôtels qui se remplissent", "Applicants who wait, hotels that fill up"),
+     ["Le Royaume-Uni doit loger les demandeurs d'asile qui n'ont pas de ressources. Comme les décisions prennent des mois, voire des années, le nombre de dossiers en attente grimpe très haut en 2023, et les foyers manquent de place. L'État loue alors des <strong>hôtels</strong>, ce qui coûte très cher aux contribuables et alimente la colère de beaucoup d'habitants, qui y voient un symbole d'un système débordé.",
+      "The United Kingdom must house asylum seekers who have no means. As decisions take months or even years, the number of pending cases climbs very high in 2023, and the hostels run out of room. The state then rents <strong>hotels</strong>, which costs taxpayers dearly and feeds the anger of many residents, who see it as a symbol of an overwhelmed system."]),
+    (("La barge Bibby Stockholm", "The Bibby Stockholm barge"),
+     ["Pour réduire l'usage des hôtels, le gouvernement Sunak installe à Portland, dans le Dorset, une grande barge, la <strong>Bibby Stockholm</strong>, destinée à loger des centaines d'hommes. Les premiers occupants arrivent le 7 août 2023. Quatre jours plus tard, 39 d'entre eux sont évacués, après la détection de la légionellose dans les canalisations. L'expérience est jugée coûteuse et peu convaincante.",
+      "To reduce the use of hotels the Sunak government installs at Portland, in Dorset, a large barge, the <strong>Bibby Stockholm</strong>, meant to house hundreds of men. The first occupants arrive on 7 August 2023. Four days later 39 of them are evacuated, after Legionnaires' bacteria are detected in the pipes. The experiment is judged costly and unconvincing."]),
+    (("Epping, l'été 2025 : la colère devant un hôtel", "Epping, summer 2025: anger outside a hotel"),
+     ["En juillet 2025, des manifestations éclatent devant le Bell Hotel, à Epping, dans l'Essex, après l'inculpation d'un demandeur d'asile logé là pour une agression sexuelle contre une adolescente. Un tribunal interdit d'abord d'y loger des demandeurs, mais la <strong>Cour d'appel</strong> lève cette interdiction le 29 août. Le mouvement gagne d'autres villes. À la mi-2026, le nombre de personnes en hôtel a nettement baissé.",
+      "In July 2025 protests break out outside the Bell Hotel in Epping, Essex, after an asylum seeker housed there is charged with sexual assault on a teenage girl. A court first bans housing applicants there, but the <strong>Court of Appeal</strong> lifts the ban on 29 August. The movement spreads to other towns. By mid-2026 the number of people in hotels has clearly fallen."]),
+  ],
+  side=[
+    ('fig', IM + 'asile-bibby-stockholm.webp', ("Une grande barge à quatre étages, au toit plat, amarrée dans un port, avec un cargo rouge derrière", "A large four-storey barge with a flat roof, moored in a harbour, with a red cargo ship behind"),
+       ("Portland, juillet 2023 : la barge Bibby Stockholm, amarrée dans le port pour loger des demandeurs d'asile.", "Portland, July 2023: the Bibby Stockholm barge, moored in the harbour to house asylum seekers.")),
+    ('lignes', ("Demandeurs d'asile en hôtel", "Asylum seekers in hotels"),
+       [(("Pic, fin septembre 2023", "Peak, end September 2023"), ("56 018", "56,018"), 100, '#1b8a9c'), (("Fin juin 2026", "End June 2026"), ("16 021", "16,021"), 29, '#9db4de')],
+       ("Home Office", "Home Office")),
+    ('texte', ("Un dossier long à traiter", "A long case to process"),
+       [("<b>175 457</b> demandes attendent une première décision fin juin 2023.", "<b>175,457</b> claims await a first decision at the end of June 2023.")],
+       ("Home Office, IPPR", "Home Office, IPPR")),
+  ],
+  ret=("Loger les demandeurs d'asile est devenu un symbole : chaque hôtel est un test pour le gouvernement et un lieu de colère locale.",
+       "Housing asylum seekers has become a symbol: every hotel is a test for the government and a site of local anger."),
+),
+dict(
+  t=("Le durcissement travailliste, 2025-2026", "The Labour tightening, 2025-2026"),
+  subs=[
+    (("Mai 2025 : un livre blanc et une phrase qui choque", "May 2025: a white paper and a shocking sentence"),
+     ["Le 12 mai 2025, Keir Starmer présente un livre blanc qui durcit les conditions d'entrée et d'installation. Il y prévient que le pays risque de devenir une « île d'étrangers ». La formule est très critiquée, y compris dans son propre camp, et elle est retirée du compte rendu officiel du gouvernement. Starmer dit ensuite la <strong>regretter</strong>, mais la ligne de fermeté reste la sienne.",
+      "On 12 May 2025 Keir Starmer presents a white paper that tightens conditions of entry and settlement. In it he warns that the country risks becoming an “island of strangers”. The phrase is heavily criticised, including in his own camp, and it is removed from the government's official record. Starmer later says he <strong>regrets</strong> it, but the line of firmness remains his."]),
+    (("Novembre 2025 : la réforme Mahmood", "November 2025: the Mahmood reform"),
+     ["Devenue ministre de l'Intérieur le 5 septembre 2025, Shabana Mahmood présente le 17 novembre une réforme inspirée du <strong>modèle danois</strong>. La protection accordée aux réfugiés ne dure plus que trente mois, puis elle est réexaminée. Il faut attendre vingt ans, et non plus cinq, pour s'installer définitivement. La réforme s'applique aux demandes déposées à partir du 2 mars 2026.",
+      "Having become Home Secretary on 5 September 2025, Shabana Mahmood presents on 17 November a reform inspired by the <strong>Danish model</strong>. The protection granted to refugees now lasts only thirty months, then it is reviewed. One must wait twenty years, and no longer five, to settle permanently. The reform applies to claims filed from 2 March 2026."]),
+    (("« Un pour un » avec la France : un bilan modeste", "“One in, one out” with France: a modest record"),
+     ["Depuis août 2025, un accord avec la France prévoit que le Royaume-Uni renvoie en France des personnes arrivées en canot, et qu'il en admette un nombre équivalent depuis la France par des voies légales. Le nombre de personnes concernées reste <strong>très faible</strong> par rapport aux arrivées. Le 30 septembre 2026, le gouvernement annonce la fin de ce dispositif, qui n'a guère dissuadé les traversées.",
+      "Since August 2025 an agreement with France provides that the United Kingdom sends back to France people who arrived by dinghy, and admits an equivalent number from France through legal routes. The number of people concerned remains <strong>very small</strong> compared with arrivals. On 30 September 2026 the government announces the end of this scheme, which has hardly deterred crossings."]),
+  ],
+  side=[
+    ('fig', IM + 'asile-mahmood.webp', ("Shabana Mahmood, en veste bleue, se tient devant l'entrée vitrée du ministère de l'Intérieur", "Shabana Mahmood, in a blue jacket, stands in front of the glass entrance of the Home Office"),
+       ("Londres, 5 septembre 2025 : Shabana Mahmood arrive au Home Office, le jour de sa nomination comme ministre de l'Intérieur.", "London, 5 September 2025: Shabana Mahmood arrives at the Home Office, the day of her appointment as Home Secretary.")),
+    ('pers', IM + 'asile-portrait-mahmood.webp', ("Portrait de Shabana Mahmood", "Portrait of Shabana Mahmood"),
+       ("<b>Shabana Mahmood</b>, ministre de l'Intérieur depuis septembre 2025", "<b>Shabana Mahmood</b>, Home Secretary since September 2025")),
+    ('lignes', ("« Un pour un », en 11 mois", "“One in, one out”"),
+       [(("Arrivées en canot", "Small boat arrivals"), ("27 920", "27,920"), 100, '#9db4de'), (("Admis au R.-U.", "Admitted to the UK"), ("1 117", "1,117"), 4, '#1b8a9c'), (("Renvoyés en France", "Returned to France"), ("1 087", "1,087"), 4, '#1b8a9c')],
+       ("Home Office, 4 août 2025 au 30 juin 2026", "Home Office, 4 Aug. 2025 to 30 June 2026")),
+  ],
+  ret=("Le Labour durcit sans attendre : une protection plus courte, un délai plus long et un accord avec la France qui reste marginal.",
+       "Labour tightens without delay: shorter protection, a longer wait and an agreement with France that stays marginal."),
+),
+dict(
+  t=("L'immigration, enjeu politique", "Immigration as a political issue"),
+  subs=[
+    (("Reform UK et Bardella : un pacte sur la Manche", "Reform UK and Bardella: a pact on the Channel"),
+     ["En septembre 2026, au congrès de Reform UK à Birmingham, Nigel Farage et Jordan Bardella, président du Rassemblement national français, signent un protocole contre les <strong>traversées</strong> de la Manche, qu'ils promettent d'appliquer s'ils arrivent au pouvoir. Pour Farage, l'immigration est le thème central de son parti, et il cherche des alliés en Europe, au moment où la droite radicale progresse partout.",
+      "In September 2026, at the Reform UK conference in Birmingham, Nigel Farage and Jordan Bardella, president of the French National Rally, sign a protocol against Channel <strong>crossings</strong>, which they promise to apply if they come to power. For Farage immigration is his party's central theme, and he seeks allies in Europe, at a time when the radical right is advancing everywhere."]),
+    (("La loi de décembre 2025 : un nouveau cadre", "The December 2025 law: a new framework"),
+     ["La loi sur la sécurité des frontières, l'asile et l'immigration, promulguée le 2 décembre 2025, crée de nouvelles infractions pour mieux poursuivre les <strong>passeurs</strong> et abroge la loi sur le Rwanda. Elle s'appuie sur un commandement de la sécurité des frontières créé en 2024, qui coordonne la police, les services de renseignement et les garde-côtes pour frapper les réseaux avant qu'ils ne s'organisent.",
+      "The Border Security, Asylum and Immigration Act, enacted on 2 December 2025, creates new offences to better prosecute <strong>smugglers</strong> and repeals the Rwanda law. It rests on a border security command created in 2024, which coordinates the police, the intelligence services and the coastguard to hit the networks before they organise."]),
+    (("Dissuader ou protéger ?", "Deter or protect?"),
+     ["Le débat oppose deux logiques. Pour les uns, il faut <strong>dissuader</strong> les traversées par des mesures sévères, comme le Rwanda ou la protection de courte durée, afin de casser le modèle des passeurs. Pour les autres, ces mesures ne marchent pas et il faut ouvrir des voies légales aux réfugiés. Les chiffres de 2026, en baisse, ne tranchent pas : on ne sait pas encore ce qui a joué.",
+      "The debate sets two logics against each other. For some, crossings must be <strong>deterred</strong> by harsh measures, such as Rwanda or short-term protection, in order to break the smugglers' model. For others, these measures do not work and legal routes must be opened for refugees. The falling figures of 2026 do not settle it: it is not yet known what made the difference."]),
+  ],
+  side=[
+    ('pers', IM + 'asile-portrait-farage.webp', ("Portrait de Nigel Farage", "Portrait of Nigel Farage"),
+       ("<b>Nigel Farage</b>, chef de Reform UK", "<b>Nigel Farage</b>, leader of Reform UK")),
+    ('texte', ("Un pacte pour la Manche", "A pact for the Channel"),
+       [("Le protocole est signé à Birmingham le <b>4 septembre 2026</b>.", "The protocol is signed in Birmingham on <b>4 September 2026</b>.")],
+       ("Article du site, septembre 2026", "Site article, September 2026")),
+    ('pers', IM + 'asile-portrait-starmer.webp', ("Portrait de Keir Starmer", "Portrait of Keir Starmer"),
+       ("<b>Keir Starmer</b>, Premier ministre travailliste de 2024 à 2026", "<b>Keir Starmer</b>, Labour Prime Minister from 2024 to 2026")),
+    ('texte', ("Une structure dédiée", "A dedicated structure"),
+       [("Le commandement est confié à <b>Martin Hewitt</b> en septembre 2024.", "The command is entrusted to <b>Martin Hewitt</b> in September 2024.")],
+       ("Home Office", "Home Office")),
+  ],
+  ret=("L'immigration est un enjeu à part entière : la droite radicale en fait son thème, et les travaillistes se rapprochent de sa fermeté.",
+       "Immigration is an issue in its own right: the radical right makes it its theme, and Labour moves closer to its firmness."),
+),
+]
+
+MOTS = [('a small boat', 'un petit bateau'), ('a smuggling gang', 'un réseau de passeurs'), ('to offshore asylum', "externaliser l'asile"),
+        ('net migration', 'le solde migratoire'), ('a work visa', 'un visa de travail'), ('the asylum backlog', "les demandes d'asile en attente"),
+        ('asylum hotels', "les hôtels pour demandeurs d'asile"), ('refugee status', 'le statut de réfugié'), ('to deter', 'dissuader'),
+        ('a returns deal', 'un accord de renvoi')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-reformuk-rn-farage-bardella-2026.html', img=A + 'uk-reformuk-rn-farage-bardella-2026.webp',
+  alt=("Nigel Farage et Jordan Bardella au congrès de Reform UK à Birmingham", "Nigel Farage and Jordan Bardella at the Reform UK conference in Birmingham"),
+  meta=("Royaume-Uni · septembre 2026", "United Kingdom · September 2026"),
+  titre=("Reform UK x Rassemblement National : Farage et Bardella scellent un pacte anti-immigration à Birmingham", "Reform UK x National Rally: Farage and Bardella seal an anti-immigration pact in Birmingham"),
+  resume=("À Birmingham, Nigel Farage et Jordan Bardella signent un <strong>protocole contre les traversées</strong> de la Manche, qu'ils promettent d'appliquer s'ils arrivent au pouvoir.",
+          "In Birmingham Nigel Farage and Jordan Bardella sign a <strong>protocol against Channel crossings</strong>, which they promise to apply if they come to power."))
+
+SOURCES = [
+  (("26 nov. 2026", "26 Nov. 2026"), 'ONS', '#e4eef8', '#1d4f8a',
+   ("Le solde migratoire tombe à son niveau le plus bas depuis <strong>1997</strong> (hors pandémie).",
+    "Net migration falls to its lowest level since <strong>1997</strong> (excluding the pandemic)."),
+   'https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingjune2026', ("ONS : long-term international migration", "ONS: long-term international migration")),
+  (("30 sept. 2026", "30 Sept. 2026"), 'Euronews', '#e6f3ef', '#16674f',
+   ("Le Royaume-Uni met fin à l'accord « <strong>un pour un</strong> » avec la France, qui n'a concerné qu'environ 4 % des arrivées.",
+    "The United Kingdom ends the “<strong>one in, one out</strong>” agreement with France, which concerned only about 4% of arrivals."),
+   'https://www.yahoo.com/news/world/articles/uk-ends-one-one-migrant-172858863.html', ("Euronews : the UK ends “one in, one out”", "Euronews: the UK ends “one in, one out”")),
+  (("27 août 2026", "27 Aug. 2026"), 'Evening Standard', '#fbeee0', '#9a4a0c',
+   ("Le nombre de demandeurs d'asile logés à l'hôtel a baissé de plus de <strong>moitié</strong>.",
+    "The number of asylum seekers housed in hotels has fallen by more than <strong>half</strong>."),
+   'https://www.aol.co.uk/articles/number-asylum-seekers-hotels-down-090514000.html', ("Evening Standard : asylum hotels down 50%", "Evening Standard: asylum hotels down 50%")),
+]
