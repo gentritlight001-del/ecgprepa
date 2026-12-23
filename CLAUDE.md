@@ -1849,7 +1849,7 @@ propriétaire (règle « maquette d'abord », section 1).
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 10 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
+    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 15 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
     **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
     fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
     (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
@@ -1880,6 +1880,13 @@ propriétaire (règle « maquette d'abord », section 1).
     investiture attendue en janvier 2027, gouvernement PP-Vox non décidé, sondage monarchie, procès Begoña Gómez, recours Kitchen.
     Chiffres à ne pas reprendre sans vérifier : sénateurs du PP (de 128 à 151 selon le dépouillement) ; participation comparée
     seulement sur la même base (soir du scrutin, sans le vote de l'étranger : 70,4 % en 2023, 79,5 % en 2026).
+    **Espagne, fiches 11 à 15 en ligne** (23 décembre 2026, Premium, même format, FR / ES : `bati.py catalanisme`, `eta`, `langues`, `vaciada`,
+    `immigration_es` ; pages `le-nationalisme-catalan`, `le-pays-basque-et-l-eta`, `les-langues-de-l-espagne`, `l-espana-vaciada`, `l-immigration` ;
+    accents rouge `#a61b2b`, vert `#1d6b4f`, cobalt `#2743a6`, terre `#8a5a2b`, sarcelle `#0f7a7a`). Périmètres : le catalanisme (11) insiste
+    sur l'identité et le « procés » (08 traite le statut et l'article 155 côté institutions), l'immigration (15) traite la durée et ne redit pas le grand
+    sujet « La crise migratoire ». `une={'es': 15}`. À actualiser : présentation de la feuille de route de Puigdemont annoncée en janvier 2027, investiture
+    PP-Vox, officialité européenne du catalan, politique des prisonniers d'ETA. Sources contradictoires : morts d'ETA (829 à 864, 853 selon le ministère
+    d'après l'ancien chapitre ; la fiche écrit « 850 » en ordre de grandeur), assassinats non élucidés (307 à 380 ; « plus de 300 »).
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
