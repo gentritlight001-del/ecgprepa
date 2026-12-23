@@ -1915,6 +1915,13 @@ propriétaire (règle « maquette d'abord », section 1).
     jusqu'à sa mort, la dissidence (04) la répression, Raúl et Díaz-Canel (06) les réformes, l'embargo (07) les lois, l'économie (08)
     la période spéciale, « Cuba aujourd'hui » (09) la seule année 2026 (le grand sujet « Cuba à bout de souffle » reste à part).
     À actualiser : blocus pétrolier, pourparlers, prisonniers politiques, sanctions, réformes, congrès du Parti, émigration.
+    **Argentine, les 9 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `arhistoire`,
+    `arperonisme`, `ardictature`, `armadres`, `arinegalites`, `arfemmes`, `arcrises`, `armilei`, `armercosur`, images
+    `Argentine/images/`, `une={'ar': 9}`. Périmètres : l'histoire (01) passe vite sur le péronisme (02) et la dictature (03), les
+    Mères et Grands-Mères (04) la mémoire et les enfants volés, les crises (07) l'économie jusqu'à la dette, Milei (08) son
+    mandat, le Mercosur (09) les voisins. À actualiser : inflation, pauvreté, chômage, réserves et FMI, Malouines au Sénat,
+    $LIBRA, élections de 2027, accord UE-Mercosur. **Attention** : ne pas retoucher ces modules par remplacement de texte sur
+    `SOURCES` sans relire le fichier (incident du 23 décembre : cinq fichiers tronqués puis restaurés).
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
