@@ -1849,7 +1849,7 @@ propriétaire (règle « maquette d'abord », section 1).
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 21 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
+    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les 26 fiches de l'Espagne sont écrites (ci-dessous) ; les autres pays hispanophones mènent encore à la 404.
     **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
     fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
     (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
@@ -1895,6 +1895,13 @@ propriétaire (règle « maquette d'abord », section 1).
     le 15-M est à la fiche 19 (09 et 21 ne le citent qu'en passant) ; Vox (18) ne redit pas la fragmentation (09). `une={'es': 21}`.
     À actualiser : investiture de Feijóo (janvier 2027) et entrée de Vox au gouvernement, victimes de violence de genre (52 au 9 décembre
     2026, 1 393 depuis 2003), chômage des jeunes (23,3 % en octobre 2026), touristes (90 millions de janvier à octobre 2026).
+    **Espagne, fiches 22 à 26 en ligne** (23 décembre 2026, Premium, même format, FR / ES : `bati.py modeleeco`, `secheresse`, `gibraltar`,
+    `ameriquelatine`, `espagneeurope` ; pages `le-modele-economique`, `la-secheresse-et-le-climat`, `gibraltar`,
+    `les-liens-avec-l-amerique-latine`, `l-espagne-et-l-union-europeenne` ; accents kaki `#6b5b1e`, rouille `#a8450f`, sarcelle `#2b7a8c`,
+    brun `#8c5a12`, bleu `#1f4a9c`) ; base = les anciens chapitres 19 à 21 (23, 24, 25) et des recherches. Les 26 fiches de l'Espagne sont
+    faites. `une={'es': 26}`. À actualiser : ratification du traité sur Gibraltar (vote retiré le 9 décembre 2026), investiture et gouvernement
+    (janvier 2027), sommet européen sur le budget 2028-2034, réserves d'eau, fonds NextGenerationEU. Le PDF de Red Eléctrica refuse les
+    robots (403) : la source de la fiche 22 est Cambio16.
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
