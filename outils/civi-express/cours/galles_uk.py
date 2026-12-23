@@ -1,0 +1,216 @@
+"""Cours complet « Le pays de Galles » (fiche 10 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py galles_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : l'annexion, la langue galloise, Tryweryn et Plaid Cymru, la dévolution jusqu'au Senedd, les choix propres du pays, l'industrie (Aberfan, Port Talbot), l'élection de 2026 et l'indépendance.
+Ne reprend pas la révolution industrielle (02), la grève des mineurs (03), le système politique (05), le scrutin majoritaire (08), l'Écosse (09) ni l'identité anglaise (12).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-pays-de-galles', dossier='royaume-uni',
+  titre=("Le pays de Galles · Civilisation anglophone", "Wales · English-speaking civilisation"),
+  og="Le pays de Galles", photo=IM + 'galles-marche-cardiff-2022-2.webp', pays='Royaume-Uni', accent='#2b7a2e', gauche=4,
+  desc=("Cours complet sur le pays de Galles : l'annexion, la langue, Tryweryn et Plaid Cymru, la dévolution jusqu'au Senedd, "
+        "Port Talbot et l'élection de 2026, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=66,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 10', 'Civilisation · United Kingdom · Fiche 10'),
+  h1=("Le pays de Galles", 'Wales'),
+  chapo=("Le pays de Galles est une nation de 3,1 millions d'habitants, rattachée à l'Angleterre depuis le XVIe siècle, qui a gardé sa <strong>langue</strong>, son drapeau au dragon rouge et un fort sentiment d'identité. Après des décennies de combat politique, il a obtenu un parlement, le Senedd, dont les pouvoirs n'ont cessé de grandir. En mai 2026, il a élu pour la première fois un gouvernement du parti nationaliste Plaid Cymru, et l'indépendance, longtemps marginale, est entrée dans le débat.",
+         "Wales is a nation of 3.1 million people, attached to England since the sixteenth century, which has kept its <strong>language</strong>, its red dragon flag and a strong sense of identity. After decades of political struggle it has won a parliament, the Senedd, whose powers have never stopped growing. In May 2026 it elected for the first time a government of the nationalist party Plaid Cymru, and independence, long marginal, has entered the debate."),
+  quote=("« La dévolution est un processus. Ce n'est pas un événement, ni un voyage dont le point d'arrivée serait <span style=\"white-space: nowrap\">fixé. »</span>",
+         "“Devolution is a process. It is not an event and neither is it a journey with a fixed <span style=\"white-space: nowrap\">end-point.”</span>"),
+  qsrc=("Ron Davies, ministre pour le pays de Galles, « Devolution: a process not an event », février 1999 (traduit)", "Ron Davies, Secretary of State for Wales, “Devolution: a process not an event”, February 1999"),
+  img=IM + 'galles-marche-cardiff-2022.webp', pos='45% 50%',
+  alt=("Une foule de manifestants avec des drapeaux gallois au dragon rouge défile dans une rue commerçante de Cardiff", "A crowd of marchers with Welsh flags bearing the red dragon walks down a shopping street in Cardiff"),
+  cap=("Cardiff, 1er octobre 2022 : des manifestants indépendantistes défilent dans le centre-ville, drapeaux au dragon rouge à la main.", "Cardiff, 1 October 2022: independence marchers walk through the city centre, red dragon flags in hand."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une nation annexée qui a gardé sa langue", "An annexed nation that kept its language"), ("Intégré au droit anglais en 1536, le pays de Galles garde le gallois : un habitant sur six le parle encore, et l'État veut presque en doubler le nombre.", "Brought into English law in 1536, Wales keeps Welsh: one resident in six still speaks it, and the state wants almost to double the number.")),
+    (("Une dévolution gagnée de justesse", "A devolution won by a whisker"), ("Refusée en 1979, acceptée à 6 700 voix près en 1997, l'autonomie est ensuite élargie : l'Assemblée devient le Senedd, un vrai parlement.", "Refused in 1979, accepted by about 6,700 votes in 1997, autonomy is then widened: the Assembly becomes the Senedd, a real parliament.")),
+    (("Un basculement en 2026", "A turning point in 2026"), ("Plaid Cymru met fin à un siècle de domination travailliste, mais l'indépendance dépend de Londres, et la majorité des Gallois la refuse encore.", "Plaid Cymru ends a century of Labour dominance, but independence depends on London, and most Welsh people still reject it.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Un pays annexé qui a gardé sa langue", "An annexed country that kept its language"),
+  subs=[
+    (("Conquis au XIIIe siècle, intégré au droit anglais en 1536", "Conquered in the 13th century, merged into English law in 1536"),
+     ["Le roi d'Angleterre Édouard Ier conquiert le pays de Galles à la fin du XIIIe siècle, et il fait bâtir des châteaux, dont celui de <strong>Conwy</strong>, à partir de 1283. L'annexion juridique vient avec les lois de 1536 et de 1543 : le droit anglais remplace le droit gallois, les comtés envoient des députés à Westminster, et l'<strong>anglais</strong> devient la seule langue des tribunaux et de l'administration.",
+      "King Edward I of England conquers Wales at the end of the thirteenth century, and has castles built, including <strong>Conwy</strong>, from 1283. Legal annexation comes with the laws of 1536 and 1543: English law replaces Welsh law, the counties send MPs to Westminster, and <strong>English</strong> becomes the only language of the courts and of administration."]),
+    (("Le gallois recule, mais survit", "Welsh recedes, but survives"),
+     ["Pendant des siècles, la langue recule devant l'anglais, langue de l'école, du droit et du travail. Au XIXe siècle, certains maîtres punissent les enfants qui parlent gallois avec le <strong>Welsh Not</strong>, une plaque de bois passée au cou du dernier fautif. Mais la langue survit dans les chapelles et dans les villages, et elle trouve des appuis : en 1982, une chaîne de télévision entière, <strong>S4C</strong>, émet en gallois.",
+      "For centuries the language recedes before English, the language of school, law and work. In the nineteenth century some teachers punish children who speak Welsh with the <strong>Welsh Not</strong>, a wooden board hung round the neck of the last offender. But the language survives in chapels and villages, and it finds support: in 1982 an entire television channel, <strong>S4C</strong>, broadcasts in Welsh."]),
+    (("1969 : l'investiture d'un prince de Galles contesté", "1969: the investiture of a contested Prince of Wales"),
+     ["Le titre de <strong>prince de Galles</strong>, donné à l'héritier du trône d'Angleterre depuis 1301, devient un enjeu politique. Le prince Charles, titré en 1958, passe neuf semaines à apprendre le gallois à Aberystwyth avant son investiture à Caernarfon, le 1er juillet 1969. Des militants nationalistes la contestent par des manifestations et des attentats : une partie du pays refuse la <strong>symbolique</strong> de la Couronne.",
+      "The title of <strong>Prince of Wales</strong>, given to the heir to the English throne since 1301, becomes a political stake. Prince Charles, given the title in 1958, spends nine weeks learning Welsh at Aberystwyth before his investiture at Caernarfon on 1 July 1969. The ceremony is contested by nationalist activists, with protests and bombings, and it shows that part of the country rejects the <strong>symbolism</strong> of the Crown."]),
+  ],
+  side=[
+    ('fig', IM + 'galles-conwy.webp', ("Le château de Conwy, aux tours rondes en pierre grise, avec un drapeau gallois au dragon rouge", "Conwy Castle, with round grey stone towers, flying a Welsh flag with the red dragon"),
+       ("Conwy, nord du pays de Galles : le château élevé par Édouard Ier à partir de 1283, pavoisé aujourd'hui du dragon gallois.", "Conwy, north Wales: the castle raised by Edward I from 1283, flying the Welsh dragon today.")),
+    ('texte', ("Le Welsh Not", "The Welsh Not"),
+       [("Pas une politique d'État, mais une <b>pratique de maîtres</b>, surtout avant 1850.", "Not state policy but a <b>practice of teachers</b>, mostly before 1850.")],
+       ("Musée d'histoire du pays de Galles", "National Museum Wales")),
+    ('texte', ("Une chaîne née d'un chantage", "A channel born of a threat"),
+       [("S4C est lancée le <b>1er novembre 1982</b>, après que Gwynfor Evans a menacé de faire une grève de la faim.", "S4C is launched on <b>1 November 1982</b>, after Gwynfor Evans threatened a hunger strike.")],
+       ("Histoire de la télévision galloise", "History of Welsh television")),
+  ],
+  ret=("Annexé en 1536, le pays de Galles perd son droit mais garde sa langue, et il oppose à la Couronne un sentiment national.",
+       "Annexed in 1536, Wales loses its law but keeps its language, and opposes the Crown with a national feeling."),
+),
+dict(
+  t=("Tryweryn : la blessure qui réveille le nationalisme", "Tryweryn: the wound that awakens nationalism"),
+  subs=[
+    (("1965 : un village gallois noyé pour fournir de l'eau à Liverpool", "1965: a Welsh village drowned to supply Liverpool with water"),
+     ["En 1957, une loi privée autorise la ville de Liverpool à construire un barrage dans la vallée de <strong>Tryweryn</strong>, ce qui noie le village gallois de Capel Celyn. Presque tous les députés gallois s'y opposent, mais le Parlement vote la loi, sans demander l'avis des habitants. Le lac est mis en eau en 1965. Pour beaucoup de Gallois, l'épisode prouve qu'un pays <strong>sans pouvoir propre</strong> subit les décisions de Westminster.",
+      "In 1957 a private act authorises the city of Liverpool to build a dam in the <strong>Tryweryn</strong> valley, which drowns the Welsh village of Capel Celyn. Almost all Welsh MPs oppose it, but Parliament passes the act without asking the residents. The reservoir is filled in 1965. For many Welsh people the episode proves that a country <strong>without its own power</strong> must bear the decisions of Westminster."]),
+    (("Gwynfor Evans offre à Plaid Cymru son premier siège", "Gwynfor Evans wins Plaid Cymru its first seat"),
+     ["Fondé en 1925, le parti nationaliste <strong>Plaid Cymru</strong> reste longtemps confidentiel. Son président, Gwynfor Evans, en poste de 1945 à 1981, tire profit de la colère née de Tryweryn : le 14 juillet 1966, il remporte une élection partielle à Carmarthen, après une troisième place au scrutin précédent. Il devient le premier député du parti, battu en 1970, puis réélu de 1974 à 1979.",
+      "Founded in 1925, the nationalist party <strong>Plaid Cymru</strong> long remains obscure. Its president, Gwynfor Evans, in post from 1945 to 1981, benefits from the anger born of Tryweryn: on 14 July 1966 he wins a by-election at Carmarthen, after finishing third at the previous vote. He becomes the party's first MP, loses in 1970, then is re-elected from 1974 to 1979."]),
+    (("« Cofiwch Dryweryn » : un slogan devenu symbole", "“Cofiwch Dryweryn”: a slogan become a symbol"),
+     ["Une inscription peinte sur un mur de Llanrhystud, « <strong>Cofiwch Dryweryn</strong> » (« Souvenez-vous de Tryweryn »), devient le symbole du pays. En février 2019, des inconnus la dégradent, et le mur est ensuite démoli. Pourtant, plus d'une centaine de copies apparaissent partout, jusque dans le Nebraska. En 2005, Liverpool avait déjà présenté ses <strong>excuses</strong> au pays de Galles, quarante ans après le drame.",
+      "An inscription painted on a wall at Llanrhystud, “<strong>Cofiwch Dryweryn</strong>” (“Remember Tryweryn”), becomes the symbol of the country. In February 2019 unknown people deface it, and the wall is later demolished. Yet over a hundred copies appear everywhere, as far as Nebraska. In 2005 Liverpool had already offered its <strong>apology</strong> to Wales, forty years after the tragedy."]),
+  ],
+  side=[
+    ('fig', IM + 'galles-cofiwch-dryweryn.webp', ("Un mur de pierre portant l'inscription peinte en rouge « Cofiwch Dryweryn », au bord d'une route, avec une colline verte derrière", "A stone wall bearing the inscription painted in red “Cofiwch Dryweryn”, beside a road, with a green hill behind"),
+       ("Llanrhystud, Ceredigion : le mur peint « Cofiwch Dryweryn » (« Souvenez-vous de Tryweryn »), devenu un symbole national.", "Llanrhystud, Ceredigion: the painted wall “Cofiwch Dryweryn” (“Remember Tryweryn”), become a national symbol.")),
+    ('pers', IM + 'galles-portrait-evans.webp', ("Portrait de Gwynfor Evans", "Portrait of Gwynfor Evans"),
+       ("<b>Gwynfor Evans</b>, président de Plaid Cymru de 1945 à 1981, mort en 2005", "<b>Gwynfor Evans</b>, president of Plaid Cymru from 1945 to 1981, died in 2005")),
+    ('texte', ("Une cérémonie bâclée", "A perfunctory ceremony"),
+       [("À l'inauguration du barrage, la cérémonie dure <b>moins de trois minutes</b>, et les micros sont coupés.", "At the dam's opening the ceremony lasts <b>less than three minutes</b>, and the microphones are cut.")],
+       ("Histoire de Tryweryn", "History of Tryweryn")),
+  ],
+  ret=("Tryweryn fait comprendre aux Gallois qu'ils n'ont pas de voix : Plaid Cymru y trouve son premier élu.",
+       "Tryweryn makes the Welsh understand that they have no voice: Plaid Cymru finds its first MP in it."),
+),
+dict(
+  t=("La dévolution : de justesse jusqu'au Senedd", "Devolution: by a whisker up to the Senedd"),
+  subs=[
+    (("1979 : les Gallois refusent massivement l'autonomie", "1979: the Welsh overwhelmingly refuse autonomy"),
+     ["Le premier référendum sur une assemblée galloise a lieu le 1er mars 1979, le même jour que celui d'Écosse. Le <strong>non</strong> l'emporte avec près de 80 % des voix, un résultat bien plus net qu'en Écosse. Les Gallois, souvent anglophones dans le Sud industriel, ne voient alors pas l'intérêt d'une assemblée, et beaucoup craignent qu'elle soit dominée par les locuteurs du gallois du Nord et de l'Ouest.",
+      "The first referendum on a Welsh assembly takes place on 1 March 1979, the same day as Scotland's. <strong>No</strong> wins with nearly 80% of the vote, a result far clearer than in Scotland. The Welsh, often English-speaking in the industrial South, then see no point in an assembly, and many fear it would be dominated by Welsh speakers from the North and West."]),
+    (("1997 : un oui à 6 721 voix près", "1997: a yes by 6,721 votes"),
+     ["Après la victoire du Labour en 1997, un second référendum est organisé le 18 septembre. Cette fois, le oui l'emporte d'une marge infime : <strong>6 721 voix</strong> sur plus d'un million de votants. Le comté de Carmarthenshire, bastion de Plaid Cymru, fait pencher la balance avec 65,5 % de oui. L'Assemblée, créée en 1999, reçoit au départ des pouvoirs limités : elle applique des lois votées à Westminster.",
+      "After Labour's victory in 1997 a second referendum is held on 18 September. This time yes wins by a tiny margin: <strong>6,721 votes</strong> out of more than a million voters. The county of Carmarthenshire, a Plaid Cymru stronghold, tips the balance with 65.5% yes. The Assembly, created in 1999, receives limited powers at first: it applies laws passed at Westminster."]),
+    (("Du pouvoir de légiférer au Senedd", "From the power to legislate to the Senedd"),
+     ["La dévolution est un processus, et le pays de Galles l'élargit par étapes. Le 3 mars 2011, un référendum donne le <strong>pouvoir législatif</strong> à l'Assemblée, par 63,5 % de oui, mais avec 35,6 % de participation seulement. Le 6 mai 2020, elle est rebaptisée <strong>Senedd Cymru</strong>, le « Parlement gallois ». Le Senedd vote désormais ses propres lois sur la santé, l'école, les transports ou la langue.",
+      "Devolution is a process, and Wales widens it by stages. On 3 March 2011 a referendum gives the Assembly <strong>legislative power</strong>, by 63.5% yes, but with only 35.6% turnout. On 6 May 2020 it is renamed <strong>Senedd Cymru</strong>, the “Welsh Parliament”. The Senedd now passes its own laws on health, schools, transport or the Welsh language, laws that no longer need Westminster's approval."]),
+  ],
+  side=[
+    ('fig', IM + 'galles-senedd-cardiff.webp', ("Le bâtiment du Senedd à Cardiff, au grand toit en bois incurvé, au sommet d'un large escalier", "The Senedd building in Cardiff, with its large curved wooden roof, at the top of a wide staircase"),
+       ("Cardiff, 30 mars 2014 : le Senedd, siège du Parlement gallois, au bord de la baie de Cardiff.", "Cardiff, 30 March 2014: the Senedd, seat of the Welsh Parliament, on the edge of Cardiff Bay.")),
+    ('pers', IM + 'galles-portrait-morgan.webp', ("Portrait de Rhodri Morgan", "Portrait of Rhodri Morgan"),
+       ("<b>Rhodri Morgan</b>, chef du gouvernement gallois de 2000 à 2009, mort en 2017", "<b>Rhodri Morgan</b>, head of the Welsh government from 2000 to 2009, died in 2017")),
+    ('texte', ("Un bâtiment pour le Parlement", "A building for the Parliament"),
+       [("Le bâtiment du Senedd, ouvert en <b>2006</b>, est l'œuvre de l'architecte Richard Rogers.", "The Senedd building, opened in <b>2006</b>, is the work of the architect Richard Rogers.")],
+       ("Senedd Cymru", "Senedd Cymru")),
+  ],
+  ret=("Refusée en 1979, acceptée de justesse en 1997, la dévolution a fait du Senedd un vrai parlement en vingt ans.",
+       "Refused in 1979, narrowly accepted in 1997, devolution has made the Senedd a real parliament in twenty years."),
+),
+dict(
+  t=("Un pays qui fait ses propres choix", "A country that makes its own choices"),
+  subs=[
+    (("« Clear red water » : un Labour gallois à gauche de Londres", "“Clear red water”: a Welsh Labour to the left of London"),
+     ["Le Labour dirige le gouvernement gallois dès 1999, et <strong>Rhodri Morgan</strong>, son chef de 2000 à 2009, veut se démarquer du New Labour de Tony Blair. Le 11 décembre 2002, à Swansea, il parle d'une « <strong>clear red water</strong> », une eau rouge claire entre le pays de Galles et Londres. Depuis le 1er avril 2007, les ordonnances médicales y sont gratuites, alors qu'elles sont payantes en Angleterre.",
+      "Labour leads the Welsh government from 1999, and <strong>Rhodri Morgan</strong>, its leader from 2000 to 2009, wants to stand apart from Tony Blair's New Labour. On 11 December 2002, in Swansea, he speaks of “<strong>clear red water</strong>” between Wales and London. His policy shows it: since 1 April 2007 medical prescriptions have been free in Wales, whereas they cost money in England."]),
+    (("Don d'organes par défaut et 20 miles à l'heure", "Organ donation by default and 20 miles per hour"),
+     ["Le Senedd peut tester des lois que Londres n'ose pas voter. Depuis le 1er décembre 2015, un Gallois est présumé <strong>donneur d'organes</strong> sauf s'il refuse, une règle imitée ensuite en Angleterre. Le 17 septembre 2023, la vitesse par défaut en zone urbaine passe à <strong>20 miles à l'heure</strong>. Mesure contestée, elle déclenche une pétition de près de 470 000 signatures, la plus signée de l'histoire du Senedd.",
+      "The Senedd can test laws that London dares not pass. Since 1 December 2015 a Welsh resident is presumed to be an <strong>organ donor</strong> unless he refuses, a rule later imitated in England. On 17 September 2023 the default speed limit in built-up areas drops to <strong>20 miles per hour</strong>. A contested measure, it triggers a petition of nearly 470,000 signatures, the most signed in the Senedd's history."]),
+    (("La langue : une loi de 1993 et un objectif d'un million", "The language: a 1993 law and a target of one million"),
+     ["La loi de 1993 place le gallois et l'anglais sur un pied d'égalité dans les services publics, et les panneaux routiers sont bilingues, avec le gallois en premier. Pourtant, le nombre de locuteurs baisse : le recensement de 2021 en compte <strong>17,8 %</strong> de la population, la plus faible part jamais mesurée. Le gouvernement veut atteindre <strong>un million de locuteurs</strong> en 2050, avec une stratégie nommée « A Million and More ».",
+      "The 1993 law puts Welsh and English on an equal footing in public services, and road signs are bilingual, with Welsh first. Yet the number of speakers is falling: the 2021 census counts <strong>17.8%</strong> of the population, the lowest share ever measured. The government wants to reach <strong>one million speakers</strong> by 2050, with a strategy named “A Million and More”."]),
+  ],
+  side=[
+    ('fig', IM + 'galles-panneau-araf-2.webp', ("Un panneau routier bilingue « Araf / Slow » peint sur la chaussée d'une rue de village, devant un radar de vitesse", "A bilingual road marking “Araf / Slow” painted on the road of a village street, in front of a speed sign"),
+       ("Pentyrch, près de Cardiff, 22 septembre 2017 : un panneau bilingue « Araf / Slow » (« Ralentir »), le gallois en premier.", "Pentyrch, near Cardiff, 22 September 2017: a bilingual “Araf / Slow” sign (“Slow down”), Welsh first.")),
+    ('lignes', ("Locuteurs du gallois", "Welsh speakers"),
+       [(("2001", "2001"), ("582 400", "582,400"), 100, '#9db4de'), (("2021", "2021"), ("538 300", "538,300"), 92, '#2b7a2e')],
+       ("Recensements du Royaume-Uni", "UK censuses")),
+    ('texte', ("Une pétition record", "A record petition"),
+       [("La pétition contre les 20 mph reste <b>la plus signée</b> du Senedd.", "The petition against 20 mph is still <b>the most signed</b> in the Senedd.")],
+       ("Senedd Cymru", "Senedd Cymru")),
+  ],
+  ret=("Libre de ses lois, le pays de Galles innove : ordonnances gratuites, dons d'organes, 20 mph, et un million de gallophones en objectif.",
+       "Free to make its laws, Wales innovates: free prescriptions, organ donation, 20 mph, and a target of one million Welsh speakers."),
+),
+dict(
+  t=("Industrie et mémoire : du charbon à Port Talbot", "Industry and memory: from coal to Port Talbot"),
+  subs=[
+    (("Le Sud du pays vit du charbon et de l'acier", "The South of the country lives on coal and steel"),
+     ["Au XIXe siècle, le Sud du pays de Galles devient l'un des grands bassins industriels du monde. Le charbon de ses vallées alimente les chemins de fer et les navires, et il est exporté depuis le port de <strong>Cardiff</strong>. Des milliers de Gallois, mais aussi d'Anglais et d'Irlandais, y trouvent du travail. Cette histoire industrielle explique la force du <strong>Labour</strong> dans ces vallées, bastion du parti pendant plus d'un siècle.",
+      "In the nineteenth century South Wales becomes one of the world's great industrial basins. The coal of its valleys fuels railways and ships, and is exported from the port of <strong>Cardiff</strong>. Thousands of Welsh people, but also English and Irish, find work there. This industrial history explains the strength of <strong>Labour</strong> in these valleys, a stronghold of the party for over a century."]),
+    (("Aberfan, 1966 : la catastrophe qui marque la mémoire", "Aberfan, 1966: the disaster that marks memory"),
+     ["Le 21 octobre 1966, un terril de déchets de charbon glisse sur le village d'<strong>Aberfan</strong> et ensevelit l'école. Cent quarante-quatre personnes meurent, dont cent seize enfants. L'enquête montre que la compagnie nationale des mines connaissait le danger et qu'elle l'avait ignoré. Ce drame reste aujourd'hui le symbole des risques de l'industrie lourde et d'une indifférence de l'État à l'égard des <strong>communautés minières</strong>.",
+      "On 21 October 1966 a tip of coal waste slides onto the village of <strong>Aberfan</strong> and buries the school. One hundred and forty-four people die, including one hundred and sixteen children. The inquiry shows that the National Coal Board knew the danger and had ignored it. The disaster remains today the symbol of the risks of heavy industry and of the state's indifference to <strong>mining communities</strong>."]),
+    (("2024 : le dernier haut fourneau de Port Talbot s'éteint", "2024: the last blast furnace at Port Talbot goes out"),
+     ["Le 30 septembre 2024, le dernier haut fourneau en activité de <strong>Port Talbot</strong>, le numéro 4, est fermé par son propriétaire Tata Steel. Le site, le plus grand producteur d'acier du pays, se prépare à passer aux fours électriques, et des milliers d'emplois sont supprimés, ce qui frappe durement la ville. Cette fermeture marque la fin d'une <strong>époque industrielle</strong>.",
+      "On 30 September 2024 the last working blast furnace at <strong>Port Talbot</strong>, number 4, is shut by its owner Tata Steel. The site, the country's largest steel producer, prepares to move to electric furnaces, and thousands of jobs are cut, which hits the town hard. The site had employed generations of local families, and its closure marks the end of an <strong>industrial era</strong>."]),
+  ],
+  side=[
+    ('texte', ("Le charbon gallois en 1913", "Welsh coal in 1913"),
+       [("En 1913, au sommet de la production, les mines du Sud emploient plus de <b>200 000 hommes</b>.", "In 1913, at the peak of output, the mines of the South employ more than <b>200,000 men</b>.")],
+       ("Histoire industrielle", "Industrial history")),
+    ('texte', ("L'enquête d'Aberfan", "The Aberfan inquiry"),
+       [("Le tribunal met en cause la direction des mines, mais personne n'est puni, et <b>le fonds de secours</b> des familles finance même le déblaiement d'autres terrils.", "The tribunal blames the coal board's management, but nobody is punished, and the families' <b>relief fund</b> even pays to clear other tips.")],
+       ("Tribunal d'Aberfan, 1967", "Aberfan Tribunal, 1967")),
+    ('lignes', ("Port Talbot : l'acier en chiffres", "Port Talbot: steel in numbers"),
+       [(("Emplois supprimés", "Jobs cut"), ("≈ 2 500", "≈ 2,500"), 100, '#2b7a2e'), (("Hauts fourneaux", "Blast furnaces"), ("2 → 0", "2 → 0"), 40, '#9db4de')],
+       ("Tata Steel UK", "Tata Steel UK")),
+  ],
+  ret=("Le charbon a fait la force industrielle du Sud et sa mémoire tragique : après Aberfan, Port Talbot clôt un siècle d'industrie lourde.",
+       "Coal made the industrial strength of the South and its tragic memory: after Aberfan, Port Talbot closes a century of heavy industry."),
+),
+dict(
+  t=("2026 : Plaid Cymru au pouvoir, et l'indépendance ?", "2026: Plaid Cymru in power, and independence?"),
+  subs=[
+    (("7 mai 2026 : la fin d'un siècle de domination travailliste", "7 May 2026: the end of a century of Labour dominance"),
+     ["Le 7 mai 2026, <strong>Plaid Cymru</strong> arrive en tête de l'élection du Senedd avec 35,4 % des voix, devant Reform UK (29,3 %), tandis que le Labour, qui dominait le pays depuis un siècle, s'effondre à 11,1 %. C'est aussi le premier scrutin à la proportionnelle de listes fermées : le Senedd passe à 96 membres. La participation, de 51,7 %, est un <strong>record</strong> pour une élection galloise.",
+      "On 7 May 2026 <strong>Plaid Cymru</strong> comes first in the Senedd election with 35.4% of the vote, ahead of Reform UK (29.3%), while Labour, which had dominated the country for a century, collapses to 11.1%. It is also the first election by closed-list proportional representation: the Senedd rises to 96 members. Turnout, at 51.7%, is a <strong>record</strong> for a Welsh election."]),
+    (("Un gouvernement minoritaire qui avance prudemment", "A minority government that moves carefully"),
+     ["Le 12 mai 2026, <strong>Rhun ap Iorwerth</strong> est élu Premier ministre du pays de Galles, à la tête d'un gouvernement minoritaire : Plaid doit négocier chaque budget avec d'autres partis. En juillet, son budget complémentaire prévoit 20 millions de livres pour les logements sociaux et 40 pour les écoles. Plaid promet aussi une commission sur l'<strong>avenir constitutionnel</strong> du pays, étape qui prépare l'indépendance sans la décider.",
+      "On 12 May 2026 <strong>Rhun ap Iorwerth</strong> is elected First Minister of Wales, at the head of a minority government: Plaid must negotiate every budget with other parties. In July his supplementary budget provides £20 million for social housing and £40 million for schools. Plaid also promises a commission on the country's <strong>constitutional future</strong>, a step that prepares independence without deciding it."]),
+    (("L'indépendance progresse, mais reste minoritaire", "Independence is growing, but remains a minority"),
+     ["L'indépendance gagne du terrain : hors indécis, le soutien passe d'environ 24 % fin 2019 à près de <strong>34 %</strong> début 2026, selon l'Institute for Government. La majorité reste donc contre. Plaid ne prévoit pas de la chercher pendant son premier mandat, et Rhun ap Iorwerth reconnaît que le référendum <strong>appartient à Londres</strong>. Le 14 septembre 2026, les dirigeants indépendantistes se réunissent pourtant à Cardiff.",
+      "Independence is gaining ground: excluding the undecided, support rises from about 24% at the end of 2019 to nearly <strong>34%</strong> in early 2026, according to the Institute for Government. A majority therefore remains against. Plaid does not plan to seek it in its first term, and Rhun ap Iorwerth acknowledges that a referendum <strong>belongs to London</strong>. On 14 September 2026, however, pro-independence leaders meet in Cardiff."]),
+  ],
+  side=[
+    ('fig', IM + 'galles-gouvernement-2026.webp', ("Rhun ap Iorwerth et les membres de son gouvernement posant sur les marches d'un grand bâtiment, devant une porte en bois", "Rhun ap Iorwerth and the members of his government posing on the steps of a large building, in front of a wooden door"),
+       ("Cardiff, 13 mai 2026 : Rhun ap Iorwerth (au centre) et son gouvernement Plaid Cymru sur les marches du siège du gouvernement gallois.", "Cardiff, 13 May 2026: Rhun ap Iorwerth (centre) and his Plaid Cymru government on the steps of the Welsh government headquarters.")),
+    ('lignes', ("Sièges au Senedd, mai 2026", "Seats in the Senedd, May 2026"),
+       [(("Plaid Cymru", "Plaid Cymru"), ("43", "43"), 100, '#2b7a2e'), (("Reform UK", "Reform UK"), ("34", "34"), 79, '#9db4de'), (("Labour", "Labour"), ("9", "9"), 21, '#9db4de')],
+       ("Senedd Research · majorité à 49", "Senedd Research · majority at 49")),
+    ('pers', IM + 'galles-portrait-apiorwerth.webp', ("Portrait de Rhun ap Iorwerth", "Portrait of Rhun ap Iorwerth"),
+       ("<b>Rhun ap Iorwerth</b>, Premier ministre du pays de Galles depuis mai 2026", "<b>Rhun ap Iorwerth</b>, First Minister of Wales since May 2026")),
+  ],
+  ret=("Plaid Cymru gouverne depuis 2026, mais l'indépendance reste minoritaire et dépend de Londres.",
+       "Plaid Cymru has governed since 2026, but independence remains a minority view and depends on London."),
+),
+]
+
+MOTS = [('annexation', "l'annexion, le rattachement"), ('a Welsh speaker', 'un locuteur du gallois'), ('bilingual', 'bilingue'),
+        ('Welsh-medium education', "l'enseignement en gallois"), ('a language revival', "la renaissance d'une langue"), ('law-making powers', 'le pouvoir de voter des lois'),
+        ('a minority government', 'un gouvernement minoritaire'), ('a heartland', 'un bastion, un fief électoral'), ('a grievance', 'un grief, un sentiment d\'injustice'),
+        ('a steelworks', 'une aciérie')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-local-elections-2026.html', img=A + 'uk-local-elections-2026.webp',
+  alt=("Résultats des élections locales britanniques, mai 2026", "Results of the British local elections, May 2026"),
+  meta=("Royaume-Uni · mai 2026", "United Kingdom · May 2026"),
+  titre=("Séisme électoral au Royaume-Uni : Reform UK en tête, Labour en crise", "Electoral earthquake in the United Kingdom: Reform UK ahead, Labour in crisis"),
+  resume=("Le 7 mai 2026, Reform UK gagne les élections locales anglaises ; au pays de Galles, Plaid Cymru arrive en tête du Senedd et met fin à un siècle de <strong>domination travailliste</strong>.",
+          "On 7 May 2026 Reform UK wins the English local elections; in Wales, Plaid Cymru comes first in the Senedd and ends a century of <strong>Labour dominance</strong>."))
+
+SOURCES = [
+  (("nov. 2026", "Nov. 2026"), 'Welsh Government', '#fbe7ea', '#a3122c',
+   ("Le gouvernement gallois garde l'objectif d'<strong>un million de locuteurs</strong> en 2050.",
+    "The Welsh Government keeps its target of <strong>one million speakers</strong> by 2050."),
+   'https://www.gov.wales/sites/default/files/consultations/2026-11/a-million-and-more-welsh-language-strategy.pdf', ("Welsh Government : A Million and More", "Welsh Government: A Million and More")),
+  (("sept. 2026", "Sept. 2026"), 'Senedd Research', '#e4f2ef', '#16705f',
+   ("Plaid Cymru obtient <strong>35,4 %</strong> des voix, avec une participation record de 51,7 %.",
+    "Plaid Cymru wins <strong>35.4%</strong> of the vote, with a record turnout of 51.7%."),
+   'https://research.senedd.wales/research-articles/senedd-election-2026-analysis-of-the-results/', ("Senedd Research : Election 2026 analysis", "Senedd Research: Election 2026 analysis")),
+  (("15 mai 2026", "15 May 2026"), 'Institute for Government', '#e7eefb', '#1d4f9c',
+   ("Hors indécis, l'indépendance passe de 24 % fin 2019 à <strong>environ 34 %</strong>.",
+    "Excluding the undecided, independence rises from 24% at the end of 2019 to <strong>about 34%</strong>."),
+   'https://www.instituteforgovernment.org.uk/explainer/welsh-independence', ("Institute for Government : Welsh independence", "Institute for Government: Welsh independence")),
+]

@@ -88,6 +88,9 @@ Dalyell, Open Media Ltd (After Dark, 1991), CC BY-SA 3.0 ; Southgate, Simon Walk
 CC BY 2.0 ; Saka, Bryan Berlin / WikiPortraits (23 juin 2026), CC BY-SA 4.0.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py anglaise_uk "
+             "(module outils/civi-express/cours/anglaise_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'l-identite-anglaise',
     'surligne': 'rgba(206,17,36,.14)',

@@ -84,6 +84,9 @@ Portraits : Thatcher (thatcher-portrait-thatcher.webp), Johnson (partis-portrait
 May : portrait de la fiche 14 (global-portrait-may.webp), portrait officiel du Parlement par Roger Harris, CC BY 3.0.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py brexit_uk "
+             "(module outils/civi-express/cours/brexit_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-brexit',
     'surligne': 'rgba(0,51,153,.17)',
