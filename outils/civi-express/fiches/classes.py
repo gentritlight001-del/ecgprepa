@@ -79,6 +79,9 @@ le contenu de l'examen (calcul, anglais, raisonnement) ; la lecture « trois cap
 grammar school de Grantham fréquentée par Thatcher.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py classes_uk "
+             "(module outils/civi-express/cours/classes_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'l-education-et-le-systeme-de-classes',
     'surligne': 'rgba(150,200,215,.34)',

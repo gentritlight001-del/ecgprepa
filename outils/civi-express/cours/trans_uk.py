@@ -1,0 +1,217 @@
+"""Cours complet « Les droits trans et la guerre culturelle » (fiche 21 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py trans_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : la Section 28 (premier front), la reconnaissance légale du genre (loi de 2004), l'autodéclaration et le veto de Londres contre l'Écosse, les mineurs (Tavistock, rapport Cass, bloqueurs de puberté), l'arrêt For Women Scotland de 2025 et le code de l'EHRC, la situation de 2026.
+Ne reprend rien de la fiche 25 des États-Unis (Stonewall, sida, Respect for Marriage Act, 303 Creative), ni de la fiche 33 des États-Unis (Buchanan, « woke »), ni de la fiche 09 du Royaume-Uni (référendum de 2014, Holyrood en général).
+"""
+IM = 'images/'
+A = '../../../../actualites/monde/images/'
+
+META = dict(fichier='les-droits-trans-et-la-guerre-culturelle', dossier='royaume-uni',
+  titre=("Les droits trans et la guerre culturelle · Civilisation anglophone", "Trans rights and the culture war · English-speaking civilisation"),
+  og="Les droits trans et la guerre culturelle", photo=IM + 'trans-pride-londres-2023.webp', pays='Royaume-Uni', accent='#4f7cc4', gauche=4,
+  desc=("Cours complet sur les droits trans et la guerre culturelle au Royaume-Uni : de la Section 28 à l'arrêt de 2025 sur le sexe biologique, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=54,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 21', 'Civilisation · United Kingdom · Fiche 21'),
+  h1=("Les droits trans et la guerre culturelle", 'Trans rights and the culture war'),
+  chapo=("Au Royaume-Uni, la place des personnes trans est devenue l'un des sujets les plus <strong>conflictuels</strong> de la vie publique. Le pays a été l'un des premiers d'Europe à reconnaître légalement le changement de genre, en 2004. Vingt ans plus tard, il se demande où placer la frontière entre le droit des personnes trans et celui des femmes, des enfants ou des familles. Ce débat passe par les tribunaux, par Holyrood et par la rue.",
+         "In the United Kingdom, the place of trans people has become one of the most <strong>contentious</strong> subjects of public life. The country was one of the first in Europe to legally recognise a change of gender, in 2004. Twenty years later it asks where to draw the line between the rights of trans people and those of women, children or families. The debate runs through the courts, through Holyrood and through the street."),
+  quote=("« Cette interprétation de la loi sur l'égalité ne retire pas leur protection aux personnes trans, avec ou sans <span style=\"white-space: nowrap\">certificat. »</span>",
+         "“This interpretation of the Equality Act does not remove protection from trans people, with or without a <span style=\"white-space: nowrap\">certificate.”</span>"),
+  qsrc=("Cour suprême du Royaume-Uni, résumé de l'arrêt For Women Scotland, 16 avril 2025 (traduit)", "UK Supreme Court, summary of the For Women Scotland judgment, 16 April 2025"),
+  img=IM + 'trans-pride-londres-2023.webp', pos='45% 50%',
+  alt=("Une foule défile dans une rue de Londres, un grand drapeau trans bleu, rose et blanc levé au premier plan, avec des pancartes", "A crowd marches down a London street, a large blue, pink and white trans flag raised in the foreground, with placards"),
+  cap=("Londres, 8 juillet 2023 : la marche des fiertés trans, « Trans+ Pride », l'une des plus grandes d'Europe.", "London, 8 July 2023: the trans pride march, “Trans+ Pride”, one of the largest in Europe."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un droit ancien, un débat récent", "An old right, a recent debate"), ("La loi de 2004 reconnaît le changement de genre, mais la contestation s'installe quand on parle d'autodéclaration.", "The 2004 law recognises a change of gender, but dispute sets in when self-identification is discussed.")),
+    (("Le droit tranche par étapes", "The law decides in stages"), ("Le blocage de la réforme écossaise, l'affaire Tavistock et l'arrêt de 2025 fixent les limites une à une.", "The blocking of the Scottish reform, the Tavistock case and the 2025 judgment set the limits one by one.")),
+    (("Un conflit entre droits", "A conflict between rights"), ("La question n'est pas d'abolir un droit, mais de savoir comment concilier la protection des personnes trans et les espaces réservés aux femmes.", "The question is not to abolish a right but how to reconcile the protection of trans people with women-only spaces.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("La Section 28, premier front", "Section 28, the first front"),
+  subs=[
+    (("1967-1987 : la loi dépénalise, la société résiste", "1967-1987: the law decriminalises, society resists"),
+     ["En 1967, le Parlement dépénalise les relations entre hommes adultes consentants, mais seulement en privé et en Angleterre et au pays de Galles. La loi ne dit rien de l'<strong>acceptation</strong> sociale. En octobre 1987, au congrès conservateur, Margaret Thatcher déclare que des enfants qui doivent apprendre le respect des valeurs morales traditionnelles apprennent qu'ils ont un droit inaliénable à être homosexuels.",
+      "In 1967 Parliament decriminalises relations between consenting adult men, but only in private and in England and Wales. The law says nothing about social <strong>acceptance</strong>, which remains low. In October 1987, at the Conservative conference, Margaret Thatcher declares that children who need to be taught respect for traditional moral values are being taught that they have an inalienable right to be gay."]),
+    (("1988 : une loi qui interdit de « promouvoir » l'homosexualité", "1988: a law that bans “promoting” homosexuality"),
+     ["La Section 28 d'une loi sur les collectivités locales interdit à celles-ci de <strong>promouvoir</strong> l'homosexualité ou de la présenter, dans les écoles, comme un type de famille acceptable. Aucun enseignant n'est poursuivi, mais la loi provoque une grande peur : des clubs scolaires ferment, des livres disparaissent. Le texte devient un symbole du rejet des personnes homosexuelles et mobilise toute une génération de militants.",
+      "Section 28 of a law on local authorities forbids them to <strong>promote</strong> homosexuality or to present it, in schools, as an acceptable kind of family. No teacher is prosecuted, but the law provokes great fear: school clubs close, books disappear and teachers hesitate to answer pupils. The text becomes a symbol of the rejection of gay people and mobilises a whole generation of activists."]),
+    (("Une abrogation tardive et des excuses", "A late repeal and an apology"),
+     ["La Section 28 est abrogée dès 2000 en Écosse, puis en 2003 en Angleterre et au pays de Galles. En 2009, le chef conservateur David Cameron présente des <strong>excuses</strong> pour cette loi voulue par son propre parti. L'épisode compte pour la suite : il montre que le Royaume-Uni peut revenir sur un texte qu'il juge, après coup, injuste envers une minorité, ce que les militants trans invoqueront ensuite.",
+      "Section 28 is repealed as early as 2000 in Scotland, then in 2003 in England and Wales. In 2009 the Conservative leader David Cameron offers an <strong>apology</strong> for this law wanted by his own party. The episode matters for what follows: it shows that the United Kingdom can reverse a text it judges, after the fact, to have been unfair to a minority, which trans activists will later invoke."]),
+  ],
+  side=[
+    ('fig', IM + 'trans-section28-1988.webp', ("Des militants tiennent une banderole « To be lesbian or not to be » devant des policiers, sur une place d'Amsterdam", "Activists hold a banner “To be lesbian or not to be” in front of police officers, in an Amsterdam square"),
+       ("Amsterdam, place du Dam, 5 juillet 1988 : pendant une visite royale britannique, une banderole proteste contre la Section 28.", "Amsterdam, Dam Square, 5 July 1988: during a British royal visit, a banner protests against Section 28.")),
+    ('pers', IM + 'thatcher-portrait-thatcher.webp', ("Portrait de Margaret Thatcher", "Portrait of Margaret Thatcher"),
+       ("<b>Margaret Thatcher</b>, Première ministre conservatrice de 1979 à 1990", "<b>Margaret Thatcher</b>, Conservative Prime Minister from 1979 to 1990")),
+    ('texte', ("Deux dates de 1988", "Two dates in 1988"),
+       [("Le <b>2 février</b>, des militantes descendent en rappel dans les Lords. Le <b>23 mai</b>, elles envahissent le journal de la BBC.", "On <b>2 February</b>, activists abseil into the Lords. On <b>23 May</b>, they storm the BBC news.")],
+       ("Presse britannique", "British press")),
+  ],
+  ret=("La Section 28 fait de la question homosexuelle un champ de bataille politique, et c'est de ce terrain que viendra la question trans.",
+       "Section 28 turns the gay question into a political battlefield, and it is from this ground that the trans question will come."),
+),
+dict(
+  t=("2004 : la loi sur la reconnaissance du genre", "2004: the Gender Recognition Act"),
+  subs=[
+    (("1970 : un mariage annulé, April Ashley et le sexe « biologique »", "1970: an annulled marriage, April Ashley and “biological” sex"),
+     ["Avant 2004, le droit britannique ne reconnaît pas le changement de sexe. En 1970, dans l'affaire Corbett contre Corbett, un juge déclare nul le mariage de la mannequin <strong>April Ashley</strong>, née homme et opérée à Casablanca, car le sexe se détermine à la naissance selon des critères biologiques. Cette définition va peser pendant trois décennies, et elle revient aujourd'hui, avec l'arrêt de 2025, dans le débat.",
+      "Before 2004 British law does not recognise a change of sex. In 1970, in the case of Corbett v Corbett, a judge declares void the marriage of the model <strong>April Ashley</strong>, born male and operated on in Casablanca, because sex is determined at birth according to biological criteria. This definition will weigh for three decades, and it returns today, with the 2025 judgment, in the debate."]),
+    (("2002 : Strasbourg condamne le Royaume-Uni", "2002: Strasbourg condemns the United Kingdom"),
+     ["Le 11 juillet 2002, dans l'affaire Goodwin, la Cour européenne des droits de l'homme juge, à l'unanimité, que le Royaume-Uni <strong>viole</strong> le droit au respect de la vie privée et le droit de se marier d'une femme trans. Christine Goodwin ne pouvait pas faire corriger son état civil, même après des années de vie dans son genre. Le gouvernement de Tony Blair est obligé d'écrire une loi.",
+      "On 11 July 2002, in the Goodwin case, the European Court of Human Rights rules, unanimously, that the United Kingdom <strong>violates</strong> the right to respect for private life and the right to marry of a trans woman. Christine Goodwin could not have her civil status corrected, even after years of living in her gender. Tony Blair's government is forced to write a law."]),
+    (("Un certificat accordé par un tribunal médical", "A certificate granted by a medical panel"),
+     ["La loi de 2004 sur la reconnaissance du genre permet d'obtenir un <strong>certificat</strong> qui change l'état civil. Il faut prouver un diagnostic de dysphorie de genre et deux années de vie dans le genre choisi, devant une commission. Le système est strict et peu utilisé : moins de dix mille certificats sont délivrés en vingt ans. Beaucoup de personnes trans vivent sans certificat, et les militants jugent la procédure humiliante.",
+      "The 2004 Gender Recognition Act allows one to obtain a <strong>certificate</strong> that changes civil status. One must prove a diagnosis of gender dysphoria and two years of living in the chosen gender, before a panel. The system is strict and little used: fewer than ten thousand certificates are issued in twenty years. Many trans people live without a certificate, and activists judge the procedure humiliating."]),
+  ],
+  side=[
+    ('lignes', ("Combien de personnes ?", "How many people?"),
+       [(("Certificats délivrés, 2005-2025", "Certificates issued, 2005-2025"), ("9 633", "9,633"), 4, '#4f7cc4'), (("Identité différente du sexe de naissance, recensement 2021", "Gender identity different from sex at birth, 2021 census"), ("262 000", "262,000"), 100, '#9db4de')],
+       ("Gender Recognition Panel, ONS", "Gender Recognition Panel, ONS")),
+    ('texte', ("Une minorité mal mesurée", "A poorly measured minority"),
+       [("Le recensement de 2021 compte <b>0,5 %</b> de personnes concernées, un chiffre jugé incertain par l'ONS.", "The 2021 census counts <b>0.5%</b> of people concerned, a figure the ONS judges uncertain.")],
+       ("ONS, 2025", "ONS, 2025")),
+    ('texte', ("L'opinion en 2025", "Opinion in 2025"),
+       [("<b>34 %</b> des Britanniques acceptent de changer de sexe à l'état civil, <b>48 %</b> s'y opposent.", "<b>34%</b> of Britons accept changing sex on civil status, <b>48%</b> oppose it.")],
+       ("YouGov, 11 février 2025", "YouGov, 11 February 2025")),
+  ],
+  ret=("Le Royaume-Uni reconnaît le changement de genre en 2004, mais par une procédure médicale que peu de personnes utilisent.",
+       "The United Kingdom recognises change of gender in 2004, but through a medical procedure few people use."),
+),
+dict(
+  t=("L'autodéclaration et le veto de Londres", "Self-identification and London's veto"),
+  subs=[
+    (("2018-2020 : la consultation abandonnée", "2018-2020: the abandoned consultation"),
+     ["Une proposition revient dans le débat : permettre à chacun de déclarer son genre sans diagnostic médical, c'est l'<strong>autodéclaration</strong>. En 2018, le gouvernement britannique lance une consultation sur la réforme de la loi de 2004. Il l'abandonne en septembre 2020, sous la plume de la ministre Liz Truss, et choisit seulement de baisser le prix du certificat. Le débat reste ouvert, et il se déplace en Écosse.",
+      "A proposal returns to the debate: letting everyone declare their gender without a medical diagnosis, that is <strong>self-identification</strong>. In 2018 the British government launches a consultation on reform of the 2004 law. It abandons it in September 2020, through minister Liz Truss, and chooses only to lower the price of the certificate. The debate remains open, and it moves to Scotland."]),
+    (("Décembre 2022 : Holyrood vote la réforme", "December 2022: Holyrood passes the reform"),
+     ["Le Parlement écossais, dominé par le SNP de Nicola Sturgeon, adopte sa propre réforme le 22 décembre 2022, par 86 voix contre 39. La loi supprime le <strong>diagnostic</strong> médical, la déclaration devient une déclaration sur l'honneur après un délai de réflexion, et l'âge minimum tombe à seize ans. Les opposants, dont des députés du SNP, craignent des abus et une atteinte aux espaces réservés aux femmes.",
+      "The Scottish Parliament, dominated by Nicola Sturgeon's Scottish National Party, adopts its own reform on 22 December 2022, by 86 votes to 39. The law removes the medical <strong>diagnosis</strong>, the declaration becomes a sworn statement after a reflection period, and the minimum age falls to sixteen. Opponents, including SNP members, fear abuses and an attack on women-only spaces."]),
+    (("17 janvier 2023 : Londres utilise son veto pour la première fois", "17 January 2023: London uses its veto for the first time"),
+     ["Le 17 janvier 2023, le gouvernement britannique utilise pour la première fois l'<strong>article 35</strong> de la loi sur l'Écosse : il bloque la loi écossaise, qui ne peut pas être promulguée. La Haute Cour d'Écosse, en décembre 2023, confirme la légalité du blocage, et le gouvernement écossais renonce à faire appel. La réforme ne verra pas le jour, et la question de l'autodéclaration reste réservée à Londres.",
+      "On 17 January 2023 the British government uses for the first time <strong>section 35</strong> of the Scotland Act: it blocks the Scottish law, which cannot be given royal assent. The Scottish Court of Session, in December 2023, confirms the lawfulness of the block, and the Scottish government gives up appealing. The reform will not see the light of day, and the question of self-identification remains reserved to London."]),
+  ],
+  side=[
+    ('fig', IM + 'trans-marche-2023.webp', ("Une foule marche dans une rue de Londres avec des drapeaux trans et des pancartes contre le blocage de la réforme", "A crowd marches in a London street with trans flags and placards against the blocking of the reform"),
+       ("Londres, 21 janvier 2023 : de Downing Street à Hyde Park, une marche contre le blocage de la réforme écossaise.", "London, 21 January 2023: from Downing Street to Hyde Park, a march against the blocking of the Scottish reform.")),
+    ('pers', IM + 'ecosse-portrait-sturgeon.webp', ("Portrait de Nicola Sturgeon", "Portrait of Nicola Sturgeon"),
+       ("<b>Nicola Sturgeon</b>, Première ministre d'Écosse de 2014 à 2023", "<b>Nicola Sturgeon</b>, First Minister of Scotland from 2014 to 2023")),
+    ('texte', ("L'affaire Isla Bryson", "The Isla Bryson case"),
+       [("En <b>janvier 2023</b>, une personne trans condamnée pour deux viols est placée dans une prison de femmes puis transférée.", "In <b>January 2023</b>, a trans person convicted of two rapes is placed in a women's prison then transferred.")],
+       ("Presse écossaise", "Scottish press")),
+  ],
+  ret=("L'Écosse veut simplifier la reconnaissance du genre, Londres bloque : un conflit de compétences devient un conflit de valeurs.",
+       "Scotland wants to simplify gender recognition, London blocks: a conflict of powers becomes a conflict of values."),
+),
+dict(
+  t=("Les mineurs : Tavistock et le rapport Cass", "Minors: Tavistock and the Cass review"),
+  subs=[
+    (("Un service saturé et un procès", "An overwhelmed service and a trial"),
+     ["Dans les années 2010, le nombre de jeunes envoyés au service du <strong>Tavistock</strong>, la clinique nationale pour les mineurs en questionnement de genre, augmente fortement. En 2020, une jeune femme, Keira Bell, qui avait reçu des bloqueurs de puberté à seize ans puis regretté sa transition, saisit la justice. La Haute Cour lui donne raison en première instance, mais la Cour d'appel renverse la décision en septembre 2021.",
+      "In the 2010s the number of young people sent to the <strong>Tavistock</strong> service, the national clinic for minors questioning their gender, rises sharply. In 2020 a young woman, Keira Bell, who had received puberty blockers at sixteen then regretted her transition, goes to court. The High Court rules for her at first instance, but the Court of Appeal reverses the decision in September 2021."]),
+    (("10 avril 2024 : le rapport Cass", "10 April 2024: the Cass review"),
+     ["Le service de santé commande une enquête à la pédiatre Hilary Cass. Son rapport final, publié le 10 avril 2024, juge que les preuves en faveur des traitements hormonaux pour les mineurs sont <strong>faibles</strong>. Il recommande une approche plus prudente et plus large, qui ne se limite pas à la médecine. Le service du Tavistock ferme en mars 2024 : il est remplacé par des centres régionaux.",
+      "The health service commissions an inquiry from the paediatrician Hilary Cass. Her final report, published on 10 April 2024, judges the evidence in favour of hormone treatments for minors to be <strong>weak</strong>. It recommends a more cautious and broader approach, not limited to medicine. The Tavistock service closes in March 2024: it is replaced by regional centres."]),
+    (("Les bloqueurs de puberté : interdits, puis essai clinique", "Puberty blockers: banned, then a clinical trial"),
+     ["Après le rapport, le ministère de la Santé interdit la prescription de <strong>bloqueurs de puberté</strong> hors recherche, d'abord en urgence puis de façon indéfinie, avec un réexamen prévu en 2027. Un essai clinique, baptisé Pathways, est autorisé par la Haute Cour le 31 juillet 2026. Le débat reste vif : l'opinion soutient cette prudence, mais des familles et des médecins jugent la mesure trop dure.",
+      "After the report the health ministry bans the prescription of <strong>puberty blockers</strong> outside research, first on an emergency basis then indefinitely, with a review planned for 2027. A clinical trial, named Pathways, is authorised by the High Court on 31 July 2026. The debate remains heated: opinion backs this caution, but families and doctors judge the measure too harsh."]),
+  ],
+  side=[
+    ('fig', IM + 'trans-tavistock.webp', ("La statue de Freud, assise, devant la façade d'un bâtiment de brique", "The statue of Freud, seated, in front of the facade of a brick building"),
+       ("Londres, avril 2010 : la statue de Freud devant la Tavistock Clinic, qui a abrité jusqu'en 2024 le service national pour les jeunes.", "London, April 2010: the statue of Freud in front of the Tavistock Clinic, which housed until 2024 the national service for young people.")),
+    ('pers', IM + 'trans-portrait-cass.webp', ("Portrait de Hilary Cass", "Portrait of Hilary Cass"),
+       ("<b>Hilary Cass</b>, pédiatre, autrice du rapport de 2024", "<b>Hilary Cass</b>, paediatrician, author of the 2024 report")),
+    ('texte', ("L'opinion sur les bloqueurs", "Opinion on blockers"),
+       [("<b>75 %</b> des Britanniques sont opposés aux bloqueurs de puberté avant 16 ans.", "<b>75%</b> of Britons are opposed to puberty blockers before 16.")],
+       ("YouGov, 11 février 2025", "YouGov, 11 February 2025")),
+  ],
+  ret=("Pour les mineurs, le Royaume-Uni choisit la prudence : un service fermé, des bloqueurs interdits hors recherche.",
+       "For minors the United Kingdom chooses caution: a closed service, blockers banned outside research."),
+),
+dict(
+  t=("16 avril 2025 : l'arrêt sur le sexe biologique", "16 April 2025: the judgment on biological sex"),
+  subs=[
+    (("Une affaire née d'une loi écossaise sur les conseils publics", "A case born of a Scottish law on public boards"),
+     ["L'arrêt vient d'une affaire écossaise. Une loi de 2018 impose un quota de femmes dans les conseils d'administration publics, et le gouvernement écossais précise que les femmes trans avec un <strong>certificat</strong> y comptent. Le collectif For Women Scotland conteste cette lecture et perd en 2022 puis en 2023, avant de porter l'affaire devant la Cour suprême. Le litige porte sur un mot : le mot « femme » dans la loi sur l'égalité.",
+      "The judgment comes from a Scottish case. A 2018 law imposes a quota of women on public boards, and the Scottish government specifies that trans women with a <strong>certificate</strong> count. The group For Women Scotland challenges this reading and loses in 2022 then in 2023, before taking the case to the Supreme Court. The dispute turns on one word: the word “woman” in the Equality Act."]),
+    (("Cinq juges, une décision unanime", "Five judges, a unanimous decision"),
+     ["Le 16 avril 2025, les cinq juges de la Cour suprême décident à l'unanimité que, dans la loi de 2010 sur l'égalité, le mot « sexe » désigne le <strong>sexe biologique</strong>. Un certificat de reconnaissance ne change donc pas le sexe au sens de cette loi. Mais la Cour précise aussitôt que les personnes trans, avec ou sans certificat, restent protégées contre la discrimination et le harcèlement.",
+      "On 16 April 2025 the five Supreme Court judges decide unanimously that, in the 2010 Equality Act, the word “sex” means <strong>biological sex</strong>. A recognition certificate therefore does not change sex in the sense of that law. But the Court immediately specifies that trans people, with or without a certificate, remain protected against discrimination and harassment."]),
+    (("Un code de l'EHRC pour les services en 2026", "An EHRC code for services in 2026"),
+     ["L'arrêt oblige à revoir les règles. Le code de l'organisme chargé de l'égalité, l'EHRC, entre en vigueur le 5 août 2026 : les services non mixtes, comme les vestiaires ou les refuges, peuvent être fondés sur le <strong>sexe biologique</strong>. La protection des personnes trans contre la discrimination reste en place, mais les associations y voient une exclusion de fait, alors que d'autres saluent une clarification.",
+      "The judgment forces a review of practical rules. The code of the equality body, the EHRC, comes into force on 5 August 2026: single-sex services, such as toilets, changing rooms or refuges, may be based on <strong>biological sex</strong>. Protection of trans people against discrimination remains in place, but charities see de facto exclusion, while others welcome a clarification."]),
+  ],
+  side=[
+    ('fig', IM + 'trans-aberdeen-2025.webp', ("Une manifestation devant un bâtiment de granit, avec des drapeaux trans et des pancartes", "A demonstration in front of a granite building, with trans flags and placards"),
+       ("Aberdeen, 20 avril 2025 : devant Marischal College, une manifestation contre l'arrêt rendu quatre jours plus tôt.", "Aberdeen, 20 April 2025: in front of Marischal College, a demonstration against the judgment handed down four days earlier.")),
+    ('pers', IM + 'trans-portrait-rowling.webp', ("Portrait de J. K. Rowling", "Portrait of J. K. Rowling"),
+       ("<b>J. K. Rowling</b>, romancière, qui a financé une partie de l'action de For Women Scotland", "<b>J. K. Rowling</b>, novelist, who helped finance part of For Women Scotland's action")),
+    ('texte', ("Une affaire voisine", "A neighbouring case"),
+       [("Le <b>10 juin 2021</b>, un tribunal du travail juge que les opinions « critiques du genre » de Maya Forstater sont protégées.", "On <b>10 June 2021</b>, an employment tribunal rules that Maya Forstater's “gender-critical” views are protected.")],
+       ("Employment Appeal Tribunal", "Employment Appeal Tribunal")),
+  ],
+  ret=("La Cour suprême fixe le sens d'un mot, mais ne règle pas la question : comment concilier deux protections.",
+       "The Supreme Court fixes the meaning of a word, but does not settle the question: how to reconcile two protections."),
+),
+dict(
+  t=("2026 : un débat qui reste ouvert", "2026: a debate that remains open"),
+  subs=[
+    (("Des crimes de haine en légère baisse", "Hate crimes slightly down"),
+     ["Les statistiques officielles disent que la situation n'est pas figée. Dans l'année qui s'achève en mars 2026, la police enregistre en Angleterre et au pays de Galles <strong>moins de crimes de haine</strong> visant des personnes trans que l'année précédente. La baisse reste modeste, et elle ne dit pas ce que vivent les personnes concernées. Elle confirme seulement que la violence n'augmente pas, alors que le débat public est tendu.",
+      "Official statistics say the situation is not frozen. In the year ending March 2026 the police record in England and Wales <strong>fewer hate crimes</strong> targeting trans people than the previous year. The fall remains modest, and it does not say what those concerned experience. It only confirms that violence is not increasing, even though the public debate is tense."]),
+    (("Burnham et l'interdiction des thérapies de conversion", "Burnham and the ban on conversion therapy"),
+     ["Le Premier ministre Andy Burnham promet, le 2 décembre 2026, une loi qui interdit les <strong>thérapies de conversion</strong> y compris pour les personnes trans. Un projet de loi est soumis à un examen préalable par les parlementaires. L'engagement répond à une demande ancienne des associations, qui veulent que les personnes trans soient protégées comme les autres. Il laisse en suspens la question des espaces non mixtes.",
+      "Prime Minister Andy Burnham promises, on 2 December 2026, a law that bans <strong>conversion therapy</strong> including for trans people. A bill has been submitted to pre-legislative scrutiny by MPs. The commitment answers a long-standing demand of charities, who want trans people protected like everyone else. It leaves open the question of single-sex spaces."]),
+    (("Un débat qui dépasse le Royaume-Uni", "A debate that goes beyond the United Kingdom"),
+     ["Le Royaume-Uni n'est pas seul. En octobre 2026, la Hongrie abroge les dispositions anti-LGBTQ de la loi de 2021 voulue par Viktor Orbán, qui visaient à protéger les <strong>enfants</strong>. Aux États-Unis, des États légifèrent aussi sur les mineurs et les sports. Partout, la bataille oppose deux conceptions de la protection, celle des personnes trans et celle de l'enfance, et le Royaume-Uni cherche encore sa voie.",
+      "The United Kingdom is not alone. In October 2026 Hungary repeals the anti-LGBTQ provisions of the 2021 law pushed by Viktor Orbán, which aimed to protect <strong>children</strong>. In the United States states also legislate on minors and sports. Everywhere the battle sets two conceptions of protection against each other, that of trans people and that of childhood, and the United Kingdom is still looking for its way."]),
+  ],
+  side=[
+    ('lignes', ("Crimes de haine transphobes", "Transphobic hate crimes"),
+       [(("Année à mars 2025", "Year to March 2025"), ("4 120", "4,120"), 100, '#9db4de'), (("Année à mars 2026", "Year to March 2026"), ("3 955", "3,955"), 96, '#4f7cc4')],
+       ("Home Office, 8 octobre 2026", "Home Office, 8 October 2026")),
+    ('texte', ("Un projet de loi en préparation", "A bill in preparation"),
+       [("Le texte du projet de loi est publié en <b>juin 2026</b>.", "The text of the bill is published in <b>June 2026</b>.")],
+       ("PinkNews, 2 décembre 2026", "PinkNews, 2 December 2026")),
+    ('texte', ("Hongrie, octobre 2026", "Hungary, October 2026"),
+       [("Le Parlement hongrois abroge les dispositions anti-LGBTQ de la loi de <b>2021</b>.", "The Hungarian Parliament repeals the anti-LGBTQ provisions of the <b>2021</b> law.")],
+       ("Presse hongroise", "Hungarian press")),
+  ],
+  ret=("En 2026, le débat n'est pas clos : le droit protège les personnes trans, mais fixe la limite avec d'autres droits.",
+       "In 2026 the debate is not closed: the law protects trans people but sets the limit with other rights."),
+),
+]
+
+MOTS = [('biological sex', 'le sexe biologique'), ("to change one's legal gender", "changer de sexe à l'état civil"),
+        ('a gender recognition certificate', 'un certificat de reconnaissance de genre'), ('self-identification (self-ID)', "l'autodéclaration du genre"),
+        ('gender dysphoria', 'la dysphorie de genre'), ('gender-critical', 'critique du genre (« gender critical »)'),
+        ('single-sex spaces', 'les espaces non mixtes'), ('puberty blockers', 'les bloqueurs de puberté'),
+        ('conversion therapy', 'les thérapies de conversion'), ('transphobia', 'la transphobie')]
+
+ARTICLE = dict(href='../../../../actualites/monde/articles/hongrie-abrogation-loi-anti-lgbt.html', img=A + 'hongrie-abrogation-loi-anti-lgbt.webp',
+  alt=("Péter Magyar parle à un pupitre du parti Tisza, devant une rangée de drapeaux hongrois", "Péter Magyar speaks at a lectern of the Tisza party, in front of a row of Hungarian flags"),
+  meta=("Hongrie · octobre 2026", "Hungary · October 2026"),
+  titre=("Hongrie : le Parlement abroge les dispositions anti-LGBTQ de la loi de 2021 voulue par Orbán", "Hungary: Parliament repeals the anti-LGBTQ provisions of the 2021 law pushed by Orbán"),
+  resume=("En Europe, la Hongrie revient en 2026 sur la loi d'Orbán qui visait les LGBTQ+ : la même bataille de valeurs qu'au Royaume-Uni, menée ici <strong>au nom des enfants</strong>.",
+          "In Europe, Hungary backtracks in 2026 on Orbán's law aimed at LGBTQ+ people: the same battle of values as in the United Kingdom, fought here <strong>in the name of children</strong>."))
+
+SOURCES = [
+  (("2 déc. 2026", "2 Dec. 2026"), 'PinkNews', '#e4eef8', '#1d4f8a',
+   ("Andy Burnham promet une interdiction des thérapies de conversion qui <strong>inclut</strong> les personnes trans.",
+    "Andy Burnham pledges a conversion therapy ban that <strong>includes</strong> trans people."),
+   'https://www.thepinknews.com/2026/12/02/burnham-conversion-therapy-ban-2026/', ("PinkNews : Burnham pledges a trans-inclusive ban", "PinkNews: Burnham pledges a trans-inclusive ban")),
+  (("8 oct. 2026", "8 Oct. 2026"), 'Home Office', '#e6f3ef', '#16674f',
+   ("Les crimes de haine transphobes baissent de <strong>4 %</strong> dans l'année à mars 2026.",
+    "Transphobic hate crimes fall by <strong>4%</strong> in the year to March 2026."),
+   'https://www.gov.uk/government/statistics/hate-crime-england-and-wales-year-ending-march-2026/hate-crime-england-and-wales-year-ending-march-2026', ("Home Office : hate crime, England and Wales, 2026", "Home Office: hate crime, England and Wales, 2026")),
+  (("5 août 2026", "5 Aug. 2026"), 'Lewis Silkin', '#fbeee0', '#9a4a0c',
+   ("Le nouveau code de l'EHRC permet des services <strong>non mixtes</strong> fondés sur le sexe biologique.",
+    "The new EHRC code allows <strong>single-sex</strong> services based on biological sex."),
+   'https://www.lewissilkin.com/insights/2026/08/05/the-new-ehrc-code-of-practice-for-service-providers-what-does-it-mean-for-single-sex-services', ("Lewis Silkin : the new EHRC code for services", "Lewis Silkin: the new EHRC code for services")),
+]

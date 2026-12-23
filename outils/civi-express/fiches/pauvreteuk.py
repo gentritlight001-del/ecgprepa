@@ -89,6 +89,9 @@ rowntree.jpg », PD-UK-unknown ; copie de la Rowntree Society) ; Rashford, Egghe
 Commons, « Marcus Rashford.jpg ») ; Blair et Sunak : portraits déjà sur le site (fiches 04 et 18).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py pauvrete_uk "
+             "(module outils/civi-express/cours/pauvrete_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-pauvrete-et-le-cout-de-la-vie',
     'surligne': 'rgba(230,140,110,.3)',

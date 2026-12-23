@@ -82,6 +82,9 @@ Portraits : Beveridge et Attlee recadrés des photos de la fiche (domaine public
 (members-api.parliament.uk), CC BY 3.0.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py welfare_uk "
+             "(module outils/civi-express/cours/welfare_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-welfare-state-et-l-austerite',
     'surligne': 'rgba(200,160,60,.26)',
