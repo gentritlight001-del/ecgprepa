@@ -12,10 +12,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-12-23",
-  "img": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp",
-  "photo": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp",
+  "maj": "2026-12-24",
+  "img": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp",
+  "photo": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-24",
+    "nom": "Jour 5 · Senate Confirms Over 100 Trump Nominees Before Handing Power to Democrats",
+    "n": 30,
+    "date": "2026-12-24",
+    "img": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp"
+   },
    {
     "id": "2026-12-23",
     "nom": "Jour 4 · Cuba Is a “Failed State,” Says Rubio as Washington Tightens the Screws",
@@ -45,8 +52,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
    }
   ],
-  "n": 116,
-  "v": "e46c6a4979"
+  "n": 145,
+  "v": "4c0513598d"
  },
  {
   "id": "espagnol",
