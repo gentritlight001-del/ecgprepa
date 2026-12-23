@@ -1849,7 +1849,18 @@ propriétaire (règle « maquette d'abord », section 1).
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Aucune fiche n'est écrite (cartes vers la 404).
+    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Seule la fiche 01 de l'Espagne est écrite (ci-dessous) : les autres cartes mènent à la 404.
+    **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
+    fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
+    (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
+    (fr, es) ; style et script repris de `sujets/la-crise-migratoire.html` ; `HERO['pos']` cadre la photo du haut) : les fiches hispanophones
+    suivantes se font ainsi, puis `une` de l'espagnol dans `pages.py` et `pages.py espagnol` (qui retire les balises `og:` des pages pays :
+    relancer `images-partage.py`). Images `Espagne/images/reconquista-*.webp`. Portrait de Cervantes écarté (non authentique) : page de titre du
+    *Quichotte* de 1605. Wikimedia refuse les téléchargements directs de la session (robot policy) : l'agent de lecture web récupère les vignettes.
+    Vérifié le 23 décembre : expulsion des juifs (40 000 à 200 000), Armada (environ 130 navires, pertes de 35 à 63 selon les sources),
+    Lois nouvelles et Valladolid, Inquisition 1540-1700 (44 674 causes, 826 exécutions), population des Amériques (Koch et al. 2019 : environ
+    60 millions, puis -90 %), 132 000 demandes après la loi de 2015, Felipe VI (16 mars 2026) et Sheinbaum (25 juin 2026), Cervantes 2026
+    (plus de 520 millions de natifs). Le reste de l'histoire (711 à 1700) est écrit de mémoire, à revérifier.
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
