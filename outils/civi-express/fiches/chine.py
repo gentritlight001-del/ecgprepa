@@ -44,6 +44,10 @@ domaine public ; légende de la marine datée du 5, métadonnées du 4) ; Trump 
 Torok, Maison-Blanche, domaine public). La photo de la poignée de main Nixon-Mao a été écartée : ses métadonnées l'attribuent à AP.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py chine "
+              "(module outils/civi-express/cours/chine.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
+
 FICHE = {
     'slug': 'les-relations-avec-la-chine',
     'surligne': 'rgba(222,41,16,.17)',
