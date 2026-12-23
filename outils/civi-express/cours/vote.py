@@ -1,0 +1,221 @@
+"""Cours complet « Le droit de vote et le découpage des circonscriptions » (fiche 14 des États-Unis), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py vote`. Notes de vérification : voir CLAUDE.md.
+Périmètre : les règles de vote fixées par les États, l'arrêt Shelby County et ses suites, le redécoupage des circonscriptions (de Gerry à la guerre
+des cartes de 2025), le vote des condamnés, faciliter ou durcir l'accès au vote. Rien du Voting Rights Act de 1965, de Selma ni de l'arrêt
+Callais (fiche 03), des 19e et 26e amendements (fiche 07), du collège électoral (fiche 12), de l'argent des campagnes (fiche 13).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-droit-de-vote-et-le-decoupage-des-circonscriptions',
+  titre=("Le droit de vote et le découpage des circonscriptions · Civilisation anglophone", "Voting rights and redistricting · Civilisation anglophone"),
+  og="Le droit de vote et le découpage des circonscriptions", photo=IM + 'vote-panneau-madison.webp', pays='États-Unis', accent='#1f6fa5', gauche=4,
+  desc=("Cours complet sur le droit de vote aux États-Unis : des règles fixées par chaque État, l'arrêt Shelby County et la pièce d'identité, le gerrymandering de Gerry à la guerre des cartes de 2025, "
+        "le vote des anciens condamnés, faciliter ou durcir l'accès au scrutin, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=60,
+  kick=('Civilisation anglophone · États-Unis · Fiche 14', 'Civilisation · United States · Fiche 14'),
+  h1=("Le droit de vote et le découpage des circonscriptions", 'Voting rights and redistricting'),
+  chapo=("Aux États-Unis, voter n'obéit pas aux mêmes règles partout. Chaque État fixe les siennes : <strong>inscription</strong> sur les listes, pièce d'identité, vote anticipé ou par correspondance. Et tous les dix ans, ce sont souvent les élus eux-mêmes qui redessinent les <strong>circonscriptions</strong>. Qui peut voter, et dans quelle carte : deux sujets au cœur des <strong>batailles politiques</strong> américaines.",
+         "In the United States, voting does not follow the same rules everywhere. Each state sets its own: <strong>registration</strong>, ID, early or mail-in voting. And every ten years it is often the elected officials themselves who redraw the <strong>districts</strong>. Who can vote, and within which map: two subjects at the heart of American <strong>political battles</strong>."),
+  quote=("« Les législateurs représentent des personnes, pas des arbres ni des <span style=\"white-space: nowrap\">hectares. »</span>",
+         "“Legislators represent people, not trees or <span style=\"white-space: nowrap\">acres.”</span>"),
+  qsrc=("Earl Warren, président de la Cour suprême, arrêt Reynolds v. Sims, 15 juin 1964 (traduit)",
+        "Chief Justice Earl Warren, Reynolds v. Sims, Supreme Court, 15 June 1964"),
+  img=IM + 'vote-panneau-madison.webp',
+  alt=("Une porte vitrée sur laquelle est gravé le sceau « City of Madison, Wisconsin », avec une petite flèche bleue marquée « Vote » sur la gauche", "A glass door etched with the seal of “City of Madison, Wisconsin”, with a small blue arrow marked “Vote” on the left"),
+  cap=("Madison (Wisconsin), 31 octobre 2022 : un panneau « Vote » indique le bureau de vote anticipé, une semaine avant les élections de mi-mandat.",
+       "Madison (Wisconsin), 31 October 2022: a “Vote” sign points to the early voting site, a week before the midterms."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Cinquante systèmes de vote", "Fifty voting systems"), ("Chaque État organise ses élections : inscription, pièce d'identité, vote par la poste, bureaux de vote, tout varie d'un État à l'autre.", "Each state runs its own elections: registration, ID, mail-in voting, polling places, everything varies from one state to the next.")),
+    (("Les élus dessinent leurs électeurs", "Officials draw their own voters"), ("Le parti au pouvoir trace souvent les circonscriptions à son avantage, et depuis 2019 aucun tribunal fédéral ne s'en mêle.", "The party in power often draws districts to its own advantage, and since 2019 no federal court gets involved.")),
+    (("Faciliter ou durcir l'accès au vote", "Easing or tightening access to the vote"), ("Depuis 2013, les États républicains durcissent les règles et les démocrates les assouplissent : la bataille continue en 2028.", "Since 2013 Republican states have tightened the rules and Democratic states have loosened them: the battle continues into 2028.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Chaque État organise lui-même le vote", "Each state runs its own vote"),
+  subs=[
+    (("La Constitution laisse les élections aux États", "The Constitution leaves elections to the states"),
+     ["La Constitution ne dit presque rien de la manière de voter : elle laisse aux <strong>États</strong> le soin d'organiser les élections. Dès 1865, <strong>Frederick Douglass</strong>, ancien esclave devenu orateur, répète que l'esclavage n'est pas aboli tant que les Noirs n'ont pas le bulletin de vote. Le 15e amendement lui donne en partie raison en 1870 : on ne peut plus refuser le vote pour des raisons de race, mais chaque État reste libre de fixer <strong>tout le reste</strong>. Il existe donc <strong>cinquante systèmes</strong> différents.",
+      "The Constitution says almost nothing about how to vote: it leaves it to the <strong>states</strong> to organise elections. As early as 1865, <strong>Frederick Douglass</strong>, a former slave turned orator, repeats that slavery is not abolished as long as Black men lack the ballot. The 15th amendment partly proves him right in 1870: the vote can no longer be denied on grounds of race, but each state remains free to set <strong>everything else</strong>. There are therefore <strong>fifty different systems</strong>."]),
+    (("Le Dakota du Nord n'a pas de listes, l'Oregon vote par la poste", "North Dakota has no voter rolls, Oregon votes by mail"),
+     ["Les écarts sont spectaculaires. <strong>Le Dakota du Nord</strong> n'a pas de listes électorales : le jour du scrutin, on montre une pièce d'identité et on vote. Ailleurs, il faut s'inscrire des semaines à l'avance. En <strong>Oregon</strong>, personne ne se déplace : depuis la mesure approuvée par les électeurs en 1998, chacun reçoit son bulletin par la poste et le renvoie de chez lui, alors que d'autres États limitent ce même vote par correspondance. Le droit de vote est le même sur le papier, <strong>pas sa pratique</strong>.",
+      "The differences are striking. <strong>North Dakota</strong> has no voter rolls: on election day people show an ID and vote. Elsewhere one must register weeks in advance. In <strong>Oregon</strong> nobody goes anywhere: since a measure approved by voters in 1998, everyone receives a ballot in the mail and returns it from home, while other states restrict that same mail-in voting. The right to vote is the same on paper, <strong>not its practice</strong>."]),
+    (("Voter est un acte exigeant, et la participation reste faible", "Voting is demanding, and turnout stays low"),
+     ["Voter demande un effort. L'élection a lieu un mardi ouvré, il faut souvent s'être inscrit longtemps avant, et dans certaines villes les files d'attente durent des heures. Les Américains qui <strong>ne votent pas</strong> sont donc nombreux : même à l'élection présidentielle, une part importante des citoyens reste chez elle, et bien davantage aux élections de mi-mandat. <strong>Chaque règle de procédure</strong> a ainsi un effet sur le résultat, et c'est pourquoi les partis se battent sur des détails que d'autres démocraties règlent en une loi.",
+      "Voting takes effort. The election falls on a working Tuesday, one often has to register long before, and in some cities the queues last hours. Many Americans therefore <strong>do not vote</strong>: even at the presidential election a large share of citizens stays home, and far more at the midterms. <strong>Every procedural rule</strong> thus affects the outcome, which is why the parties fight over details that other democracies settle in a single law."]),
+  ],
+  side=[
+    ('fig', IM + 'vote-15e-amendement-1870-2.webp', ("Estampe en couleurs entourée d'un cadre doré, avec au centre un défilé devant un grand bâtiment et, tout autour, des médaillons de portraits", "Colour print in a gilded frame, with a parade in front of a large building at the centre and portrait medallions all around"),
+       ("New York, 1870 : estampe de Thomas Kelly qui célèbre le 15e amendement autour d'un défilé de Noirs américains à Baltimore.", "New York, 1870: a Thomas Kelly print celebrating the 15th amendment around a parade of Black Americans in Baltimore.")),
+    ('pers', IM + 'esclavage-portrait-douglass.webp', ("Portrait de Frederick Douglass", "Portrait of Frederick Douglass"),
+       ("<b>Frederick Douglass</b>, ancien esclave devenu orateur", "<b>Frederick Douglass</b>, a former slave turned orator")),
+    ('lignes', ("Citoyens majeurs qui ont voté", "Voting-age citizens who voted"),
+       [(("Présidentielle 2020", "2020 presidential"), ("66,8 %", "66.8%"), 67, '#9db4de'), (("Présidentielle 2024", "2024 presidential"), ("65,3 %", "65.3%"), 65, '#b3282d'), (("Midterms 2022", "2022 midterms"), ("52,2 %", "52.2%"), 52, '#14213d')],
+       ("Bureau du recensement", "Census Bureau")),
+  ],
+  ret=("Il n'existe pas un système de vote américain, mais cinquante, fixés par les élus de chaque État, et chaque règle de procédure pèse sur le résultat.",
+       "There is no single American voting system but fifty, set by each state's officials, and every procedural rule weighs on the result."),
+),
+dict(
+  t=("Depuis 2013, les États changent leurs règles sans contrôle fédéral", "Since 2013, states change their rules without federal oversight"),
+  subs=[
+    (("Shelby County supprime la surveillance de Washington", "Shelby County ends Washington's oversight"),
+     ["Le Voting Rights Act de 1965 obligeait les États au passé discriminatoire à faire approuver par Washington tout changement de leurs règles de vote. En 2013, le président de la Cour suprême <strong>John Roberts</strong> juge que la liste de ces États repose sur des données <strong>trop anciennes</strong> : « les choses ont changé de façon spectaculaire ». Sa collègue <strong>Ruth Bader Ginsburg</strong> proteste : supprimer un contrôle parce qu'il fonctionne, c'est jeter son parapluie parce qu'on ne reçoit plus la pluie.",
+      "The Voting Rights Act of 1965 required states with a discriminatory past to have Washington approve any change to their voting rules. In 2013 Chief Justice <strong>John Roberts</strong> rules that the list of those states rests on <strong>outdated data</strong>: “things have changed dramatically”. His colleague <strong>Ruth Bader Ginsburg</strong> protests: dropping a check because it works is like throwing away one's umbrella because one is no longer getting wet."]),
+    (("Le Texas et l'Alabama changent leurs règles aussitôt", "Texas and Alabama change their rules at once"),
+     ["Les États n'attendent pas. Quelques heures après l'arrêt, le Texas annonce que <strong>sa loi d'identité</strong>, bloquée l'année d'avant par un tribunal fédéral, s'applique. En 2015, l'Alabama ferme trente et un <strong>bureaux de permis de conduire</strong>, alors qu'il faut une photo d'identité pour voter : beaucoup se trouvent dans des comtés ruraux où vivent surtout des électeurs noirs. Aucune règle ne vise personne, mais <strong>l'effet</strong> n'est pas le même pour tous, et c'est ce qu'on reproche à ces lois.",
+      "The states do not wait. A few hours after the ruling, Texas announces that <strong>its ID law</strong>, blocked the year before by a federal court, now applies. In 2015 Alabama closes thirty-one <strong>driver's licence offices</strong>, although a photo ID is needed to vote: many are in rural counties where mostly Black voters live. No rule targets anyone, but the <strong>effect</strong> is not the same for everyone, and that is what critics hold against these laws."]),
+    (("Des centaines de bureaux de vote ferment dans les anciens États surveillés", "Hundreds of polling places close in the formerly supervised states"),
+     ["Les fermetures de bureaux de vote suivent le même mouvement. Selon la Leadership Conference, un groupe de défense des droits civiques, ces fermetures sont concentrées dans les anciens États <strong>surveillés</strong> : sur les années suivant l'arrêt, le nombre de bureaux fermés a presque doublé entre deux rapports successifs. Moins de bureaux, c'est plus de distance et plus d'attente. Ceux qui défendent ces choix répondent qu'ils réduisent des coûts et que <strong>personne n'est empêché de voter</strong> : la controverse porte sur la mesure de l'effet, pas sur les faits.",
+      "Polling place closures follow the same pattern. According to the Leadership Conference, a civil rights advocacy group, the closures are concentrated in the formerly <strong>supervised</strong> states: over the years after the ruling, the number of closed places nearly doubled between two successive reports. Fewer places means more distance and longer waits. Those who defend these choices answer that they cut costs and that <strong>nobody is prevented from voting</strong>: the dispute is about measuring the effect, not about the facts."]),
+  ],
+  side=[
+    ('fig', IM + 'vote-photo-id-2013-2.webp', ("Une affiche bleue collée sur un mur de briques : « Attention voters, photo ID will be requested. Voters with no photo ID, please sign affidavit »", "A blue notice taped to a brick wall: “Attention voters, photo ID will be requested. Voters with no photo ID, please sign affidavit”"),
+       ("Nashua (New Hampshire), 5 novembre 2013 : à l'entrée d'un bureau de vote, une affiche prévient qu'une pièce d'identité avec photo sera demandée.", "Nashua (New Hampshire), 5 November 2013: at the entrance of a polling place, a notice warns that a photo ID will be requested.")),
+    ('pers', IM + 'cour-portrait-roberts.webp', ("Portrait de John Roberts", "Portrait of John Roberts"),
+       ("<b>John Roberts</b>, président de la Cour suprême depuis 2005", "<b>John Roberts</b>, chief justice of the Supreme Court since 2005")),
+    ('pers', IM + 'vote-portrait-ginsburg.webp', ("Portrait de Ruth Bader Ginsburg", "Portrait of Ruth Bader Ginsburg"),
+       ("<b>Ruth Bader Ginsburg</b>, juge à la Cour suprême de 1993 à 2020", "<b>Ruth Bader Ginsburg</b>, Supreme Court justice from 1993 to 2020")),
+    ('lignes', ("Bureaux de vote fermés dans les anciens États surveillés", "Polling places closed in the formerly supervised states"),
+       [(("De 2012 à 2016", "From 2012 to 2016"), "868", 52, '#14213d'), (("De 2012 à 2018", "From 2012 to 2018"), ("1 688", "1,688"), 100, '#b3282d')],
+       ("Leadership Conference, 2016 et 2019", "Leadership Conference, 2016 and 2019")),
+  ],
+  ret=("Depuis 2013, les États qui avaient un passé discriminatoire changent leurs règles de vote sans l'accord de Washington, et la controverse porte sur leurs effets.",
+       "Since 2013, states with a discriminatory past change their voting rules without Washington's approval, and the dispute is about their effects."),
+),
+dict(
+  t=("Les élus dessinent leurs propres électeurs", "Officials draw their own voters"),
+  subs=[
+    (("Une personne, une voix : des circonscriptions égales", "One person, one vote: equal districts"),
+     ["Pendant longtemps, beaucoup d'États laissent leurs circonscriptions vieillir : une circonscription rurale de quelques milliers d'habitants envoie autant d'élus qu'une ville de plusieurs centaines de milliers. En 1964, dans l'arrêt <em>Reynolds v. Sims</em>, la Cour suprême juge que, dans les deux chambres d'un État, les circonscriptions doivent avoir <strong>à peu près la même population</strong> : c'est le principe « <strong>une personne, une voix</strong> ». On peut encore tricher sur la forme, pas sur la taille.",
+      "In the first part of the twentieth century many states let their districts grow old: a rural district of a few thousand inhabitants sends as many representatives as a city of several hundred thousand. In 1964, in <em>Reynolds v. Sims</em>, the Supreme Court rules that, in both chambers of a state, districts must have <strong>roughly the same population</strong>. This is the principle of “<strong>one person, one vote</strong>”: one can still cheat on the shape of districts, not on their size."]),
+    (("Gerry donne son nom à la méthode en 1812", "Gerry gives his name to the method in 1812"),
+     ["Le mot vient d'un homme. En 1812, le gouverneur du Massachusetts <strong>Elbridge Gerry</strong> signe, à contrecœur, un nouveau découpage des circonscriptions qui avantage son parti. Un journal publie la carte de l'une d'elles, qui ressemble à une salamandre, et baptise le monstre <strong>« Gerry-mander »</strong>. La méthode n'a pas changé depuis : <strong>entasser</strong> les électeurs de l'autre camp dans quelques circonscriptions, ou les <strong>disperser</strong> pour qu'ils ne l'emportent nulle part.",
+      "The word comes from a man. In 1812 the governor of Massachusetts, <strong>Elbridge Gerry</strong>, reluctantly signs a new division of districts that favours his party. A newspaper publishes the map of one of them, which looks like a salamander, and christens the monster the <strong>“Gerry-mander”</strong>. The method has not changed since, and its goal is always the same: <strong>pack</strong> the other camp's voters into a few districts, or <strong>scatter</strong> them so that they win nowhere."]),
+    (("Les deux partis s'y adonnent, la Cour s'en écarte", "Both parties do it, the Court steps aside"),
+     ["En 2016, les républicains de la Caroline du Nord tracent une carte et disent tout haut qu'elle vise dix sièges sur treize. En 2011, les démocrates du Maryland redessinent le 6e district pour battre un élu républicain installé depuis des années. Devant la Cour suprême, l'arrêt <em>Rucho</em> juge en 2019 que ces litiges relèvent de la <strong>politique</strong> et non des tribunaux fédéraux : <strong>personne ne peut plus attaquer</strong> un gerrymandering partisan devant eux.",
+      "In 2016 North Carolina's Republicans draw a map and say openly that it is meant to give them ten seats out of thirteen. In 2011 Maryland's Democrats redraw the 6th district to defeat a Republican incumbent of many years. Both cases reach the Supreme Court, which rules in 2019, in <em>Rucho</em>, that such disputes belong to <strong>politics</strong> and not to the federal courts: <strong>nobody can any longer challenge</strong> a partisan gerrymander before them."]),
+  ],
+  side=[
+    ('pers', IM + 'vote-portrait-warren.webp', ("Portrait d'Earl Warren", "Portrait of Earl Warren"),
+       ("<b>Earl Warren</b>, président de la Cour suprême de 1953 à 1969", "<b>Earl Warren</b>, chief justice of the Supreme Court from 1953 to 1969")),
+    ('fig', IM + 'vote-gerry-mander-1812-2.webp', ("Gravure en noir et blanc d'une circonscription découpée en forme de monstre ailé, avec des noms de villes écrits à l'intérieur", "Black-and-white engraving of a district cut into the shape of a winged monster, with town names written inside"),
+       ("Boston, mars 1812 : la caricature de la « Gerry-mander », une circonscription du Massachusetts découpée en forme de monstre pour favoriser le parti du gouverneur Gerry.", "Boston, March 1812: the “Gerry-mander” cartoon, a Massachusetts district cut into the shape of a monster to favour the governor's party.")),
+    ('pers', IM + 'vote-portrait-gerry.webp', ("Portrait peint d'Elbridge Gerry", "Painted portrait of Elbridge Gerry"),
+       ("<b>Elbridge Gerry</b>, gouverneur du Massachusetts en 1812", "<b>Elbridge Gerry</b>, governor of Massachusetts in 1812")),
+    ('lignes', ("Vote de la Cour suprême dans Rucho, en 2019", "Supreme Court vote in Rucho, 2019"),
+       [(("Pour écarter l'affaire", "To dismiss the case"), "5", 100, '#b3282d'), (("Pour la juger", "To decide it"), "4", 80, '#14213d')],
+       ("Ballotpedia", "Ballotpedia")),
+  ],
+  ret=("Les circonscriptions doivent avoir la même population, mais aucune règle n'oblige à les dessiner de façon neutre : depuis 2019, aucun juge fédéral ne s'en mêle.",
+       "Districts must have the same population, but no rule requires drawing them neutrally: since 2019, no federal judge gets involved."),
+),
+dict(
+  t=("2025 : la guerre des cartes en pleine décennie", "2025: the war of the maps in mid-decade"),
+  subs=[
+    (("Trump demande au Texas de redessiner sa carte", "Trump asks Texas to redraw its map"),
+     ["On redessine les circonscriptions après chaque recensement, tous les dix ans. En 2025, <strong>Donald Trump</strong> demande au Texas de le refaire en pleine décennie, pour que son parti garde la Chambre aux élections de 2026. Les démocrates de l'assemblée texane quittent l'État le 3 août pour priver la Chambre du <strong>quorum</strong>, donc du vote. Menacés d'amendes de 500 dollars par jour, ils reviennent le 18 août, et la carte passe.",
+      "Districts are redrawn after every census, every ten years. In 2025 <strong>Donald Trump</strong> asks Texas to do it again in mid-decade, so that his party keeps the House in the 2026 elections. The Texas Democrats in the state house leave the state on 3 August to deprive the chamber of a <strong>quorum</strong>, and so of its vote. Threatened with fines of 500 dollars a day, they return on 18 August, and the map passes."]),
+    (("La Californie riposte, mais l'Indiana refuse", "California hits back, but Indiana refuses"),
+     ["La riposte vient de Californie. Le 4 novembre 2025, les électeurs approuvent par référendum la <strong>proposition 50</strong>, une carte qui peut donner jusqu'à cinq sièges de plus aux démocrates de 2026 à 2030. Mais c'est dans son propre camp que le projet de Trump recule : le 11 décembre, le <strong>Sénat de l'Indiana</strong>, pourtant républicain, rejette la carte demandée, malgré les menaces de primaires contre ses élus.",
+      "The response comes from California. On 4 November 2025 voters approve in a referendum <strong>Proposition 50</strong>, a map that can give the Democrats up to five more seats from 2026 to 2030. But it is in his own camp that Trump's project falls back: on 11 December the <strong>Indiana Senate</strong>, though Republican, rejects the map he wanted, despite threats of primary challenges against its members."]),
+    (("Redessiner n'assure pas de gagner", "Redrawing does not guarantee winning"),
+     ["Le bilan des élections de novembre 2026 est mitigé. Selon Votebeat, les nouvelles cartes ont aidé les républicains au Texas et en Floride, mais elles se sont <strong>retournées contre eux</strong> en Caroline du Nord, et les démocrates reprennent la Chambre malgré tout. La leçon n'arrête pourtant personne : Roll Call rapporte que la bataille pourrait reprendre avant 2028, les démocrates envisageant de redessiner New York et la Virginie. <strong>Chaque camp attend l'autre</strong> pour savoir qui ira le plus loin.",
+      "The November 2026 election gives a mixed picture. According to Votebeat, the new maps helped Republicans in Texas and Florida, but they <strong>backfired</strong> in North Carolina, and Democrats win back the House all the same. The lesson stops nobody, however: Roll Call reports that the battle could resume before 2028, with Democrats considering redrawing New York and Virginia. <strong>Each camp waits for the other</strong> to see who will go furthest."]),
+  ],
+  side=[
+    ('fig', IM + 'vote-newsom-texas-2025.webp', ("Huit personnes en rang devant une porte blanche, entre un drapeau américain, un drapeau californien et un drapeau du Texas", "Eight people in a row in front of a white door, between an American flag, a Californian flag and a Texan flag"),
+       ("Californie, juillet 2025 : le gouverneur Gavin Newsom (au centre) reçoit des élus démocrates du Texas, opposés à la nouvelle carte voulue par Donald Trump.", "California, July 2025: Governor Gavin Newsom (centre) receives Texas Democratic lawmakers opposed to the new map Donald Trump wants.")),
+    ('lignes', ("Californiens qui votent pour la proposition 50", "Californians voting for Proposition 50"),
+       [(("Oui", "Yes"), ("64,4 %", "64.4%"), 64, '#b3282d'), (("Non", "No"), ("35,6 %", "35.6%"), 36, '#14213d')],
+       ("Secrétariat d'État de Californie", "California Secretary of State")),
+    ('pers', IM + 'pres-portrait-trump.webp', ("Portrait de Donald Trump", "Portrait of Donald Trump"),
+       ("<b>Donald Trump</b>, président des États-Unis de 2017 à 2021 et depuis 2025", "<b>Donald Trump</b>, President of the United States from 2017 to 2021 and since 2025")),
+  ],
+  ret=("En 2025, le redécoupage en pleine décennie devient une arme nationale, mais redessiner une carte n'assure pas de gagner, et la bataille reprendra avant 2028.",
+       "In 2025, mid-decade redistricting becomes a national weapon, but redrawing a map does not guarantee a win, and the battle will resume before 2028."),
+),
+dict(
+  t=("Des millions d'Américains privés de vote par une condamnation", "Millions of Americans barred from voting by a conviction"),
+  subs=[
+    (("Presque tous les États retirent le vote aux condamnés", "Almost every state takes the vote from convicts"),
+     ["Voter n'est pas un droit pour tous les adultes : dans presque tous les États, une condamnation pour crime retire le vote, parfois pour la vie. Selon le Sentencing Project, quarante-huit États retirent le vote aux condamnés à un moment ou à un autre, et plusieurs millions d'Américains en sont privés. Les réformes des États ont fait <strong>reculer</strong> ce nombre depuis 2016, mais il reste très élevé. Le débat est celui de la <strong>peine</strong> : une condamnation prive-t-elle seulement de liberté, ou aussi de citoyenneté ?",
+      "Voting is not a right for all adults: in almost every state, a felony conviction removes the vote, sometimes for life. According to the Sentencing Project, forty-eight states take the vote away from convicted people at some point, and several million Americans are barred from voting as a result. State reforms have made this number <strong>fall</strong> since 2016, but it remains very high. The debate is about the <strong>sentence</strong>: does a conviction take away only freedom, or citizenship too?"]),
+    (("En Floride, les électeurs rendent le vote, la loi le reprend", "In Florida, voters restore the vote, the law takes it back"),
+     ["En Floride, des militants menés par l'ancien détenu <strong>Desmond Meade</strong> recueillent plus de 799 000 signatures, et les électeurs rendent en 2018 le vote aux anciens condamnés, sauf pour meurtre et crimes sexuels. La loi de 2019 ajoute alors qu'il faut avoir payé <strong>amendes, frais et dommages</strong> : celui qui ne peut pas payer reste exclu, et la justice fédérale donne raison à l'État. Le vote est rendu en principe, mais il dépend en pratique de l'argent que l'on a.",
+      "In Florida, activists led by the former prisoner <strong>Desmond Meade</strong> collect more than 799,000 signatures, and voters restore the vote to former convicts in 2018, except for murder and sex crimes. The 2019 law then adds that they must have paid <strong>fines, fees and damages</strong>: whoever cannot pay stays excluded, and the federal courts side with the state. The vote is restored in principle, but in practice it depends on how much money one has."]),
+    (("Le Maine et le Vermont laissent voter depuis la prison", "Maine and Vermont let people vote from prison"),
+     ["Quelques États font le choix inverse. Dans <strong>le Maine et le Vermont</strong>, une condamnation n'enlève jamais le vote : un détenu vote par correspondance depuis sa cellule. Le sénateur Bernie Sanders, élu du Vermont, a défendu cette règle en 2019, y compris pour les auteurs des pires crimes, ce qui lui a valu de vives critiques. Pour les uns, la peine prive de <strong>liberté</strong> mais pas de <strong>citoyenneté</strong> ; pour les autres, <strong>voter se mérite</strong>.",
+      "A few states make the opposite choice. In <strong>Maine and Vermont</strong>, a conviction never removes the vote: a prisoner votes by mail from his cell. Senator Bernie Sanders, from Vermont, defended this rule in 2019, even for the authors of the worst crimes, which drew sharp criticism. For some, the sentence takes away <strong>freedom</strong> but not <strong>citizenship</strong>; for others, <strong>voting must be earned</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'vote-pancarte-2010-2.webp', ("Une pancarte blanche écrite à la main : « Rigged elections ! End closed source counting. Kill voter ID laws ! Let prisoners and convicts vote ! Abolish the electoral system !! »", "A white hand-written sign: “Rigged elections! End closed source counting. Kill voter ID laws! Let prisoners and convicts vote! Abolish the electoral system!!”"),
+       ("15 octobre 2010 : une manifestante réclame la fin des lois sur la pièce d'identité et le droit de vote pour les détenus et les condamnés.", "15 October 2010: a protester calls for an end to ID laws and for prisoners and convicts to be allowed to vote.")),
+    ('lignes', ("Américains privés de vote pour une condamnation, en millions", "Americans barred from voting by a conviction, in millions"),
+       [(("2016", "2016"), ("5,9", "5.9"), 100, '#14213d'), (("2024", "2024"), ("4,0", "4.0"), 68, '#b3282d')],
+       ("Sentencing Project", "Sentencing Project")),
+    ('texte', ("En proportion des adultes", "As a share of adults"),
+       [("En 2024, cela représente 1,7 % des adultes en âge de voter.", "In 2024 this represents 1.7% of voting-age adults.")],
+       ("Sentencing Project, Locked Out 2024", "Sentencing Project, Locked Out 2024")),
+  ],
+  ret=("Une condamnation retire le vote presque partout, et même quand un État le rend, l'argent ou la procédure peuvent encore l'empêcher de s'exercer.",
+       "A conviction removes the vote almost everywhere, and even when a state restores it, money or procedure can still stop it being exercised."),
+),
+dict(
+  t=("Faciliter ou durcir l'accès au vote", "Easing or tightening access to the vote"),
+  subs=[
+    (("Dans les années 1990 et 2000, le Congrès facilite l'inscription", "In the 1990s and 2000s, Congress eases registration"),
+     ["Pendant longtemps, la tendance va vers un vote plus facile. En 1993, la loi « Motor Voter » permet de s'inscrire sur les listes en demandant son permis de conduire. Après la crise de la Floride de 2000, la loi <em>Help America Vote Act</em>, en 2002, finance de nouvelles machines à voter et impose des listes tenues à jour. Pour ces lois, l'idée est que l'État doit <strong>aller chercher l'électeur</strong> : plus de gens inscrits, c'est plus de gens qui votent.",
+      "For a long time the trend is towards easier voting. In 1993 the “Motor Voter” law makes it possible to register by applying for a driver's licence. After the Florida crisis of 2000, the Help America Vote Act of 2002 funds new voting machines and requires up-to-date rolls. Behind these laws is the idea that the state should <strong>go and find the voter</strong>: more people registered means more people voting."]),
+    (("Depuis 2008, la pièce d'identité est validée, puis la preuve de citoyenneté s'ajoute", "Since 2008, photo ID is upheld, then proof of citizenship is added"),
+     ["Le mouvement s'inverse à partir de 2008 : la Cour suprême valide alors la loi d'identité de l'Indiana. Les États républicains durcissent les règles, et, en 2026, la Chambre vote une loi nationale, le <strong>SAVE America Act</strong>, qui exige une preuve de citoyenneté pour s'inscrire et une pièce d'identité avec photo pour voter. Elle ne trouve pas de majorité au Sénat. Avant les élections de novembre, des États républicains adoptent pourtant des règles proches : <strong>preuve de citoyenneté</strong>, pièce d'identité, vote par correspondance plus étroit.",
+      "The movement reverses from 2008: the Supreme Court then upholds Indiana's ID law. Republican states tighten the rules, and in 2026 the House passes a national law, the <strong>SAVE America Act</strong>, requiring proof of citizenship to register and a photo ID to vote. It finds no majority in the Senate. Before the November elections, however, Republican states adopt similar rules: <strong>proof of citizenship</strong>, ID, narrower mail-in voting."]),
+    (("Deux camps, deux arguments, et la campagne de 2026", "Two camps, two arguments, and the 2026 campaign"),
+     ["Les deux camps ont chacun un argument. Pour les partisans de ces lois, elles protègent le scrutin contre la fraude et rassurent les électeurs sur la <strong>sincérité</strong> du résultat. Pour leurs adversaires, la fraude en personne est très rare et ces lois pèsent surtout sur les pauvres, les personnes âgées et les minorités, qui ont moins souvent la bonne pièce : elles <strong>entravent le vote</strong>. En octobre 2026, la coalition « No Kings » appelle à voter tôt, inquiète du vote par la poste visé par Trump.",
+      "Each camp has its own argument. For the supporters of these laws, they protect the ballot from fraud and reassure voters about the <strong>integrity</strong> of the result. For their opponents, in-person fraud is very rare and these laws weigh mostly on the poor, the elderly and minorities, who less often hold the right document: they <strong>obstruct voting</strong>. In October 2026 the “No Kings” coalition urges people to vote early, worried about mail-in voting targeted by Trump."]),
+  ],
+  side=[
+    ('fig', IM + 'argent-capitole-2.webp', ("Le Capitole de Washington sous un ciel bleu, avec son dôme blanc et ses deux ailes, derrière une pelouse", "The Capitol in Washington under a blue sky, with its white dome and its two wings, behind a lawn"),
+       ("Washington : le Capitole, où la Chambre des représentants a voté le SAVE America Act en février 2026 et où le Sénat ne lui a pas trouvé de majorité.", "Washington: the Capitol, where the House of Representatives voted for the SAVE America Act in February 2026 and where the Senate found no majority for it.")),
+    ('lignes', ("Vote de la Chambre sur le SAVE America Act, 11 février 2026", "House vote on the SAVE America Act, 11 February 2026"),
+       [(("Pour", "For"), "218", 100, '#b3282d'), (("Contre", "Against"), "213", 98, '#14213d')],
+       ("NCSL ; Ballotpedia", "NCSL; Ballotpedia")),
+    ('texte', ("Ce que la loi exigerait", "What the law would require"),
+       [("Une preuve de citoyenneté pour s'inscrire et une pièce d'identité avec photo pour voter.", "Proof of citizenship to register and a photo ID to vote.")],
+       ("NCSL ; Ballotpedia", "NCSL; Ballotpedia")),
+  ],
+  ret=("Depuis 2008, la tendance va vers des règles plus strictes, défendues au nom de la sécurité du vote et contestées au nom de l'accès, et le débat sera central en 2028.",
+       "Since 2008 the trend has been towards stricter rules, defended in the name of ballot security and challenged in the name of access, and the debate will be central in 2028."),
+),
+]
+
+MOTS = [('the right to vote', 'le droit de vote'), ('to register to vote', "s'inscrire sur les listes électorales"), ('a voter ID law', "une loi qui exige une pièce d'identité"),
+        ('voter suppression', "l'entrave au vote"), ('a polling place', 'un bureau de vote'), ('a mail-in ballot', 'un bulletin de vote par correspondance'),
+        ('redistricting', 'le redécoupage électoral'), ('a congressional district', 'une circonscription législative'), ('to gerrymander', 'découper les circonscriptions à son profit'),
+        ('to restore voting rights', 'rendre le droit de vote')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/us-no-kings-vote-early-2026.html', img=A + 'us-no-kings-vote-early-2026.webp',
+  alt=("Une pancarte rose « NO KINGS » brandie dans une rue, au milieu de manifestants", "A pink “NO KINGS” sign held up in a street, among demonstrators"),
+  meta=("États-Unis · octobre 2026", "United States · October 2026"),
+  titre=("États-Unis : « No Kings » rassemble une quatrième fois, cette fois pour le vote anticipé avant les élections de mi-mandat", "United States: “No Kings” returns for a fourth time, this time for early voting ahead of the midterms"),
+  resume=("Le 17 octobre 2026, la coalition <strong>No Kings</strong> appelle à <strong>voter tôt</strong> avant les midterms, inquiète pour le scrutin : vote par correspondance visé par Trump, agents de l'immigration près des bureaux de vote.",
+          "On 17 October 2026, the <strong>No Kings</strong> coalition urged Americans to <strong>vote early</strong> before the midterms, worried about the election: mail-in voting targeted by Trump, immigration agents near polling places."))
+
+SOURCES = [
+  (("20 nov. 2026", "20 Nov. 2026"), 'Votebeat', '#e0f2ef', '#16705f',
+   ("Les nouvelles cartes ont aidé les républicains au <strong>Texas</strong> et en Floride, mais se sont retournées contre eux en Caroline du Nord ; les démocrates gagnent la Chambre <strong>malgré tout</strong>.",
+    "The new maps helped Republicans in <strong>Texas</strong> and Florida but backfired in North Carolina; Democrats won the House <strong>all the same</strong>."),
+   'https://www.votebeat.org/national/2026/11/20/redistricting-gerrymandering-dummymander-2026-house-election/', ("Votebeat : Did redistricting help or hurt Republicans?", "Votebeat: Did redistricting help or hurt Republicans?")),
+  (("9 nov. 2026", "9 Nov. 2026"), 'Roll Call', '#e6edf9', '#1f4e96',
+   ("La guerre des cartes pourrait reprendre avant <strong>2028</strong> : les démocrates envisagent de redessiner celles de New York et de la <strong>Virginie</strong>.",
+    "The map war could resume before <strong>2028</strong>: Democrats are considering redrawing New York's and <strong>Virginia</strong>'s maps."),
+   'https://rollcall.com/2026/11/09/redistricting-house-congress-maps-2028-elections/', ("Roll Call : Redistricting battle could spill into 2028", "Roll Call: Redistricting battle could spill into 2028")),
+  (("12 oct. 2026", "12 Oct. 2026"), 'AP', '#fbe9ea', '#a3242f',
+   ("Avant les midterms, des États républicains adoptent des règles proches des projets de Trump : <strong>preuve de citoyenneté</strong>, pièce d'identité, vote par correspondance <strong>restreint</strong>.",
+    "Ahead of the midterms, Republican-led states adopt rules close to Trump's plans: <strong>proof of citizenship</strong>, photo ID, <strong>tighter</strong> mail-in voting."),
+   'https://www.pbs.org/newshour/politics/many-gop-states-have-imposed-voting-rules-mirroring-trumps-midterm-proposals', ("AP : GOP states impose voting rules mirroring Trump's plans", "AP: GOP states impose voting rules mirroring Trump's plans")),
+]

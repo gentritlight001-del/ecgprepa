@@ -51,6 +51,9 @@ Portraits : Ginsburg par Steve Petteway (Cour suprême, 2016, domaine public) ; 
 Douglass, Roberts et Trump réutilisent `esclavage-`, `cour-` et `pres-portrait-*.webp`.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py vote "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-droit-de-vote-et-le-decoupage-des-circonscriptions',
     'surligne': 'rgba(0,150,200,.2)',
