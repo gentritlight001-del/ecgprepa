@@ -1,0 +1,211 @@
+"""Cours complet « Le PRI et la dictature parfaite » (fiche 04 du Mexique), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py mxpri`. Base : ancien chapitre civi-mexique-4 ; la Révolution
+et Cárdenas sont à la fiche 03, la 4T à la fiche 09.
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='le-pri-et-la-dictature-parfaite', langue='espagnol', dossier='Mexique', fil=('Mexique', 'PRI'),
+  titre=("Le PRI et la « dictature parfaite » · Civilisation hispanophone", "El PRI y la «dictadura perfecta» · Civilización hispánica"),
+  og="Le PRI et la « dictature parfaite »", photo=IM + 'pri-heros.webp', pays='Mexique', accent='#5b3d8a', gauche=3,
+  desc=("Cours complet sur le PRI au Mexique : le parti-État, le corporatisme, le « miracle mexicain », Tlatelolco, la crise "
+        "de 1982, la fraude de 1988 et l'alternance de 2000, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=54,
+  kick=('Civilisation hispanophone · Mexique · Fiche 04', 'Civilización hispánica · México · Ficha 04'),
+  h1=("Le PRI et la<br>« dictature<br>parfaite »", 'El PRI y la<br>«dictadura<br>perfecta»'),
+  chapo=("Né de la Révolution, le <strong>PRI</strong> (Parti révolutionnaire institutionnel) gouverne le Mexique sans interruption jusqu'en <strong>2000</strong>. Il organise des élections, tolère une opposition et ne la laisse jamais gagner la présidence. Croissance, contrôle des syndicats, répression et fraude expliquent cette longévité exceptionnelle, puis sa <strong>chute</strong>.",
+         "Nacido de la Revolución, el <strong>PRI</strong> (Partido Revolucionario Institucional) gobierna México sin interrupción hasta <strong>2000</strong>. Organiza elecciones, tolera una oposición y nunca la deja ganar la presidencia. Crecimiento, control sindical, represión y fraude explican esa excepcional longevidad, y luego su <strong>caída</strong>."),
+  quote=("« Le Mexique est la dictature <span style=\"white-space: nowrap\">parfaite. »</span>",
+         "«México es la dictadura <span style=\"white-space: nowrap\">perfecta».</span>"),
+  qsrc=("Mario Vargas Llosa, débat télévisé à Mexico, 1990 (traduit)", "Mario Vargas Llosa, debate televisivo en Ciudad de México, 1990"),
+  img=IM + 'pri-heros.webp', pos='50% 45%',
+  alt=("Des soldats et des véhicules blindés sur la grande place de Mexico face à la foule", "Soldados y vehículos blindados en el Zócalo frente a la multitud"),
+  cap=("L'armée sur le Zócalo de Mexico, le 28 août 1968, pendant le mouvement étudiant.",
+       "El ejército en el Zócalo, el 28 de agosto de 1968, durante el movimiento estudiantil."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Un parti-État", "Un partido de Estado"), ("Il encadre ouvriers, paysans et classes moyennes.", "Encuadra a obreros, campesinos y clases medias.")),
+    (("La force et la faveur", "La fuerza y el favor"), ("Il récompense les fidèles et réprime les rebelles.", "Premia a los fieles y reprime a los rebeldes.")),
+    (("Une lente ouverture", "Una apertura lenta"), ("Les crises l'usent jusqu'à l'alternance de 2000.", "Las crisis lo desgastan hasta la alternancia de 2000.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Une machine politique", "Una maquinaria política"),
+  subs=[
+    (("Trois secteurs encadrés", "Tres sectores encuadrados"),
+     ["Le parti organise la société en blocs : ouvriers avec la <strong>CTM</strong>, paysans avec la CNC, classes populaires et fonctionnaires avec la CNOP. Ces organisations distribuent emplois, terres et aides, et mobilisent les électeurs. On appelle ce système le <strong>corporatisme</strong> : la défense des intérêts passe par le parti, pas contre lui. Cet encadrement réduit les conflits et les grèves autonomes.",
+      "El partido organiza la sociedad en bloques: los obreros con la <strong>CTM</strong>, los campesinos con la CNC, las clases populares y los funcionarios con la CNOP. Estas organizaciones reparten empleos, tierras y ayudas, y movilizan a los electores. Este sistema se llama <strong>corporativismo</strong>: la defensa de intereses pasa por el partido, no contra él. Este encuadramiento reduce los conflictos y las huelgas independientes."]),
+    (("Le « coup de doigt »", "El «dedazo»"),
+     ["Le président ne peut être réélu, mais il désigne en pratique son successeur : c'est le <strong>dedazo</strong>. Le candidat du parti gagne presque toujours. Pendant son mandat de six ans, le <i>sexenio</i>, le président concentre un pouvoir immense sur les gouverneurs, le Congrès et les juges, sans véritable <strong>contre-pouvoir</strong>. Cette règle évite les dictatures personnelles, mais pas celle du parti.",
+      "El presidente no puede ser reelegido, pero en la práctica designa a su sucesor: es el <strong>dedazo</strong>. El candidato del partido casi siempre gana. Durante sus seis años, el <i>sexenio</i>, el presidente concentra un enorme poder sobre gobernadores, Congreso y jueces, sin verdaderos <strong>contrapesos</strong>. La regla evita las dictaduras personales, pero no la del partido. El partido gana todas las presidenciales hasta 2000."]),
+    (("Des élections arrangées", "Elecciones arregladas"),
+     ["Il y a des partis d'opposition, comme le <strong>PAN</strong> (droite) fondé en 1939. Mais les urnes sont surveillées par le gouvernement, la presse dépend de la publicité officielle et la fraude complète la victoire quand il le faut. Un <strong>pluralisme</strong> de façade donne au régime une légitimité, sans jamais menacer son contrôle. Les opposants les plus gênants sont parfois achetés ou réprimés.",
+      "Existen partidos de oposición, como el <strong>PAN</strong> (derecha) fundado en 1939. Pero el gobierno controla las urnas, la prensa depende de la publicidad oficial y el fraude completa la victoria cuando hace falta. Un <strong>pluralismo</strong> de fachada da legitimidad al régimen sin amenazar nunca su control. A los opositores más molestos a veces se los compra o se los reprime."]),
+  ],
+  side=[
+    ('lignes', ("Trois piliers", "Tres pilares"),
+       [(("Ouvriers (CTM)", "Obreros (CTM)"), ("1936", "1936"), 100, '#14213d'), (("Paysans (CNC)", "Campesinos (CNC)"), ("1938", "1938"), 85, '#14213d'), (("Populaires (CNOP)", "Populares (CNOP)"), ("1943", "1943"), 70, '#14213d')],
+       ("Organisations et année de création", "Organizaciones y año de creación")),
+    ('texte', ("Sexenio", "Sexenio"),
+       [("Mandat présidentiel de <b>six ans</b>, sans réélection", "Mandato presidencial de <b>seis años</b>, sin reelección")],
+       ("Définition", "Definición")),
+    ('texte', ("Dedazo", "Dedazo"),
+       [("Le président sortant choisit le candidat de son parti", "El presidente saliente elige al candidato de su partido")],
+       ("Définition", "Definición")),
+  ],
+  ret=("Corporatisme, dedazo et fraude rendent l'alternance presque impossible.",
+       "Corporativismo, dedazo y fraude hacen casi imposible la alternancia."),
+),
+dict(
+  t=("Le « miracle » mexicain", "El «milagro» mexicano"),
+  subs=[
+    (("Protéger l'industrie", "Proteger la industria"),
+     ["De 1940 à 1970, l'économie croît d'environ 6 % par an. L'État protège les usines nationales par des droits de douane, construit barrages et routes : c'est l'<strong>industrialisation</strong> par substitution aux importations. Les villes grossissent vite, la classe moyenne se développe, et le parti en tire sa principale <strong>légitimité</strong>. On parle alors de « miracle mexicain ». La monnaie reste stable de 1954 à 1976.",
+      "De 1940 a 1970, la economía crece en torno al 6 % anual. El Estado protege las fábricas nacionales con aranceles y construye presas y carreteras: es la <strong>industrialización</strong> por sustitución de importaciones. Las ciudades crecen deprisa, la clase media se amplía y el partido saca de ahí su principal <strong>legitimidad</strong>. Se habla entonces del «milagro mexicano». La moneda se mantiene estable de 1954 a 1976."]),
+    (("Des inégalités profondes", "Desigualdades profundas"),
+     ["La croissance profite surtout aux villes et aux industriels proches du pouvoir. Les campagnes, surtout au Sud, restent pauvres et beaucoup de paysans partent vers Mexico ou vers les États-Unis, notamment avec le programme <strong>Bracero</strong> (1942-1964). La corruption des marchés publics devient un trait du <strong>régime</strong>. Les écarts entre régions deviennent durables. L'agglomération de Mexico approche neuf millions d'habitants en 1970.",
+      "El crecimiento beneficia sobre todo a las ciudades y a los industriales cercanos al poder. El campo, en especial en el Sur, sigue pobre y muchos campesinos emigran a la capital o a Estados Unidos, por ejemplo con el programa <strong>Bracero</strong> (1942-1964). La corrupción en la obra pública se vuelve un rasgo del <strong>régimen</strong>. Las diferencias entre regiones se vuelven duraderas."]),
+    (("Une politique extérieure fière", "Una política exterior digna"),
+     ["Tout en restant proche des États-Unis, le Mexique cultive une diplomatie autonome : il accueille les républicains espagnols exilés et refuse de rompre avec <strong>Cuba</strong> après 1959. Ce discours de non-intervention et de souveraineté, la <i>doctrine Estrada</i>, sert aussi à consolider l'image <strong>révolutionnaire</strong> du parti à l'intérieur. Le régime peut ainsi se présenter comme progressiste à l'étranger. Le Mexique y gagne une image de modération.",
+      "Sin dejar de estar cerca de Estados Unidos, México cultiva una diplomacia autónoma: acoge a los republicanos españoles exiliados y se niega a romper con <strong>Cuba</strong> después de 1959. Ese discurso de no intervención y soberanía, la <i>doctrina Estrada</i>, sirve también para reforzar la imagen <strong>revolucionaria</strong> del partido en casa. El régimen puede así presentarse como progresista en el exterior."]),
+  ],
+  side=[
+    ('lignes', ("Croissance 1940-1970", "Crecimiento 1940-1970"),
+       [(("PIB, environ par an", "PIB, aprox. anual"), ("≈ 6 %", "≈ 6 %"), 100, '#14213d'), (("Ensuite : 1983-2000", "Después: 1983-2000"), ("≈ 2 %", "≈ 2 %"), 33, '#b3282d')],
+       ("Ordres de grandeur", "Órdenes de magnitud")),
+    ('texte', ("Substitution aux importations", "Sustitución de importaciones"),
+       [("Produire chez soi ce qu'on importait, grâce à des droits de douane", "Producir en casa lo que se importaba, gracias a aranceles")],
+       ("Définition", "Definición")),
+    ('texte', ("Exil espagnol", "Exilio español"),
+       [("Après la guerre civile, des dizaines de milliers d'Espagnols sont accueillis", "Tras la guerra civil, se acoge a decenas de miles de españoles"), ('Trotski, lui aussi exilé, est assassiné à Mexico en 1940', 'Trotski, también exiliado, es asesinado en la capital en 1940')],
+       ("Un geste diplomatique", "Un gesto diplomático")),
+  ],
+  ret=("La croissance stabilise le régime, mais laisse le Sud rural à l'écart.",
+       "El crecimiento estabiliza el régimen, pero deja fuera al Sur rural."),
+),
+dict(
+  t=("La répression", "La represión"),
+  subs=[
+    (("Tlatelolco, 2 octobre 1968", "Tlatelolco, 2 de octubre de 1968"),
+     ["Un mouvement étudiant réclame plus de libertés, à la veille des Jeux olympiques de Mexico. Le 2 octobre, des militaires et des hommes en civil tirent sur la foule réunie place des <strong>Trois-Cultures</strong>. Le bilan officiel parle d'une vingtaine de morts ; des enquêtes évoquent <strong>plusieurs centaines</strong>. C'est la fracture entre le régime et la jeunesse. Les Jeux commencent dix jours plus tard comme si de rien n'était.",
+      "Un movimiento estudiantil pide más libertades, en vísperas de los Juegos Olímpicos de México. El 2 de octubre, soldados y hombres de civil disparan contra la multitud reunida en la plaza de las <strong>Tres Culturas</strong>. El balance oficial habla de una veintena de muertos; investigaciones apuntan a <strong>varios cientos</strong>. Es la ruptura entre el régimen y la juventud. Los Juegos empiezan diez días después como si nada hubiera pasado."]),
+    (("La « guerre sale »", "La «guerra sucia»"),
+     ["Après 1968, une partie de la jeunesse se radicalise et des guérillas apparaissent, notamment dans le Guerrero. L'État les combat par la torture et les <strong>disparitions</strong> forcées. En 1971, des hommes de main attaquent à nouveau une marche étudiante. Ces crimes restent longtemps <strong>impunis</strong>, et des familles cherchent encore leurs proches. Le régime nie longtemps son implication. Une enquête officielle ne s'ouvre que bien plus tard.",
+      "Después de 1968, una parte de la juventud se radicaliza y surgen guerrillas, sobre todo en Guerrero. El Estado las combate con tortura y <strong>desapariciones</strong> forzadas. En 1971, grupos paramilitares vuelven a atacar una marcha estudiantil. Esos crímenes quedan mucho tiempo <strong>impunes</strong> y hay familias que aún buscan a los suyos. El régimen niega durante mucho tiempo su implicación. La investigación oficial solo llega mucho más tarde."]),
+    (("Ouvrir pour survivre", "Abrir para sobrevivir"),
+     ["Pour calmer la contestation, le pouvoir alterne répression et concessions : abaissement de l'âge du vote à 18 ans, réforme politique de <strong>1977</strong> qui légalise des partis de gauche, dont le Parti communiste, et garantit des sièges à la <strong>proportionnelle</strong>. Le régime s'ouvre par petites doses, sans céder la présidence. Cette ouverture permet à la gauche d'entrer au Parlement. La gauche entre alors au Congrès.",
+      "Para calmar la protesta, el poder alterna represión y concesiones: bajada de la edad de voto a 18 años, reforma política de <strong>1977</strong> que legaliza partidos de izquierda, entre ellos el Partido Comunista, y garantiza escaños por <strong>representación</strong> proporcional. El régimen se abre a pequeñas dosis, sin ceder la presidencia. La apertura permite a la izquierda entrar en el Parlamento."]),
+  ],
+  side=[
+    ('fig', IM + 'pri-tlatelolco.webp', ("Une grande stèle de pierre gravée de noms sur une place entourée d'immeubles", "Una estela de piedra con nombres en una plaza rodeada de edificios"),
+       ("La stèle de Tlatelolco, place des Trois-Cultures, rappelle les victimes du 2 octobre 1968 et demande que leur mémoire ne soit pas effacée. Elle se dresse tout près des ruines préhispaniques et d'une église coloniale.", "La estela de Tlatelolco, en la plaza de las Tres Culturas, recuerda a las víctimas del 2 de octubre de 1968 y pide que no se borre su memoria. Se alza junto a ruinas prehispánicas y una iglesia colonial.")),
+    ('fig', A + 'mexique-tlatelolco-58-ans.webp', ("Une foule compacte avec des banderoles et un grand portrait", "Una multitud con pancartas y un gran retrato"),
+       ("Marche du 2 octobre 2026, 58 ans après le massacre : la mémoire de 1968 reste un enjeu politique et mobilise encore la jeunesse. Chaque année, des milliers de personnes défilent.", "Marcha del 2 de octubre de 2026, 58 años después de la matanza: la memoria de 1968 sigue siendo política y moviliza a los jóvenes. Cada año, miles de personas salen a la calle.")),
+  ],
+  ret=("Tlatelolco révèle la violence d'un régime qui se disait révolutionnaire.",
+       "Tlatelolco revela la violencia de un régimen que se decía revolucionario."),
+),
+dict(
+  t=("Les crises des années 1980", "Las crisis de los años ochenta"),
+  subs=[
+    (("La crise de la dette", "La crisis de la deuda"),
+     ["Grâce au pétrole, le Mexique emprunte beaucoup dans les années 1970. Quand les cours baissent et que les taux d'intérêt montent, il ne peut plus payer : en août <strong>1982</strong>, la crise éclate et le président nationalise les banques. Commence la « décennie perdue », avec inflation, austérité et ouverture <strong>libérale</strong>. La fête du pétrole est terminée et le pays doit se serrer la ceinture.",
+      "Gracias al petróleo, México se endeuda mucho en los años setenta. Cuando caen los precios y suben los tipos de interés, deja de poder pagar: en agosto de <strong>1982</strong> estalla la crisis y el presidente nacionaliza la banca. Empieza la «década perdida», con inflación, austeridad y apertura <strong>liberal</strong>. La fiesta del petróleo ha terminado y el país debe apretarse el cinturón."]),
+    (("Le séisme de 1985", "El sismo de 1985"),
+     ["Le 19 septembre 1985, un tremblement de terre ravage Mexico et fait des milliers de morts. La lenteur du gouvernement contraste avec l'entraide des habitants, qui organisent eux-mêmes les <strong>secours</strong>. Cette mobilisation donne naissance à des associations civiques et montre que la société peut agir <strong>sans</strong> le parti. Des milliers d'habitants restent sans logement. Les autorités refusent d'abord l'aide étrangère.",
+      "El 19 de septiembre de 1985, un terremoto devasta la capital y causa miles de muertos. La lentitud del gobierno contrasta con la solidaridad de los habitantes, que organizan ellos mismos los <strong>rescates</strong>. Esa movilización da lugar a asociaciones cívicas y demuestra que la sociedad puede actuar <strong>sin</strong> el partido. Miles de habitantes se quedan sin vivienda. Las autoridades rechazan al principio la ayuda extranjera."]),
+    (("1988, la fraude", "1988, el fraude"),
+     ["Cuauhtémoc <strong>Cárdenas</strong>, fils de Lázaro, quitte le PRI et défie Carlos Salinas. Le soir du vote, le système de comptage « tombe » ; Salinas est finalement déclaré vainqueur. Beaucoup crient à la <strong>fraude</strong>. Cárdenas fonde ensuite le PRD, grand parti de gauche qui deviendra l'une des racines de Morena. Ce scrutin marque la première vraie contestation d'envergure. C'est la première fois que le PRI paraît vraiment menacé.",
+      "Cuauhtémoc <strong>Cárdenas</strong>, hijo de Lázaro, deja el PRI y desafía a Carlos Salinas. La noche electoral, el sistema de recuento «se cae»; Salinas es finalmente declarado ganador. Muchos denuncian <strong>fraude</strong>. Cárdenas funda después el PRD, gran partido de izquierda que será una de las raíces de Morena. Aquella elección es la primera gran impugnación. Por primera vez el PRI parece realmente amenazado."]),
+  ],
+  side=[
+    ('fig', IM + 'pri-seisme.webp', ("Un immeuble effondré au milieu d'une rue, avec des secouristes", "Un edificio derrumbado en una calle, con rescatistas"),
+       ("Un immeuble effondré à Mexico après le séisme de 1985.", "Un edificio derrumbado en la capital tras el sismo de 1985.")),
+    ('pers', IM + 'pri-salinas.webp', ("Portrait de Carlos Salinas de Gortari", "Retrato de Carlos Salinas de Gortari"),
+       ("<b>Carlos Salinas</b>, élu en 1988 dans un scrutin contesté.", "<b>Carlos Salinas</b>, elegido en 1988 en unos comicios discutidos.")),
+    ('texte', ("Décennie perdue", "Década perdida"),
+       [("Années 1980 de crise et d'austérité en Amérique latine", "Años ochenta de crisis y austeridad en América Latina"), ('<b>1986</b> : le Mexique entre au GATT', '<b>1986</b>: México ingresa en el GATT')],
+       ("Définition", "Definición")),
+  ],
+  ret=("Dette, séisme et fraude détruisent la légitimité du parti.",
+       "Deuda, sismo y fraude destruyen la legitimidad del partido."),
+),
+dict(
+  t=("La chute du PRI", "La caída del PRI"),
+  subs=[
+    (("Salinas et l'ALENA", "Salinas y el TLCAN"),
+     ["Président de 1988 à 1994, Salinas privatise des centaines d'entreprises et signe avec les États-Unis et le Canada l'<strong>ALENA</strong>, en vigueur le 1er janvier 1994. Le jour même, les zapatistes se soulèvent au Chiapas. La même année, le candidat du PRI Luis Donaldo <strong>Colosio</strong> est assassiné, puis le peso s'effondre en décembre. L'image d'un pays moderne et stable s'effondre. Les illusions de prospérité disparaissent.",
+      "Presidente de 1988 a 1994, Salinas privatiza cientos de empresas y firma con Estados Unidos y Canadá el <strong>TLCAN</strong>, en vigor el 1 de enero de 1994. Ese mismo día, los zapatistas se levantan en Chiapas. Ese año asesinan al candidato del PRI, Luis Donaldo <strong>Colosio</strong>, y en diciembre se hunde el peso. La imagen de un país moderno y estable se derrumba."]),
+    (("Des arbitres indépendants", "Árbitros independientes"),
+     ["Sous pression, le régime réforme les règles électorales : l'Institut fédéral électoral devient réellement <strong>indépendant</strong> du gouvernement en 1996. Dès 1997, le PRI perd la majorité absolue à la Chambre des députés et la gauche gouverne la ville de Mexico. La compétition devient <strong>réelle</strong>, avant même la présidentielle de 2000. Les partis d'opposition gagnent des gouvernements locaux. La compétition gagne alors les grandes villes.",
+      "Bajo presión, el régimen reforma las reglas electorales: el Instituto Federal Electoral pasa a ser de verdad <strong>independiente</strong> del gobierno en 1996. Desde 1997, el PRI pierde la mayoría absoluta en la Cámara de Diputados y la izquierda gobierna la capital. La competencia se vuelve <strong>real</strong> antes incluso de la presidencial de 2000. Los partidos de oposición ganan gobiernos locales."]),
+    (("2000, l'alternance", "2000, la alternancia"),
+     ["Le 2 juillet 2000, Vicente <strong>Fox</strong>, candidat du PAN, remporte la présidence. Le PRI reconnaît sa défaite, ce qui marque la fin de soixante et onze ans de domination. Mais le parti survit, revient avec Enrique Peña Nieto de 2012 à 2018, et une partie de ses pratiques, comme le <strong>clientélisme</strong>, persiste dans le système. Fox promet de combattre la corruption et la pauvreté.",
+      "El 2 de julio de 2000, Vicente <strong>Fox</strong>, candidato del PAN, gana la presidencia. El PRI reconoce su derrota y terminan setenta y un años de dominio. Pero el partido sobrevive, vuelve con Enrique Peña Nieto entre 2012 y 2018, y parte de sus prácticas, como el <strong>clientelismo</strong>, persisten en el sistema. Fox promete combatir la corrupción y la pobreza."]),
+  ],
+  side=[
+    ('pers', IM + 'pri-fox.webp', ("Portrait officiel de Vicente Fox avec l'écharpe présidentielle", "Retrato oficial de Vicente Fox con la banda presidencial"),
+       ("<b>Vicente Fox</b>, ancien dirigeant d'entreprise, premier président de l'alternance.", "<b>Vicente Fox</b>, antiguo directivo de empresa, primer presidente de la alternancia.")),
+    ('texte', ("1994, année noire", "1994, año negro"),
+       [("Soulèvement zapatiste (janvier)", "Alzamiento zapatista (enero)"), ("Assassinat de Colosio (mars)", "Asesinato de Colosio (marzo)"), ("Crise du peso (décembre)", "Crisis del peso (diciembre)")],
+       ("Trois chocs", "Tres golpes")),
+    ('texte', ("Alternance", "Alternancia"),
+       [("Passage du pouvoir d'un parti à un autre par les urnes", "Paso del poder de un partido a otro en las urnas"), ('<b>PAN</b> : parti de droite, fondé en 1939', '<b>PAN</b>: partido de derecha, fundado en 1939'), ('La précédente, locale, date de 1989 en Basse-Californie', 'La anterior, local, data de 1989 en Baja California')],
+       ("Définition", "Definición")),
+  ],
+  ret=("La réforme électorale permet l'alternance de 2000, sans effacer les vieilles pratiques.",
+       "La reforma electoral permite la alternancia de 2000, sin borrar las viejas prácticas."),
+),
+dict(
+  t=("Le mot de Vargas Llosa", "La frase de Vargas Llosa"),
+  subs=[
+    (("Dictature ou démocratie ?", "¿Dictadura o democracia?"),
+     ["Le romancier péruvien vise un système qui a l'apparence de la démocratie, avec élections et presse, mais sans possibilité d'<strong>alternance</strong>. Les défenseurs du PRI rappellent que le Mexique a évité les coups d'État militaires qui ravagent alors l'Amérique latine et qu'il a gardé des institutions <strong>civiles</strong>, sans junte. Le débat reste ouvert entre historiens et politologues. Les élections existaient, mais le résultat était connu d'avance.",
+      "El novelista peruano apunta a un sistema con apariencia de democracia, con elecciones y prensa, pero sin posibilidad de <strong>alternancia</strong>. Los defensores del PRI recuerdan que México evitó los golpes militares que entonces asolan América Latina y conservó instituciones <strong>civiles</strong>, sin juntas. El debate sigue abierto entre historiadores y politólogos. Había elecciones, pero el resultado se conocía de antemano. Ese es el núcleo de la crítica."]),
+    (("Un régime « hégémonique »", "Un régimen «hegemónico»"),
+     ["Les politologues préfèrent parler de régime à parti <strong>hégémonique</strong> : la compétition existe, mais elle n'est pas équitable. La formule évite deux erreurs, la dictature militaire et la démocratie pleine. Elle permet de comparer avec d'autres systèmes où un parti <strong>domine</strong> longtemps, en Asie ou en Afrique. La formule éclaire aussi des régimes d'aujourd'hui. On parle aussi de démocratie sans alternance.",
+      "Los politólogos prefieren hablar de régimen de partido <strong>hegemónico</strong>: hay competencia, pero no es equitativa. La fórmula evita dos errores, la dictadura militar y la democracia plena. Permite comparar con otros sistemas en los que un partido <strong>domina</strong> largo tiempo, en Asia o en África. La fórmula ilumina también regímenes actuales. Se habla también de democracia sin alternancia. La distinción es útil."]),
+    (("Une question actuelle", "Una pregunta actual"),
+     ["Depuis que <strong>Morena</strong> domine le Congrès et la plupart des États, des critiques craignent un nouveau parti dominant ; ses partisans répondent qu'il gagne dans des élections libres et peut perdre. La comparaison avec le PRI est devenue un <strong>argument</strong> politique : une bonne copie la discute au lieu de l'affirmer. La réponse dépend beaucoup de l'indépendance des institutions. Le débat porte surtout sur la justice élue.",
+      "Desde que <strong>Morena</strong> domina el Congreso y la mayoría de los estados, los críticos temen un nuevo partido dominante; sus partidarios responden que gana en elecciones libres y puede perder. La comparación con el PRI se ha vuelto un <strong>argumento</strong> político: una buena redacción la discute en vez de afirmarla. La respuesta depende mucho de la independencia de las instituciones."]),
+  ],
+  side=[
+    ('texte', ("Pour et contre", "A favor y en contra"),
+       [("Pour le mot : <b>aucune alternance</b> pendant 71 ans", "A favor: <b>sin alternancia</b> durante 71 años"), ("Contre : pas de coup d'État ni de junte", "En contra: sin golpes ni juntas")],
+       ("Deux arguments", "Dos argumentos")),
+    ('texte', ("Parti hégémonique", "Partido hegemónico"),
+       [("Domine l'élection sans interdire l'opposition", "Domina las elecciones sin prohibir la oposición")],
+       ("Définition", "Definición")),
+    ('texte', ("Aujourd'hui", "Hoy"),
+       [("Morena détient la présidence et la majorité au Congrès", "Morena tiene la presidencia y la mayoría en el Congreso"), ("En 2024, Sheinbaum l'emporte largement", 'En 2024, Sheinbaum gana con amplia ventaja')],
+       ("Contexte 2026", "Contexto 2026")),
+  ],
+  ret=("Le PRI reste un modèle pour penser les régimes à parti dominant.",
+       "El PRI sigue siendo un modelo para pensar los regímenes de partido dominante."),
+),
+]
+
+MOTS = [('el sexenio', 'le mandat de six ans'), ('el corporativismo', 'le corporatisme'), ('el dedazo', 'la désignation par le président'), ('el fraude electoral', 'la fraude électorale'),
+        ('el clientelismo', 'le clientélisme'), ('la desaparición forzada', 'la disparition forcée'), ('la austeridad', "l'austérité"),
+        ('la alternancia', "l'alternance"), ('el partido hegemónico', 'le parti hégémonique'), ('la legitimidad', 'la légitimité')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/mexique-tlatelolco-58-ans.html', img=A + 'mexique-tlatelolco-58-ans.webp', alt=("Marche du 2 octobre à Mexico", "Marcha del 2 de octubre en Ciudad de México"),
+  meta=("Mexique · octobre 2026", "México · octubre de 2026"),
+  titre=("58 ans après Tlatelolco, marche vers le Zócalo et promesse de « plus jamais »", "58 años después de Tlatelolco, marcha al Zócalo y promesa de «nunca más»"),
+  resume=("Chaque 2 octobre, des milliers de personnes défilent à Mexico. La mémoire du massacre de 1968 reste une mise en garde contre la violence de l'État.",
+          "Cada 2 de octubre, miles de personas marchan en la capital. La memoria de la matanza de 1968 sigue siendo una advertencia contra la violencia del Estado."))
+
+SOURCES = [
+  (('Référence', 'Referencia'), 'CNDH', '#fbe9ea', '#a3232a',
+   ("La Commission nationale des droits de l'homme sur le massacre de Tlatelolco.", 'La Comisión Nacional de los Derechos Humanos sobre la matanza de Tlatelolco.'),
+   'https://www.cndh.org.mx/noticia/matanza-de-tlatelolco', ('CNDH : ouvrir la source', 'CNDH: abrir la fuente')),
+  (('Référence', 'Referencia'), 'National Security Archive', '#efe6f6', '#6a3490',
+   ('Des documents déclassifiés des États-Unis sur 1968.', 'Documentos desclasificados de Estados Unidos sobre 1968.'),
+   'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB201/index.htm', ('National Security Archive : ouvrir la source', 'National Security Archive: abrir la fuente')),
+  (('Référence', 'Referencia'), 'INE', '#dff1ee', '#0b6158',
+   ("L'Institut national électoral, héritier de l'institut créé en 1990.", 'El Instituto Nacional Electoral, heredero del instituto creado en 1990.'),
+   'https://www.ine.mx/', ('INE : ouvrir la source', 'INE: abrir la fuente')),
+]

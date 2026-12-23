@@ -1,0 +1,211 @@
+"""Cours complet « L'histoire du Mexique » (fiche 01 du Mexique), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py mxhistoire`. Base : ancien chapitre civi-mexique-1 et connaissances
+générales ; la Révolution, le PRI et le métissage sont développés dans les fiches 02 à 04.
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='l-histoire-du-mexique', langue='espagnol', dossier='Mexique', fil=('Mexique', 'Histoire'),
+  titre=("L'histoire du Mexique · Civilisation hispanophone", "La historia de México · Civilización hispánica"),
+  og="L'histoire du Mexique", photo=IM + 'histoire-heros.webp', pays='Mexique', accent='#1f7a4d', gauche=3,
+  desc=("Cours complet sur l'histoire du Mexique : Mésoamérique, conquête, Nouvelle-Espagne, indépendance, guerres du XIXe "
+        "siècle, Porfiriat, Révolution et démocratie, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=64,
+  kick=('Civilisation hispanophone · Mexique · Fiche 01', 'Civilización hispánica · México · Ficha 01'),
+  h1=("L'histoire<br>du<br>Mexique", 'La historia<br>de<br>México'),
+  chapo=("Des grandes cités mésoaméricaines à la république d'aujourd'hui, le Mexique a connu la <strong>conquête</strong> espagnole, trois siècles de colonie, la guerre d'indépendance, la perte d'une moitié de son territoire et la première grande <strong>révolution</strong> sociale du XXe siècle. Comprendre cette histoire, c'est comprendre pourquoi le pays parle tant de <strong>souveraineté</strong>, de métissage et de justice sociale.",
+         "Desde las grandes ciudades mesoamericanas hasta la república actual, México ha conocido la <strong>conquista</strong> española, tres siglos de colonia, la guerra de independencia, la pérdida de la mitad de su territorio y la primera gran <strong>revolución</strong> social del siglo XX. Entender esta historia es entender por qué el país habla tanto de <strong>soberanía</strong>, mestizaje y justicia social."),
+  quote=("« Parmi les individus comme parmi les nations, le respect du droit d'autrui est la <span style=\"white-space: nowrap\">paix. »</span>",
+         "«Entre los individuos, como entre las naciones, el respeto al derecho ajeno es la <span style=\"white-space: nowrap\">paz».</span>"),
+  qsrc=("Benito Juárez, manifeste à la nation, 15 juillet 1867 (traduit)", "Benito Juárez, manifiesto a la nación, 15 de julio de 1867"),
+  img=IM + 'histoire-heros.webp', pos='50% 40%',
+  alt=("Une grande fresque murale peuplée de centaines de personnages, sous des arches", "Un gran mural lleno de cientos de personajes, bajo arcos"),
+  cap=("Diego Rivera, <i>L'Épopée du peuple mexicain</i>, Palais national de Mexico : toute l'histoire du pays sur un même mur.",
+       "Diego Rivera, <i>Epopeya del pueblo mexicano</i>, Palacio Nacional de México: toda la historia del país en un mismo muro."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Un pays métis", "Un país mestizo"), ("Il naît de la rencontre violente des cultures indigènes et de l'Espagne.", "Nace del encuentro violento entre las culturas indígenas y España.")),
+    (("Des blessures fondatrices", "Heridas fundadoras"), ("Conquête, guerre contre les États-Unis, intervention française.", "Conquista, guerra con Estados Unidos e intervención francesa.")),
+    (("Une démocratie récente", "Una democracia reciente"), ("Elle s'impose seulement en 2000, avec la fin du PRI.", "Solo se impone en 2000, con el fin del PRI.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Avant 1521 : des civilisations", "Antes de 1521: civilizaciones"),
+  subs=[
+    (("Trois mille ans de cités", "Tres mil años de ciudades"),
+     ["Bien avant les Européens, la <strong>Mésoamérique</strong> voit se succéder des civilisations puissantes : les Olmèques, puis Teotihuacan, les cités mayas et enfin les Mexicas. Elles partagent le maïs, un calendrier rituel, le jeu de balle et une architecture monumentale. Ce passé fait aujourd'hui la fierté du Mexique, qui le met en scène dans ses musées, ses monnaies et son <strong>drapeau</strong>. Elles se transmettent leurs savoirs d'une époque à l'autre. La pyramide reste un lieu très visité.",
+      "Mucho antes de los europeos, <strong>Mesoamérica</strong> ve sucederse civilizaciones poderosas: los olmecas, luego Teotihuacan, las ciudades mayas y por último los mexicas. Comparten el maíz, un calendario ritual, el juego de pelota y una arquitectura monumental. Ese pasado es hoy el orgullo de México, que lo exhibe en sus museos, sus monedas y su <strong>bandera</strong>. Transmiten sus saberes de una época a otra. La pirámide sigue siendo un lugar muy visitado."]),
+    (("Tenochtitlan, une capitale", "Tenochtitlan, una capital"),
+     ["Fondée vers <strong>1325</strong> sur une île du lac Texcoco, la capitale mexica devient l'une des plus grandes villes du monde, avec peut-être plus de 200 000 habitants. Les Mexicas forment avec deux cités voisines une <strong>alliance</strong> qui soumet à tribut le centre du pays. Cette domination crée aussi des ennemis, notamment les Tlaxcaltèques, qui chercheront une revanche. Cortés la découvre avec étonnement avant de la détruire.",
+      "Fundada hacia <strong>1325</strong> en una isla del lago de Texcoco, la capital mexica se convierte en una de las mayores ciudades del mundo, quizá con más de 200.000 habitantes. Los mexicas forman con dos ciudades vecinas una <strong>alianza</strong> que somete a tributo el centro del país. Ese dominio también crea enemigos, en especial los tlaxcaltecas, que buscarán la revancha. Cortés la descubre con asombro antes de destruirla."]),
+    (("Une conquête à plusieurs", "Una conquista con aliados"),
+     ["En 1519, Hernán <strong>Cortés</strong> débarque avec quelques centaines d'hommes. Il gagne grâce aux alliés indigènes, à l'interprète Malintzin et surtout aux épidémies, qui déciment la population. Tenochtitlan tombe le 13 août <strong>1521</strong>. En un siècle, la population du Mexique central aurait chuté d'environ 90 % : c'est la catastrophe qui fonde la société coloniale. Sur ses ruines naît la ville de Mexico.",
+      "En 1519, Hernán <strong>Cortés</strong> desembarca con unos cientos de hombres. Vence gracias a los aliados indígenas, a la intérprete Malintzin y sobre todo a las epidemias, que diezman a la población. Tenochtitlan cae el 13 de agosto de <strong>1521</strong>. En un siglo, la población del centro de México habría caído cerca de un 90 %: es la catástrofe que funda la sociedad colonial. Sobre sus ruinas nace la Ciudad de México."]),
+  ],
+  side=[
+    ('fig', IM + 'histoire-teotihuacan.webp', ("Une grande pyramide à degrés sous un ciel bleu", "Una gran pirámide escalonada bajo un cielo azul"),
+       ("Teotihuacan : la pyramide du Soleil, à quelques dizaines de kilomètres de Mexico.", "Teotihuacan: la pirámide del Sol, a pocas decenas de kilómetros de la capital.")),
+    ('texte', ("Repères", "Fechas clave"),
+       [("<b>1325</b> : Tenochtitlan", "<b>1325</b>: Tenochtitlan"), ("<b>1521</b> : chute de la ville", "<b>1521</b>: caída de la ciudad")],
+       ("Avant la Nouvelle-Espagne", "Antes de la Nueva España")),
+    ('texte', ("Mésoamérique", "Mesoamérica"),
+       [("Aire culturelle du centre du Mexique au Honduras", "Área cultural del centro de México a Honduras")],
+       ("Définition", "Definición")),
+  ],
+  ret=("Une civilisation riche est conquise par des Espagnols aidés d'alliés indigènes et d'épidémies.",
+       "Una civilización rica es conquistada por españoles ayudados por aliados indígenas y epidemias."),
+),
+dict(
+  t=("La Nouvelle-Espagne", "La Nueva España"),
+  subs=[
+    (("L'argent, richesse de l'Empire", "La plata, riqueza del Imperio"),
+     ["Érigée en vice-royauté en <strong>1535</strong>, la Nouvelle-Espagne devient l'un des territoires les plus riches de l'empire. Les mines de Zacatecas et de Guanajuato envoient de l'<strong>argent</strong> en Espagne et, par le galion de Manille, vers l'Asie. Cette richesse repose sur le travail contraint des Indiens et sur des esclaves africains, dans des domaines qui concentrent déjà la terre. La Nouvelle-Espagne s'étend alors bien au-delà des frontières actuelles du Mexique.",
+      "Convertida en virreinato en <strong>1535</strong>, la Nueva España es uno de los territorios más ricos del imperio. Las minas de Zacatecas y Guanajuato envían <strong>plata</strong> a España y, a través del galeón de Manila, hacia Asia. Esa riqueza se apoya en el trabajo forzado de los indígenas y en esclavos africanos, en haciendas que ya concentran la tierra. La Nueva España se extiende entonces mucho más allá del México actual."]),
+    (("Une hiérarchie par la naissance", "Una jerarquía de nacimiento"),
+     ["La société coloniale classe les habitants selon leur origine : au sommet les <strong>Espagnols</strong> nés en Europe, puis les créoles nés sur place, les métis, les Indiens et les Africains. Ce système des castes nourrit le ressentiment des créoles, écartés des plus hauts postes. Il explique en partie pourquoi ce sont eux qui, deux siècles plus tard, voudront l'<strong>indépendance</strong>. La frontière entre les groupes reste pourtant souvent plus floue dans la vie réelle.",
+      "La sociedad colonial clasifica a sus habitantes según el origen: arriba los <strong>españoles</strong> nacidos en Europa, luego los criollos nacidos allí, los mestizos, los indígenas y los africanos. Este sistema de castas alimenta el rencor de los criollos, apartados de los altos cargos. Explica en parte por qué serán ellos quienes, dos siglos después, quieran la <strong>independencia</strong>. Sin embargo, en la vida real las fronteras entre grupos son a menudo borrosas."]),
+    (("La Vierge et le métissage", "La Virgen y el mestizaje"),
+     ["L'Église évangélise, parfois par la force, mais certains religieux défendent aussi les Indiens. En 1531, l'apparition de la <strong>Vierge de Guadalupe</strong> à l'Indien Juan Diego, selon la tradition, mêle catholicisme et croyances anciennes. Ce culte devient un symbole commun à tous les groupes. Aujourd'hui encore, des millions de pèlerins visitent sa basilique chaque <strong>décembre</strong>. Le métissage devient ainsi une réalité autant religieuse que biologique.",
+      "La Iglesia evangeliza, a veces a la fuerza, pero algunos religiosos también defienden a los indígenas. En 1531, la aparición de la <strong>Virgen de Guadalupe</strong> al indígena Juan Diego, según la tradición, mezcla catolicismo y creencias antiguas. Ese culto se vuelve un símbolo común a todos los grupos. Todavía hoy, millones de peregrinos visitan su basílica cada <strong>diciembre</strong>. El mestizaje se vuelve así una realidad tanto religiosa como biológica."]),
+  ],
+  side=[
+    ('fig', IM + 'histoire-conquete.webp', ("Peinture d'une ville sur l'eau assiégée par des soldats et des canots", "Pintura de una ciudad sobre el agua sitiada por soldados y canoas"),
+       ("La chute de Tenochtitlan, vue par un peintre du XVIIe siècle, plus d'un siècle après les faits.", "La caída de Tenochtitlan, vista por un pintor del siglo XVII, más de un siglo después de los hechos.")),
+    ('texte', ("Trois siècles", "Tres siglos"),
+       [("<b>1535</b> : création de la vice-royauté", "<b>1535</b>: creación del virreinato"), ("<b>1565-1815</b> : galion de Manille", "<b>1565-1815</b>: galeón de Manila"), ("<b>1821</b> : fin de la colonie", "<b>1821</b>: fin de la colonia")],
+       ("La durée coloniale", "La época colonial")),
+    ('texte', ("Criollo", "Criollo"),
+       [("Descendant d'Espagnols né en Amérique", "Descendiente de españoles nacido en América")],
+       ("Définition", "Definición")),
+  ],
+  ret=("La colonie enrichit l'Espagne, hiérarchise la société et crée une culture métisse.",
+       "La colonia enriquece a España, jerarquiza la sociedad y crea una cultura mestiza."),
+),
+dict(
+  t=("L'indépendance, 1810-1821", "La independencia, 1810-1821"),
+  subs=[
+    (("Le cri de Dolores", "El Grito de Dolores"),
+     ["Napoléon envahit l'Espagne en 1808 et affaiblit le pouvoir royal. Dans la nuit du 15 au 16 septembre <strong>1810</strong>, le curé Miguel Hidalgo appelle au soulèvement depuis le village de Dolores. Sa troupe, faite de paysans et d'Indiens, est battue ; il est exécuté en 1811. Le « Grito » reste la fête <strong>nationale</strong>, célébrée chaque année sur le Zócalo. Il devient un héros de la patrie.",
+      "Napoleón invade España en 1808 y debilita el poder real. En la noche del 15 al 16 de septiembre de <strong>1810</strong>, el cura Miguel Hidalgo llama a la rebelión desde el pueblo de Dolores. Su tropa de campesinos e indígenas es derrotada y él es fusilado en 1811. El «Grito» sigue siendo la fiesta <strong>nacional</strong>, celebrada cada año en el Zócalo. Se convierte en héroe de la patria."]),
+    (("Morelos, un projet social", "Morelos, un proyecto social"),
+     ["Le prêtre métis José María <strong>Morelos</strong> reprend le combat. Ses <i>Sentiments de la nation</i> (1813) réclament l'indépendance, l'abolition de l'esclavage et des castes, et des impôts plus justes. Exécuté en 1815, il incarne une indépendance qui veut aussi changer la société. La lutte continue ensuite dans des <strong>guérillas</strong> dispersées, notamment dans le Sud. Sa pensée sociale inspirera plus tard les révolutionnaires.",
+      "El cura mestizo José María <strong>Morelos</strong> retoma la lucha. Sus <i>Sentimientos de la Nación</i> (1813) piden la independencia, la abolición de la esclavitud y de las castas e impuestos más justos. Fusilado en 1815, encarna una independencia que también quiere cambiar la sociedad. Después la lucha continúa en <strong>guerrillas</strong> dispersas, sobre todo en el sur. Su pensamiento social inspirará más tarde a los revolucionarios."]),
+    (("Une victoire conservatrice", "Una victoria conservadora"),
+     ["L'indépendance vient finalement d'un officier royaliste, Agustín de <strong>Iturbide</strong>, qui s'allie aux insurgés en 1821 : religion catholique, indépendance et union des Espagnols et des Mexicains. Il se fait brièvement couronner empereur, puis est renversé. La république est proclamée en 1824, mais les élites se divisent : <strong>libéraux</strong> contre conservateurs, pour des décennies. Le pays naît affaibli, avec une économie ruinée et une armée puissante.",
+      "La independencia llega al final de la mano de un oficial realista, Agustín de <strong>Iturbide</strong>, que pacta con los insurgentes en 1821: religión católica, independencia y unión de españoles y mexicanos. Se hace coronar emperador por poco tiempo y es derrocado. La república se proclama en 1824, pero las élites se dividen: <strong>liberales</strong> contra conservadores, durante décadas. El país nace debilitado, con la economía arruinada y un ejército poderoso."]),
+  ],
+  side=[
+    ('fig', IM + 'histoire-hidalgo.webp', ("Portrait d'un prêtre âgé aux cheveux blancs tenant un étendard ou une arme", "Retrato de un sacerdote mayor de pelo blanco"),
+       ("Miguel Hidalgo, le curé qui lance l'insurrection en 1810.", "Miguel Hidalgo, el cura que inicia la insurrección en 1810.")),
+    ('texte', ("Trois dates", "Tres fechas"),
+       [("<b>1810</b> : cri de Dolores", "<b>1810</b>: Grito de Dolores"), ("<b>1813</b> : Sentiments de la nation", "<b>1813</b>: Sentimientos de la Nación"), ("<b>1821</b> : indépendance", "<b>1821</b>: independencia")],
+       ("La guerre", "La guerra")),
+    ('texte', ("Pour une copie", "Para una redacción"),
+       [("L'indépendance libère du roi, pas des <b>inégalités</b>", "La independencia libera del rey, no de las <b>desigualdades</b>")],
+       ("L'idée à retenir", "La idea clave")),
+  ],
+  ret=("L'indépendance commence en révolte populaire et finit en compromis entre élites.",
+       "La independencia empieza como revuelta popular y termina en un pacto entre élites."),
+),
+dict(
+  t=("Un XIXe siècle de guerres", "Un siglo XIX de guerras"),
+  subs=[
+    (("Le Mexique amputé", "México mutilado"),
+     ["Après le Texas, perdu en 1836, la guerre contre les États-Unis (1846-1848) est un désastre : la capitale est occupée. Le traité de <strong>Guadalupe Hidalgo</strong> cède la Californie, le Nouveau-Mexique et d'autres territoires, soit environ la moitié du pays avec le Texas. Cette perte nourrit une méfiance durable envers le grand voisin, toujours présente dans les débats sur la <strong>frontière</strong>. Le Mexique se sent désormais menacé par la puissance de son voisin.",
+      "Tras la pérdida de Texas en 1836, la guerra con Estados Unidos (1846-1848) es un desastre: la capital es ocupada. El tratado de <strong>Guadalupe Hidalgo</strong> cede California, Nuevo México y otros territorios, con Texas cerca de la mitad del país. Esa pérdida alimenta una desconfianza duradera hacia el vecino del norte, todavía presente en los debates sobre la <strong>frontera</strong>. México se siente desde entonces amenazado por el poder de su vecino."]),
+    (("Juárez et la Réforme", "Juárez y la Reforma"),
+     ["Benito <strong>Juárez</strong>, premier président indigène (zapotèque), impose les lois de Réforme : séparation de l'Église et de l'État, biens ecclésiastiques vendus, Constitution libérale de 1857. Les conservateurs résistent par les armes. Victorieux, Juárez suspend le paiement de la dette, ce qui offre à la France de <strong>Napoléon III</strong> un prétexte pour intervenir. Son nom reste associé à la défense de la loi et de la nation.",
+      "Benito <strong>Juárez</strong>, primer presidente indígena (zapoteco), impone las leyes de Reforma: separación de la Iglesia y el Estado, venta de bienes eclesiásticos y Constitución liberal de 1857. Los conservadores resisten con las armas. Vencedor, Juárez suspende el pago de la deuda, lo que ofrece a la Francia de <strong>Napoleón III</strong> un pretexto para intervenir. Su nombre queda asociado a la defensa de la ley y de la nación."]),
+    (("La France chassée", "Francia expulsada"),
+     ["Les Mexicains battent les Français à Puebla le 5 mai <strong>1862</strong>, victoire encore fêtée. Napoléon III impose pourtant en 1864 un empereur autrichien, <strong>Maximilien</strong>. Privé des troupes françaises, celui-ci est capturé et fusillé en 1867. La république de Juárez sort renforcée : le refus des interventions étrangères devient un principe de la diplomatie mexicaine. Ce souvenir explique la méfiance envers toute ingérence étrangère.",
+      "Los mexicanos vencen a los franceses en Puebla el 5 de mayo de <strong>1862</strong>, victoria que todavía se celebra. Napoleón III impone sin embargo en 1864 a un emperador austriaco, <strong>Maximiliano</strong>. Sin las tropas francesas, este es capturado y fusilado en 1867. La república de Juárez sale reforzada: el rechazo a las intervenciones extranjeras se vuelve un principio de la diplomacia mexicana. Ese recuerdo explica la desconfianza hacia cualquier injerencia extranjera."]),
+  ],
+  side=[
+    ('fig', IM + 'histoire-cession-1848.webp', ("Carte du Sud-Ouest américain où les territoires perdus par le Mexique sont colorés", "Mapa del suroeste de Estados Unidos con los territorios perdidos por México coloreados"),
+       ("La cession de 1848 (carte en anglais) : la Californie et le Nouveau-Mexique passent aux États-Unis.", "La cesión de 1848 (mapa en inglés): California y Nuevo México pasan a Estados Unidos.")),
+    ('pers', IM + 'histoire-juarez.webp', ("Portrait de Benito Juárez", "Retrato de Benito Juárez"),
+       ("<b>Benito Juárez</b>, président réformateur et symbole de la résistance.", "<b>Benito Juárez</b>, presidente reformista y símbolo de la resistencia.")),
+    ('texte', ("Repères libéraux", "El 5 de Mayo"),
+       [("Fête très célébrée aux <b>États-Unis</b> par les Mexicains-Américains", "Fiesta muy celebrada en <b>Estados Unidos</b> por los mexicanoestadounidenses"), ('<b>1857</b> : Constitution libérale', '<b>1857</b>: Constitución liberal'), ("<b>1867</b> : fin de l'empire de Maximilien", '<b>1867</b>: fin del imperio de Maximiliano')],
+       ("Un héritage", "Una herencia")),
+  ],
+  ret=("La perte de territoires et l'invasion française forgent l'obsession de la souveraineté.",
+       "La pérdida de territorio y la invasión francesa forjan la obsesión por la soberanía."),
+),
+dict(
+  t=("Porfiriat, Révolution, PRI", "Porfiriato, Revolución y PRI"),
+  subs=[
+    (("Le progrès sans la liberté", "Progreso sin libertad"),
+     ["Au pouvoir de 1876 à 1911 (avec une interruption), Porfirio <strong>Díaz</strong> modernise le pays : chemins de fer, mines, investissements étrangers. Mais il truque les élections, réprime les grèves et laisse les grands domaines absorber les terres des villages. Ce <strong>Porfiriat</strong> prépare, par ses inégalités, l'explosion de 1910. La prospérité profite à une minorité et aux investisseurs venus d'ailleurs. Il se fait réélire à plusieurs reprises.",
+      "En el poder de 1876 a 1911 (con una interrupción), Porfirio <strong>Díaz</strong> moderniza el país: ferrocarriles, minas, inversión extranjera. Pero manipula las elecciones, reprime las huelgas y deja que las haciendas absorban las tierras de los pueblos. Este <strong>Porfiriato</strong> prepara, con sus desigualdades, el estallido de 1910. La prosperidad beneficia a una minoría y a los inversores extranjeros. Se hace reelegir varias veces."]),
+    (("La Révolution de 1910", "La Revolución de 1910"),
+     ["Contre Díaz, Francisco Madero appelle aux armes. Suivent dix ans de guerre civile, avec Zapata, Villa, Carranza et Obregón, et sans doute un million de morts. La Constitution de <strong>1917</strong>, toujours en vigueur, promet la réforme agraire, les droits du travail et la propriété nationale du <strong>sous-sol</strong>. Ces promesses structurent encore le débat politique. Les vainqueurs finissent par créer un État solide, au prix de beaucoup de violence.",
+      "Contra Díaz, Francisco Madero llama a las armas. Siguen diez años de guerra civil, con Zapata, Villa, Carranza y Obregón, y quizá un millón de muertos. La Constitución de <strong>1917</strong>, todavía vigente, promete la reforma agraria, los derechos laborales y la propiedad nacional del <strong>subsuelo</strong>. Esas promesas aún estructuran el debate político. Los vencedores acaban creando un Estado sólido, a costa de mucha violencia."]),
+    (("Soixante et onze ans de PRI", "Setenta y un años de PRI"),
+     ["Le parti né en 1929, devenu le <strong>PRI</strong> en 1946, gouverne jusqu'en 2000. Lázaro Cárdenas distribue des terres et nationalise le pétrole en 1938. Ensuite viennent la croissance, la répression de <strong>1968</strong>, la crise de la dette de 1982 et l'ouverture libérale. Le romancier Mario Vargas Llosa parle en 1990 de « dictature parfaite » : des élections, mais sans alternance. Le régime sait aussi récompenser ses soutiens et intégrer une partie des opposants.",
+      "El partido nacido en 1929, convertido en <strong>PRI</strong> en 1946, gobierna hasta 2000. Lázaro Cárdenas reparte tierras y nacionaliza el petróleo en 1938. Luego vienen el crecimiento, la represión de <strong>1968</strong>, la crisis de la deuda de 1982 y la apertura liberal. El escritor Mario Vargas Llosa habla en 1990 de «dictadura perfecta»: elecciones, pero sin alternancia. El régimen sabe además premiar a sus apoyos e integrar a parte de los opositores."]),
+  ],
+  side=[
+    ('pers', IM + 'histoire-diaz.webp', ("Portrait du général Porfirio Díaz en uniforme", "Retrato del general Porfirio Díaz en uniforme"),
+       ("<b>Porfirio Díaz</b>, maître du pays pendant trois décennies.", "<b>Porfirio Díaz</b>, dueño del país durante tres décadas.")),
+    ('fig', IM + 'histoire-zocalo.webp', ("La grande place du centre de Mexico avec sa cathédrale et un immense drapeau", "La gran plaza del centro de Ciudad de México con la catedral y una enorme bandera"),
+       ("Le Zócalo de Mexico, cœur politique du pays.", "El Zócalo de la capital, corazón político del país.")),
+    ('texte', ("Dates de l'État moderne", "Fechas del Estado moderno"),
+       [("<b>1917</b> : Constitution", "<b>1917</b>: Constitución"), ("<b>1938</b> : pétrole nationalisé", "<b>1938</b>: petróleo nacionalizado"), ("<b>1968</b> : Tlatelolco", "<b>1968</b>: Tlatelolco"), ('<b>1929</b> : naissance du parti au pouvoir', '<b>1929</b>: nace el partido en el poder'), ('<b>2000</b> : alternance', '<b>2000</b>: alternancia')],
+       ("Trois repères", "Tres referencias")),
+  ],
+  ret=("La Révolution crée un État fort, que le PRI gouverne seul pendant sept décennies.",
+       "La Revolución crea un Estado fuerte que el PRI gobierna solo durante siete décadas."),
+),
+dict(
+  t=("Depuis 2000 : la démocratie", "Desde 2000: la democracia"),
+  subs=[
+    (("L'alternance et le libre-échange", "La alternancia y el libre comercio"),
+     ["En <strong>2000</strong>, Vicente Fox (PAN, droite) met fin au règne du PRI. Depuis l'accord de libre-échange de 1994 avec les États-Unis et le Canada, l'économie s'est soudée au marché nord-américain, avec des usines d'assemblage près de la frontière. Cette intégration crée des emplois, mais creuse les écarts entre un Nord industriel et un Sud plus <strong>pauvre</strong>. Ses voisins du Nord deviennent de très loin ses premiers clients. Ces échanges créent aussi une forte dépendance envers le voisin.",
+      "En <strong>2000</strong>, Vicente Fox (PAN, derecha) pone fin al reinado del PRI. Desde el tratado de libre comercio de 1994 con Estados Unidos y Canadá, la economía se ha soldado al mercado norteamericano, con fábricas de ensamblaje cerca de la frontera. Esa integración crea empleo, pero agranda la brecha entre un norte industrial y un sur más <strong>pobre</strong>. Sus vecinos del norte se vuelven, con mucha diferencia, sus primeros clientes. Esos intercambios crean además una fuerte dependencia del vecino."]),
+    (("La violence des cartels", "La violencia de los cárteles"),
+     ["À partir de 2006, le président Felipe Calderón engage l'armée contre les <strong>cartels</strong>. La violence explose, les disparitions se multiplient, et les gouvernements suivants peinent à la réduire. La démocratisation n'a donc pas suffi à installer un État de droit : la corruption et l'impunité restent au cœur des reproches faits à tous les <strong>partis</strong>. La sécurité devient la première inquiétude des Mexicains.",
+      "A partir de 2006, el presidente Felipe Calderón lanza al ejército contra los <strong>cárteles</strong>. La violencia se dispara, las desapariciones se multiplican y los gobiernos siguientes tienen dificultades para reducirla. La democratización no ha bastado para instaurar un Estado de derecho: la corrupción y la impunidad siguen siendo reproches a todos los <strong>partidos</strong>. La seguridad se convierte en la primera preocupación de los mexicanos."]),
+    (("De López Obrador à Sheinbaum", "De López Obrador a Sheinbaum"),
+     ["Élu en 2018 avec le parti <strong>Morena</strong>, Andrés Manuel López Obrador promet une « quatrième transformation » : après l'indépendance, la Réforme et la Révolution, il veut servir les pauvres. En 2024, Claudia <strong>Sheinbaum</strong> lui succède avec près de 60 % des voix. Première femme à la tête du pays, elle doit gérer la sécurité et la pression des États-Unis. Son parti contrôle aussi les deux chambres du Congrès. Sa présidence s'ouvre sur un large soutien populaire.",
+      "Elegido en 2018 con el partido <strong>Morena</strong>, Andrés Manuel López Obrador promete una «cuarta transformación»: tras la independencia, la Reforma y la Revolución, quiere servir a los pobres. En 2024, Claudia <strong>Sheinbaum</strong> le sucede con cerca del 60 % de los votos. Primera mujer al frente del país, debe gestionar la seguridad y la presión de Estados Unidos. Su partido controla además las dos cámaras del Congreso. Su presidencia empieza con un amplio apoyo popular."]),
+  ],
+  side=[
+    ('fig', A + 'mexique-grito-independencia.webp', ("Feux d'artifice et grand drapeau au-dessus d'une place remplie de monde", "Fuegos artificiales y una gran bandera sobre una plaza llena de gente"),
+       ("Fête de l'indépendance au Mexique, en septembre 2026.", "Fiesta de la Independencia en México, en septiembre de 2026.")),
+    ('lignes', ("La présidentielle de 2024", "La presidencial de 2024"),
+       [(("Sheinbaum (Morena)", "Sheinbaum (Morena)"), ("≈ 60 %", "≈ 60 %"), 100, '#14213d'), (("Gálvez (opposition)", "Gálvez (oposición)"), ("≈ 27 %", "≈ 27 %"), 45, '#b3282d'), (("Máynez (MC)", "Máynez (MC)"), ("≈ 10 %", "≈ 10 %"), 17, '#b3282d')],
+       ("Institut national électoral", "Instituto Nacional Electoral")),
+    ('texte', ("La 4T", "La 4T"),
+       [("La « quatrième transformation » du pays selon Morena", "La «cuarta transformación» del país según Morena")],
+       ("Définition", "Definición")),
+  ],
+  ret=("La démocratie est installée, mais violence et inégalités pèsent encore sur le pays.",
+       "La democracia está instalada, pero la violencia y las desigualdades aún pesan sobre el país."),
+),
+]
+
+MOTS = [('la conquista', 'la conquête'), ('el virreinato', 'la vice-royauté'), ('el criollo', 'le créole'), ('el mestizaje', 'le métissage'),
+        ('la independencia', "l'indépendance"), ('la soberanía', 'la souveraineté'), ('la hacienda', 'le grand domaine'),
+        ('la reforma agraria', 'la réforme agraire'), ('la alternancia', "l'alternance"), ('el libre comercio', 'le libre-échange')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/mexique-grito-independencia.html', img=A + 'mexique-grito-independencia.webp', alt=("Fête de l'indépendance au Mexique", "Fiesta de la Independencia en México"),
+  meta=("Mexique · septembre 2026", "México · septiembre de 2026"),
+  titre=("Le Mexique célèbre le 216ᵉ anniversaire du Grito de Independencia", "México celebra el 216.º aniversario del Grito de Independencia"),
+  resume=("La fête nationale de septembre rejoue chaque année l'appel d'Hidalgo : la place du Zócalo devient le théâtre d'une mémoire commune, où le pouvoir en place s'inscrit dans l'héritage de l'indépendance.",
+          "La fiesta nacional de septiembre revive cada año el llamado de Hidalgo: el Zócalo se convierte en escenario de una memoria compartida, donde el poder en turno se inscribe en la herencia de la independencia."))
+
+SOURCES = [
+  (('Référence', 'Referencia'), 'History.com', '#fbe9ea', '#a3232a',
+   ("Une synthèse de l'histoire du Mexique, des origines à nos jours.", 'Una síntesis de la historia de México desde sus orígenes.'),
+   'https://www.history.com/topics/latin-america/mexico', ('History.com : ouvrir la source', 'History.com: abrir la fuente')),
+  (('Référence', 'Referencia'), 'Memoria Política de México', '#efe6f6', '#6a3490',
+   ('Biographies, textes et dates de la vie politique mexicaine.', 'Biografías, textos y fechas de la vida política mexicana.'),
+   'https://www.memoriapoliticademexico.org/', ('Memoria Política de México : ouvrir la source', 'Memoria Política de México: abrir la fuente')),
+  (('Référence', 'Referencia'), 'INEGI', '#dff1ee', '#0b6158',
+   ("L'institut national de statistique, pour les chiffres récents.", 'El instituto nacional de estadística, para cifras recientes.'),
+   'https://www.inegi.org.mx/', ('INEGI : ouvrir la source', 'INEGI: abrir la fuente')),
+]
