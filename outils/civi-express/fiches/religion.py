@@ -58,6 +58,9 @@ Portraits : Jefferson (Rembrandt Peale, 1800, domaine public, fichier de la fich
 Trump, fichier de la fiche 09.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py religion "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-religion-et-la-politique',
     'surligne': 'rgba(120,70,190,.18)',

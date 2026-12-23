@@ -54,6 +54,9 @@ Romney, portrait officiel du Sénat de 2019 (domaine public) ; Ehrenreich, photo
 (attribution exigée : à signaler), recadrée ; Reagan : voir la fiche 05.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py pauvrete "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-pauvrete-et-les-inegalites',
     'surligne': 'rgba(0,120,110,.2)',
