@@ -40,6 +40,9 @@ Street, en 1789, gravure de Cornelius Tiebout reproduite en 1831 (domaine public
 Maison-Blanche, domaine public) ; compteur de la dette publique à New York, 1er juillet 2010 (Matthew G. Bisanz, CC BY-SA 3.0),
 posé sur un fond flou tiré de la même photo pour le cadre du carrousel.
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py dette "
+              "(module outils/civi-express/cours/dette.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'la-dette-publique',
