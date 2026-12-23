@@ -1,0 +1,215 @@
+"""Cours complet « L'immigration » (fiche 15 de l'Espagne), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py immigration_es`. Base : l'ancien chapitre « L'immigration en
+Espagne » et des recherches de décembre 2026. La crise migratoire de 2026 a son propre grand sujet : ce cours traite la
+durée (ne pas le redire).
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='l-immigration', langue='espagnol', dossier='Espagne', fil=('Espagne', "L'immigration"),
+  titre=("L'immigration · Civilisation hispanophone", "La inmigración · Civilización hispánica"),
+  og="L'immigration en Espagne", photo=IM + 'immigration-regularisation-2005.webp', pays='Espagne', accent='#0f7a7a', gauche=3,
+  desc=("Cours complet sur l'immigration en Espagne : du pays d'émigrants au pays d'accueil, le boom des années 2000, "
+        "les Latino-Américains, l'économie, la démographie et le débat politique, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=64,
+  kick=('Civilisation hispanophone · Espagne · Fiche 15', 'Civilización hispánica · España · Ficha 15'),
+  h1=("L'immigration<br>en<br>Espagne", 'La inmigración<br>en<br>España'),
+  chapo=("En quelques décennies, l'Espagne est passée d'un pays d'<strong>émigrants</strong> à l'une des premières terres d'accueil d'Europe. L'immigration fait tourner des secteurs entiers et freine le <strong>vieillissement</strong>. Elle est aussi devenue un sujet politique de premier plan, entre besoin de <strong>main-d'œuvre</strong>, intégration et demandes de fermeté.",
+         "En pocas décadas, España ha pasado de ser un país de <strong>emigrantes</strong> a una de las principales tierras de acogida de Europa. La inmigración mueve sectores enteros y frena el <strong>envejecimiento</strong>. También se ha convertido en un tema político de primer orden, entre la necesidad de <strong>mano de obra</strong>, la integración y las demandas de firmeza."),
+  quote=("« Nous voulions de la <span style=\"white-space: nowrap\">main-d'œuvre</span>, et ce sont des êtres <span style=\"white-space: nowrap\">humains qui sont venus. »</span>",
+         "«Queríamos mano de obra <span style=\"white-space: nowrap\">y llegaron personas».</span>"),
+  qsrc=("Max Frisch, écrivain suisse, 1965, à propos des travailleurs immigrés (traduit)", "Max Frisch, escritor suizo, 1965, sobre los trabajadores inmigrantes (traducido)"),
+  img=IM + 'immigration-regularisation-2005.webp',
+  alt=("Une longue file de personnes derrière des barrières sous les arbres", "Una larga cola de personas tras unas vallas bajo los árboles"),
+  cap=("Barcelone, 2005 : la file d'attente pendant la régularisation extraordinaire lancée par le gouvernement Zapatero.",
+       "Barcelona, 2005: la cola durante la regularización extraordinaria lanzada por el Gobierno de Zapatero."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Un renversement rapide", "Un vuelco rápido"), ("Le pays d'émigrants devient une terre d'accueil.", "El país de emigrantes se vuelve tierra de acogida.")),
+    (("Un moteur économique", "Un motor económico"), ("Les étrangers soutiennent l'emploi et la démographie.", "Los extranjeros sostienen el empleo y la demografía.")),
+    (("Un débat polarisé", "Un debate polarizado"), ("Entre régularisation et discours d'expulsion.", "Entre la regularización y el discurso de expulsión.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("D'un pays qui part à un pays qui accueille", "De un país que emigra a un país que acoge"),
+  subs=[
+    (("L'Espagne a longtemps exporté ses habitants", "España exportó durante mucho tiempo a sus habitantes"),
+     ["Pendant une grande partie du XXe siècle, des Espagnols partent chercher fortune en <strong>Amérique latine</strong>. Puis, dans les années 1960, plus d'un million gagnent l'Allemagne, la France ou la Suisse. Le régime franquiste encourage ces départs, qui soulagent le chômage et rapportent des <strong>devises</strong>. Cette mémoire d'émigration compte dans le débat d'aujourd'hui : beaucoup de familles espagnoles ont un grand-père qui a travaillé à l'étranger.",
+      "Durante buena parte del siglo XX, muchos españoles se marchan a buscar fortuna a <strong>América Latina</strong>. Después, en los años sesenta, más de un millón parten a Alemania, Francia o Suiza. El régimen franquista alienta estas salidas, que alivian el paro y traen <strong>divisas</strong>. Esta memoria migratoria pesa en el debate actual: muchas familias españolas tienen un abuelo que trabajó en el extranjero."]),
+    (("L'Europe fait de l'Espagne une frontière", "Europa convierte a España en frontera"),
+     ["L'entrée dans la <strong>Communauté européenne</strong> en 1986 change la position du pays : il devient une porte d'entrée de l'Europe. Une première loi sur les étrangers, votée en 1985, est très restrictive, car elle imagine un pays qui reçoit peu de monde. Les premiers étrangers sont surtout des <strong>retraités</strong> européens installés au soleil et de petites communautés marocaines et latino-américaines. Rien n'annonce encore le bouleversement.",
+      "El ingreso en la <strong>Comunidad Europea</strong> en 1986 cambia la posición del país: pasa a ser una puerta de entrada de Europa. Una primera ley de extranjería, de 1985, es muy restrictiva, porque imagina un país que recibe poca gente. Los primeros extranjeros son sobre todo <strong>jubilados</strong> europeos instalados al sol y pequeñas comunidades marroquíes y latinoamericanas. Nada anuncia todavía la gran transformación."]),
+    (("La loi de 2000 accompagne l'afflux", "La ley de 2000 acompaña la llegada"),
+     ["À la fin des années 1990, l'économie accélère et le nombre d'étrangers s'envole. En 2000, une nouvelle loi reconnaît aux étrangers davantage de <strong>droits sociaux</strong>, dont l'accès à la santé et à l'école. Le gouvernement la révise ensuite pour mieux contrôler les entrées. Dès lors, chaque majorité modifie les règles : la politique migratoire oscille entre ouverture du <strong>travail</strong> et contrôle des frontières.",
+      "A finales de los años noventa, la economía se acelera y el número de extranjeros se dispara. En 2000, una nueva ley reconoce a los extranjeros más <strong>derechos sociales</strong>, entre ellos el acceso a la sanidad y a la escuela. El Gobierno la reforma después para controlar mejor las entradas. Desde entonces cada mayoría cambia las reglas: la política migratoria oscila entre la apertura al <strong>trabajo</strong> y el control de las fronteras."]),
+  ],
+  side=[
+    ('fig', IM + 'immigration-accord-rfa-1960.webp', ("Des hommes en costume signent des documents autour d'une table, photo en noir et blanc", "Hombres con traje firman documentos en una mesa, foto en blanco y negro"),
+       ("1960 : signature de l'accord de main-d'œuvre entre l'Espagne et l'Allemagne fédérale.", "1960: firma del acuerdo de mano de obra entre España y la Alemania Federal.")),
+    ('texte', ("Les routes de l'émigration", "Las rutas de la emigración"),
+       [("<b>Argentine</b> et <b>Cuba</b> : les grandes destinations d'avant 1930", "<b>Argentina</b> y <b>Cuba</b>: los grandes destinos antes de 1930"), ("<b>Mexique</b> : l'exil des républicains en 1939", "<b>México</b>: el exilio republicano de 1939"), ("<b>Europe</b> : les travailleurs des années 1960", "<b>Europa</b>: los trabajadores de los años sesenta"), ("<b>1973</b> : la crise pétrolière ferme les recrutements en Europe", "<b>1973</b>: la crisis del petróleo frena la contratación en Europa")],
+       ("Un pays d'émigration", "Un país de emigración")),
+  ],
+  ret=("En une génération, l'Espagne passe de l'émigration à l'immigration.",
+       "En una generación, España pasa de la emigración a la inmigración."),
+),
+dict(
+  t=("Le boom des années 2000", "El boom de los años 2000"),
+  subs=[
+    (("La croissance appelle des bras", "El crecimiento pide brazos"),
+     ["Entre 2000 et 2008, la construction explose, l'agriculture sous serre s'étend et les services à la personne se multiplient. L'économie crée plus d'emplois que les Espagnols ne peuvent en occuper. Le nombre d'étrangers passe d'environ un million à plus de <strong>cinq millions</strong>, l'un des rythmes les plus rapides d'Europe. L'immigration répond d'abord à la <strong>demande</strong> des employeurs plus qu'à une politique choisie.",
+      "Entre 2000 y 2008, la construcción se dispara, la agricultura bajo plástico se extiende y se multiplican los servicios a las personas. La economía crea más empleos de los que los españoles pueden ocupar. El número de extranjeros pasa de alrededor de un millón a más de <strong>cinco millones</strong>, uno de los ritmos más rápidos de Europa. La inmigración responde sobre todo a la <strong>demanda</strong> de las empresas, más que a una política elegida."]),
+    (("Les origines sont très diverses", "Los orígenes son muy diversos"),
+     ["Les Marocains forment l'une des plus anciennes communautés ; les Roumains affluent, surtout après l'entrée de leur pays dans l'Union ; les Équatoriens, Colombiens et Argentins arrivent d'Amérique latine, où la <strong>langue commune</strong> facilite l'installation. Beaucoup entrent avec un visa de touriste puis restent sans papiers, en travaillant au noir. Une grande partie de l'immigration <strong>irrégulière</strong> arrive donc par les aéroports, pas seulement par la mer.",
+      "Los marroquíes forman una de las comunidades más antiguas; los rumanos llegan en masa, sobre todo tras la entrada de su país en la Unión; ecuatorianos, colombianos y argentinos vienen de América Latina, donde la <strong>lengua común</strong> facilita la instalación. Muchos entran con visado de turista y se quedan sin papeles, trabajando en negro. Buena parte de la inmigración <strong>irregular</strong> llega, pues, por los aeropuertos, no solo por el mar."]),
+    (("La régularisation de 2005 marque une date", "La regularización de 2005 marca un hito"),
+     ["En 2005, le gouvernement Zapatero accorde un permis à plus d'un demi-million de sans-papiers qui travaillent. Le but est de faire sortir ces emplois de l'<strong>économie souterraine</strong> et de percevoir des cotisations. L'opposition dénonce un « <strong>appel d'air</strong> » ; des économistes qui ont étudié la mesure n'ont pas constaté d'afflux supplémentaire. La régularisation devient un outil typiquement espagnol, réutilisé ensuite.",
+      "En 2005, el Gobierno de Zapatero concede permiso a más de medio millón de sin papeles que trabajan. El objetivo es sacar esos empleos de la <strong>economía sumergida</strong> y recaudar cotizaciones. La oposición denuncia un «<strong>efecto llamada</strong>»; los economistas que han estudiado la medida no observaron llegadas adicionales. La regularización se vuelve una herramienta muy española, usada de nuevo después."]),
+  ],
+  side=[
+    ('lignes', ("Étrangers en Espagne", "Extranjeros en España"),
+       [(("2000", "2000"), ("≈ 0,9 M", "≈ 0,9 M"), 17, '#14213d'), (("2008", "2008"), ("≈ 5,2 M", "≈ 5,2 M"), 100, '#b3282d')],
+       ("Recensements et registres municipaux", "Censos y padrón municipal")),
+    ('fig', IM + 'immigration-almeria-serres.webp', ("Vue aérienne d'une plaine couverte de serres blanches", "Vista aérea de una llanura cubierta de invernaderos"),
+       ("La « mer de plastique » d'Almería, vue de l'espace.", "El «mar de plástico» de Almería visto desde el espacio.")),
+    ('lignes', ("Régularisation de 2005", "Regularización de 2005"),
+       [(("Personnes régularisées", "Personas regularizadas"), ("576 506", "576.506"), 100, '#14213d')],
+       ("elDiario.es", "elDiario.es")),
+  ],
+  ret=("Le boom attire des millions de travailleurs, puis la régularisation en intègre une partie.",
+       "El boom atrae a millones de trabajadores, y la regularización integra a una parte."),
+),
+dict(
+  t=("La crise, puis le retour", "La crisis y el regreso"),
+  subs=[
+    (("2008 frappe d'abord les immigrés", "2008 golpea primero a los inmigrantes"),
+     ["La crise financière effondre la construction, qui employait alors beaucoup de travailleurs étrangers. Leur chômage monte bien plus vite que celui des Espagnols. Le gouvernement propose des <strong>retours volontaires</strong>, avec le versement anticipé des allocations de chômage, sans grand succès. Beaucoup d'immigrés installés restent, avec leurs enfants scolarisés. La population étrangère recule ensuite pendant quelques années, avant de se <strong>stabiliser</strong>.",
+      "La crisis financiera hunde la construcción, que empleaba entonces a muchos trabajadores extranjeros. Su paro sube mucho más deprisa que el de los españoles. El Gobierno ofrece <strong>retornos voluntarios</strong> con el pago anticipado de la prestación por desempleo, sin gran éxito. Muchos inmigrantes asentados se quedan, con sus hijos escolarizados y su vida hecha en España. La población extranjera retrocede después durante unos años antes de <strong>estabilizarse</strong>."]),
+    (("Des Espagnols repartent à leur tour", "Muchos españoles vuelven a emigrar"),
+     ["Avec un chômage des jeunes très élevé, de nombreux diplômés partent en Allemagne, au Royaume-Uni ou en Amérique latine. Parmi les départs figurent aussi des <strong>naturalisés</strong> d'origine latino-américaine qui rentrent dans leur pays. Pendant quelques années, l'Espagne perd de la population. Cet épisode rappelle que les flux dépendent d'abord de l'<strong>économie</strong> et qu'un pays d'accueil peut redevenir un pays de départ.",
+      "Con un paro juvenil muy alto, muchos titulados se marchan a Alemania, al Reino Unido o a América Latina. Entre las salidas figuran también <strong>nacionalizados</strong> de origen latinoamericano que vuelven a su país. Durante unos años, España pierde población. El episodio recuerda que los flujos dependen ante todo de la <strong>economía</strong> y que un país de acogida puede volver a ser, de un año para otro, un país de salida."]),
+    (("La reprise relance les arrivées", "La recuperación reactiva las llegadas"),
+     ["À partir du milieu des années 2010, la croissance revient et les arrivées aussi. La crise au <strong>Venezuela</strong> pousse des centaines de milliers de personnes à partir, dont beaucoup choisissent Madrid. En 2022, l'Espagne accueille des réfugiés <strong>ukrainiens</strong> sous protection temporaire, avec un large consensus. Après la pandémie, les entrées atteignent des records, portées par le manque de main-d'œuvre dans l'hôtellerie, les soins et le bâtiment.",
+      "A partir de mediados de los años 2010 vuelve el crecimiento y vuelven las llegadas. La crisis de <strong>Venezuela</strong> empuja a cientos de miles de personas a marcharse, y muchas de ellas eligen instalarse en Madrid, donde la comunidad venezolana crece sin parar. En 2022, España acoge a refugiados <strong>ucranianos</strong> con protección temporal y un amplio consenso. Tras la pandemia, las entradas alcanzan récords, impulsadas por la falta de mano de obra en la hostelería, los cuidados y la construcción."]),
+  ],
+  side=[
+    ('fig', IM + 'immigration-venezuela-cucuta-2018.webp', ("Une foule, avec des valises et une poussette, marche", "Una multitud camina con maletas y un carrito de bebé"),
+       ("2018 : des Vénézuéliens passent en Colombie.", "2018: venezolanos cruzan a Colombia.")),
+    ('texte', ("Des routes différentes", "Rutas distintas"),
+       [("<b>Aéroports</b> : surtout l'Amérique latine", "<b>Aeropuertos</b>: sobre todo América Latina"), ("<b>Canaries</b> et détroit : surtout l'Afrique", "<b>Canarias</b> y Estrecho: sobre todo África"), ("<b>Ceuta et Melilla</b> : les frontières terrestres", "<b>Ceuta y Melilla</b>: las fronteras terrestres")],
+       ("Trois voies d'entrée", "Tres vías de entrada")),
+    ('texte', ("Le retour volontaire de 2008", "El retorno voluntario de 2008"),
+       [("Chômage payé en <b>deux fois</b> contre un départ de trois ans", "El paro en <b>dos pagos</b> a cambio de irse tres años")],
+       ("Plan du gouvernement Zapatero", "Plan del Gobierno de Zapatero")),
+  ],
+  ret=("La crise ralentit l'immigration sans l'inverser, et la reprise la relance fortement.",
+       "La crisis frena la inmigración sin revertirla, y la recuperación la relanza con fuerza."),
+),
+dict(
+  t=("Qui sont les immigrés aujourd'hui ?", "¿Quiénes son los inmigrantes hoy?"),
+  subs=[
+    (("La population bat un record grâce à eux", "La población bate récords gracias a ellos"),
+     ["En octobre 2026, l'Espagne compte près de <strong>50 millions</strong> d'habitants. La croissance vient presque entièrement des personnes nées à l'étranger. Plus d'un habitant sur cinq est né hors d'Espagne, mais beaucoup ont déjà la nationalité : « né à l'étranger » et « étranger » ne se confondent pas. Cette distinction évite une erreur fréquente dans les copies et dans le débat <strong>politique</strong>.",
+      "En octubre de 2026, España tiene cerca de <strong>50 millones</strong> de habitantes. El crecimiento se debe casi por completo a los nacidos en el extranjero. Más de uno de cada cinco habitantes nació fuera de España, pero muchos ya tienen la nacionalidad: «nacido en el extranjero» y «extranjero» no significan lo mismo. Esta distinción evita un error frecuente en las redacciones y en el debate <strong>político</strong>."]),
+    (("L'Amérique latine occupe une place à part", "América Latina ocupa un lugar aparte"),
+     ["La langue commune, l'histoire partagée et les liens familiaux rapprochent les Latino-Américains de l'Espagne. Les Colombiens, les Vénézuéliens et les Péruviens figurent parmi les premières arrivées. Beaucoup n'ont pas besoin de visa de touriste. Surtout, ils peuvent demander la nationalité après <strong>deux ans</strong> de résidence légale, contre dix ans en général. Ce privilège traduit une politique d'<strong>héritage</strong> colonial et culturel.",
+      "La lengua común, la historia compartida y los lazos familiares acercan a los latinoamericanos a España. Colombianos, venezolanos y peruanos están entre las primeras llegadas. Además, muchos de ellos no necesitan visado de turista. Sobre todo, pueden pedir la nacionalidad tras <strong>dos años</strong> de residencia legal, frente a diez en general. Este privilegio refleja una política heredera del pasado <strong>colonial</strong> y cultural."]),
+    (("Les naturalisations atteignent un sommet", "Las nacionalizaciones alcanzan un máximo"),
+     ["En 2025, près de 300 000 étrangers résidents deviennent <strong>espagnols</strong>, un record. Les Marocains, les Colombiens et les Vénézuéliens sont les plus nombreux. La nationalité donne le droit de vote aux élections législatives et l'accès à l'Union européenne. Le corps électoral se transforme donc peu à peu, ce que les partis suivent de près, surtout dans les <strong>grandes villes</strong> où ces nouveaux Espagnols sont nombreux.",
+      "En 2025, cerca de 300.000 extranjeros residentes se convierten en <strong>españoles</strong>, un récord. Marroquíes, colombianos y venezolanos son los más numerosos. La nacionalidad da derecho a votar en las generales y acceso a la Unión Europea. El censo electoral se transforma así poco a poco, algo que los partidos siguen de cerca, sobre todo en las <strong>grandes ciudades</strong>, donde estos nuevos españoles son muchos."]),
+  ],
+  side=[
+    ('lignes', ("Population au 1er octobre 2026", "Población a 1 de octubre de 2026"),
+       [(("Étrangers", "Extranjeros"), ("15,1 %", "15,1 %"), 72, '#14213d'), (("Nés à l'étranger", "Nacidos fuera"), ("20,9 %", "20,9 %"), 100, '#b3282d')],
+       ("INE, statistique continue de la population", "INE, Estadística Continua de Población")),
+    ('lignes', ("Acquisitions de nationalité", "Adquisiciones de nacionalidad"),
+       [(("2024", "2024"), ("252 476", "252.476"), 84, '#14213d'), (("2025", "2025"), ("299 732", "299.732"), 100, '#b3282d')],
+       ("INE, étrangers résidents", "INE, extranjeros residentes")),
+    ('texte', ("Délais pour la nationalité", "Plazos para la nacionalidad"),
+       [("<b>2 ans</b> : Amérique latine, Andorre, Philippines, Guinée équatoriale, Portugal", "<b>2 años</b>: Iberoamérica, Andorra, Filipinas, Guinea Ecuatorial, Portugal")],
+       ("Code civil, article 22", "Código Civil, artículo 22")),
+  ],
+  ret=("Les Latino-Américains, proches par la langue et la loi, changent le visage du pays.",
+       "Los latinoamericanos, cercanos por la lengua y la ley, cambian el rostro del país."),
+),
+dict(
+  t=("Une économie qui en dépend", "Una economía que depende de ellos"),
+  subs=[
+    (("Les étrangers soutiennent l'emploi", "Los extranjeros sostienen el empleo"),
+     ["Fin 2026, plus de 3,7 millions d'étrangers cotisent à la Sécurité sociale, soit environ un cotisant sur <strong>six</strong>. Ils sont très présents dans l'agriculture, l'hôtellerie, la construction et les soins aux personnes âgées, des métiers que beaucoup d'Espagnols délaissent. La Banque d'Espagne estime qu'ils ont contribué nettement à la croissance récente. Leur présence fait fonctionner des <strong>secteurs</strong> entiers de l'économie.",
+      "A finales de 2026, más de 3,7 millones de extranjeros cotizan a la Seguridad Social, es decir, cerca de uno de cada <strong>seis</strong> afiliados. Están muy presentes en la agricultura, la hostelería, la construcción y el cuidado de mayores, oficios que muchos españoles evitan. El Banco de España estima que han contribuido claramente al crecimiento reciente. Su presencia hace funcionar <strong>sectores</strong> enteros de la economía."]),
+    (("La démographie rend le besoin durable", "La demografía hace duradera la necesidad"),
+     ["L'Espagne a l'une des <strong>natalités</strong> les plus faibles d'Europe, et l'espérance de vie est très élevée. Sans immigration, la population active diminuerait et le financement des <strong>retraites</strong> serait plus difficile. Les immigrés, plus jeunes en moyenne, comblent une partie du manque. Mais eux aussi vieilliront : l'immigration retarde le problème démographique sans le faire disparaître, ce qui explique les débats sur la politique familiale.",
+      "España tiene una de las <strong>natalidades</strong> más bajas de Europa y una esperanza de vida muy alta. Sin inmigración, la población activa disminuiría y financiar las <strong>pensiones</strong> sería más difícil. Los inmigrantes, más jóvenes de media, cubren parte del hueco. Pero también envejecerán: la inmigración retrasa el problema demográfico sin hacerlo desaparecer, lo que explica los debates sobre la política familiar."]),
+    (("Les gains ne sont pas répartis également", "Los beneficios no se reparten igual"),
+     ["Les immigrés occupent souvent des emplois <strong>précaires</strong>, mal payés, parfois sans lien avec leurs diplômes. La hausse de la population accroît aussi la demande de <strong>logements</strong>, dans les villes où les loyers flambent. La croissance totale est forte, mais celle par habitant l'est beaucoup moins. Le débat porte donc moins sur l'immigration elle-même que sur la capacité du pays à loger, former et intégrer.",
+      "Los inmigrantes ocupan a menudo empleos <strong>precarios</strong>, mal pagados y a veces sin relación con sus títulos. El aumento de la población incrementa además la demanda de <strong>vivienda</strong>, en ciudades donde los alquileres se disparan. El crecimiento total es fuerte, pero el crecimiento por habitante lo es mucho menos. El debate gira, pues, menos en torno a la inmigración que a la capacidad de alojar, formar e integrar."]),
+  ],
+  side=[
+    ('lignes', ("Cotisants étrangers, nov. 2026", "Afiliados extranjeros, nov. 2026"),
+       [(("Maroc", "Marruecos"), ("458 000", "458.000"), 100, '#14213d'), (("Colombie", "Colombia"), ("407 000", "407.000"), 89, '#b3282d'), (("Roumanie", "Rumanía"), ("337 000", "337.000"), 74, '#14213d'), (("Venezuela", "Venezuela"), ("253 000", "253.000"), 55, '#b3282d'), (("Italie", "Italia"), ("213 000", "213.000"), 47, '#14213d')],
+       ("Ministère de l'Inclusion", "Ministerio de Inclusión")),
+    ('lignes', ("Effet sur le PIB, 2022-2025", "Efecto en el PIB, 2022-2025"),
+       [(("PIB total", "PIB total"), ("+1,7 pt", "+1,7 p."), 100, '#14213d'), (("PIB par habitant", "PIB por habitante"), ("+0,5 pt", "+0,5 p."), 30, '#b3282d')],
+       ("Points de croissance par an, Banque d'Espagne", "Puntos de crecimiento al año, Banco de España")),
+  ],
+  ret=("L'immigration porte la croissance et la démographie, mais pose la question de l'intégration.",
+       "La inmigración sostiene el crecimiento y la demografía, pero plantea el reto de la integración."),
+),
+dict(
+  t=("Un débat politique devenu central", "Un debate político que se ha vuelto central"),
+  subs=[
+    (("L'« arraigo » ouvre des voies légales", "El arraigo abre vías legales"),
+     ["L'Espagne permet à un sans-papiers d'obtenir un permis s'il prouve son <strong>enracinement</strong> : résidence, emploi, famille ou formation. Une réforme entrée en vigueur en 2025 a raccourci les délais. En 2026, le gouvernement a lancé une nouvelle régularisation extraordinaire, qui a reçu plus d'un million de demandes. Ses défenseurs y voient une façon de protéger des travailleurs, ses opposants une prime à l'<strong>irrégularité</strong> qui attire.",
+      "España permite a un sin papeles obtener un permiso si demuestra su <strong>arraigo</strong>: residencia, empleo, familia o formación. Una reforma en vigor desde 2025 ha acortado los plazos. En 2026, el Gobierno lanzó una nueva regularización extraordinaria, que recibió más de un millón de solicitudes. Sus defensores la ven como una forma de proteger a trabajadores; sus detractores, como un premio a la <strong>irregularidad</strong> que atrae."]),
+    (("L'extrême droite impose ses thèmes", "La extrema derecha impone sus temas"),
+     ["<strong>Vox</strong> réclame des expulsions massives, sous le mot de « remigration », et lie l'immigration à l'insécurité. En 2025, des violences contre des immigrés éclatent à <strong>Torre Pacheco</strong>, en Murcie, après l'agression d'un retraité. La droite classique durcit aussi son discours. En novembre 2026, PP et Vox obtiennent ensemble la majorité, et l'immigration figure parmi les premiers dossiers du nouveau gouvernement.",
+      "<strong>Vox</strong> pide expulsiones masivas, con la palabra «remigración», y relaciona la inmigración con la inseguridad. En 2025 estallan actos violentos contra inmigrantes en <strong>Torre Pacheco</strong> (Murcia) tras la agresión a un jubilado. La derecha clásica también endurece su discurso. En noviembre de 2026, PP y Vox suman la mayoría, y la inmigración figura entre los primeros temas del nuevo Gobierno."]),
+    (("L'Europe fixe aussi le cadre", "Europa también marca el marco"),
+     ["Le <strong>pacte européen</strong> sur la migration et l'asile, appliqué depuis juin 2026, organise les contrôles et les retours aux frontières. L'Espagne, en première ligne, demande plus de solidarité entre États. La leçon pour une copie : l'immigration est à la fois une réponse à un besoin <strong>économique</strong> et un enjeu d'<strong>identité</strong> politique. Les deux dimensions expliquent pourquoi le pays hésite entre ouverture et fermeté.",
+      "El <strong>Pacto Europeo</strong> de Migración y Asilo, aplicado desde junio de 2026, organiza los controles y los retornos en las fronteras. España, en primera línea, pide más solidaridad entre Estados. La lección para una redacción: la inmigración es a la vez respuesta a una necesidad <strong>económica</strong> y cuestión de <strong>identidad</strong> política. Las dos dimensiones explican que el país dude entre la apertura y la firmeza."]),
+  ],
+  side=[
+    ('fig', IM + 'immigration-arguineguin-2021.webp', ("Des personnes sous des tentes sur un quai, près de la mer", "Personas bajo carpas en un muelle, junto al mar"),
+       ("Arguineguín, aux Canaries, en 2021.", "Arguineguín, Canarias, en 2021.")),
+    ('texte', ("Les formes de l'arraigo", "Las formas de arraigo"),
+       [("<b>Social</b> : liens familiaux et insertion", "<b>Social</b>: vínculos familiares e inserción"), ("<b>Laboral</b> : un travail prouvé", "<b>Sociolaboral</b>: un empleo"), ("<b>Formation</b> : suivre des études", "<b>Socioformativo</b>: seguir estudios")],
+       ("Règlement de 2025", "Reglamento de 2025")),
+    ('lignes', ("Régularisation de 2026", "Regularización de 2026"),
+       [(("Dossiers traités", "Expedientes tramitados"), ("609 737", "609.737"), 100, '#14213d'), (("Affiliés à la Sécu", "Afiliados"), ("159 097", "159.097"), 26, '#b3282d')],
+       ("Ministère de l'Inclusion, 2 juillet 2026", "Ministerio de Inclusión, 2 de julio de 2026")),
+  ],
+  ret=("Régulariser ou expulser : l'immigration est devenue un clivage central de la vie politique.",
+       "Regularizar o expulsar: la inmigración se ha vuelto una fractura central de la política."),
+),
+]
+
+MOTS = [('la inmigración', "l'immigration"), ('la emigración', "l'émigration"), ('el extranjero', "l'étranger"),
+        ('los sin papeles', 'les sans-papiers'), ('la regularización', 'la régularisation'), ('el arraigo', "l'enracinement"),
+        ('la nacionalidad', 'la nationalité'), ('la mano de obra', "la main-d'œuvre"),
+        ('la economía sumergida', "l'économie souterraine"), ('la acogida', "l'accueil")]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/espagne-ine-population-immigration-3t-2026.html', img=A + 'espagne-ine-population-immigration-3t-2026.webp',
+  alt=("Image de l'article sur la population espagnole", "Imagen del artículo sobre la población española"),
+  meta=("Espagne · novembre 2026", "España · noviembre de 2026"),
+  titre=("L'INE publie ses données : Colombiens et Vénézuéliens en tête des arrivées", "El INE publica sus datos: colombianos y venezolanos encabezan las llegadas"),
+  resume=("Au 1er octobre 2026, l'Espagne compte près de <strong>49,9 millions</strong> d'habitants, portés par les personnes nées à l'<strong>étranger</strong>.",
+          "El 1 de octubre de 2026, España tiene casi <strong>49,9 millones</strong> de habitantes, impulsados por los nacidos en el <strong>extranjero</strong>."))
+
+SOURCES = [
+  (("28 mai 2026", "28 mayo 2026"), 'INE', '#fbe9ea', '#a3232a',
+   ("Les acquisitions de <strong>nationalité</strong> espagnole en 2025.",
+    "Las adquisiciones de <strong>nacionalidad</strong> española en 2025."),
+   'https://ine.es/dyngs/Prensa/EANER2025.htm', ("INE : adquisiciones de nacionalidad 2025", "INE: adquisiciones de nacionalidad 2025")),
+  (("16 décembre 2026", "16 diciembre 2026"), 'Moncloa.com', '#dff1ee', '#0b6158',
+   ("Les <strong>cotisants</strong> étrangers à la Sécurité sociale en novembre 2026.",
+    "Los <strong>afiliados</strong> extranjeros a la Seguridad Social en noviembre de 2026."),
+   'https://www.moncloa.com/2026/12/16/afiliacion-extranjeros-record-seguridad-social-3487991', ("Moncloa.com : afiliación de extranjeros", "Moncloa.com: afiliación de extranjeros")),
+  (("2026", "2026"), 'BBVA Research', '#efe6f6', '#6a3490',
+   ("La contribution de l'immigration à la <strong>croissance</strong> économique espagnole.",
+    "La contribución de la inmigración al <strong>crecimiento</strong> económico español."),
+   'https://www.bbvaresearch.com/publicaciones/espana-la-contribucion-de-la-inmigracion-al-crecimiento-economico/', ("BBVA Research : la contribución de la inmigración", "BBVA Research: la contribución de la inmigración")),
+]
