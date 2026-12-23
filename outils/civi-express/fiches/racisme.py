@@ -84,6 +84,9 @@ officiel du Parlement (members-api.parliament.uk, membre 4290, UK Parliament, CC
 portraits déjà sur le site (fiches 14, 13 et 18).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py racisme_uk "
+             "(module outils/civi-express/cours/racisme_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-racisme-et-le-multiculturalisme',
     'surligne': 'rgba(170,60,120,.18)',
