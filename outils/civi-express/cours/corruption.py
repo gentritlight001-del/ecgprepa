@@ -1,0 +1,213 @@
+"""Cours complet « La corruption politique » (fiche 10 de l'Espagne), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py corruption`. Base : l'ancien chapitre « La corruption
+politique » (vérifié en novembre 2026) et des recherches de décembre 2026.
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='la-corruption-politique', langue='espagnol', dossier='Espagne', fil=('Espagne', 'La corruption'),
+  titre=("La corruption politique · Civilisation hispanophone", "La corrupción política · Civilización hispánica"),
+  og="La corruption politique en Espagne", photo=IM + 'corruption-querella-barcenas-2013.webp', pays='Espagne', accent='#3f4b55', gauche=4,
+  desc=("Cours complet sur la corruption politique en Espagne : le boom immobilier, Gürtel et Kitchen, les ERE et l'affaire Koldo, "
+        "la justice et les réformes, avec 10 mots pour ta copie. En français et en espagnol."))
+
+HERO = dict(h1size=64,
+  kick=('Civilisation hispanophone · Espagne · Fiche 10', 'Civilización hispánica · España · Ficha 10'),
+  h1=("La<br>corruption<br>politique", 'La<br>corrupción<br>política'),
+  chapo=("Depuis les années 1990, les affaires de <strong>corruption</strong> ont touché presque tous les partis de gouvernement, des mairies jusqu'au sommet de l'État. Elles ont renversé un gouvernement, pesé sur les élections et abîmé la <strong>confiance</strong>. Mais elles montrent aussi une <strong>justice</strong> capable de condamner des puissants, au prix de vives polémiques sur son indépendance.",
+         "Desde los años noventa, los casos de <strong>corrupción</strong> han salpicado a casi todos los partidos de gobierno, desde los ayuntamientos hasta la cúpula del Estado. Han derribado un gobierno, pesado en las elecciones y dañado la <strong>confianza</strong>. Pero muestran también una <strong>justicia</strong> capaz de condenar a poderosos, entre fuertes polémicas sobre su independencia."),
+  quote=("« Le pouvoir tend à corrompre et le pouvoir absolu <span style=\"white-space: nowrap\">corrompt absolument. »</span>",
+         "«El poder tiende a corromper y el poder absoluto <span style=\"white-space: nowrap\">corrompe absolutamente».</span>"),
+  qsrc=("Lord Acton, lettre à l'évêque Mandell Creighton, 1887 (traduit)", "Lord Acton, carta al obispo Mandell Creighton, 1887 (traducido)"),
+  img=IM + 'corruption-querella-barcenas-2013.webp',
+  alt=("Des journalistes sous la pluie entourent un homme qui parle devant des micros", "Periodistas bajo la lluvia rodean a un hombre que habla ante los micrófonos"),
+  cap=("Madrid, février 2013 : la plainte d'Izquierda Unida contre les anciens trésoriers du PP, Luis Bárcenas et Álvaro Lapuerta.",
+       "Madrid, febrero de 2013: la querella de Izquierda Unida contra los extesoreros del PP Luis Bárcenas y Álvaro Lapuerta."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Un mal partagé", "Un mal compartido"), ("Droite, gauche et nationalistes ont tous connu des scandales.", "Derecha, izquierda y nacionalistas han tenido escándalos.")),
+    (("Des effets politiques", "Efectos políticos"), ("Des gouvernements tombent et des partis naissent de la défiance.", "Caen gobiernos y nacen partidos de la desconfianza.")),
+    (("Une justice en débat", "Una justicia en debate"), ("Elle condamne des puissants, mais chaque camp l'accuse de partialité.", "Condena a poderosos, pero cada bando la acusa de parcialidad.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Une corruption qui touche tous les camps", "Una corrupción que alcanza a todos"),
+  subs=[
+    (("Un problème que les Espagnols perçoivent bien", "Un problema que los españoles perciben bien"),
+     ["La corruption désigne l'usage d'une fonction publique pour un <strong>intérêt privé</strong>, personnel ou de parti. En 2025, l'Espagne obtient <strong>55 points</strong> sur 100 dans l'indice de Transparency International et se classe 49e sur 182 pays, derrière le Portugal. Cette note mesure une perception, pas le nombre de crimes, mais elle recule. Elle abîme l'image du pays et alimente le discours selon lequel « ils sont tous pareils ».",
+      "La corrupción es el uso de un cargo público para un <strong>interés privado</strong>, personal o de partido. En 2025, España obtiene <strong>55 puntos</strong> sobre 100 en el índice de Transparencia Internacional y ocupa el puesto 49 de 182 países, por detrás de Portugal. La nota mide una percepción, no el número de delitos, pero baja. Daña la imagen del país y alimenta el discurso de que «todos son iguales»."]),
+    (("Elle prend des formes variées", "Adopta formas variadas"),
+     ["Le mécanisme le plus courant est la <strong>commission</strong> illégale, la « mordida » : une entreprise paie pour obtenir un marché public ou un permis. Viennent ensuite le financement <strong>occulte</strong> des partis, le détournement de fonds et le trafic d'influence, quand un proche du pouvoir use de ses relations. Ces pratiques sont difficiles à prouver, car elles passent par des sociétés écrans, des factures fictives et des comptes à l'étranger.",
+      "El mecanismo más habitual es la <strong>comisión</strong> ilegal, la «mordida»: una empresa paga para obtener un contrato público o una licencia. Están además la financiación <strong>irregular</strong> de los partidos, la malversación y el tráfico de influencias, cuando alguien cercano al poder usa sus contactos. Son prácticas difíciles de probar, porque pasan por sociedades pantalla, facturas falsas y cuentas en el extranjero."]),
+    (("Les années 1990 ouvrent la série", "Los años noventa abren la serie"),
+     ["La démocratie découvre vite ses scandales. Sous les gouvernements de Felipe González, des affaires de financement et le cas <strong>Luis Roldán</strong>, directeur de la Garde civile, choquent l'opinion : Roldán s'enfuit en 1994 avant d'être arrêté et condamné à une lourde peine. Le PSOE perd le pouvoir en <strong>1996</strong>. La corruption devient alors un argument électoral durable, que chaque camp utilise contre l'autre.",
+      "La democracia descubre pronto sus escándalos. Bajo los gobiernos de Felipe González, casos de financiación y el de <strong>Luis Roldán</strong>, director de la Guardia Civil, conmocionan a la opinión: Roldán huye en 1994 antes de ser detenido y condenado a una dura pena. El PSOE pierde el poder en <strong>1996</strong>. La corrupción se convierte en un argumento electoral duradero que cada bando usa contra el otro."]),
+  ],
+  side=[
+    ('lignes', ("Perception de la corruption 2025", "Percepción de la corrupción 2025"),
+       [(("Slovénie", "Eslovenia"), ("58", "58"), 58, '#14213d'), (("Portugal", "Portugal"), ("56", "56"), 56, '#14213d'), (("Espagne", "España"), ("55", "55"), 55, '#b3282d'), (("Chypre", "Chipre"), ("55", "55"), 55, '#14213d')],
+       ("Transparency International, sur 100", "Transparencia Internacional, sobre 100")),
+    ('texte', ("Les mots des affaires", "Las palabras de los casos"),
+       [("<b>Mordida</b> : commission illégale", "<b>Mordida</b>: comisión ilegal"), ("<b>Trama</b> : réseau organisé", "<b>Trama</b>: red organizada"), ("<b>Caja B</b> : caisse noire", "<b>Caja B</b>: contabilidad oculta"), ("<b>Imputado</b> ou <b>investigado</b> : mis en cause, présumé innocent", "<b>Imputado</b> o <b>investigado</b>: sospechoso, presunto inocente")],
+       ("Vocabulaire de la justice", "Vocabulario judicial")),
+  ],
+  ret=("La corruption est un phénomène ancien, varié et transpartisan, qui nourrit la défiance.",
+       "La corrupción es un fenómeno antiguo, variado y transversal que alimenta la desconfianza."),
+),
+dict(
+  t=("Le boom immobilier, terreau local", "El boom inmobiliario, caldo de cultivo"),
+  subs=[
+    (("Les mairies tiennent les clés du sol", "Los ayuntamientos tienen las llaves del suelo"),
+     ["Entre 1997 et 2007, l'Espagne construit à un rythme effréné. Les communes décident quels terrains deviennent <strong>constructibles</strong> : un changement de plan peut multiplier la valeur d'un champ. Certains promoteurs achètent les décisions des élus, par des commissions ou le financement de campagnes. Cette corruption <strong>locale</strong> s'est concentrée sur le littoral et autour des grandes villes, où la spéculation était la plus forte, et elle touche plusieurs partis.",
+      "Entre 1997 y 2007, España construye a un ritmo frenético. Los municipios deciden qué terrenos pasan a ser <strong>urbanizables</strong>: un cambio de plan puede multiplicar el valor de un solar. Algunos promotores compran las decisiones de los cargos electos con comisiones o financiando campañas. Esta corrupción <strong>local</strong> se concentró en la costa y en torno a las grandes ciudades, donde la especulación era mayor, y afecta a varios partidos."]),
+    (("Marbella est devenue un symbole", "Marbella se convirtió en símbolo"),
+     ["Sur la Costa del Sol, la mairie de <strong>Marbella</strong> sert pendant des années de guichet pour des permis de construire illégaux. En 2006, l'opération « Malaya » révèle un vaste réseau autour d'un conseiller d'urbanisme. Le gouvernement <strong>dissout</strong> le conseil municipal et une commission gère la ville jusqu'aux élections. En 2013, des dizaines de personnes sont condamnées, dont d'anciens maires. La décentralisation exige des contrôles locaux solides.",
+      "En la Costa del Sol, el Ayuntamiento de <strong>Marbella</strong> funciona durante años como ventanilla de licencias ilegales. En 2006, la operación «Malaya» destapa una gran trama en torno a un asesor de urbanismo. El Gobierno <strong>disuelve</strong> la corporación municipal y una gestora dirige la ciudad hasta las elecciones. En 2013 son condenadas decenas de personas, entre ellas exalcaldes. La descentralización exige controles locales sólidos."]),
+    (("La Catalogne n'est pas épargnée", "Cataluña tampoco se libra"),
+     ["En 2014, <strong>Jordi Pujol</strong>, qui a présidé la Generalitat pendant vingt-trois ans, avoue avoir caché pendant des décennies de l'argent à l'étranger. Le choc est immense pour le catalanisme, qui se présentait souvent comme plus moderne et plus honnête que Madrid. Les enquêtes visent ensuite sa famille et le financement de son parti. Aucune région, aucune idéologie ne peut revendiquer le monopole de la <strong>probité</strong>.",
+      "En 2014, <strong>Jordi Pujol</strong>, que presidió la Generalitat durante veintitrés años, confiesa haber ocultado durante décadas dinero en el extranjero. El golpe es enorme para el catalanismo, que solía presentarse como más moderno y honesto que Madrid. Las investigaciones alcanzan después a su familia y a la financiación de su partido. Ninguna región ni ideología puede reclamar el monopolio de la <strong>honradez</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'corruption-marbella.webp', ("Vue de Marbella, des immeubles jusqu'à la mer", "Vista de Marbella, con edificios hasta el mar"),
+       ("Marbella en 2011 : des immeubles et des résidences jusqu'à la mer.", "Marbella en 2011: edificios y urbanizaciones hasta el mar.")),
+    ('fig', IM + 'corruption-pujol-2012.webp', ("Jordi Pujol et Josep Rull derrière une table de conférence de presse", "Jordi Pujol y Josep Rull en una rueda de prensa"),
+       ("Terrassa, mai 2012 : Jordi Pujol, deux ans avant ses aveux.", "Terrassa, mayo de 2012: Jordi Pujol, dos años antes de su confesión.")),
+    ('lignes', ("Affaire Malaya, jugement de 2013", "Caso Malaya, sentencia de 2013"),
+       [(("Personnes condamnées", "Personas condenadas"), ("53", "53"), 100, '#14213d')],
+       ("Audiencia de Málaga", "Audiencia de Málaga")),
+  ],
+  ret=("Le pouvoir sur le sol a fait de l'urbanisme le premier foyer de corruption locale.",
+       "El poder sobre el suelo convirtió el urbanismo en el primer foco de corrupción local."),
+),
+dict(
+  t=("Le Parti populaire face à la justice", "El Partido Popular ante la justicia"),
+  subs=[
+    (("Gürtel, un réseau autour de marchés publics", "Gürtel, una trama en torno a contratos públicos"),
+     ["Révélée en 2009, l'affaire <strong>Gürtel</strong> vise un réseau d'entreprises qui organisait des événements et obtenait des contrats de municipalités et de régions dirigées par le PP, contre des commissions. En 2018, la justice condamne vingt-neuf personnes et juge que le parti a <strong>profité</strong> du système, sans le déclarer pénalement coupable. Une semaine plus tard, le gouvernement de Mariano Rajoy tombe sous une motion de censure.",
+      "Destapado en 2009, el caso <strong>Gürtel</strong> apunta a una trama de empresas que organizaba actos y obtenía contratos de ayuntamientos y comunidades del PP a cambio de comisiones. En 2018, la justicia condena a veintinueve personas y considera que el partido se <strong>benefició</strong> de la trama, sin declararlo culpable penalmente. Una semana después, el Gobierno de Mariano Rajoy cae por una moción de censura."]),
+    (("Les « papiers de Bárcenas » révèlent une caisse noire", "Los «papeles de Bárcenas» revelan una caja B"),
+     ["En 2013, la presse publie des <strong>carnets manuscrits</strong> de Luis Bárcenas, ancien trésorier du PP. Ils décrivent des recettes non déclarées et des compléments de salaire en liquide versés à des dirigeants. Rajoy dément avoir rien touché d'illégal. La justice a ensuite reconnu l'existence d'une comptabilité parallèle du parti. L'épisode fait de la « <strong>caja B</strong> » une expression courante, symbole d'une politique financée en secret par des entreprises.",
+      "En 2013, la prensa publica los <strong>cuadernos manuscritos</strong> de Luis Bárcenas, extesorero del PP. Describen ingresos no declarados y sobresueldos en efectivo a dirigentes. Rajoy niega haber cobrado nada ilegal. La justicia reconoció después la existencia de una contabilidad paralela del partido. El episodio convierte la «<strong>caja B</strong>» en una expresión corriente, símbolo de una política financiada en secreto por empresas."]),
+    (("Kitchen : la police contre les preuves", "Kitchen: la policía contra las pruebas"),
+     ["Entre 2013 et 2015, le ministère de l'Intérieur fait surveiller Bárcenas pour récupérer des documents compromettants pour le PP, avec des policiers et des <strong>fonds réservés</strong>. Le 15 décembre <strong>2026</strong>, l'Audience nationale condamne l'ancien ministre de l'Intérieur Jorge Fernández Díaz à douze ans et trois mois de prison. Des recours restent possibles. L'affaire montre un risque : utiliser l'appareil de l'État pour protéger un parti.",
+      "Entre 2013 y 2015, el Ministerio del Interior hace espiar a Bárcenas para recuperar documentos comprometedores para el PP, con policías y <strong>fondos reservados</strong>. El 15 de diciembre de <strong>2026</strong>, la Audiencia Nacional condena al exministro del Interior Jorge Fernández Díaz a doce años y tres meses de cárcel. Cabe recurso. El caso muestra un riesgo: usar el aparato del Estado para proteger a un partido."]),
+  ],
+  side=[
+    ('fig', IM + 'corruption-audiencia-nacional.webp', ("Façade moderne d'un tribunal avec le drapeau espagnol", "Fachada moderna de un tribunal con la bandera española"),
+       ("San Fernando de Henares : les salles de l'Audience nationale, où s'est tenu le procès Gürtel.", "San Fernando de Henares: las salas de la Audiencia Nacional, escenario del juicio Gürtel.")),
+    ('lignes', ("Affaire Gürtel, procès principal", "Caso Gürtel, juicio principal"),
+       [(("Personnes condamnées", "Personas condenadas"), ("29", "29"), 100, '#14213d'), (("Peine maximale (Francisco Correa)", "Pena máxima (Francisco Correa)"), ("51 ans", "51 años"), 100, '#b3282d'), (("Somme rendue par le PP", "Cantidad que devuelve el PP"), ("245 492 €", "245 492 €"), 20, '#14213d')],
+       ("Audience nationale 2018, Tribunal suprême 2020", "Audiencia Nacional 2018, Tribunal Supremo 2020")),
+  ],
+  ret=("De Gürtel à Kitchen, la justice a mis au jour un financement illégal puis des manœuvres pour l'étouffer.",
+       "De Gürtel a Kitchen, la justicia destapó financiación ilegal y después maniobras para taparla."),
+),
+dict(
+  t=("La gauche au pouvoir, à son tour", "La izquierda en el poder, a su vez"),
+  subs=[
+    (("Les ERE d'Andalousie, un système d'aides détourné", "Los ERE de Andalucía, un sistema de ayudas desviado"),
+     ["Pendant une dizaine d'années, la Junta d'Andalousie, dirigée par le PSOE, distribue des aides liées à des plans de licenciements, les <strong>ERE</strong>, sans contrôle suffisant. Des fonds profitent à des proches et à des intermédiaires. En 2022, le Tribunal suprême confirme la condamnation d'anciens présidents de la région. En <strong>2024</strong>, le Tribunal constitutionnel annule une partie de ces peines, ce qui relance la polémique sur les juges.",
+      "Durante una década, la Junta de Andalucía, gobernada por el PSOE, reparte ayudas ligadas a expedientes de regulación de empleo, los <strong>ERE</strong>, sin control suficiente. Parte del dinero acaba en manos de afines e intermediarios. En 2022, el Tribunal Supremo confirma las condenas impuestas a dos antiguos presidentes de la Junta de Andalucía. En <strong>2024</strong>, el Tribunal Constitucional anula parte de esas penas, lo que reaviva con fuerza la polémica sobre el papel de los jueces en la política."]),
+    (("L'affaire Koldo frappe le PSOE", "El caso Koldo golpea al PSOE"),
+     ["Elle part de contrats de <strong>masques</strong> pendant la pandémie, obtenus contre des commissions grâce à Koldo García, conseiller d'un ministre des Transports. En juin 2026, le Tribunal suprême condamne cet ancien ministre, <strong>José Luis Ábalos</strong>, à vingt-quatre ans et trois mois de prison. Son successeur à la tête de l'organisation du parti, Santos Cerdán, reste mis en cause. Le PSOE, arrivé au pouvoir contre la corruption en 2018, est à son tour rattrapé.",
+      "Parte de contratos de <strong>mascarillas</strong> durante la pandemia, logrados a cambio de comisiones gracias a Koldo García, asesor de un ministro de Transportes. En junio de 2026, el Tribunal Supremo condena a ese exministro, <strong>José Luis Ábalos</strong>, a veinticuatro años y tres meses de prisión. Santos Cerdán, que le sucedió como número tres del partido y negoció la investidura de 2023, sigue investigado en la justicia. El PSOE, que llegó al poder en 2018 contra la corrupción, se ve alcanzado."]),
+    (("L'entourage du chef du gouvernement est visé", "El entorno del presidente, bajo la lupa"),
+     ["L'épouse de Pedro Sánchez, <strong>Begoña Gómez</strong>, doit être jugée par un jury pour trafic d'influence et détournement de fonds, sans date fixée ; elle conteste les accusations. Son frère a été condamné en juillet 2026 pour une nomination irrégulière et a fait appel. Le gouvernement dénonce un <strong>acharnement</strong> judiciaire et politique ; l'opposition, une corruption au sommet. Les tribunaux trancheront, mais le débat public n'attend pas.",
+      "La esposa de Pedro Sánchez, <strong>Begoña Gómez</strong>, deberá ser juzgada por un jurado por tráfico de influencias y malversación, sin fecha; ella niega los hechos. Su hermano fue condenado en julio de 2026 por un nombramiento irregular y ha recurrido. El Gobierno denuncia un <strong>acoso</strong> judicial y político, mientras la oposición habla de corrupción en la cúpula del poder. Serán los tribunales quienes decidan en última instancia, pero el debate público, mientras tanto, no espera a las sentencias."]),
+  ],
+  side=[
+    ('fig', IM + 'corruption-abalos-2019.webp', ("José Luis Ábalos applaudi à un meeting socialiste", "José Luis Ábalos aplaudido en un mitin socialista"),
+       ("Mérida, 2019 : José Luis Ábalos (au centre), alors ministre et numéro trois du PSOE.", "Mérida, 2019: José Luis Ábalos (en el centro), entonces ministro y número tres del PSOE.")),
+    ('lignes', ("Peines de prison de juin 2026", "Penas de prisión de junio de 2026"),
+       [(("Ábalos", "Ábalos"), ("24 ans 3 mois", "24 años 3 meses"), 100, '#b3282d'), (("Koldo", "Koldo"), ("19 ans 8 mois", "19 años 8 meses"), 80, '#14213d'), (("Aldama", "Aldama"), ("4 ans 6 mois", "4 años 6 meses"), 19, '#14213d')],
+       ("Tribunal suprême, affaire des masques", "Tribunal Supremo, caso mascarillas")),
+    ('texte', ("Et Santos Cerdán ?", "¿Y Santos Cerdán?"),
+       [("Convoqué le <b>20 janvier 2027</b> par un juge dans une autre affaire, dite « Leire Díez »", "Citado el <b>20 de enero de 2027</b> por un juez en otra causa, el «caso Leire Díez»")],
+       ("Audience nationale", "Audiencia Nacional")),
+  ],
+  ret=("Les ERE puis l'affaire Koldo montrent que la gauche n'est pas épargnée par la corruption.",
+       "Los ERE y el caso Koldo muestran que la izquierda tampoco está a salvo de la corrupción."),
+),
+dict(
+  t=("La justice dans la tourmente", "La justicia en el ojo del huracán"),
+  subs=[
+    (("Le procureur général condamné puis gracié", "El fiscal general, condenado e indultado"),
+     ["En novembre <strong>2025</strong>, le Tribunal suprême condamne le procureur général de l'État, <strong>Álvaro García Ortiz</strong>, pour avoir révélé des informations sur un proche de la présidente de la région de Madrid : une première. Il quitte son poste. Le 21 décembre 2026, le gouvernement en fonctions lui accorde une <strong>grâce</strong> partielle, jugeant la peine disproportionnée. La droite dénonce un cadeau entre amis, la gauche une correction d'injustice.",
+      "En noviembre de <strong>2025</strong>, el Tribunal Supremo condena al fiscal general del Estado, <strong>Álvaro García Ortiz</strong>, por revelar datos sobre un allegado de la presidenta de la Comunidad de Madrid: un hecho inédito. Acaba dejando el cargo. El 21 de diciembre de 2026, ya en funciones, el Gobierno le concede un <strong>indulto</strong> parcial por considerar desproporcionada la pena impuesta. La derecha denuncia un favor entre amigos; la izquierda, la reparación de una injusticia."]),
+    (("Chaque camp accuse les juges", "Cada bando acusa a los jueces"),
+     ["Quand une enquête touche ses amis, un parti parle volontiers de « <strong>lawfare</strong> », c'est-à-dire de guerre judiciaire à des fins politiques ; quand elle touche l'adversaire, il salue le travail des juges. Des plaintes déposées par des associations liées à la droite relancent le soupçon. L'indépendance des magistrats est réelle, mais le renouvellement politisé de leur conseil et la lenteur des procès fragilisent leur <strong>crédibilité</strong>.",
+      "Cuando una investigación toca a los suyos, un partido habla con gusto de «<strong>lawfare</strong>», es decir, de guerra judicial con fines políticos; cuando toca al adversario, aplaude a los jueces. Las querellas presentadas por asociaciones cercanas a la derecha alimentan además la sospecha de persecución. La independencia de los magistrados es real, pero la renovación politizada de su consejo y la lentitud de los procesos dañan su <strong>credibilidad</strong>."]),
+    (("L'aforamiento protège les responsables", "El aforamiento protege a los cargos"),
+     ["Députés, ministres et de nombreux élus bénéficient d'un <strong>privilège de juridiction</strong> : ils sont jugés directement par une haute cour, comme Ábalos par le Tribunal suprême. Ce n'est pas l'immunité, mais beaucoup y voient un avantage injustifié. L'organe anticorruption du Conseil de l'Europe recommande de revoir ce régime pour les membres du gouvernement. L'Espagne compte bien plus de personnes concernées que la plupart de ses voisins.",
+      "Diputados, ministros y muchos cargos electos gozan de <strong>aforamiento</strong>: son juzgados directamente por un tribunal superior, como Ábalos por el Supremo. No es inmunidad, pero muchos lo ven como un privilegio injustificado. El órgano anticorrupción del Consejo de Europa recomienda revisar este régimen para los miembros del Gobierno. España tiene muchos más aforados que la mayoría de los países vecinos."]),
+  ],
+  side=[
+    ('fig', IM + 'corruption-tribunal-supremo.webp', ("Façade néoclassique du Tribunal suprême à Madrid", "Fachada neoclásica del Tribunal Supremo en Madrid"),
+       ("Madrid : le Tribunal suprême, qui juge les ministres et les députés.", "Madrid: el Tribunal Supremo, que juzga a ministros y diputados.")),
+    ('texte', ("Le rôle de l'Audience nationale", "El papel de la Audiencia Nacional"),
+       [("Il juge les grandes affaires qui dépassent une région, comme Gürtel", "Juzga los grandes casos que superan una comunidad, como Gürtel")],
+       ("Organisation judiciaire", "Organización judicial")),
+    ('texte', ("L'affaire du procureur général", "El caso del fiscal general"),
+       [("<b>Novembre 2025</b> : deux ans d'interdiction et une amende", "<b>Noviembre de 2025</b>: dos años de inhabilitación y multa"), ("<b>Décembre 2026</b> : grâce partielle", "<b>Diciembre de 2026</b>: indulto parcial")],
+       ("Tribunal suprême et Conseil des ministres", "Tribunal Supremo y Consejo de Ministros")),
+  ],
+  ret=("La justice condamne les puissants, mais elle est au cœur d'une bataille politique sur son indépendance.",
+       "La justicia condena a los poderosos, pero está en el centro de una batalla política sobre su independencia."),
+),
+dict(
+  t=("Confiance et remèdes", "Confianza y remedios"),
+  subs=[
+    (("La corruption change le cours politique", "La corrupción cambia el rumbo político"),
+     ["Elle a fait tomber le gouvernement de Rajoy en 2018, alimenté la naissance de nouveaux partis et pesé sur la campagne de <strong>2026</strong>, quand des foules ont défilé à Madrid contre le gouvernement. Elle profite aux formations qui promettent de « nettoyer » le système, à gauche comme à droite. Mais la lassitude peut aussi détourner des citoyens de la politique ou pousser à la conclusion que rien ne peut <strong>changer</strong>.",
+      "Derribó al Gobierno de Rajoy en 2018, alimentó el nacimiento de nuevos partidos y pesó en la campaña de <strong>2026</strong>, cuando multitudes marcharon en Madrid contra el Gobierno. Beneficia a las formaciones que prometen «limpiar» el sistema, a izquierda y derecha. Pero el cansancio también puede alejar a muchos ciudadanos de la política, o llevarlos a pensar que en este terreno nada puede <strong>cambiar</strong>."]),
+    (("Des réformes réelles mais inachevées", "Reformas reales pero incompletas"),
+     ["L'Espagne s'est dotée d'un parquet <strong>anticorruption</strong>, d'une loi sur la transparence en 2013 et d'une protection des lanceurs d'alerte en 2023. Des règles limitent les dons aux partis. Pourtant, le Conseil de l'Europe juge les réformes insuffisantes, notamment pour les hauts responsables du gouvernement. Une loi ne vaut que si elle est appliquée, avec des contrôles indépendants et des moyens pour enquêter vite.",
+      "España se ha dotado de una fiscalía <strong>Anticorrupción</strong>, de una ley de transparencia en 2013 y de protección a los denunciantes en 2023. Hay normas que limitan las donaciones a los partidos. Sin embargo, el Consejo de Europa considera insuficientes las reformas, en particular para los altos cargos del Gobierno. Pero una ley solo sirve de algo si de verdad se aplica, con controles independientes y con medios suficientes para investigar deprisa."]),
+    (("Ni « tous pourris » ni « tout va bien »", "Ni «todos corruptos» ni «todo va bien»"),
+     ["Pour une copie, il faut nuancer. La multiplication des affaires peut signifier que la corruption augmente, mais aussi que la justice et la presse la <strong>détectent</strong> mieux. L'Espagne condamne des ministres, des dirigeants de partis et même un membre de la famille royale, ce qui n'est pas partout possible. La vraie question est la <strong>prévention</strong> : contrôler les marchés publics avant que l'argent ne disparaisse, et non des années après.",
+      "En una redacción hay que matizar. La multiplicación de casos puede indicar que la corrupción crece, pero también que la justicia y la prensa la <strong>detectan</strong> mejor. España ha llegado a condenar a ministros, a dirigentes de partidos e incluso a un miembro de la familia real, algo que no es posible en todas partes. La cuestión clave es la <strong>prevención</strong>: controlar los contratos públicos antes de que el dinero desaparezca, y no años después."]),
+  ],
+  side=[
+    ('fig', A + 'sanchez-manifestation-demission.webp', ("Une foule avec des drapeaux espagnols à Madrid", "Una multitud con banderas españolas en Madrid"),
+       ("Madrid, 23 mai 2026 : la droite et des associations manifestent contre le gouvernement.", "Madrid, 23 de mayo de 2026: la derecha y asociaciones se manifiestan contra el Gobierno.")),
+    ('lignes', ("Les 19 recommandations du GRECO", "Las 19 recomendaciones del GRECO"),
+       [(("Partiellement appliquées", "Aplicadas parcialmente"), ("16", "16"), 84, '#14213d'), (("Pas appliquées", "No aplicadas"), ("3", "3"), 16, '#b3282d')],
+       ("Conseil de l'Europe, rapport de conformité, 2025", "Consejo de Europa, informe de cumplimiento, 2025")),
+    ('texte', ("La manifestation du 23 mai", "La manifestación del 23 de mayo"),
+       [("Entre <b>40 000</b> et <b>120 000</b> personnes, selon les sources", "Entre <b>40 000</b> y <b>120 000</b> personas, según las fuentes")],
+       ("Estimations très divergentes", "Cifras muy dispares")),
+  ],
+  ret=("La corruption affaiblit la confiance, mais la réponse passe par des contrôles indépendants et une justice crédible.",
+       "La corrupción debilita la confianza, pero la respuesta pasa por controles independientes y una justicia creíble."),
+),
+]
+
+MOTS = [('la corrupción', 'la corruption'), ('la mordida', 'le pot-de-vin, la commission illégale'),
+        ('el tráfico de influencias', "le trafic d'influence"), ('la malversación', 'le détournement de fonds'),
+        ('la caja B', 'la caisse noire'), ('la trama', 'le réseau (de corruption)'),
+        ('el aforamiento', 'le privilège de juridiction'), ('la presunción de inocencia', "la présomption d'innocence"),
+        ('el indulto', 'la grâce'), ('la transparencia', 'la transparence')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/sanchez-manifestation-demission.html', img=A + 'sanchez-manifestation-demission.webp',
+  alt=("Des manifestants avec des drapeaux espagnols à Madrid", "Manifestantes con banderas españolas en Madrid"),
+  meta=("Espagne · mai 2026", "España · mayo de 2026"),
+  titre=("Madrid dans la rue contre Sánchez : quand les affaires judiciaires ébranlent le gouvernement socialiste", "Madrid en la calle contra Sánchez: cuando las causas judiciales sacuden al Gobierno socialista"),
+  resume=("Le <strong>23 mai 2026</strong>, des dizaines de milliers de personnes réclament la démission du chef du gouvernement et des <strong>élections</strong>.",
+          "El <strong>23 de mayo de 2026</strong>, decenas de miles de personas piden la dimisión del presidente del Gobierno y <strong>elecciones</strong>."))
+
+SOURCES = [
+  (("10 février 2026", "10 febrero 2026"), 'Transparency', '#fbe9ea', '#a3232a',
+   ("La fiche de l'Espagne dans l'<strong>indice de perception</strong> de la corruption 2025.",
+    "La ficha de España en el <strong>índice de percepción</strong> de la corrupción 2025."),
+   'https://www.transparency.org/en/countries/spain', ("Transparency International : Spain", "Transparency International: Spain")),
+  (("22 juin 2026", "22 junio 2026"), 'Poder Judicial', '#dff1ee', '#0b6158',
+   ("La note du Tribunal suprême sur la <strong>condamnation</strong> d'Ábalos et de Koldo García.",
+    "La nota del Tribunal Supremo sobre la <strong>condena</strong> de Ábalos y Koldo García."),
+   'https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Oficina-de-Comunicacion/Notas-de-prensa/El-Tribunal-Supremo-condena-al-exministro-Jose-Luis-Abalos-y-a-su-exasesor-Koldo-Garcia-a-24-anos-y-19-anos-de-prision--respectivamente--por-delitos-de-organizacion-criminal--cohecho--malversacion-y-trafico-de-influencias', ("Poder Judicial : condena a Ábalos y Koldo García", "Poder Judicial: condena a Ábalos y Koldo García")),
+  (("15 décembre 2026", "15 diciembre 2026"), 'elDiario.es', '#efe6f6', '#6a3490',
+   ("Qui est qui dans le jugement de l'affaire <strong>Kitchen</strong>.",
+    "Quién es quién en la sentencia del caso <strong>Kitchen</strong>."),
+   'https://www.eldiario.es/politica/sentencia-judicial-operacion-kitchen_1_13738676.html', ("elDiario.es : la sentencia de Kitchen", "elDiario.es: la sentencia de Kitchen")),
+]
