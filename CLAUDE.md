@@ -1909,6 +1909,12 @@ propriétaire (règle « maquette d'abord », section 1).
     `cult-`, `4t-`, `frontiere-`, `diaspora-`), `une={'mx': 11}` dans `pages.py`. Les anciens chapitres `civi-mexique-N.html` (et ceux de
     Cuba, de l'Argentine et du Chili) sont encore dans le dépôt, non liés : ne pas les supprimer sans demande. À actualiser : homicides,
     disparus, féminicides, T-MEC (révision annuelle), expulsions, remesas, élections de mi-mandat de juin 2027.
+    **Cuba, les 9 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `cuhistoire`,
+    `curevolution`, `cufidel`, `cudissidence`, `cuemigration`, `curaul`, `cuembargo`, `cueconomie`, `cuaujourdhui`, images
+    `Cuba/images/`, `une={'cu': 9}`. Périmètres : la révolution (02) s'arrête à l'héritage de 1959-1962, Fidel (03) traite le régime
+    jusqu'à sa mort, la dissidence (04) la répression, Raúl et Díaz-Canel (06) les réformes, l'embargo (07) les lois, l'économie (08)
+    la période spéciale, « Cuba aujourd'hui » (09) la seule année 2026 (le grand sujet « Cuba à bout de souffle » reste à part).
+    À actualiser : blocus pétrolier, pourparlers, prisonniers politiques, sanctions, réformes, congrès du Parti, émigration.
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
