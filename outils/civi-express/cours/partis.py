@@ -1,0 +1,210 @@
+"""Cours complet « Les partis et la fragmentation politique » (fiche 09 de l'Espagne), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py partis`. Base : l'ancien chapitre « La fragmentation
+politique » (vérifié en novembre 2026) et des recherches de décembre 2026.
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='les-partis-et-la-fragmentation-politique', langue='espagnol', dossier='Espagne', fil=('Espagne', 'Les partis'),
+  titre=("Les partis et la fragmentation politique · Civilisation hispanophone", "Los partidos y la fragmentación política · Civilización hispánica"),
+  og="Les partis et la fragmentation politique", photo=IM + 'fragmentation-15m-sol.webp', pays='Espagne', accent='#9d2467', gauche=4,
+  desc=("Cours complet sur les partis espagnols : le bipartisme PSOE-PP, le 15-M, Podemos, Ciudadanos et Vox, les coalitions, les blocs "
+        "et les élections du 29 novembre 2026, avec 10 mots pour ta copie. En français et en espagnol."))
+
+HERO = dict(h1size=56,
+  kick=('Civilisation hispanophone · Espagne · Fiche 09', 'Civilización hispánica · España · Ficha 09'),
+  h1=("Partis et<br>fragmentation<br>politique", 'Partidos y<br>fragmentación<br>política'),
+  chapo=("Pendant trente ans, l'Espagne a alterné entre le <strong>PSOE</strong> et le <strong>PP</strong>. La crise de 2008 et les affaires ont fait éclater ce <strong>bipartisme</strong> : Podemos, Ciudadanos puis <strong>Vox</strong> sont entrés au Parlement. Les gouvernements de coalition et les alliances avec les partis territoriaux sont devenus la règle. En 2026, la droite l'emporte, et un nouveau cycle commence.",
+         "Durante treinta años, España alternó entre el <strong>PSOE</strong> y el <strong>PP</strong>. La crisis de 2008 y la corrupción hicieron estallar ese <strong>bipartidismo</strong>: Podemos, Ciudadanos y después <strong>Vox</strong> entraron en el Parlamento. Los gobiernos de coalición y los pactos con partidos territoriales se volvieron la norma. En 2026 gana la derecha y empieza un nuevo ciclo."),
+  quote=("« Ils ne nous <span style=\"white-space: nowrap\">représentent pas ! »</span>",
+         "«¡No nos <span style=\"white-space: nowrap\">representan!»</span>"),
+  qsrc=("Slogan du mouvement des Indignés (15-M), 2011", "Lema del movimiento 15-M, 2011"),
+  img=IM + 'fragmentation-15m-sol.webp',
+  alt=("Une foule sous des parapluies devant des bâches et des banderoles à la Puerta del Sol", "Una multitud bajo paraguas ante toldos y pancartas en la Puerta del Sol"),
+  cap=("Madrid, mai 2011 : une assemblée du 15-M à la Puerta del Sol, devant le campement des Indignés.",
+       "Madrid, mayo de 2011: una asamblea del 15-M en la Puerta del Sol, ante el campamento de los indignados."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("La fin du duo", "El fin del dúo"), ("La crise et la corruption ont ouvert le Parlement à de nouveaux partis.", "La crisis y la corrupción abrieron el Parlamento a nuevos partidos.")),
+    (("Gouverner à plusieurs", "Gobernar entre varios"), ("Coalitions et pactes avec les partis territoriaux sont devenus indispensables.", "Las coaliciones y los pactos con partidos territoriales son ya imprescindibles.")),
+    (("Deux blocs", "Dos bloques"), ("La droite, avec Vox, et la gauche, avec les nationalistes, se font face.", "La derecha, con Vox, y la izquierda, con los nacionalistas, se enfrentan.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Trente ans de bipartisme imparfait", "Treinta años de bipartidismo imperfecto"),
+  subs=[
+    (("PSOE et PP se partagent le pouvoir", "PSOE y PP se reparten el poder"),
+     ["Après la Transition, l'alternance s'installe entre le Parti socialiste (<strong>PSOE</strong>) et le Parti populaire (<strong>PP</strong>), héritier de l'Alliance populaire. De 1982 à 2011, les deux réunissent toujours plus de <strong>80 %</strong> des députés. Les socialistes modernisent le pays et l'ancrent en Europe ; la droite gouverne avec José María Aznar de 1996 à 2004. Ce duo donne des majorités lisibles et des gouvernements qui durent toute la législature.",
+      "Tras la Transición, se instala la alternancia entre el Partido Socialista (<strong>PSOE</strong>) y el Partido Popular (<strong>PP</strong>), heredero de Alianza Popular. De 1982 a 2011, ambos suman siempre más del <strong>80 %</strong> de los escaños. Los socialistas modernizan el país y lo anclan en Europa; la derecha gobierna con José María Aznar de 1996 a 2004. El dúo da mayorías claras y gobiernos que agotan la legislatura."]),
+    (("Les nationalistes font l'appoint", "Los nacionalistas hacen de bisagra"),
+     ["On parle de bipartisme « <strong>imparfait</strong> » parce que les partis catalans et basques gardent une place durable au Congrès. Quand le vainqueur n'a pas la majorité absolue, il obtient leur soutien en échange de compétences ou de financements. La Convergència de Jordi Pujol et le <strong>PNV</strong> basque ont ainsi aidé des gouvernements socialistes comme de droite. Ces petits partis sont des arbitres, rarement des membres du gouvernement.",
+      "Se habla de bipartidismo «<strong>imperfecto</strong>» porque los partidos catalanes y vascos conservan un peso estable en el Congreso. Cuando el ganador no tiene mayoría absoluta, consigue su apoyo a cambio de competencias o financiación. La Convergència de Jordi Pujol y el <strong>PNV</strong> vasco ayudaron así a gobiernos socialistas y de derechas. Estos partidos pequeños son árbitros, rara vez miembros del Gobierno."]),
+    (("Un système stable mais fermé", "Un sistema estable pero cerrado"),
+     ["Cette mécanique assure la stabilité et vote les budgets, mais laisse peu de place aux nouveaux venus. La gauche radicale d'Izquierda Unida est pénalisée par le scrutin, et les tentatives centristes échouent. Les partis sont des organisations très <strong>hiérarchisées</strong>, qui contrôlent les listes. Quand l'économie va bien, ce fonctionnement convient ; quand elle s'effondre, il donne l'image d'une classe politique refermée sur <strong>elle-même</strong>.",
+      "Este mecanismo garantiza estabilidad y saca adelante los presupuestos, pero deja poco sitio a los recién llegados. La izquierda de Izquierda Unida sale penalizada por el sistema electoral y los intentos centristas fracasan. Los partidos son organizaciones muy <strong>jerarquizadas</strong> que controlan las listas. Cuando la economía va bien, el modelo convence; cuando se hunde, da la imagen de una clase política encerrada en <strong>sí misma</strong>."]),
+  ],
+  side=[
+    ('lignes', ("Part des députés PSOE + PP", "Porcentaje de escaños PSOE + PP"),
+       [(("1982", "1982"), ("88 %", "88 %"), 88, '#14213d'), (("2008", "2008"), ("92 %", "92 %"), 92, '#14213d'), (("2015", "2015"), ("61 %", "61 %"), 61, '#b3282d'), (("2019 (novembre)", "2019 (noviembre)"), ("60 %", "60 %"), 60, '#b3282d'), (("2026", "2026"), ("72 %", "72 %"), 72, '#14213d')],
+       ("Calculs d'après les sièges du Congrès", "Cálculo a partir de los escaños del Congreso")),
+    ('texte', ("Les grandes victoires", "Las grandes victorias"),
+       [("<b>1982</b> : le PSOE de Felipe González, 202 sièges", "<b>1982</b>: el PSOE de Felipe González, 202 escaños"), ("<b>2000</b> : la majorité absolue d'Aznar, 183 sièges", "<b>2000</b>: la mayoría absoluta de Aznar, 183 escaños"), ("<b>2011</b> : le PP de Rajoy, 186 sièges", "<b>2011</b>: el PP de Rajoy, 186 escaños")],
+       ("Sièges sur 350", "Escaños sobre 350")),
+  ],
+  ret=("Le bipartisme a assuré la stabilité, au prix d'une fermeture qui a nourri la défiance.",
+       "El bipartidismo garantizó estabilidad a costa de un cierre que alimentó la desconfianza."),
+),
+dict(
+  t=("La crise ouvre la porte aux nouveaux partis", "La crisis abre la puerta a nuevos partidos"),
+  subs=[
+    (("La crise de 2008 alimente la colère", "La crisis de 2008 alimenta la indignación"),
+     ["L'éclatement de la bulle immobilière plonge l'Espagne dans une crise violente : chômage massif, surtout chez les jeunes, expulsions de familles de leur logement, sauvetage des banques et <strong>austérité</strong>. Socialistes puis conservateurs appliquent des coupes. Au même moment, les affaires de <strong>corruption</strong> frappent les deux grands partis. Beaucoup d'Espagnols ont le sentiment que les responsables protègent les banques plutôt que les citoyens.",
+      "El estallido de la burbuja inmobiliaria hunde a España en una crisis brutal: paro masivo, sobre todo entre los jóvenes, desahucios, rescate bancario y <strong>austeridad</strong>. Primero los socialistas y después los conservadores aplican recortes. A la vez, los casos de <strong>corrupción</strong> golpean a los dos grandes partidos. Muchos españoles tienen entonces la sensación de que sus dirigentes protegen a los bancos antes que a las familias que lo están pasando mal."]),
+    (("Le 15-M rejette la classe politique", "El 15-M rechaza a la clase política"),
+     ["Le 15 mai <strong>2011</strong>, des milliers de personnes occupent la Puerta del Sol et d'autres places du pays. Ces <strong>Indignés</strong> dénoncent l'austérité, les banques et un système qui ne les représente pas. Ils inventent des assemblées ouvertes et réclament plus de participation. Le mouvement n'est pas un parti, mais il diffuse un vocabulaire nouveau, la « caste », qui va transformer le débat politique pendant toute la décennie.",
+      "El 15 de mayo de <strong>2011</strong>, miles de personas ocupan la Puerta del Sol y otras plazas del país. Los <strong>indignados</strong> denuncian la austeridad, los bancos y un sistema que no los representa. Inventan asambleas abiertas y piden más participación. El movimiento no es un partido, pero difunde un vocabulario nuevo, «la casta», que transformará el debate político durante toda la década."]),
+    (("Podemos et Ciudadanos brisent le duo", "Podemos y Ciudadanos rompen el dúo"),
+     ["En 2014, le politologue <strong>Pablo Iglesias</strong> fonde Podemos, à gauche, qui entre dès les élections européennes. Au centre, <strong>Ciudadanos</strong>, né en Catalogne contre l'indépendantisme, devient national avec Albert Rivera et attire les déçus du PP. Les deux partis critiquent la « vieille politique », avec des programmes opposés. Aux élections de décembre 2015, ils obtiennent ensemble près d'un tiers des <strong>sièges</strong> du Congrès.",
+      "En enero de 2014, el politólogo <strong>Pablo Iglesias</strong> funda Podemos, a la izquierda, que irrumpe en las europeas de mayo. En el centro, <strong>Ciudadanos</strong>, nacido en Cataluña contra el independentismo, se vuelve nacional con Albert Rivera y atrae a los decepcionados del PP. Ambos critican la «vieja política», con programas opuestos. En las elecciones de diciembre de 2015 suman casi un tercio de los <strong>escaños</strong> del Congreso."]),
+  ],
+  side=[
+    ('pers', IM + 'fragmentation-iglesias-2025.webp', ("Portrait de Pablo Iglesias", "Retrato de Pablo Iglesias"),
+       ("<b>Pablo Iglesias</b> fonde Podemos en 2014 et devient vice-président du gouvernement en 2020.", "<b>Pablo Iglesias</b> funda Podemos en 2014 y llega a vicepresidente del Gobierno en 2020.")),
+    ('pers', IM + 'fragmentation-rivera-2015.webp', ("Albert Rivera parlant au micro", "Albert Rivera hablando al micrófono"),
+       ("<b>Albert Rivera</b> porte Ciudadanos jusqu'à 57 députés en avril 2019, avant l'effondrement.", "<b>Albert Rivera</b> lleva a Ciudadanos hasta los 57 diputados en abril de 2019, antes del hundimiento.")),
+    ('fig', IM + 'fragmentation-podemos-2015.webp', ("Une grande salle de concert pleine pendant un meeting de Podemos", "Una gran sala de conciertos llena durante un mitin de Podemos"),
+       ("Valladolid, décembre 2015 : un meeting de Podemos, quatre jours avant les élections.", "Valladolid, diciembre de 2015: mitin de Podemos, cuatro días antes de las elecciones.")),
+    ('texte', ("Mai 2014, les européennes", "Mayo de 2014, las europeas"),
+       [("Podemos, né quatre mois plus tôt, obtient <b>5 sièges</b>", "Podemos, nacido cuatro meses antes, logra <b>5 escaños</b>")],
+       ("Élections au Parlement européen", "Elecciones al Parlamento Europeo")),
+  ],
+  ret=("La crise économique et la corruption ont transformé la colère sociale en nouveaux partis.",
+       "La crisis económica y la corrupción convirtieron la indignación social en nuevos partidos."),
+),
+dict(
+  t=("Quatre élections en quatre ans", "Cuatro elecciones en cuatro años"),
+  subs=[
+    (("Un Parlement à quatre bloque le pays", "Un Parlamento a cuatro bloquea el país"),
+     ["En décembre <strong>2015</strong>, aucune majorité ne se dégage : le PP arrive en tête mais loin du compte, le PSOE recule, Podemos et Ciudadanos ne s'accordent pas. Il faut revoter en juin 2016, puis attendre que les socialistes, au prix d'une crise interne, s'<strong>abstiennent</strong> pour que Mariano Rajoy soit réinvesti. Le pays découvre qu'il peut rester près d'un an sans gouvernement de plein exercice.",
+      "En diciembre de <strong>2015</strong> no hay mayoría posible: el PP gana pero queda lejos, el PSOE retrocede y Podemos y Ciudadanos no se entienden. Hay que volver a votar en junio de 2016 y esperar a que los socialistas, tras una crisis interna, se <strong>abstengan</strong> para que Mariano Rajoy sea reelegido. El país descubre que puede pasar casi un año sin un gobierno en plenas funciones."]),
+    (("Vox fait entrer l'extrême droite", "Vox lleva la extrema derecha al Parlamento"),
+     ["Fondé en 2013 par des dissidents du PP, <strong>Vox</strong> défend l'unité de l'Espagne, le rejet du féminisme et la fermeté contre l'immigration. Il perce en Andalousie en 2018, porté par la crise catalane, puis entre au Congrès en avril <strong>2019</strong> avec 24 députés. En novembre, il en obtient 52 et devient la troisième force. L'Espagne n'est plus une exception en Europe, où l'on croyait l'extrême droite absente.",
+      "Fundado en 2013 por disidentes del PP, <strong>Vox</strong> defiende la unidad de España, el rechazo del feminismo y la mano dura contra la inmigración. Irrumpe en Andalucía en 2018, impulsado por la crisis catalana, y entra en el Congreso en abril de <strong>2019</strong> con 24 diputados. En noviembre consigue 52 y es la tercera fuerza. España deja de ser la excepción europea sin extrema derecha."]),
+    (("La coalition devient possible", "La coalición se vuelve posible"),
+     ["Après la motion de censure de 2018 et deux scrutins en 2019, Pedro Sánchez s'allie en janvier <strong>2020</strong> avec Unidas Podemos. C'est le premier gouvernement de <strong>coalition</strong> depuis la Transition. Il ne dispose pas de majorité et doit négocier chaque loi avec des partis régionaux. L'expérience survit à la pandémie et se prolonge en 2023 avec Sumar, la plateforme de Yolanda Díaz qui succède à Podemos.",
+      "Tras la moción de censura de 2018 y dos elecciones en 2019, Pedro Sánchez pacta en enero de <strong>2020</strong> con Unidas Podemos. Es el primer gobierno de <strong>coalición</strong> desde la Transición. No tiene mayoría y debe negociar cada ley con partidos territoriales. La experiencia sobrevive a la pandemia y continúa en 2023 con Sumar, la plataforma de Yolanda Díaz que toma el relevo de Podemos."]),
+  ],
+  side=[
+    ('fig', IM + 'fragmentation-motion-2018.webp', ("L'hémicycle du Congrès, Mariano Rajoy à la tribune", "El hemiciclo del Congreso, con Mariano Rajoy en la tribuna"),
+       ("31 mai 2018 : débat de la motion de censure contre Mariano Rajoy, votée le lendemain.", "31 de mayo de 2018: debate de la moción de censura contra Mariano Rajoy, aprobada al día siguiente.")),
+    ('lignes', ("Sièges de Vox au Congrès", "Escaños de Vox en el Congreso"),
+       [(("Avril 2019", "Abril 2019"), ("24", "24"), 46, '#14213d'), (("Novembre 2019", "Noviembre 2019"), ("52", "52"), 100, '#14213d'), (("2023", "2023"), ("33", "33"), 63, '#14213d'), (("2026", "2026"), ("52", "52"), 100, '#b3282d')],
+       ("Résultats électoraux", "Resultados electorales")),
+  ],
+  ret=("La fragmentation a imposé les répétitions électorales, puis la coalition et les pactes.",
+       "La fragmentación impuso repeticiones electorales y después coaliciones y pactos."),
+),
+dict(
+  t=("Le temps des blocs", "La hora de los bloques"),
+  subs=[
+    (("Deux camps se font face", "Dos bandos se enfrentan"),
+     ["Depuis 2019, la vie politique s'organise en deux <strong>blocs</strong> : d'un côté le PP et Vox, de l'autre le PSOE, la gauche alternative et les partis nationalistes. Passer d'un camp à l'autre devient presque impossible. Ciudadanos, qui voulait occuper le centre, s'effondre et ne se présente plus en 2023. Les électeurs changent de parti, mais de moins en moins de <strong>bloc</strong>, ce qui durcit la campagne et le débat.",
+      "Desde 2019 la política se ordena en dos <strong>bloques</strong>: de un lado el PP y Vox; del otro, el PSOE, la izquierda alternativa y los partidos nacionalistas. Pasar de un lado a otro es casi imposible. Ciudadanos, que quería ocupar el centro, se hunde y no concurre en 2023. Los electores cambian de partido, pero cada vez menos de <strong>bloque</strong>, lo que endurece la campaña y el debate."]),
+    (("Les partis territoriaux arbitrent", "Los partidos territoriales arbitran"),
+     ["En 2023, le PP arrive en tête mais ne peut pas gouverner. Sánchez obtient l'investiture grâce à sept partenaires, dont <strong>Junts</strong>, le parti de Carles Puigdemont, l'ERC catalane, les basques <strong>EH Bildu</strong> et PNV. Chaque vote devient une négociation, avec en échange une loi d'amnistie pour les indépendantistes. La gauche y voit un dialogue ; la droite dénonce un chantage qui mettrait l'État à la merci de ses adversaires.",
+      "En 2023 el PP gana, pero no puede gobernar. Sánchez logra la investidura gracias a siete socios, entre ellos <strong>Junts</strong>, el partido de Carles Puigdemont, la ERC catalana y los vascos <strong>EH Bildu</strong> y PNV. Cada votación se vuelve una negociación, a cambio de una ley de amnistía para los independentistas. La izquierda ve diálogo; la derecha denuncia un chantaje que deja al Estado en manos de sus adversarios."]),
+    (("La polarisation s'installe", "La polarización se instala"),
+     ["Les Espagnols parlent de <strong>crispation</strong> pour désigner un climat où l'adversaire devient un ennemi : manifestations massives contre l'amnistie, accusations de coup d'État ou de fascisme, procès politiques sur les réseaux sociaux. Les affaires judiciaires entrent dans la campagne. Cette tension mobilise les deux camps mais fatigue une partie du pays et rend très difficiles les accords sur les grands sujets, comme la justice ou le financement régional.",
+      "Los españoles hablan de <strong>crispación</strong> para describir un clima en el que el adversario pasa a ser enemigo: manifestaciones masivas contra la amnistía, acusaciones de golpismo o de fascismo, juicios políticos en las redes. Las causas judiciales entran en campaña. La tensión moviliza a ambos bandos, pero cansa a parte del país y dificulta los acuerdos sobre grandes asuntos, como la justicia o la financiación."]),
+  ],
+  side=[
+    ('fig', A + 'manifestation-madrid-ceuta-elections.webp', ("Une grande manifestation avec des drapeaux espagnols à Madrid", "Una gran manifestación con banderas españolas en Madrid"),
+       ("Madrid, septembre 2026 : à l'appel de la droite et de Vox, des milliers de personnes réclament des élections anticipées.", "Madrid, septiembre de 2026: convocados por la derecha y Vox, miles de manifestantes piden elecciones anticipadas.")),
+    ('texte', ("Les partenaires de 2023", "Los socios de 2023"),
+       [("<b>Sumar</b>, héritier de Podemos à gauche", "<b>Sumar</b>, heredero de Podemos"), ("<b>Junts</b> et <b>ERC</b>, catalans", "<b>Junts</b> y <b>ERC</b>, catalanes"), ("<b>PNV</b>, <b>Bildu</b> (basques), <b>BNG</b> (galicien)", "<b>PNV</b>, <b>Bildu</b> (vascos), <b>BNG</b> (gallego)"), ("<b>Coalition canarienne</b>", "<b>Coalición Canaria</b>"), ("Total : <b>179 voix</b> sur 350", "Total: <b>179 votos</b> de 350")],
+       ("Accords d'investiture", "Acuerdos de investidura")),
+  ],
+  ret=("Deux blocs s'affrontent, et les partis territoriaux font la différence.",
+       "Dos bloques se enfrentan y los partidos territoriales marcan la diferencia."),
+),
+dict(
+  t=("2026 : le basculement", "2026: el vuelco"),
+  subs=[
+    (("La droite gagne et Vox progresse", "La derecha gana y Vox crece"),
+     ["Le 29 novembre 2026, le <strong>PP</strong> d'Alberto Núñez Feijóo arrive en tête avec un tiers des voix, et <strong>Vox</strong> revient à son record de 52 sièges. La participation approche 80 %, la plus forte depuis longtemps. Ensemble, les deux droites dépassent nettement la majorité absolue. Feijóo a promis de gouverner « pour tous » ; Santiago Abascal pèse désormais sur le programme et réclame sa part du pouvoir.",
+      "El 29 de noviembre de 2026, el <strong>PP</strong> de Alberto Núñez Feijóo gana con un tercio de los votos y <strong>Vox</strong> recupera su récord de 52 escaños. La participación roza el 80 %, la más alta en mucho tiempo. Juntas, las dos derechas superan de largo la mayoría absoluta. Feijóo ha prometido gobernar «para todos»; Santiago Abascal condiciona ahora el programa y reclama su parte de poder."]),
+    (("La gauche alternative s'effondre", "La izquierda alternativa se hunde"),
+     ["À gauche du PSOE, le <strong>Frente Amplio</strong>, qui réunit Sumar, Izquierda Unida, Más Madrid et les Comunes autour d'Ada Colau, obtient moins de dix sièges. <strong>Podemos</strong>, absent sous son nom, sort du Congrès, et Irene Montero quitte la politique institutionnelle. Le PSOE résiste mieux que prévu, avec environ 117 députés, mais il n'a plus assez d'alliés pour former un bloc majoritaire avec les partis catalans et basques.",
+      "A la izquierda del PSOE, el <strong>Frente Amplio</strong>, que reúne a Sumar, Izquierda Unida, Más Madrid y los Comunes en torno a Ada Colau, no llega a diez escaños. <strong>Podemos</strong>, ausente con sus siglas, sale del Congreso, e Irene Montero abandona la política institucional. El PSOE resiste mejor de lo previsto, con unos 117 diputados, pero ya no tiene aliados suficientes para sumar mayoría con catalanes y vascos."]),
+    (("Le PSOE ouvre l'après-Sánchez", "El PSOE abre el pos-sanchismo"),
+     ["Pedro Sánchez, au pouvoir depuis 2018, reconnaît sa défaite et quitte la tête du parti. Une direction provisoire, la <strong>gestora</strong>, est confiée à Francina Armengol jusqu'à un congrès. Le socialisme doit choisir une nouvelle ligne et un nouveau chef, dans un parti affaibli par les <strong>affaires</strong> qui ont visé l'entourage de l'ancien chef du gouvernement. Cette succession pèsera sur toute la législature.",
+      "Pedro Sánchez, en el poder desde 2018, reconoce la derrota y deja la dirección del partido. Una <strong>gestora</strong> provisional queda en manos de Francina Armengol hasta un congreso. El socialismo debe elegir una nueva línea y un nuevo líder, en un partido debilitado por los <strong>casos</strong> que han salpicado al entorno del expresidente del Gobierno. Esa sucesión marcará toda la legislatura."]),
+  ],
+  side=[
+    ('pers', IM + 'fragmentation-feijoo-2025.webp', ("Portrait d'Alberto Núñez Feijóo", "Retrato de Alberto Núñez Feijóo"),
+       ("<b>Alberto Núñez Feijóo</b>, ancien président de la Galice, dirige le PP depuis 2022.", "<b>Alberto Núñez Feijóo</b>, expresidente de Galicia, preside el PP desde 2022.")),
+    ('lignes', ("Sièges au Congrès : 2023 et 2026", "Escaños en el Congreso: 2023 y 2026"),
+       [(("PP : 137, puis 134", "PP: 137, ahora 134"), ("−3", "−3"), 76, '#14213d'), (("PSOE : 121, puis 117", "PSOE: 121, ahora 117"), ("−4", "−4"), 67, '#b3282d'), (("Vox : 33, puis 52", "Vox: 33, ahora 52"), ("+19", "+19"), 30, '#14213d'), (("Sumar 31, Frente Amplio 9", "Sumar 31, Frente Amplio 9"), ("−22", "−22"), 5, '#b3282d')],
+       ("PP avec les 2 élus UPN-PP ; résultats après le vote de l'étranger pour le PSOE", "PP con los 2 de UPN-PP; PSOE tras el voto exterior")),
+    ('texte', ("Au Sénat", "En el Senado"),
+       [("Le PP y garde à lui seul la <b>majorité absolue</b>", "El PP conserva en solitario la <b>mayoría absoluta</b>")],
+       ("Résultats du 29 novembre", "Resultados del 29 de noviembre")),
+  ],
+  ret=("Le 29-N donne la majorité à la droite et ouvre la succession au PSOE.",
+       "El 29-N da la mayoría a la derecha y abre la sucesión en el PSOE."),
+),
+dict(
+  t=("Ce que change la fragmentation", "Lo que cambia la fragmentación"),
+  subs=[
+    (("Plus de représentation, moins de stabilité", "Más representación, menos estabilidad"),
+     ["Avoir plus de partis signifie que davantage d'opinions entrent au Parlement, et que les gouvernements doivent <strong>négocier</strong>. C'est une force démocratique, mais aussi une source de blocages : budgets non votés, lois retirées, législatures écourtées. Depuis 2015, l'Espagne a dû retourner aux urnes plus souvent qu'avant. Les partis apprennent lentement la culture de la <strong>coalition</strong>, rare dans leur histoire récente.",
+      "Más partidos significa que entran más opiniones en el Parlamento y que los gobiernos deben <strong>negociar</strong>. Es una fuerza democrática, pero también una fuente de bloqueos: presupuestos sin aprobar, leyes retiradas, legislaturas acortadas. Desde 2015, España ha tenido que volver a las urnas más a menudo que antes. Los partidos aprenden despacio la cultura de la <strong>coalición</strong>, poco habitual en su historia reciente."]),
+    (("Le duo remonte sans revenir", "El dúo remonta sin volver"),
+     ["Au plus fort de la fragmentation, en 2019, les deux grands partis ne réunissaient plus que six députés sur dix. En 2026, ils en rassemblent à nouveau plus de <strong>sept sur dix</strong>. Le vote utile joue en leur faveur, et plusieurs nouveaux partis ont disparu. Mais l'ancien <strong>bipartisme</strong> n'est pas revenu : Vox reste une troisième force puissante, et sans elle le PP ne peut pas obtenir la majorité.",
+      "En el momento de máxima fragmentación, en 2019, los dos grandes partidos solo sumaban seis de cada diez diputados. En 2026 vuelven a reunir más de <strong>siete de cada diez</strong>. El voto útil les favorece y varios partidos nuevos han desaparecido. Pero el viejo <strong>bipartidismo</strong> no ha regresado: Vox sigue siendo una tercera fuerza potente, y sin él el PP no puede alcanzar la mayoría."]),
+    (("L'Espagne ressemble à ses voisins", "España se parece a sus vecinos"),
+     ["La montée de nouveaux partis, la polarisation et la poussée de l'extrême droite se retrouvent en France, en Italie ou en Allemagne. La particularité espagnole tient aux partis <strong>territoriaux</strong>, qui ajoutent au clivage gauche-droite un clivage sur l'unité du pays. Pour comprendre une majorité à Madrid, il faut donc regarder à la fois l'économie, les valeurs et la <strong>question nationale</strong>, en Catalogne comme au Pays basque.",
+      "El auge de nuevos partidos, la polarización y el ascenso de la extrema derecha se repiten en Francia, Italia o Alemania. La particularidad española son los partidos <strong>territoriales</strong>, que añaden al eje izquierda-derecha otro eje sobre la unidad del país. Para entender una mayoría en Madrid hay que mirar a la vez la economía, los valores y la <strong>cuestión nacional</strong>, en Cataluña como en el País Vasco."]),
+  ],
+  side=[
+    ('texte', ("Les élections générales depuis 2015", "Las elecciones generales desde 2015"),
+       [("Décembre <b>2015</b>", "Diciembre de <b>2015</b>"), ("Juin <b>2016</b>", "Junio de <b>2016</b>"), ("Avril et novembre <b>2019</b>", "Abril y noviembre de <b>2019</b>"), ("Juillet <b>2023</b>", "Julio de <b>2023</b>"), ("Novembre <b>2026</b>", "Noviembre de <b>2026</b>"), ("Aucune législature élue depuis 2015 n'est allée à son terme", "Ninguna legislatura elegida desde 2015 ha agotado su mandato")],
+       ("Six scrutins en onze ans", "Seis elecciones en once años")),
+    ('lignes', ("Participation aux législatives", "Participación en las generales"),
+       [(("2023", "2023"), ("70 %", "70 %"), 70, '#14213d'), (("2026", "2026"), ("80 %", "80 %"), 80, '#b3282d')],
+       ("Le soir du scrutin, hors vote de l'étranger", "La noche electoral, sin voto exterior")),
+  ],
+  ret=("Le système n'est plus à deux partis : il faut composer avec les blocs, les alliances et les territoires.",
+       "El sistema ya no es de dos partidos: hay que contar con bloques, alianzas y territorios."),
+),
+]
+
+MOTS = [('el bipartidismo', 'le bipartisme'), ('la fragmentación', 'la fragmentation'),
+        ('el movimiento de los indignados', 'le mouvement des Indignés'), ('la coalición', 'la coalition'),
+        ('el bloque', 'le bloc'), ('la crispación', 'la crispation'),
+        ('el voto útil', 'le vote utile'), ('la extrema derecha', "l'extrême droite"),
+        ('el partido bisagra', 'le parti charnière'), ('la gestora', 'la direction provisoire')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/espagne-elections-legislatives-29n-droite-majorite-2026.html', img=A + 'espagne-elections-legislatives-29n-droite-majorite-2026.webp',
+  alt=("Alberto Núñez Feijóo après la victoire du PP", "Alberto Núñez Feijóo tras la victoria del PP"),
+  meta=("Espagne · novembre 2026", "España · noviembre de 2026"),
+  titre=("Espagne : le PP de Feijóo remporte les législatives du 29-N et dépasse avec Vox la majorité absolue", "España: el PP de Feijóo gana las generales del 29-N y suma mayoría absoluta con Vox"),
+  resume=("Le <strong>29 novembre 2026</strong>, la droite l'emporte avec une participation de près de <strong>80 %</strong>, tandis que la gauche alternative s'effondre.",
+          "El <strong>29 de noviembre de 2026</strong>, la derecha gana con una participación cercana al <strong>80 %</strong>, mientras la izquierda alternativa se hunde."))
+
+SOURCES = [
+  (("23 décembre 2026", "23 diciembre 2026"), 'Infobae', '#fbe9ea', '#a3232a',
+   ("La <strong>constitution des Cortes</strong> et la nouvelle majorité PP-Vox, en direct.",
+    "La <strong>constitución de las Cortes</strong> y la nueva mayoría PP-Vox, en directo."),
+   'https://www.infobae.com/espana/2026/12/23/constitucion-del-congreso-y-el-senado-en-directo-ultima-hora-sobre-los-nuevos-diputados-la-mayoria-pp-vox-y-cayetana-alvarez-de-toledo/', ("Infobae : Constitución del Congreso y el Senado", "Infobae: Constitución del Congreso y el Senado")),
+  (("5 décembre 2026", "5 diciembre 2026"), 'Diario de Madrid', '#dff1ee', '#0b6158',
+   ("Le <strong>vote des Espagnols de l'étranger</strong> et le siège qui change de camp.",
+    "El <strong>voto exterior</strong> y el escaño que cambia de manos."),
+   'https://www.eldiariodemadrid.es/politica/psoe-gana-voto-cera-14-circunscripciones-arrebata-bng-escano-coruna/20261205122534148920.html', ("El Diario de Madrid : voto CERA", "El Diario de Madrid: voto CERA")),
+  (("Texte consolidé", "Texto consolidado"), 'BOE', '#efe6f6', '#6a3490',
+   ("La <strong>loi électorale</strong> qui règle la répartition des sièges.",
+    "La <strong>ley electoral</strong> que regula el reparto de escaños."),
+   'https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672', ("BOE : LOREG", "BOE: LOREG")),
+]

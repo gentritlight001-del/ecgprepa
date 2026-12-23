@@ -1849,7 +1849,7 @@ propriétaire (règle « maquette d'abord », section 1).
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 05 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
+    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 10 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
     **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
     fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
     (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
@@ -1872,6 +1872,14 @@ propriétaire (règle « maquette d'abord », section 1).
     CIS d'octobre 2025 (21,3 %), réforme de l'article 69.3 (mai 2026). Sources contradictoires : morts de Guernica (moins de 300 à plus de
     2 000), brigadistes (32 000 à 59 000), exécutions d'après-guerre (20 000 ou plus de 50 000), réfugiés de 1939 (440 000 à 500 000). Le
     détail des événements (1931-1975, répression des femmes, bébés volés, œuvres) est écrit de mémoire, à revérifier.
+    **Espagne, fiches 06 à 10 en ligne** (23 décembre 2026, Premium, même format, FR / ES : `bati.py systeme`, `monarchie`, `autonomies`,
+    `partis`, `corruption` ; pages `le-systeme-politique`, `la-monarchie`, `les-communautes-autonomes`, `les-partis-et-la-fragmentation-politique`,
+    `la-corruption-politique` ; accents violet `#5a3d8a`, or brun `#7a5a10`, brun orangé `#a2490f`, framboise `#9d2467`, graphite `#3f4b55`) ;
+    6 chapitres chacune, base = les anciens chapitres (historique git) et recherches du 23 décembre. Périmètres : le système (06) sans la
+    monarchie ni les régions, les partis (09) sans détailler Vox (fiche 18) ni la censure de 2018 (06). `une={'es': 10}`. À actualiser :
+    investiture attendue en janvier 2027, gouvernement PP-Vox non décidé, sondage monarchie, procès Begoña Gómez, recours Kitchen.
+    Chiffres à ne pas reprendre sans vérifier : sénateurs du PP (de 128 à 151 selon le dépouillement) ; participation comparée
+    seulement sur la même base (soir du scrutin, sans le vote de l'étranger : 70,4 % en 2023, 79,5 % en 2026).
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
