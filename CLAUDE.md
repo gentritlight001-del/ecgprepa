@@ -1849,7 +1849,7 @@ propriétaire (règle « maquette d'abord », section 1).
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Seule la fiche 01 de l'Espagne est écrite (ci-dessous) : les autres cartes mènent à la 404.
+    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 05 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
     **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
     fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
     (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
@@ -1861,6 +1861,17 @@ propriétaire (règle « maquette d'abord », section 1).
     Lois nouvelles et Valladolid, Inquisition 1540-1700 (44 674 causes, 826 exécutions), population des Amériques (Koch et al. 2019 : environ
     60 millions, puis -90 %), 132 000 demandes après la loi de 2015, Felipe VI (16 mars 2026) et Sheinbaum (25 juin 2026), Cervantes 2026
     (plus de 520 millions de natifs). Le reste de l'histoire (711 à 1700) est écrit de mémoire, à revérifier.
+    **Espagne, fiches 02 à 05 en ligne** (23 décembre 2026, Premium, même format, FR / ES : `bati.py guerrecivile`, `franquisme`, `transition`,
+    `memoire` ; pages `la-guerre-civile`, `le-franquisme`, `la-transition-democratique`, `la-memoire-historique` ; accents rouge brun `#7a1f1f`,
+    prune `#5c2a4d`, bleu `#1f5d7a`, vert `#2f5a3c`) ; 6 chapitres chacune, base = les anciens chapitres `civi-esp-1` à `4` (historique git).
+    Périmètres : la guerre (02) s'arrête en 1939, le franquisme (03) va à 1975 et à Cuelgamuros, la Transition (04) à 1982 puis son débat, la
+    mémoire (05) ne redit ni les faits de la guerre ni l'amnistie comme outil de la Transition. `une={'es': 5}` dans `pages.py`. Photos sans
+    crédit sur les pages (licences : Bundesarchiv CC BY-SA 3.0 DE, Anefo CC0, Archives des Pyrénées-Orientales CC BY-SA 4.0 pour Arreau et
+    Argelès, etc. ; Barcelone 1931 : licence contradictoire sur Commons). Vérifié le 23 décembre : accord PP-Vox du 21 décembre et gouvernement
+    repoussé à janvier 2027, 8 941 corps exhumés fin 2025, 602 à Cuelgamuros dont 25 identifiés, déclassification du 23-F (24 février 2026),
+    CIS d'octobre 2025 (21,3 %), réforme de l'article 69.3 (mai 2026). Sources contradictoires : morts de Guernica (moins de 300 à plus de
+    2 000), brigadistes (32 000 à 59 000), exécutions d'après-guerre (20 000 ou plus de 50 000), réfugiés de 1939 (440 000 à 500 000). Le
+    détail des événements (1931-1975, répression des femmes, bébés volés, œuvres) est écrit de mémoire, à revérifier.
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
