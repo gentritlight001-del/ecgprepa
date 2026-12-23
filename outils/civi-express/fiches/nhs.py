@@ -84,6 +84,9 @@ Portraits : Bevan recadré de la photo de Park Hospital (University of Liverpool
 CC BY-SA 2.0) ; Thatcher, Blair et Johnson repris des fiches 03, 04 et 08.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py nhs_uk "
+             "(module outils/civi-express/cours/nhs_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-nhs',
     'surligne': 'rgba(0,114,206,.20)',

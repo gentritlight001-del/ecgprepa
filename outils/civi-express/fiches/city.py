@@ -96,6 +96,9 @@ Portrait de Guillaume III : Godfried Schalcken, vers 1692-1697, Rijksmuseum (SK-
 repris des fiches 03, 04, 14 et 20.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py city_uk "
+             "(module outils/civi-express/cours/city_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-city-et-l-economie',
     'surligne': 'rgba(20,130,90,.2)',

@@ -85,6 +85,9 @@ ancien ministre de l'Éducation, nommé au ministère en septembre 2021, rappel�
 la place sur les lignes existantes ; les noms exacts des ministères (2021 et 2024).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py levelling_uk "
+             "(module outils/civi-express/cours/levelling_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-levelling-up',
     'surligne': 'rgba(205,120,40,.2)',
