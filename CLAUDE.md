@@ -1902,6 +1902,13 @@ propriétaire (règle « maquette d'abord », section 1).
     faites. `une={'es': 26}`. À actualiser : ratification du traité sur Gibraltar (vote retiré le 9 décembre 2026), investiture et gouvernement
     (janvier 2027), sommet européen sur le budget 2028-2034, réserves d'eau, fonds NextGenerationEU. Le PDF de Red Eléctrica refuse les
     robots (403) : la source de la fiche 22 est Cambio16.
+    **Mexique, les 11 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, même format que l'Espagne, FR / ES) :
+    `python3 outils/civi-express/cours/bati.py <module>` avec les modules `mxhistoire`, `mxmetissage`, `mxrevolution`, `mxpri`,
+    `mxzapatisme`, `mxnarco`, `mxfeminicides`, `mxculture`, `mxcuatrot`, `mxfrontiere`, `mxdiaspora` (préfixe `mx` : les modules sans
+    préfixe sont ceux des autres pays). Images `Mexique/images/` (préfixes `histoire-`, `meta-`, `rev-`, `pri-`, `zap-`, `narco-`, `fem-`,
+    `cult-`, `4t-`, `frontiere-`, `diaspora-`), `une={'mx': 11}` dans `pages.py`. Les anciens chapitres `civi-mexique-N.html` (et ceux de
+    Cuba, de l'Argentine et du Chili) sont encore dans le dépôt, non liés : ne pas les supprimer sans demande. À actualiser : homicides,
+    disparus, féminicides, T-MEC (révision annuelle), expulsions, remesas, élections de mi-mandat de juin 2027.
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :

@@ -384,7 +384,7 @@ IMAGES = {
            20: 'Espagne/images/tourisme-benidorm-2026.webp', 21: 'Espagne/images/crise-bankia-pintada.webp',
            22: 'Espagne/images/immigration-almeria-serres.webp', 23: 'Espagne/images/climat-sau-embalse.webp',
            24: 'Espagne/images/gibraltar-roca-levante.webp', 25: 'Espagne/images/america-cumbre-iberoamericana.webp'},
-    'mx': {1: ACT + 'mexique-grito-independencia.webp', 6: ACT + 'mx-chapo-isidro-arrestation-2026.webp'},
+    'mx': {1: 'Mexique/images/histoire-heros.webp', 2: 'Mexique/images/meta-heros.webp', 3: 'Mexique/images/rev-heros.webp', 4: 'Mexique/images/pri-heros.webp', 5: 'Mexique/images/zap-heros.webp', 6: 'Mexique/images/narco-heros.webp', 7: 'Mexique/images/fem-heros.webp', 8: 'Mexique/images/cult-heros.webp', 9: 'Mexique/images/4t-heros.webp', 10: 'Mexique/images/frontiere-heros.webp', 11: 'Mexique/images/diaspora-heros.webp'},
     'cu': {9: ACT + 'cu-oms-tedros-visite-la-havane-2026.webp'},
     'ar': {3: 'Argentine/images/juicio-juntas.webp', 4: 'Argentine/images/madre-plaza-de-mayo.webp',
            8: ACT + 'ar-tesla-arrivee-argentine-milei-musk-2026.webp'},
