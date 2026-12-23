@@ -62,6 +62,9 @@ Portraits : Thatcher et Sturgeon repris (thatcher-portrait-thatcher.webp, ecosse
 officiel du Parlement, 2025, CC BY 3.0) ; J.K. Rowling (Daniel Ogren, Maison-Blanche, 5 avril 2010, CC BY 2.0, Wikimedia Commons).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py trans_uk "
+             "(module outils/civi-express/cours/trans_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'les-droits-trans-et-la-guerre-culturelle',
     'surligne': 'rgba(91,206,250,.28)',

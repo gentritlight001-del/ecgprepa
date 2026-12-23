@@ -92,6 +92,9 @@ une des premières causes de perte de logement, suppression promise par les cons
 1946 (Stevenage, Milton Keynes).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py logement_uk "
+             "(module outils/civi-express/cours/logement_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-logement',
     'surligne': 'rgba(70,140,160,.24)',
