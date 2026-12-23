@@ -1,0 +1,212 @@
+"""Cours complet « La crise de 2008 » (fiche 21 de l'Espagne), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py crise2008`. Base : l'ancien chapitre 16 (chiffres de 2026
+vérifiés à l'automne). Le 15-M est détaillé dans la fiche 19 : ici, seulement en passant.
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='la-crise-de-2008', langue='espagnol', dossier='Espagne', fil=('Espagne', 'La crise de 2008'),
+  titre=("La crise de 2008 · Civilisation hispanophone", "La crisis de 2008 · Civilización hispánica"),
+  og="La crise de 2008", photo=IM + 'crise-pah-bbva-2014.webp', pays='Espagne', accent='#44506b', gauche=3,
+  desc=("Cours complet sur la crise de 2008 en Espagne : la bulle immobilière, les caisses d'épargne, l'austérité, le sauvetage "
+        "de Bankia, les expulsions et les traces laissées en 2026, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=64,
+  kick=('Civilisation hispanophone · Espagne · Fiche 21', 'Civilización hispánica · España · Ficha 21'),
+  h1=("La crise<br>de 2008", 'La crisis<br>de 2008'),
+  chapo=("Portée par l'euro et le crédit facile, l'Espagne a vécu dix ans de <strong>bulle immobilière</strong>. Son éclatement a provoqué le pire choc économique de la démocratie : chômage record, <strong>expulsions</strong>, sauvetage des banques et cure d'<strong>austérité</strong>. La reprise est réelle, mais la crise a laissé des traces dans les comptes publics et dans la vie politique.",
+         "Impulsada por el euro y el crédito fácil, España vivió diez años de <strong>burbuja inmobiliaria</strong>. Su estallido provocó el peor golpe económico de la democracia: paro récord, <strong>desahucios</strong>, rescate de los bancos y una dura <strong>austeridad</strong>. La recuperación es real, pero la crisis dejó huellas en las cuentas públicas y en la vida política."),
+  quote=("« La BCE fera tout ce qu'il faut pour <span style=\"white-space: nowrap\">préserver l'euro. »</span>",
+         "«El BCE hará lo que haga falta para <span style=\"white-space: nowrap\">preservar el euro».</span>"),
+  qsrc=("Mario Draghi, président de la Banque centrale européenne, Londres, 26 juillet 2012 (traduit)", "Mario Draghi, presidente del Banco Central Europeo, Londres, 26 de julio de 2012 (traducido)"),
+  img=IM + 'crise-pah-bbva-2014.webp',
+  alt=("Des manifestants en tee-shirts verts devant une agence bancaire", "Manifestantes con camisetas verdes ante una oficina bancaria"),
+  cap=("Barcelone, octobre 2014 : la plateforme des victimes du crédit hypothécaire manifeste devant une agence BBVA.",
+       "Barcelona, octubre de 2014: la Plataforma de Afectados por la Hipoteca protesta ante una oficina del BBVA."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Une bulle de crédit", "Una burbuja de crédito"), ("Le béton et l'endettement privé nourrissent la croissance.", "El ladrillo y la deuda privada alimentan el crecimiento.")),
+    (("Un effondrement social", "Un hundimiento social"), ("Chômage à 27 % et expulsions en masse.", "Un 27 % de paro y desahucios en masa.")),
+    (("Des cicatrices", "Cicatrices"), ("Dette publique et défiance politique durables.", "Deuda pública y desafección duraderas.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("La bulle du béton", "La burbuja del ladrillo"),
+  subs=[
+    (("L'euro fait chuter les taux", "El euro desploma los tipos"),
+     ["Avec l'adoption de l'euro en <strong>1999</strong>, les taux d'intérêt, élevés du temps de la peseta, s'alignent sur ceux de l'Allemagne. Emprunter devient très bon marché. Au même moment, l'immigration fait grandir la population et des Européens du Nord achètent des résidences secondaires au soleil. La demande de logements explose et les banques prêtent sans compter. Le terrain est prêt pour une <strong>bulle immobilière</strong> sans équivalent en Europe occidentale.",
+      "Con la adopción del euro en <strong>1999</strong>, los tipos de interés, altos en tiempos de la peseta, se alinean con los de Alemania. Pedir prestado se vuelve muy barato. Al mismo tiempo, la inmigración hace crecer la población y europeos del norte compran segundas residencias al sol. La demanda de vivienda se dispara y los bancos prestan sin freno. El terreno está listo para una <strong>burbuja inmobiliaria</strong> sin igual en Europa occidental."]),
+    (("Les prix triplent en dix ans", "Los precios se triplican en diez años"),
+     ["De 1997 à 2006, les prix du logement sont multipliés par près de <strong>trois</strong>. En 1997, il fallait quatre ans et demi de salaire pour acheter un appartement de 90 m² ; en 2007, plus de neuf. On bâtit partout : en 2006, près de <strong>866 000</strong> logements sont mis en chantier, un record. La construction et ses activités liées pèsent jusqu'à 12 % du PIB et une part comparable des emplois.",
+      "De 1997 a 2006, el precio de la vivienda se multiplica por casi <strong>tres</strong>. En 1997 hacían falta cuatro años y medio de sueldo para comprar un piso de 90 m²; en 2007, más de nueve. Se construye en todas partes: en 2006 se inician cerca de <strong>866.000</strong> viviendas, un récord. La construcción y sus actividades auxiliares llegan a suponer el 12 % del PIB y una parte parecida del empleo."]),
+    (("La « brique » passe pour une réussite", "El «ladrillo» pasa por un éxito"),
+     ["Le pays crée des millions d'emplois, attire des travailleurs étrangers et se rapproche du niveau de vie européen. Les municipalités vivent des permis de construire, les gouvernements affichent des excédents. Peu de voix alertent sur la fragilité du <strong>modèle</strong>, fondé sur la construction et la spéculation plutôt que sur l'innovation ou la productivité. Les économistes l'appelleront après coup le modèle du « <strong>ladrillo</strong> », la brique.",
+      "El país crea millones de empleos, atrae trabajadores extranjeros y se acerca al nivel de vida europeo. Los ayuntamientos viven de las licencias de obra y los gobiernos exhiben superávit. Pocas voces advierten de la fragilidad de un <strong>modelo</strong> basado en la construcción y la especulación más que en la innovación o la productividad. Los economistas lo llamarán después el modelo del «<strong>ladrillo</strong>»."]),
+  ],
+  side=[
+    ('lignes', ("Années de salaire pour 90 m²", "Años de sueldo para 90 m²"),
+       [(("1997", "1997"), ("4,5", "4,5"), 49, '#14213d'), (("2007", "2007"), ("9,2", "9,2"), 100, '#b3282d')],
+       ("Accès au logement", "Acceso a la vivienda")),
+    ('texte', ("Les moteurs de la bulle", "Los motores de la burbuja"),
+       [("Taux bas grâce à l'<b>euro</b>", "Tipos bajos gracias al <b>euro</b>"), ("<b>Immigration</b> et résidences secondaires", "<b>Inmigración</b> y segundas residencias"), ("Des <b>terrains</b> classés à bâtir", "<b>Suelo</b> recalificado para construir")],
+       ("Trois ingrédients", "Tres ingredientes")),
+    ('texte', ("Spéculer", "Especular"),
+       [("Acheter pour <b>revendre</b> plus cher, sans occuper le logement", "Comprar para <b>revender</b> más caro, sin habitar la vivienda")],
+       ("La mécanique de la bulle", "La mecánica de la burbuja")),
+  ],
+  ret=("L'euro et le crédit facile nourrissent une bulle du béton qui passe pour un miracle.",
+       "El euro y el crédito fácil alimentan una burbuja del ladrillo que parece un milagro."),
+),
+dict(
+  t=("Une dette d'abord privée", "Una deuda ante todo privada"),
+  subs=[
+    (("L'État est peu endetté", "El Estado está poco endeudado"),
+     ["Contrairement à la Grèce, l'Espagne ne part pas d'une crise budgétaire. En 2007, son État dégage un <strong>excédent</strong> et sa dette publique ne pèse que <strong>36 %</strong> du PIB, l'une des plus basses de la zone euro. Ce sont les ménages, par des prêts sur plusieurs décennies, les promoteurs et les banques qui s'endettent. La dette du secteur privé approche 200 % du PIB à la veille de la crise.",
+      "A diferencia de Grecia, España no parte de una crisis presupuestaria. En 2007, el Estado tiene <strong>superávit</strong> y la deuda pública apenas llega al <strong>36 %</strong> del PIB, una de las más bajas de la zona euro. Quienes se endeudan son los hogares, con hipotecas a varias décadas, los promotores y los bancos. La deuda del sector privado ronda el 200 % del PIB en vísperas de la crisis."]),
+    (("Les caisses d'épargne prêtent trop", "Las cajas prestan demasiado"),
+     ["Les <strong>cajas de ahorros</strong> sont des caisses d'épargne régionales sans actionnaires privés, dont les conseils comptent des élus locaux. Elles multiplient les prêts immobiliers risqués, parfois pour financer des projets voulus par des responsables politiques plus que par une logique bancaire. Aéroports sans avions et lotissements vides en sont les symboles. Quand le marché se retourne, ce sont elles qui vacillent en <strong>premier</strong>. Beaucoup finissent fusionnées.",
+      "Las <strong>cajas de ahorros</strong> son entidades regionales sin accionistas privados, con políticos locales en sus consejos. Multiplican los préstamos inmobiliarios arriesgados, a veces para financiar proyectos queridos por responsables políticos más que por criterios bancarios. Aeropuertos sin aviones y urbanizaciones vacías son sus símbolos. Cuando el mercado se da la vuelta, son las <strong>primeras</strong> en tambalearse. Muchas acaban fusionadas o rescatadas."]),
+    (("La dette privée devient publique", "La deuda privada se hace pública"),
+     ["Après 2008, la dette publique explose, non par laxisme préalable, mais parce que l'État doit compenser l'effondrement de l'activité privée : les recettes fiscales chutent et les dépenses de chômage montent. À partir de 2012, il doit aussi renflouer des banques chargées de crédits impossibles à rembourser. Ce <strong>transfert</strong> de la dette privée vers la dette publique est la clé pour comprendre le cas <strong>espagnol</strong>.",
+      "Después de 2008 la deuda pública se dispara, no por una mala gestión previa, sino porque el Estado debe compensar el hundimiento de la actividad privada: se desploman los ingresos fiscales y crece el gasto en paro. A partir de 2012 tiene además que recapitalizar a unos bancos cargados de créditos que nunca se cobrarán. Este <strong>trasvase</strong> de la deuda privada a la pública es la clave del caso <strong>español</strong>."]),
+  ],
+  side=[
+    ('lignes', ("Dette publique (% du PIB)", "Deuda pública (% del PIB)"),
+       [(("2007", "2007"), ("36 %", "36 %"), 18, '#14213d'), (("2020", "2020"), ("≈ 120 %", "≈ 120 %"), 60, '#14213d'), (("Juillet 2026", "Julio 2026"), ("99,9 %", "99,9 %"), 50, '#14213d'), (("Privée, 2007", "Privada, 2007"), ("≈ 200 %", "≈ 200 %"), 100, '#b3282d')],
+       ("Banque d'Espagne", "Banco de España")),
+    ('fig', IM + 'crise-bancaja-siege.webp', ("La façade du siège d'une caisse d'épargne", "La fachada de la sede de una caja de ahorros"),
+       ("Valence, 2009 : le siège de Bancaja, l'une des sept caisses d'épargne fusionnées ensuite dans Bankia.", "Valencia, 2009: la sede de Bancaja, una de las siete cajas de ahorros fusionadas después en Bankia.")),
+  ],
+  ret=("La crise espagnole naît d'une dette privée qui finit par peser sur les comptes publics.",
+       "La crisis española nace de una deuda privada que acaba pesando sobre las cuentas públicas."),
+),
+dict(
+  t=("Le choc et l'austérité", "El golpe y la austeridad"),
+  subs=[
+    (("Lehman fait éclater la bulle", "Lehman revienta la burbuja"),
+     ["La faillite de la banque américaine <strong>Lehman Brothers</strong>, en septembre 2008, déclenche une crise mondiale qui frappe une Espagne déjà fragilisée par la baisse des ventes de logements. Le gouvernement de José Luis Rodríguez <strong>Zapatero</strong> tarde à admettre la gravité de la situation, puis lance un plan de relance qui finance des travaux dans les communes. La construction s'effondre et le déficit se creuse rapidement.",
+      "La quiebra del banco estadounidense <strong>Lehman Brothers</strong>, en septiembre de 2008, desata una crisis mundial que golpea a una España ya debilitada por la caída de las ventas de viviendas. El Gobierno de José Luis Rodríguez <strong>Zapatero</strong> tarda en admitir la gravedad de la situación y luego lanza un plan de estímulo con obras municipales. La construcción se hunde y el déficit se dispara."]),
+    (("Le tournant de mai 2010", "El giro de mayo de 2010"),
+     ["Après la crise grecque, sous la pression des marchés et de l'Union européenne, Zapatero annonce en mai <strong>2010</strong> le gel des retraites, une baisse des salaires des fonctionnaires et des coupes d'investissement. En 2011, PSOE et PP révisent en urgence l'article 135 de la Constitution pour plafonner le déficit, sans référendum. Une partie de la gauche vit ce virage comme un <strong>reniement</strong>, et le PSOE perd les élections.",
+      "Tras la crisis griega, presionado por los mercados y la Unión Europea, Zapatero anuncia en mayo de <strong>2010</strong> la congelación de las pensiones, la rebaja del sueldo de los funcionarios y recortes de inversión. En 2011, PSOE y PP reforman de urgencia el artículo 135 de la Constitución para limitar el déficit, sin referéndum. Parte de la izquierda vive el giro como una <strong>renuncia</strong>, y el PSOE pierde las elecciones."]),
+    (("Rajoy choisit la dévaluation interne", "Rajoy elige la devaluación interna"),
+     ["Élu fin 2011, Mariano <strong>Rajoy</strong> augmente la TVA, coupe dans les budgets et facilite les licenciements par une réforme du travail en 2012. Faute de pouvoir dévaluer une monnaie qu'il partage avec la zone euro, le pays cherche à baisser ses coûts salariaux : c'est la <strong>dévaluation interne</strong>. Elle redresse la compétitivité des exportations, au prix d'une forte baisse du niveau de vie de nombreux salariés.",
+      "Elegido a finales de 2011, Mariano <strong>Rajoy</strong> sube el IVA, recorta presupuestos y facilita el despido con una reforma laboral en 2012. Sin poder devaluar una moneda que comparte con la zona euro, el país busca abaratar los costes salariales: es la <strong>devaluación interna</strong>. Mejora la competitividad de las exportaciones, al precio de una fuerte caída del nivel de vida de muchos asalariados."]),
+  ],
+  side=[
+    ('texte', ("Trois mots de la crise", "Tres palabras de la crisis"),
+       [("<b>Recortes</b> : les coupes budgétaires", "<b>Recortes</b>: tijeretazos del gasto"), ("<b>Prima de riesgo</b> : le surcoût des emprunts", "<b>Prima de riesgo</b>: sobrecoste de la deuda"), ("<b>Troïka</b> : Commission, BCE et FMI", "<b>Troika</b>: Comisión, BCE y FMI")],
+       ("Vocabulaire de l'austérité", "Léxico de la austeridad")),
+    ('texte', ("L'article 135", "El artículo 135"),
+       [("Stabilité budgétaire inscrite dans la <b>Constitution</b>", "Estabilidad presupuestaria en la <b>Constitución</b>"), ("Adopté en <b>septembre 2011</b>", "Aprobado en <b>septiembre de 2011</b>")],
+       ("Une réforme express", "Una reforma exprés")),
+    ('texte', ("Un changement de cap", "Un cambio de rumbo"),
+       [("2009 : <b>relance</b> ; 2010 : <b>rigueur</b>", "2009: <b>estímulo</b>; 2010: <b>ajuste</b>")],
+       ("En un an", "En un año")),
+  ],
+  ret=("Sous la pression des marchés, l'Espagne passe de la relance à l'austérité.",
+       "Bajo la presión de los mercados, España pasa del estímulo a la austeridad."),
+),
+dict(
+  t=("Le sauvetage des banques", "El rescate de los bancos"),
+  subs=[
+    (("Bankia, symbole de la débâcle", "Bankia, símbolo del desastre"),
+     ["<strong>Bankia</strong>, née de la fusion précipitée de sept caisses d'épargne, est introduite en Bourse en 2011 sur des comptes surestimés. En mai <strong>2012</strong>, elle doit être nationalisée : elle cache un trou de dizaines de milliards d'euros. Des milliers de petits épargnants perdent leur mise. Son président, Rodrigo Rato, ancien ministre de l'Économie, devient l'image d'une élite qui n'a pas rendu de comptes à temps. Le scandale dure des années.",
+      "<strong>Bankia</strong>, nacida de la fusión precipitada de siete cajas, sale a Bolsa en 2011 con unas cuentas infladas. En mayo de <strong>2012</strong> hay que nacionalizarla: esconde un agujero de decenas de miles de millones. Miles de pequeños ahorradores pierden su dinero. Su presidente, Rodrigo Rato, exministro de Economía, se convierte en la imagen de una élite que no rindió cuentas a tiempo. El escándalo dura años."]),
+    (("L'Europe prête pour les banques", "Europa presta para los bancos"),
+     ["En juin 2012, Madrid demande une aide européenne réservée aux banques. Jusqu'à <strong>100 milliards</strong> d'euros sont mis à disposition, et environ 41 milliards sont utilisés. En échange, le secteur est restructuré et une « banque poubelle », la <strong>SAREB</strong>, reprend les actifs immobiliers toxiques. Ce n'est pas un plan de la Troïka comme en Grèce : les conditions portent surtout sur la finance, mais la dette s'ajoute à celle de l'État. Les contribuables en paient une partie.",
+      "En junio de 2012, Madrid pide una ayuda europea reservada a la banca. Se ponen a disposición hasta <strong>100.000 millones</strong> de euros, de los que se usan unos 41.000. A cambio se reestructura el sector y un «banco malo», la <strong>Sareb</strong>, asume los activos inmobiliarios tóxicos. No es un rescate de la troika como el griego: las condiciones afectan sobre todo a las finanzas, pero la deuda se suma a la del Estado. Los contribuyentes pagan una parte."]),
+    (("L'argent public est en partie perdu", "El dinero público se pierde en parte"),
+     ["En <strong>2017</strong>, la Banque d'Espagne estime à environ <strong>60 milliards</strong> d'euros l'argent public qui ne sera jamais récupéré. Une phrase de Mario Draghi, en juillet 2012, promettant que la BCE ferait tout pour sauver l'euro, avait calmé les marchés et fait baisser le coût de la dette. La crise montre ainsi le poids des institutions européennes dans le destin d'un pays de la zone euro. Sans elles, la sortie aurait été plus dure.",
+      "En <strong>2017</strong>, el Banco de España calcula en unos <strong>60.000 millones</strong> de euros el dinero público que no se recuperará. Una frase de Mario Draghi, en julio de 2012, prometiendo que el BCE haría lo necesario para salvar el euro, había calmado los mercados y abaratado la deuda. La crisis muestra así el peso de las instituciones europeas en el destino de un país de la zona euro. Sin ellas, la salida habría sido más dura."]),
+  ],
+  side=[
+    ('lignes', ("Le sauvetage de 2012", "El rescate de 2012"),
+       [(("Enveloppe", "Disponible"), ("100 Md€", "100.000 M€"), 100, '#14213d'), (("Utilisé", "Usado"), ("41,3 Md€", "41.300 M€"), 41, '#14213d'), (("Argent perdu", "Perdido"), ("≈ 60 Md€", "≈ 60.000 M€"), 60, '#b3282d')],
+       ("Europe et Banque d'Espagne", "Europa y Banco de España")),
+    ('fig', IM + 'crise-bankia-pintada.webp', ("Une fresque peinte sur une ancienne agence bancaire", "Un mural pintado sobre una antigua oficina bancaria"),
+       ("Madrid, 2020 : sur une ancienne agence Bankia, la fresque « Quién roba, ladrón ».", "Madrid, 2020: en una antigua oficina de Bankia, el mural «Quién roba, ladrón».")),
+    ('texte', ("La SAREB", "La Sareb"),
+       [("Créée en <b>2012</b> pour vider les banques des actifs toxiques", "Creada en <b>2012</b> para sacar los activos tóxicos de la banca")],
+       ("La banque « poubelle »", "El banco «malo»")),
+  ],
+  ret=("Sauvées avec l'argent européen et public, les banques laissent une lourde facture.",
+       "Salvados con dinero europeo y público, los bancos dejan una factura muy alta."),
+),
+dict(
+  t=("Le choc social", "El golpe social"),
+  subs=[
+    (("Le chômage atteint 27 %", "El paro llega al 27 %"),
+     ["D'environ 8 % en 2007, le chômage monte à <strong>27 %</strong> début 2013, le plus haut niveau depuis le retour de la démocratie, et dépasse 55 % chez les moins de 25 ans. Des centaines de milliers de ménages n'ont plus aucun salaire. Les familles servent de filet de sécurité, et des jeunes partent à l'étranger. Dans les villes, les files devant les banques alimentaires deviennent une image de la <strong>crise</strong>.",
+      "Del 8 % en 2007, el paro sube al <strong>27 %</strong> a principios de 2013, el nivel más alto desde la vuelta de la democracia, y supera el 55 % entre los menores de 25 años. Cientos de miles de hogares se quedan sin ningún sueldo. Las familias hacen de red de seguridad y muchos jóvenes se van al extranjero. En las ciudades, las colas en los bancos de alimentos son la imagen de la <strong>crisis</strong>."]),
+    (("Les expulsions se multiplient", "Se multiplican los desahucios"),
+     ["Entre 2008 et 2013, environ <strong>500 000</strong> procédures de saisie de logement sont engagées. Le droit espagnol ne prévoit pas que la remise du bien éteigne la dette : même expulsé, l'emprunteur reste redevable du solde. Cette règle, l'absence de « <strong>dación en pago</strong> », paraît d'autant plus injuste que les banques sont renflouées. Des suicides d'expulsés bouleversent l'opinion et obligent les pouvoirs publics à réagir.",
+      "Entre 2008 y 2013 se inician unas <strong>500.000</strong> ejecuciones hipotecarias. El derecho español no prevé que entregar la casa salde la deuda: aun desahuciado, el deudor sigue debiendo el resto. Esta regla, la falta de «<strong>dación en pago</strong>», resulta aún más injusta cuando se rescata a los bancos. Los suicidios de afectados conmocionan a la opinión y obligan a los poderes públicos a reaccionar."]),
+    (("La société civile résiste", "La sociedad civil resiste"),
+     ["Née en 2009, la <strong>PAH</strong>, plateforme des victimes du crédit hypothécaire, bloque des expulsions, négocie avec les banques et aide les familles. Ada Colau, sa porte-parole, deviendra maire de Barcelone en 2015. En 2013, une loi renforce la protection des débiteurs et les expulsions hypothécaires reculent ensuite. Cette mobilisation, avec le mouvement des <strong>Indignés</strong> de 2011, montre une société qui refuse de payer seule la facture.",
+      "Nacida en 2009, la <strong>PAH</strong>, Plataforma de Afectados por la Hipoteca, paraliza desahucios, negocia con los bancos y ayuda a las familias. Ada Colau, su portavoz, será alcaldesa de Barcelona en 2015. En 2013, una ley refuerza la protección de los deudores y después bajan los desahucios hipotecarios. Esta movilización, junto al movimiento de los <strong>Indignados</strong> de 2011, muestra una sociedad que se niega a pagar sola la factura."]),
+  ],
+  side=[
+    ('lignes', ("Taux de chômage", "Tasa de paro"),
+       [(("2007", "2007"), ("≈ 8 %", "≈ 8 %"), 30, '#14213d'), (("Début 2013", "Inicio 2013"), ("27 %", "27 %"), 100, '#b3282d'), (("3e trim. 2026", "3.er trim. 2026"), ("10,18 %", "10,18 %"), 38, '#14213d')],
+       ("INE", "INE")),
+    ('texte', ("Les mots de l'hypothèque", "Las palabras de la hipoteca"),
+       [("<b>Hipoteca</b> : prêt garanti par le logement", "<b>Hipoteca</b>: préstamo con la casa de garantía"), ("<b>Desahucio</b> : expulsion", "<b>Desahucio</b>: lanzamiento de la vivienda"), ("<b>Dación en pago</b> : remise du bien pour solder la dette", "<b>Dación en pago</b>: entregar la casa y saldar la deuda"), ("<b>Embargo</b> : saisie des biens du débiteur", "<b>Embargo</b>: incautación de los bienes del deudor"), ("<b>Aval</b> : un proche qui se porte garant", "<b>Aval</b>: un familiar que responde por la deuda")],
+       ("Vocabulaire", "Vocabulario")),
+  ],
+  ret=("La crise détruit des emplois et des logements, et provoque une forte mobilisation.",
+       "La crisis destruye empleos y hogares y provoca una fuerte movilización."),
+),
+dict(
+  t=("Les cicatrices en 2026", "Las cicatrices en 2026"),
+  subs=[
+    (("La reprise commence en 2014", "La recuperación arranca en 2014"),
+     ["La croissance revient en <strong>2014</strong>, portée par les exportations, le tourisme, un euro plus faible et un pétrole moins cher. Mais le PIB ne retrouve son niveau d'avant-crise qu'en <strong>2017</strong> : près de dix ans de richesse perdue. La précarité et les inégalités restent plus fortes qu'avant. Après le choc du Covid, l'Espagne redevient l'une des économies les plus dynamiques de la zone euro, avec un record d'emplois.",
+      "El crecimiento vuelve en <strong>2014</strong>, gracias a las exportaciones, el turismo, un euro más débil y un petróleo más barato. Pero el PIB no recupera el nivel previo hasta <strong>2017</strong>: casi diez años de riqueza perdida. La precariedad y la desigualdad siguen siendo mayores que antes. Tras el golpe de la covid, España vuelve a ser una de las economías más dinámicas de la zona euro, con récord de empleo."]),
+    (("La dette reste une trace", "La deuda sigue ahí"),
+     ["La dette publique est repassée sous <strong>100 %</strong> du PIB en juillet 2026, pour la première fois depuis février 2020, mais reste très loin des 36 % de 2007 et du plafond européen de 60 %. La SAREB doit entrer en liquidation en 2027 avec de lourdes pertes, et une partie de ses logements passe à une entreprise publique, Casa 47. Le béton de la <strong>bulle</strong> devient ainsi un outil de politique du logement.",
+      "La deuda pública volvió a bajar del <strong>100 %</strong> del PIB en julio de 2026, por primera vez desde febrero de 2020, pero queda muy lejos del 36 % de 2007 y del límite europeo del 60 %. La Sareb debe liquidarse en 2027 con grandes pérdidas, y parte de sus viviendas pasa a una empresa pública, Casa 47. El ladrillo de la <strong>burbuja</strong> se convierte así en herramienta de la política de vivienda."]),
+    (("La politique en sort transformée", "La política sale transformada"),
+     ["La crise nourrit la défiance envers les partis et les banques : elle prépare l'essor de <strong>Podemos</strong> à gauche, puis celui de Vox à droite, nés d'un même sentiment de déclassement. Pour une génération entière, elle joue le rôle qu'avait eu la Transition pour les aînés. La leçon pour une copie : une crise <strong>financière</strong> devient sociale, puis politique, et ses effets durent bien au-delà de la reprise.",
+      "La crisis alimenta la desconfianza hacia partidos y bancos: prepara el auge de <strong>Podemos</strong> por la izquierda y después el de Vox por la derecha, nacidos de un mismo sentimiento de descenso social. Para toda una generación hace el papel que tuvo la Transición para sus mayores. La lección para una redacción: una crisis <strong>financiera</strong> se vuelve social y luego política, y sus efectos duran mucho más que la recuperación."]),
+  ],
+  side=[
+    ('fig', IM + 'crise-15m-acampada-sol.webp', ("Des bâches et des pancartes écrites à la main", "Toldos y carteles escritos a mano"),
+       ("Madrid, mai 2011 : le campement des Indignés, à la Puerta del Sol.", "Madrid, mayo de 2011: la acampada de los Indignados en la Puerta del Sol.")),
+    ('texte', ("Une économie qui change", "Una economía que cambia"),
+       [("Plus d'<b>exportations</b> et de tourisme", "Más <b>exportaciones</b> y turismo"), ("Moins de construction qu'avant 2008", "Menos construcción que antes de 2008"), ("Des banques moins nombreuses et plus grandes", "Menos bancos y más grandes"), ("Un <b>chômage</b> encore élevé à l'échelle européenne", "Un <b>paro</b> todavía alto para Europa"), ("Une <b>dette publique</b> difficile à réduire", "Una <b>deuda pública</b> difícil de rebajar")],
+       ("L'après-crise", "La poscrisis")),
+  ],
+  ret=("Finie dans les chiffres, la crise continue de marquer la société et la politique espagnoles.",
+       "Superada en las cifras, la crisis sigue marcando la sociedad y la política españolas."),
+),
+]
+
+MOTS = [('la burbuja inmobiliaria', 'la bulle immobilière'), ('la hipoteca', 'le prêt hypothécaire'), ('el desahucio', "l'expulsion"),
+        ('la caja de ahorros', "la caisse d'épargne"), ('el rescate', 'le sauvetage'), ('los recortes', 'les coupes budgétaires'),
+        ('la prima de riesgo', 'la prime de risque'), ('la deuda pública', 'la dette publique'),
+        ('la devaluación interna', 'la dévaluation interne'), ('el superávit', "l'excédent budgétaire")]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/dette-publique-espagne-sous-100-pib.html', img=A + 'dette-publique-espagne-sous-100-pib.jpg',
+  alt=("Image de l'article sur la dette publique espagnole", "Imagen del artículo sobre la deuda pública española"),
+  meta=("Espagne · septembre 2026", "España · septiembre de 2026"),
+  titre=("La dette publique passée en dessous des 100 % du PIB", "La deuda pública, por debajo del 100 % del PIB"),
+  resume=("Pour la première fois depuis 2020, la <strong>dette publique</strong> espagnole repasse sous la barre des <strong>100 %</strong> du PIB.",
+          "Por primera vez desde 2020, la <strong>deuda pública</strong> española baja del <strong>100 %</strong> del PIB."))
+
+SOURCES = [
+  (("Septembre 2026", "Septiembre 2026"), 'Banco de España', '#e6eef7', '#1f4e79',
+   ("La <strong>dette</strong> des administrations publiques en juillet 2026.",
+    "La <strong>deuda</strong> de las Administraciones Públicas en julio de 2026."),
+   'https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/deuda-aapp-julio26.html', ("Banco de España : la deuda en julio", "Banco de España: la deuda en julio")),
+  (("17 juin 2017", "17 junio 2017"), 'Europa Press', '#fbe9ea', '#a3232a',
+   ("La Banque d'Espagne estime l'argent <strong>perdu</strong> dans le sauvetage des banques.",
+    "El Banco de España da por <strong>perdidos</strong> miles de millones del rescate."),
+   'https://www.diaridetarragona.com/economia/94407/el-banco-de-espaa-da-por-perdidos-60613-millones-del-rescate-a-la-banca-20170617-0034-fldt201706170034_amp.html', ("Diari de Tarragona : el rescate a la banca", "Diari de Tarragona: el rescate a la banca")),
+  (("30 octobre 2026", "30 octubre 2026"), 'CaixaBank Research', '#efe6f6', '#6a3490',
+   ("Le point sur la <strong>croissance</strong> espagnole au troisième trimestre 2026.",
+    "El <strong>crecimiento</strong> español en el tercer trimestre de 2026."),
+   'https://www.caixabankresearch.com/es/publicaciones/notas-breves-actualidad-economica-y-financiera/espana/pib-mantiene-buen-tono-entorno', ("CaixaBank Research : el PIB mantiene el tono", "CaixaBank Research: el PIB mantiene el tono")),
+]

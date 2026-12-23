@@ -1849,7 +1849,7 @@ propriétaire (règle « maquette d'abord », section 1).
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
     **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 15 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
+    Kast a gagné le 14 décembre 2025 avec 58,6 % selon le Servel, investi le 11 mars 2026). Les fiches 01 à 21 de l'Espagne sont écrites (ci-dessous) : les autres cartes mènent à la 404.
     **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
     fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
     (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
@@ -1887,6 +1887,14 @@ propriétaire (règle « maquette d'abord », section 1).
     sujet « La crise migratoire ». `une={'es': 15}`. À actualiser : présentation de la feuille de route de Puigdemont annoncée en janvier 2027, investiture
     PP-Vox, officialité européenne du catalan, politique des prisonniers d'ETA. Sources contradictoires : morts d'ETA (829 à 864, 853 selon le ministère
     d'après l'ancien chapitre ; la fiche écrit « 850 » en ordre de grandeur), assassinats non élucidés (307 à 380 ; « plus de 300 »).
+    **Espagne, fiches 16 à 21 en ligne** (23 décembre 2026, Premium, même format, FR / ES : `bati.py ceutamaroc`, `feminisme`, `vox`,
+    `chomagejeunes`, `logementtourisme`, `crise2008` ; pages `ceuta-melilla-et-le-maroc`, `le-feminisme-et-les-violences-de-genre`,
+    `vox-et-l-extreme-droite`, `le-chomage-des-jeunes`, `le-logement-et-le-tourisme-de-masse`, `la-crise-de-2008` ; accents azur `#1f6f9c`,
+    violet `#7b3a8c`, vert olive `#4f7d2a`, orange brûlé `#b0531a`, framboise `#c2417a`, ardoise `#44506b`) ; base = les anciens chapitres
+    13, 14, 11, 15, 17 et 16 (historique git). Périmètres : Ceuta (16) traite la frontière et Rabat, pas l'immigration en général (15) ;
+    le 15-M est à la fiche 19 (09 et 21 ne le citent qu'en passant) ; Vox (18) ne redit pas la fragmentation (09). `une={'es': 21}`.
+    À actualiser : investiture de Feijóo (janvier 2027) et entrée de Vox au gouvernement, victimes de violence de genre (52 au 9 décembre
+    2026, 1 393 depuis 2003), chômage des jeunes (23,3 % en octobre 2026), touristes (90 millions de janvier à octobre 2026).
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
