@@ -1,0 +1,216 @@
+"""Cours complet « Le levelling up » (fiche 28 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py levelling_uk` (suffixe _uk). Notes de vérification : voir CLAUDE.md.
+Périmètre : l'écart entre Londres et les régions industrielles et les politiques pour le réduire : Special Areas (1934), Northern Powerhouse et Devo Manc (2014), livre blanc de 2022, plan ferroviaire et HS2 (2021-2023), Pride in Place (2025), devolution de Burnham (juillet 2026).
+Ne reprend ni la désindustrialisation (fiche 02), ni Thatcher et les mineurs (03), ni le « mur rouge » (08), ni l'identité anglaise (12), ni Jarrow (23), ni la City (27).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-levelling-up', dossier='royaume-uni',
+  titre=("Le « levelling up » · Civilisation anglophone", "Levelling up · English-speaking civilisation"),
+  og="Le « levelling up »", photo=IM + 'levelling-ange-du-nord.webp', pays='Royaume-Uni', accent='#cd7828', gauche=4,
+  desc=("Cours complet sur le « levelling up » : de l'aide aux régions de 1934 à la décentralisation de Burnham en 2026, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=66,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 28', 'Civilisation · United Kingdom · Fiche 28'),
+  h1=("Le « levelling up »", 'Levelling up'),
+  chapo=("Le <strong>levelling up</strong> désigne les politiques qui visent à réduire l'écart entre Londres et le reste du pays, surtout le Nord et les Midlands. Le fossé date de l'industrie du XIXe siècle et des crises des années 1930. Chaque génération de ministres a promis de le combler, avec des moyens limités et des changements de nom. En 2026, un Premier ministre venu du Nord veut faire jouer à la décentralisation le rôle que les fonds n'ont pas tenu.",
+         "<strong>Levelling up</strong> is the name for policies that aim to narrow the gap between London and the rest of the country, especially the North and the Midlands. The gap dates from the industry of the nineteenth century and the crises of the 1930s. Each generation of ministers has promised to close it, with limited means and changes of name. In 2026 a Prime Minister from the North wants decentralisation to play the role the funds failed to play."),
+  quote=("« … il n'y a aucune raison profonde pour qu'une partie de ce pays soit condamnée au déclin, ou au contraire au <span style=\"white-space: nowrap\">succès. »</span>",
+         "“… there is no intrinsic reason why one part of this country should be fated to decline or indeed fated to <span style=\"white-space: nowrap\">succeed.”</span>"),
+  qsrc=("Boris Johnson, Premier ministre, discours sur le levelling up, Coventry, 15 juillet 2021 (traduit)", "Boris Johnson, Prime Minister, levelling up speech, Coventry, 15 July 2021"),
+  img=IM + 'levelling-ange-du-nord.webp', pos='50% 50%',
+  alt=("La grande sculpture d'acier rouillé de l'Ange du Nord, aux bras en forme d'ailes d'avion, sur une colline herbeuse sous un ciel bleu", "The large rusty-steel sculpture of the Angel of the North, with arms like aircraft wings, on a grassy hill under a blue sky"),
+  cap=("Gateshead, août 2010 : l'Ange du Nord, sculpture d'Antony Gormley devenue le symbole du Nord-Est.", "Gateshead, August 2010: the Angel of the North, a sculpture by Antony Gormley that has become the symbol of the North East."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un fossé ancien", "An old gap"), ("Depuis 1934, l'État tente d'aider les régions industrielles à rattraper Londres.", "Since 1934 the state has tried to help industrial regions catch up with London.")),
+    (("Des promesses, peu de moyens", "Promises, few resources"), ("Le Northern Powerhouse puis le levelling up promettent beaucoup, avec des fonds comptés et choisis par les ministres.", "The Northern Powerhouse and then levelling up promise a lot, with limited funds chosen by ministers.")),
+    (("Le pouvoir se déplace", "Power moves"), ("En 2026, Burnham veut donner aux maires une part des impôts de leur région.", "In 2026 Burnham wants to give mayors a share of their region's taxes.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("1934 : le fossé entre Londres et le Nord est ancien", "1934: the gap between London and the North is old"),
+  subs=[
+    (("La crise des années 1930 frappe l'industrie du Nord", "The 1930s crisis hits the North's industry"),
+     ["Dans les années 1930, la crise frappe surtout les régions des mines, des chantiers navals et de l'acier : la vallée de la Tyne, le comté de Durham, le Cumberland et le sud du pays de Galles. Le <strong>chômage</strong> y est bien plus élevé qu'ailleurs, alors que de nouvelles industries, comme l'automobile et les appareils électriques, s'installent plutôt autour de Londres et dans le Sud-Est.",
+      "These regions had grown rich on coal, ships and steel exports in the nineteenth century. In the 1930s the crisis hits them hardest, the regions of mines, shipyards and steel: the Tyne valley, County Durham, Cumberland and south Wales. <strong>Unemployment</strong> there is far higher than elsewhere, while new industries, such as cars and electrical goods, settle rather around London and in the South East."]),
+    (("L'État aide les régions pour la première fois", "The state helps the regions for the first time"),
+     ["En décembre 1934, une loi crée les <strong>Special Areas</strong>, les « zones spéciales ». Deux commissaires, non payés, reçoivent un budget modeste pour aider ces régions, mais la loi leur interdit de financer directement une entreprise à but lucratif. Une loi de 1937 ajoute des aides plus utiles : une prise en charge du loyer et de certains impôts pour les usines qui s'y installent.",
+      "In December 1934 a law creates the <strong>Special Areas</strong>. Two unpaid commissioners, one for England and Wales and one for Scotland, receive a modest budget to help these regions, but the law forbids them to fund a for-profit company directly. A 1937 law adds more useful aid: payment of the rent and of some taxes for factories that set up there, which lowers their costs."]),
+    (("Team Valley, première zone d'activités", "Team Valley, the first trading estate"),
+     ["Le chantier le plus connu de ces années est celui de Team Valley, près de Gateshead. Il crée une <strong>zone d'activités</strong> où l'État aménage les terrains, les routes et les bâtiments pour attirer des entreprises. Les travaux commencent en 1936 et la première usine ouvre à l'automne, mais c'est le roi George VI qui inaugure officiellement le site en 1939, trois ans plus tard.",
+      "The best-known project of these years is Team Valley, near Gateshead. It creates a <strong>trading estate</strong> where the state prepares the land, roads and buildings to attract firms and create jobs for the area's unemployed workers. Work begins in 1936 and the first factory opens that autumn, but it is King George VI who officially opens the site in 1939, three years later."]),
+  ],
+  side=[
+    ('fig', IM + 'levelling-team-valley.webp', ("Des bâtiments industriels bas et des entrepôts le long d'une route dans une zone d'activités", "Low industrial buildings and warehouses along a road in a trading estate"),
+       ("Gateshead, octobre 2011 : la zone d'activités de Team Valley, aménagée à partir de 1936 avec l'argent des Special Areas.", "Gateshead, October 2011: the Team Valley trading estate, developed from 1936 with Special Areas money.")),
+    ('texte', ("La loi sur les Special Areas", "The Special Areas law"),
+       [("Sanction royale le <b>21 décembre 1934</b> ; <b>2 M£</b> au départ.", "Royal assent on <b>21 December 1934</b>; <b>£2m</b> at the start.")],
+       ("Hansard ; Wikipédia", "Hansard; Wikipedia")),
+    ('texte', ("Team Valley en 2017", "Team Valley in 2017"),
+       [("Environ <b>700</b> entreprises et <b>20 000</b> emplois.", "About <b>700</b> firms and <b>20,000</b> jobs.")],
+       ("Tyne and Wear Sitelines", "Tyne and Wear Sitelines")),
+  ],
+  ret=("Dès 1934, l'État reconnaît que le marché ne suffit pas à rattraper l'écart entre le Nord et le Sud.",
+       "From 1934 the state recognises that the market alone will not close the gap between North and South."),
+),
+dict(
+  t=("2014 : pour rattraper Londres, le Nord doit faire bloc", "2014: to catch up with London, the North must come together"),
+  subs=[
+    (("Osborne lance le « Northern Powerhouse »", "Osborne launches the “Northern Powerhouse”"),
+     ["Le 23 juin 2014, le chancelier George Osborne prononce un discours dans le musée des Sciences et de l'Industrie de Manchester. Selon lui, les villes du Nord sont fortes chacune pour elles, mais pas assez fortes ensemble. Il veut les relier par des <strong>transports</strong> rapides, par exemple une ligne entre Manchester et Leeds, et leur donner un maire élu pour peser face à Londres.",
+      "On 23 June 2014 Chancellor George Osborne gives a speech at the Museum of Science and Industry in Manchester. In his view the cities of the North are each strong on their own, but not strong enough together. He wants to link them by fast <strong>transport</strong>, for example a line between Manchester and Leeds, and to give them an elected mayor to carry weight against London."]),
+    (("Un maire élu contre plus de pouvoirs", "An elected mayor in exchange for more powers"),
+     ["Le principe est un échange : le gouvernement transfère des pouvoirs à une ville à condition qu'elle se dote d'un <strong>maire élu</strong>. Le premier accord, dit « Devo Manc », est signé en novembre 2014 avec le Grand Manchester. Il lui confie des pouvoirs sur les transports, l'urbanisme, le logement et la police, une première en dehors de Londres.",
+      "The principle is an exchange: the government hands powers to a city on condition that it adopts an <strong>elected mayor</strong>. The first deal, known as “Devo Manc”, is signed in November 2014 with Greater Manchester. It gives the city powers over transport, planning, housing and policing, a first outside London."]),
+    (("Les premiers maires de métropole arrivent en 2017", "The first metro mayors arrive in 2017"),
+     ["Les premiers <strong>maires de métropole</strong> sont élus le 4 mai 2017 dans six régions, dont le Grand Manchester, où Andy Burnham est élu. Le mouvement avance donc, mais la décentralisation se fait dans un contexte d'austérité : les collectivités reçoivent moins d'argent, et leurs dépenses de services reculent davantage dans le Nord qu'ailleurs en Angleterre.",
+      "The first <strong>metro mayors</strong> are elected on 4 May 2017 in six regions, including Greater Manchester, where Andy Burnham is elected. The movement therefore advances, but decentralisation takes place in a context of austerity: councils receive less money, and their spending on services falls further in the North than elsewhere in England."]),
+  ],
+  side=[
+    ('fig', IM + 'levelling-power-hall.webp', ("La grande salle d'exposition de la Power Hall, avec ses machines à vapeur", "The large exhibition hall of the Power Hall, with its steam engines"),
+       ("Manchester, juillet 2012 : la Power Hall du musée des Sciences et de l'Industrie, où George Osborne a lancé la « Northern Powerhouse ».", "Manchester, July 2012: the Power Hall of the Museum of Science and Industry, where George Osborne launched the “Northern Powerhouse”.")),
+    ('pers', IM + 'welfare-portrait-osborne.webp', ("Portrait de George Osborne", "Portrait of George Osborne"),
+       ("<b>George Osborne</b>, chancelier de l'Échiquier de 2010 à 2016", "<b>George Osborne</b>, Chancellor of the Exchequer from 2010 to 2016")),
+    ('texte', ("Devo Manc, 3 novembre 2014", "Devo Manc, 3 November 2014"),
+       [("Un fonds pour le logement de <b>300 M£</b>, premier accord de ce type hors de Londres.", "A housing fund of <b>£300m</b>, the first deal of its kind outside London.")],
+       ("GOV.UK ; GMCA", "GOV.UK; GMCA")),
+  ],
+  ret=("Avec Osborne, la décentralisation devient un échange : plus de pouvoirs contre un maire élu.",
+       "Under Osborne decentralisation becomes an exchange: more powers in return for an elected mayor."),
+),
+dict(
+  t=("2019-2022 : beaucoup de promesses, des choix politiques", "2019-2022: many promises, political choices"),
+  subs=[
+    (("Johnson promet de « niveler par le haut »", "Johnson promises to “level up”"),
+     ["Après sa victoire de 2019, Boris Johnson fait du <strong>levelling up</strong>, « niveler par le haut », sa promesse centrale. Dans un discours de juillet 2021, il affirme qu'aucune région n'est condamnée au déclin. Le livre blanc de février 2022 fixe douze missions chiffrées pour 2030, sur l'emploi, l'école ou les transports. Un centre de réflexion en juge pourtant très peu assez claires et bien mesurées.",
+      "After his 2019 victory Boris Johnson makes <strong>levelling up</strong> his central promise. In a July 2021 speech he states that no region is doomed to decline. The February 2022 white paper sets twelve measurable missions for 2030, on jobs, schools or transport. A think tank nevertheless judges very few of them clear enough and well measured."]),
+    (("Les villes aidées sont choisies par les ministres", "The towns that are helped are chosen by ministers"),
+     ["Les premiers fonds, comme le Towns Fund, financent des villes choisies par les <strong>ministres</strong>, et non selon un classement objectif. Une commission du Parlement juge en 2020 que le processus n'était pas impartial. En 2022, une vidéo montre Rishi Sunak, alors candidat à Downing Street, expliquer qu'il a fait changer les formules pour ne pas tout donner aux villes les plus pauvres.",
+      "The first funds, like the Towns Fund, finance towns chosen by <strong>ministers</strong>, not according to an objective ranking. A parliamentary committee finds in 2020 that the process was not impartial. In 2022 a video shows Rishi Sunak, then a candidate for Downing Street, explaining that he had the formulas changed so as not to give everything to the poorest towns."]),
+    (("Une loi impose enfin des missions et des rapports", "A law finally imposes missions and reports"),
+     ["Michael Gove, ministre du Levelling Up, fait voter en 2023 une loi qui rend ces missions <strong>obligatoires</strong> et exige des rapports réguliers. La Cour des comptes britannique constate pourtant, la même année, que très peu des sommes annoncées ont été dépensées. Le levelling up promet donc beaucoup mais se heurte aux lenteurs de l'administration et aux changements de gouvernement.",
+      "Michael Gove, the Levelling Up minister, has a law passed in 2023 that makes these missions <strong>compulsory</strong> and demands regular reports. The National Audit Office nevertheless finds, the same year, that very little of the sums announced has been spent. Levelling up therefore promises a great deal but runs up against the slowness of administration and changes of government."]),
+  ],
+  side=[
+    ('fig', IM + 'levelling-ministere-wolverhampton.webp', ("Une enseigne du ministère du Levelling Up sur la façade d'un immeuble de Wolverhampton", "A Department for Levelling Up sign on the front of a building in Wolverhampton"),
+       ("Wolverhampton, janvier 2024 : l'enseigne du ministère du Levelling Up, installé en partie hors de Londres.", "Wolverhampton, January 2024: the Department for Levelling Up sign, partly based outside London.")),
+    ('pers', IM + 'partis-portrait-johnson.webp', ("Portrait de Boris Johnson", "Portrait of Boris Johnson"),
+       ("<b>Boris Johnson</b>, Premier ministre de 2019 à 2022", "<b>Boris Johnson</b>, Prime Minister from 2019 to 2022")),
+    ('lignes', ("Fonds annoncés et dépensés", "Funds announced and spent"),
+       [(("Annoncés", "Announced"), ("10,6 Md£", "£10.6bn"), 100, '#e8b98a'), (("Dépensés en mars 2023", "Spent by March 2023"), ("0,9 Md£", "£0.9bn"), 9, '#cd7828')],
+       ("National Audit Office, 13 novembre 2023", "National Audit Office, 13 November 2023")),
+  ],
+  ret=("Le levelling up distribue des fonds aux villes choisies par les ministres, plus vite annoncés que dépensés.",
+       "Levelling up gives funds to towns chosen by ministers, announced faster than they are spent."),
+),
+dict(
+  t=("2021-2023 : les grands projets du Nord sont sacrifiés", "2021-2023: the North's big projects are sacrificed"),
+  subs=[
+    (("Le plan ferroviaire de 2021 déçoit le Nord", "The 2021 rail plan disappoints the North"),
+     ["Le plan ferroviaire intégré, présenté en novembre 2021, laisse de côté plusieurs promesses : la branche est de la HS2 est arrêtée dans les Midlands de l'Est, et il n'y a plus de nouvelle ligne entre Manchester et Leeds par Bradford. Le plan prévoit surtout de moderniser les lignes existantes. Un élu travailliste du Nord y voit une <strong>trahison</strong>, et le débat sur les transports du Nord rebondit.",
+      "The integrated rail plan, presented in November 2021, drops several promises: the eastern branch of HS2 is stopped in the East Midlands, and there is no new line between Manchester and Leeds via Bradford. The plan mainly provides for upgrading existing lines. A Labour MP from the North sees it as a <strong>betrayal</strong>, and the debate on northern transport flares up."]),
+    (("La HS2 est coupée à Birmingham", "HS2 is cut at Birmingham"),
+     ["Le 4 octobre 2023, Rishi Sunak annonce en pleine conférence conservatrice, à <strong>Manchester</strong>, l'abandon du tronçon de la HS2 entre Birmingham et Manchester. Les sommes économisées sont redistribuées dans un plan baptisé « Network North », qui finance d'autres projets de transport. Les habitants du Nord ont l'impression que Londres est desservie en premier, et que le Nord paie.",
+      "On 4 October 2023 Rishi Sunak announces, in the middle of the Conservative conference, in <strong>Manchester</strong> itself, the abandonment of the HS2 section between Birmingham and Manchester. The money saved is redistributed in a plan called “Network North”, which funds other transport projects. People in the North feel that London is served first, and that the North pays."]),
+    (("Burnham devient la voix du Nord", "Burnham becomes the voice of the North"),
+     ["Andy Burnham, alors maire de Manchester, dénonce un traitement du Nord comme des citoyens de seconde zone. Il connaît bien le sujet : en octobre 2020, il avait refusé l'aide offerte par le gouvernement pendant le confinement, jugée trop faible, et s'était vu imposer les mesures. En janvier 2026, le gouvernement promet jusqu'à <strong>45 milliards</strong> pour le Nord, sans que tous les projets soient datés.",
+      "Andy Burnham, then Mayor of Manchester, denounces a treatment of the North as second-class citizens. He knows the subject well: in October 2020 he had refused the aid offered by the government during lockdown, judged too low, and had the measures imposed on him. In January 2026 the government promises up to <strong>£45 billion</strong> for the North, without all projects being dated."]),
+  ],
+  side=[
+    ('fig', IM + 'levelling-hs2-viaduc.webp', ("Le viaduc de la HS2 en construction au-dessus d'une vallée verte", "The HS2 viaduct under construction above a green valley"),
+       ("Colne Valley, à l'ouest de Londres, janvier 2023 : le chantier du viaduc de la HS2, sur le tronçon Londres-Birmingham, maintenu.", "Colne Valley, west of London, January 2023: the HS2 viaduct site, on the London-Birmingham section, which is kept.")),
+    ('pers', IM + 'asile-portrait-sunak.webp', ("Portrait de Rishi Sunak", "Portrait of Rishi Sunak"),
+       ("<b>Rishi Sunak</b>, chancelier 2020-2022, Premier ministre 2022-2024", "<b>Rishi Sunak</b>, Chancellor 2020-2022, Prime Minister 2022-2024")),
+    ('lignes', ("Network North, 36 Md£ réaffectés", "Network North, £36bn reallocated"),
+       [(("Le Nord", "The North"), ("19,8 Md£", "£19.8bn"), 100, '#cd7828'), (("Les Midlands", "The Midlands"), ("9,6 Md£", "£9.6bn"), 48, '#e8b98a')],
+       ("GOV.UK ; presse", "GOV.UK; press")),
+  ],
+  ret=("Quand il faut économiser, les grands projets du Nord sont les premiers sacrifiés, et le Nord s'en souvient.",
+       "When savings are needed, the North's big projects are the first to go, and the North remembers."),
+),
+dict(
+  t=("2024-2025 : le mot disparaît, la question demeure", "2024-2025: the word disappears, the question remains"),
+  subs=[
+    (("Le ministère change de nom", "The department changes its name"),
+     ["Après la victoire travailliste de juillet 2024, le ministère du Levelling Up redevient le ministère du Logement, des Communes et des Collectivités locales. Le gouvernement juge que le « <strong>levelling up</strong> » était un slogan, et promet de ne plus recourir à des « gadgets ». Le mot disparaît, mais les inégalités entre régions, elles, restent aussi fortes, et les maires du Nord continuent de réclamer plus de pouvoirs.",
+      "After the Labour victory of July 2024 the Department for Levelling Up becomes again the Ministry of Housing, Communities and Local Government. The government judges that “<strong>levelling up</strong>” was a slogan, and promises to stop using “gimmicks”. The word disappears, but inequalities between regions stay just as strong, and northern mayors keep demanding more powers."]),
+    (("Pride in Place remplace les fonds concurrentiels", "Pride in Place replaces competitive funds"),
+     ["Au lieu de faire concourir les villes, le gouvernement lance en septembre 2025 le programme <strong>Pride in Place</strong>. Des quartiers, choisis selon leurs difficultés, reçoivent chacun plusieurs millions de livres sur dix ans, que gèrent des comités d'habitants. L'idée est d'en finir avec la rivalité entre villes, qui avait nourri la suspicion de clientélisme sous les conservateurs.",
+      "Instead of making towns compete, the government launches the <strong>Pride in Place</strong> programme in September 2025. Neighbourhoods, chosen according to their difficulties, each receive several million pounds over ten years, run by committees of residents. The idea is to end the rivalry between towns, which had fed suspicion of pork-barrel politics under the Conservatives."]),
+    (("Reform UK avance dans les villes oubliées", "Reform UK advances in the forgotten towns"),
+     ["Dans les villes moyennes du Nord et des Midlands, souvent désindustrialisées, le sentiment d'abandon bénéficie à <strong>Reform UK</strong>, le parti de Nigel Farage. Aux élections locales de mai 2025, il gagne plusieurs centaines de sièges et prend la majorité de plusieurs conseils. Les partis traditionnels comprennent que le levelling up est une question de pouvoir autant que d'argent.",
+      "In the medium-sized towns of the North and the Midlands, often deindustrialised, the feeling of abandonment benefits <strong>Reform UK</strong>, Nigel Farage's party. In the local elections of May 2025 it wins several hundred seats and takes the majority on several councils. The traditional parties understand that levelling up is a matter of power as much as of money."]),
+  ],
+  side=[
+    ('fig', IM + 'levelling-blackpool.webp', ("Une rangée de commerces fatigués dans une rue de Blackpool, dont un magasin fermé", "A row of tired shops on a Blackpool street, including a closed store"),
+       ("Blackpool, février 2010 : une rangée de commerces fatigués au sud du centre-ville, dont un fermé.", "Blackpool, February 2010: a row of tired shops south of the town centre, one of them closed.")),
+    ('texte', ("Pride in Place, 25 septembre 2025", "Pride in Place, 25 September 2025"),
+       [("Jusqu'à <b>5 Md£</b> sur dix ans pour <b>339</b> quartiers, jusqu'à <b>20 M£</b> chacun.", "Up to <b>£5bn</b> over ten years for <b>339</b> neighbourhoods, up to <b>£20m</b> each.")],
+       ("GOV.UK", "GOV.UK")),
+    ('texte', ("Élections locales de mai 2025", "Local elections of May 2025"),
+       [("Reform UK : <b>677</b> sièges et la majorité dans <b>10</b> conseils.", "Reform UK: <b>677</b> seats and a majority on <b>10</b> councils.")],
+       ("BBC ; The Independent", "BBC; The Independent")),
+  ],
+  ret=("Le levelling up change de nom, mais la question des régions oubliées devient un enjeu électoral majeur.",
+       "Levelling up changes its name, but the question of forgotten regions becomes a major electoral issue."),
+),
+dict(
+  t=("2026 : Burnham veut renverser la logique", "2026: Burnham wants to reverse the logic"),
+  subs=[
+    (("Le Premier ministre vient du Nord", "The Prime Minister comes from the North"),
+     ["Andy Burnham, maire du Grand Manchester de 2017 à 2026, devient Premier ministre en juillet 2026. Dès le 30 juillet, il annonce le plus grand transfert de pouvoirs depuis des générations : les maires <strong>garderont</strong> une part de l'impôt sur le revenu et des impôts sur les entreprises levés dans leur région. Une loi sur la décentralisation, promulguée en avril, prépare déjà le terrain.",
+      "Andy Burnham, Mayor of Greater Manchester from 2017 to 2026, becomes Prime Minister in July 2026. From 30 July he announces the biggest transfer of powers in a generation: mayors will <strong>keep</strong> a share of the income tax and business taxes raised in their region. A decentralisation law, enacted in April, has already prepared the ground."]),
+    (("Londres garde une avance considérable", "London keeps a considerable lead"),
+     ["Le fossé reste énorme : un habitant de Londres produit en moyenne beaucoup plus de richesse que celui du Nord-Est, la région la moins productive. Pourtant, la croissance de 2024 a été plus rapide dans le Nord-Est et le <strong>Nord-Ouest</strong> qu'à Londres. L'écart ne se creuse donc plus partout, mais il faudra des décennies pour le réduire, même à ce rythme.",
+      "The gap remains huge: a Londoner produces on average much more wealth than someone in the North East, the least productive region. Yet growth in 2024 was faster in the North East and the <strong>North West</strong> than in London. The gap is therefore no longer widening everywhere, but it would take decades to narrow it, even at this pace."]),
+    (("L'écart se joue aussi à l'école et dans les services", "The gap is also about schools and services"),
+     ["L'inspection des écoles montre en décembre 2026 que l'écart touche aussi les services publics : à Londres, les écoles réussissent bien mieux à <strong>inclure</strong> les élèves en difficulté que dans le reste de l'Angleterre. Les services de protection de l'enfance y sont aussi bien meilleurs. Réduire l'écart entre régions suppose donc d'agir sur l'école et les services, pas seulement sur les routes.",
+      "School inspection shows in December 2026 that the gap also affects public services: in London, schools are much better at <strong>including</strong> pupils in difficulty than in the rest of England. Children's services there are also much better. Narrowing the gap between regions therefore means acting on schools and services, not only on roads."]),
+  ],
+  side=[
+    ('pers', IM + 'memoire-portrait-burnham.webp', ("Portrait d'Andy Burnham", "Portrait of Andy Burnham"),
+       ("<b>Andy Burnham</b>, maire du Grand Manchester 2017-2026, Premier ministre depuis juillet 2026", "<b>Andy Burnham</b>, Mayor of Greater Manchester 2017-2026, Prime Minister since July 2026")),
+    ('lignes', ("PIB par habitant, 2024", "GDP per head, 2024"),
+       [(("Londres", "London"), ("72 201 £", "£72,201"), 100, '#cd7828'), (("Nord-Est", "North East"), ("29 957 £", "£29,957"), 41, '#e8b98a')],
+       ("ONS, 23 septembre 2026", "ONS, 23 September 2026")),
+    ('lignes', ("Écoles solides pour l'inclusion", "Schools strong on inclusion"),
+       [(("Londres", "London"), ("61 %", "61%"), 100, '#cd7828'), (("Reste de l'Angleterre", "Rest of England"), ("32 %", "32%"), 52, '#e8b98a')],
+       ("Ofsted, 3 décembre 2026", "Ofsted, 3 December 2026")),
+  ],
+  ret=("En 2026, le fossé reste grand, et le pari est de le réduire en donnant aux régions le pouvoir et une part des impôts.",
+       "In 2026 the gap remains wide, and the bet is to narrow it by giving the regions power and a share of the taxes."),
+),
+]
+
+MOTS = [('the North-South divide', 'le fossé Nord-Sud'), ('left-behind towns', 'les villes laissées pour compte'),
+        ('to level up', 'mettre à niveau, rattraper'), ('regional inequality', 'les inégalités régionales'),
+        ('a trading estate', 'une zone d’activités'), ('a metro mayor', 'un maire de métropole'),
+        ('a devolution deal', 'un accord de décentralisation'), ('pork-barrel politics', 'le clientélisme électoral'),
+        ('a flagship project', 'un projet phare'), ('a high street', 'une rue commerçante')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-local-elections-2026.html', img=A + 'uk-local-elections-2026.webp',
+  alt=("Les élections locales de mai 2026 au Royaume-Uni", "The local elections of May 2026 in the United Kingdom"),
+  meta=("Royaume-Uni · mai 2026", "United Kingdom · May 2026"),
+  titre=("Séisme électoral au Royaume-Uni : Reform UK en tête, Labour en crise", "Electoral earthquake in the United Kingdom: Reform UK ahead, Labour in crisis"),
+  resume=("Le 7 mai 2026, <strong>Reform UK</strong> conquiert plus de 1 400 sièges de conseillers en Angleterre et le Labour en perd plus de 1 100, ce qui ouvre une crise autour de Keir Starmer.",
+          "On 7 May 2026, <strong>Reform UK</strong> wins over 1,400 council seats in England and Labour loses more than 1,100, which opens a crisis around Keir Starmer."))
+
+SOURCES = [
+  (("3 déc. 2026", "3 Dec. 2026"), 'Ofsted', '#e7eefb', '#25509a',
+   ("À Londres, <strong>91 %</strong> des services de l'enfance sont bons ou excellents, contre la moitié dans le Nord-Ouest.",
+    "In London, <strong>91%</strong> of children's services are good or outstanding, against half in the North West."),
+   'https://www.gov.uk/government/news/ofsted-annual-report-inequality-of-opportunity-disengagement-and-illegal-provision-holding-some-children-back', ("Ofsted : annual report 2025/26", "Ofsted: annual report 2025/26")),
+  (("23 sept. 2026", "23 Sept. 2026"), 'Office for National Statistics', '#fbe9ee', '#a3244a',
+   ("Le <strong>Nord-Est</strong> a le PIB par habitant le plus bas, mais une croissance de 1,6 % en 2024, contre 1,3 % à Londres.",
+    "The <strong>North East</strong> has the lowest GDP per head, but growth of 1.6% in 2024, against 1.3% in London."),
+   'https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/regionaleconomicactivitybygrossdomesticproductuk/1998to2024', ("ONS : regional GDP, 1998 to 2024", "ONS: regional GDP, 1998 to 2024")),
+  (("29 avr. 2026", "29 Apr. 2026"), 'GOV.UK', '#e6f3ef', '#16674f',
+   ("La loi sur la <strong>décentralisation</strong> anglaise reçoit la sanction royale le 29 avril 2026.",
+    "The English <strong>devolution</strong> law receives royal assent on 29 April 2026."),
+   'https://www.gov.uk/government/news/english-devolution-bill-receives-royal-assent', ("MHCLG : English Devolution Bill receives Royal Assent", "MHCLG: English Devolution Bill receives Royal Assent")),
+]

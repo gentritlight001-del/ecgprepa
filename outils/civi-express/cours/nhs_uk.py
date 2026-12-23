@@ -1,0 +1,217 @@
+"""Cours complet « Le NHS » (fiche 26 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py nhs_uk` (suffixe _uk). Notes de vérification : voir CLAUDE.md.
+Périmètre : la naissance du service national de santé (5 juillet 1948), la gratuité écornée dès 1951-1952, le marché intérieur de 1990 et le PFI, le NHS sacré du Covid (2020), les listes d'attente et les grèves depuis 2022, l'accord des internes de juin 2026 et le plan à dix ans.
+Ne reprend pas Beveridge ni l'État-providence (fiche 24), ni la pauvreté (23), ni le système de santé américain (fiche 27 des États-Unis).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-nhs', dossier='royaume-uni',
+  titre=("Le NHS · Civilisation anglophone", "The NHS · English-speaking civilisation"),
+  og="Le NHS", photo=IM + 'sante-bevan-park-hospital-1948.webp', pays='Royaume-Uni', accent='#005eb8', gauche=4,
+  desc=("Cours complet sur le NHS : du service gratuit de 1948 aux listes d'attente et aux grèves de 2026, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=84,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 26', 'Civilisation · United Kingdom · Fiche 26'),
+  h1=("Le NHS", 'The NHS'),
+  chapo=("Le <strong>National Health Service</strong> est le service public que les Britanniques aiment le plus et dont ils sont le moins satisfaits. Gratuit au moment des soins et payé par l'impôt depuis 1948, il a été écorné, mis en concurrence, applaudi pendant le Covid, puis bloqué par les listes d'attente et les grèves. Ce cours suit cette histoire, de la promesse de Bevan à l'accord des internes de 2026.",
+         "The <strong>National Health Service</strong> is the public service the British love most and are least satisfied with. Free at the point of use and paid for by taxation since 1948, it has been chipped away at, exposed to competition, applauded during Covid, then blocked by waiting lists and strikes. This course follows that history, from Bevan's promise to the resident doctors' deal of 2026."),
+  quote=("« Le service national de santé est en sécurité <span style=\"white-space: nowrap\">avec nous. »</span>",
+         "“The National Health Service is safe <span style=\"white-space: nowrap\">with us.”</span>"),
+  qsrc=("Margaret Thatcher, congrès du Parti conservateur, Brighton, 8 octobre 1982 (traduit)", "Margaret Thatcher, Conservative Party conference, Brighton, 8 October 1982"),
+  img=IM + 'nhs-affiche-1948.webp', pos='50% 30%',
+  alt=("Une annonce de presse de 1948 titrée « Your new National Health Service » : un schéma relie « Your family doctor » à l'hôpital, au dentiste, à la maternité, aux médicaments et aux soins des yeux", "A 1948 press advertisement titled “Your new National Health Service”: a diagram links “Your family doctor” to the hospital, dentist, maternity care, medicines and eye care"),
+  cap=("Écosse, mai 1948 : une annonce parue dans la presse présente le nouveau service de santé, qui ouvre le 5 juillet, et invite chacun à choisir son médecin.", "Scotland, May 1948: a press advertisement presents the new health service, which opens on 5 July, and invites everyone to choose a doctor."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Gratuit et payé par l'impôt", "Free and paid for by taxation"), ("Depuis 1948, le NHS soigne tout le monde sans facture au moment des soins.", "Since 1948 the NHS treats everyone without a bill at the point of use.")),
+    (("Le marché y est entré", "The market has entered"), ("Depuis 1990, la concurrence interne et le financement privé ont changé le fonctionnement des hôpitaux.", "Since 1990 internal competition and private finance have changed how hospitals work.")),
+    (("Aimé, mais à bout de souffle", "Loved, but out of breath"), ("Applaudi en 2020, le NHS affronte ensuite des attentes record et des grèves.", "Applauded in 2020, the NHS then faces record waits and strikes.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("1948 : un service gratuit, payé par l'impôt", "1948: a free service, paid for by taxation"),
+  subs=[
+    (("Bevan invente un service que tous financent", "Bevan invents a service that everyone funds"),
+     ["Le 5 juillet 1948, le <strong>National Health Service</strong> ouvre ses portes. Son créateur, Aneurin Bevan, ministre de la Santé du gouvernement travailliste, veut que chacun soit soigné gratuitement, grâce à l'impôt de tous plutôt qu'à l'argent du malade. Fils de mineur gallois, il s'est inspiré de la caisse d'entraide médicale de sa ville natale, financée par les cotisations des ouvriers.",
+      "On 5 July 1948 the <strong>National Health Service</strong> opens its doors. Its creator, Aneurin Bevan, Health Minister in the Labour government, wants everyone to be treated free, thanks to everyone's taxes rather than the patient's money. The son of a Welsh miner, he drew on the medical aid society of his home town, funded by workers' contributions."]),
+    (("Il faut convaincre les médecins de jouer le jeu", "The doctors have to be persuaded to join in"),
+     ["Les médecins, eux, refusent d'abord de devenir les salariés de l'État. Leur syndicat, la British Medical Association, organise un vote en février 1948 : l'opposition est écrasante. Bevan finit par céder sur l'essentiel : les généralistes restent des <strong>indépendants</strong> payés par le service, et les spécialistes gardent leur clientèle privée et quelques lits payants dans les hôpitaux.",
+      "The doctors, for their part, first refuse to become state employees. Their union, the British Medical Association, holds a vote in February 1948: the opposition is overwhelming. Bevan ends up giving way on the essentials: GPs remain <strong>independent</strong> contractors paid by the service, and specialists keep their private patients and a few paying beds in hospitals."]),
+    (("Trois principes qui tiennent encore", "Three principles that still hold"),
+     ["Le jour de l'ouverture, médecins, hôpitaux, dentistes, opticiens et sages-femmes passent sous un même toit, et une patiente de treize ans est admise à Park Hospital, près de Manchester, devant Bevan. Le service repose sur trois <strong>principes</strong> : il est gratuit au moment des soins, financé par l'impôt, et ouvert à tous, quel que soit le revenu. Depuis, aucun gouvernement n'a osé les renier ouvertement.",
+      "On opening day, doctors, hospitals, dentists, opticians and midwives come under one roof, and a thirteen-year-old patient is admitted to Park Hospital, near Manchester, in front of Bevan. The service rests on three <strong>principles</strong>: it is free at the point of use, funded by taxation, and open to all, whatever their income. Since then no government has dared to renounce them openly."]),
+  ],
+  side=[
+    ('fig', IM + 'sante-bevan-park-hospital-1948.webp', ("Aneurin Bevan, en costume, au chevet d'une jeune patiente alitée dans une salle d'hôpital", "Aneurin Bevan, in a suit, at the bedside of a young patient in a hospital ward"),
+       ("Davyhulme (près de Manchester), 5 juillet 1948 : Aneurin Bevan au chevet d'une patiente de Park Hospital, le premier hôpital du NHS.", "Davyhulme (near Manchester), 5 July 1948: Aneurin Bevan at the bedside of a patient at Park Hospital, the first NHS hospital.")),
+    ('pers', IM + 'nhs-portrait-bevan.webp', ("Portrait d'Aneurin Bevan", "Portrait of Aneurin Bevan"),
+       ("<b>Aneurin Bevan</b>, ministre de la Santé de 1945 à 1951", "<b>Aneurin Bevan</b>, Health Minister from 1945 to 1951")),
+    ('texte', ("Le vote des médecins, février 1948", "The doctors' vote, February 1948"),
+       [("<b>40 814</b> voix contre, <b>4 735</b> pour.", "<b>40,814</b> votes against, <b>4,735</b> for.")],
+       ("Presse de l'époque", "Press of the time")),
+  ],
+  ret=("Le NHS naît d'un compromis : un service gratuit pour tous, où les médecins gardent une part d'indépendance.",
+       "The NHS is born of a compromise: a free service for all, in which doctors keep a degree of independence."),
+),
+dict(
+  t=("1951-1952 : la gratuité totale ne dure pas", "1951-1952: total free care does not last"),
+  subs=[
+    (("La guerre de Corée fait payer les dentiers", "The Korean War makes dentures chargeable"),
+     ["En avril 1951, le budget du chancelier Hugh Gaitskell doit financer le réarmement lié à la guerre de Corée. Il fait payer une partie des soins que le NHS offrait gratuitement : les dentiers et les lunettes. Aneurin Bevan, devenu ministre du Travail, juge que le principe est brisé et <strong>démissionne</strong>, suivi de Harold Wilson et de John Freeman. Le gouvernement travailliste perd les élections en octobre.",
+      "In April 1951, Chancellor Hugh Gaitskell's budget has to fund rearmament linked to the Korean War. It makes patients pay for some of the care the NHS offered free: dentures and glasses. Aneurin Bevan, by then Minister of Labour, judges that the principle is broken and <strong>resigns</strong>, followed by Harold Wilson and John Freeman. The Labour government loses the election in October."]),
+    (("Un forfait sur chaque ordonnance", "A charge on every prescription"),
+     ["Les conservateurs, revenus au pouvoir à la fin de 1951, ne reviennent pas en arrière. Une loi de 1952 crée un <strong>forfait</strong> par ordonnance : un shilling à l'époque. La gratuité complète n'a duré que quatre ans. Depuis, la participation du patient n'a jamais disparu, et elle sert de variable d'ajustement : chaque gouvernement la relève ou la gèle selon ses besoins.",
+      "The Conservatives, back in power at the end of 1951, do not turn back. A 1952 law creates a <strong>charge</strong> per prescription: one shilling at the time. Fully free care lasted only four years. Since then the patient's contribution has never gone away, and it serves as an adjustment variable: each government raises or freezes it according to its budgetary needs."]),
+    (("Quatre nations, quatre règles", "Four nations, four rules"),
+     ["Depuis la dévolution, chaque nation gère son propre NHS. Le pays de Galles, l'Irlande du Nord et l'Écosse ont supprimé le forfait l'un après l'autre, et les ordonnances y sont gratuites pour tous. L'Angleterre l'a gardé, avec des <strong>exemptions</strong> pour les enfants, les plus de soixante ans et les femmes enceintes. Une même carte vitale ouvre donc des droits différents selon la nation.",
+      "Since devolution, each nation runs its own NHS. Wales, Northern Ireland and Scotland have abolished the charge one after another, and prescriptions there are free for everyone. England has kept it, with <strong>exemptions</strong> for children, people over sixty and pregnant women. The same national health service therefore gives different rights depending on the nation."]),
+  ],
+  side=[
+    ('fig', IM + 'nhs-dentiste-rue-2009.webp', ("Une tente blanche de « dentiste de rue » du NHS dressée devant un supermarché", "A white NHS “street dentist” tent set up in front of a supermarket"),
+       ("Highwoods, 31 janvier 2009 : un « dentiste de rue » du NHS devant un magasin.", "Highwoods, 31 January 2009: an NHS “street dentist” tent in front of a supermarket.")),
+    ('texte', ("Le forfait en Angleterre", "The charge in England"),
+       [("<b>9,90 £</b> par médicament, gelé en 2025-2026 et en 2026-2027.", "<b>£9.90</b> per item, frozen in 2025-2026 and 2026-2027.")],
+       ("GOV.UK", "GOV.UK")),
+    ('texte', ("Fin du forfait ailleurs", "Charge abolished elsewhere"),
+       [("Pays de Galles <b>2007</b>, Irlande du Nord <b>2010</b>, Écosse <b>2011</b>.", "Wales <b>2007</b>, Northern Ireland <b>2010</b>, Scotland <b>2011</b>.")],
+       ("Gouvernements des nations", "Governments of the nations")),
+  ],
+  ret=("Dès 1951-1952, le patient paie une partie des soins : la gratuité totale du NHS n'a duré que quatre ans.",
+       "From 1951-1952 the patient pays part of the cost of care: the NHS's fully free care lasted only four years."),
+),
+dict(
+  t=("1990 : le marché entre à l'hôpital", "1990: the market enters the hospital"),
+  subs=[
+    (("Thatcher défend le NHS, puis le fait réformer", "Thatcher defends the NHS, then has it reformed"),
+     ["Après avoir promis de protéger le NHS, Margaret Thatcher lance en 1988 une revue complète du service, jugé trop coûteux et trop lent. Le livre blanc « Working for Patients », présenté par le ministre Kenneth Clarke en janvier 1989, propose d'y introduire une logique de <strong>marché</strong>. L'idée est de faire jouer la concurrence entre hôpitaux pour maîtriser les dépenses et gagner en efficacité.",
+      "Having promised to protect the NHS, Margaret Thatcher launches a full review of the service in 1988, judged too costly and too slow. The white paper “Working for Patients”, presented by minister Kenneth Clarke in January 1989, proposes introducing a <strong>market</strong> logic. The idea is to make hospitals compete in order to control spending and improve efficiency."]),
+    (("Les hôpitaux deviennent des prestataires", "Hospitals become providers"),
+     ["La loi du 29 juin 1990 sépare ceux qui <strong>achètent</strong> les soins, les autorités de santé, de ceux qui les vendent, les hôpitaux, regroupés en « NHS trusts ». Le patient ne paie toujours rien, mais chaque hôpital doit désormais vendre ses services aux acheteurs. C'est le « marché intérieur » : un système de factures et de contrats entre services d'un même NHS.",
+      "The law of 29 June 1990 separates those who <strong>buy</strong> care, the health authorities, from those who sell it, the hospitals, grouped as “NHS trusts”. The patient still pays nothing, but each hospital must now sell its services to the buyers. This is the “internal market”: a system of invoices and contracts between services of one and the same public NHS."]),
+    (("Blair paie plus, et fait construire par le privé", "Blair pays more, and has the private sector build"),
+     ["En 2000, Tony Blair promet de porter la dépense de santé au niveau de la moyenne européenne, et son chancelier Gordon Brown relève les cotisations d'assurance nationale en 2002. Pour construire des hôpitaux vite, l'État recourt au <strong>PFI</strong> : une entreprise privée bâtit, puis loue l'hôpital au NHS pendant des décennies. Certains hôpitaux n'arrivent plus à payer ces loyers.",
+      "In 2000 Tony Blair promises to raise health spending to the European average, and his Chancellor Gordon Brown raises national insurance contributions in 2002. To build hospitals quickly, the state turns to <strong>PFI</strong>: a private company builds, then rents the hospital to the NHS for decades. Some hospitals can no longer pay these rents, and the state ends up covering the bill."]),
+  ],
+  side=[
+    ('fig', IM + 'nhs-bureau-pfi-manchester-2016.webp', ("La plaque d'entrée d'un bâtiment de bureaux d'hôpitaux publics de Manchester, avec les logos de plusieurs entreprises privées", "The entrance plaque of an office building of public hospitals in Manchester, with the logos of several private companies"),
+       ("Manchester, novembre 2016 : la plaque des bureaux d'un groupe d'hôpitaux publics, avec les logos des entreprises privées associées au contrat PFI.", "Manchester, November 2016: the plaque of the offices of a group of public hospitals, with the logos of the private companies tied to the PFI contract.")),
+    ('pers', IM + 'thatcher-portrait-thatcher.webp', ("Portrait de Margaret Thatcher", "Portrait of Margaret Thatcher"),
+       ("<b>Margaret Thatcher</b>, Première ministre de 1979 à 1990", "<b>Margaret Thatcher</b>, Prime Minister from 1979 to 1990")),
+    ('lignes', ("La santé dans le PIB, objectif de Blair", "Health in GDP, Blair's target"),
+       [(("En 2000", "In 2000"), ("6,8 %", "6.8%"), 85, '#7fb0de'), (("Objectif", "Target"), ("8 %", "8%"), 100, '#005eb8')],
+       ("BMJ, entretien du 16 janvier 2000", "BMJ, interview of 16 January 2000")),
+  ],
+  ret=("Depuis 1990, le NHS fonctionne avec des logiques de marché, et le PFI fait peser des loyers sur les hôpitaux.",
+       "Since 1990 the NHS has worked with market logics, and PFI puts rents on hospitals."),
+),
+dict(
+  t=("2020 : le NHS devient sacré", "2020: the NHS becomes sacred"),
+  subs=[
+    (("Protéger le NHS devient le but du confinement", "Protecting the NHS becomes the aim of lockdown"),
+     ["En mars 2020, le gouvernement résume sa consigne en un slogan : « Stay Home, Protect the NHS, Save Lives ». Le confinement a pour but d'éviter que les hôpitaux ne soient submergés. Chaque jeudi à vingt heures, les Britanniques applaudissent leurs <strong>soignants</strong> depuis leur fenêtre, du 26 mars au 28 mai. Le NHS cesse d'être un service public pour devenir un symbole national.",
+      "In March 2020 the government sums up its instruction in a slogan: “Stay Home, Protect the NHS, Save Lives”. The aim of lockdown is to stop hospitals from being overwhelmed. Every Thursday at eight o'clock, the British applaud their <strong>health workers</strong> from their windows, from 26 March to 28 May. The NHS ceases to be a public service and becomes a national symbol."]),
+    (("Un vétéran et un hôpital de campagne", "A veteran and a field hospital"),
+     ["Un vétéran de cent ans, le capitaine Tom Moore, fait cent tours de son jardin pour récolter des dons pour les œuvres du NHS : il en réunit des millions et reçoit un titre de chevalier. À Londres, l'<strong>hôpital Nightingale</strong> sort de terre en quelques jours dans un centre de congrès. Il accueille peu de patients, mais il rassure le pays sur ses capacités.",
+      "A hundred-year-old veteran, Captain Tom Moore, walks a hundred laps of his garden to raise money for NHS charities: he collects millions and is knighted. In London, the <strong>Nightingale hospital</strong> springs up in a few days inside a conference centre. It receives few patients, but it reassures the country about its ability to cope with a wave of patients."]),
+    (("Boris Johnson doit la vie au NHS", "Boris Johnson owes his life to the NHS"),
+     ["Le Premier ministre Boris Johnson, malade du Covid, entre à l'hôpital Saint-Thomas le 5 avril 2020 et passe trois jours aux soins intensifs. À sa sortie, il déclare que le NHS lui a <strong>sauvé la vie</strong> et remercie deux infirmiers venus de l'étranger. L'un des chefs de la campagne du Brexit doit sa survie à des soignants nés à l'étranger.",
+      "Prime Minister Boris Johnson, ill with Covid, enters St Thomas' Hospital on 5 April 2020 and spends three days in intensive care. On his discharge he declares that the NHS <strong>saved his life</strong> and thanks two nurses who came from abroad. One of the leaders of the Brexit campaign owes his survival to health workers born abroad."]),
+  ],
+  side=[
+    ('fig', IM + 'nhs-applaudissements-2020.webp', ("Une habitante sur le pas de sa porte applaudit, une affiche d'arc-en-ciel à la fenêtre", "A resident on her doorstep applauds, with a rainbow poster in the window"),
+       ("Près de Swansea (pays de Galles), 21 mai 2020 : une habitante applaudit le NHS pendant l'hommage du jeudi soir.", "Near Swansea (Wales), 21 May 2020: a resident applauds the NHS during the Thursday-evening tribute.")),
+    ('pers', IM + 'partis-portrait-johnson.webp', ("Portrait de Boris Johnson", "Portrait of Boris Johnson"),
+       ("<b>Boris Johnson</b>, Premier ministre de 2019 à 2022", "<b>Boris Johnson</b>, Prime Minister from 2019 to 2022")),
+    ('texte', ("Tom Moore et l'hôpital Nightingale", "Tom Moore and the Nightingale hospital"),
+       [("Objectif de <b>1 000 £</b>, <b>32,79 M£</b> collectés. Nightingale : <b>54</b> patients pendant la première vague.", "Target of <b>£1,000</b>, <b>£32.79m</b> raised. Nightingale: <b>54</b> patients during the first wave.")],
+       ("Royal.uk ; enquête Covid", "Royal.uk; Covid inquiry")),
+  ],
+  ret=("En 2020, le NHS devient un symbole que même un Premier ministre ne peut plus attaquer.",
+       "In 2020 the NHS becomes a symbol that not even a Prime Minister can attack any more."),
+),
+dict(
+  t=("2022-2026 : un service sous tension", "2022-2026: a service under strain"),
+  subs=[
+    (("Les listes d'attente restent près de leur record", "Waiting lists stay close to their record"),
+     ["Après le Covid, le nombre de soins en attente en Angleterre explose et dépasse sept millions en 2023. En 2026, il reste proche de ce <strong>record</strong> : un patient attend un traitement près de deux fois plus longtemps qu'avant la pandémie. Le gouvernement se fixe un objectif simple : que neuf patients sur dix soient traités en moins de dix-huit semaines d'ici mars 2029.",
+      "After Covid the number of treatments waiting in England explodes and passes seven million in 2023, its highest level on record. In 2026 it remains close to that <strong>peak</strong>: a patient waits nearly twice as long for treatment as before the pandemic. The government sets itself a simple target: nine patients in ten treated within eighteen weeks by March 2029."]),
+    (("Les soignants font grève, une première", "Health workers strike, a first"),
+     ["Le 15 décembre 2022, les infirmières du Royal College of Nursing font grève pour la première fois de leur histoire. Les <strong>internes</strong>, les médecins en formation, les suivent en mars 2023 et multiplient les journées d'arrêt jusqu'en 2026. Leur argument, selon leur syndicat, est que leur salaire réel a beaucoup baissé en quinze ans, alors que le NHS dépend de plus en plus d'eux.",
+      "On 15 December 2022 nurses of the Royal College of Nursing go on strike for the first time in their history. The <strong>resident doctors</strong>, the doctors in training, follow in March 2023 and multiply strike days up to 2026. Their argument, according to their union, is that their real pay has fallen sharply in fifteen years, while the NHS depends more and more on them."]),
+    (("Un accord de juin 2026 apaise sans tout régler", "A June 2026 deal calms things without settling everything"),
+     ["Le 29 juin 2026, les internes d'Angleterre acceptent l'offre du gouvernement : une nouvelle grille de salaires et de meilleures perspectives de carrière. Cet <strong>accord</strong> met fin à l'un des plus longs conflits de l'histoire du NHS. Mais leur syndicat, la BMA, rappelle que leur salaire reste inférieur de près d'un cinquième à celui de 2008 et annonce que la bataille de la revalorisation continue.",
+      "On 29 June 2026 resident doctors in England accept the government's offer: a new pay scale, better career prospects and other improved working conditions. This <strong>deal</strong> ends one of the longest disputes in NHS history. But their union, the BMA, points out that their pay remains below its 2008 level by nearly a fifth and says that the fight for a pay rise continues."]),
+  ],
+  side=[
+    ('fig', IM + 'nhs-greve-internes-norwich-2016.webp', ("Des internes en blouse manifestent avec des pancartes devant un bâtiment de brique", "Resident doctors in scrubs demonstrate with placards in front of a brick building"),
+       ("Norwich, 2016 : des internes manifestent contre leur nouveau contrat.", "Norwich, 2016: resident doctors demonstrate against their new contract.")),
+    ('lignes', ("Attente médiane, en semaines", "Median wait, in weeks"),
+       [(("Octobre 2019", "October 2019"), ("7,6", "7.6"), 63, '#7fb0de'), (("Octobre 2026", "October 2026"), ("12,1", "12.1"), 100, '#005eb8')],
+       ("BMA, 10 décembre 2026", "BMA, 10 December 2026")),
+    ('texte', ("Le vote des internes, 29 juin 2026", "The resident doctors' vote, 29 June 2026"),
+       [("<b>52,9 %</b> pour l'accord, <b>47,1 %</b> contre, participation de <b>57,3 %</b>.", "<b>52.9%</b> for the deal, <b>47.1%</b> against, turnout of <b>57.3%</b>.")],
+       ("BMA", "BMA")),
+  ],
+  ret=("Après les grèves, l'accord de juin 2026 ramène le calme, mais les listes d'attente restent proches de leur record.",
+       "After the strikes, the June 2026 deal restores calm, but waiting lists remain close to their record."),
+),
+dict(
+  t=("Demain : prévenir, numériser, financer", "Tomorrow: prevent, digitise, fund"),
+  subs=[
+    (("Le plan à dix ans déplace le service hors de l'hôpital", "The ten-year plan moves the service out of the hospital"),
+     ["Présenté le 3 juillet 2025, le « 10 Year Health Plan » veut opérer trois virages : de l'hôpital vers les soins de proximité, de l'analogique vers le numérique, et du traitement de la maladie vers la <strong>prévention</strong>. L'idée est de soigner plus tôt et plus près du domicile pour désengorger les hôpitaux. Le plan dépend pourtant de moyens que le NHS n'a pas encore.",
+      "Presented on 3 July 2025, the “10 Year Health Plan” aims at three shifts: from hospital to community care, from analogue to digital, and from treating illness to <strong>prevention</strong>. The idea is to treat people earlier and closer to home in order to relieve the hospitals. The plan nevertheless depends on resources the NHS does not yet have."]),
+    (("Le numérique coûte plus cher que prévu", "Digital costs more than planned"),
+     ["Le numérique est au cœur de ce virage : un grand système de données relie les hôpitaux, confié à l'entreprise américaine Palantir. Mais le National Audit Office, la cour des comptes britannique, constate le 11 décembre 2026 que le projet coûte <strong>bien plus</strong> cher qu'annoncé. Il juge aussi que des obstacles demeurent pour relier les dossiers des patients entre établissements.",
+      "Digital is at the heart of this shift: a large data system links the hospitals, entrusted to the American company Palantir. But the National Audit Office, the British public spending watchdog, finds on 11 December 2026 that the project costs <strong>far more</strong> than announced. It also judges that obstacles remain to linking patients' records between institutions."]),
+    (("On défend les principes, on critique le service", "People defend the principles and criticise the service"),
+     ["Les Britanniques restent attachés aux principes du NHS : en 2026, une écrasante majorité les approuve. Mais leur <strong>satisfaction</strong> est tombée très bas, à son plus bas niveau en 2024, et le pays est partagé sur le remède : payer plus d'impôts pour dépenser davantage, ou garder le niveau actuel. Le NHS reste ainsi une promesse que presque personne ne veut abandonner et que personne ne sait financer.",
+      "The British remain attached to the NHS's principles: in 2026 an overwhelming majority approve of them. But their <strong>satisfaction</strong> has fallen very low, to its lowest level on record in 2024, and the country is split on the remedy: pay more tax to spend more, or keep the current level. The NHS thus remains a promise almost nobody wants to give up and nobody knows how to fund."]),
+  ],
+  side=[
+    ('lignes', ("Satisfaction avec le NHS", "Satisfaction with the NHS"),
+       [(("2010", "2010"), ("70 %", "70%"), 100, '#005eb8'), (("2024", "2024"), ("21 %", "21%"), 30, '#7fb0de'), (("2025", "2025"), ("26 %", "26%"), 37, '#7fb0de')],
+       ("British Social Attitudes ; Nuffield Trust, mars 2026", "British Social Attitudes; Nuffield Trust, March 2026")),
+    ('texte', ("Les trois principes, en 2026", "The three principles, in 2026"),
+       [("Gratuit au moment des soins <b>89 %</b>, financé par l'impôt <b>81 %</b>, ouvert à tous <b>74 %</b>.", "Free at the point of use <b>89%</b>, funded by taxation <b>81%</b>, open to all <b>74%</b>.")],
+       ("Nuffield Trust, King's Fund", "Nuffield Trust, King's Fund")),
+    ('texte', ("Le projet de données", "The data project"),
+       [("<b>570 M£</b> d'ici mars 2029, contre <b>163 M£</b> prévus.", "<b>£570m</b> by March 2029, against <b>£163m</b> planned.")],
+       ("National Audit Office, 11 décembre 2026", "National Audit Office, 11 December 2026")),
+  ],
+  ret=("Le NHS est gardé comme une promesse nationale, mais son financement et son organisation restent à réinventer.",
+       "The NHS is kept as a national promise, but its funding and organisation remain to be reinvented."),
+),
+]
+
+MOTS = [('free at the point of use', 'gratuit au moment des soins'), ('a GP (general practitioner)', 'un médecin généraliste'),
+        ('A&E (accident and emergency)', 'les urgences'), ('a waiting list', 'une liste d’attente'),
+        ('a prescription charge', 'le forfait sur les ordonnances'), ('the internal market', 'le marché intérieur (du NHS)'),
+        ('a resident doctor', 'un interne, un médecin en formation'), ('the postcode lottery', 'l’inégalité des soins selon le lieu'),
+        ('to go private', 'se faire soigner dans le privé'), ('to be at breaking point', 'être au bord de la rupture')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/kent-meningitis.html', img=A + 'kent-meningitis.webp',
+  alt=("Le soir, des jeunes font la queue devant la boîte de nuit Club Canterbury pendant que deux ambulanciers poussent un patient vers une ambulance", "In the evening, young people queue outside the Club Canterbury nightclub while two paramedics wheel a patient towards an ambulance"),
+  meta=("Royaume-Uni · avril 2026", "United Kingdom · April 2026"),
+  titre=("L'épidémie de méningite B au Kent : quand la santé publique est mise à l'épreuve", "The meningitis B outbreak in Kent: when public health is put to the test"),
+  resume=("Au printemps 2026, une épidémie de <strong>méningite B</strong> partie d'une boîte de nuit de Canterbury met à l'épreuve le NHS, accusé d'avoir donné l'alerte avec deux jours de retard.",
+          "In spring 2026, an outbreak of <strong>meningitis B</strong> that started in a Canterbury nightclub puts the NHS to the test, accused of having raised the alarm two days late."))
+
+SOURCES = [
+  (("11 déc. 2026", "11 Dec. 2026"), 'National Audit Office', '#e7eefb', '#25509a',
+   ("Le système de données du NHS confié à Palantir coûtera <strong>570 M£</strong> d'ici mars 2029.",
+    "The NHS data system entrusted to Palantir will cost <strong>£570m</strong> by March 2029."),
+   'https://www.nao.org.uk/press-releases/nhs-makes-progress-on-integrating-digital-patient-records-but-barriers-remain/', ("NAO : NHS progress on digital patient records", "NAO: NHS progress on digital patient records")),
+  (("10 déc. 2026", "10 Dec. 2026"), 'British Medical Association', '#fbe9ee', '#a3244a',
+   ("En octobre 2026, <strong>7,4 millions</strong> de soins attendent, pour 6,26 millions de patients.",
+    "In October 2026, <strong>7.4 million</strong> treatments are waiting, for 6.26 million patients."),
+   'https://www.bma.org.uk/advice-and-support/nhs-delivery-and-workforce/pressures/nhs-backlog-data-analysis', ("BMA : NHS backlog data analysis", "BMA: NHS backlog data analysis")),
+  (("mars 2026", "March 2026"), 'Nuffield Trust', '#e6f3ef', '#16674f',
+   ("La satisfaction envers le NHS tombe à <strong>21 %</strong> en 2024, avant de remonter à 26 % en 2025.",
+    "Satisfaction with the NHS falls to <strong>21%</strong> in 2024, before rising to 26% in 2025."),
+   'https://www.nuffieldtrust.org.uk/research/public-satisfaction-with-the-nhs-and-social-care-in-2025-results-from-the-british-social-attitudes-survey', ("Nuffield Trust : satisfaction with the NHS in 2025", "Nuffield Trust: satisfaction with the NHS in 2025")),
+]
