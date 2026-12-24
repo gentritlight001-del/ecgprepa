@@ -401,10 +401,11 @@
     });
     r.ortho.forEach(function (o) {
       num++;
-      zones.push({ passage: o.juste, c: 'orthographe', n: num });
+      zones.push({ passage: o.passage || o.juste, c: 'orthographe', n: num });
       notes.push(noteMarge(L, num, 'orthographe', nomType('orthographe'), C.FRAPPE,
         '<s lang="' + L.lang + '">' + esc(o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.juste) + '</em>',
-        t('Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.'), '', ''));
+        t(o.accent ? 'Accent oublié ou mal placé : en espagnol, il fait partie du mot et peut en changer le sens (provoco, « je provoque » ; provocó, « il a provoqué »).'
+          : 'Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.'), '', ''));
     });
     (r.ponct || []).forEach(function (o) {
       num++;
