@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Australie",
+"titre": "Pacifique : l'Australie envoie 400 000 litres d'eau à Tonga, frappé par la sécheresse",
+"url": "actualites/en/articles/australia-pacific-drought-aid-el-nino-2026.html",
+"image": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
+"date": "2026-12-24T20:28:46+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Kenya",
@@ -16,15 +25,6 @@ window.ECG_NOUVEAUTES = [
 "titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats de combustible",
 "url": "actualites/fr/articles/france-edf-orano-contrats-combustible-nucleaire-2026.html",
 "image": "actualites/fr/images/france-edf-orano-contrats-combustible-nucleaire-2026-2.webp",
-"date": "2026-12-24T20:24:02+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Australie",
-"titre": "Pacifique : l'Australie envoie 400 000 litres d'eau à Tonga, frappé par la sécheresse",
-"url": "actualites/en/articles/australia-pacific-drought-aid-el-nino-2026.html",
-"image": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
 "date": "2026-12-24T20:24:02+00:00"
 },
 {
