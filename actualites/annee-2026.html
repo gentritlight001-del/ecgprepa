@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toute l’année 2026 — ECG Prépa</title>
+<meta name="partage-photo" content="annee-2026/shenzhen.webp" data-pays="Rétrospective" data-accent="#b5131f">
+<meta name="description" content="Les 36 grands événements de 2026, de janvier à décembre, sur un globe qui tourne ou mois par mois, avec ce qu’il faut en retenir pour une copie.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&display=swap">
+<style>
+  /* « Toute l'année 2026 » (maquette validée par le propriétaire, 24 décembre 2026) : le globe, puis mois par mois.
+     Les 36 événements sont dans ANNEE (script en bas) ; images dans annee-2026/ ; annee-2026/globe.js dessine la Terre. */
+  :root { --jaune:#ffd23f; --clair:#f4f4f1; --doux:#e2e2dd; --bord:clamp(16px,2.8vw,40px); --gros:'Big Shoulders Display',Impact,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#101012; color:var(--clair); font-family:'Inter Tight','Helvetica Neue',sans-serif; min-height:100vh; }
+  main { max-width:1720px; margin:0 auto; }
+  main button { border:0; cursor:pointer; font:inherit; color:inherit; }
+  main a:focus-visible, main button:focus-visible { outline:3px solid #fff; outline-offset:-3px; }
+  [hidden] { display:none !important; }
+  .tete { padding:18px var(--bord); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; }
+  h1 { font:900 42px/1 var(--gros); text-transform:uppercase; }
+  .vues { display:flex; gap:4px; background:#242428; padding:4px; border-radius:4px; }
+  .vues button { min-height:44px; padding:0 18px; border-radius:2px; font-size:16px; font-weight:600; background:transparent; }
+  .vues button[aria-pressed="true"] { background:var(--jaune); color:#101012; }
+  .bande { background:#050506; overflow-x:auto; scrollbar-width:none; padding:12px 0; }
+  .bande::-webkit-scrollbar { display:none; }
+  .bande > div { min-width:1180px; }
+  .trous { height:10px; background:repeating-linear-gradient(90deg,transparent 0 14px,#4a4a50 14px 28px); }
+  .film { display:flex; gap:6px; padding:10px 6px; }
+  .px { flex:1 1 0; min-width:0; background:none; text-align:left; display:flex; flex-direction:column; gap:8px; }
+  .px img { display:block; width:100%; height:66px; object-fit:cover; opacity:.6; transition:opacity .2s; }
+  .px:hover img { opacity:1; }
+  .px span { font:800 20px/1 var(--gros); text-transform:uppercase; color:#d6d6d1; }
+  .px[aria-current] img { opacity:1; outline:4px solid var(--jaune); outline-offset:-4px; }
+  .px[aria-current] span { color:var(--jaune); }
+  .cmd { display:flex; gap:2px; }
+  .cmd button { width:48px; height:48px; display:grid; place-items:center; background:#2a2a2f; }
+  .cmd .lire { width:auto; min-width:104px; padding:0 16px; background:var(--jaune); color:#101012; font-size:16px; font-weight:700; }
+  .grand { font:900 clamp(48px,5.6vw,80px)/.86 var(--gros); text-transform:uppercase; color:var(--jaune); }
+  .date { font-size:15px; font-weight:700; color:var(--jaune); }
+  .txt { font-size:17px; line-height:1.42; color:var(--doux); }
+  .txt b { color:var(--jaune); font-weight:700; }
+  .lien { align-self:flex-start; margin-top:auto; min-height:44px; display:inline-flex; align-items:center; color:var(--clair); font-size:16px; font-weight:700; text-underline-offset:4px; }
+  main h3 { line-height:1.12; font-weight:700; letter-spacing:-.012em; text-wrap:balance; }
+
+  .globe { display:grid; grid-template-columns:minmax(0,1fr) 460px; align-items:center; background:#0b0d11; }
+  .terre { position:relative; height:clamp(470px,45vw,650px); }
+  .terre canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y; cursor:grab; }
+  .terre .grand { position:absolute; left:var(--bord); top:22px; pointer-events:none; }
+  .terre .cmd { position:absolute; left:var(--bord); bottom:22px; }
+  .cote { padding:28px var(--bord) 28px 0; }
+  .fiche { background:#17171a; transition:opacity .45s ease,transform .45s ease; }
+  .fiche.part { opacity:0; transform:translateX(18px); }
+  .fiche img { display:block; width:100%; height:clamp(200px,17.5vw,250px); object-fit:cover; object-position:50% 30%; }
+  .jauge { height:4px; background:#34343a; }
+  .jauge i { display:block; height:4px; width:0; background:var(--jaune); }
+  .corps { padding:16px 22px 14px; display:flex; flex-direction:column; gap:9px; min-height:262px; }
+  .fiche h3 { font-size:27px; }
+
+  .mois { background:#17171a; padding:22px var(--bord) 30px; display:flex; flex-direction:column; gap:20px; }
+  .mois-haut { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 24px; }
+  .mois .grand { font-size:clamp(84px,6.8vw,98px); line-height:.84; }
+  .mois .cmd button:not(.lire) { background:#101012; }
+  .mois .cmd .lire { min-width:128px; }
+  .trois { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 24px; }
+  .trois article { display:flex; flex-direction:column; }
+  .trois img { display:block; width:100%; height:clamp(220px,21.5vw,340px); object-fit:cover; object-position:50% 30%; }
+  .trois .date { margin-top:14px; }
+  .trois h3 { margin-top:4px; font-size:26px; }
+  .trois .txt { margin-top:9px; }
+  .trois .lien { padding-top:6px; }
+
+  @media (max-width:1020px) {
+    .globe { grid-template-columns:1fr; }
+    .cote { padding:0 var(--bord) 28px; }
+    .fiche { max-width:620px; margin:0 auto; }
+    .trois { grid-template-columns:1fr; max-width:620px; }
+    .trois img { height:clamp(220px,45vw,310px); }
+  }
+  @media (prefers-reduced-motion:reduce) { .fiche, .px img { transition:none; } }
+</style>
+<link rel="stylesheet" href="../barre-section.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Toute l’année 2026">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/actualites/annee-2026.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toute l’année 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/actualites/annee-2026.jpg">
+<link rel="canonical" href="https://ecg-prepa.fr/actualites/annee-2026.html">
+</head>
+<body>
+
+<nav class="sn sn-actu">
+  <a class="nav-logo sn-logo" href="../index.html">ECG Prépa</a>
+  <div class="breadcrumb sn-fil">
+    <a href="../index.html">Accueil</a>
+    <span aria-hidden="true">/</span>
+    <a href="actualites.html">Actualité</a>
+    <span aria-hidden="true">/</span>
+    <span class="current">Toute l’année 2026</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<main>
+  <div class="tete">
+    <h1>Toute l’année 2026</h1>
+    <div class="vues" role="group" aria-label="Affichage">
+      <button type="button" id="v-globe" aria-pressed="true">Le globe</button>
+      <button type="button" id="v-mois" aria-pressed="false">Mois par mois</button>
+    </div>
+  </div>
+  <div class="bande" id="bande"><div>
+    <div class="trous"></div>
+    <div class="film" role="group" aria-label="Les douze mois">
+<button type="button" class="px" data-mois="0" aria-label="Janvier"><img src="annee-2026/maduro-mini.webp" alt=""><span>Janv.</span></button>
+<button type="button" class="px" data-mois="1" aria-label="Février"><img src="annee-2026/iran-mini.webp" alt=""><span>Févr.</span></button>
+<button type="button" class="px" data-mois="2" aria-label="Mars"><img src="annee-2026/ormuz-mini.webp" alt=""><span>Mars</span></button>
+<button type="button" class="px" data-mois="3" aria-label="Avril"><img src="annee-2026/magyar-mini.webp" alt=""><span>Avr.</span></button>
+<button type="button" class="px" data-mois="4" aria-label="Mai"><img src="annee-2026/pekin-mini.webp" alt=""><span>Mai</span></button>
+<button type="button" class="px" data-mois="5" aria-label="Juin"><img src="annee-2026/starmer-mini.webp" alt=""><span>Juin</span></button>
+<button type="button" class="px" data-mois="6" aria-label="Juillet"><img src="annee-2026/mondial-mini.webp" alt=""><span>Juil.</span></button>
+<button type="button" class="px" data-mois="7" aria-label="Août"><img src="annee-2026/nepal-mini.webp" alt=""><span>Août</span></button>
+<button type="button" class="px" data-mois="8" aria-label="Septembre"><img src="annee-2026/afd-mini.webp" alt=""><span>Sept.</span></button>
+<button type="button" class="px" data-mois="9" aria-label="Octobre"><img src="annee-2026/lula-mini.webp" alt=""><span>Oct.</span></button>
+<button type="button" class="px" data-mois="10" aria-label="Novembre"><img src="annee-2026/midterms-mini.webp" alt=""><span>Nov.</span></button>
+<button type="button" class="px" data-mois="11" aria-label="Décembre"><img src="annee-2026/eisenkot-mini.webp" alt=""><span>Déc.</span></button>
+    </div>
+    <div class="trous"></div>
+  </div></div>
+
+  <section class="globe" id="globe" aria-label="Le globe">
+    <div class="terre">
+      <canvas id="toile" role="img"></canvas>
+      <h2 class="grand" id="g-mois">Janvier</h2>
+      <div class="cmd">
+        <button type="button" id="g-av" aria-label="Événement précédent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+        <button type="button" id="g-lire" class="lire">Lecture</button>
+        <button type="button" id="g-ap" aria-label="Événement suivant"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="cote">
+      <article class="fiche" id="fiche">
+        <img id="f-img" src="annee-2026/maduro.webp" alt="">
+        <div class="jauge" aria-hidden="true"><i id="jauge"></i></div>
+        <div class="corps">
+          <p class="date" id="f-date"></p>
+          <h3 id="f-titre"></h3>
+          <p class="txt" id="f-texte"></p>
+          <p class="txt"><b>Pourquoi ça compte.</b> <span id="f-why"></span></p>
+          <a class="lien" id="f-lien" href="#">Lire la suite</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mois" id="mois" aria-label="Mois par mois" hidden>
+    <div class="mois-haut">
+      <h2 class="grand" id="m-mois">Janvier</h2>
+      <div class="cmd">
+        <button type="button" id="m-av" aria-label="Mois précédent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+        <button type="button" id="m-lire" class="lire">Voir le film</button>
+        <button type="button" id="m-ap" aria-label="Mois suivant"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="trois" id="trois"></div>
+  </section>
+</main>
+
+<script src="annee-2026/globe.js"></script>
+<script>
+(function () {
+'use strict';
+// Les événements : main = photo du mois sur la pellicule ; img = annee-2026/<img>.webp ; why = « Pourquoi ça compte ».
+var ANNEE = [
+  { mois: "Janvier", court: "Janv.", ev: [
+    {"main": true, "date": "3 janvier", "img": "maduro", "alt": "Nicolás Maduro escorté par des agents américains", "titre": "Maduro capturé par les États-Unis", "texte": "L’armée américaine s’empare du président vénézuélien à Caracas et l’emmène à New York pour le juger.", "why": "Washington renverse un dirigeant par la force en Amérique latine, comme au temps du « gros bâton ».", "lien": "../deuxieme_annee/langues/espagnol/sujets/le-venezuela-apres-maduro.html"},
+    {"main": false, "date": "20 janvier", "img": "carney", "alt": "Mark Carney devant des drapeaux canadiens", "titre": "À Davos, Carney acte « une rupture »", "texte": "Le Premier ministre canadien juge que l’ordre mondial fondé sur des règles ne reviendra pas.", "why": "Il donne un mot d’ordre aux puissances moyennes : s’unir pour ne pas subir les grandes.", "lien": "../deuxieme_annee/langues/anglais/sujets/le-canada-de-carney-face-a-trump.html"},
+    {"main": false, "date": "27 janvier", "img": "climat", "alt": "Donald Trump à la tribune de l’ONU", "titre": "Washington sort de l’accord de Paris", "texte": "Le retrait décidé par Donald Trump un an plus tôt prend effet. C’est le deuxième, après celui du premier mandat.", "why": "Aucun autre pays n’a quitté l’accord deux fois : l’engagement américain dépend de chaque élection.", "lien": "en/articles/trump-climat-2026.html"}
+  ] },
+  { mois: "Février", court: "Févr.", ev: [
+    {"main": false, "date": "8 février", "img": "bunny", "alt": "Bad Bunny debout sur un pick-up, sur la scène du Super Bowl", "titre": "Bad Bunny chante en espagnol au Super Bowl", "texte": "Le Portoricain est le premier artiste hispanophone à assurer seul le spectacle de la mi-temps.", "why": "En pleine politique anti-immigration, la culture latino occupe la scène la plus regardée du pays.", "lien": "en/articles/bad-bunny-superbowl-2026.html"},
+    {"main": false, "date": "20 février", "img": "douane", "alt": "Donald Trump présente un tableau de droits de douane", "titre": "La Cour suprême invalide les droits de douane", "texte": "Donald Trump les avait imposés grâce à une loi d’urgence. Les juges estiment qu’elle ne le permet pas.", "why": "Les contre-pouvoirs tiennent, mais le président cherche aussitôt d’autres textes.", "lien": "en/articles/trump-tariffs-supreme-court.html"},
+    {"main": true, "date": "28 février", "img": "iran", "alt": "Un avion de combat décolle d’un porte-avions américain", "titre": "Washington et Israël frappent l’Iran", "texte": "Le guide suprême Ali Khamenei est tué dès le premier jour. Téhéran riposte et ferme le détroit d’Ormuz.", "why": "C’est l’événement qui pèse sur toute l’année : pétrole, inflation, élections américaines.", "lien": "../deuxieme_annee/langues/anglais/sujets/la-guerre-en-iran.html"}
+  ] },
+  { mois: "Mars", court: "Mars", ev: [
+    {"main": true, "date": "Tout le mois", "img": "ormuz", "alt": "Des pétroliers à l’ancre en mer", "titre": "Ormuz fermé, le pétrole flambe", "texte": "Environ un cinquième du pétrole mondial passe par ce détroit, désormais bloqué par l’Iran.", "why": "Un seul passage maritime suffit à déstabiliser l’économie mondiale.", "lien": "monde/articles/iran-ormuz.html"},
+    {"main": false, "date": "11 mars", "img": "kast", "alt": "José Antonio Kast salue à la tribune", "titre": "José Antonio Kast investi au Chili", "texte": "Élu avec 58,2 % des voix, il signe le soir même des décrets sur la frontière et l’immigration.", "why": "C’est le virage à droite le plus net du pays depuis le retour à la démocratie, en 1990.", "lien": "es/articles/kast-politique.html"},
+    {"main": false, "date": "25 mars", "img": "tribunal", "alt": "La façade du tribunal de Los Angeles", "titre": "Meta et YouTube jugés négligents", "texte": "À Los Angeles, un jury les condamne lors du premier procès test sur l’addiction des jeunes.", "why": "La justice avance là où la loi manque : les plateformes doivent répondre de leur conception.", "lien": "../deuxieme_annee/langues/anglais/etats-unis/les-reseaux-sociaux.html"}
+  ] },
+  { mois: "Avril", court: "Avr.", ev: [
+    {"main": false, "date": "8 avril", "img": "blocus", "alt": "Un navire de guerre au large", "titre": "Un cessez-le-feu fragile avec l’Iran", "texte": "Le Pakistan obtient l’arrêt des bombardements, mais le détroit d’Ormuz reste bloqué.", "why": "La guerre change de forme : les bombes laissent place au blocus.", "lien": "monde/articles/iran-ormuz.html"},
+    {"main": true, "date": "12 avril", "img": "magyar", "alt": "Un homme brandit le drapeau hongrois le soir de l’élection", "titre": "Viktor Orbán battu après seize ans", "texte": "Péter Magyar obtient les deux tiers des sièges au Parlement hongrois.", "why": "Le veto hongrois tombe, et l’Europe débloque 90 milliards d’euros pour l’Ukraine.", "lien": "monde/articles/hongrie-orban.html"},
+    {"main": false, "date": "28 avril", "img": "opep", "alt": "Des puits de pétrole devant le drapeau des Émirats", "titre": "Les Émirats quittent l’OPEP", "texte": "Après 59 ans d’adhésion, Abou Dhabi rompt avec les quotas de production du cartel.", "why": "L’organisation perd un membre majeur, et la rivalité avec l’Arabie saoudite éclate au grand jour.", "lien": "monde/articles/eau-opep.html"}
+  ] },
+  { mois: "Mai", court: "Mai", ev: [
+    {"main": false, "date": "7 mai", "img": "reform", "alt": "Nigel Farage entouré de militants de Reform UK", "titre": "Reform UK triomphe aux élections locales", "texte": "Le parti de Nigel Farage gagne plus de 1 400 sièges. Les travaillistes en perdent plus de 1 100.", "why": "Le duel entre travaillistes et conservateurs ne résume plus la vie politique britannique.", "lien": "en/articles/uk-local-elections-2026.html"},
+    {"main": true, "date": "13 au 15 mai", "img": "pekin", "alt": "Donald Trump et Xi Jinping se serrent la main", "titre": "Donald Trump reçu à Pékin", "texte": "C’est la première visite d’État d’un président américain en Chine depuis 2017.", "why": "Les deux rivaux cherchent la stabilité, sans régler Taïwan ni la technologie.", "lien": "en/articles/trump-chine-visite-2026.html"},
+    {"main": false, "date": "15 mai", "img": "ebola", "alt": "Des soignants en combinaison de protection", "titre": "Ebola frappe de nouveau la RDC", "texte": "Aucun vaccin n’existe contre cette souche. En août, l’épidémie devient la plus meurtrière du pays.", "why": "Guerre et système de santé fragile transforment un virus en crise internationale.", "lien": "monde/articles/ebola-plus-meurtriere-histoire-rdc.html"}
+  ] },
+  { mois: "Juin", court: "Juin", ev: [
+    {"main": false, "date": "8 juin", "img": "scaf", "alt": "Un avion de combat en vol", "titre": "Paris et Berlin enterrent le SCAF", "texte": "Dassault et Airbus ne s’entendent pas : l’avion de combat européen, lancé en 2017, est abandonné.", "why": "L’Europe veut se défendre seule, mais peine à construire ses armes ensemble.", "lien": "de/articles/scaf-fin-projet.html"},
+    {"main": false, "date": "15 au 17 juin", "img": "evian", "alt": "Les dirigeants autour de la table ronde du G7", "titre": "G7 d’Évian : un « moment d’unité »", "texte": "Donald Trump change de ton et affiche son soutien à l’Ukraine.", "why": "L’entente ne dure pas : en novembre, il rencontre Poutine et Xi sans les Européens.", "lien": "fr/articles/g7-evian-2026.html"},
+    {"main": true, "date": "22 juin", "img": "starmer", "alt": "Keir Starmer au pupitre, devant Downing Street", "titre": "Keir Starmer démissionne", "texte": "Ses députés le lâchent après une série de défaites électorales.", "why": "Le Royaume-Uni attend son septième Premier ministre en dix ans : l’instabilité ouverte par le Brexit dure.", "lien": "en/articles/uk-starmer-resignation-2026.html"}
+  ] },
+  { mois: "Juillet", court: "Juil.", ev: [
+    {"main": false, "date": "1er juillet", "img": "pont", "alt": "Drapeaux américain et canadien au-dessus d’un pont", "titre": "L’accord nord-américain en sursis", "texte": "Washington refuse de prolonger l’ACEUM, l’accord de libre-échange avec le Canada et le Mexique.", "why": "Même les alliés les plus proches ne sont plus à l’abri du protectionnisme américain.", "lien": "../deuxieme_annee/langues/anglais/sujets/le-canada-de-carney-face-a-trump.html"},
+    {"main": true, "date": "19 juillet", "img": "mondial", "alt": "Les joueurs espagnols sur le podium après la finale", "titre": "L’Espagne championne du monde", "texte": "Elle bat l’Argentine 1-0 après prolongation, au terme du premier Mondial à 48 équipes.", "why": "Billets hors de prix et visas refusés : le tournoi est aussi une vitrine politique pour Donald Trump.", "lien": "../deuxieme_annee/langues/anglais/sujets/la-coupe-du-monde.html"},
+    {"main": false, "date": "20 juillet", "img": "burnham", "alt": "Andy Burnham sourit sur scène", "titre": "Andy Burnham entre à Downing Street", "texte": "L’ancien maire du Grand Manchester succède à Keir Starmer.", "why": "Il rouvre un dossier que son prédécesseur évitait : la place du pays face à l’Union européenne.", "lien": "../deuxieme_annee/langues/anglais/sujets/burnham-et-l-europe.html"}
+  ] },
+  { mois: "Août", court: "Août", ev: [
+    {"main": false, "date": "7 août", "img": "espriella", "alt": "Abelardo de la Espriella fait un salut militaire", "titre": "Abelardo de la Espriella investi en Colombie", "texte": "La cérémonie se tient à Cali, une première hors de Bogotá.", "why": "Il rompt avec Gustavo Petro, et la Colombie rejoint le virage à droite du continent.", "lien": "es/articles/colombie-investiture-de-la-espriella.html"},
+    {"main": false, "date": "12 août", "img": "eclipse", "alt": "L’anneau de lumière d’une éclipse", "titre": "Une éclipse totale traverse l’Europe", "texte": "L’Islande puis le nord de l’Espagne plongent dans le noir pendant environ deux minutes.", "why": "C’est la première éclipse totale en Europe continentale depuis 1999.", "lien": "monde/articles/eclipse-solaire-totale-2026.html"},
+    {"main": true, "date": "26 août", "img": "nepal", "alt": "Un village enseveli sous la boue, vu du ciel", "titre": "Un glacier s’effondre dans l’Himalaya", "texte": "La crue emporte des villages entiers à la frontière du Tibet. Le bilan dépasse 600 morts en trois jours.", "why": "La fonte des glaciers menace d’abord les populations de montagne.", "lien": "monde/articles/nepal-crue-glaciaire-catastrophe.html"}
+  ] },
+  { mois: "Septembre", court: "Sept.", ev: [
+    {"main": true, "date": "6 septembre", "img": "afd", "alt": "Un homme salue à la tribune, devant des drapeaux allemands", "titre": "L’AfD l’emporte en Saxe-Anhalt", "texte": "L’extrême droite arrive largement en tête de cette élection régionale.", "why": "En décembre, Ulrich Siegmund en devient le ministre-président : un tabou allemand tombe.", "lien": "de/articles/victoire-afd-saxe-anhalt.html"},
+    {"main": false, "date": "16 septembre", "img": "fed", "alt": "Kevin Warsh au pupitre de la Réserve fédérale", "titre": "La Fed relève ses taux", "texte": "C’est la première hausse depuis 2023, malgré les pressions de Donald Trump.", "why": "La guerre en Iran renchérit l’énergie, donc les prix, donc le crédit des ménages.", "lien": "en/articles/fed-hausse-taux-iran-2026.html"},
+    {"main": false, "date": "23 au 25 sept.", "img": "xi", "alt": "Xi Jinping et Donald Trump sur le tapis rouge", "titre": "Xi Jinping reçu à Washington", "texte": "C’est sa première visite d’État aux États-Unis depuis onze ans.", "why": "La trêve commerciale est prolongée, mais la rivalité demeure sur Taïwan et l’IA.", "lien": "en/articles/trump-xi-jinping-maison-blanche-2026.html"}
+  ] },
+  { mois: "Octobre", court: "Oct.", ev: [
+    {"main": false, "date": "9 octobre", "img": "pillay", "alt": "Navi Pillay devant l’emblème de l’ONU", "titre": "Le Nobel de la paix à Navi Pillay", "texte": "La juriste sud-africaine de 85 ans est récompensée pour son action en faveur du droit international.", "why": "Un choix fort, l’année où Washington sanctionne la Cour pénale internationale.", "lien": "monde/articles/nobel-paix-2026-pillay.html"},
+    {"main": true, "date": "25 octobre", "img": "lula", "alt": "Lula entouré de ses partisans", "titre": "Lula réélu face à Flávio Bolsonaro", "texte": "À 80 ans, il obtient un quatrième mandat avec 51,79 % des voix.", "why": "Le Brésil résiste au virage à droite du continent, mais le perdant refuse le résultat.", "lien": "monde/articles/bresil-lula-reelu-flavio-bolsonaro-2026.html"},
+    {"main": false, "date": "27 octobre", "img": "israel", "alt": "Benyamin Netanyahou à la tribune du Likoud", "titre": "Benyamin Netanyahou perd sa majorité", "texte": "Aucun camp n’atteint les 61 sièges nécessaires pour gouverner seul.", "why": "Les partis arabes, à un niveau record, deviennent les arbitres du futur gouvernement.", "lien": "monde/articles/israel-legislatives-27-octobre-2026-impasse.html"}
+  ] },
+  { mois: "Novembre", court: "Nov.", ev: [
+    {"main": true, "date": "3 novembre", "img": "midterms", "alt": "Des isoloirs décorés du drapeau américain", "titre": "Les démocrates reprennent le Congrès", "texte": "Donald Trump perd à la fois la Chambre des représentants et le Sénat.", "why": "Le coût de la vie et la guerre en Iran font basculer le scrutin.", "lien": "en/articles/us-midterms-democrats-congress-2026.html"},
+    {"main": false, "date": "19 novembre", "img": "shenzhen", "alt": "Vladimir Poutine, Xi Jinping et Donald Trump marchent côte à côte", "titre": "Trump, Xi et Poutine réunis à trois", "texte": "À Shenzhen, ils signent une « déclaration de paix » qui ne cite pas l’Ukraine.", "why": "Les grandes puissances discutent entre elles, et l’Europe reste à la porte.", "lien": "monde/articles/shenzhen-sommet-trilateral-etats-unis-russie-chine-2026.html"},
+    {"main": false, "date": "29 novembre", "img": "espagne", "alt": "Alberto Núñez Feijóo salue ses partisans", "titre": "La droite et Vox majoritaires en Espagne", "texte": "Le PP d’Alberto Núñez Feijóo arrive en tête, devant les socialistes de Pedro Sánchez.", "why": "Il a besoin des voix de Vox : l’extrême droite se retrouve en position d’arbitre.", "lien": "es/articles/espagne-elections-legislatives-29n-droite-majorite-2026.html"}
+  ] },
+  { mois: "Décembre", court: "Déc.", ev: [
+    {"main": false, "date": "3 décembre", "img": "chaud", "alt": "Des pompiers face à un feu de forêt", "titre": "L’année la plus chaude en France", "texte": "Météo-France annonce une moyenne de 15,0 °C, du jamais-vu depuis 1900.", "why": "Une année pareille deviendrait ordinaire dans un pays réchauffé de 4 °C en 2100.", "lien": "fr/articles/france-2026-annee-la-plus-chaude-record-meteo-france.html"},
+    {"main": true, "date": "10 décembre", "img": "eisenkot", "alt": "Gadi Eisenkot", "titre": "La fin de l’ère Netanyahou", "texte": "La Knesset accorde sa confiance à Gadi Eisenkot par 58 voix contre 50.", "why": "Israël tourne une page, mais le nouveau gouvernement n’a pas de majorité absolue.", "lien": "monde/articles/israel-eisenkot-confiance-knesset-fin-ere-netanyahou-2026.html"},
+    {"main": false, "date": "15 décembre", "img": "doral", "alt": "L’entrée du sommet du G20, de nuit", "titre": "Le G20 oublie l’Ukraine et le climat", "texte": "À Doral, en Floride, la déclaration finale mise tout sur la croissance. Le Brésil refuse de l’endosser.", "why": "Le grand forum mondial évite les sujets qui divisent.", "lien": "monde/articles/monde-g20-declaration-doral-bresil-refuse-2026.html"}
+  ] }
+];
+// Lieux du globe (longitude, latitude), puis le lieu de chaque événement, dans l'ordre d'ANNEE.
+var P = {"washington": {"nom": "Washington", "ll": [-77, 38.9]}, "davos": {"nom": "Davos", "ll": [9.8, 46.8]}, "caracas": {"nom": "Caracas", "ll": [-66.9, 10.5]}, "santaclara": {"nom": "Santa Clara", "ll": [-121.9, 37.4]}, "losangeles": {"nom": "Los Angeles", "ll": [-118.2, 34]}, "teheran": {"nom": "Téhéran", "ll": [51.4, 35.7]}, "ormuz": {"nom": "Ormuz", "ll": [56.5, 26.6]}, "santiago": {"nom": "Santiago", "ll": [-70.7, -33.4]}, "budapest": {"nom": "Budapest", "ll": [19, 47.5]}, "aboudhabi": {"nom": "Abou Dhabi", "ll": [54.4, 24.5]}, "londres": {"nom": "Londres", "ll": [-0.1, 51.5]}, "pekin": {"nom": "Pékin", "ll": [116.4, 39.9]}, "bunia": {"nom": "Bunia", "ll": [30.2, 1.6]}, "berlin": {"nom": "Berlin", "ll": [13.4, 52.5]}, "evian": {"nom": "Évian", "ll": [6.6, 46.4]}, "ottawa": {"nom": "Ottawa", "ll": [-75.7, 45.4]}, "newyork": {"nom": "New York", "ll": [-74.1, 40.8]}, "cali": {"nom": "Cali", "ll": [-76.5, 3.4]}, "eclipse": {"nom": "Nord de l’Espagne", "ll": [-5, 43]}, "nepal": {"nom": "Népal", "ll": [86, 28.2]}, "magdebourg": {"nom": "Magdebourg", "ll": [11.6, 52.1]}, "oslo": {"nom": "Oslo", "ll": [10.7, 59.9]}, "brasilia": {"nom": "Brasilia", "ll": [-47.9, -15.8]}, "jerusalem": {"nom": "Jérusalem", "ll": [35.2, 31.8]}, "shenzhen": {"nom": "Shenzhen", "ll": [114.1, 22.5]}, "madrid": {"nom": "Madrid", "ll": [-3.7, 40.4]}, "paris": {"nom": "France", "ll": [2.3, 48.9]}, "doral": {"nom": "Doral", "ll": [-80.4, 25.8]}};
+var LIEU = ["caracas", "davos", "washington", "santaclara", "washington", "teheran", "ormuz", "santiago", "losangeles", "teheran", "budapest", "aboudhabi", "londres", "pekin", "bunia", "berlin", "evian", "londres", "ottawa", "newyork", "londres", "cali", "eclipse", "nepal", "magdebourg", "washington", "washington", "oslo", "brasilia", "jerusalem", "washington", "shenzhen", "madrid", "paris", "jerusalem", "doral"];
+var DUREE = 9000, JAUNE = '#ffd23f';
+var F = []; ANNEE.forEach(function (m, a) { m.ev.forEach(function (e) { e.a = a; F.push(e); }); });
+var $ = function (i) { return document.getElementById(i); };
+var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var etat = { n: 0, sel: 0, la: true, auto: false, vue: 'globe', film: false };
+var G0 = { rot: null, vol: null, dep: -1, main: null, vus: new Set() };
+var toile = $('toile'), t1, t2, t3, tf;
+var photo = function (e) { return 'annee-2026/' + e.img + '.webp'; };
+
+function image(t) {
+const c = toile; if (!c) return; G0.raf = requestAnimationFrame(image);
+const dt = Math.min(50, t - (G0.tp || t)); G0.tp = t;
+const G = window.d3, M = window.MONDE, W = c.clientWidth, H = c.clientHeight; if (!G || !M || !W) return;
+const e = Math.min(2, window.devicePixelRatio || 1); if (c.width !== Math.round(W * e) || c.height !== Math.round(H * e)) { c.width = Math.round(W * e); c.height = Math.round(H * e); }
+let k = 1;
+if (G0.vol) { const v = G0.vol, u = Math.min(1, (performance.now() - v.t) / 2000); k = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; G0.rot = [v.d[0] + v.dl * k, v.d[1] + v.dp * k]; if (u >= 1) G0.vol = null; }
+else if (!G0.main && !calme) G0.rot[0] += dt * 0.0009;
+const x = c.getContext('2d'); x.setTransform(e, 0, 0, e, 0, 0); x.clearRect(0, 0, W, H);
+const large = W > 620, R = G0.R = large ? Math.min(H * 0.455, W * 0.44) : Math.min((H - 160) / 2, W * 0.44), cx = large ? W * 0.55 : W / 2, cy = large ? H * 0.5 : 76 + R;
+const p = G.geoOrthographic().scale(R).translate([cx, cy]).rotate([G0.rot[0], G0.rot[1]]).clipAngle(90).precision(0.5), pa = G.geoPath(p, x);
+const rond = () => { x.beginPath(); x.arc(cx, cy, R, 0, 7); };
+const o = x.createRadialGradient(cx - R * .45, cy - R * .5, R * .1, cx, cy, R * 1.02); o.addColorStop(0, '#2d4a63'); o.addColorStop(.55, '#182a3b'); o.addColorStop(1, '#0a121b'); rond(); x.fillStyle = o; x.fill();
+x.beginPath(); pa(G.geoGraticule10()); x.strokeStyle = 'rgba(255,255,255,.07)'; x.lineWidth = 1; x.stroke();
+x.beginPath(); pa(M.land); x.fillStyle = '#8d8f86'; x.fill();
+x.beginPath(); pa(M.bord); x.strokeStyle = 'rgba(16,20,26,.6)'; x.lineWidth = .8; x.stroke();
+const s = x.createRadialGradient(cx - R * .4, cy - R * .45, R * .35, cx, cy, R); s.addColorStop(0, 'rgba(5,8,12,0)'); s.addColorStop(.7, 'rgba(5,8,12,.34)'); s.addColorStop(1, 'rgba(5,8,12,.86)'); rond(); x.fillStyle = s; x.fill();
+rond(); x.strokeStyle = 'rgba(170,200,225,.4)'; x.lineWidth = 1.2; x.stroke();
+const ce = [-G0.rot[0], -G0.rot[1]], vu = (q) => G.geoDistance(q, ce) < 1.5, S = etat, ici = P[LIEU[S.sel]].ll;
+G0.vus.forEach((i) => { const q = P[LIEU[i]].ll; if (LIEU[i] === LIEU[S.sel] || !vu(q)) return; const z = p(q); x.beginPath(); x.arc(z[0], z[1], 4.5, 0, 7); x.fillStyle = '#ffffff'; x.fill(); x.strokeStyle = '#101012'; x.lineWidth = 1.5; x.stroke(); });
+if (G0.vol && G0.dep >= 0 && LIEU[G0.dep] !== LIEU[S.sel]) { const a = P[LIEU[G0.dep]].ll, f = G.geoInterpolate(a, ici), l = []; for (let j = 0; j <= 24; j++) l.push(f(k * j / 24)); x.beginPath(); pa({ type: 'LineString', coordinates: l }); x.strokeStyle = JAUNE; x.lineWidth = 2.5; x.stroke(); }
+if (vu(ici)) {
+const z = p(ici), arrive = !G0.vol || k > .97;
+if (arrive) { const q = calme ? .5 : (t % 1800) / 1800; x.beginPath(); x.arc(z[0], z[1], 9 + q * 24, 0, 7); x.strokeStyle = 'rgba(255,210,63,' + (1 - q) * .9 + ')'; x.lineWidth = 2; x.stroke(); }
+if (S.la && large && innerWidth > 1020) { const y = Math.max(70, Math.min(H - 70, H * .25)); x.beginPath(); x.moveTo(z[0], z[1]); x.lineTo(Math.max(z[0] + 20, W - 90), y); x.lineTo(W, y); x.strokeStyle = JAUNE; x.lineWidth = 2; x.stroke(); }
+x.beginPath(); x.arc(z[0], z[1], 9, 0, 7); x.fillStyle = JAUNE; x.fill(); x.strokeStyle = '#101012'; x.lineWidth = 2.5; x.stroke();
+if (arrive) { const n = P[LIEU[S.sel]].nom; x.font = "700 16px 'Inter Tight', sans-serif"; const w = x.measureText(n).width; x.fillStyle = '#0b0b0c'; x.fillRect(z[0] - w - 32, z[1] - 13, w + 16, 26); x.fillStyle = '#ffffff'; x.textBaseline = 'middle'; x.fillText(n, z[0] - w - 24, z[1] + 1); }
+}
+}
+
+function but(i) { var q = P[LIEU[i]].ll; return [-(q[0] - 14), -q[1] * 0.62]; }
+function tourne(oui) { cancelAnimationFrame(G0.raf); if (oui) G0.raf = requestAnimationFrame(image); }
+function pellicule() {
+  document.querySelectorAll('.px').forEach(function (b, a) { if (a === etat.n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  var b = $('bande'); if (b.scrollWidth > b.clientWidth) b.scrollLeft = Math.max(0, etat.n * (b.scrollWidth / 12) - 40);
+}
+function fiche() {
+  var e = F[etat.sel], lieu = P[LIEU[etat.sel]].nom;
+  $('g-mois').textContent = ANNEE[etat.n].mois;
+  $('f-img').src = photo(e); $('f-img').alt = e.alt;
+  $('f-date').textContent = e.date.replace('Tout le mois', 'Mars') + ', ' + lieu;
+  $('f-titre').textContent = e.titre; $('f-texte').textContent = e.texte; $('f-why').textContent = e.why; $('f-lien').href = e.lien;
+  toile.setAttribute('aria-label', 'Globe terrestre centré sur ' + lieu);
+  if (F[etat.sel + 1]) new Image().src = photo(F[etat.sel + 1]);
+}
+function montre(la) {
+  etat.la = la; $('fiche').classList.toggle('part', !la);
+  $('g-lire').textContent = etat.auto ? 'Pause' : 'Lecture';
+  var j = $('jauge'); j.style.transition = 'none'; j.style.width = '0';
+  if (la && etat.auto) { j.offsetWidth; j.style.transition = 'width ' + DUREE + 'ms linear'; j.style.width = '100%'; }
+}
+function stop() { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); }
+function attend() { t3 = setTimeout(function () { if (etat.sel >= F.length - 1) { etat.auto = false; montre(true); } else vers(etat.sel + 1); }, DUREE); }
+function pose() { montre(true); if (etat.auto) attend(); }
+function vers(i) {
+  i = (i + F.length) % F.length; stop(); montre(false);
+  t1 = setTimeout(function () {
+    var av = etat.sel; G0.vus.add(av); etat.sel = i; etat.n = F[i].a; fiche(); pellicule();
+    var b = but(i), d = G0.rot.slice(), dl = ((b[0] - d[0]) % 360 + 540) % 360 - 180;
+    G0.dep = av; G0.vol = { d: d, dl: dl, dp: b[1] - d[1], t: calme ? -1e9 : performance.now() };
+    t2 = setTimeout(pose, calme ? 50 : 2100);
+  }, calme ? 0 : 450);
+}
+function lireGlobe() {
+  if (etat.auto) { stop(); etat.auto = false; montre(true); return; }
+  etat.auto = true; vers(etat.sel >= F.length - 1 ? 0 : etat.sel + 1);
+}
+function ouvreGlobe() {
+  G0.rot = but(etat.sel); G0.vol = null; fiche(); tourne(true);
+  etat.auto = !calme; pose();
+}
+
+function mois() {
+  $('m-mois').textContent = ANNEE[etat.n].mois;
+  $('trois').innerHTML = ANNEE[etat.n].ev.map(function (e) {
+    return '<article><img src="' + photo(e) + '" alt="' + e.alt + '"><p class="date">' + e.date + '</p><h3>' + e.titre + '</h3><p class="txt">' + e.texte +
+      '</p><p class="txt"><b>Pourquoi ça compte.</b> ' + e.why + '</p><a class="lien" href="' + e.lien + '" aria-label="Lire la suite : ' + e.titre + '">Lire la suite</a></article>';
+  }).join('');
+  $('m-lire').textContent = etat.film ? 'Pause' : 'Voir le film'; pellicule();
+}
+function coupe() { clearInterval(tf); etat.film = false; }
+function vaMois(n) {
+  n = (n + 12) % 12;
+  if (etat.vue === 'globe') { vers(n * 3); return; }
+  coupe(); etat.n = n; mois();
+}
+function lireMois() {
+  if (etat.film) { coupe(); mois(); return; }
+  if (etat.n >= 11) etat.n = 0;
+  etat.film = true; mois();
+  tf = setInterval(function () { if (etat.n >= 11) coupe(); else etat.n++; mois(); }, 12000);
+}
+function vue(v) {
+  if (v === etat.vue) return;
+  etat.vue = v; var g = v === 'globe';
+  $('globe').hidden = !g; $('mois').hidden = g;
+  $('v-globe').setAttribute('aria-pressed', g); $('v-mois').setAttribute('aria-pressed', !g);
+  coupe(); stop();
+  if (g) { etat.sel = etat.n * 3; ouvreGlobe(); pellicule(); } else { tourne(false); etat.auto = false; mois(); }
+}
+
+$('v-globe').onclick = function () { vue('globe'); };
+$('v-mois').onclick = function () { vue('mois'); };
+$('g-av').onclick = function () { vers(etat.sel - 1); };
+$('g-ap').onclick = function () { vers(etat.sel + 1); };
+$('g-lire').onclick = lireGlobe;
+$('m-av').onclick = function () { vaMois(etat.n - 1); };
+$('m-ap').onclick = function () { vaMois(etat.n + 1); };
+$('m-lire').onclick = lireMois;
+document.querySelectorAll('.px').forEach(function (b, a) { b.onclick = function () { vaMois(a); }; });
+// Tourner le globe à la souris ou au doigt.
+toile.addEventListener('pointerdown', function (e) { G0.main = { x: e.clientX, y: e.clientY, r: G0.rot.slice() }; G0.vol = null; try { toile.setPointerCapture(e.pointerId); } catch (x) {} });
+toile.addEventListener('pointermove', function (e) {
+  var m = G0.main; if (!m || !G0.R) return; var k = 57 / G0.R;
+  G0.rot = [m.r[0] + (e.clientX - m.x) * k, Math.max(-70, Math.min(70, m.r[1] - (e.clientY - m.y) * k))];
+});
+['pointerup', 'pointercancel'].forEach(function (n) { toile.addEventListener(n, function () { G0.main = null; }); });
+ouvreGlobe(); pellicule();
+})();
+</script>
+</body>
+</html>
