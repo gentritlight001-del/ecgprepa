@@ -327,7 +327,7 @@ IMAGES = {
     'co': {1: 'Colombie/images/conflit-heros.webp', 2: 'Colombie/images/narco-heros.webp', 3: 'Colombie/images/paix-heros.webp', 4: 'Colombie/images/petro-heros.webp', 5: 'Colombie/images/virage-heros.webp'},
     'pe': {1: 'Perou/images/sendero-memorial.webp', 2: 'Perou/images/fuji-heros.webp', 3: 'Perou/images/crise-heros.webp',
            4: 'Perou/images/ineg-heros.webp', 5: 'Perou/images/mines-heros.webp'},
-    'bo': {3: ACT + 'bolivie-politique.webp'},
+    'bo': {1: 'Bolivie/images/evo-visage.webp', 2: 'Bolivie/images/gaz-heros.webp', 3: 'Bolivie/images/mas-heros.webp'},
     'gt': {2: ACT + 'guatemala-politique.webp'},
     'do': {1: ACT + 'rd-immigration.webp'},
     'ec': {2: ACT + 'equateur-rubio-offensive-narcotrafiquants.webp'},
