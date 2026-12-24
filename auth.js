@@ -384,7 +384,7 @@
 
   /* Pages réservées aux administrateurs : un membre connecté qui
      connaît l'adresse est arrêté et renvoyé vers l'accueil. */
-  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html'];
+  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html', 'mes-themes.html'];
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (file.indexOf('.') === -1) file = file + '.html';
@@ -2976,7 +2976,8 @@
       (admin ? '<div class="titre admin">Administration</div>' +
         item('ecg-admin', 'adm', 'Espace administrateur') +
         item('ecg-idees', 'idee', 'Idées pour le site') +
-        item('ecg-mes-nl', 'nl', 'Mes newsletters') : '') +
+        item('ecg-mes-nl', 'nl', 'Mes newsletters') +
+        item('ecg-mes-themes', 'nl', 'Mes thèmes') : '') +
       '<div class="titre">Mon compte</div>' +
       item('ecg-newsletter', 'nl', 'Ma newsletter') +
       item('ecg-abonnement', 'ab', 'Mon abonnement', admin ? '' : 'Gratuit · Premium bientôt') +
@@ -3052,6 +3053,7 @@
     if (admin) wrap.querySelector('#ecg-admin').addEventListener('click', function () { location.href = ADMIN_URL; });
     if (admin) wrap.querySelector('#ecg-idees').addEventListener('click', function () { location.href = BASE + 'idees-articles.html'; });
     if (admin) wrap.querySelector('#ecg-mes-nl').addEventListener('click', function () { location.href = BASE + 'mes-newsletters.html'; });
+    if (admin) wrap.querySelector('#ecg-mes-themes').addEventListener('click', function () { location.href = BASE + 'mes-themes.html'; });
     menuParticuliers(wrap, s, admin);
     wrap.querySelector('#ecg-logout').addEventListener('click', function () { Auth.logout(); });
 
