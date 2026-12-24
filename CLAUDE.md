@@ -1964,6 +1964,11 @@ propriétaire (règle « maquette d'abord », section 1).
     la fin du MAS (03) la guerre Morales-Arce, l'élection de 2025, le gouvernement Paz et 2026. À actualiser : mandats d'arrêt
     contre Morales, inflation, taux de change, revues du FMI, loi du lithium et contrats CBC / Uranium One, procès d'Arce.
     L'article du site `bolivie-politique` (avril 2026) parle des élections de 2025 comme à venir : incohérent.
+    **Équateur, les 3 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `eccorrea`,
+    `ecviolence`, `ecpetrole`, images `Equateur/images/`, `une={'ec': 3}`. Périmètres : Correa (01) la crise d'avant, son mandat,
+    la rupture avec Moreno et les procès ; la violence (02) cocaïne, gangs, Noboa et abus ; le pétrole (03) Texaco, la CONAIE,
+    la consultation, Yasuní. À actualiser : suspension de la Révolution citoyenne, états d'exception et homicides, pourcentage
+    de puits fermés au Yasuní, ronda Suroriente.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
