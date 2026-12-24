@@ -19,6 +19,10 @@ window.ECG_THEMES = {
   espagnol: [
     { date: "2026-12-24", titre: "Pérou : au moins 61 morts dans une coulée de boue", phrases: 5, media: "Le Monde",
       cartes: [], aides: 8 }
+  ],
+  allemand: [
+    { date: "2026-12-24", titre: "L'UE et Israël s'accordent sur une feuille de route", phrases: 5, media: "Le Monde",
+      cartes: [], aides: 8 }
   ]
 };
 

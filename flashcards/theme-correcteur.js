@@ -17,6 +17,8 @@
    (EQUIV, contractions) ; un accent écrit oublié ou mal placé (Peru pour Perú, provoco pour provocó) coûte un quart de
    point (orthographe), sauf sur les mots qui existent avec et sans accent (el / él, esta / está…) ; ponctuation : pas
    d'espace avant ; : ! ? ni à l'intérieur des « », ¿ et ¡ en tête de question et d'exclamation.
+   Allemand : ä ö ü ß valent ae oe ue ss (un clavier sans trémas donne la même chose), nombres en lettres
+   (siebenundzwanzig), ponctuation allemande (PONCT_DE), un nom écrit en minuscule coûte un quart de point (orthographe).
    Utilisable dans le navigateur (window.ECGThemeCorrecteur) et sous Node (outils/theme-controle.py). */
 (function (racine) {
   'use strict';
@@ -93,6 +95,20 @@
     return out.join(' ');
   }
 
+  /* Allemand : trémas et nombres en lettres (après trema) : eins … neunzehn, zwanzig … neunzig, siebenundzwanzig */
+  function trema(s) { return LANGUE === 'allemand' ? s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss') : s; }
+  var DE_UNITES = ['', 'eins', 'zwei', 'drei', 'vier', 'fuenf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwoelf',
+    'dreizehn', 'vierzehn', 'fuenfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+  var DE_DIZ = { zwanzig: 20, dreissig: 30, vierzig: 40, fuenfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90 };
+  var DE_U = { ein: 1, zwei: 2, drei: 3, vier: 4, fuenf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9 };
+  function nombresDe(s) {
+    s = s.replace(/\b(ein|zwei|drei|vier|fuenf|sechs|sieben|acht|neun)und(zwanzig|dreissig|vierzig|fuenfzig|sechzig|siebzig|achtzig|neunzig)\b/g,
+      function (x, u, d) { return String(DE_DIZ[d] + DE_U[u]); });
+    s = s.replace(/\b(zwanzig|dreissig|vierzig|fuenfzig|sechzig|siebzig|achtzig|neunzig)\b/g, function (x, d) { return String(DE_DIZ[d]); });
+    return s.replace(/\b(eins|zwei|drei|vier|fuenf|sechs|sieben|acht|neun|zehn|elf|zwoelf|dreizehn|vierzehn|fuenfzehn|sechzehn|siebzehn|achtzehn|neunzehn)\b/g,
+      function (x) { return String(DE_UNITES.indexOf(x)); });
+  }
+
   function mot(m) {
     if (LANGUE !== 'anglais') return m;
     if (EQUIV[m]) return EQUIV[m];
@@ -104,6 +120,7 @@
   }
   function nombres(s) {
     if (LANGUE === 'espagnol') return nombresEs(s);
+    if (LANGUE === 'allemand') return nombresDe(s);
     s = s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[ -](one|two|three|four|five|six|seven|eight|nine)\b/g,
       function (x, d, u) { return String(DIZAINES[d] + UNITES.indexOf(u)); });
     s = s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, function (x, d) { return String(DIZAINES[d]); });
@@ -114,9 +131,9 @@
      les corrigés écrivent donc 1 dans ces cas). */
   function normaliser(s) {
     if (LANGUE === 'espagnol') return normaliserEs(s);
-    s = String(s || '').toLowerCase();
+    s = trema(String(s || '').toLowerCase());
     if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    s = s.replace(/[’‘`´ʼ]/g, "'").replace(/[“”«»]/g, ' ');
+    s = s.replace(/[’‘`´ʼ]/g, "'").replace(/[“”«»„‚]/g, ' ');
     s = s.replace(/(\d)\s*%/g, '$1 percent ').replace(/%/g, ' percent ').replace(/\bper ?cent\b/g, 'percent');
     s = s.replace(/(\d)[\s,.](\d{3})\b/g, '$1$2');
     /* Symboles de devise : « $33,000 » vaut « 33,000 dollars », « €383,000 » ou « 383 000 € » vaut « 383,000 euros » */
@@ -157,9 +174,9 @@
   }
   /* Les motifs du corrigé passent par la même mise en forme, mot à mot (la syntaxe des expressions est gardée) */
   function normaliserMotif(p) {
-    var s = String(p).toLowerCase();
+    var s = trema(String(p).toLowerCase());
     if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    s = s.replace(/-/g, ' ');
+    s = s.replace(/\[[^\]]*\]|-/g, function (x) { return x === '-' ? ' ' : x; });   // le tiret des classes [a-z] reste
     s = nombres(s);
     return s.replace(/[a-z]+/g, function (m) { return mot(m); });
   }
@@ -301,11 +318,80 @@
     { re: /(?:^|[.!?»”"]\s+)[^¡.!?]*[^\s¡.!?][  ]*!/g, juste: function (x) { var m = x.match(/^([.!?»”"]\s+)?(.*)$/); return (m[1] || '') + '¡' + m[2].replace(/[  ]+!$/, '!'); },
       regle: 'En espagnol, une exclamation s’ouvre par ¡ : ¡Qué tragedia!' }
   ];
+  /* Allemand : point des milliers, virgule décimale, guillemets „ “ ou » «, virgule devant dass, weil, obwohl */
+  var LIBRES = { so: 1, ohne: 1, als: 1, statt: 1, anstatt: 1, und: 1, oder: 1, aber: 1, auch: 1, nur: 1, sondern: 1, bis: 1, ausser: 1, außer: 1, je: 1 };
+  var PONCT_DE = [
+    { re: /\b\d{1,3}(?:,\d{3})+(?![.,]?\d)/g, juste: function (x) { return x.replace(/,/g, '.'); },
+      regle: 'En allemand, le point sépare les milliers : 33.000 (la virgule marque la décimale).' },
+    { re: /\b\d+\.\d{1,2}(?![.\d])/g, juste: function (x) { return x.replace('.', ','); },
+      regle: 'En allemand, la décimale se marque par une virgule : 2,5 Prozent, pas 2.5.' },
+    { re: /[\w)”'"]+[  ]+[;:!?]/g, juste: function (x) { return x.replace(/[  ]+/, ''); },
+      regle: 'En allemand, pas d’espace avant ; : ! ? (c’est une règle du français).' },
+    { re: /(?:^|[\s(])«|»(?=$|[\s.,;:!?)])/g, juste: function (x) { return x.replace('«', '„').replace('»', '“'); },
+      regle: 'En allemand, les guillemets s’écrivent „ “ (ou » «), jamais « » à la française.' },
+    { re: /[A-Za-zÄÖÜäöüß]+\s+(?:dass|weil|obwohl)\b/g, juste: function (x) { return x.replace(/\s+/, ', '); },
+      garde: function (x) { return !LIBRES[x.split(/\s+/)[0].toLowerCase()]; },
+      regle: 'En allemand, une virgule ouvre toujours la subordonnée : …, dass … ; …, weil …' }
+  ];
   function ponctuation(brut) {
     var s = String(brut || ''), out = [];
-    (LANGUE === 'espagnol' ? PONCT_ES : PONCT).forEach(function (p) {
+    (LANGUE === 'espagnol' ? PONCT_ES : LANGUE === 'allemand' ? PONCT_DE : PONCT).forEach(function (p) {
       var m = s.match(p.re);
-      if (m) out.push({ faux: m.join(', '), juste: m.map(p.juste).join(', '), regle: p.regle, passage: normaliser(m[0]) });
+      if (m && p.garde) { m = m.filter(p.garde); if (!m.length) m = null; }
+      if (m) out.push({ faux: m.map(function (x) { return x.trim(); }).join(', '), juste: m.map(function (x) { return p.juste(x).trim(); }).join(', '), regle: p.regle, passage: normaliser(m[0]) });
+    });
+    return out;
+  }
+
+  /* Les traductions justes du corrigé (proposition, autres, tests) */
+  function justes(phrase) { return [phrase.proposition].concat(phrase.autres || [], phrase.tests || []).filter(Boolean); }
+  /* Mots tels qu'écrits (ponctuation retirée), avec leur place : début de phrase ou après un guillemet */
+  function motsEcrits(s) {
+    var out = [], debut = true;
+    String(s || '').split(/\s+/).forEach(function (tok) {
+      if (!tok) return;
+      var ouvre = /^[„“"«»‚'(]/.test(tok), nu = tok.replace(/^[„“”"«»‚‘’'(\[]+|[„“”"«»‚‘’'),.;:!?\]]+$/g, '');
+      nu.split('-').forEach(function (x, j) { if (x) out.push({ m: x, tete: (debut || ouvre) && j === 0 }); });
+      debut = /[.!?:]["“”»«]?$/.test(tok);
+    });
+    return out;
+  }
+  /* Forme écrite d'un mot mis en forme (« zugang » → « Zugang », « fuer » → « für ») : d'abord les mots de l'élève, puis le corrigé */
+  function carteAffichage(textes) {
+    var aff = {};
+    textes.forEach(function (s) { motsEcrits(s).forEach(function (x) { var n = normaliser(x.m); if (n && !/ /.test(n) && !aff[n]) aff[n] = x.m; }); });
+    return aff;
+  }
+  function affiche(phrase, w, brut) {
+    fixer(phrase);
+    if (!phrase._aff) Object.defineProperty(phrase, '_aff', { value: carteAffichage(justes(phrase)), enumerable: false });
+    var eleve = brut ? carteAffichage([brut]) : {};
+    return String(w || '').split(' ').map(function (x) { return eleve[x] || phrase._aff[x] || x; }).join(' ');
+  }
+  /* Allemand : un nom (majuscule dans toutes les traductions justes, hors début de phrase) écrit en minuscule par l'élève */
+  function majuscules(phrase, brut) {
+    if (LANGUE !== 'allemand') return [];
+    if (!phrase._noms) {
+      var maj = {}, min = {};
+      justes(phrase).forEach(function (s) {
+        motsEcrits(s).forEach(function (x) {
+          var n = normaliser(x.m);
+          if (!n || / /.test(n) || /^\d/.test(x.m)) return;
+          if (/^[a-zäöüß]/.test(x.m)) min[n] = 1;
+          else if (!x.tete && /^[A-ZÄÖÜ]/.test(x.m)) maj[n] = maj[n] || x.m;
+        });
+      });
+      Object.keys(min).forEach(function (n) { delete maj[n]; });
+      Object.defineProperty(phrase, '_noms', { value: maj, enumerable: false });
+    }
+    var out = [], vus = {};
+    motsEcrits(brut).forEach(function (x) {
+      var n = normaliser(x.m);
+      if (phrase._noms[n] && /^[a-zäöüß]/.test(x.m) && !vus[n] && out.length < 4) {   // 4 au plus par phrase (−1 point)
+        vus[n] = 1;
+        out.push({ faux: n, juste: n, affFaux: x.m, affJuste: phrase._noms[n], majuscule: true,
+          regle: 'En allemand, tous les noms prennent une majuscule (et les adjectifs d’un nom propre : die Europäische Union).' });
+      }
     });
     return out;
   }
@@ -319,7 +405,8 @@
     if (!texte0) return { pts: 0, total: total, vide: true, ortho: [], ponct: [], cartes: [],
       morceaux: phrase.morceaux.map(function () { return { etat: 'vide', pts: 0, fautes: [] }; }) };
     var cf = corrigerFrappe(phrase, texte0), texte = cf.texte;
-    cf.ortho = cf.ortho.concat(accents(phrase, brut));
+    cf.ortho = cf.ortho.concat(accents(phrase, brut), majuscules(phrase, brut));
+    if (LANGUE === 'allemand') cf.ortho.forEach(function (o) { if (!o.affJuste) o.affJuste = affiche(phrase, o.juste); if (!o.affFaux) o.affFaux = affiche(phrase, o.faux, brut); });
     var morceaux = phrase.morceaux.map(function (m) {
       /* Les fautes prévues passent d'abord : « the scientists estimate » contient la bonne tournure
          « scientists estimate », mais c'est bien la faute qu'il faut signaler. */
@@ -463,7 +550,7 @@
   /* Les mots de la phrase de l'élève où devrait être le passage k (entre les passages voisins reconnus), pour le souligner */
   function zonePassage(phrase, k, brut) { fixer(phrase); var z = zone(phrase, k, brut); return z.mots.slice(z.deb, z.fin).join(' '); }
 
-  var api = { langue: function () { return LANGUE; }, oublis: oublis, zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
+  var api = { affiche: affiche, langue: function () { return LANGUE; }, oublis: oublis, zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.ECGThemeCorrecteur = api;
 })(typeof window !== 'undefined' ? window : this);
