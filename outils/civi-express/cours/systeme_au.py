@@ -14,7 +14,7 @@ META = dict(fichier='le-systeme-politique', dossier='australie', fil=('Australie
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=54,
-  kick=('Civilisation anglophone · Australie · Fiche 02', 'Civilisation · Australia · Fiche 02'),
+  kick=('Civilisation anglophone · Australie · Fiche 01', 'Civilisation · Australia · Fiche 01'),
   h1=("Le système politique", 'The political system'),
   chapo=("L'Australie mêle le modèle britannique, où le gouvernement vient de la Chambre, et le modèle américain, avec un Sénat puissant et une Constitution fédérale. Le vote y est obligatoire, et un représentant du roi, le gouverneur général, a déjà renvoyé un Premier ministre en 1975. Ce cours explique ce mélange, les partis qui s'y disputent le pouvoir et la difficulté de le réformer.",
          "Australia mixes the British model, in which the government comes from the House, and the American model, with a powerful Senate and a federal Constitution. Voting is compulsory, and a representative of the king, the governor-general, once dismissed a Prime Minister in 1975. This course explains that mixture, the parties that fight for power within it and the difficulty of reforming it."),

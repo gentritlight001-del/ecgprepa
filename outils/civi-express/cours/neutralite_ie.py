@@ -14,7 +14,7 @@ META = dict(fichier='la-neutralite-et-l-union-europeenne', dossier='irlande', fi
         "et sa réforme de 2026, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=44,
-  kick=('Civilisation anglophone · Irlande · Fiche 05', 'Civilisation · Ireland · Fiche 05'),
+  kick=('Civilisation anglophone · Irlande · Fiche 04', 'Civilisation · Ireland · Fiche 04'),
   h1=("La neutralité et l'Union européenne", "Neutrality and the European Union"),
   chapo=("L'Irlande est membre de l'Union européenne depuis 1973, mais refuse toujours d'entrer dans une alliance militaire. Cette neutralité, plus ancienne que l'Union, est devenue un sujet de débat politique avec la guerre en Ukraine et la réforme du « triple verrou ». Ce cours explique ce qu'elle signifie, comment elle a été défendue lors des référendums et ce qui change en 2026.",
          "Ireland has been a member of the European Union since 1973, but still refuses to join a military alliance. This neutrality, older than the Union, has become a subject of political debate with the war in Ukraine and the reform of the “triple lock”. This course explains what it means, how it was defended in the referendums and what changes in 2026."),

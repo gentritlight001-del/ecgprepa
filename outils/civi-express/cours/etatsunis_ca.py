@@ -14,7 +14,7 @@ META = dict(fichier='les-relations-avec-les-etats-unis', dossier='canada', fil=(
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=54,
-  kick=('Civilisation anglophone · Canada · Fiche 13', 'Civilisation · Canada · Fiche 13'),
+  kick=('Civilisation anglophone · Canada · Fiche 05', 'Civilisation · Canada · Fiche 05'),
   h1=("Les relations avec les États-Unis", 'Relations with the United States'),
   chapo=("Les États-Unis sont le premier partenaire, le premier allié et le premier sujet d'inquiétude du Canada. Les deux pays partagent la plus longue frontière non militarisée du monde, des économies liées et une histoire commune, mais le plus petit dépend du plus grand. Ce cours suit cette relation depuis 1812, des guerres aux accords de libre-échange, avant la rupture de 2025-2026, traitée en détail dans le grand sujet de l'année.",
          "The United States is Canada's leading partner, leading ally and leading cause of worry. The two countries share the longest unmilitarised border in the world, linked economies and a common history, but the smaller depends on the larger. This course follows the relationship since 1812, from wars to free-trade agreements, before the 2025-2026 rupture, treated in detail in the year's major topic."),

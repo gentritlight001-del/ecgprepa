@@ -14,7 +14,7 @@ META = dict(fichier='les-peuples-autochtones-et-la-reconciliation', dossier='can
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=50,
-  kick=('Civilisation anglophone · Canada · Fiche 06', 'Civilisation · Canada · Fiche 06'),
+  kick=('Civilisation anglophone · Canada · Fiche 03', 'Civilisation · Canada · Fiche 03'),
   h1=("Les peuples autochtones et la réconciliation", 'Indigenous peoples and reconciliation'),
   chapo=("Les Premières Nations, les Métis et les Inuits vivaient sur le territoire canadien bien avant l'arrivée des Européens. Traités mal respectés, Loi sur les Indiens, pensionnats pour enfants : pendant plus d'un siècle, l'État a cherché à les assimiler. Depuis les excuses de 2008 et le rapport de 2015, le Canada dit vouloir la réconciliation, mais le chemin reste long. Ce cours suit cette histoire jusqu'au bilan de 2026.",
          "First Nations, Métis and Inuit lived on Canadian territory long before the arrival of Europeans. Poorly respected treaties, the Indian Act, residential schools for children: for more than a century the state tried to assimilate them. Since the 2008 apology and the 2015 report, Canada says it wants reconciliation, but the road remains long. This course follows that history up to the 2026 balance sheet."),

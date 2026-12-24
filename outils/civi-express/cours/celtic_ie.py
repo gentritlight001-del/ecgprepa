@@ -14,7 +14,7 @@ META = dict(fichier='le-celtic-tiger', dossier='irlande', fil=('Irlande', 'Celti
         "et la dépendance de 2026 à quelques multinationales, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=54,
-  kick=('Civilisation anglophone · Irlande · Fiche 06', 'Civilisation · Ireland · Fiche 06'),
+  kick=('Civilisation anglophone · Irlande · Fiche 05', 'Civilisation · Ireland · Fiche 05'),
   h1=("Le Celtic Tiger", "The Celtic Tiger"),
   chapo=("En soixante ans, l'Irlande est passée d'un des pays les plus pauvres d'Europe occidentale à l'un des plus riches par habitant. Ce parcours, qui a connu un boom, un krach et un sauvetage par l'étranger, repose sur une idée : attirer les entreprises mondiales. Ce cours explique ce modèle, ses succès et ses fragilités en 2026.",
          "In sixty years Ireland has gone from one of the poorest countries in Western Europe to one of the richest per head. This journey, which has known a boom, a crash and a foreign bailout, rests on one idea: attracting global companies. This course explains the model, its successes and its fragilities in 2026."),

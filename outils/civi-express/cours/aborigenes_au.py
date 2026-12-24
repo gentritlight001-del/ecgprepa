@@ -14,7 +14,7 @@ META = dict(fichier='les-aborigenes', dossier='australie', fil=('Australie', "Ab
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=54,
-  kick=('Civilisation anglophone · Australie · Fiche 03', 'Civilisation · Australia · Fiche 03'),
+  kick=('Civilisation anglophone · Australie · Fiche 02', 'Civilisation · Australia · Fiche 02'),
   h1=("Les Aborigènes", 'The Aboriginal peoples'),
   chapo=("Les Aborigènes et les insulaires du détroit de Torres sont présents sur le continent depuis plus de 60 000 ans. Depuis 1788, ils ont subi la dépossession, la séparation des enfants et l'exclusion, avant de gagner des droits sur la terre et des excuses officielles. Ce cours suit cette histoire, mesure l'écart qui demeure et explique l'échec du référendum de 2023 sur la Voix.",
          "Aboriginal people and Torres Strait Islanders have lived on the continent for more than 60,000 years. Since 1788 they have suffered dispossession, the removal of children and exclusion, before winning rights over land and official apologies. This course follows that history, measures the gap that remains and explains the failure of the 2023 referendum on the Voice."),

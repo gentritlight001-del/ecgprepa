@@ -14,7 +14,7 @@ META = dict(fichier='le-quebec-la-langue-et-le-souverainisme', dossier='canada',
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=54,
-  kick=('Civilisation anglophone · Canada · Fiche 05', 'Civilisation · Canada · Fiche 05'),
+  kick=('Civilisation anglophone · Canada · Fiche 02', 'Civilisation · Canada · Fiche 02'),
   h1=("Le Québec, la langue et le souverainisme", 'Quebec, language and sovereignty'),
   chapo=("Le Québec est la seule province à majorité francophone, et il se vit comme une nation. Depuis la Révolution tranquille des années 1960, il défend sa langue par la loi, a voulu l'indépendance à deux reprises et reste divisé entre ceux qui veulent un pays et ceux qui veulent plus de pouvoirs dans le Canada. Ce cours suit cette histoire jusqu'au retour du Parti québécois, en octobre 2026, et explique pourquoi le Québec pèse autant sur la politique canadienne.",
          "Quebec is the only province with a French-speaking majority, and it sees itself as a nation. Since the Quiet Revolution of the 1960s it has defended its language by law, has twice wanted independence and remains divided between those who want a country and those who want more powers inside Canada. This course follows that history up to the return of the Parti Québécois in October 2026, and explains why Quebec weighs so heavily on Canadian politics."),
