@@ -1940,6 +1940,13 @@ propriétaire (règle « maquette d'abord », section 1).
     choses vraiment importantes », pas un sujet par détail ; à suivre aussi pour les prochaines listes) : Colombie et Pérou 5 ;
     Bolivie, Équateur, Guatemala, Salvador, République dominicaine 3 ; Nicaragua, Honduras, Panama, Costa Rica, Uruguay, Paraguay 2.
     Voir `espagnol.py` (et `FICHES_CIVI_GRATUITES` de `auth.js` si la première fiche d'un pays change de titre).
+    **Colombie, les 5 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `cofarc`,
+    `conarco`, `copaix`, `copetro`, `covirage`, images `Colombie/images/`, `une={'co': 5}` et `CADRAGE` dans `espagnol.py`.
+    Périmètres : le conflit (01) s'arrête aux pourparlers de La Havane, le narcotrafic (02) la drogue, la paix (03) l'accord de
+    2016 et la violence actuelle, Petro (04) 2022-2026, le virage (05) depuis l'élection de 2026. À actualiser : loi de
+    sauvetage économique et paro, accord commercial avec Washington, fumigations, méga-prisons, groupes armés. L'article du site
+    `colombie-elections-1er-tour` dit la popularité de Petro « autour de 30 % » ; l'institut Invamer la donnait à 49 % en
+    février 2026 (la fiche suit Invamer).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
