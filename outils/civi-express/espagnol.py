@@ -300,6 +300,9 @@ PAYS = [
     ]),
 ]
 
+# Cadrage (object-position) des images qui coupent une tête avec le cadrage par défaut « 50% 40% ».
+CADRAGE = {('co', 5): '40% 12%'}
+
 IMAGES = {
     'es': {1: 'Espagne/images/histoire-rendition-grenade.webp', 2: 'Espagne/images/franquisme-guernica-1937.webp',
            3: 'Espagne/images/franquisme-franco-juan-carlos.webp', 4: 'Espagne/images/transition-suarez-1977.webp',
@@ -321,7 +324,7 @@ IMAGES = {
     'ar': {1: 'Argentine/images/histoire-heros.webp', 2: 'Argentine/images/peronisme-heros.webp', 3: 'Argentine/images/dictature-heros.webp', 4: 'Argentine/images/madre-plaza-de-mayo.webp', 5: 'Argentine/images/inegalites-heros.webp', 6: 'Argentine/images/femmes-heros.webp', 7: 'Argentine/images/crises-heros.webp', 8: 'Argentine/images/milei-heros.webp', 9: 'Argentine/images/mercosur-heros.webp'},
     'cl': {1: 'Chili/images/histoire-heros.webp', 2: 'Chili/images/allende-partisans.webp', 3: 'Chili/images/dictature-heros.webp', 4: 'Chili/images/modele-heros.webp', 5: 'Chili/images/inegalites-heros.webp', 6: 'Chili/images/estallido-heros.webp', 7: 'Chili/images/mapuche-heros.webp', 8: 'Chili/images/transition-heros.webp', 9: 'Chili/images/constitution-heros.webp', 10: 'Chili/images/boric-heros.webp'},
     've': {1: 'Venezuela/images/histoire-heros.webp', 2: 'Venezuela/images/chavisme-heros-2.webp', 3: 'Venezuela/images/petrole-heros.webp', 4: 'Venezuela/images/maduro-heros.webp', 5: 'Venezuela/images/repression-heros.webp', 6: 'Venezuela/images/apres-heros.webp', 7: 'Venezuela/images/crise-heros.webp', 8: 'Venezuela/images/migration-heros.webp', 9: 'Venezuela/images/sanctions-heros.webp'},
-    'co': {3: ACT + 'co-diez-anos-acuerdo-de-paz-2026.webp', 4: ACT + 'colombie-ambassade-jerusalem-petro.webp', 5: ACT + 'colombie-virage-securitaire.webp'},
+    'co': {1: 'Colombie/images/conflit-heros.webp', 2: 'Colombie/images/narco-heros.webp', 3: 'Colombie/images/paix-heros.webp', 4: 'Colombie/images/petro-heros.webp', 5: 'Colombie/images/virage-heros.webp'},
     'pe': {3: ACT + 'perou-elections.webp'},
     'bo': {3: ACT + 'bolivie-politique.webp'},
     'gt': {2: ACT + 'guatemala-politique.webp'},
