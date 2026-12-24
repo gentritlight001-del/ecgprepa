@@ -12,10 +12,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-12-23",
-  "img": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp",
-  "photo": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp",
+  "maj": "2026-12-24",
+  "img": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp",
+  "photo": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-24",
+    "nom": "Jour 5 · Senate Confirms Over 100 Trump Nominees Before Handing Power to Democrats",
+    "n": 30,
+    "date": "2026-12-24",
+    "img": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp"
+   },
    {
     "id": "2026-12-23",
     "nom": "Jour 4 · Cuba Is a “Failed State,” Says Rubio as Washington Tightens the Screws",
@@ -45,8 +52,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
    }
   ],
-  "n": 116,
-  "v": "e46c6a4979"
+  "n": 145,
+  "v": "4c0513598d"
  },
  {
   "id": "espagnol",
@@ -60,10 +67,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Espagnol",
   "lien": "premiere_annee/langues/espagnol/quotidien/index.html",
   "revoir": "ecg-espagnol-quotidien-a-revoir",
-  "maj": "2026-12-23",
-  "img": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp",
-  "photo": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp",
+  "maj": "2026-12-24",
+  "img": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp",
+  "photo": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-24",
+    "nom": "Jour 3 · Perú: emergencia sanitaria nacional de 90 días ante el dengue y El Niño",
+    "n": 30,
+    "date": "2026-12-24",
+    "img": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp"
+   },
    {
     "id": "2026-12-23",
     "nom": "Jour 2 · Colombia: «cero arancel recíproco» con Estados Unidos para flores, confecciones y aceite de palma",
@@ -79,8 +93,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/es/images/argentine-marche-universitaire-2026.webp"
    }
   ],
-  "n": 62,
-  "v": "baa157afbf"
+  "n": 90,
+  "v": "6d65967a5f"
  },
  {
   "id": "allemand",
@@ -94,10 +108,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Allemand",
   "lien": "premiere_annee/langues/allemand/quotidien/index.html",
   "revoir": "ecg-allemand-quotidien-a-revoir",
-  "maj": "2026-12-23",
-  "img": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp",
-  "photo": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp",
+  "maj": "2026-12-24",
+  "img": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp",
+  "photo": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-24",
+    "nom": "Jour 3 · 130.000 Menschen gegen die AfD-Regierung",
+    "n": 30,
+    "date": "2026-12-24",
+    "img": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp"
+   },
    {
     "id": "2026-12-23",
     "nom": "Jour 2 · Der Bundesrat will ein AfD-Verbot prüfen lassen",
@@ -113,8 +134,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/de/images/ouverture-oktoberfest-munich.webp"
    }
   ],
-  "n": 60,
-  "v": "59e0e4c3d6"
+  "n": 89,
+  "v": "ef9e022268"
  },
  {
   "id": "hgg1-ch1",

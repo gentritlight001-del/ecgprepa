@@ -67,10 +67,15 @@ IMAGES_EN = IMAGES = {
            27: 'royaume-uni/images/city-gherkin-eglise.webp', 28: 'royaume-uni/images/levelling-ange-du-nord.webp', 29: 'royaume-uni/images/medias-broadcasting-house.webp',
            30: ACT + 'uk-social-media-ban-under16-2026.webp', 31: ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp',
            32: 'royaume-uni/images/pop-beatles-new-york.webp', 33: 'royaume-uni/images/climat-eolien-barrow.webp'},
-    'ca': {2: ACT + 'canada-alberta-referendum-2026.webp', 4: ACT + 'canada-budget-federal-carney-2026.webp',
-           6: ACT + 'canada-journee-verite-reconciliation-2026.webp', 10: ACT + 'canada-lng-phase-2-pipeline-2026.webp',
-           11: ACT + 'canada-incendies.webp', 13: ACT + 'canada-carney-trump-apec-shenzhen-accord-commercial-2026.webp'},
-    'au': {3: ACT + 'australia-indigenous-compensation.webp', 7: ACT + 'australia-social-media.webp', 10: ACT + 'aukus-2026.webp'},
+    'ca': {1: 'canada/images/histoire-peres-confederation.webp', 2: 'canada/images/federalisme-chambre-des-communes.webp',
+           3: 'canada/images/monarchie-charles-iii-senat-2025.webp', 4: ACT + 'canada-elections-partielles-carney-test-2026.webp',
+           5: 'canada/images/quebec-chateau-frontenac.webp', 6: 'canada/images/autochtones-chandails-orange.webp',
+           7: 'canada/images/immigration-pier-21.webp', 8: 'canada/images/sante-hopital-terrace.webp', 9: 'canada/images/logement-toronto-skyline.webp', 10: ACT + 'canada-lng-phase-2-pipeline-2026.webp',
+           11: ACT + 'canada-incendies.webp', 12: 'canada/images/arctique-harry-dewolf-2021.webp',
+           13: 'canada/images/etats-unis-pont-ambassador.webp'},
+    'au': {1: 'australie/images/histoire-parlement-1901.webp', 2: 'australie/images/politique-whitlam-1975.webp', 3: 'australie/images/aborigenes-uluru.webp',
+           4: 'australie/images/immigration-manus-2012.webp', 5: 'australie/images/multiculturalisme-cronulla-2005.webp',
+           7: ACT + 'australia-social-media.webp', 10: ACT + 'aukus-2026.webp'},
     'ie': {2: 'royaume-uni/images/irlande-free-derry.webp', 3: 'royaume-uni/images/brexit-frontiere-belleek.webp',
            6: ACT + 'irlande-manifestation-data-centers-2026.webp'},
 }
@@ -317,10 +322,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES}, une={'us': 47, 'uk': 28}, une_index=True,
+                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES}, une={'us': 47, 'uk': 28, 'ca': 13, 'au': 5}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
-                   une_code='uk',
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre le « levelling up », des Special Areas de 1934 à la « Northern Powerhouse », à la HS2 coupée et au plan « Pride in Place ».',
+                   une_code='au',
+                   une_texte='Six chapitres et dix mots pour comprendre le multiculturalisme en Australie, de la politique de 1973 à l\'attentat de Bondi et à la commission royale de décembre 2026.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
