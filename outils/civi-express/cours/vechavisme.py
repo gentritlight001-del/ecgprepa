@@ -7,7 +7,7 @@ IM = 'images/'
 
 META = dict(fichier='le-chavisme-et-hugo-chavez', langue='espagnol', dossier='Venezuela', fil=('Venezuela', 'Chavisme'),
   titre=("Le chavisme et Hugo Chávez · Civilisation hispanophone", "El chavismo y Hugo Chávez · Civilización hispánica"),
-  og="Le chavisme et Hugo Chávez", photo=IM + 'chavisme-heros.webp', pays='Venezuela', accent='#a3232a', gauche=3,
+  og="Le chavisme et Hugo Chávez", photo=IM + 'chavisme-heros-2.webp', pays='Venezuela', accent='#a3232a', gauche=3,
   desc=("Cours complet sur le chavisme : Hugo Chávez, la révolution bolivarienne, les missions sociales, la "
         "polarisation, la diplomatie anti-américaine et l'héritage, avec 10 mots pour ta copie."))
 
@@ -18,9 +18,9 @@ HERO = dict(h1size=46,
          "Elegido en 1998, <strong>Hugo Chávez</strong> gobierna Venezuela hasta su muerte en 2013. Impulsado por un petróleo caro, financia programas sociales masivos, concentra los poderes y hace de su país el líder de una izquierda latinoamericana hostil a Washington. Su nombre designa todavía a un bando político: el <strong>chavismo</strong>."),
   quote=("« Hier, le diable <span style=\"white-space: nowrap\">est venu ici. »</span>", "«Ayer estuvo el diablo <span style=\"white-space: nowrap\">aquí».</span>"),
   qsrc=("Hugo Chávez à la tribune de l'ONU, à propos de George W. Bush, 20 septembre 2006", "Hugo Chávez en la tribuna de la ONU, sobre George W. Bush, 20 de septiembre de 2006"),
-  img=IM + 'chavisme-heros.webp', pos='50% 30%',
-  alt=("Hugo Chávez souriant, en gros plan", "Hugo Chávez sonriendo, en primer plano"),
-  cap=("Hugo Chávez en 2012, à quelques mois de sa mort.", "Hugo Chávez en 2012, pocos meses antes de morir."),
+  img=IM + 'chavisme-heros-2.webp', pos='50% 35%',
+  alt=("Chávez sur le plateau de son émission télévisée", "Chávez en el plató de su programa de televisión"),
+  cap=("Chávez sur le plateau d'« Aló Presidente », son émission télévisée.", "Chávez en el plató de «Aló Presidente», su programa de televisión."),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
     (("Un militaire élu", "Un militar elegido"), ("Du putsch de 1992 aux urnes de 1998.", "Del golpe de 1992 a las urnas de 1998.")),
     (("Le pétrole social", "El petróleo social"), ("Les missions font reculer la pauvreté.", "Las misiones reducen la pobreza.")),
@@ -69,8 +69,9 @@ dict(
       "El chavismo habla en nombre de los pobres contra «la oligarquía» y «el imperio». Su jefe presenta cada domingo un largo programa, <strong>Aló Presidente</strong>, donde anuncia decisiones en directo. A los opositores se les llama traidores. Grupos armados cercanos al poder, los <strong>colectivos</strong>, intimidan. Esta polarización está en el corazón del populismo: una parte del país adora al líder y la otra lo teme."]),
   ],
   side=[
-    ('fig', IM + 'chavisme-rallye.webp', ('Chávez sur le plateau de son émission télévisée', 'Chávez en el plató de su programa de televisión'),
-       ("« Aló Presidente » : le chef s'adresse directement au peuple.", '«Aló Presidente»: el jefe habla directamente al pueblo.')),
+    ('texte', ("Aló Presidente", "Aló Presidente"),
+       [("Émission du dimanche où le président parle en direct, parfois pendant des heures, et annonce ses décisions", "Programa dominical en el que el presidente habla en directo, a veces durante horas, y anuncia sus decisiones")],
+       ("Télévision", "Televisión")),
     ('lignes', ("Trois épreuves", "Tres pruebas"),
        [(("Coup d'État", "Golpe de Estado"), ("Avril 2002", "Abril 2002"), 40, '#a3232a'), (("Grève de PDVSA", "Paro de PDVSA"), ("2002-2003", "2002-2003"), 55, '#14213d'), (("Révocatoire gagné", "Revocatorio ganado"), ("2004", "2004"), 75, '#8a6a1c')],
        ("Crises du premier mandat", "Crisis del primer mandato")),
