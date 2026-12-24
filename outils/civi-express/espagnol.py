@@ -333,7 +333,7 @@ IMAGES = {
     'ec': {1: 'Equateur/images/correa-carte.webp', 2: 'Equateur/images/violence-heros.webp', 3: 'Equateur/images/petrole-heros.webp'},
     'pa': {1: ACT + 'panama-canal-hongkong.webp'},
     'cr': {}, 'ni': {}, 'uy': {}, 'py': {}, 'hn': {},
-    'sv': {2: ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp', 3: ACT + 'el-salvador-bukele-candidature-troisieme-mandat-2027.webp'},
+    'sv': {1: 'Salvador/images/guerre-heros.webp', 2: 'Salvador/images/maras-heros.webp', 3: 'Salvador/images/bukele-candidature.webp'},
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
 SUJETS = [
