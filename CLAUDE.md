@@ -2005,6 +2005,12 @@ propriétaire (règle « maquette d'abord », section 1).
     sécheresse, au Río Indio et à la rivalité Chine / États-Unis ; le paradis fiscal (02) services, secret, Noriega, pavillon,
     Panama Papers, listes et inégalités. À actualiser : arbitrage de Hutchison, nouveaux terminaux, détentions de navires, Río Indio,
     tirant d'eau, Annexe II de l'Union européenne (examen de 2027), chiffres du registre.
+    **Costa Rica, les 2 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, l'autre Premium, FR / ES) : modules `crarmee`, `creco`,
+    images `Costa-Rica/images/`, `une={'cr': 2}`. Périmètres : une démocratie sans armée (01) réformes des années 1940, guerre civile,
+    abolition, institutions, Arias, narcotrafic et Fernández ; le modèle écologique (02) biodiversité, déforestation, paiement des
+    services environnementaux, électricité, tourisme, mer, contradictions et Crucitas. À actualiser : homicides, budget de
+    l'éducation 2027, référendum sur la mine de Crucitas (TSE, date), chlorothalonil (autorisation temporaire). L'article du site
+    `costa-rica-politique` dit 30 sièges pour le PPSO au lieu de 31.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
