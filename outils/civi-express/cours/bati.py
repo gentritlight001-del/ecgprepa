@@ -22,6 +22,8 @@ MODELE = {'anglais': 'sujets/25-ans-apres-le-11-septembre.html', 'espagnol': 'su
 R = os.path.join(RACINE, 'deuxieme_annee', 'langues', LANGUE, META.get('dossier', 'etats-unis')) + '/'
 MOD = open(os.path.join(RACINE, 'deuxieme_annee', 'langues', LANGUE, MODELE)).read()
 OLD = open(R + META['fichier'] + '.html').read() if os.path.exists(R + META['fichier'] + '.html') else ''
+if 'location.replace(' in OLD:  # fiche fusionnée : son module ne sert plus que de source à la fiche qui la remplace
+    sys.exit('page de renvoi : construire la fiche qui remplace « %s »' % META['fichier'])
 # Libellés de la langue étudiée : (français, langue étudiée).
 LIB = {
   'anglais': dict(chap='Chapter', ret='Key takeaway', fk='For your essay in English', mots='10 words for your essay',

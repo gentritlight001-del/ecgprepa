@@ -12,7 +12,7 @@ META = dict(fichier='le-peuple-mapuche', langue='espagnol', dossier='Chili', fil
         "reconnaissance politique et débats actuels, avec 10 mots pour ta copie."))
 
 HERO = dict(h1size=46,
-  kick=('Civilisation hispanophone · Chili · Fiche 07', 'Civilización hispánica · Chile · Ficha 07'),
+  kick=('Civilisation hispanophone · Chili · Fiche 04', 'Civilización hispánica · Chile · Ficha 04'),
   h1=("Le peuple<br>mapuche", 'El pueblo<br>mapuche'),
   chapo=("Les <strong>Mapuches</strong> sont de loin le plus grand peuple autochtone du Chili. Longtemps indépendants, puis privés de leurs terres au XIXe siècle, ils revendiquent aujourd'hui des <strong>droits</strong> sur le territoire, la langue et la représentation politique, dans un conflit qui reste ouvert au sud du pays.",
          "Los <strong>mapuches</strong> son con diferencia el mayor pueblo originario de Chile. Independientes durante mucho tiempo y despojados de sus tierras en el siglo XIX, reclaman hoy <strong>derechos</strong> sobre el territorio, la lengua y la representación política, en un conflicto que sigue abierto en el sur del país."),

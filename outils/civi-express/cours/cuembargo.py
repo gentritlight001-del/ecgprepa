@@ -14,7 +14,7 @@ META = dict(fichier='l-embargo-americain', langue='espagnol', dossier='Cuba', fi
         "annuel à l'ONU et la pression de 2026, avec 10 mots pour ta copie."))
 
 HERO = dict(h1size=54,
-  kick=('Civilisation hispanophone · Cuba · Fiche 07', 'Civilización hispánica · Cuba · Ficha 07'),
+  kick=('Civilisation hispanophone · Cuba · Fiche 03', 'Civilización hispánica · Cuba · Ficha 03'),
   h1=("L'embargo<br>américain", 'El embargo<br>estadounidense'),
   chapo=("Depuis le début des années 1960, les États-Unis interdisent l'essentiel du commerce avec Cuba. Renforcé par des lois en 1992 et <strong>1996</strong>, l'embargo ne peut être levé que par le Congrès. Washington le présente comme une pression pour la démocratie ; La Havane parle de « <strong>blocus</strong> » et en fait la cause de la pénurie. Chaque année, l'ONU le condamne.",
          "Desde principios de los años sesenta, Estados Unidos prohíbe lo esencial del comercio con Cuba. Reforzado por leyes en 1992 y <strong>1996</strong>, el embargo solo puede levantarlo el Congreso. Washington lo presenta como presión por la democracia; La Habana habla de «<strong>bloqueo</strong>» y lo culpa de la escasez. Cada año la ONU lo condena."),

@@ -13,7 +13,7 @@ META = dict(fichier='javier-milei-et-la-rupture-libertarienne', langue='espagnol
         "échéance de 2027, avec 10 mots pour ta copie."))
 
 HERO = dict(h1size=44,
-  kick=('Civilisation hispanophone · Argentine · Fiche 08', 'Civilización hispánica · Argentina · Ficha 08'),
+  kick=('Civilisation hispanophone · Argentine · Fiche 04', 'Civilización hispánica · Argentina · Ficha 04'),
   h1=("Javier Milei,<br>la rupture", 'Javier Milei,<br>la ruptura'),
   chapo=("Économiste de télévision devenu président en 2023, Javier Milei brandit une <strong>tronçonneuse</strong> pour annoncer un État minimal. L'inflation recule fortement, mais le chômage monte et la consommation souffre. Son alliance avec Washington et les élections de 2027 diront si la rupture dure.",
          "Economista de televisión convertido en presidente en 2023, Javier Milei blande una <strong>motosierra</strong> para anunciar un Estado mínimo. La inflación baja mucho, pero sube el paro y sufre el consumo. Su alianza con Washington y las elecciones de 2027 dirán si la ruptura dura."),

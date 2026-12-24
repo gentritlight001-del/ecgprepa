@@ -118,91 +118,54 @@ PAYS = [
         ]),
     ]),
     ('mx', 'Mexique', 'MX', [
-        ('Histoire', [
-            (1, "L'histoire du Mexique", "Des Aztèques à la République : les grandes étapes."),
-            (2, "L'héritage précolombien et le métissage", "Une identité nationale bâtie sur le mélange des peuples."),
-            (3, "La révolution mexicaine", "1910-1920 : une révolution qui a façonné l'État moderne."),
-            (4, "Le PRI et la « dictature parfaite »", "Soixante-dix ans d'un parti unique qui ne disait pas son nom."),
+        ('Histoire et politique', [
+            (1, "La révolution mexicaine et le PRI", "De 1910 à 2000 : une révolution, puis un long parti-État."),
+            (3, "AMLO, Sheinbaum et la « quatrième transformation »", "Un projet politique, de López Obrador à sa successeure."),
         ]),
-        ('Société', [
-            (5, "Le zapatisme et les peuples indigènes", "Le soulèvement de 1994 et la question indigène."),
-            (6, "Le narcotrafic et la guerre des cartels", "Violence, corruption et réponse de l'État."),
-            (7, "Les féminicides", "Une violence de genre devenue un enjeu national."),
-            (8, "L'art et la culture mexicaine", "Muralisme, Frida Kahlo, fêtes : un rayonnement mondial."),
-        ]),
-        ('Politique et monde', [
-            (9, "AMLO, Sheinbaum et la « quatrième transformation »", "Un projet politique, de López Obrador à sa successeure."),
-            (10, "La frontière avec les États-Unis et le T-MEC", "Commerce, migrations et dépendance du grand voisin."),
-            (11, "La migration et la diaspora", "Des millions de Mexicains aux États-Unis et ce qu'ils représentent."),
+        ('Société et voisin du Nord', [
+            (2, "Le narcotrafic et la violence", "Cartels, guerre contre la drogue et féminicides."),
+            (4, "La frontière, la migration et le T-MEC", "Commerce, droits de douane et départs vers le Nord."),
+            (5, "Les peuples indigènes et le zapatisme", "Métissage, soulèvement de 1994 et autonomie."),
         ]),
     ]),
     ('cu', 'Cuba', 'CU', [
-        ('Histoire', [
-            (1, "L'histoire de Cuba", "De la colonie espagnole à l'indépendance."),
-            (2, "La révolution cubaine", "1959 : la chute de Batista et l'arrivée de Castro."),
-            (3, "Fidel Castro et le régime cubain", "Un système à parti unique et son fondateur."),
-        ]),
         ('Régime et société', [
-            (4, "La dissidence et la répression", "Opposants, prisonniers politiques et contrôle de la société."),
-            (5, "L'émigration cubaine", "Des vagues de départs, de Miami aux radeaux."),
-            (6, "Raúl Castro, Díaz-Canel et les réformes", "Des ouvertures économiques prudentes."),
+            (1, "La révolution et Fidel Castro", "1959, la guerre froide et un demi-siècle de castrisme."),
+            (2, "La répression et l'émigration", "Opposants, 11 juillet 2021 et vagues de départs."),
         ]),
         ('Économie et monde', [
-            (7, "L'embargo américain", "Plus de soixante ans de sanctions et leurs effets."),
-            (8, "L'économie cubaine et le « periodo especial »", "La crise des années 1990 et ses séquelles."),
-            (9, "Cuba aujourd'hui", "Entre ouverture et statu quo : où en est le pays."),
+            (3, "L'embargo américain", "Plus de soixante ans de sanctions et leurs effets."),
+            (4, "La crise économique et les réformes", "Période spéciale, coupures et ouvertures."),
         ]),
     ]),
     ('ar', 'Argentine', 'AR', [
         ('Histoire', [
-            (1, "L'histoire de l'Argentine", "De l'indépendance aux crises du XXe siècle."),
-            (2, "Le péronisme", "Un mouvement qui structure la politique depuis 1945."),
-            (3, "La dictature militaire et la guerre des Malouines", "1976-1983 : terreur d'État, défaite et retour à la démocratie."),
-        ]),
-        ('Société', [
-            (4, "Les Mères et Grands-Mères de la place de Mai", "Un combat pour la vérité sur les disparus."),
-            (5, "Les inégalités sociales et les villas miseria", "Pauvreté et fractures dans un pays riche."),
-            (6, "Les droits des femmes", "Ni una menos, avortement légal : un mouvement puissant."),
+            (1, "Le péronisme", "Un mouvement qui structure la politique depuis 1945."),
+            (2, "La dictature, les Malouines et la mémoire", "1976-1983 : disparus, guerre et procès."),
         ]),
         ('Économie et politique', [
-            (7, "Les crises économiques et la dette", "Inflation, défauts et recours au FMI."),
-            (8, "Javier Milei et la rupture libertarienne", "Une thérapie de choc pour un pays épuisé."),
-            (9, "Le Brésil et le Mercosur", "Le voisin, le partenaire commercial et le rival."),
+            (3, "Les crises, la dette et la pauvreté", "Inflation, défauts, FMI et villas miseria."),
+            (4, "Javier Milei et la rupture libertarienne", "Une thérapie de choc pour un pays épuisé."),
         ]),
     ]),
     ('cl', 'Chili', 'CL', [
-        ('Histoire', [
-            (1, "L'histoire du Chili", "De l'indépendance à la fin du XXe siècle."),
-            (2, "Salvador Allende et la voie chilienne", "Une expérience socialiste par les urnes."),
-            (3, "Le coup d'État et la dictature de Pinochet", "1973-1990 : répression, exil et héritage."),
+        ('Histoire et politique', [
+            (1, "Allende et la dictature de Pinochet", "1970-1988 : réformes, coup d'État et répression."),
+            (3, "La démocratie, de la transition à Kast", "Verrous, constitutions rejetées et alternance."),
         ]),
         ('Économie et société', [
-            (4, "Le modèle économique néolibéral", "Un laboratoire des réformes de marché."),
-            (5, "Les inégalités sociales", "Un pays en croissance et des écarts persistants."),
-            (6, "L'estallido social de 2019", "Le soulèvement qui a remis le pacte social en question."),
-            (7, "Le peuple mapuche", "Terres, revendications et conflits."),
-        ]),
-        ('Politique', [
-            (8, "La transition démocratique", "Du plébiscite de 1988 à la démocratie."),
-            (9, "Le processus constitutionnel", "Deux projets de constitution rejetés par référendum."),
-            (10, "De Boric à Kast : l'alternance", "Un jeune président de gauche, puis la victoire de la droite."),
+            (2, "Le modèle néolibéral et l'estallido", "Un marché admiré, des inégalités, la rue en 2019."),
+            (4, "Le peuple mapuche", "Terres, revendications et conflits."),
         ]),
     ]),
     ('ve', 'Venezuela', 'VE', [
-        ('Histoire', [
-            (1, "L'histoire du Venezuela", "De Bolívar au XXe siècle : l'indépendance, puis le pays du pétrole."),
-            (2, 'Le chavisme et Hugo Chávez', 'La « révolution bolivarienne » et le culte de son chef.'),
-            (3, 'Le pétrole et la rente pétrolière', 'Une richesse immense qui a rendu tout le pays dépendant.'),
-        ]),
         ('Pouvoir et opposition', [
-            (4, 'Nicolás Maduro et la dérive autoritaire', 'Du successeur de Chávez au pouvoir sans partage.'),
-            (5, 'Répression, élections contestées et opposition', 'Scrutins controversés et opposants sous pression.'),
-            (6, 'Le Venezuela après Maduro', "Dialogue, retour de l'opposition et avenir du pouvoir."),
+            (1, 'Le chavisme et Hugo Chávez', 'La « révolution bolivarienne » et le culte de son chef.'),
+            (2, "Maduro, la répression et l'après", "Autoritarisme, chute en 2026 et transition incertaine."),
         ]),
-        ('Crise et monde', [
-            (7, "La crise économique et l'hyperinflation", 'Effondrement de la production, des salaires et de la monnaie.'),
-            (8, 'La crise migratoire vénézuélienne', "Des millions de départs : l'un des plus grands exodes du continent."),
-            (9, "Les sanctions internationales et l'isolement", "Sanctions américaines et pétrole : un pays à l'écart."),
+        ('Économie et société', [
+            (3, "Le pétrole, la crise et les sanctions", "Une rente immense, l'effondrement et la réouverture."),
+            (4, 'La crise migratoire vénézuélienne', "Des millions de départs : l'un des plus grands exodes du continent."),
         ]),
     ]),
     ('co', 'Colombie', 'CO', [
@@ -316,14 +279,11 @@ IMAGES = {
            20: 'Espagne/images/tourisme-benidorm-2026.webp', 21: 'Espagne/images/crise-bankia-pintada.webp',
            22: 'Espagne/images/immigration-almeria-serres.webp', 23: 'Espagne/images/climat-sau-embalse.webp',
            24: 'Espagne/images/gibraltar-roca-levante.webp', 25: 'Espagne/images/america-cumbre-iberoamericana.webp'},
-    'mx': {1: 'Mexique/images/histoire-heros.webp', 2: 'Mexique/images/meta-heros.webp', 3: 'Mexique/images/rev-heros.webp', 4: 'Mexique/images/pri-heros.webp', 5: 'Mexique/images/zap-heros.webp', 6: 'Mexique/images/narco-heros.webp', 7: 'Mexique/images/fem-heros.webp', 8: 'Mexique/images/cult-heros.webp', 9: 'Mexique/images/4t-heros.webp', 10: 'Mexique/images/frontiere-heros.webp', 11: 'Mexique/images/diaspora-heros.webp'},
-    'cu': {1: 'Cuba/images/histoire-heros.webp', 2: 'Cuba/images/revolution-heros.webp', 3: 'Cuba/images/fidel-heros.webp',
-           4: 'sujets/images/cuba-11j-la-havane-2021.webp', 5: 'Cuba/images/emigration-heros.webp', 6: 'Cuba/images/raul-heros.webp',
-           7: ACT + 'cuba-onu-vote-blocus-34e-2026.webp', 8: ACT + 'cuba-sanctions-petrole-materiel-militaire-2026.webp',
-           9: ACT + 'cuba-crise-aout-2026.webp'},
-    'ar': {1: 'Argentine/images/histoire-heros.webp', 2: 'Argentine/images/peronisme-heros.webp', 3: 'Argentine/images/dictature-heros.webp', 4: 'Argentine/images/madre-plaza-de-mayo.webp', 5: 'Argentine/images/inegalites-heros.webp', 6: 'Argentine/images/femmes-heros.webp', 7: 'Argentine/images/crises-heros.webp', 8: 'Argentine/images/milei-heros.webp', 9: 'Argentine/images/mercosur-heros.webp'},
-    'cl': {1: 'Chili/images/histoire-heros.webp', 2: 'Chili/images/allende-partisans.webp', 3: 'Chili/images/dictature-heros.webp', 4: 'Chili/images/modele-heros.webp', 5: 'Chili/images/inegalites-heros.webp', 6: 'Chili/images/estallido-heros.webp', 7: 'Chili/images/mapuche-heros.webp', 8: 'Chili/images/transition-heros.webp', 9: 'Chili/images/constitution-heros.webp', 10: 'Chili/images/boric-heros.webp'},
-    've': {1: 'Venezuela/images/histoire-heros.webp', 2: 'Venezuela/images/chavisme-heros-2.webp', 3: 'Venezuela/images/petrole-heros.webp', 4: 'Venezuela/images/maduro-heros.webp', 5: 'Venezuela/images/repression-heros.webp', 6: 'Venezuela/images/apres-heros.webp', 7: 'Venezuela/images/crise-heros.webp', 8: 'Venezuela/images/migration-heros.webp', 9: 'Venezuela/images/sanctions-heros.webp'},
+    'mx': {1: 'Mexique/images/rev-heros.webp', 2: 'Mexique/images/narco-heros.webp', 3: 'Mexique/images/4t-heros.webp', 4: 'Mexique/images/frontiere-heros.webp', 5: 'Mexique/images/zap-heros.webp'},
+    'cu': {1: 'Cuba/images/revolution-heros.webp', 2: 'sujets/images/cuba-11j-la-havane-2021.webp', 3: ACT + 'cuba-onu-vote-blocus-34e-2026.webp', 4: ACT + 'cuba-sanctions-petrole-materiel-militaire-2026.webp'},
+    'ar': {1: 'Argentine/images/peronisme-heros.webp', 2: 'Argentine/images/dictature-heros.webp', 3: 'Argentine/images/crises-heros.webp', 4: 'Argentine/images/milei-heros.webp'},
+    'cl': {1: 'Chili/images/dictature-heros.webp', 2: 'Chili/images/estallido-heros.webp', 3: 'Chili/images/transition-heros.webp', 4: 'Chili/images/mapuche-heros.webp'},
+    've': {1: 'Venezuela/images/chavisme-heros-2.webp', 2: 'Venezuela/images/maduro-heros.webp', 3: 'Venezuela/images/petrole-heros.webp', 4: 'Venezuela/images/migration-heros.webp'},
     'co': {1: 'Colombie/images/conflit-heros.webp', 2: 'Colombie/images/narco-heros.webp', 3: 'Colombie/images/paix-heros.webp', 4: 'Colombie/images/petro-heros.webp', 5: 'Colombie/images/virage-heros.webp'},
     'pe': {1: 'Perou/images/sendero-memorial.webp', 2: 'Perou/images/fuji-heros.webp', 3: 'Perou/images/crise-heros.webp',
            4: 'Perou/images/ineg-heros.webp', 5: 'Perou/images/mines-heros.webp'},

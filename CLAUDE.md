@@ -1856,8 +1856,8 @@ propriétaire (règle « maquette d'abord », section 1).
     nationalisme catalan ; Pays basque et ETA ; langues de l'Espagne ; España vaciada. *Société* (6) : immigration ; Ceuta, Melilla et le Maroc ;
     féminisme et violences de genre ; Vox ; chômage des jeunes ; logement et tourisme de masse. *Économie, climat, monde* (6) : crise de 2008 ;
     modèle économique ; sécheresse et climat ; Gibraltar ; liens avec l'Amérique latine ; Espagne et Union européenne.
-    **Mexique (11)**, **Cuba (9)**, **Argentine (9)**, **Chili (10)** : voir `espagnol.py` (le Chili finit par « De Boric à Kast : l'alternance » :
-    Kast a gagné le 14 décembre 2025 avec 58,2 % (proclamation du Tricel, 5 janvier 2026), investi le 11 mars 2026). Les fiches de l'Espagne, du Mexique, de Cuba, de l'Argentine et du Chili sont écrites (ci-dessous) ; les 14 autres pays hispanophones mènent encore à la 404.
+    **Mexique**, **Cuba**, **Argentine**, **Chili** et **Venezuela** : listes resserrées plus bas, voir `espagnol.py` (au Chili,
+    Kast a gagné le 14 décembre 2025 avec 58,2 % (proclamation du Tricel, 5 janvier 2026), investi le 11 mars 2026). Tous les pays hispanophones ont leurs fiches (ci-dessous).
     **Espagne, fiche 01 « La Reconquista, l'Empire et le Siècle d'or » en ligne** (23 décembre 2026, gratuite, **cours complet** au format des
     fiches des États-Unis, en français et en espagnol) : `python3 outils/civi-express/cours/bati.py reconquista`. `bati.py` sert les deux langues
     (`META['langue']='espagnol'`, `dossier='Espagne'`, `fil=(pays, titre court)` pour une page qui n'existe pas encore ; les couples sont alors
@@ -1910,40 +1910,19 @@ propriétaire (règle « maquette d'abord », section 1).
     faites. `une={'es': 26}`. À actualiser : ratification du traité sur Gibraltar (vote retiré le 9 décembre 2026), investiture et gouvernement
     (janvier 2027), sommet européen sur le budget 2028-2034, réserves d'eau, fonds NextGenerationEU. Le PDF de Red Eléctrica refuse les
     robots (403) : la source de la fiche 22 est Cambio16.
-    **Mexique, les 11 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, même format que l'Espagne, FR / ES) :
-    `python3 outils/civi-express/cours/bati.py <module>` avec les modules `mxhistoire`, `mxmetissage`, `mxrevolution`, `mxpri`,
-    `mxzapatisme`, `mxnarco`, `mxfeminicides`, `mxculture`, `mxcuatrot`, `mxfrontiere`, `mxdiaspora` (préfixe `mx` : les modules sans
-    préfixe sont ceux des autres pays). Images `Mexique/images/` (préfixes `histoire-`, `meta-`, `rev-`, `pri-`, `zap-`, `narco-`, `fem-`,
-    `cult-`, `4t-`, `frontiere-`, `diaspora-`), `une={'mx': 11}` dans `pages.py`. Les anciens chapitres `civi-mexique-N.html` (et ceux de
-    Cuba, de l'Argentine et du Chili) sont encore dans le dépôt, non liés : ne pas les supprimer sans demande. À actualiser : homicides,
-    disparus, féminicides, T-MEC (révision annuelle), expulsions, remesas, élections de mi-mandat de juin 2027.
-    **Cuba, les 9 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `cuhistoire`,
-    `curevolution`, `cufidel`, `cudissidence`, `cuemigration`, `curaul`, `cuembargo`, `cueconomie`, `cuaujourdhui`, images
-    `Cuba/images/`, `une={'cu': 9}`. Périmètres : la révolution (02) s'arrête à l'héritage de 1959-1962, Fidel (03) traite le régime
-    jusqu'à sa mort, la dissidence (04) la répression, Raúl et Díaz-Canel (06) les réformes, l'embargo (07) les lois, l'économie (08)
-    la période spéciale, « Cuba aujourd'hui » (09) la seule année 2026 (le grand sujet « Cuba à bout de souffle » reste à part).
-    À actualiser : blocus pétrolier, pourparlers, prisonniers politiques, sanctions, réformes, congrès du Parti, émigration.
-    **Argentine, les 9 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `arhistoire`,
-    `arperonisme`, `ardictature`, `armadres`, `arinegalites`, `arfemmes`, `arcrises`, `armilei`, `armercosur`, images
-    `Argentine/images/`, `une={'ar': 9}`. Périmètres : l'histoire (01) passe vite sur le péronisme (02) et la dictature (03), les
-    Mères et Grands-Mères (04) la mémoire et les enfants volés, les crises (07) l'économie jusqu'à la dette, Milei (08) son
-    mandat, le Mercosur (09) les voisins. À actualiser : inflation, pauvreté, chômage, réserves et FMI, Malouines au Sénat,
-    $LIBRA, élections de 2027, accord UE-Mercosur. **Attention** : ne pas retoucher ces modules par remplacement de texte sur
-    `SOURCES` sans relire le fichier (incident du 23 décembre : cinq fichiers tronqués puis restaurés).
-    **Chili, les 10 fiches en ligne** (23 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `clhistoire`,
-    `clallende`, `cldictature`, `clmodele`, `clinegalites`, `clestallido`, `clmapuche`, `cltransition`, `clconstitution`,
-    `clboric`, images `Chili/images/`, `une={'cl': 10}`. Périmètres : l'histoire (01) s'arrête à 1970, Allende (02) au coup d'État,
-    la dictature (03) la répression et la sortie, le modèle (04) l'économie, les inégalités (05) la société, l'estallido (06)
-    2019, les Mapuches (07), la transition (08) 1988-2019, le processus constitutionnel (09) 2019-2023, Boric et Kast (10)
-    depuis 2022. À actualiser : popularité et gouvernement de Kast, récession et cuivre, expulsions, budget du plan de recherche
-    des disparus, grâces. L'article `kast-politique` du site a été vérifié et corrigé le 24 décembre 2026.
-    **Venezuela, les 9 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `vehistoire`,
-    `vechavisme`, `vepetrole`, `vemaduro`, `verepression`, `veapres`, `vecrise`, `vemigration`, `vesanctions`, images
-    `Venezuela/images/`, `une={'ve': 9}`. Périmètres : l'histoire (01) s'arrête à 1998, le chavisme (02) va de 1992 à 2013, le
-    pétrole (03) la rente, Maduro (04) le régime, la répression (05) les élections et l'opposition, « après Maduro » (06) les
-    institutions depuis 2026 (le grand sujet « Le Venezuela après Maduro » reste à part), la crise (07) l'économie, la migration
-    (08), les sanctions (09). À actualiser : transition et calendrier électoral, libérations de prisonniers, inflation et PIB,
-    pétrole, TPS et expulsions, procès de Maduro (juin 2027), sanctions et licences.
+    **Mexique (5), Cuba (4), Argentine (4), Chili (4), Venezuela (4) : listes resserrées, validées par le propriétaire le 24 décembre
+    2026** (21 fiches au lieu de 48, « sans les histoires de », que les sujets importants ; fiche 01 de chaque pays gratuite ; liste dans
+    `espagnol.py`). `python3 outils/civi-express/cours/bati.py <module>`. Fiches nées d'une fusion (chapitres et sous-parties repris des
+    anciens modules par `fusion.py` : `mxrevpri`, `mxnarcoviolence`, `mxfrontmig`, `mxindigenes`, `cu_revfidel`, `cu_repemig`,
+    `cu_crise`, `ar_dictature`, `ar_crises`, `cl_allende`, `cl_modele`, `cl_democratie`, `ve_maduro`, `ve_petrole`) ; fiches inchangées :
+    `mxcuatrot`, `cuembargo`, `arperonisme`, `armilei`, `clmapuche`, `vechavisme`, `vemigration`. Les autres modules de ces pays
+    (`mxrevolution`, `mxpri`, `curevolution`…) ne sont plus que des **sources** importées par les fusions : leur page est un renvoi
+    (`noindex`) et `bati.py` refuse de les construire ; pour corriger un fait, modifier le module source puis reconstruire la fiche de
+    fusion. Les fiches histoire, « L'art et la culture mexicaine », les droits des femmes en Argentine, le Mercosur et « Cuba
+    aujourd'hui » sont supprimées (historique git). Les anciens chapitres `civi-mexique-N.html` (et ceux de Cuba, de l'Argentine et du
+    Chili) sont encore dans le dépôt, non liés : ne pas les supprimer sans demande. À actualiser : homicides, disparus, féminicides,
+    T-MEC, remesas, élections mexicaines de juin 2027 ; blocus, prisonniers et réformes à Cuba ; inflation, pauvreté, FMI et élections
+    argentines de 2027 ; gouvernement Kast, cuivre et expulsions ; transition, pétrole, sanctions et procès de Maduro (juin 2027).
     **Les 13 autres pays : listes resserrées, validées par le propriétaire le 24 décembre 2026** (37 fiches au lieu de 72 : « que les
     choses vraiment importantes », pas un sujet par détail ; à suivre aussi pour les prochaines listes) : Colombie et Pérou 5 ;
     Bolivie, Équateur, Guatemala, Salvador, République dominicaine 3 ; Nicaragua, Honduras, Panama, Costa Rica, Uruguay, Paraguay 2.
