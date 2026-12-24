@@ -1952,6 +1952,13 @@ propriétaire (règle « maquette d'abord », section 1).
     sauvetage économique et paro, accord commercial avec Washington, fumigations, méga-prisons, groupes armés. L'article du site
     `colombie-elections-1er-tour` dit la popularité de Petro « autour de 30 % » ; l'institut Invamer la donnait à 49 % en
     février 2026 (la fiche suit Invamer).
+    **Pérou, les 5 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `pesendero`,
+    `pefuji`, `peinstabilite`, `peinegalites`, `pemines`, images `Perou/images/`, `une={'pe': 5}`. Périmètres : le Sentier (01)
+    la guerre de 1980 à 2000 et la mémoire, le fujimorisme (02) Alberto puis Keiko, l'instabilité (03) 2016-2026, les inégalités
+    (04) les trois régions, les mines (05) le cuivre, l'or illégal, Chancay et la Chine. À actualiser : popularité et majorité de
+    Keiko Fujimori, affaire de Chancay au Tribunal constitutionnel, droits de douane américains, chiffres de l'or illégal.
+    L'article `perou-second-tour` dit à tort Keiko « condamnée en 2023 » (le Tribunal constitutionnel a archivé le dossier en
+    octobre 2025 sans procès).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
