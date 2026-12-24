@@ -333,7 +333,8 @@ IMAGES = {
     'ec': {1: 'Equateur/images/correa-carte.webp', 2: 'Equateur/images/violence-heros.webp', 3: 'Equateur/images/petrole-heros.webp'},
     'pa': {1: ACT + 'panama-canal-hongkong.webp'},
     'ni': {1: 'Nicaragua/images/rev-heros.webp', 2: 'Nicaragua/images/ortega-anniversaire.webp'},
-    'cr': {}, 'uy': {}, 'py': {}, 'hn': {},
+    'hn': {1: 'Honduras/images/viol-heros.webp', 2: 'Honduras/images/coup-manifestation.webp'},
+    'cr': {}, 'uy': {}, 'py': {},
     'sv': {1: 'Salvador/images/guerre-heros.webp', 2: 'Salvador/images/maras-heros.webp', 3: 'Salvador/images/bukele-candidature.webp'},
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
