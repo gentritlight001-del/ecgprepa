@@ -1,0 +1,206 @@
+"""Cours complet « Les sanctions internationales et l'isolement » (fiche 09 du Venezuela), bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py vesanctions`. Recherches de décembre 2026 (CRS IF10715
+de juin 2025, rapport CRS du 30 novembre 2026). La capture et le procès de Maduro sont à la fiche 04.
+"""
+IM = 'images/'
+
+META = dict(fichier='les-sanctions-internationales-et-l-isolement', langue='espagnol', dossier='Venezuela', fil=('Venezuela', 'Sanctions'),
+  titre=("Les sanctions internationales et l'isolement · Civilisation hispanophone", "Las sanciones internacionales y el aislamiento · Civilización hispánica"),
+  og="Les sanctions et l'isolement", photo=IM + 'sanctions-heros.webp', pays='Venezuela', accent='#3a3f6e', gauche=3,
+  desc=("Cours complet sur les sanctions contre le Venezuela : sanctions ciblées, financières et pétrolières, leurs "
+        "effets, les alliés de Caracas, les assouplissements et le retour de 2026."))
+
+HERO = dict(h1size=44,
+  kick=('Civilisation hispanophone · Venezuela · Fiche 09', 'Civilización hispánica · Venezuela · Ficha 09'),
+  h1=("Sanctions<br>et isolement", 'Sanciones<br>y aislamiento'),
+  chapo=("Depuis 2015, les États-Unis puis l'Union européenne punissent des dirigeants vénézuéliens, avant de frapper le <strong>pétrole</strong> et la dette. Isolé de l'Occident, Caracas se tourne vers la Chine, la Russie et Cuba. En 2026, après la capture de Maduro, les sanctions s'allègent, mais restent une arme entre les mains de Washington.",
+         "Desde 2015 Estados Unidos y después la Unión Europea castigan a dirigentes venezolanos y luego golpean el <strong>petróleo</strong> y la deuda. Aislada de Occidente, Caracas se vuelve hacia China, Rusia y Cuba. En 2026, tras la captura de Maduro, las sanciones se relajan, pero siguen siendo un arma en manos de Washington."),
+  quote=('« Une menace inhabituelle <span style="white-space: nowrap">et extraordinaire. »</span>', '«Una amenaza inusual <span style="white-space: nowrap">y extraordinaria».</span>'),
+  qsrc=('Barack Obama, décret sur le Venezuela, 8 mars 2015 (traduit)', 'Barack Obama, decreto sobre Venezuela, 8 de marzo de 2015 (traducido)'),
+  img=IM + 'sanctions-heros.webp', pos='50% 50%',
+  alt=("Le bâtiment du Trésor américain", "El edificio del Tesoro estadounidense"),
+  cap=("Le Trésor américain, à Washington, gère les sanctions.", "El Tesoro estadounidense, en Washington, gestiona las sanciones."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("D'abord des personnes", "Primero, personas"), ("Puis le pétrole et la dette.", "Luego el petróleo y la deuda.")),
+    (("Des effets discutés", "Efectos discutidos"), ("Pression sur le pouvoir et sur la population.", "Presión sobre el poder y la población.")),
+    (("Un levier en 2026", "Una palanca en 2026"), ("Assouplies, pas supprimées.", "Relajadas, no suprimidas.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Les premières sanctions", "Las primeras sanciones"),
+  subs=[
+    (("Viser des personnes", "Apuntar a personas"),
+     ["Depuis 2005, Washington sanctionne des Vénézuéliens accusés de trafic ou de corruption. En <strong>2015</strong>, le président Obama signe un décret qui vise des responsables de la répression et de la corruption : gel des avoirs et interdiction de visa. Le texte qualifie la situation de menace pour la sécurité des États-Unis, ce qui provoque l'indignation à Caracas. Ces sanctions ciblent des individus, pas l'économie entière. Caracas, de son côté, y voit une ingérence dans ses affaires intérieures.",
+      "Desde 2005 Washington sanciona a venezolanos acusados de narcotráfico o corrupción. En <strong>2015</strong> el presidente Obama firma un decreto contra responsables de la represión y la corrupción: congelación de bienes y prohibición de visado. El texto presenta la situación como una amenaza para la seguridad de Estados Unidos, lo que indigna a Caracas. Son sanciones contra individuos, no contra toda la economía. Caracas, por su parte, lo considera una injerencia en sus asuntos internos."]),
+    (("L'Europe aussi", "Europa también"),
+     ["L'Union européenne impose à partir de <strong>2017</strong> un embargo sur les armes et les équipements de répression, puis des sanctions individuelles, dont Delcy Rodríguez fait partie en 2018. Le Canada et la Suisse prennent aussi des mesures. L'objectif affiché est de pousser au dialogue sans punir la population. Ces mesures, plus limitées que les américaines, portent surtout un message politique. La pression reste surtout diplomatique et vise quelques responsables.",
+      "La Unión Europea impone desde <strong>2017</strong> un embargo de armas y de material de represión y luego sanciones individuales, entre ellas contra Delcy Rodríguez en 2018. Canadá y Suiza también toman medidas. El objetivo declarado es empujar al diálogo sin castigar a la población. Estas medidas, más limitadas que las estadounidenses, transmiten sobre todo un mensaje político. El mensaje es sobre todo diplomático. La presión sigue siendo sobre todo diplomática y apunta a unos pocos responsables."]),
+    (("La finance", "Las finanzas"),
+     ["En août <strong>2017</strong>, l'administration Trump interdit au gouvernement vénézuélien et à PDVSA d'emprunter sur les marchés américains. La mesure empêche de refinancer une dette déjà lourde et complique toute restructuration. La même année, Caracas cesse de payer ses obligations. Les sanctions changent alors de nature : elles ne visent plus seulement des personnes, elles privent l'État de crédit. Le crédit se ferme.",
+      "En agosto de <strong>2017</strong> el Gobierno de Trump prohíbe al Gobierno venezolano y a PDVSA endeudarse en los mercados estadounidenses. La medida impide refinanciar una deuda ya pesada y complica cualquier reestructuración. Ese mismo año Caracas deja de pagar sus bonos. Las sanciones cambian entonces de naturaleza: ya no apuntan solo a personas, privan al Estado de crédito. El crédito se cierra."]),
+  ],
+  side=[
+    ('lignes', ("L'escalade", "La escalada"),
+       [(("Personnes", "Personas"), ("2015", "2015"), 30, '#3a3f6e'), (("Finances", "Finanzas"), ("2017", "2017"), 55, '#8a6a1c'), (("Pétrole", "Petróleo"), ("2019", "2019"), 95, '#b3282d')],
+       ("États-Unis", "Estados Unidos")),
+    ('texte', ('Sanción selectiva', 'Sanción selectiva'),
+       [("Mesure qui vise des personnes précises plutôt qu'un pays entier", 'Medida contra personas concretas y no contra un país entero')],
+       ('Définition', 'Definición')),
+    ('fig', IM + 'sanctions-onu.webp', ("Delcy Rodríguez lors d'une rencontre à New York", "Delcy Rodríguez en un encuentro en Nueva York"),
+       ("Delcy Rodríguez, sanctionnée dès 2018, reçue à New York en 2026.", "Delcy Rodríguez, sancionada desde 2018, recibida en Nueva York en 2026.")),
+  ],
+  ret=("Les sanctions passent des dirigeants au cœur financier de l'État.",
+       "Las sanciones pasan de los dirigentes al corazón financiero del Estado."),
+),
+dict(
+  t=("La pression maximale", "La presión máxima"),
+  subs=[
+    (("Le pétrole", "El petróleo"),
+     ["En janvier <strong>2019</strong>, après la proclamation de Juan Guaidó, Washington inscrit PDVSA sur sa liste : les entreprises américaines ne peuvent plus acheter son pétrole. En août, tous les avoirs du gouvernement aux États-Unis sont gelés, et les étrangers qui l'aident sont menacés. Caracas vend alors à l'Asie avec de forts rabais, par des intermédiaires. La « pression maximale » vise à faire tomber Maduro.",
+      "En enero de <strong>2019</strong>, tras la proclamación de Juan Guaidó, Washington incluye a PDVSA en su lista: las empresas estadounidenses ya no pueden comprar su petróleo. En agosto se congelan los bienes del Gobierno en Estados Unidos y se amenaza a quienes lo ayuden. Caracas vende entonces a Asia con grandes descuentos e intermediarios. La «presión máxima» busca derribar a Maduro. La apuesta no logra su objetivo."]),
+    (("Qui en souffre ?", "¿Quién sufre?"),
+     ["Les effets font débat. Le gouvernement et certains experts de l'ONU accusent les sanctions d'aggraver les pénuries et de tuer. D'autres rappellent que la crise est antérieure et due d'abord à la politique économique. Le rapport d'un organisme d'audit américain note en 2021 que le <strong>zèle excessif</strong> des banques et des entreprises a freiné une partie de l'aide humanitaire, pourtant autorisée.",
+      "Los efectos se discuten. El Gobierno y algunos expertos de la ONU acusan a las sanciones de agravar la escasez y de matar. Otros recuerdan que la crisis es anterior y se debe sobre todo a la política económica. Un informe de la oficina de auditoría estadounidense señala en 2021 que el <strong>exceso de celo</strong> de bancos y empresas frenó parte de la ayuda humanitaria, pese a estar autorizada."]),
+    (("Contourner", "Esquivar"),
+     ["Le pouvoir s'adapte : flotte de pétroliers sans pavillon clair, paiements en cryptomonnaies ou en yuans, raffinage avec l'aide de l'<strong>Iran</strong>. L'or, extrait dans des conditions souvent criminelles, devient une source de devises. Les sanctions réduisent les revenus sans renverser le régime, et créent des circuits opaques qui profitent à des intermédiaires. C'est un argument classique sur les limites de cet outil.",
+      "El poder se adapta: petroleros sin bandera clara, pagos en criptomonedas o en yuanes, refino con ayuda de <strong>Irán</strong>. El oro, extraído en condiciones a menudo criminales, se vuelve una fuente de divisas. Las sanciones reducen los ingresos sin derribar el régimen y crean circuitos opacos que benefician a intermediarios. Es un argumento clásico sobre los límites de esta herramienta."]),
+  ],
+  side=[
+    ('fig', IM + 'sanctions-pdvsa.webp', ("La signature d'un accord entre PDVSA et une compagnie", "La firma de un acuerdo entre PDVSA y una compañía"),
+       ("PDVSA, au cœur des sanctions de 2019.", "PDVSA, en el centro de las sanciones de 2019.")),
+    ('texte', ("Sobrecumplimiento", "Sobrecumplimiento"),
+       [("Quand des entreprises refusent des opérations permises, par peur d'être sanctionnées", "Cuando las empresas rechazan operaciones permitidas por miedo a ser sancionadas")],
+       ("Définition", "Definición")),
+    ('lignes', ("Le débat", "El debate"),
+       [(("Crise avant 2017", "Crisis antes de 2017"), ("oui", "sí"), 80, '#3a3f6e'), (("Effet des sanctions", "Efecto de las sanciones"), ("discuté", "discutido"), 55, '#b3282d')],
+       ("Deux éléments à distinguer", "Dos elementos que separar")),
+  ],
+  ret=("La pression réduit les revenus du régime sans le faire tomber seule.",
+       "La presión reduce los ingresos del régimen sin derribarlo por sí sola."),
+),
+dict(
+  t=("Les alliés de Caracas", "Los aliados de Caracas"),
+  subs=[
+    (("La Chine et la Russie", "China y Rusia"),
+     ["La <strong>Chine</strong> prête des dizaines de milliards de dollars sous Chávez, remboursés en partie en pétrole. La <strong>Russie</strong> vend des armes, investit dans le pétrole et aide à écouler les barils sanctionnés. Les deux bloquent les initiatives hostiles à l'ONU. Mais ni l'une ni l'autre ne sauve l'économie, et en janvier 2026 elles condamnent la capture de Maduro sans pouvoir l'empêcher.",
+      "<strong>China</strong> presta decenas de miles de millones de dólares bajo Chávez, devueltos en parte en petróleo. <strong>Rusia</strong> vende armas, invierte en el petróleo y ayuda a colocar los barriles sancionados. Ambas bloquean las iniciativas hostiles en la ONU. Pero ninguna salva la economía y en enero de 2026 condenan la captura de Maduro sin poder impedirla. La ayuda tiene límites."]),
+    (("Cuba et l'Iran", "Cuba e Irán"),
+     ["Cuba est l'allié le plus intime : des milliers de médecins et de conseillers contre du pétrole à bas prix, essentiel pour l'île. L'Iran livre du carburant et des pièces de raffinerie en 2020. La Turquie achète de l'or. Ces <strong>alliances</strong> permettent au régime de survivre et de présenter son isolement comme une résistance à l'impérialisme, un discours qui séduit une partie de la gauche latino-américaine.",
+      "Cuba es el aliado más íntimo: miles de médicos y asesores a cambio de petróleo barato, esencial para la isla. Irán entrega combustible y piezas de refinería en 2020. Turquía compra oro. Estas <strong>alianzas</strong> permiten al régimen sobrevivir y presentar su aislamiento como resistencia al imperialismo, un discurso que seduce a parte de la izquierda latinoamericana. Es un apoyo muy interesado."]),
+    (("La région divisée", "La región dividida"),
+     ["En Amérique latine, le Venezuela est suspendu du <strong>Mercosur</strong> en 2016 puis de façon indéfinie en 2017, au nom de la clause démocratique. L'Organisation des États américains le critique, Caracas la quitte. Les gouvernements de gauche et de droite se divisent sur la reconnaissance de Maduro. Le Venezuela menace aussi la Guyana sur la région de l'Essequibo, affaire portée devant la Cour internationale de justice.",
+      "En América Latina, Venezuela es suspendida del <strong>Mercosur</strong> en 2016 y luego de forma indefinida en 2017, en nombre de la cláusula democrática. La Organización de Estados Americanos la critica y Caracas la abandona. Gobiernos de izquierda y de derecha se dividen sobre el reconocimiento de Maduro. Venezuela además amenaza a Guyana por el Esequibo, asunto llevado ante la Corte Internacional de Justicia."]),
+  ],
+  side=[
+    ('lignes', ("Les soutiens", "Los apoyos"),
+       [(("Chine : prêts", "China: préstamos"), ("barils", "barriles"), 85, '#b3282d'), (("Russie : armes", "Rusia: armas"), ("pétrole", "petróleo"), 75, '#3a3f6e'), (("Iran : carburant", "Irán: combustible"), ("2020", "2020"), 50, '#8a6a1c'), (("Cuba : médecins", "Cuba: médicos"), ("pétrole", "petróleo"), 60, '#0f6e6e')],
+       ("Échanges principaux", "Intercambios principales")),
+    ('fig', IM + 'sanctions-allies.webp', ("Chávez et d'autres présidents latino-américains levant les mains", 'Chávez y otros presidentes latinoamericanos con las manos en alto'),
+       ('Belém, 2009 : Chávez (à droite) parmi ses alliés de la région.', 'Belém, 2009: Chávez (a la derecha) entre sus aliados de la región.')),
+  ],
+  ret=("Les alliés permettent de tenir, sans compenser l'accès perdu à l'Occident.",
+       "Los aliados permiten resistir, pero no compensan el acceso perdido a Occidente."),
+),
+dict(
+  t=("Négocier la levée", "Negociar el alivio"),
+  subs=[
+    (("Chevron et la licence 41", "Chevron y la licencia 41"),
+     ["En novembre <strong>2022</strong>, après la reprise des discussions, Washington autorise Chevron à produire à nouveau au Venezuela, sans que PDVSA touche directement l'argent. La guerre en Ukraine rend le pétrole précieux et pousse au réalisme. La production remonte en 2023. C'est la logique des « carottes et des bâtons » : un allègement limité, révocable, en échange de gestes politiques.",
+      "En noviembre de <strong>2022</strong>, tras reanudarse las conversaciones, Washington autoriza a Chevron a volver a producir en Venezuela sin que PDVSA cobre directamente. La guerra en Ucrania hace valioso el petróleo y empuja al realismo. La producción sube en 2023. Es la lógica de «la zanahoria y el palo»: un alivio limitado y revocable a cambio de gestos políticos. El cálculo es pragmático."]),
+    (("La Barbade", "Barbados"),
+     ["En octobre <strong>2023</strong>, l'accord de la Barbade entre gouvernement et opposition promet une élection compétitive en 2024. Washington lève alors largement les sanctions sur le pétrole. Comme Machado reste inéligible et les engagements non tenus, cet allègement n'est pas renouvelé en avril 2024. Un échange de prisonniers libère aussi Alex Saab, renvoyé aux États-Unis en 2026 par le nouveau pouvoir.",
+      "En octubre de <strong>2023</strong> el acuerdo de Barbados entre Gobierno y oposición promete unas elecciones competitivas en 2024. Washington levanta entonces en gran parte las sanciones petroleras. Como Machado sigue inhabilitada y no se cumplen los compromisos, el alivio no se renueva en abril de 2024. Un canje de presos libera a Alex Saab, devuelto a Estados Unidos en 2026 por el nuevo poder."]),
+    (("Le retour du bâton", "El retorno del palo"),
+     ["En 2025, l'administration Trump menace d'un <strong>droit de douane de 25 %</strong> les pays qui achètent le pétrole vénézuélien et laisse expirer les licences, dont celle de Chevron, avant d'en réaccorder une version limitée. La pression navale s'ajoute à la pression économique. L'isolement atteint alors un sommet, et les discussions sont rompues jusqu'à la capture de Maduro en janvier 2026.",
+      "En 2025 el Gobierno de Trump amenaza con un <strong>arancel del 25 %</strong> a los países que compran petróleo venezolano y deja caducar las licencias, incluida la de Chevron, antes de conceder una versión limitada. La presión naval se suma a la económica. El aislamiento llega entonces a su punto máximo y las conversaciones se rompen hasta la captura de Maduro en enero de 2026."]),
+  ],
+  side=[
+    ('lignes', ("Le va-et-vient", "El vaivén"),
+       [(("Licence Chevron", "Licencia Chevron"), ("2022", "2022"), 45, '#3a3f6e'), (("Accord de la Barbade", "Acuerdo de Barbados"), ("2023", "2023"), 70, '#0f6e6e'), (("Licence non renouvelée", "Licencia no renovada"), ("2024", "2024"), 35, '#b3282d'), (("Droit de douane", "Arancel"), ("2025", "2025"), 90, '#8a6a1c')],
+       ("Allègements et durcissements", "Alivios y endurecimientos")),
+    ('fig', IM + 'sanctions-dialogue.webp', ("Une table de négociation entre gouvernement et opposition", "Una mesa de negociación entre Gobierno y oposición"),
+       ("Le dialogue, déjà tenté à plusieurs reprises.", "El diálogo, intentado ya varias veces.")),
+  ],
+  ret=("Les sanctions servent aussi de monnaie d'échange dans la négociation.",
+       "Las sanciones sirven también como moneda de cambio en la negociación."),
+),
+dict(
+  t=("Le retour de 2026", "El regreso de 2026"),
+  subs=[
+    (("Des licences en série", "Licencias en serie"),
+     ["Depuis fin janvier <strong>2026</strong>, le Trésor américain multiplie les licences qui autorisent le pétrole, l'or, les mines et même les conseillers pour restructurer la dette. Mais les textes restent en place : les décrets n'ont pas été abrogés et PDVSA demeure sanctionnée. Tout peut être retiré du jour au lendemain. Le pays n'est donc pas sorti des sanctions, il est passé à un régime d'<strong>autorisations</strong>. L'assouplissement est donc réversible.",
+      "Desde finales de enero de <strong>2026</strong> el Tesoro estadounidense multiplica las licencias para el petróleo, el oro, las minas e incluso los asesores para reestructurar la deuda. Pero las normas siguen: no se han derogado los decretos y PDVSA sigue sancionada. Todo puede retirarse de un día para otro. El país no ha salido de las sanciones: ha pasado a un régimen de <strong>autorizaciones</strong>. La flexibilización es, pues, reversible. Todo depende de Washington."]),
+    (("Sortir de la liste", "Salir de la lista"),
+     ["Washington retire de sa liste Delcy Rodríguez en avril, puis son frère en octobre, mais d'autres responsables, comme Diosdado Cabello, restent visés. Le Venezuela renoue avec le <strong>FMI</strong>, la Banque mondiale et la Banque interaméricaine de développement, et reprend ses relations avec les États-Unis, rompues en 2019. L'Union européenne, elle, garde une approche plus prudente. Le tri est très politique.",
+      "Washington retira de su lista a Delcy Rodríguez en abril y a su hermano en octubre, pero otros responsables, como Diosdado Cabello, siguen señalados. Venezuela vuelve a relacionarse con el <strong>FMI</strong>, el Banco Mundial y el Banco Interamericano de Desarrollo y recupera las relaciones con Estados Unidos, rotas en 2019. La Unión Europea mantiene una postura más prudente. La selección es política."]),
+    (("Une arme politique", "Un arma política"),
+     ["Pour une copie, les sanctions sont un outil de <strong>puissance</strong> : elles permettent d'agir sans guerre, mais leurs effets sont inégaux et leur levée devient un moyen de négociation. Le Venezuela montre leur ambivalence : elles n'ont pas fait tomber Maduro, mais elles ont pesé sur l'économie et les populations. La question reste : qui paie le prix, et pour obtenir quoi ?",
+      "En una redacción, las sanciones son una herramienta de <strong>poder</strong>: permiten actuar sin guerra, pero sus efectos son desiguales y su levantamiento se vuelve un instrumento de negociación. Venezuela muestra su ambivalencia: no derribaron a Maduro, pero pesaron sobre la economía y la población. La pregunta sigue siendo: ¿quién paga el precio y para obtener qué? La pregunta sigue abierta. No hay respuesta simple."]),
+  ],
+  side=[
+    ('fig', IM + 'sanctions-signature.webp', ("Delcy Rodríguez et Pete Hegseth à Miraflores", "Delcy Rodríguez y Pete Hegseth en Miraflores"),
+       ("Caracas et Washington renouent en 2026.", "Caracas y Washington se reconcilian en 2026.")),
+    ('lignes', ("La liste américaine", "La lista estadounidense"),
+       [(("D. Rodríguez retirée", "D. Rodríguez, fuera"), ("avril 2026", "abril 2026"), 70, '#0f6e6e'), (("J. Rodríguez retiré", "J. Rodríguez, fuera"), ("oct. 2026", "oct. 2026"), 85, '#3a3f6e'), (("D. Cabello", "D. Cabello"), ("reste visé", "sigue señalado"), 40, '#b3282d')],
+       ("Rapport CRS, novembre 2026", "Informe del CRS, noviembre de 2026")),
+    ('texte', ("Licencia general", "Licencia general"),
+       [("Permis du Trésor, révocable à tout moment", "Permiso del Tesoro, revocable")],
+       ("Droit", "Derecho")),
+  ],
+  ret=("Les sanctions s'allègent mais restent le levier principal de Washington.",
+       "Las sanciones se relajan pero siguen siendo la principal palanca de Washington."),
+),
+dict(
+  t=("Ce que ça change", "Lo que cambia"),
+  subs=[
+    (("Efficaces ?", "¿Eficaces?"),
+     ["Une sanction est efficace si elle change un comportement. Au Venezuela, la pression a sans doute réduit les ressources du pouvoir, mais il a tenu des années grâce à l'armée et à ses alliés. La chute de Maduro est venue d'une <strong>intervention militaire</strong>. Comparer avec Cuba, soumise à un embargo depuis plus de soixante ans sans changement de régime, permet de nuancer en copie.",
+      "Una sanción es eficaz si cambia un comportamiento. En Venezuela la presión probablemente redujo los recursos del poder, que resistió años gracias al ejército y a sus aliados. La caída de Maduro llegó por una <strong>intervención militar</strong>. Comparar con Cuba, sometida a un embargo desde hace más de sesenta años sin cambio de régimen, permite matizar en una redacción. La comparación es útil."]),
+    (("Le droit international", "El derecho internacional"),
+     ["Les sanctions décidées par un seul État, sans vote du Conseil de sécurité, sont contestées. Certains experts de l'ONU les jugent contraires au droit ; les États qui les imposent y voient un moyen légitime de défendre la démocratie et les droits humains. Ce débat sur les mesures <strong>unilatérales</strong> dépasse le Venezuela : il touche la Russie, l'Iran ou la Chine, et structure les rapports Nord-Sud.",
+      "Las sanciones decididas por un solo Estado, sin voto del Consejo de Seguridad, se discuten. Algunos expertos de la ONU las consideran contrarias al derecho; los Estados que las imponen ven en ellas un medio legítimo para defender la democracia y los derechos humanos. Este debate sobre las medidas <strong>unilaterales</strong> va más allá de Venezuela y afecta a Rusia, Irán o China."]),
+    (("Une géopolitique mouvante", "Una geopolítica cambiante"),
+     ["En quelques années, le Venezuela est passé d'un partenaire des rivaux de Washington à un allié encadré. Ses liens avec la Russie, la Chine et Cuba se distendent ; Cuba perd un fournisseur vital. Cette bascule illustre le retour d'une politique de <strong>sphères d'influence</strong> en Amérique, que certains résument par « doctrine Donroe », version Trump de la doctrine Monroe de 1823.",
+      "En pocos años Venezuela ha pasado de socio de los rivales de Washington a aliado tutelado. Sus lazos con Rusia, China y Cuba se aflojan; Cuba pierde un proveedor vital. El giro ilustra el regreso de una política de <strong>esferas de influencia</strong> en América, que algunos resumen como «doctrina Donroe», versión Trump de la doctrina Monroe de 1823. El cambio es profundo."]),
+  ],
+  side=[
+    ('texte', ("Unilatéral", "Unilateral"),
+       [("Décidé par un seul État ou un groupe, sans mandat des Nations unies", "Decidido por un solo Estado o grupo, sin mandato de las Naciones Unidas")],
+       ("Droit", "Derecho")),
+    ('fig', IM + 'sanctions-monroe.webp', ('Caricature de Theodore Roosevelt enjambant la mer des Caraïbes avec un gros bâton', 'Caricatura de Theodore Roosevelt cruzando el mar Caribe con un gran garrote'),
+       ('Caricature de 1904 : la politique du « gros bâton » dans les Caraïbes.', 'Caricatura de 1904: la política del «gran garrote» en el Caribe.')),
+    ('texte', ("En copie", "En una redacción"),
+       [("Sépare les trois questions : efficacité, effets sur la population, légalité", "Separa tres cuestiones: eficacia, efectos sobre la población y legalidad")],
+       ("Méthode", "Método")),
+  ],
+  ret=("Les sanctions sont un outil puissant mais ambivalent, au service d'une stratégie.",
+       "Las sanciones son una herramienta poderosa pero ambivalente al servicio de una estrategia."),
+),
+]
+
+MOTS = [('las sanciones', 'les sanctions'), ('el embargo', "l'embargo"), ('el aislamiento', "l'isolement"), ('la licencia', 'la licence'),
+        ('el arancel', 'le droit de douane'), ('la presión', 'la pression'), ('el aliado', "l'allié"),
+        ('el canje', "l'échange"), ('la injerencia', "l'ingérence"), ('la esfera de influencia', "la sphère d'influence")]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/accord-petrolier-venezuela-usa.html',
+  img='../../../../actualites/es/images/accord-petrolier-venezuela-usa.webp',
+  alt=("L'accord pétrolier entre Caracas et Washington", "El acuerdo petrolero entre Caracas y Washington"),
+  meta=("Venezuela · Août 2026", "Venezuela · Agosto de 2026"),
+  titre=("Accord pétrolier Venezuela-États-Unis : l'or noir au cœur de la refondation", "Acuerdo petrolero Venezuela-EE. UU.: el oro negro en el centro de la refundación"),
+  resume=("Après les sanctions, le <strong>pétrole</strong> redevient un lien avec Washington, au prix de la souveraineté ?",
+          "Tras las sanciones, el <strong>petróleo</strong> vuelve a unir con Washington, ¿a costa de la soberanía?"))
+
+SOURCES = [
+  (("Juin 2025", "Junio de 2025"), 'CRS', '#e3eefb', '#1d4fa0',
+   ("La liste des sanctions américaines et leur histoire (en anglais).", "La lista de las sanciones estadounidenses y su historia (en inglés)."),
+   'https://www.everycrsreport.com/files/2025-06-04_IF10715_17b6b5a266ca56e5bdcb28e223eb8c40fd91596b.html', ("CRS : ouvrir la source", "CRS: abrir la fuente")),
+  (("Novembre 2026", "Noviembre de 2026"), 'CRS', '#dff1ee', '#0b6158',
+   ("Licences, sanctions et transition en 2026 (en anglais).", "Licencias, sanciones y transición en 2026 (en inglés)."),
+   'https://www.everycrsreport.com/files/2026-11-30_R49186_70eef5e4827f40ce0edc8b54a89549cdd81bc521.pdf', ("CRS : ouvrir la source", "CRS: abrir la fuente")),
+  (("Référence", "Referencia"), 'Wikipédia', '#fbe9ea', '#a3232a',
+   ("Les sanctions internationales pendant la crise vénézuélienne (en anglais).", "Las sanciones internacionales durante la crisis venezolana (en inglés)."),
+   'https://en.wikipedia.org/wiki/International_sanctions_during_the_Venezuelan_crisis', ("Wikipédia : ouvrir la source", "Wikipedia: abrir la fuente")),
+]

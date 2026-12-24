@@ -1929,6 +1929,13 @@ propriétaire (règle « maquette d'abord », section 1).
     2019, les Mapuches (07), la transition (08) 1988-2019, le processus constitutionnel (09) 2019-2023, Boric et Kast (10)
     depuis 2022. À actualiser : popularité et gouvernement de Kast, récession et cuivre, expulsions, budget du plan de recherche
     des disparus, grâces. L'article `kast-politique` du site dit à tort 52,4 % pour Kast (58,2 %).
+    **Venezuela, les 9 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `vehistoire`,
+    `vechavisme`, `vepetrole`, `vemaduro`, `verepression`, `veapres`, `vecrise`, `vemigration`, `vesanctions`, images
+    `Venezuela/images/`, `une={'ve': 9}`. Périmètres : l'histoire (01) s'arrête à 1998, le chavisme (02) va de 1992 à 2013, le
+    pétrole (03) la rente, Maduro (04) le régime, la répression (05) les élections et l'opposition, « après Maduro » (06) les
+    institutions depuis 2026 (le grand sujet « Le Venezuela après Maduro » reste à part), la crise (07) l'économie, la migration
+    (08), les sanctions (09). À actualiser : transition et calendrier électoral, libérations de prisonniers, inflation et PIB,
+    pétrole, TPS et expulsions, procès de Maduro (juin 2027), sanctions et licences.
     Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
