@@ -301,7 +301,7 @@ PAYS = [
 ]
 
 # Cadrage (object-position) des images qui coupent une tête avec le cadrage par défaut « 50% 40% ».
-CADRAGE = {('co', 5): '40% 12%'}
+CADRAGE = {('co', 5): '40% 12%', ('ni', 2): '50% 8%'}
 
 IMAGES = {
     'es': {1: 'Espagne/images/histoire-rendition-grenade.webp', 2: 'Espagne/images/franquisme-guernica-1937.webp',
@@ -332,7 +332,8 @@ IMAGES = {
     'do': {1: 'Republique-dominicaine/images/haiti-heros.webp', 2: 'Republique-dominicaine/images/tourisme-heros.webp', 3: 'Republique-dominicaine/images/diaspora-heros.webp'},
     'ec': {1: 'Equateur/images/correa-carte.webp', 2: 'Equateur/images/violence-heros.webp', 3: 'Equateur/images/petrole-heros.webp'},
     'pa': {1: ACT + 'panama-canal-hongkong.webp'},
-    'cr': {}, 'ni': {}, 'uy': {}, 'py': {}, 'hn': {},
+    'ni': {1: 'Nicaragua/images/rev-heros.webp', 2: 'Nicaragua/images/ortega-anniversaire.webp'},
+    'cr': {}, 'uy': {}, 'py': {}, 'hn': {},
     'sv': {1: 'Salvador/images/guerre-heros.webp', 2: 'Salvador/images/maras-heros.webp', 3: 'Salvador/images/bukele-candidature.webp'},
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)

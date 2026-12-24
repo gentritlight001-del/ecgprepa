@@ -1984,6 +1984,12 @@ propriétaire (règle « maquette d'abord », section 1).
     l'histoire commune au massacre de 1937, à la nationalité, au mur et aux expulsions ; la croissance (02) tourisme, zones
     franches, or, pauvreté et limites ; la diaspora (03) départs, New York, Espagne, remesas, vote, influence. À actualiser :
     expulsions, mur, droits de douane américains, croissance, pauvreté, remesas, visiteurs.
+    **Nicaragua, les 2 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, l'autre Premium, FR / ES) : modules `nirevolution`,
+    `niortega`, images `Nicaragua/images/`, `une={'ni': 2}` et `CADRAGE` dans `espagnol.py`. Périmètres : la révolution (01) de
+    l'occupation américaine à la défaite de 1990 et à son héritage ; Ortega (02) depuis 1990, surtout depuis 2007. À actualiser :
+    santé d'Ortega et succession (pas vu en public depuis le 9 novembre 2026), second vote de la réforme de septembre 2026 (mandat de
+    sept ans, à partir du 18 janvier 2027), droits de douane américains de 2027, transferts d'argent. L'article du site
+    `ortega-politique` (avril 2026) contient une erreur (« arrestation du cardinal Álvaro Leonor » : ce cardinal n'existe pas).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
