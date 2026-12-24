@@ -206,170 +206,102 @@ PAYS = [
         ]),
     ]),
     ('co', 'Colombie', 'CO', [
-        ('Histoire', [
-            (1, "L'histoire de la Colombie", 'De la Grande Colombie de Bolívar à la République.'),
-            (2, 'Le conflit armé et les FARC', "Plus d'un demi-siècle de guérilla, de paramilitaires et de violence."),
-            (3, 'Les accords de paix de 2016', "L'accord avec les FARC et ses limites, dix ans après."),
-        ]),
-        ('Violence et société', [
-            (4, 'Le narcotrafic et le cartel de Medellín', 'Pablo Escobar, la cocaïne et la guerre contre la drogue.'),
-            (5, "Le paramilitarisme et la violence après l'accord", 'Des groupes armés qui persistent malgré la paix.'),
-            (6, 'Les déplacés et les réfugiés vénézuéliens', 'Un des pays comptant le plus de déplacés au monde.'),
+        ('Conflit et paix', [
+            (1, 'Le conflit armé et les FARC', "Plus d'un demi-siècle de guérilla, de paramilitaires et de violence."),
+            (2, 'Le narcotrafic, d’Escobar à aujourd’hui', 'La cocaïne, les cartels et la guerre contre la drogue.'),
+            (3, 'La paix de 2016 et la violence qui persiste', 'Un accord historique, des groupes armés toujours actifs.'),
         ]),
         ('Politique', [
-            (7, 'Gustavo Petro et le premier gouvernement de gauche', 'Une alternance historique et ses réformes contestées.'),
-            (8, 'Le virage sécuritaire de 2026', 'Après Petro, la sécurité redevient la priorité du pouvoir.'),
+            (4, 'Petro, le premier gouvernement de gauche', 'Une alternance historique et ses réformes contestées.'),
+            (5, 'Le virage à droite de 2026', 'La sécurité redevient la priorité, l’alliance avec Washington aussi.'),
         ]),
     ]),
     ('pe', 'Pérou', 'PE', [
-        ('Histoire', [
-            (1, "L'histoire du Pérou et l'héritage inca", 'Des Incas à la République : les grandes étapes.'),
-            (2, 'Le Sentier lumineux et la guerre interne', 'Vingt ans de violence et des dizaines de milliers de morts.'),
-            (3, 'Le fujimorisme', 'Un nom, deux présidences et une famille au cœur de la vie politique.'),
-        ]),
-        ('Politique', [
-            (4, "L'instabilité politique chronique", 'Présidents destitués et Congrès tout-puissant.'),
-            (5, 'Pedro Castillo et la crise de 2022-2023', 'Un instituteur président, une tentative de coup et la rue en colère.'),
+        ('Violence et pouvoir', [
+            (1, 'Le Sentier lumineux', 'Vingt ans de guerre interne et des dizaines de milliers de morts.'),
+            (2, 'Le fujimorisme', 'Un nom, deux présidences et une famille au cœur de la vie politique.'),
+            (3, 'L’instabilité politique', 'Présidents destitués, Congrès tout-puissant et rue en colère.'),
         ]),
         ('Société et économie', [
-            (6, 'Les inégalités entre côte, Andes et Amazonie', 'Trois Pérou qui ne se parlent pas.'),
-            (7, 'Le tourisme et le patrimoine', 'Machu Picchu : une manne et un patrimoine fragile.'),
+            (4, 'Les inégalités entre côte, Andes et Amazonie', 'Trois Pérou qui se parlent peu.'),
+            (5, 'Le cuivre, les mines et la Chine', 'Une richesse minière, des conflits locaux et le port de Chancay.'),
         ]),
     ]),
     ('bo', 'Bolivie', 'BO', [
-        ('Histoire', [
-            (1, "L'histoire de la Bolivie et les peuples indigènes", "Une majorité indigène longtemps tenue à l'écart du pouvoir."),
-            (2, 'Evo Morales et le mouvement indigène', 'Le premier président indigène et le parti MAS.'),
-        ]),
-        ('Économie', [
-            (3, 'Le lithium, le gaz et la nationalisation', 'Des ressources stratégiques et la question de leur contrôle.'),
-        ]),
-        ('Politique', [
-            (4, "La crise de 2019 et l'instabilité institutionnelle", 'Une élection contestée, une démission, un gouvernement de transition.'),
-            (5, 'Luis Arce et les tensions au sein du MAS', "La guerre fratricide d'un parti qui a dominé vingt ans."),
-            (6, "De Arce à Rodrigo Paz : l'alternance", "La fin de l'ère MAS et le retour de la droite."),
-        ]),
-    ]),
-    ('gt', 'Guatemala', 'GT', [
-        ('Histoire', [
-            (1, "L'histoire du Guatemala", "Des Mayas à la République : une société marquée par l'inégalité."),
-            (2, 'La guerre civile (1960-1996)', 'Trente-six ans de conflit et des centaines de milliers de victimes.'),
-            (3, 'Le génocide maya', 'Les massacres des années 1980 et le procès de Ríos Montt.'),
-        ]),
-        ('Société et politique', [
-            (4, "La corruption et l'impunité", 'La CICIG et le combat contre les élites corrompues.'),
-            (5, 'La migration vers les États-Unis', 'Pauvreté, violence et départs massifs.'),
-            (6, 'Bernardo Arévalo et la défense de la démocratie', "Une élection de 2023 qu'on a tenté de contester."),
-        ]),
-    ]),
-    ('ni', 'Nicaragua', 'NI', [
-        ('Histoire', [
-            (1, "L'histoire du Nicaragua", "Des Somoza à l'intervention américaine."),
-            (2, 'La révolution sandiniste (1979)', 'La chute de Somoza et la décennie des sandinistes.'),
-        ]),
-        ('Pouvoir', [
-            (3, 'Daniel Ortega et la dérive autoritaire', "D'un héros de la révolution à un régime familial."),
-            (4, "La répression et l'exil", 'Opposants emprisonnés, déchus de leur nationalité, exilés.'),
-        ]),
-    ]),
-    ('do', 'République dominicaine', 'DO', [
-        ('Histoire', [
-            (1, "L'histoire de la République dominicaine", "De la première colonie d'Amérique à l'indépendance."),
-            (2, 'La dictature de Trujillo', 'Trente et un ans de pouvoir absolu.'),
-        ]),
-        ('Société', [
-            (3, 'Haïti et la frontière', 'Deux pays sur une même île et un mur en construction.'),
-            (4, 'La diaspora dominicaine', "Des millions de Dominicains à l'étranger et leurs envois d'argent."),
-        ]),
-        ('Économie', [
-            (5, 'Le tourisme et la croissance', "L'une des économies les plus dynamiques des Caraïbes."),
+        ('Politique et ressources', [
+            (1, 'Evo Morales et les peuples indigènes', 'Le premier président indigène et la refondation du pays.'),
+            (2, 'Le gaz et le lithium', 'Des ressources stratégiques et la question de leur contrôle.'),
+            (3, 'La fin du MAS et le retour de la droite', "Après vingt ans de domination, l'alternance."),
         ]),
     ]),
     ('ec', 'Équateur', 'EC', [
-        ('Histoire', [
-            (1, "L'histoire de l'Équateur", "De l'indépendance aux soubresauts du XXe siècle."),
-        ]),
-        ('Politique', [
-            (2, 'Le correísme', 'Rafael Correa, la « révolution citoyenne » et ses héritages.'),
-            (3, "L'instabilité politique chronique", 'Présidents chassés par la rue ou par le Congrès.'),
-            (4, "Daniel Noboa et l'état d'urgence", 'Un jeune président en guerre contre les gangs.'),
-        ]),
-        ('Économie et violence', [
-            (5, "Les ressources naturelles et l'Amazonie", 'Pétrole, Yasuní et conflits avec les peuples indigènes.'),
-            (6, 'La montée de la violence et du narcotrafic', "De l'un des pays les plus sûrs à l'un des plus violents."),
+        ('Politique et société', [
+            (1, 'Correa et la « révolution citoyenne »', 'Dix ans de pouvoir et un héritage qui divise.'),
+            (2, 'La violence, les gangs et Noboa', "De l'un des pays les plus sûrs à l'un des plus violents."),
+            (3, 'Le pétrole, l’Amazonie et les indigènes', 'Yasuní, extraction et mobilisations indigènes.'),
         ]),
     ]),
-    ('uy', 'Uruguay', 'UY', [
-        ('Histoire', [
-            (1, "L'histoire de l'Uruguay", "Un petit pays pris entre l'Argentine et le Brésil."),
-            (2, 'La dictature militaire (1973-1985)', 'Répression et prisonniers politiques dans un pays réputé calme.'),
-        ]),
-        ('Un modèle à part', [
-            (3, 'Le modèle progressiste de Mujica', 'Le « président le plus pauvre du monde » et ses réformes.'),
-            (4, 'Un laboratoire des droits', 'Cannabis, avortement, mariage pour tous : des lois pionnières.'),
-            (5, 'La stabilité démocratique', "Pourquoi l'Uruguay est une démocratie solide."),
-        ]),
-    ]),
-    ('py', 'Paraguay', 'PY', [
-        ('Histoire', [
-            (1, "L'histoire du Paraguay", 'La guerre de la Triple Alliance, un pays presque détruit.'),
-            (2, 'La dictature de Stroessner', 'Trente-cinq ans de pouvoir, de 1954 à 1989.'),
-        ]),
-        ('Identité et économie', [
-            (3, "Le guarani et l'identité nationale", 'Une langue indigène parlée par la majorité de la population.'),
-            (4, "L'agriculture et l'économie", 'Soja, élevage et énergie hydroélectrique.'),
-            (5, 'Le parti Colorado', 'Un parti au pouvoir presque sans interruption.'),
-        ]),
-    ]),
-    ('cr', 'Costa Rica', 'CR', [
-        ('Histoire', [
-            (1, "L'histoire du Costa Rica", 'Un pays pauvre devenu une exception régionale.'),
-            (2, 'La démilitarisation de 1948', "L'armée abolie après la guerre civile."),
-        ]),
-        ('Un modèle', [
-            (3, 'Le modèle démocratique', "Pourquoi le Costa Rica fait figure d'exception."),
-            (4, 'Le modèle écologique et le tourisme durable', 'Forêts protégées et énergies renouvelables.'),
-        ]),
-        ('Défis', [
-            (5, 'La montée de la violence et de la sécurité', 'Un pays tranquille rattrapé par le narcotrafic.'),
-        ]),
-    ]),
-    ('pa', 'Panama', 'PA', [
-        ('Histoire', [
-            (1, "L'histoire du Panama", "De la Colombie à l'indépendance de 1903."),
-            (2, 'Le canal de Panama', 'Un passage mondial et sa rétrocession en 1999.'),
-            (3, "Noriega et l'intervention américaine", "L'invasion de 1989 et la chute d'un dictateur."),
-        ]),
-        ('Économie et monde', [
-            (4, 'Le paradis fiscal', "Panama Papers : un centre financier qui attire l'argent opaque."),
-            (5, 'Le canal, la Chine et les États-Unis', 'Un passage au cœur de la rivalité des puissances.'),
-        ]),
-    ]),
-    ('hn', 'Honduras', 'HN', [
-        ('Histoire', [
-            (1, "L'histoire du Honduras", 'Des « républiques bananières » au XXe siècle.'),
-            (2, "Les coups d'État et l'instabilité politique", 'Du putsch de 2009 à une démocratie fragile.'),
-        ]),
-        ('Société', [
-            (3, 'La violence des maras', "Gangs, extorsion et l'un des taux d'homicides les plus élevés."),
-            (4, 'La migration vers les États-Unis', 'Les caravanes de migrants et leurs causes.'),
+    ('gt', 'Guatemala', 'GT', [
+        ('Histoire et société', [
+            (1, 'La guerre civile et le génocide maya', 'Trente-six ans de conflit et des massacres de civils.'),
+            (2, 'La corruption et Arévalo', 'Une démocratie que des élites corrompues ont tenté de bloquer.'),
+            (3, 'La migration vers les États-Unis', 'Pauvreté, violence et départs massifs.'),
         ]),
     ]),
     ('sv', 'Salvador', 'SV', [
-        ('Histoire', [
-            (1, "L'histoire du Salvador", 'Du café aux oligarchies : un pays très inégal.'),
-            (2, 'La guerre civile (1980-1992)', 'Douze ans de conflit et les accords de paix.'),
-        ]),
         ('Violence et pouvoir', [
-            (3, 'Les maras et la violence', "MS-13, Barrio 18 : l'un des pays les plus meurtriers."),
-            (4, "Nayib Bukele et le régime d'exception", 'Une répression massive qui fait chuter les homicides.'),
-            (5, 'Le CECOT et les prisons', "La plus grande prison d'Amérique et les critiques des ONG."),
+            (1, 'La guerre civile du Salvador', 'Douze ans de conflit et les accords de 1992.'),
+            (2, 'Les maras', 'MS-13 et Barrio 18 : des gangs qui tenaient des quartiers entiers.'),
+            (3, 'Bukele et le modèle sécuritaire', 'Une répression massive qui fait chuter les homicides.'),
         ]),
-        ('Économie', [
-            (6, 'Le bitcoin et les paris économiques de Bukele', 'Une monnaie légale puis un recul face au FMI.'),
+    ]),
+    ('do', 'République dominicaine', 'DO', [
+        ('Société et économie', [
+            (1, 'Haïti et la frontière', 'Une île, deux pays et un mur en construction.'),
+            (2, 'Le tourisme et la croissance', "L'une des économies les plus dynamiques des Caraïbes."),
+            (3, 'La diaspora dominicaine', 'Des millions de Dominicains à l’étranger et leurs envois d’argent.'),
+        ]),
+    ]),
+    ('ni', 'Nicaragua', 'NI', [
+        ('Révolution et pouvoir', [
+            (1, 'La révolution sandiniste', 'La chute de Somoza et la décennie des sandinistes.'),
+            (2, 'Ortega, dictature et répression', "D'un héros de la révolution à un régime familial."),
+        ]),
+    ]),
+    ('hn', 'Honduras', 'HN', [
+        ('Société et politique', [
+            (1, 'La violence et la migration', 'Gangs, pauvreté et caravanes vers les États-Unis.'),
+            (2, 'Coups d’État et instabilité', 'Du putsch de 2009 à une démocratie fragile.'),
+        ]),
+    ]),
+    ('pa', 'Panama', 'PA', [
+        ('Canal et finance', [
+            (1, 'Le canal de Panama', 'Un passage mondial entre les États-Unis et la Chine.'),
+            (2, 'Le paradis fiscal', "Panama Papers : un centre financier qui attire l'argent opaque."),
+        ]),
+    ]),
+    ('cr', 'Costa Rica', 'CR', [
+        ('Une exception', [
+            (1, 'Une démocratie sans armée', "L'armée abolie en 1948 et une stabilité rare."),
+            (2, 'Le modèle écologique', 'Forêts protégées, énergies renouvelables et tourisme durable.'),
+        ]),
+    ]),
+    ('uy', 'Uruguay', 'UY', [
+        ('Démocratie et dictature', [
+            (1, 'La dictature militaire en Uruguay', '1973-1985 : répression et prisonniers politiques.'),
+            (2, 'Le modèle démocratique et social', 'Mujica, cannabis, mariage pour tous : un pays pionnier.'),
+        ]),
+    ]),
+    ('py', 'Paraguay', 'PY', [
+        ('Politique et économie', [
+            (1, 'Stroessner et le parti Colorado', 'Trente-cinq ans de dictature et un parti toujours au pouvoir.'),
+            (2, 'Le soja et l’énergie hydroélectrique', 'Deux richesses qui font vivre le pays.'),
         ]),
     ]),
 ]
+
+# Cadrage (object-position) des images qui coupent une tête avec le cadrage par défaut « 50% 40% ».
+CADRAGE = {('co', 5): '40% 12%'}
 
 IMAGES = {
     'es': {1: 'Espagne/images/histoire-rendition-grenade.webp', 2: 'Espagne/images/franquisme-guernica-1937.webp',
@@ -391,17 +323,16 @@ IMAGES = {
            9: ACT + 'cuba-crise-aout-2026.webp'},
     'ar': {1: 'Argentine/images/histoire-heros.webp', 2: 'Argentine/images/peronisme-heros.webp', 3: 'Argentine/images/dictature-heros.webp', 4: 'Argentine/images/madre-plaza-de-mayo.webp', 5: 'Argentine/images/inegalites-heros.webp', 6: 'Argentine/images/femmes-heros.webp', 7: 'Argentine/images/crises-heros.webp', 8: 'Argentine/images/milei-heros.webp', 9: 'Argentine/images/mercosur-heros.webp'},
     'cl': {1: 'Chili/images/histoire-heros.webp', 2: 'Chili/images/allende-partisans.webp', 3: 'Chili/images/dictature-heros.webp', 4: 'Chili/images/modele-heros.webp', 5: 'Chili/images/inegalites-heros.webp', 6: 'Chili/images/estallido-heros.webp', 7: 'Chili/images/mapuche-heros.webp', 8: 'Chili/images/transition-heros.webp', 9: 'Chili/images/constitution-heros.webp', 10: 'Chili/images/boric-heros.webp'},
-    've': {1: 'Venezuela/images/histoire-heros.webp', 2: 'Venezuela/images/chavisme-heros.webp', 3: 'Venezuela/images/petrole-heros.webp', 4: 'Venezuela/images/maduro-heros.webp', 5: 'Venezuela/images/repression-heros.webp', 6: 'Venezuela/images/apres-heros.webp', 7: 'Venezuela/images/crise-heros.webp', 8: 'Venezuela/images/migration-heros.webp', 9: 'Venezuela/images/sanctions-heros.webp'},
-    'co': {3: ACT + 'co-diez-anos-acuerdo-de-paz-2026.webp', 7: ACT + 'colombie-ambassade-jerusalem-petro.webp', 8: ACT + 'colombie-virage-securitaire.webp'},
-    'pe': {4: ACT + 'perou-elections.webp'},
-    'bo': {6: ACT + 'bolivie-politique.webp'},
-    'gt': {6: ACT + 'guatemala-politique.webp'},
-    'do': {3: ACT + 'rd-immigration.webp'},
-    'ec': {5: ACT + 'equateur-rubio-offensive-narcotrafiquants.webp'},
-    'cr': {5: ACT + 'costa-rica-cacco-megaprison.webp'},
-    'pa': {5: ACT + 'panama-canal-hongkong.webp'},
-    'ni': {}, 'uy': {}, 'py': {}, 'hn': {},
-    'sv': {4: ACT + 'el-salvador-bukele-candidature-troisieme-mandat-2027.webp', 5: ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp'},
+    've': {1: 'Venezuela/images/histoire-heros.webp', 2: 'Venezuela/images/chavisme-heros-2.webp', 3: 'Venezuela/images/petrole-heros.webp', 4: 'Venezuela/images/maduro-heros.webp', 5: 'Venezuela/images/repression-heros.webp', 6: 'Venezuela/images/apres-heros.webp', 7: 'Venezuela/images/crise-heros.webp', 8: 'Venezuela/images/migration-heros.webp', 9: 'Venezuela/images/sanctions-heros.webp'},
+    'co': {1: 'Colombie/images/conflit-heros.webp', 2: 'Colombie/images/narco-heros.webp', 3: 'Colombie/images/paix-heros.webp', 4: 'Colombie/images/petro-heros.webp', 5: 'Colombie/images/virage-heros.webp'},
+    'pe': {3: ACT + 'perou-elections.webp'},
+    'bo': {3: ACT + 'bolivie-politique.webp'},
+    'gt': {2: ACT + 'guatemala-politique.webp'},
+    'do': {1: ACT + 'rd-immigration.webp'},
+    'ec': {2: ACT + 'equateur-rubio-offensive-narcotrafiquants.webp'},
+    'pa': {1: ACT + 'panama-canal-hongkong.webp'},
+    'cr': {}, 'ni': {}, 'uy': {}, 'py': {}, 'hn': {},
+    'sv': {2: ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp', 3: ACT + 'el-salvador-bukele-candidature-troisieme-mandat-2027.webp'},
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
 SUJETS = [
