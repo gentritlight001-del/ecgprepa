@@ -1979,6 +1979,11 @@ propriétaire (règle « maquette d'abord », section 1).
     `svmaras`, `svbukele`, images `Salvador/images/`, `une={'sv': 3}`. Périmètres : la guerre (01) des racines à la mémoire ; les
     maras (02) de Los Angeles à la répression de 2022 ; Bukele (03) son pouvoir et l'économie, sans refaire le grand sujet « La
     tentation Bukele ». À actualiser : procès d'El Mozote, procès collectifs, élection du 28 février 2027, chiffres d'économie.
+    **République dominicaine, les 3 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules
+    `dohaiti`, `dotourisme`, `dodiaspora`, images `Republique-dominicaine/images/`, `une={'do': 3}`. Périmètres : Haïti (01) de
+    l'histoire commune au massacre de 1937, à la nationalité, au mur et aux expulsions ; la croissance (02) tourisme, zones
+    franches, or, pauvreté et limites ; la diaspora (03) départs, New York, Espagne, remesas, vote, influence. À actualiser :
+    expulsions, mur, droits de douane américains, croissance, pauvreté, remesas, visiteurs.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
