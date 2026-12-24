@@ -5,6 +5,8 @@
    Chargé avec ?v=<minute> (cache de Cloudflare, voir CLAUDE.md). */
 window.ECG_THEMES = {
   anglais: [
+    { date: "2026-12-24", titre: "Catherine Pollard nommée à la tête de l'ONU par intérim", phrases: 5, media: "franceinfo",
+      cartes: ["549e320c98", "81105a6063", "df55340f75"], aides: 8 },
     { date: "2026-12-21", titre: "Thaïlande : plus de 120 migrants sur une île déserte", phrases: 5, media: "franceinfo",
       cartes: ["e64bd1705c"], aides: 8 },
     { date: "2026-12-20", titre: "Au Chili, une mine de cuivre arrêtée après une pollution", phrases: 5, media: "Le Figaro",
