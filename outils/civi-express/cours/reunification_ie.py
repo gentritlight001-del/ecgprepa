@@ -199,12 +199,12 @@ MOTS = [('reunification', 'la réunification'), ('a border poll', 'un référend
         ('unionist', 'unioniste'), ('nationalist', 'nationaliste'), ('the electorate', "l'électorat"),
         ('a referendum', 'un référendum'), ('devolution', 'la dévolution'), ('a majority', 'une majorité'), ('the undecided', 'les indécis')]
 
-ARTICLE = dict(href='../../../../actualites/en/articles/uk-first-ministers-independence-cardiff-2026.html', img=A + 'uk-first-ministers-independence-cardiff-2026.webp',
-  alt=("Trois portraits côte à côte des dirigeants gallois, nord-irlandaise et écossais", "Three portraits side by side of the Welsh, Northern Irish and Scottish leaders"),
-  meta=("Royaume-Uni · septembre 2026", "United Kingdom · September 2026"),
-  titre=("Indépendance : les First Ministers d'Écosse, du Pays de Galles et d'Irlande du Nord réunis à Cardiff", "Independence: the First Ministers of Scotland, Wales and Northern Ireland meet in Cardiff"),
-  resume=("Le 14 septembre 2026, trois dirigeants favorables à l'indépendance signent un <strong>protocole d'accord</strong>, une première depuis la dévolution.",
-          "On 14 September 2026 three leaders in favour of independence sign a <strong>memorandum</strong>, a first since devolution."))
+ARTICLE = dict(href='../../../../actualites/en/articles/trump-visite-irlande-2026.html', img=A + 'trump-visite-irlande-2026.webp',
+  alt=("Deux hommes en costume se serrent la main devant un drapeau irlandais et un drapeau américain", "Two men in suits shake hands in front of an Irish flag and a US flag"),
+  meta=("Irlande · septembre 2026", "Ireland · September 2026"),
+  titre=("Entre golf et diplomatie : la visite mouvementée de Donald Trump en Irlande", "Between golf and diplomacy: Donald Trump's eventful visit to Ireland"),
+  resume=("Les 12 et 13 septembre 2026, Donald Trump est reçu à <strong>Dublin</strong> et relance le débat sur l'unité de l'île.",
+          "On 12 and 13 September 2026 Donald Trump is received in <strong>Dublin</strong> and revives the debate on the island's unity."))
 
 SOURCES = [
   (("2026", "2026"), 'Irish Times', '#e7eefb', '#25509a',
