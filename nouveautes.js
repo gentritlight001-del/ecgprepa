@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "humanite",
+"rubrique": "Humanité",
+"meta": "Cours 3",
+"titre": "Le devoir d'humanité",
+"url": "humanite/cours-humanite/Cours/cours3.html",
+"image": "humanite/cours-humanite/Cours/images/samaritain-van-gogh.webp",
+"date": "2026-12-24T17:26:38+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "ONU",
@@ -1946,16 +1955,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/les-ambassadeurs-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T09:45:01+00:00"
-},
-{
-"t": "humanite",
-"rubrique": "Humanité",
-"meta": "Art",
-"titre": "Tank Man",
-"url": "humanite/art/tank-man.html",
-"image": "humanite/art/images/tank-man-oeuvre.webp",
-"portrait": false,
-"date": "2026-10-20T09:39:29+00:00"
 },
 {
 "t": "fr",

@@ -130,7 +130,7 @@ def visuel_de(rel, contenu):
 def cours_de(rel, contenu):
     """Cours d'Humanité : (« Cours N », image du héros, couleur, « L'Humanité · 2e année »), sinon None."""
     m = re.search(r'cours-humanite/Cours/cours(\d+)\.html$', rel)
-    img = re.search(r'<div class="ch-hero-media"><img src="([^"]+)"', contenu)
+    img = re.search(r'<div class="ch-hero-media"[^>]*>(?:<div[^>]*>)?<img src="([^"]+)"', contenu)
     if not m or not img:
         return None
     chemin = os.path.normpath(os.path.join(RACINE, os.path.dirname(rel), img.group(1)))
