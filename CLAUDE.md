@@ -1936,7 +1936,10 @@ propriétaire (règle « maquette d'abord », section 1).
     institutions depuis 2026 (le grand sujet « Le Venezuela après Maduro » reste à part), la crise (07) l'économie, la migration
     (08), les sanctions (09). À actualiser : transition et calendrier électoral, libérations de prisonniers, inflation et PIB,
     pétrole, TPS et expulsions, procès de Maduro (juin 2027), sanctions et licences.
-    Les 14 autres pays (ajoutés le 6 décembre 2026, listes de 4 à 9 fiches, descriptions **non vérifiées**) : voir `espagnol.py`. Tuiles de l'index : `SPANS` (4 par défaut, Honduras et Salvador 6).
+    **Les 13 autres pays : listes resserrées, validées par le propriétaire le 24 décembre 2026** (37 fiches au lieu de 72 : « que les
+    choses vraiment importantes », pas un sujet par détail ; à suivre aussi pour les prochaines listes) : Colombie et Pérou 5 ;
+    Bolivie, Équateur, Guatemala, Salvador, République dominicaine 3 ; Nicaragua, Honduras, Panama, Costa Rica, Uruguay, Paraguay 2.
+    Voir `espagnol.py` (et `FICHES_CIVI_GRATUITES` de `auth.js` si la première fiche d'un pays change de titre).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
