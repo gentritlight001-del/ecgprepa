@@ -17,8 +17,9 @@
    (EQUIV, contractions) ; un accent écrit oublié ou mal placé (Peru pour Perú, provoco pour provocó) coûte un quart de
    point (orthographe), sauf sur les mots qui existent avec et sans accent (el / él, esta / está…) ; ponctuation : pas
    d'espace avant ; : ! ? ni à l'intérieur des « », ¿ et ¡ en tête de question et d'exclamation.
-   Allemand : ä ö ü ß valent ae oe ue ss (un clavier sans trémas donne la même chose), nombres en lettres
-   (siebenundzwanzig), ponctuation allemande (PONCT_DE), un nom écrit en minuscule coûte un quart de point (orthographe).
+   Allemand : ae oe ue ss ou une voyelle sans tréma à la place de ä ö ü ß coûtent un quart de point (orthographe, tremas ;
+   la page du thème a des touches pour les taper), nombres en lettres (siebenundzwanzig), ponctuation allemande (PONCT_DE),
+   un nom écrit en minuscule coûte un quart de point (orthographe).
    Utilisable dans le navigateur (window.ECGThemeCorrecteur) et sous Node (outils/theme-controle.py). */
 (function (racine) {
   'use strict';
@@ -396,16 +397,57 @@
     return out;
   }
 
+  /* Allemand : ä, ö, ü et ß font partie du mot. Un mot de l'élève qui ne diffère d'un mot des traductions justes que par
+     là (fuer ou fur pour für, Massnahmen pour Maßnahmen) coûte un quart de point (orthographe) ; il est remis dans sa
+     bonne forme avant la comparaison, pour ne pas compter deux fois la même faute. Un mot écrit sans tréma dans une des
+     traductions justes n'est jamais compté. */
+  function sansTrema(w) { return w.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss'); }
+  function enAe(w) { return w.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'); }
+  function tremas(phrase, brut) {
+    if (LANGUE !== 'allemand') return { texte: brut, ortho: [] };
+    if (!phrase._tremas) {
+      var formes = {}, k1 = {}, k2 = {};
+      justes(phrase).forEach(function (j) {
+        (String(j).match(/[A-Za-zÄÖÜäöüß]+/g) || []).forEach(function (w0) {
+          var w = w0.toLowerCase(); formes[w] = 1;
+          if (!/[äöüß]/.test(w)) return;
+          (k1[sansTrema(w)] = k1[sansTrema(w)] || {})[w] = 1;
+          (k2[enAe(w)] = k2[enAe(w)] || {})[w] = 1;
+        });
+      });
+      Object.defineProperty(phrase, '_tremas', { value: { formes: formes, k1: k1, k2: k2 }, enumerable: false });
+    }
+    var D = phrase._tremas, out = [], vus = {};
+    var texte = String(brut || '').replace(/[A-Za-zÄÖÜäöüß]+/g, function (w0) {
+      var w = w0.toLowerCase();
+      if (D.formes[w] || /[äöüß]/.test(w)) return w0;
+      var c = D.k1[w] || D.k2[w];
+      var l = c ? Object.keys(c) : [];
+      if (l.length !== 1) return w0;
+      var j = l[0];
+      if (w0.charAt(0) !== w.charAt(0)) j = j.charAt(0).toUpperCase() + j.slice(1);
+      if (!vus[w]) {
+        vus[w] = 1;
+        out.push({ faux: normaliser(w0), juste: normaliser(j), affFaux: w0, affJuste: j, trema: true,
+          regle: 'En allemand, ä, ö, ü et ß font partie du mot : écrire ae, oe, ue, ss ou une voyelle sans tréma est une faute d’orthographe.' });
+      }
+      return j;
+    });
+    return { texte: texte, ortho: out };
+  }
+
   /* Corrige une phrase. Renvoie { pts, total, morceaux: [{ etat, pts, fautes, passages }], ortho, cartes,
      passagesCartes } ; les passages (texte mis en forme) servent à surligner la traduction de l'élève. */
   function corrigerPhrase(phrase, brut) {
     fixer(phrase);
     var total = (phrase.morceaux || []).reduce(function (s, m) { return s + m.pts; }, 0);
+    var tr = tremas(phrase, brut);
+    brut = tr.texte;
     var texte0 = normaliser(brut);
     if (!texte0) return { pts: 0, total: total, vide: true, ortho: [], ponct: [], cartes: [],
       morceaux: phrase.morceaux.map(function () { return { etat: 'vide', pts: 0, fautes: [] }; }) };
     var cf = corrigerFrappe(phrase, texte0), texte = cf.texte;
-    cf.ortho = cf.ortho.concat(accents(phrase, brut), majuscules(phrase, brut));
+    cf.ortho = tr.ortho.concat(cf.ortho, accents(phrase, brut), majuscules(phrase, brut));
     if (LANGUE === 'allemand') cf.ortho.forEach(function (o) { if (!o.affJuste) o.affJuste = affiche(phrase, o.juste); if (!o.affFaux) o.affFaux = affiche(phrase, o.faux, brut); });
     var morceaux = phrase.morceaux.map(function (m) {
       /* Les fautes prévues passent d'abord : « the scientists estimate » contient la bonne tournure
@@ -450,7 +492,7 @@
 
   /* Pour la note d'un passage faux (theme.js) : mot de trop et mots vraiment absents, cherchés dans la zone de la phrase de
      l'élève où devrait être le passage (entre les passages voisins reconnus). */
-  function texteEleve(phrase, brut) { fixer(phrase); return corrigerFrappe(phrase, normaliser(brut)).texte; }
+  function texteEleve(phrase, brut) { fixer(phrase); return corrigerFrappe(phrase, normaliser(tremas(phrase, brut).texte)).texte; }
   function lexiqueMorceau(m) {
     var lex = {};
     (m.ok || []).forEach(function (p) { (normaliserMotif(p).replace(/\\[a-zA-Z]/g, ' ').match(/[a-z0-9']+/g) || []).forEach(function (y) { lex[y] = 1; }); });
