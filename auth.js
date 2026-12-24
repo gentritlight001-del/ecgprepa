@@ -594,7 +594,7 @@
      par défaut, tant qu'aucun réglage manuel n'existe pour la page. Les
      pages d'accueil de chaque langue restent ouvertes. */
   var FICHES_CIVI_GRATUITES = [
-    'l-independance-et-les-peres-fondateurs', 'l-empire-britannique', 'l-histoire-du-canada', 'l-histoire-de-l-australie',
+    'l-independance-et-les-peres-fondateurs', 'l-empire-britannique', 'canada/le-federalisme-et-les-institutions', 'australie/le-systeme-politique',
     'la-grande-famine-et-la-diaspora', 'la-reconquista-l-empire-et-le-siecle-d-or', 'l-histoire-du-mexique', 'l-histoire-de-cuba',
     'l-histoire-de-l-argentine', 'l-histoire-du-chili', 'l-histoire-du-venezuela', 'le-conflit-arme-et-les-farc',
     'le-sentier-lumineux', 'evo-morales-et-les-peuples-indigenes', 'la-guerre-civile-et-le-genocide-maya',
@@ -609,8 +609,9 @@
     if (/^deuxieme_annee\/langues\/[^/]+\/sujets\//.test(id || '')) return false;
     /* Fiches express : la première fiche de chaque pays est gratuite (liste de
        outils/civi-express, fiche n° 1 de chaque pays). */
-    var m1 = /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/([^/]+)\.html$/.exec(id || '');
-    if (m1 && FICHES_CIVI_GRATUITES.indexOf(m1[1]) !== -1) return false;
+    /* Une entrée « pays/fiche » ne vise que ce pays : « le-systeme-politique » existe aussi au Royaume-Uni. */
+    var m1 = /^deuxieme_annee\/langues\/[^/]+\/([^/]+)\/([^/]+)\.html$/.exec(id || '');
+    if (m1 && (FICHES_CIVI_GRATUITES.indexOf(m1[2]) !== -1 || FICHES_CIVI_GRATUITES.indexOf(m1[1] + '/' + m1[2]) !== -1)) return false;
     return /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/.+/.test(id || '') ||
            /^deuxieme_annee\/langues\/[^/]+\/(?!index\.html$)[^/]+\.html$/.test(id || '');
   }

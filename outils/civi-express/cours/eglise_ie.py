@@ -14,7 +14,7 @@ META = dict(fichier='l-eglise-et-la-societe', dossier='irlande', fil=('Irlande',
         "l'école et le recensement de 2022, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=50,
-  kick=('Civilisation anglophone · Irlande · Fiche 07', 'Civilisation · Ireland · Fiche 07'),
+  kick=('Civilisation anglophone · Irlande · Fiche 06', 'Civilisation · Ireland · Fiche 06'),
   h1=("L'Église et la société", "The Church and society"),
   chapo=("Pendant la majeure partie du XXe siècle, l'Église catholique a dicté les règles de la vie irlandaise : école, santé, famille, morale. En trente ans, les scandales, les référendums et le recul de la pratique ont changé le pays. Ce cours montre comment l'Irlande est passée d'une société dominée par l'Église à une société plus diverse, et ce qui reste de l'ancien équilibre.",
          "For most of the 20th century the Catholic Church set the rules of Irish life: school, health, family, morality. In thirty years scandals, referendums and falling practice have changed the country. This course shows how Ireland moved from a society dominated by the Church to a more diverse one, and what remains of the old balance."),
