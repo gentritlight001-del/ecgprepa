@@ -14,7 +14,7 @@ META = dict(fichier='la-chine-l-aukus-et-l-indo-pacifique', dossier='australie',
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=50,
-  kick=('Civilisation anglophone · Australie · Fiche 10', 'Civilisation · Australia · Fiche 10'),
+  kick=('Civilisation anglophone · Australie · Fiche 05', 'Civilisation · Australia · Fiche 05'),
   h1=("La Chine, l'AUKUS et l'Indo-Pacifique", 'China, AUKUS and the Indo-Pacific'),
   chapo=("L'Australie a un dilemme : son premier client est la Chine, mais son allié est Washington. Pour se protéger, elle mise sur l'AUKUS, un pacte de sous-marins nucléaires avec les États-Unis et le Royaume-Uni, tout en cherchant à garder un dialogue avec Pékin et à gagner des amis dans le Pacifique. Ce cours suit ces choix, des sanctions de 2020 aux accords de 2026.",
          "Australia has a dilemma: its first customer is China, but its ally is Washington. To protect itself it bets on AUKUS, a nuclear-submarine pact with the United States and the United Kingdom, while seeking to keep a dialogue with Beijing and to win friends in the Pacific. This course follows these choices, from the 2020 sanctions to the 2026 agreements."),

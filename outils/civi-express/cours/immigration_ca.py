@@ -14,7 +14,7 @@ META = dict(fichier='l-immigration-et-le-multiculturalisme', dossier='canada', f
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=52,
-  kick=('Civilisation anglophone · Canada · Fiche 07', 'Civilisation · Canada · Fiche 07'),
+  kick=('Civilisation anglophone · Canada · Fiche 04', 'Civilisation · Canada · Fiche 04'),
   h1=("L'immigration et le multiculturalisme", 'Immigration and multiculturalism'),
   chapo=("Le Canada accueille chaque année des centaines de milliers de nouveaux résidents et se présente comme un pays multiculturel. Cette image est récente : jusqu'aux années 1960, sa politique favorisait les Européens et fermait la porte à beaucoup d'autres. Ce cours suit le chemin parcouru, de la taxe imposée aux Chinois en 1885 aux plafonds de 2026, quand la hausse des arrivées a fait basculer l'opinion et poussé le gouvernement à freiner.",
          "Canada welcomes hundreds of thousands of new residents every year and presents itself as a multicultural country. This image is recent: until the 1960s its policy favoured Europeans and closed the door to many others. This course follows the road travelled, from the tax imposed on the Chinese in 1885 to the 2026 caps, when the rise in arrivals tipped public opinion and pushed the government to slow down."),
