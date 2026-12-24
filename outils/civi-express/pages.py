@@ -75,7 +75,8 @@ IMAGES_EN = IMAGES = {
            13: 'canada/images/etats-unis-pont-ambassador.webp'},
     'au': {1: 'australie/images/histoire-parlement-1901.webp', 2: 'australie/images/politique-whitlam-1975.webp', 3: 'australie/images/aborigenes-uluru.webp',
            4: 'australie/images/immigration-manus-2012.webp', 5: 'australie/images/multiculturalisme-cronulla-2005.webp',
-           7: ACT + 'australia-social-media.webp', 10: ACT + 'aukus-2026.webp'},
+           6: 'australie/images/logement-sydney-cbd.webp', 7: 'australie/images/societe-afl-grand-final-2017.webp', 8: 'australie/images/economie-paraburdoo.webp',
+           9: 'australie/images/climat-fumee-sydney-2019.webp', 10: 'australie/images/chine-hmas-rankin.webp'},
     'ie': {2: 'royaume-uni/images/irlande-free-derry.webp', 3: 'royaume-uni/images/brexit-frontiere-belleek.webp',
            6: ACT + 'irlande-manifestation-data-centers-2026.webp'},
 }
@@ -322,10 +323,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES}, une={'us': 47, 'uk': 28, 'ca': 13, 'au': 5}, une_index=True,
+                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES}, une={'us': 47, 'uk': 28, 'ca': 13, 'au': 10}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
                    une_code='au',
-                   une_texte='Six chapitres et dix mots pour comprendre le multiculturalisme en Australie, de la politique de 1973 à l\'attentat de Bondi et à la commission royale de décembre 2026.',
+                   une_texte='Six chapitres et dix mots pour comprendre la politique étrangère de l\'Australie : la Chine, l\'AUKUS et les sous-marins, le Pacifique et le Quad en 2026.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
