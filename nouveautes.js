@@ -1,6 +1,42 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Australie",
+"titre": "Pacifique : l'Australie envoie 400 000 litres d'eau à Tonga, frappé par la sécheresse",
+"url": "actualites/en/articles/australia-pacific-drought-aid-el-nino-2026.html",
+"image": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
+"date": "2026-12-24T20:28:46+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Kenya",
+"titre": "Kenya : le pays est déclaré exempt d'Ebola, 42 jours après la sortie du dernier patient",
+"url": "actualites/monde/articles/kenya-fin-epidemie-ebola-2026.html",
+"image": "actualites/monde/images/kenya-fin-epidemie-ebola-2026.webp",
+"date": "2026-12-24T20:24:02+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats de combustible",
+"url": "actualites/fr/articles/france-edf-orano-contrats-combustible-nucleaire-2026.html",
+"image": "actualites/fr/images/france-edf-orano-contrats-combustible-nucleaire-2026-2.webp",
+"date": "2026-12-24T20:24:02+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : Álvarez de Toledo (PP) préside les nouvelles Cortes avec l'appui de Vox",
+"url": "actualites/es/articles/espagne-cortes-xvi-legislature-presidente-congres-2026.html",
+"image": "actualites/es/images/espagne-cortes-xvi-legislature-presidente-congres-2026.webp",
+"date": "2026-12-24T20:17:55+00:00"
+},
+{
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Cours 3",
@@ -1317,15 +1353,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-17T18:43:38+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Italie",
-"titre": "Italie : le Garante inflige 805 millions d'euros à Meta pour l'accès aux photos Android",
-"url": "actualites/monde/articles/italie-garante-meta-amende-805-millions-galerie-android-2026.html",
-"image": "actualites/monde/images/italie-garante-meta-amende-805-millions-galerie-android-2026.webp",
-"date": "2026-11-17T18:34:11+00:00"
-},
-{
 "t": "de",
 "rubrique": "Actu Allemand",
 "meta": "Suisse",
@@ -1342,15 +1369,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/canada-carney-asean-philippines-accord-commercial-2026.html",
 "image": "actualites/en/images/canada-carney-asean-philippines-accord-commercial-2026.webp",
 "date": "2026-11-14T09:49:32+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "États-Unis : la FAA cloue au sol tous les départs, une panne de communications paralyse le ciel",
-"url": "actualites/en/articles/us-faa-arret-au-sol-national-2026.html",
-"image": "actualites/en/images/us-faa-arret-au-sol-national-2026.webp",
-"date": "2026-11-14T09:38:19+00:00"
 },
 {
 "t": "es",
@@ -1542,15 +1560,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/paraguay-demission-pena-ueno-bank-2026.html",
 "image": "actualites/es/images/paraguay-demission-pena-ueno-bank-2026.webp",
 "date": "2026-11-06T15:05:17+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Cuba",
-"titre": "Cuba : de nouvelles sanctions américaines",
-"url": "actualites/es/articles/cuba-sanctions-petrole-materiel-militaire-2026.html",
-"image": "actualites/es/images/cuba-sanctions-petrole-materiel-militaire-2026.webp",
-"date": "2026-11-06T14:57:07+00:00"
 },
 {
 "t": "de",
