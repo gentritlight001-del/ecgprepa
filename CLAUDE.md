@@ -1958,6 +1958,12 @@ propriétaire (règle « maquette d'abord », section 1).
     Keiko Fujimori, affaire de Chancay au Tribunal constitutionnel, droits de douane américains, chiffres de l'or illégal.
     L'article `perou-second-tour` dit à tort Keiko « condamnée en 2023 » (le Tribunal constitutionnel a archivé le dossier en
     octobre 2025 sans procès).
+    **Bolivie, les 3 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `boevo`,
+    `bogaz`, `bofinmas`, images `Bolivie/images/`, `une={'bo': 3}`. Périmètres : Morales (01) le personnage, la Constitution,
+    la crise de 2019 et sa situation actuelle ; gaz et lithium (02) la rente, son déclin, la crise des dollars et le lithium ;
+    la fin du MAS (03) la guerre Morales-Arce, l'élection de 2025, le gouvernement Paz et 2026. À actualiser : mandats d'arrêt
+    contre Morales, inflation, taux de change, revues du FMI, loi du lithium et contrats CBC / Uranium One, procès d'Arce.
+    L'article du site `bolivie-politique` (avril 2026) parle des élections de 2025 comme à venir : incohérent.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
