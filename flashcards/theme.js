@@ -206,13 +206,25 @@
         return '<div class="t2-ph' + ((brouillon[i] || '').trim() ? ' ecrite' : '') + '"><div class="t2-ph-g"><div class="t2-ph-n"><b aria-hidden="true">' + (i + 1) + '</b>' + t('Phrase ' + (i + 1) + ' · ' + note(pts) + ' points') + '</div>' +
           '<p class="t2-ph-fr">' + texteFr(p, courant.langue) + '</p>' +
           (aides.length ? '<div class="t2-aides">' + aides.map(function (a, k) { return aide(a, i + '-' + k, rev, L); }).join('') + '</div>' : '') + '</div>' +
-          '<label for="th-r' + i + '">' + t('Ta traduction') + '<textarea id="th-r' + i + '" data-i="' + i + '" rows="4" lang="' + L.lang + '" spellcheck="false" autocomplete="off" autocapitalize="sentences" placeholder="Écris ta traduction…">' + esc(brouillon[i] || '') + '</textarea></label></div>';
+          '<label for="th-r' + i + '">' + t('Ta traduction') + '<textarea id="th-r' + i + '" data-i="' + i + '" rows="4" lang="' + L.lang + '" spellcheck="false" autocomplete="off" autocapitalize="sentences" placeholder="Écris ta traduction…">' + esc(brouillon[i] || '') + '</textarea>' + touches(courant.langue) + '</label></div>';
       }).join('') +
       '<div class="t2-envoi"><span id="t2-ecrites"></span><button type="button" class="t2-btn" data-a="corriger">Corriger mon thème</button></div>' +
       '<p class="t2-vide" style="font-size:13px;margin-top:-10px">' + t('Une seule correction : relis-toi avant. Ta note est gardée ' + (connecte() ? 'dans ton compte.' : 'dans ce navigateur.')) + '</p>' +
       precedents();
     app.innerHTML = html;
     compteEcrites();
+    /* Touches des lettres propres à la langue : le caractère s'écrit là où est le curseur, sans quitter la case */
+    app.querySelectorAll('.t2-touches button').forEach(function (b) {
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var z = b.closest('.t2-ph').querySelector('textarea');
+        var d = z.selectionStart != null ? z.selectionStart : z.value.length, f = z.selectionEnd != null ? z.selectionEnd : d;
+        z.focus();
+        z.setRangeText(b.getAttribute('data-car'), d, f, 'end');
+        z.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
     app.querySelectorAll('textarea').forEach(function (z) {
       z.addEventListener('input', function () {
         var b = lire('ecg-theme-brouillon:' + courant.cle) || [];
@@ -221,6 +233,16 @@
         compteEcrites();
       });
     });
+  }
+
+  /* Lettres et signes qu'un clavier français n'a pas : une rangée de touches sous chaque case (allemand). Une lettre tapée
+     sans tréma est une faute d'orthographe (theme-correcteur.js, tremas). */
+  var TOUCHES = { allemand: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü', '„', '“'] };
+  function touches(langue) {
+    var l = TOUCHES[langue];
+    if (!l) return '';
+    return '<span class="t2-touches" role="group" aria-label="' + t('Lettres allemandes') + '">' +
+      l.map(function (c) { return '<button type="button" data-car="' + esc(c) + '" aria-label="' + t('Écrire ' + c) + '">' + esc(c) + '</button>'; }).join('') + '</span>';
   }
 
   /* ─── Correction ─── */
