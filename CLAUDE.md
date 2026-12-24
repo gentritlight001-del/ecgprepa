@@ -1969,6 +1969,12 @@ propriétaire (règle « maquette d'abord », section 1).
     la rupture avec Moreno et les procès ; la violence (02) cocaïne, gangs, Noboa et abus ; le pétrole (03) Texaco, la CONAIE,
     la consultation, Yasuní. À actualiser : suspension de la Révolution citoyenne, états d'exception et homicides, pourcentage
     de puits fermés au Yasuní, ronda Suroriente.
+    **Guatemala, les 3 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, les autres Premium, FR / ES) : modules `gtguerre`,
+    `gtcorruption`, `gtmigration`, images `Guatemala/images/`, `une={'gt': 3}`. Périmètres : la guerre (01) de 1954 à la justice
+    d'aujourd'hui ; la corruption (02) la CICIG, Porras et Arévalo ; la migration (03) les départs, les remesas et les expulsions.
+    À actualiser : procès pour génocide en attente, état de siège, élections de 2027, remesas et expulsions. L'article du site
+    `guatemala-politique` contient des erreurs (il annonce une procureure « Luz Pérez » nommée en novembre 2024, alors que Consuelo
+    Porras est restée jusqu'en mai 2026, remplacée par Gabriel García Luna) : la fiche 02 ne le lie pas.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar

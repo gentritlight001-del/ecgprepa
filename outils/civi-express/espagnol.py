@@ -328,7 +328,7 @@ IMAGES = {
     'pe': {1: 'Perou/images/sendero-memorial.webp', 2: 'Perou/images/fuji-heros.webp', 3: 'Perou/images/crise-heros.webp',
            4: 'Perou/images/ineg-heros.webp', 5: 'Perou/images/mines-heros.webp'},
     'bo': {1: 'Bolivie/images/evo-visage.webp', 2: 'Bolivie/images/gaz-heros.webp', 3: 'Bolivie/images/mas-heros.webp'},
-    'gt': {2: ACT + 'guatemala-politique.webp'},
+    'gt': {1: 'Guatemala/images/guerre-heros.webp', 2: 'Guatemala/images/corruption-investiture.webp', 3: 'Guatemala/images/migration-heros.webp'},
     'do': {1: ACT + 'rd-immigration.webp'},
     'ec': {1: 'Equateur/images/correa-carte.webp', 2: 'Equateur/images/violence-heros.webp', 3: 'Equateur/images/petrole-heros.webp'},
     'pa': {1: ACT + 'panama-canal-hongkong.webp'},
