@@ -1,0 +1,217 @@
+"""Cours complet « Le Brexit vu de Dublin » (fiche 03 de l'Irlande), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py brexit_ie` (suffixe _ie).
+Périmètre : ce que le Brexit change pour la République d'Irlande (voisin, frontière, commerce, diplomatie).
+Ni le référendum de 2016 en général (fiche 13 du Royaume-Uni), ni le protocole vu de Belfast (fiche 11 du Royaume-Uni), ni la réunification (fiche 04).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-brexit-vu-de-dublin', dossier='irlande', fil=('Irlande', 'Brexit vu de Dublin'),
+  titre=("Le Brexit vu de Dublin · Civilisation anglophone", "Brexit seen from Dublin · English-speaking civilisation"),
+  og="Le Brexit vu de Dublin", photo=IM + 'brexit-frontiere-belleek.webp', pays='Irlande', accent='#2a5ea8', gauche=4,
+  desc=("Cours complet sur l'Irlande : pourquoi le Brexit touche autant Dublin, la frontière, le cadre de Windsor, le commerce avec le Royaume-Uni "
+        "et le rapprochement de 2026, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=50,
+  kick=('Civilisation anglophone · Irlande · Fiche 03', 'Civilisation · Ireland · Fiche 03'),
+  h1=("Le Brexit vu de Dublin", "Brexit seen from Dublin"),
+  chapo=("Aucun pays de l'Union européenne n'a autant à perdre du Brexit que l'Irlande : seule frontière terrestre avec le Royaume-Uni, premier voisin commercial, même zone de voyage depuis un siècle. Ce cours explique comment Dublin a vécu la sortie, ce qui a changé sur la frontière et dans les échanges, et pourquoi le rapprochement de 2026 le concerne directement.",
+         "No European Union country has as much to lose from Brexit as Ireland: the only land border with the United Kingdom, the nearest trading neighbour, the same travel area for a century. This course explains how Dublin lived through the exit, what changed on the border and in trade, and why the 2026 rapprochement concerns it directly."),
+  quote=("« C'est un bon jour pour la Grande-Bretagne, et c'est un bon jour pour <span style=\"white-space: nowrap\">l'Europe. »</span>",
+         "“It's a good day for Britain, and it's a good day for <span style=\"white-space: nowrap\">Europe.”</span>"),
+  qsrc=("Andy Burnham, Premier ministre britannique, à Bruxelles, 20 novembre 2026 (traduit)", "Andy Burnham, British Prime Minister, in Brussels, 20 November 2026"),
+  img=IM + 'brexit-frontiere-belleek.webp', pos='50% 50%',
+  alt=("Une route ordinaire avec des panneaux de limitation de vitesse et une station-service, à la frontière irlandaise", "An ordinary road with speed limit signs and a petrol station at the Irish border"),
+  cap=("Belleek, comté de Fermanagh : une route ordinaire, sans aucun contrôle, à la frontière avec la République d'Irlande. Depuis la paix, on la franchit sans le savoir.", "Belleek, County Fermanagh: an ordinary road, with no checks at all, at the border with the Republic of Ireland. Since the peace, one crosses it without knowing."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une dépendance réciproque", "A mutual dependence"), ("L'économie, la paix et les habitudes de vie des deux îles sont liées : le Brexit menace tout cela d'un coup.", "The economies, the peace and the daily habits of the two islands are linked: Brexit threatens all of it at once.")),
+    (("Une frontière déplacée", "A border moved"), ("Pour éviter une frontière sur l'île, les contrôles passent en mer d'Irlande : c'est le cadre de Windsor.", "To avoid a border on the island, the checks move into the Irish Sea: that is the Windsor Framework.")),
+    (("Un rapprochement qui aide Dublin", "A rapprochement that helps Dublin"), ("Les accords de 2026 entre Londres et Bruxelles réduisent les frictions dont l'Irlande souffre le plus.", "The 2026 agreements between London and Brussels reduce the frictions from which Ireland suffers most.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Un voisin plus qu'un partenaire", "A neighbour more than a partner"),
+  subs=[
+    (("Une zone de voyage plus ancienne que l'Union", "A travel area older than the Union"),
+     ["Entre l'Irlande et le Royaume-Uni existe depuis les années 1920 une zone de voyage commune : on circule sans passeport, on peut vivre et travailler de l'autre côté, avec des droits proches de ceux des citoyens. Cet arrangement ne dépend pas de l'Union européenne. Il a survécu à l'indépendance, aux guerres et au Brexit, et reste une <strong>base</strong> des relations.",
+      "Between Ireland and the United Kingdom a common travel area has existed since the 1920s: people move without passports, and can live and work on the other side with rights close to those of citizens. The arrangement does not depend on the European Union. It survived independence, wars and Brexit, and remains a <strong>foundation</strong> of the relationship."]),
+    (("Entrés ensemble en Europe", "Joined Europe together"),
+     ["Le 1er janvier 1973, l'Irlande et le Royaume-Uni rejoignent ensemble la Communauté européenne. Pour Dublin, c'est une libération : pour la première fois, elle négocie à Bruxelles à égalité avec Londres, et elle diversifie son commerce, jusque-là tourné vers le voisin. Pendant près d'un demi-siècle, les deux pays sont membres du même <strong>club</strong>, ce qui adoucit leurs différends.",
+      "On 1 January 1973 Ireland and the United Kingdom join the European Community together. For Dublin it is a liberation: for the first time it negotiates in Brussels as an equal of London, and it diversifies its trade, until then turned towards its neighbour. For nearly half a century the two countries are members of the same <strong>club</strong>, which softens their disagreements."]),
+    (("Une paix qui s'appuie sur l'Europe", "A peace that leans on Europe"),
+     ["L'appartenance commune à l'Union a aidé la paix en Irlande du Nord. Quand la frontière a cessé d'être un lieu de contrôle, une identité irlandaise ou britannique pouvait s'exprimer sans que personne n'ait à choisir. Les accords de 1998 supposent que les deux pays sont dans le même espace européen. C'est pourquoi Dublin voit dans le Brexit une menace pour la <strong>paix</strong>, avant même l'économie.",
+      "Common membership of the Union helped the peace in Northern Ireland. When the border stopped being a place of control, an Irish or a British identity could be expressed without anyone having to choose. The 1998 agreements assume that both countries are in the same European space. That is why Dublin sees Brexit as a threat to the <strong>peace</strong>, even before the economy."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-frontiere-panneau.webp', ("Une petite route de campagne bordée de haies, avec un panneau rond limité à 80", "A small country road lined with hedges, with a round sign limiting speed to 80"),
+       ("Une route de frontière : seul le panneau en km/h la distingue du Nord, où l'on compte en miles.", "A border road: only the sign in km/h sets it apart from the North, where speeds are in miles.")),
+    ('texte', ("Une frontière de 500 km", "A 500 km border"),
+       [("La frontière compte plus de <b>200</b> points de passage, souvent de simples routes de campagne.", "The border has more than <b>200</b> crossing points, often simple country roads.")],
+       ("Gouvernement d'Irlande", "Government of Ireland")),
+    ('texte', ("Un traité de 1998", "A 1998 treaty"),
+       [("L'accord du Vendredi saint est signé le <b>10 avril 1998</b>, puis ratifié par référendum le 22 mai.", "The Good Friday Agreement is signed on <b>10 April 1998</b>, then ratified by referendum on 22 May.")],
+       ("Gouvernements britannique et irlandais", "British and Irish governments")),
+  ],
+  ret=("Avant 2016, l'Irlande et le Royaume-Uni partagent une zone de voyage, un club européen et une paix qui s'appuie sur les deux : le Brexit rompt ce lien.",
+       "Before 2016 Ireland and the United Kingdom share a travel area, a European club and a peace that rests on both: Brexit breaks that link."),
+),
+dict(
+  t=("2016-2019 : le choc et la crainte d'une frontière", "2016-2019: the shock and the fear of a border"),
+  subs=[
+    (("Un vote qui surprend Dublin", "A vote that surprises Dublin"),
+     ["Le 23 juin 2016, les Britanniques votent pour quitter l'Union avec 52 % des voix. En Irlande du Nord, une majorité a voté pour rester. À Dublin, le gouvernement n'avait pas préparé de plan précis, tant le résultat paraissait improbable. Il comprend vite que l'Irlande est le pays membre le plus exposé, parce qu'elle partage son <strong>île</strong> avec la partie du Royaume-Uni la plus fragile.",
+      "On 23 June 2016 the British vote to leave the Union with 52% of the votes. In Northern Ireland a majority voted to remain. In Dublin the government had no precise plan ready, so unlikely did the result seem. It quickly understands that Ireland is the member state most exposed, because it shares its <strong>island</strong> with the most fragile part of the United Kingdom."]),
+    (("Pas de frontière dure : la ligne rouge de Dublin", "No hard border: Dublin's red line"),
+     ["Pour les Irlandais, une frontière dure, avec postes de douane et caméras, rappellerait les Troubles et pourrait relancer la violence. Dublin en fait sa priorité absolue, et obtient que les Vingt-Sept la reprennent à leur compte. Les négociateurs européens répètent que l'Irlande n'est pas un problème isolé mais un enjeu de solidarité entre <strong>États membres</strong>. Cette solidarité devient la force de Dublin.",
+      "For the Irish a hard border, with customs posts and cameras, would recall the Troubles and could restart violence. Dublin makes it its absolute priority, and obtains that the Twenty-Seven adopt it as their own. European negotiators repeat that Ireland is not an isolated problem but a matter of solidarity between <strong>member states</strong>. That solidarity becomes Dublin's strength."]),
+    (("Le « backstop » et trois ans d'impasse", "The “backstop” and three years of deadlock"),
+     ["Le « backstop » est une solution de secours : si aucun accord commercial n'évite la frontière, le Royaume-Uni reste dans une union douanière avec l'Union. Il est inscrit dans l'accord de Theresa May, que les Communes rejettent trois fois en 2019. Pour les brexiteurs, il enferme le pays dans les règles européennes. Pour Dublin, il est l'<strong>assurance</strong> d'une frontière ouverte.",
+      "The “backstop” is a fallback solution: if no trade agreement avoids a border, the United Kingdom stays in a customs union with the Union. It is written into Theresa May's agreement, which the Commons rejects three times in 2019. For Brexiteers it locks the country into European rules. For Dublin it is the <strong>insurance</strong> of an open border."]),
+  ],
+  side=[
+    ('lignes', ("Le vote en Irlande du Nord", "The vote in Northern Ireland"),
+       [(("Rester", "Remain"), ("56 %", "56%"), 56, '#2a5ea8'), (("Partir", "Leave"), ("44 %", "44%"), 44, '#b3282d')],
+       ("Référendum du 23 juin 2016", "23 June 2016 referendum")),
+    ('texte', ("Trois votes pour rien", "Three votes for nothing"),
+       [("Les Communes rejettent l'accord de May le <b>15 janvier</b>, le 12 mars et le 29 mars 2019.", "The Commons rejects May's agreement on <b>15 January</b>, 12 March and 29 March 2019.")],
+       ("Parlement britannique", "UK Parliament")),
+    ('fig', IM + 'brexit-no-border.webp', ("Des manifestants tiennent des pancartes jaunes « No border, no barrier. Respect the remain vote »", "Protesters hold yellow signs “No border, no barrier. Respect the remain vote”"),
+       ("Des manifestants refusent toute frontière dure et défendent le vote pour rester.", "Protesters reject any hard border and defend the vote to remain.")),
+  ],
+  ret=("Le Brexit prend Dublin de court, mais l'Irlande obtient que la frontière ouverte devienne une exigence de toute l'Union.",
+       "Brexit catches Dublin off guard, but Ireland gets an open border adopted as a demand of the whole Union."),
+),
+dict(
+  t=("Le protocole et le cadre de Windsor : une frontière en mer", "The protocol and the Windsor Framework: a border at sea"),
+  subs=[
+    (("Le compromis de 2019 et le protocole", "The 2019 compromise and the protocol"),
+     ["En octobre 2019, Boris Johnson et l'Union s'accordent sur un nouveau texte : le protocole sur l'Irlande du Nord. L'Irlande du Nord reste dans le marché unique pour les marchandises et applique le code des douanes de l'Union. Les contrôles se font donc dans les ports d'Irlande du Nord, en mer d'Irlande. L'île garde ainsi une frontière <strong>invisible</strong>.",
+      "In October 2019 Boris Johnson and the Union agree on a new text, the Protocol on Northern Ireland, which replaces Theresa May's backstop. Northern Ireland stays in the single market for goods and applies the Union's customs code. Checks are therefore made in Northern Ireland's ports, in the Irish Sea, on goods coming from Great Britain. The island thus keeps an <strong>invisible</strong> border."]),
+    (("Les unionistes se sentent séparés du Royaume-Uni", "Unionists feel cut off from the United Kingdom"),
+     ["Les unionistes nord-irlandais rejettent ce protocole : une frontière entre l'Irlande du Nord et la Grande-Bretagne, disent-ils, les sépare du reste de leur pays. Le principal parti unioniste, le DUP, refuse de siéger au gouvernement local. L'Assemblée de Belfast reste paralysée près de deux ans, de février 2022 à février 2024. Dublin observe avec <strong>inquiétude</strong>.",
+      "Northern Irish unionists reject this protocol: a border between Northern Ireland and Great Britain, they say, cuts them off from the rest of their country. The main unionist party, the DUP, refuses to sit in the local government. The Belfast Assembly stays paralysed for nearly two years, from February 2022 to February 2024. Dublin watches with <strong>concern</strong>."]),
+    (("Le cadre de Windsor, février 2023", "The Windsor Framework, February 2023"),
+     ["Le 27 février 2023, Rishi Sunak et Ursula von der Leyen annoncent le cadre de Windsor. Il crée des voies vertes pour les marchandises qui restent en Irlande du Nord et un « frein » permettant à des députés de Stormont de contester certaines règles européennes. Ses voies rapides allègent les contrôles et le texte est <strong>largement accepté</strong>, même si une minorité unioniste le rejette encore.",
+      "On 27 February 2023 Rishi Sunak and Ursula von der Leyen announce the Windsor Framework. It creates green lanes for goods that stay in Northern Ireland and a “brake” allowing members of Stormont to challenge some European rules. Its fast lanes ease checks and the text is <strong>widely accepted</strong>, even though a unionist minority still rejects it."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-windsor.webp', ("Une femme en veste vert olive et un homme en costume sombre se serrent la main devant un bâtiment de briques", "A woman in an olive-green jacket and a man in a dark suit shake hands in front of a brick building"),
+       ("Rishi Sunak accueille Ursula von der Leyen : ils présentent ensemble le cadre de Windsor, le 27 février 2023.", "Rishi Sunak welcomes Ursula von der Leyen: together they present the Windsor Framework on 27 February 2023.")),
+    ('texte', ("Un « frein » de Stormont", "A Stormont “brake”"),
+       [("Trente députés d'au moins deux partis peuvent <b>suspendre</b> l'application d'une nouvelle règle européenne.", "Thirty members from at least two parties can <b>suspend</b> the application of a new European rule.")],
+       ("Cadre de Windsor", "Windsor Framework")),
+    ('texte', ("Un ministère paralysé", "A paralysed government"),
+       [("Le gouvernement local est <b>suspendu</b> pendant 24 mois, de 2022 à 2024.", "The local government is <b>suspended</b> for 24 months, from 2022 to 2024.")],
+       ("Assemblée d'Irlande du Nord", "Northern Ireland Assembly")),
+  ],
+  ret=("Le protocole puis le cadre de Windsor déplacent la frontière en mer d'Irlande : c'est le prix que paient Londres et Belfast pour garder l'île ouverte.",
+       "The protocol and then the Windsor Framework move the border into the Irish Sea: the price London and Belfast pay to keep the island open."),
+),
+dict(
+  t=("Le commerce : moins de Royaume-Uni, plus de monde", "Trade: less United Kingdom, more world"),
+  subs=[
+    (("Un poids qui a beaucoup baissé", "A weight that has dropped a lot"),
+     ["La part du Royaume-Uni dans les exportations irlandaises est passée de 14 % en 2015 à 8 % en 2025. Les ventes vers ce pays ont pourtant augmenté en valeur, de 15,5 à 20,6 milliards d'euros, mais très peu en volume, car les prix ont monté. Les entreprises ont cherché d'autres débouchés, vers l'Union et les États-Unis, avec une <strong>diversification</strong> forcée.",
+      "The United Kingdom's share of Irish exports has fallen from 14% in 2015 to 8% in 2025. Sales to that country have nevertheless increased in value, from 15.5 to 20.6 billion euros, but very little in volume, because prices have risen. Companies looked for other outlets, in the Union and the United States, a forced <strong>diversification</strong> they had not planned."]),
+    (("Des contrôles qui coûtent aux petites entreprises", "Checks that cost small companies"),
+     ["Les grandes entreprises ont absorbé les formalités nouvelles. Les petits exportateurs, eux, ont souffert : certificats sanitaires, déclarations de douane, retards. Le port de Rosslare, dans le comté de Wexford, est devenu un poste de contrôle frontalier de l'Union, comme Dublin, parce que les camions venus de Grande-Bretagne arrivent <strong>désormais</strong> en Irlande avec des contrôles à passer.",
+      "Large companies absorbed the new formalities with dedicated staff. Small exporters suffered: sanitary certificates, customs declarations, delays and extra costs on every consignment. The port of Rosslare, in County Wexford, has become a European Union border control post, like Dublin, because lorries coming from Great Britain now arrive in Ireland with checks to clear."]),
+    (("Un fonds européen pour amortir le choc", "A European fund to cushion the shock"),
+     ["Pour aider les secteurs touchés, l'Union a créé une réserve d'ajustement au Brexit, en vigueur depuis octobre 2021. L'Irlande en est la première bénéficiaire, avec environ 1,2 milliard d'euros, un peu plus d'un cinquième du total. Une partie finance des ports et des aides aux entreprises. C'est une application concrète de la <strong>solidarité</strong> européenne que Dublin avait demandée.",
+      "To help the affected sectors the Union created a Brexit Adjustment Reserve, in force since October 2021. Ireland is its first beneficiary, with about 1.2 billion euros, just over a fifth of the total. It is paid from the Union's budget, not by Ireland alone. Part of it funds ports and business aid. It is a concrete application of the European <strong>solidarity</strong> that Dublin had asked for."]),
+  ],
+  side=[
+    ('lignes', ("Poids du Royaume-Uni", "UK share of exports"),
+       [(("En 2015", "In 2015"), ("14 %", "14%"), 100, '#2a5ea8'), (("En 2025", "In 2025"), ("8 %", "8%"), 57, '#b3282d')],
+       ("Données douanières irlandaises", "Irish customs data")),
+    ('texte', ("Un rebond en 2026", "A rebound in 2026"),
+       [("Sur les neuf premiers mois de 2026, les exportations vers la Grande-Bretagne progressent de <b>38 %</b>.", "In the first nine months of 2026, exports to Great Britain rise by <b>38%</b>.")],
+       ("Irish Examiner", "Irish Examiner")),
+    ('fig', IM + 'brexit-rosslare.webp', ("Vue aérienne d'un port avec un ferry à quai, des rangées de camions et la mer à l'horizon", "Aerial view of a port with a ferry at the quay, rows of lorries and the sea on the horizon"),
+       ("Le port de Rosslare (Wexford), d'où partent des ferries vers la Grande-Bretagne et la France.", "The port of Rosslare (Wexford), from where ferries sail to Great Britain and France.")),
+  ],
+  ret=("Le Brexit a réduit le poids du Royaume-Uni dans le commerce irlandais, sans l'effacer, et obligé Dublin à diversifier ses marchés.",
+       "Brexit has reduced the weight of the United Kingdom in Irish trade without erasing it, and forced Dublin to diversify its markets."),
+),
+dict(
+  t=("2025-2026 : le rapprochement entre Londres et Bruxelles", "2025-2026: the London-Brussels rapprochement"),
+  subs=[
+    (("Un « reset » qui sert l'Irlande", "A “reset” that serves Ireland"),
+     ["Depuis le premier sommet UK-UE de mai 2025, sous Keir Starmer, Londres cherche à réparer ses relations avec Bruxelles. Dublin y gagne : tout accord qui allège les contrôles sur les marchandises réduit les frictions de l'Irlande. Le 13 mars 2026, à Cork, Starmer et Micheál Martin signent un <strong>texte commun</strong>, dans un esprit de coopération renouvelée.",
+      "Since the first UK-EU summit in May 2025, under Keir Starmer, London has been trying to repair its relations with Brussels. Dublin gains: any agreement that eases checks on goods reduces Ireland's frictions, which suits a country that trades daily with its neighbour. On 13 March 2026, in Cork, Starmer and Micheál Martin sign a <strong>joint statement</strong>, in a spirit of renewed cooperation."]),
+    (("Le sommet du 20 novembre 2026", "The 20 November 2026 summit"),
+     ["Le 20 novembre 2026, à Bruxelles, le Premier ministre britannique Andy Burnham conclut trois accords avec l'Union : un espace sanitaire commun, un lien entre marchés du carbone et un programme de mobilité des jeunes. L'espace sanitaire doit s'appliquer à partir du 1er mars 2028 et supprimer l'essentiel des contrôles en mer d'Irlande. Micheál Martin <strong>salue</strong> l'accord.",
+      "On 20 November 2026, in Brussels, British Prime Minister Andy Burnham concludes three agreements with the Union: a common sanitary area, a link between carbon markets and a youth mobility scheme. The sanitary area is due to apply from 1 March 2028 and remove most checks in the Irish Sea. Micheál Martin <strong>welcomes</strong> the agreement."]),
+    (("Une présidence qui tombe à pic", "A presidency that comes at the right time"),
+     ["L'Irlande préside le Conseil de l'Union de juillet à décembre 2026. Ses priorités affichées sont la compétitivité, la sécurité et le budget européen de 2028 à 2034. Cette présidence lui donne un rôle d'intermédiaire entre Londres et les Vingt-Six. En novembre, elle accueille à Dublin le sommet de la Communauté politique européenne, où siège aussi le <strong>Royaume-Uni</strong>.",
+      "Ireland holds the Council presidency from July to December 2026. Its stated priorities are competitiveness, security and the European budget for 2028 to 2034. The presidency gives it a role as go-between for London and the Twenty-Six. In November it hosts the European Political Community summit in Dublin, where the <strong>United Kingdom</strong> also has a seat."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-sommet-bruxelles.webp', ("Trois dirigeants, dont une femme en veste rouge, se serrent la main devant un fond bleu « EU-UK Summit 2026 »", "Three leaders, including a woman in a red jacket, shake hands in front of a blue “EU-UK Summit 2026” backdrop"),
+       ("Sommet UE-Royaume-Uni à Bruxelles, le 20 novembre 2026 : les trois accords du « reset » sont conclus.", "EU-UK summit in Brussels, 20 November 2026: the three “reset” agreements are concluded.")),
+    ('texte', ("Un gain annoncé", "An announced gain"),
+       [("Londres estime l'espace sanitaire à <b>5,1 milliards</b> de livres pour son économie.", "London estimates the sanitary area at <b>5.1 billion</b> pounds for its economy.")],
+       ("Déclaration du 20 novembre 2026", "20 November 2026 statement")),
+    ('texte', ("Une présidence de six mois", "A six-month presidency"),
+       [("L'Irlande préside le Conseil du <b>1er juillet</b> au 31 décembre 2026.", "Ireland chairs the Council from <b>1 July</b> to 31 December 2026.")],
+       ("Présidence irlandaise de l'UE", "Irish EU presidency")),
+  ],
+  ret=("Plus Londres se rapproche de Bruxelles, moins l'Irlande subit les frictions du Brexit : le « reset » est d'abord une bonne nouvelle pour Dublin.",
+       "The closer London moves to Brussels, the less Ireland suffers Brexit's frictions: the “reset” is first of all good news for Dublin."),
+),
+dict(
+  t=("Ce que le Brexit n'a pas réglé", "What Brexit has not settled"),
+  subs=[
+    (("Une frontière apaisée, pas une affaire close", "A border at peace, not a closed case"),
+     ["Depuis 2021, la frontière terrestre est restée ouverte, sans contrôle. Les camionneurs, eux, remplissent des formulaires qui n'existaient pas avant. L'accord de 2026 doit réduire ces formalités, mais ne les supprime pas toutes. Les entreprises du Nord et du Sud commercent comme avant, avec plus de <strong>papier</strong>. La paix est tenue, mais le Brexit reste un facteur d'incertitude pour les entreprises.",
+      "Since 2021 the land border has stayed open, with no checks. Lorry drivers, however, fill in forms that did not exist before. The 2026 agreement is meant to reduce these formalities, but does not remove them all. Firms in the North and the South trade as before, with more <strong>paperwork</strong>. The peace holds, but Brexit remains a source of uncertainty for business."]),
+    (("L'unité de l'île passe par une autre porte", "Unity of the island comes through another door"),
+     ["Le Brexit a relancé le débat sur l'unité de l'île, car une partie des Nord-Irlandais, restés dans l'Union pour les marchandises, y voient un avantage. Mais les sondages restent stables, avec une majorité pour rester dans le Royaume-Uni. Le Brexit a donc changé les raisons de débattre plus que les rapports de force. Ce sujet fait l'objet de la fiche sur la <strong>réunification</strong>.",
+      "Brexit has revived the debate on the island's unity, because part of the Northern Irish, who stayed in the Union for goods, see an advantage in it. But polls remain stable, with a majority to stay in the United Kingdom. Brexit has therefore changed the reasons for debating more than the balance of forces. This subject is covered in the course on <strong>reunification</strong>."]),
+    (("Dublin, médiateur permanent", "Dublin, permanent go-between"),
+     ["Le Brexit a donné à l'Irlande un rôle nouveau : celui d'un petit État que les Vingt-Sept écoutent sur les relations avec Londres. Dublin plaide pour un partenariat étroit, sans renier l'Union. Si Andy Burnham poursuit son rapprochement avec l'Europe, ce rôle prendra plus d'importance. L'Irlande peut y gagner une <strong>influence</strong> que le Brexit ne lui prévoyait pas.",
+      "Brexit has given Ireland a new role: that of a small state that the Twenty-Seven listen to on relations with London. Dublin argues for a close partnership, without disowning the Union. If Andy Burnham pursues his rapprochement with Europe, this role will gain in importance. Ireland may win an <strong>influence</strong> that Brexit did not foresee for it, within the Union and beyond."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-cpe-dublin.webp', ("Un homme en costume sombre pointe du doigt devant un mur à logos « EPC 2026 Ireland »", "A man in a dark suit points in front of a wall with “EPC 2026 Ireland” logos"),
+       ("Dublin accueille en novembre 2026 le sommet de la Communauté politique européenne, ici avec le Premier ministre canadien Mark Carney.", "Dublin hosts the European Political Community summit in November 2026, here with Canadian Prime Minister Mark Carney.")),
+    ('texte', ("Un cadre qui tient", "A framework that holds"),
+       [("Le comité du cadre de Windsor <b>se réunit</b> encore en mai 2026, avec Londres et Bruxelles.", "The Windsor Framework committee <b>still meets</b> in May 2026, with London and Brussels.")],
+       ("Cadre de Windsor", "Windsor Framework")),
+    ('texte', ("Un voisin de l'Union", "A neighbour of the Union"),
+       [("L'Irlande est le seul pays de l'Union à partager une <b>frontière terrestre</b> avec le Royaume-Uni.", "Ireland is the only Union country to share a <b>land border</b> with the United Kingdom.")],
+       ("Union européenne", "European Union")),
+  ],
+  ret=("Le Brexit a ouvert une période d'ajustements pour l'Irlande : des frictions réduites, une paix préservée, et un rôle de médiateur à jouer.",
+       "Brexit has opened a period of adjustments for Ireland: reduced frictions, a preserved peace, and a go-between role to play."),
+),
+]
+
+MOTS = [('a border', 'une frontière'), ('a backstop', 'un filet de sécurité (backstop)'), ('the single market', 'le marché unique'),
+        ('customs checks', 'des contrôles douaniers'), ('a trading partner', 'un partenaire commercial'), ('to diversify', 'diversifier'),
+        ('a framework', 'un cadre'), ('a go-between', 'un intermédiaire'), ('red tape', 'la paperasserie'), ('a rapprochement', 'un rapprochement')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-sommet-ue-bruxelles-reset-2026.html', img=A + 'uk-sommet-ue-bruxelles-reset-2026.webp',
+  alt=("Trois dirigeants devant des drapeaux, lors du sommet de Bruxelles", "Three leaders in front of flags at the Brussels summit"),
+  meta=("Royaume-Uni · novembre 2026", "United Kingdom · November 2026"),
+  titre=("Sommet Royaume-Uni-UE : Burnham annonce des accords sur l'alimentation et la mobilité des jeunes", "UK-EU Summit: Burnham Announces Deals on Food Trade and Youth Mobility"),
+  resume=("Le 20 novembre 2026, Londres et l'Union concluent <strong>trois accords</strong> : un espace sanitaire commun, un lien entre marchés du carbone et un programme de mobilité des jeunes.",
+          "On 20 November 2026 London and the Union conclude <strong>three agreements</strong>: a common sanitary area, a link between carbon markets and a youth mobility scheme."))
+
+SOURCES = [
+  (("2026", "2026"), 'Irish Examiner / BDO', '#e7eefb', '#25509a',
+   ("L'analyse des <strong>exportations</strong> irlandaises dix ans après le référendum, par une experte du cabinet BDO.",
+    "The analysis of Irish <strong>exports</strong> ten years after the referendum, by an expert at the firm BDO."),
+   'https://www.irishexaminer.com/business/economy/arid-41867619.html', ("Irish Examiner : les exportations après le Brexit", "Irish Examiner: exports after Brexit")),
+  (("2026", "2026"), 'EEAS (Union européenne)', '#fbe9ee', '#a3244a',
+   ("La <strong>déclaration commune</strong> du sommet UE-Royaume-Uni du 20 novembre 2026.",
+    "The <strong>joint statement</strong> of the EU-UK summit of 20 November 2026."),
+   'https://www.eeas.europa.eu/delegations/united-kingdom/eu-united-kingdom-summit-20-november-2026-joint-statement_en', ("EEAS : déclaration du sommet UE-Royaume-Uni", "EEAS: EU-UK summit joint statement")),
+  (("2026", "2026"), 'Gouvernement britannique', '#e6f3ef', '#16674f',
+   ("Les <strong>documents clés</strong> du sommet : espace sanitaire commun, marchés du carbone, mobilité des jeunes.",
+    "The summit's <strong>key documents</strong>: common sanitary area, carbon markets, youth mobility."),
+   'https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents', ("GOV.UK : documents du sommet UK-UE", "GOV.UK: UK-EU summit key documents")),
+]

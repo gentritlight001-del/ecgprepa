@@ -1,0 +1,217 @@
+"""Cours complet « L'indépendance, la guerre civile et la partition » (fiche 02 de l'Irlande), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py independance_ie` (suffixe _ie).
+Périmètre : du Home Rule à la partition (1886-1925), la naissance de deux États, l'héritage politique jusqu'en 2025.
+Ni les Troubles ni l'accord du Vendredi saint (fiche 11 du Royaume-Uni), ni les sondages sur l'unité (fiche 04).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-independance-la-guerre-civile-et-la-partition', dossier='irlande', fil=('Irlande', 'Indépendance'),
+  titre=("L'indépendance, la guerre civile et la partition · Civilisation anglophone", "Independence, civil war and partition · English-speaking civilisation"),
+  og="L'indépendance, la guerre civile et la partition", photo=IM + 'independance-gpo-ruines.webp', pays='Irlande', accent='#b8531a', gauche=4,
+  desc=("Cours complet sur l'Irlande : le Home Rule, l'insurrection de 1916, la guerre d'indépendance, le traité, la guerre civile et la partition, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=44,
+  kick=('Civilisation anglophone · Irlande · Fiche 02', 'Civilisation · Ireland · Fiche 02'),
+  h1=("L'indépendance, la guerre civile et la partition", "Independence, civil war and partition"),
+  chapo=("En moins de dix ans, l'Irlande passe d'un Parlement promis à une insurrection, d'une guerre contre Londres à une guerre entre Irlandais, puis d'une seule île à deux États. Ce cours raconte cette suite de ruptures, de 1912 à 1925, et montre pourquoi elle pèse encore sur la politique de Dublin comme sur celle de Belfast.",
+         "In less than ten years Ireland goes from a promised Parliament to a rising, from a war against London to a war between Irishmen, then from one island to two states. This course tells that chain of ruptures, from 1912 to 1925, and shows why it still weighs on politics in Dublin as in Belfast."),
+  quote=("« Irlandais et Irlandaises : au nom de Dieu et des générations disparues dont elle tient sa vieille tradition nationale, l'Irlande, par notre voix, appelle ses enfants sous son drapeau et se bat pour sa <span style=\"white-space: nowrap\">liberté. »</span>",
+         "“Irishmen and Irishwomen: In the name of God and of the dead generations from which she receives her old tradition of nationhood, Ireland, through us, summons her children to her flag and strikes for her <span style=\"white-space: nowrap\">freedom.”</span>"),
+  qsrc=("Proclamation de la République irlandaise, lue devant la Poste centrale de Dublin, 24 avril 1916 (traduit)", "Proclamation of the Irish Republic, read outside the General Post Office in Dublin, 24 April 1916"),
+  img=IM + 'independance-gpo-ruines.webp', pos='50% 40%',
+  alt=("La Poste centrale de Dublin éventrée, des gravats au premier plan, la colonne Nelson derrière et des passants dans la rue", "Dublin's General Post Office gutted, rubble in the foreground, Nelson's Pillar behind and passers-by in the street"),
+  cap=("La Poste centrale (GPO) de Dublin et la colonne Nelson, après l'insurrection de Pâques 1916 : des gravats partout, des murs de pierre encore debout.", "Dublin's General Post Office (GPO) and Nelson's Pillar after the Easter Rising of 1916: rubble everywhere, stone walls still standing."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("De l'autonomie à la République", "From autonomy to a republic"), ("Le Home Rule échoue, l'insurrection de 1916 change l'opinion, puis le Sinn Féin gagne les élections de 1918.", "Home Rule fails, the 1916 rising changes opinion, then Sinn Féin wins the 1918 elections.")),
+    (("Un traité qui divise", "A treaty that divides"), ("Le traité de 1921 donne un État libre mais pas la République : il provoque une guerre civile entre ceux qui l'acceptent et ceux qui le refusent.", "The 1921 treaty gives a free state but not the republic: it triggers a civil war between those who accept it and those who reject it.")),
+    (("Une île coupée en deux", "An island cut in two"), ("La partition donne à l'Irlande du Nord une majorité unioniste. Elle structure encore la politique des deux côtés de la frontière.", "Partition gives Northern Ireland a unionist majority. It still shapes politics on both sides of the border.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Avant 1916 : le Home Rule et deux camps", "Before 1916: Home Rule and two camps"),
+  subs=[
+    (("Un Parlement à Dublin, mais pas l'indépendance", "A Parliament in Dublin, but not independence"),
+     ["À la fin du XIXe siècle, la plupart des nationalistes irlandais ne réclament pas encore l'indépendance. Ils demandent le Home Rule, un Parlement à Dublin pour les affaires de l'île, dans le cadre du Royaume-Uni. Le Parti parlementaire irlandais, dirigé par Charles Stewart Parnell puis par John Redmond, pèse à Westminster. Mais les projets de loi sont bloqués pendant près de <strong>trente ans</strong>, notamment par les Lords.",
+      "At the end of the 19th century most Irish nationalists do not yet demand independence. They ask for Home Rule, a Parliament in Dublin for the island's affairs, within the United Kingdom. The Irish Parliamentary Party, led by Charles Stewart Parnell and then John Redmond, carries weight at Westminster. But the bills are blocked for nearly <strong>thirty years</strong>, notably by the Lords."]),
+    (("Les unionistes de l'Ulster refusent", "Ulster unionists refuse"),
+     ["Dans le nord-est de l'île, où l'industrie est puissante et où les protestants sont majoritaires, les unionistes craignent d'être dominés par une Irlande catholique et agricole. Autour d'Edward Carson, ils jurent en 1912 de résister au Home Rule, au besoin par la force. Ils créent une milice, l'Ulster Volunteer Force, qui se procure des armes. Pour eux, l'Ulster doit rester <strong>britannique</strong>.",
+      "In the north-east of the island, where industry is strong and Protestants are the majority, unionists fear being dominated by a Catholic, agricultural Ireland. Around Edward Carson they swear in 1912 to resist Home Rule, by force if necessary. They create a militia, the Ulster Volunteer Force, which obtains weapons. For them, Ulster must stay <strong>British</strong>."]),
+    (("Une loi votée, puis suspendue", "A law passed, then suspended"),
+     ["En 1914, le troisième projet de Home Rule est enfin voté, mais il est suspendu dès que la guerre éclate en août. Les nationalistes ont créé leurs propres Volontaires irlandais, en réponse aux unionistes. John Redmond appelle à s'engager dans l'armée britannique, et la plupart des Volontaires le suivent. Une petite minorité refuse et prépare, en secret, une <strong>insurrection</strong>.",
+      "In 1914 the third Home Rule bill is finally passed, but it is suspended as soon as war breaks out in August. Nationalists have created their own Irish Volunteers, in response to the unionists. John Redmond calls on men to join the British army, and most Volunteers follow him; the movement splits. A small minority refuses and secretly prepares an <strong>uprising</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'independance-carson-covenant.webp', ("Des hommes en costume sombre se pressent autour d'une table ronde recouverte d'un drap, dans une grande salle à arcades", "Men in dark suits crowd around a round table covered with a cloth, in a large arcaded hall"),
+       ("Edward Carson signe le Covenant de l'Ulster, à Belfast, le 28 septembre 1912.", "Edward Carson signs the Ulster Covenant in Belfast on 28 September 1912.")),
+    ('texte', ("Deux échecs au Parlement", "Two failures in Parliament"),
+       [("Le premier projet de Home Rule, en <b>1886</b>, est rejeté par les Communes ; le deuxième, en <b>1893</b>, par les Lords.", "The first Home Rule bill, in <b>1886</b>, is rejected by the Commons; the second, in <b>1893</b>, by the Lords.")],
+       ("Parlement britannique", "UK Parliament")),
+    ('texte', ("L'Ulster Day", "Ulster Day"),
+       [("Plus de <b>470 000</b> hommes et femmes signent le Covenant ou la déclaration des femmes ce jour-là.", "More than <b>470,000</b> men and women sign the Covenant or the women's declaration that day.")],
+       ("Archives de l'Irlande du Nord", "Northern Ireland archives")),
+  ],
+  ret=("Avant 1916, l'Irlande réclame l'autonomie, pas la rupture, mais les unionistes de l'Ulster refusent de la subir : le terrain est prêt pour la violence.",
+       "Before 1916 Ireland asks for autonomy, not a break, but Ulster unionists refuse to accept it: the ground is ready for violence."),
+),
+dict(
+  t=("1916 : l'insurrection de Pâques", "1916: the Easter Rising"),
+  subs=[
+    (("Une insurrection décidée par une minorité", "A rising decided by a minority"),
+     ["Le lundi de Pâques 1916, le 24 avril, un millier de membres des Volontaires et de l'Irish Citizen Army, dirigés par Patrick Pearse et James Connolly, occupent des bâtiments clés de Dublin, dont la Poste centrale. Pearse lit la Proclamation de la République. Les insurgés comptent sur l'aide de l'Allemagne, qui n'arrive pas. Au début, peu de Dublinois les <strong>soutiennent</strong>.",
+      "On Easter Monday 1916, 24 April, about a thousand members of the Volunteers and the Irish Citizen Army, led by Patrick Pearse and James Connolly, occupy key buildings in Dublin, including the General Post Office. Pearse reads the Proclamation of the Republic. The rebels count on German help, which does not arrive. At first few Dubliners <strong>support</strong> them."]),
+    (("Une semaine de combats", "A week of fighting"),
+     ["L'armée britannique envoie des renforts et bombarde le centre-ville à l'artillerie. Après six jours, les chefs se rendent, le 29 avril. Les combats ont fait environ 480 morts, dont plus de la moitié de civils, et détruit une grande partie de la rue principale de Dublin. Beaucoup d'habitants en veulent d'abord aux <strong>rebelles</strong>, qu'ils jugent responsables de ces pertes.",
+      "The British army sends reinforcements and shells the city centre with artillery. After six days the leaders surrender on 29 April, to avoid further civilian deaths. The fighting killed about 480 people, more than half of them civilians, and destroyed much of Dublin's main street. Many residents first blame the <strong>rebels</strong>, whom they hold responsible for the losses."]),
+    (("Les exécutions retournent l'opinion", "The executions turn opinion around"),
+     ["Les dirigeants sont jugés en secret et fusillés, quinze en mai, et un seizième, Roger Casement, pendu à Londres en août. Ces exécutions, étalées sur dix jours, choquent une opinion qui change de camp. Des centaines d'autres sont emprisonnés, puis libérés, et ils militent. Le Sinn Féin, un petit parti nationaliste que l'on associe à tort à l'insurrection, profite de cette <strong>sympathie</strong>.",
+      "The leaders are tried in secret and shot, fifteen in May, and a sixteenth, Roger Casement, hanged in London in August. These executions, spread over ten days, shock an opinion that changes sides. Hundreds of others are imprisoned, then released, and they campaign. Sinn Féin, a small nationalist party wrongly linked to the rising, benefits from this <strong>sympathy</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'independance-naissance-republique.webp', ("Un tableau coloré de combattants et d'infirmières dans un bâtiment en flammes", "A colourful painting of fighters and nurses in a burning building"),
+       ("Walter Paget, « La naissance de la République irlandaise » : les insurgés à la Poste centrale.", "Walter Paget, “The Birth of the Irish Republic”: the rebels in the General Post Office.")),
+    ('texte', ("Sept signataires", "Seven signatories"),
+       [("Sept hommes signent la Proclamation, dont Pearse et Connolly. Tous seront <b>exécutés</b> en mai.", "Seven men sign the Proclamation, including Pearse and Connolly. All will be <b>executed</b> in May.")],
+       ("Histoire de l'Irlande", "History of Ireland")),
+    ('texte', ("Une promesse d'égalité", "A promise of equality"),
+       [("Le texte promet « l'égalité des droits et des chances » à tous les citoyens.", "The text promises “equal rights and equal opportunities” to all citizens.")],
+       ("Proclamation de 1916", "1916 Proclamation")),
+  ],
+  ret=("Une insurrection militairement perdue, mais dont les exécutions font basculer l'opinion : en 1916, la défaite prépare la victoire politique.",
+       "A militarily lost rising, but whose executions tip opinion: in 1916, defeat prepares political victory."),
+),
+dict(
+  t=("1919-1921 : la guerre d'indépendance", "1919-1921: the war of independence"),
+  subs=[
+    (("Les électeurs choisissent le Sinn Féin", "Voters choose Sinn Féin"),
+     ["Aux élections de décembre 1918, les premières avec un suffrage élargi aux femmes de plus de 30 ans et à tous les hommes, le Sinn Féin remporte 73 des 105 sièges irlandais. Ses élus refusent de siéger à Westminster. Ils se réunissent à la Mansion House de Dublin le 21 janvier 1919 et forment un Parlement irlandais, le Dáil, qui proclame l'indépendance. Le Royaume-Uni ne le <strong>reconnaît</strong> pas.",
+      "In the December 1918 elections, the first with a franchise widened to women over 30 and all men, Sinn Féin wins 73 of the 105 Irish seats. Its members refuse to sit at Westminster. They meet at Dublin's Mansion House on 21 January 1919 and form an Irish Parliament, the Dáil, which proclaims independence. The United Kingdom does not <strong>recognise</strong> it."]),
+    (("Une guerre de guérilla", "A guerrilla war"),
+     ["Le même jour, des volontaires attaquent une patrouille de police à Soloheadbeg : la guerre commence. Autour de Michael Collins, l'IRA mène une guérilla d'embuscades. Londres envoie des recrues, les Black and Tans, dont la violence retourne l'opinion. Le 21 novembre 1920, « Bloody Sunday », des agents britanniques sont tués, puis la police tire sur la <strong>foule</strong> du stade de Croke Park.",
+      "On the same day volunteers attack a police patrol at Soloheadbeg: the war of independence begins. Around Michael Collins the IRA wages a guerrilla war of ambushes against the police and the administration. London sends recruits, the Black and Tans, whose violence turns opinion further. On 21 November 1920, “Bloody Sunday”, British agents are killed, then police fire on the <strong>crowd</strong> at Croke Park stadium."]),
+    (("La trêve et la négociation", "The truce and the negotiation"),
+     ["Après deux ans et demi de conflit, une trêve entre en vigueur le 11 juillet 1921. Une délégation irlandaise, menée par Arthur Griffith et Michael Collins, négocie à Londres avec le Premier ministre Lloyd George. Éamon de Valera, président de la République proclamée, reste à Dublin. Le 6 décembre 1921, les délégués signent un <strong>traité</strong> que Londres présente comme sa dernière offre.",
+      "After two and a half years of conflict a truce takes effect on 11 July 1921. An Irish delegation, led by Arthur Griffith and Michael Collins, negotiates in London with Prime Minister Lloyd George. Éamon de Valera, president of the proclaimed Republic, stays in Dublin. On 6 December 1921 the delegates sign a <strong>treaty</strong> that London presents as its last offer."]),
+  ],
+  side=[
+    ('fig', IM + 'independance-black-and-tan.webp', ("Un homme en long manteau sombre et calot, une arme à la main, devant la façade d'une boutique", "A man in a long dark coat and cap, weapon in hand, in front of a shop front"),
+       ("Un « Black and Tan » à Dublin, vers 1920 : le nom vient de leurs uniformes dépareillés.", "A “Black and Tan” in Dublin, around 1920: the name comes from their mismatched uniforms.")),
+    ('texte', ("Cork incendiée", "Cork set on fire"),
+       [("Dans la nuit du 11 au 12 décembre 1920, des forces britanniques mettent le feu au centre de Cork.", "On the night of 11 to 12 December 1920, British forces set fire to the centre of Cork, after an ambush.")],
+       ("Histoire de Cork", "History of Cork")),
+    ('texte', ("Cinq délégués à Londres", "Five delegates in London"),
+       [("Griffith, Collins, Barton, Duggan et Gavan Duffy négocient à Londres, sans de Valera, <b>resté à Dublin</b>.", "Griffith and Collins lead the talks in London; de Valera <b>stays in Dublin</b>.")],
+       ("Histoire de l'Irlande", "History of Ireland")),
+  ],
+  ret=("Une victoire électorale, une guérilla et une trêve : en trois ans, l'Irlande arrache à Londres une négociation, mais pas encore la République.",
+       "An electoral victory, a guerrilla war and a truce: in three years Ireland forces London into a negotiation, but not yet the republic."),
+),
+dict(
+  t=("Le traité et la guerre civile (1922-1923)", "The treaty and the civil war (1922-1923)"),
+  subs=[
+    (("Ce que le traité accorde", "What the treaty grants"),
+     ["Le traité crée l'État libre d'Irlande, un dominion comme le Canada ou l'Australie, qui garde le roi comme chef d'État. Les députés doivent prêter serment de fidélité à la Couronne. La Grande-Bretagne conserve trois ports navals. Les six comtés du nord peuvent rester hors de l'État libre, ce qui confirme la partition. Pour Collins, c'est « la liberté d'<strong>obtenir la liberté</strong> ».",
+      "The treaty creates the Irish Free State, a dominion like Canada or Australia, which keeps the king as head of state. Deputies must swear an oath of allegiance to the Crown. Britain keeps three naval ports. The six northern counties may stay out of the Free State, which confirms partition. For Collins it is “the freedom to <strong>achieve freedom</strong>”."]),
+    (("Un Dáil coupé en deux", "A Dáil split in two"),
+     ["Le Dáil débat du traité de décembre 1921 à janvier 1922, avec beaucoup de passion. Éamon de Valera le rejette : l'Irlande n'est pas une république, et le serment est inacceptable. Le 7 janvier 1922, le Dáil approuve le traité par 64 voix contre 57. De Valera démissionne de la présidence. L'armée républicaine se divise elle aussi entre partisans et <strong>adversaires</strong> du traité.",
+      "The Dáil debates the treaty from December 1921 to January 1922, with great passion. Éamon de Valera rejects it: Ireland is not a republic, and the oath is unacceptable. On 7 January 1922 the Dáil approves the treaty by 64 votes to 57. De Valera resigns as president. The republican army also splits between supporters and <strong>opponents</strong> of the treaty."]),
+    (("Frère contre frère", "Brother against brother"),
+     ["La guerre civile éclate le 28 juin 1922, quand l'armée du nouvel État bombarde les opposants au traité installés dans les Four Courts, à Dublin. Michael Collins est tué dans une embuscade en août. Le gouvernement fait exécuter des dizaines de prisonniers républicains. Les républicains cessent le combat en mai 1923. Les morts se comptent en milliers, et des familles restent <strong>divisées</strong> pendant des générations.",
+      "The civil war breaks out on 28 June 1922, when the new state's army shells treaty opponents based in the Four Courts in Dublin. Michael Collins is killed in an ambush in August. The government has dozens of republican prisoners executed. The republicans stop fighting in May 1923. Deaths are counted in thousands, and families remain <strong>divided</strong> for generations."]),
+  ],
+  side=[
+    ('fig', IM + 'independance-four-courts.webp', ("Un grand bâtiment à colonnes d'où s'échappent un nuage de fumée et des flammes", "A large columned building from which a cloud of smoke and flames escape"),
+       ("Les Four Courts en flammes, à Dublin, à la fin de juin 1922.", "The Four Courts in flames, in Dublin, at the end of June 1922.")),
+    ('texte', ("Des archives détruites", "Destroyed archives"),
+       [("L'explosion des Four Courts détruit aussi les archives publiques de l'Irlande, qui y étaient entreposées.", "The explosion at the Four Courts also destroys Ireland's public records, which were stored there.")],
+       ("Archives nationales d'Irlande", "National Archives of Ireland")),
+    ('texte', ("Les exécutions de l'État libre", "The Free State's executions"),
+       [("Le gouvernement de Dublin fait exécuter <b>81</b> prisonniers républicains, dont l'écrivain Erskine Childers.", "The Dublin government has <b>81</b> republican prisoners executed, including the writer Erskine Childers.")],
+       ("Historiens de la guerre civile", "Historians of the civil war")),
+  ],
+  ret=("Le traité donne un État mais pas la République : il oppose d'anciens compagnons d'armes dans une guerre qui laisse des traces durables.",
+       "The treaty gives a state but not the republic: it sets former comrades against each other in a war that leaves lasting scars."),
+),
+dict(
+  t=("La partition de l'île", "The partition of the island"),
+  subs=[
+    (("Une loi de 1920 qui crée deux Parlements", "A 1920 law that creates two Parliaments"),
+     ["En 1920, le Government of Ireland Act prévoit deux Parlements, l'un à Dublin pour vingt-six comtés, l'autre à Belfast pour six comtés du nord-est. Seul le second voit le jour : en 1921, l'Irlande du Nord naît, avec une majorité protestante et unioniste, dirigée par James Craig. Les nationalistes ne reconnaissent pas ce <strong>découpage</strong>, mais ne peuvent pas l'empêcher.",
+      "In 1920 the Government of Ireland Act provides for two Parliaments, one in Dublin for twenty-six counties, the other in Belfast for six counties in the north-east. Only the second comes into being: in 1921 Northern Ireland is born, with a Protestant, unionist majority, led by James Craig. Nationalists do not accept this <strong>carve-up</strong>, but cannot prevent it."]),
+    (("Une frontière qui ne bouge pas", "A border that does not move"),
+     ["Le traité prévoit une commission chargée de revoir la frontière. Les nationalistes espèrent de gros changements, qui rendraient le Nord trop petit pour durer. En 1925, le rapport fuite dans la presse, et le gouvernement irlandais renonce : la frontière est <strong>confirmée</strong> telle qu'elle est. Pour les catholiques du Nord, restés dans le Royaume-Uni, c'est une déception qui dure.",
+      "The treaty provides for a commission to review the border. Nationalists hope for big changes, which would make the North too small to last. In 1925 the report leaks to the press, and the Irish government gives up: the border is <strong>confirmed</strong> as it is. For the Catholics of the North, who remain in the United Kingdom, this is a lasting disappointment."]),
+    (("Deux États, deux trajectoires", "Two states, two paths"),
+     ["Au Sud, l'État libre s'éloigne peu à peu de Londres : de Valera arrive au pouvoir en 1932 et supprime le serment, la Constitution de 1937 fait de l'Irlande un État souverain, et la République est proclamée en 1949, hors du Commonwealth. Au Nord, le Parlement unioniste de Stormont gouverne jusqu'en 1972, et les catholiques s'y sentent <strong>exclus</strong>.",
+      "In the South the Free State gradually moves away from London: de Valera comes to power in 1932 and abolishes the oath, the 1937 Constitution makes Ireland a sovereign state, and the Republic is proclaimed in 1949, outside the Commonwealth. In the North the unionist Parliament at Stormont governs until 1972, and Catholics feel <strong>excluded</strong> from it."]),
+  ],
+  side=[
+    ('fig', IM + 'independance-carte-1920.webp', ("Carte de l'Irlande montrant deux zones : le nord-est en une couleur et le reste de l'île en une autre", "Map of Ireland showing two zones: the north-east in one colour and the rest of the island in another"),
+       ("Les deux Irlandes prévues en 1920 : six comtés au nord-est, vingt-six pour le reste de l'île.", "The two Irelands planned in 1920: six counties in the north-east, twenty-six for the rest.")),
+    ('texte', ("Une frontière longue", "A long border"),
+       [("La frontière mesure environ <b>500 km</b> et compte plus de 200 points de passage.", "The border is about <b>500 km</b> long and has more than 200 crossing points.")],
+       ("Gouvernement d'Irlande", "Government of Ireland")),
+    ('texte', ("Une revendication sur toute l'île", "A claim on the whole island"),
+       [("Jusqu'en <b>1999</b>, les articles 2 et 3 de la Constitution revendiquent toute l'île.", "Until <b>1999</b>, Articles 2 and 3 of the Irish Constitution claim the whole territory of the island.")],
+       ("Constitution de l'Irlande", "Constitution of Ireland")),
+  ],
+  ret=("La partition de 1920-1925 ne résout rien : elle installe dans le Nord une majorité unioniste et laisse au Sud une revendication qui ne disparaît qu'en 1999.",
+       "The partition of 1920-1925 solves nothing: it installs a unionist majority in the North and leaves the South with a claim that only disappears in 1999."),
+),
+dict(
+  t=("Un héritage encore vivant", "A legacy that is still alive"),
+  subs=[
+    (("Une politique née de la guerre civile", "A politics born of the civil war"),
+     ["Pendant près d'un siècle, deux partis issus de la guerre civile dominent la vie politique : le Fianna Fáil, fondé par de Valera en 1926, héritier des opposants au traité, et le Fine Gael, héritier de ses partisans. Cette division ne reposait pas sur la gauche et la droite, mais sur le passé : le camp choisi par sa famille en 1922. Elle s'efface surtout depuis les années 2020, avec la montée du <strong>Sinn Féin</strong>.",
+      "For almost a century two parties born of the civil war dominate political life: Fianna Fáil, founded by de Valera in 1926, heir to the treaty's opponents, and Fine Gael, heir to its supporters. This division was not about left and right but about the past: the side one's family had taken in 1922. It has faded mainly since the 2020s, with the rise of <strong>Sinn Féin</strong>."]),
+    (("Les élections de 2024 et le gouvernement actuel", "The 2024 elections and today's government"),
+     ["Aux élections de novembre 2024, le Fianna Fáil arrive en tête sans majorité, suivi de près par le Sinn Féin et le Fine Gael. La participation est la plus basse depuis 1923. Les deux vieux rivaux forment alors une coalition, avec des indépendants, et Micheál Martin redevient <strong>Taoiseach</strong> en janvier 2025. L'histoire du pays est ainsi encore présente dans la composition de son gouvernement.",
+      "In the November 2024 election Fianna Fáil comes first without a majority, closely followed by Sinn Féin and Fine Gael. Turnout is the lowest since 1923. The two old rivals then form a coalition, with independents, and Micheál Martin becomes <strong>Taoiseach</strong> again in January 2025. The country's history is thus still present in the make-up of its government."]),
+    (("Une question qui reste ouverte", "A question that remains open"),
+     ["La partition marque toujours la politique : l'accord du Vendredi saint de 1998 reconnaît que l'Irlande du Nord ne changera de statut que si une majorité le veut. En septembre 2026, trois chefs de gouvernement favorables à l'indépendance se réunissent à Cardiff, et la visite de Donald Trump à Dublin ravive le débat sur l'unité. Ce sujet fait l'objet de la fiche sur la <strong>réunification</strong>.",
+      "Partition still shapes politics: the 1998 Good Friday Agreement recognises that Northern Ireland will change status only if a majority wants it. In September 2026 three heads of government in favour of independence meet in Cardiff, and Donald Trump's visit to Dublin revives the debate on unity. This subject is covered in the course on <strong>reunification</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'independance-taoiseach-2025.webp', ("Un homme en costume bleu et cravate rouge tient la main d'une femme en robe verte, entouré de collègues qui applaudissent", "A man in a blue suit and red tie holds the hand of a woman in a green dress, surrounded by applauding colleagues"),
+       ("Micheál Martin, salué par ses collègues devant le Parlement après son élection comme Taoiseach, le 23 janvier 2025.", "Micheál Martin, greeted by colleagues outside Parliament after his election as Taoiseach on 23 January 2025.")),
+    ('texte', ("Les sièges de 2024", "The 2024 seats"),
+       [("Sur <b>174</b> sièges : Fianna Fáil 48, Sinn Féin 39, Fine Gael 38 ; il en faut 88 pour la majorité.", "Of <b>174</b> seats: Fianna Fáil 48, Sinn Féin 39, Fine Gael 38; 88 are needed for a majority.")],
+       ("Élections de 2024", "2024 election")),
+    ('texte', ("Un vote de confiance", "A vote of confidence"),
+       [("Le Dáil confirme Martin par <b>95 voix contre 76</b>, grâce à des députés indépendants régionaux.", "The Dáil confirms Martin by <b>95 votes to 76</b>, thanks to regional independent deputies.")],
+       ("Dáil, janvier 2025", "Dáil, January 2025")),
+  ],
+  ret=("Un siècle après, les partis irlandais portent encore la trace de la guerre civile, et la question de l'île partagée reste ouverte.",
+       "A century later, Irish parties still carry the mark of the civil war, and the question of the divided island remains open."),
+),
+]
+
+MOTS = [('a rising', 'une insurrection'), ('home rule', "l'autonomie (Home Rule)"), ('a unionist', 'un unioniste'),
+        ('a nationalist', 'un nationaliste'), ('a truce', 'une trêve'), ('a treaty', 'un traité'),
+        ('the Free State', "l'État libre"), ('an oath', 'un serment'), ('partition', 'la partition'), ('the civil war', 'la guerre civile')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-first-ministers-independence-cardiff-2026.html', img=A + 'uk-first-ministers-independence-cardiff-2026.webp',
+  alt=("Les trois chefs de gouvernement devant des drapeaux, lors du sommet de Cardiff", "The three heads of government in front of flags, at the Cardiff summit"),
+  meta=("Royaume-Uni · septembre 2026", "United Kingdom · September 2026"),
+  titre=("Indépendance : les First Ministers d'Écosse, du Pays de Galles et d'Irlande du Nord réunis à Cardiff", "Independence: the First Ministers of Scotland, Wales and Northern Ireland meet in Cardiff"),
+  resume=("Le 14 septembre 2026, trois dirigeants favorables à l'indépendance signent un <strong>protocole d'accord</strong>, une première depuis la dévolution.",
+          "On 14 September 2026 three leaders in favour of independence sign a <strong>memorandum</strong>, a first since devolution."))
+
+SOURCES = [
+  (("2022", "2022"), 'University College Cork', '#e7eefb', '#25509a',
+   ("Le site « <strong>The Irish Revolution</strong> » de l'université, avec chronologie et récits de 1912 à 1923.",
+    "The university's “<strong>The Irish Revolution</strong>” site, with a timeline and accounts from 1912 to 1923."),
+   'https://www.ucc.ie/en/theirishrevolution/', ("UCC : The Irish Revolution", "UCC: The Irish Revolution")),
+  (("2026", "2026"), 'PRONI', '#fbe9ee', '#a3244a',
+   ("La <strong>chronologie</strong> de la décennie des centenaires, publiée par les archives de l'Irlande du Nord.",
+    "The <strong>timeline</strong> of the Decade of Centenaries, published by the Northern Ireland archives."),
+   'https://www.proni.gov.uk/files/proni/2026-01/Decade%20of%20Centenaries%20Timeline.pdf', ("PRONI : Decade of Centenaries Timeline", "PRONI: Decade of Centenaries Timeline")),
+  (("2024", "2024"), 'Robert Schuman Foundation', '#e6f3ef', '#16674f',
+   ("Les <strong>résultats</strong> des élections irlandaises de novembre 2024 et leurs conséquences pour la coalition.",
+    "The <strong>results</strong> of the November 2024 Irish election and their consequences for the coalition."),
+   'https://www.robert-schuman.eu/en/observatoire/6403', ("Fondation Robert Schuman : élections de 2024", "Robert Schuman Foundation: 2024 election")),
+]
