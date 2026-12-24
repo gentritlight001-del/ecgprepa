@@ -2805,8 +2805,11 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   `themes-2.css`) : étoiles jaunes et niveau (Facile, Abordable, Moyen, Difficile, Très difficile), **sans phrase d'explication**
   (jugée inutile par le propriétaire). À mettre dans **chaque** nouveau thème.
 - **Allemand (premier thème le 24 décembre 2026, `allemand/2026-12-24.js`, modèle des suivants)** : chaque phrase porte
-  `"langue": "allemand"`. `theme-correcteur.js` ramène ä ö ü ß à ae oe ue ss (pour toutes les langues : un clavier sans trémas donne
-  la même chose ; motifs écrits avec les trémas), lit les nombres allemands en lettres (siebenundzwanzig = 27), applique la
+  `"langue": "allemand"`. **Les trémas et le ß font partie du mot** (demande du propriétaire, 24 décembre 2026) : un mot écrit ae, oe,
+  ue, ss ou sans tréma (fuer, fur, Massnahmen) coûte 0,25 (orthographe, `tremas` de `theme-correcteur.js`, note « ä, ö, ü et ß font partie
+  du mot »), puis il est remis dans sa bonne forme avant la comparaison ; sous chaque case, la page a une rangée de touches ä ö ü ß Ä Ö Ü
+  „ “ (`TOUCHES` de `theme.js`, `.t2-touches`). Pour la comparaison des motifs, le correcteur ramène ä ö ü ß à ae oe ue ss (motifs écrits
+  avec les trémas), lit les nombres allemands en lettres (siebenundzwanzig = 27), applique la
   ponctuation allemande (`PONCT_DE` : point des milliers, virgule décimale, guillemets „ “ ou » «, virgule devant dass, weil, obwohl)
   et compte comme faute d'orthographe (0,25, 4 au plus par phrase) **un nom écrit en minuscule** : tout mot qui a une majuscule hors
   début de phrase dans toutes les traductions justes (proposition, autres, tests). Le tiret d'une classe `[a-z]` est gardé dans les
