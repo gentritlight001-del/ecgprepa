@@ -1996,6 +1996,11 @@ propriétaire (règle « maquette d'abord », section 1).
     élections de 2021 et 2025, institutions. À actualiser : homicides, état d'exception sous Asfura, remises, TPS (jugement au fond),
     affaire Berta Cáceres. L'article du site `asfura-politique` est faux (52,3 % contre Xiomara Castro, au lieu de 40,3 % contre
     Nasralla) : les fiches ne le lient pas.
+    **Panama, les 2 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, l'autre Premium, FR / ES) : modules `pacanal`, `paparadis`,
+    images `Panama/images/`, `une={'pa': 2}`. Périmètres : le canal (01) de l'isthme colonial à la Zone, aux traités, à 1999, à la
+    sécheresse, au Río Indio et à la rivalité Chine / États-Unis ; le paradis fiscal (02) services, secret, Noriega, pavillon,
+    Panama Papers, listes et inégalités. À actualiser : arbitrage de Hutchison, nouveaux terminaux, détentions de navires, Río Indio,
+    tirant d'eau, Annexe II de l'Union européenne (examen de 2027), chiffres du registre.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar

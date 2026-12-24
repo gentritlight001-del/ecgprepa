@@ -339,7 +339,7 @@ def configurer(nom):
         DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees-espagnol.json'), encoding='utf-8'))
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, getattr(E, 'CADRAGE', {})
         CFG = dict(langue='espagnol', sn='espagnol', matiere='Espagnol', sur='ESPAGNOL · 2E ANNÉE', titre='Civilisation hispanophone',
-                   suj_pays=E.SUJ_PAYS, une={'es': 26, 'mx': 11, 'cu': 9, 'ar': 9, 'cl': 10, 've': 9, 'co': 5, 'pe': 5, 'bo': 3, 'ec': 3, 'gt': 3, 'sv': 3, 'do': 3, 'ni': 2, 'hn': 2}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
+                   suj_pays=E.SUJ_PAYS, une={'es': 26, 'mx': 11, 'cu': 9, 'ar': 9, 'cl': 10, 've': 9, 'co': 5, 'pe': 5, 'bo': 3, 'ec': 3, 'gt': 3, 'sv': 3, 'do': 3, 'ni': 2, 'hn': 2, 'pa': 2}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
                    desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019espagnol.')
 
 
