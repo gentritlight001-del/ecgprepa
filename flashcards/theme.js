@@ -252,7 +252,7 @@
 
   /* La traduction de l'élève, chaque faute soulignée à la couleur de son type et numérotée comme dans la marge.
      zones : { passage, c (type, ou « bien » pour une carte remployée), n (numéro, facultatif) } */
-  function surligner(brut, zones) {
+  function surligner(brut, zones, p) {
     var mots = String(brut || '').split(/(\s+)/), zoneDe = {};
     zones.forEach(function (z, k) {
       var r = C.situer(brut, z.passage);
@@ -274,7 +274,7 @@
       (z.oublis || []).forEach(function (o) {
         var i = -1;
         if (o.apres) { var r = C.situer(brut, o.apres); if (!r) return; i = r[1]; }
-        (ajouts[i] = ajouts[i] || []).push('<span class="oubli c-' + esc(z.c) + '" title="Mot oublié">' + esc(o.mots) + '</span>');
+        (ajouts[i] = ajouts[i] || []).push('<span class="oubli c-' + esc(z.c) + '" title="Mot oublié">' + esc(p && C.affiche ? C.affiche(p, o.mots) : o.mots) + '</span>');
       });
     });
     var out = (ajouts[-1] || []).join(' ') + ((ajouts[-1] || []).length ? ' ' : ''), ouvert = null, k = 0;
@@ -366,8 +366,8 @@
   function manquants(p, k, brut, L) {
     var trop = C.motEnTrop(p, k, brut), oub = C.oublis(p, k, brut);
     if (!trop && oub.length) return t(oub.length > 1 || / /.test(oub[0].mots) ? 'Mots oubliés : ' : 'Mot oublié : ') +
-      oub.map(function (o) { return '<b lang="' + L.lang + '">' + esc(o.mots) + '</b>'; }).join(', ') + t(', ajouté en rouge dans ta copie.');
-    return trop ? t('Mot en trop : ') + '<b lang="' + L.lang + '">' + esc(trop) + '</b>' + t(', barré dans ta copie. Sans lui, ton passage serait juste.') : '';
+      oub.map(function (o) { return '<b lang="' + L.lang + '">' + esc(C.affiche ? C.affiche(p, o.mots) : o.mots) + '</b>'; }).join(', ') + t(', ajouté en rouge dans ta copie.');
+    return trop ? t('Mot en trop : ') + '<b lang="' + L.lang + '">' + esc(C.affiche ? C.affiche(p, trop, brut) : trop) + '</b>' + t(', barré dans ta copie. Sans lui, ton passage serait juste.') : '';
   }
   function rang(p, r, i, R, L, num) {
     var brut = R.r[i] || '', zones = [], notes = [];
@@ -403,8 +403,8 @@
       num++;
       zones.push({ passage: o.juste, c: 'orthographe', n: num });
       notes.push(noteMarge(L, num, 'orthographe', nomType('orthographe'), C.FRAPPE,
-        '<s lang="' + L.lang + '">' + esc(o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.juste) + '</em>',
-        t('Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.'), '', ''));
+        '<s lang="' + L.lang + '">' + esc(o.affFaux || o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.affJuste || o.juste) + '</em>',
+        t(o.regle || 'Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.'), '', ''));
     });
     (r.ponct || []).forEach(function (o) {
       num++;
@@ -425,7 +425,7 @@
       num: num,
       html: '<div class="t2-rang"><div class="t2-score"><b' + (parfait ? ' class="plein"' : '') + '>' + note(r.pts) + '</b><span>' + t('/ ' + note(r.total)) + '</span></div>' +
         '<div class="t2-rang-txt"><small>' + (i + 1) + ' · ' + t(sansReperes(p.fr)) + '</small>' +
-        (r.vide ? '<p class="t2-eleve vide">' + t('Pas traduite.') + '</p>' : '<p class="t2-eleve" lang="' + L.lang + '">' + surligner(brut, zones) + '</p>') +
+        (r.vide ? '<p class="t2-eleve vide">' + t('Pas traduite.') + '</p>' : '<p class="t2-eleve" lang="' + L.lang + '">' + surligner(brut, zones, p) + '</p>') +
         '<details class="t2-prop"' + (i === 0 ? ' open' : '') + '><summary>La proposition</summary><p lang="' + L.lang + '">' + esc(p.proposition) + '</p>' +
         ((p.autres || []).length ? p.autres.map(function (a) { return '<p class="aussi">' + t('Aussi juste : ') + '<span lang="' + L.lang + '">' + esc(a) + '</span></p>'; }).join('') : '') + '</details></div>' +
         '<div class="t2-marge">' + notes.join('') + '</div></div>'

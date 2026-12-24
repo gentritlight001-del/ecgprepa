@@ -2421,6 +2421,15 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   `{ note: 1 à 5 }`, affiché sous la source dans l'en-tête de `theme.html` (`blocDifficulte` de `theme.js`, CSS `.t2-diff` de
   `themes-2.css`) : étoiles jaunes et niveau (Facile, Abordable, Moyen, Difficile, Très difficile), **sans phrase d'explication**
   (jugée inutile par le propriétaire). À mettre dans **chaque** nouveau thème.
+- **Allemand (premier thème le 24 décembre 2026, `allemand/2026-12-24.js`, modèle des suivants)** : chaque phrase porte
+  `"langue": "allemand"`. `theme-correcteur.js` ramène ä ö ü ß à ae oe ue ss (pour toutes les langues : un clavier sans trémas donne
+  la même chose ; motifs écrits avec les trémas), lit les nombres allemands en lettres (siebenundzwanzig = 27), applique la
+  ponctuation allemande (`PONCT_DE` : point des milliers, virgule décimale, guillemets „ “ ou » «, virgule devant dass, weil, obwohl)
+  et compte comme faute d'orthographe (0,25, 4 au plus par phrase) **un nom écrit en minuscule** : tout mot qui a une majuscule hors
+  début de phrase dans toutes les traductions justes (proposition, autres, tests). Le tiret d'une classe `[a-z]` est gardé dans les
+  motifs ; pour un trou de quelques mots, écrire `( [a-z0-9]+){0,16}` (les chiffres comptent). Les mots affichés dans la marge
+  (oubli, mot en trop, faute de frappe) reprennent leur forme écrite (`affiche`). Fautes typiques à prévoir : verbe en 2e position,
+  verbe à la fin de la subordonnée et de la relative, auxiliaire sein / haben, cas après préposition, zu des verbes à particule.
 - **Ponctuation : une faute à part** (demande du propriétaire, 20 décembre 2026), type `ponctuation` (jaune), 0,25 point par règle
   enfreinte dans la phrase. `ponctuation()` de `theme-correcteur.js` la lit sur le texte tapé, avant la mise en forme : milliers avec
   un point ou une espace (33.000, 33 000 → 33,000), virgule décimale (2,5 → 2.5), espace avant ; : ! ?, espace avant %, guillemets
