@@ -12,7 +12,7 @@ META = dict(fichier='la-crise-migratoire-venezuelienne', langue='espagnol', doss
         "les rejets, les envois d'argent et le retour."))
 
 HERO = dict(h1size=44,
-  kick=('Civilisation hispanophone · Venezuela · Fiche 08', 'Civilización hispánica · Venezuela · Ficha 08'),
+  kick=('Civilisation hispanophone · Venezuela · Fiche 04', 'Civilización hispánica · Venezuela · Ficha 04'),
   h1=('La crise migratoire<br>vénézuélienne', 'La crisis migratoria<br>venezolana'),
   chapo=("Près de <strong>huit millions</strong> de Vénézuéliens vivent hors de leur pays, l'un des plus grands déplacements de population du monde sans guerre ouverte. La Colombie et le Pérou les accueillent en premier. Ce mouvement transforme le Venezuela, qui perd une partie de sa jeunesse, et toute l'Amérique latine.",
          "Cerca de <strong>ocho millones</strong> de venezolanos viven fuera de su país, uno de los mayores desplazamientos de población del mundo sin guerra abierta. Colombia y Perú son los primeros en recibirlos. El movimiento transforma Venezuela, que pierde parte de su juventud, y toda América Latina."),

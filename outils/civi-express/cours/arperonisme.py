@@ -12,7 +12,7 @@ META = dict(fichier='le-peronisme', langue='espagnol', dossier='Argentine', fil=
         "du mouvement face à Milei, avec 10 mots pour ta copie."))
 
 HERO = dict(h1size=62,
-  kick=('Civilisation hispanophone · Argentine · Fiche 02', 'Civilización hispánica · Argentina · Ficha 02'),
+  kick=('Civilisation hispanophone · Argentine · Fiche 01', 'Civilización hispánica · Argentina · Ficha 01'),
   h1=("Le péronisme", 'El peronismo'),
   chapo=("Né en 1945 d'une alliance entre un colonel et les ouvriers, le péronisme promet la <strong>justice sociale</strong> et la souveraineté. Interdit, revenu, devenu tour à tour libéral puis de gauche, il reste depuis quatre-vingts ans le mouvement autour duquel toute la politique argentine se définit.",
          "Nacido en 1945 de la alianza entre un coronel y los obreros, el peronismo promete <strong>justicia social</strong> y soberanía. Proscrito, regresado, primero liberal y luego de izquierda, sigue siendo desde hace ochenta años el movimiento en torno al cual se define toda la política argentina."),
