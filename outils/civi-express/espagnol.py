@@ -330,7 +330,7 @@ IMAGES = {
     'bo': {1: 'Bolivie/images/evo-visage.webp', 2: 'Bolivie/images/gaz-heros.webp', 3: 'Bolivie/images/mas-heros.webp'},
     'gt': {2: ACT + 'guatemala-politique.webp'},
     'do': {1: ACT + 'rd-immigration.webp'},
-    'ec': {2: ACT + 'equateur-rubio-offensive-narcotrafiquants.webp'},
+    'ec': {1: 'Equateur/images/correa-carte.webp', 2: 'Equateur/images/violence-heros.webp', 3: 'Equateur/images/petrole-heros.webp'},
     'pa': {1: ACT + 'panama-canal-hongkong.webp'},
     'cr': {}, 'ni': {}, 'uy': {}, 'py': {}, 'hn': {},
     'sv': {2: ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp', 3: ACT + 'el-salvador-bukele-candidature-troisieme-mandat-2027.webp'},
