@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : Álvarez de Toledo (PP) préside les nouvelles Cortes avec l'appui de Vox",
+"url": "actualites/es/articles/espagne-cortes-xvi-legislature-presidente-congres-2026.html",
+"image": "actualites/es/images/espagne-cortes-xvi-legislature-presidente-congres-2026.webp",
+"date": "2026-12-24T20:17:55+00:00"
+},
+{
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Cours 3",
@@ -1542,15 +1551,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/paraguay-demission-pena-ueno-bank-2026.html",
 "image": "actualites/es/images/paraguay-demission-pena-ueno-bank-2026.webp",
 "date": "2026-11-06T15:05:17+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Cuba",
-"titre": "Cuba : de nouvelles sanctions américaines",
-"url": "actualites/es/articles/cuba-sanctions-petrole-materiel-militaire-2026.html",
-"image": "actualites/es/images/cuba-sanctions-petrole-materiel-militaire-2026.webp",
-"date": "2026-11-06T14:57:07+00:00"
 },
 {
 "t": "de",
