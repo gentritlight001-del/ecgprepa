@@ -13,6 +13,10 @@ window.ECG_THEMES = {
       cartes: ["ddb9b687cc", "6ada058eb0"], aides: 8 },
     { date: "2026-11-29", titre: "Refoulée par le Costa Rica, Francesca Albanese part pour le Mexique", phrases: 5, media: "Le Monde",
       cartes: ["e64bd1705c"], aides: 7 }
+  ],
+  espagnol: [
+    { date: "2026-12-24", titre: "Pérou : au moins 61 morts dans une coulée de boue", phrases: 5, media: "Le Monde",
+      cartes: [], aides: 8 }
   ]
 };
 

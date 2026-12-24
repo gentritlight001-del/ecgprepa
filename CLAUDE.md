@@ -2735,6 +2735,16 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   l'espace d'une langue décrit ci-dessous, à sa couleur, avec « ← Mes thèmes de langues ». Lien depuis un espace de langue :
   toujours `themes.html#<langue>`. Les thèmes d'espagnol et d'allemand n'existent pas encore : il faut les phrases du propriétaire,
   et `theme-correcteur.js` (équivalences, nombres en lettres) est fait pour l'anglais : l'adapter au premier thème d'une autre langue.
+- **Espagnol (premier thème le 24 décembre 2026, `flashcards/themes/espagnol/2026-12-24.js`, Le Monde, coulée de boue au Pérou,
+  modèle des suivants)** : `theme-correcteur.js` lit la langue du thème qui contient la phrase (`langueDe`, champ `langue` de
+  `ECG_THEMES_DONNEES`) ; en espagnol, pas d'`EQUIV` ni de formes contractées, nombres en lettres convertis (`nombresEs` :
+  « sesenta y uno » = 61, « mil cuatrocientos » = 1400 ; « un / una / uno » seuls restent des articles), « % » = « por ciento ».
+  **Accents** : un mot de l'élève qui ne diffère d'un mot de la proposition, des `autres` ou des `tests` que par l'accent ou le
+  tilde (Peru, provoco, kilometros) coûte 0,25 (orthographe, note « Accent oublié » dans la marge), sauf les mots qui existent
+  avec et sans accent (`HOMOGRAPHES` : el, esta, solo, que…) ; un nom propre écrit des deux façons (San Gabán / San Gaban) doit
+  donc figurer sous les deux formes dans la proposition, les `autres` ou les `tests`. **Ponctuation** (`PONCT_ES`) : pas d'espace
+  avant ; : ! ? ni à l'intérieur des « », ¿ et ¡ obligatoires. Motifs `ok` et `re` sans accents ni ñ (n), nombres en chiffres.
+  Le PDF du propriétaire (« Thème du jour ») porte le lien de l'article en annotation et la photo (pypdf : `/Annots`, `images`).
 - **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html#anglais`, `themes-espace.js`) : en-tête avec les onglets « Le texte du jour ·
   Mes thèmes · Mes flashcards » ; le thème du jour (sa première phrase, mots de cartes en vert, mots et expressions difficiles en pointillés (une aide, pas des « mots nouveaux » : choix du propriétaire), source,
   choix du nombre de phrases, « Faire le thème » ou « Voir ma correction ») et « Ma moyenne » (courbe des 8 derniers thèmes, pastilles

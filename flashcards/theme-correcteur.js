@@ -12,6 +12,11 @@
    développées, nombres écrits en chiffres, orthographe britannique ramenée à l'américaine (EQUIV), tirets et
    ponctuation retirés. Les fautes de frappe (une lettre de différence avec un mot du corrigé, mot de 5 lettres
    ou plus, jamais sur la terminaison) sont corrigées et coûtent un quart de point.
+   Langue : celle du thème qui contient la phrase (window.ECG_THEMES_DONNEES, champ langue), l'anglais par défaut.
+   Espagnol : nombres en lettres (sesenta y uno, mil cuatrocientos), « % » = « por ciento », pas de règles anglaises
+   (EQUIV, contractions) ; un accent écrit oublié ou mal placé (Peru pour Perú, provoco pour provocó) coûte un quart de
+   point (orthographe), sauf sur les mots qui existent avec et sans accent (el / él, esta / está…) ; ponctuation : pas
+   d'espace avant ; : ! ? ni à l'intérieur des « », ¿ et ¡ en tête de question et d'exclamation.
    Utilisable dans le navigateur (window.ECGThemeCorrecteur) et sous Node (outils/theme-controle.py). */
 (function (racine) {
   'use strict';
@@ -44,7 +49,52 @@
     'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   var DIZAINES = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 
+  /* Langue de la phrase en cours (fixée par chaque fonction qui reçoit une phrase) */
+  var LANGUE = 'anglais';
+  function langueDe(phrase) {
+    if (!phrase || typeof phrase !== 'object') return LANGUE;
+    if (phrase._langue) return phrase._langue;
+    var l = 'anglais', D = (typeof window !== 'undefined' && window.ECG_THEMES_DONNEES) || {};
+    Object.keys(D).forEach(function (k) { if (D[k] && D[k].phrases && D[k].phrases.indexOf(phrase) >= 0) l = D[k].langue || l; });
+    Object.defineProperty(phrase, '_langue', { value: l, enumerable: false, configurable: true });
+    return l;
+  }
+  function fixer(phrase) { LANGUE = langueDe(phrase); return LANGUE; }
+
+  /* Espagnol : nombres écrits en lettres (sans accents) → chiffres. « un / una / uno » seuls restent des articles. */
+  var ES_N = { cero: 0, uno: 1, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9,
+    diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18,
+    diecinueve: 19, veinte: 20, veintiuno: 21, veintiun: 21, veintiuna: 21, veintidos: 22, veintitres: 23, veinticuatro: 24,
+    veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40,
+    cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100, ciento: 100, doscientos: 200,
+    doscientas: 200, trescientos: 300, trescientas: 300, cuatrocientos: 400, cuatrocientas: 400, quinientos: 500,
+    quinientas: 500, seiscientos: 600, seiscientas: 600, setecientos: 700, setecientas: 700, ochocientos: 800,
+    ochocientas: 800, novecientos: 900, novecientas: 900 };
+  function nombresEs(s) {
+    var t = s.split(' '), out = [], i = 0;
+    function val(w) { return Object.prototype.hasOwnProperty.call(ES_N, w) ? ES_N[w] : null; }
+    while (i < t.length) {
+      var w = t[i];
+      if ((val(w) === null && w !== 'mil') || ((w === 'un' || w === 'una' || w === 'uno') && t[i + 1] !== 'mil')) { out.push(w); i++; continue; }
+      var total = 0, cur = 0, dernier = Infinity, j = i, pris = 0;
+      while (j < t.length) {
+        var x = t[j];
+        if (x === 'mil') { if (total) break; cur = (cur || 1) * 1000; total = cur; cur = 0; dernier = 1000; j++; pris++; continue; }
+        if (x === 'y' && cur % 100 >= 20 && cur % 10 === 0 && val(t[j + 1]) !== null && val(t[j + 1]) < 10 && val(t[j + 1]) > 0) {
+          cur += val(t[j + 1]); dernier = val(t[j + 1]); j += 2; pris += 2; continue;
+        }
+        var v = val(x);
+        if (v === null || v >= dernier || (v < 10 && cur % 10 !== 0 && cur % 100 >= 10)) break;
+        cur += v; dernier = v; j++; pris++;
+      }
+      if (!pris) { out.push(w); i++; continue; }
+      out.push(String(total + cur)); i = j;
+    }
+    return out.join(' ');
+  }
+
   function mot(m) {
+    if (LANGUE !== 'anglais') return m;
     if (EQUIV[m]) return EQUIV[m];
     if (!GARDE[m]) {
       var r = m.match(/^([a-z]{3,})is(e|ed|es|ing|ation|ations|er|ers)$/);
@@ -53,6 +103,7 @@
     return m;
   }
   function nombres(s) {
+    if (LANGUE === 'espagnol') return nombresEs(s);
     s = s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[ -](one|two|three|four|five|six|seven|eight|nine)\b/g,
       function (x, d, u) { return String(DIZAINES[d] + UNITES.indexOf(u)); });
     s = s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, function (x, d) { return String(DIZAINES[d]); });
@@ -62,6 +113,7 @@
   /* « one » reste un mot quand il ne compte rien (« only one neighbour » est un nombre, « one by one » aussi :
      les corrigés écrivent donc 1 dans ces cas). */
   function normaliser(s) {
+    if (LANGUE === 'espagnol') return normaliserEs(s);
     s = String(s || '').toLowerCase();
     if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
     s = s.replace(/[’‘`´ʼ]/g, "'").replace(/[“”«»]/g, ' ');
@@ -88,6 +140,21 @@
     s = nombres(s);
     return s.split(' ').map(mot).join(' ');
   }
+  function sansAccents(s) {
+    s = String(s || '').toLowerCase();
+    return s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '') : s;
+  }
+  function normaliserEs(s) {
+    s = sansAccents(s);
+    s = s.replace(/[’‘`´ʼ'“”«»"]/g, ' ');
+    s = s.replace(/(\d)\s*%/g, '$1 por ciento ').replace(/%/g, ' por ciento ');
+    s = s.replace(/(\d)[\s.](\d{3})\b/g, '$1$2').replace(/(\d)[\s.](\d{3})\b/g, '$1$2');
+    var DEV = { '$': 'dolares', '€': 'euros', '£': 'libras' };
+    s = s.replace(/([$€£])\s*(\d+(?:[.,]\d+)?)/g, function (x, d, n) { return ' ' + n + ' ' + DEV[d] + ' '; });
+    s = s.replace(/(\d)\s*([€£])/g, function (x, c, d) { return c + ' ' + DEV[d] + ' '; });
+    s = s.replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return nombres(s);
+  }
   /* Les motifs du corrigé passent par la même mise en forme, mot à mot (la syntaxe des expressions est gardée) */
   function normaliserMotif(p) {
     var s = String(p).toLowerCase();
@@ -98,8 +165,9 @@
   }
   var CACHE = {};
   function motif(p) {
-    if (!CACHE[p]) CACHE[p] = new RegExp('(?:^| )(?:' + normaliserMotif(p) + ")(?= |$)");
-    return CACHE[p];
+    var k = LANGUE + '|' + p;
+    if (!CACHE[k]) CACHE[k] = new RegExp('(?:^| )(?:' + normaliserMotif(p) + ")(?= |$)");
+    return CACHE[k];
   }
   /* Renvoie le passage trouvé (sans l'espace de tête), ou null */
   function trouve(listes, texte) {
@@ -142,6 +210,7 @@
     return k >= n - 1;
   }
   function lexique(phrase) {
+    fixer(phrase);
     if (phrase._lex) return phrase._lex;
     var lex = {};
     function ajouter(p) { (normaliserMotif(p).replace(/\\[a-zA-Z]/g, ' ').match(/[a-z']+/g) || []).forEach(function (m) { lex[m.replace(/'/g, '')] = 1; lex[m] = 1; }); }
@@ -167,6 +236,41 @@
   }
 
   var FRAPPE = 0.25;
+
+  /* Espagnol : accents écrits. Les formes accentuées du corrigé (proposition, autres, tests, motifs) servent de
+     référence ; un mot de l'élève qui n'en diffère que par l'accent (ou le tilde de ñ) est une faute d'orthographe.
+     Les mots qui existent avec et sans accent (el / él, esta / está…) ne sont jamais comptés. */
+  var HOMOGRAPHES = ('el tu mi si se de te mas aun solo que quien quienes como cuando donde adonde cual cuales cuanto cuanta ' +
+    'cuantos cuantas este esta estos estas ese esa esos esas aquel aquella aquellos aquellas o').split(' ');
+  var HOMO = {};
+  HOMOGRAPHES.forEach(function (m) { HOMO[m] = 1; });
+  function motsBruts(s) { return String(s || '').toLowerCase().match(/[a-záéíóúüñ]+/g) || []; }
+  function accentsDe(phrase) {
+    if (phrase._acc) return phrase._acc;
+    var acc = {};
+    function ajouter(w) { var k = sansAccents(w); (acc[k] = acc[k] || {})[w] = 1; }
+    [phrase.proposition].concat(phrase.autres || [], phrase.tests || []).forEach(function (t) { motsBruts(t).forEach(ajouter); });
+    (phrase.morceaux || []).forEach(function (m) {
+      (m.ok || []).forEach(function (p) { (String(p).toLowerCase().match(/[a-záéíóúüñ]+/g) || []).forEach(function (w) { if (/[áéíóúüñ]/.test(w)) ajouter(w); }); });
+    });
+    Object.defineProperty(phrase, '_acc', { value: acc, enumerable: false, configurable: true });
+    return acc;
+  }
+  function accents(phrase, brut) {
+    if (LANGUE !== 'espagnol') return [];
+    var acc = accentsDe(phrase), out = [], vus = {};
+    (String(brut || '').match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g) || []).forEach(function (w0) {
+      var w = w0.toLowerCase(), k = sansAccents(w), formes = acc[k];
+      if (!formes || formes[w] || HOMO[k] || vus[w]) return;
+      var l = Object.keys(formes);
+      if (l.length !== 1) return;
+      vus[w] = 1;
+      var j = l[0];
+      if (w0.charAt(0) !== w.charAt(0)) j = j.charAt(0).toUpperCase() + j.slice(1);
+      out.push({ faux: w0, juste: j, accent: true, passage: k });
+    });
+    return out;
+  }
   function arrondi(x) { return Math.round(x * 4) / 4; }
 
   /* Ponctuation (faute à part, 0,25 point par règle enfreinte dans la phrase) : lue sur le texte tapé, avant la mise en forme.
@@ -186,9 +290,20 @@
     { re: /[«»]/g, juste: function (x) { return x === '«' ? '“' : '”'; },
       regle: 'En anglais, les guillemets s’écrivent “ ” (ou ' + "' ')" + ', jamais « ».' }
   ];
+  /* Espagnol : pas d'espace avant ; : ! ? ni à l'intérieur des guillemets, ¿ et ¡ obligatoires en tête */
+  var PONCT_ES = [
+    { re: /[0-9A-Za-zÀ-ÿ)”»"]+[  ]+[;:!?]/g, juste: function (x) { return x.replace(/[  ]+/, ''); },
+      regle: 'En espagnol, pas d’espace avant ; : ! ? (c’est une règle du français).' },
+    { re: /«[  ]+[^\s»]+|[^\s«]+[  ]+»/g, juste: function (x) { return x.replace(/[  ]+/, ''); },
+      regle: 'En espagnol, les guillemets se collent au texte, sans espace à l’intérieur : «La situación es muy crítica».' },
+    { re: /(?:^|[.!?»”"]\s+)[^¿.!?]*[^\s¿.!?][  ]*\?/g, juste: function (x) { var m = x.match(/^([.!?»”"]\s+)?(.*)$/); return (m[1] || '') + '¿' + m[2].replace(/[  ]+\?$/, '?'); },
+      regle: 'En espagnol, une question s’ouvre par ¿ : ¿Qué ha pasado?' },
+    { re: /(?:^|[.!?»”"]\s+)[^¡.!?]*[^\s¡.!?][  ]*!/g, juste: function (x) { var m = x.match(/^([.!?»”"]\s+)?(.*)$/); return (m[1] || '') + '¡' + m[2].replace(/[  ]+!$/, '!'); },
+      regle: 'En espagnol, une exclamation s’ouvre par ¡ : ¡Qué tragedia!' }
+  ];
   function ponctuation(brut) {
     var s = String(brut || ''), out = [];
-    PONCT.forEach(function (p) {
+    (LANGUE === 'espagnol' ? PONCT_ES : PONCT).forEach(function (p) {
       var m = s.match(p.re);
       if (m) out.push({ faux: m.join(', '), juste: m.map(p.juste).join(', '), regle: p.regle, passage: normaliser(m[0]) });
     });
@@ -198,11 +313,13 @@
   /* Corrige une phrase. Renvoie { pts, total, morceaux: [{ etat, pts, fautes, passages }], ortho, cartes,
      passagesCartes } ; les passages (texte mis en forme) servent à surligner la traduction de l'élève. */
   function corrigerPhrase(phrase, brut) {
+    fixer(phrase);
     var total = (phrase.morceaux || []).reduce(function (s, m) { return s + m.pts; }, 0);
     var texte0 = normaliser(brut);
     if (!texte0) return { pts: 0, total: total, vide: true, ortho: [], ponct: [], cartes: [],
       morceaux: phrase.morceaux.map(function () { return { etat: 'vide', pts: 0, fautes: [] }; }) };
     var cf = corrigerFrappe(phrase, texte0), texte = cf.texte;
+    cf.ortho = cf.ortho.concat(accents(phrase, brut));
     var morceaux = phrase.morceaux.map(function (m) {
       /* Les fautes prévues passent d'abord : « the scientists estimate » contient la bonne tournure
          « scientists estimate », mais c'est bien la faute qu'il faut signaler. */
@@ -246,13 +363,14 @@
 
   /* Pour la note d'un passage faux (theme.js) : mot de trop et mots vraiment absents, cherchés dans la zone de la phrase de
      l'élève où devrait être le passage (entre les passages voisins reconnus). */
-  function texteEleve(phrase, brut) { return corrigerFrappe(phrase, normaliser(brut)).texte; }
+  function texteEleve(phrase, brut) { fixer(phrase); return corrigerFrappe(phrase, normaliser(brut)).texte; }
   function lexiqueMorceau(m) {
     var lex = {};
     (m.ok || []).forEach(function (p) { (normaliserMotif(p).replace(/\\[a-zA-Z]/g, ' ').match(/[a-z0-9']+/g) || []).forEach(function (y) { lex[y] = 1; }); });
     return lex;
   }
   function zone(phrase, k, brut) {
+    fixer(phrase);
     var mots = texteEleve(phrase, brut).split(' ').filter(Boolean), r = corrigerPhrase(phrase, brut);
     function pos(pass) {
       var c = String(pass || '').split(' ').filter(Boolean);
@@ -271,7 +389,7 @@
   /* Un mot dont le retrait suffit à rendre le passage juste (« nearly » dans « nearly more than ») ; d'abord les mots que
      le passage ne connaît pas. */
   function motEnTrop(phrase, k, brut, z) {
-    var m = phrase.morceaux[k]; z = z || zone(phrase, k, brut);
+    fixer(phrase); var m = phrase.morceaux[k]; z = z || zone(phrase, k, brut);
     var fautes = [], lex = lexiqueMorceau(m), cands = [];
     (m.fautes || []).forEach(function (f) { if (!f.brut) fautes = fautes.concat(f.re || []); });
     for (var i = z.deb; i < z.fin; i++) cands.push(i);
@@ -285,6 +403,7 @@
   /* Mots qui manquent à l'élève pour atteindre la tournure acceptée la plus proche de sa phrase (groupes facultatifs
      ignorés, synonymes acceptés reconnus) ; [] si tous les mots y sont (c'est alors l'ordre ou la forme). */
   function manquantsPassage(phrase, k, brut) {
+    fixer(phrase);
     var m = phrase.morceaux[k], z = zone(phrase, k, brut), eleve = {};
     for (var i = z.deb; i < z.fin; i++) eleve[z.mots[i]] = 1;
     /* un mot en trop d'un autre passage n'appartient pas à celui-ci */
@@ -318,6 +437,7 @@
   /* Mots oubliés (un ou deux) : ceux dont l'ajout, à un endroit de la zone du passage, rend le passage juste. Renvoie
      [{ mots, apres }] : « apres » = les mots de l'élève (mis en forme) juste avant l'endroit où il manquent ('' = au début). */
   function oublis(phrase, k, brut) {
+    fixer(phrase);
     var m = phrase.morceaux[k], z = zone(phrase, k, brut), fautes = [];
     (m.fautes || []).forEach(function (f) { if (!f.brut) fautes = fautes.concat(f.re || []); });
     var manque = manquantsPassage(phrase, k, brut);
@@ -341,9 +461,9 @@
   }
 
   /* Les mots de la phrase de l'élève où devrait être le passage k (entre les passages voisins reconnus), pour le souligner */
-  function zonePassage(phrase, k, brut) { var z = zone(phrase, k, brut); return z.mots.slice(z.deb, z.fin).join(' '); }
+  function zonePassage(phrase, k, brut) { fixer(phrase); var z = zone(phrase, k, brut); return z.mots.slice(z.deb, z.fin).join(' '); }
 
-  var api = { oublis: oublis, zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
+  var api = { langue: function () { return LANGUE; }, oublis: oublis, zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.ECGThemeCorrecteur = api;
 })(typeof window !== 'undefined' ? window : this);
