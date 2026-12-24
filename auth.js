@@ -596,10 +596,10 @@
   var FICHES_CIVI_GRATUITES = [
     'l-independance-et-les-peres-fondateurs', 'l-empire-britannique', 'l-histoire-du-canada', 'l-histoire-de-l-australie',
     'la-grande-famine-et-la-diaspora', 'la-reconquista-l-empire-et-le-siecle-d-or', 'l-histoire-du-mexique', 'l-histoire-de-cuba',
-    'l-histoire-de-l-argentine', 'l-histoire-du-chili', 'l-histoire-du-venezuela', 'l-histoire-de-la-colombie',
-    'l-histoire-du-perou-et-l-heritage-inca', 'l-histoire-de-la-bolivie-et-les-peuples-indigenes', 'l-histoire-du-guatemala',
-    'l-histoire-du-nicaragua', 'l-histoire-de-la-republique-dominicaine', 'l-histoire-de-l-equateur', 'l-histoire-de-l-uruguay',
-    'l-histoire-du-paraguay', 'l-histoire-du-costa-rica', 'l-histoire-du-panama', 'l-histoire-du-honduras', 'l-histoire-du-salvador',
+    'l-histoire-de-l-argentine', 'l-histoire-du-chili', 'l-histoire-du-venezuela', 'le-conflit-arme-et-les-farc',
+    'le-sentier-lumineux', 'evo-morales-et-les-peuples-indigenes', 'la-guerre-civile-et-le-genocide-maya',
+    'la-revolution-sandiniste', 'haiti-et-la-frontiere', 'correa-et-la-revolution-citoyenne', 'la-dictature-militaire-en-uruguay',
+    'stroessner-et-le-parti-colorado', 'une-democratie-sans-armee', 'le-canal-de-panama', 'la-violence-et-la-migration', 'la-guerre-civile-du-salvador',
     'l-histoire-de-l-allemagne', 'l-histoire-de-l-autriche', 'l-histoire-de-la-suisse'
   ];
   function estCoursLangue2(id) {
