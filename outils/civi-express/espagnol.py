@@ -331,7 +331,7 @@ IMAGES = {
     'gt': {1: 'Guatemala/images/guerre-heros.webp', 2: 'Guatemala/images/corruption-investiture.webp', 3: 'Guatemala/images/migration-heros.webp'},
     'do': {1: 'Republique-dominicaine/images/haiti-heros.webp', 2: 'Republique-dominicaine/images/tourisme-heros.webp', 3: 'Republique-dominicaine/images/diaspora-heros.webp'},
     'ec': {1: 'Equateur/images/correa-carte.webp', 2: 'Equateur/images/violence-heros.webp', 3: 'Equateur/images/petrole-heros.webp'},
-    'pa': {1: ACT + 'panama-canal-hongkong.webp'},
+    'pa': {1: 'Panama/images/canal-heros.webp', 2: 'Panama/images/fisc-heros.webp'},
     'ni': {1: 'Nicaragua/images/rev-heros.webp', 2: 'Nicaragua/images/ortega-anniversaire.webp'},
     'hn': {1: 'Honduras/images/viol-heros.webp', 2: 'Honduras/images/coup-manifestation.webp'},
     'cr': {}, 'uy': {}, 'py': {},
