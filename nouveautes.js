@@ -15,7 +15,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "France",
 "titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats de combustible",
 "url": "actualites/fr/articles/france-edf-orano-contrats-combustible-nucleaire-2026.html",
-"image": "actualites/fr/images/france-edf-orano-contrats-combustible-nucleaire-2026.webp",
+"image": "actualites/fr/images/france-edf-orano-contrats-combustible-nucleaire-2026-2.webp",
 "date": "2026-12-24T20:24:02+00:00"
 },
 {
