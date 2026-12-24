@@ -70,7 +70,7 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;background:#0b0
 #c{position:absolute;inset:0;width:760px;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between}
 #logo{font-family:'Playfair Display',serif;font-weight:700;font-size:32px;color:#fff}
 #label{display:inline-block;margin-bottom:20px;padding:8px 14px;background:#b5131f;color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
-#title{font-family:'Fraunces',serif;font-weight:600;line-height:1.08;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#title{font-family:'Fraunces',serif;font-weight:600;line-height:1.08;padding-bottom:.14em;margin-bottom:-.14em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 #url{font-family:'IBM Plex Mono',monospace;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:#d6d6d0}
 #filet{position:absolute;left:0;right:0;bottom:0;height:8px;background:#b5131f}
 </style></head><body>
@@ -95,7 +95,7 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;background:#0b0
 #c{position:absolute;top:0;bottom:0;left:0;width:700px;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between}
 #logo{font-family:'Playfair Display',serif;font-weight:700;font-size:32px;color:#fff}
 #label{display:inline-block;margin-bottom:20px;padding:8px 14px;color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
-#title{font-family:'Fraunces',serif;font-weight:600;line-height:1.08;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#title{font-family:'Fraunces',serif;font-weight:600;line-height:1.08;padding-bottom:.14em;margin-bottom:-.14em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 #meta{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:20px;letter-spacing:.06em;color:#e4e4dc}
 #url{font-family:'IBM Plex Mono',monospace;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:#d6d6d0}
 #filet{position:absolute;left:0;right:0;bottom:0;height:8px}

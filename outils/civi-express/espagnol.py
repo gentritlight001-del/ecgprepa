@@ -334,7 +334,7 @@ IMAGES = {
     'pa': {1: 'Panama/images/canal-heros.webp', 2: 'Panama/images/fisc-heros.webp'},
     'ni': {1: 'Nicaragua/images/rev-heros.webp', 2: 'Nicaragua/images/ortega-anniversaire.webp'},
     'hn': {1: 'Honduras/images/viol-heros.webp', 2: 'Honduras/images/coup-manifestation.webp'},
-    'cr': {1: 'Costa-Rica/images/armee-heros.webp', 2: 'Costa-Rica/images/eco-heros.webp'}, 'uy': {1: 'Uruguay/images/dict-heros.webp', 2: 'Uruguay/images/mod-heros.webp'}, 'py': {},
+    'cr': {1: 'Costa-Rica/images/armee-heros.webp', 2: 'Costa-Rica/images/eco-heros.webp'}, 'uy': {1: 'Uruguay/images/dict-heros.webp', 2: 'Uruguay/images/mod-heros.webp'}, 'py': {1: 'Paraguay/images/str-partage.webp', 2: 'Paraguay/images/soja-partage.webp'},
     'sv': {1: 'Salvador/images/guerre-heros.webp', 2: 'Salvador/images/maras-heros.webp', 3: 'Salvador/images/bukele-candidature.webp'},
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
