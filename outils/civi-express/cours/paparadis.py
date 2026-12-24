@@ -194,13 +194,13 @@ MOTS = [('el paraíso fiscal', 'le paradis fiscal'), ('la sociedad offshore', 'l
         ('la evasión fiscal', "l'évasion fiscale"), ('la bandera de conveniencia', 'le pavillon de complaisance'),
         ('la transparencia', 'la transparence'), ('la desigualdad', "l'inégalité")]
 
-ARTICLE = dict(href='../../../../actualites/es/articles/panama-canal-hongkong.html',
-  img='../../../../actualites/es/images/panama-canal-hongkong.webp',
-  alt=("Illustration de l'article sur le canal et Hutchison", "Ilustración del artículo sobre el canal y Hutchison"),
-  meta=("Panama · Avril 2026", "Panamá · Abril de 2026"),
-  titre=("Le canal et l'affaire Hutchison", "El canal y el caso Hutchison"),
-  resume=("Les ports aux deux entrées du canal dans la rivalité <strong>sino-américaine</strong>.",
-          "Los puertos del canal en la rivalidad <strong>entre China y EE. UU.</strong>"))
+ARTICLE = dict(href='../../../../actualites/monde/articles/dedollarisation-amerique-latine.html',
+  img='../../../../actualites/monde/images/dedollarisation-amerique-latine.webp',
+  alt=("Illustration de l'article sur la dédollarisation", "Ilustración del artículo sobre la desdolarización"),
+  meta=("Amérique latine · Mai 2026", "América Latina · Mayo de 2026"),
+  titre=("Quitter le dollar ?", "¿Abandonar el dólar?"),
+  resume=("La région cherche à s'émanciper du billet vert, que le <strong>Panama</strong> utilise officiellement.",
+          "La región busca emanciparse del billete verde, que <strong>Panamá</strong> usa oficialmente."))
 
 SOURCES = [
   (("9 oct. 2026", "9 oct. 2026"), 'Union européenne', '#e3eefb', '#1d4fa0',
