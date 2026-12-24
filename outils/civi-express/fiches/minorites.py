@@ -57,6 +57,9 @@ cherokees) ; 574 tribus reconnues avant les Lumbees, d'où 575 ; Korematsu v. Un
 Wounded Knee du 27 février 1973, 71 jours ; « grave injustice » dans le texte de la loi de 1988.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py minorites "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'les-minorites',
     'surligne': 'rgba(100,140,200,.24)',

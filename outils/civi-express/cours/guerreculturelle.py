@@ -1,0 +1,228 @@
+"""Cours complet « La guerre culturelle » (fiche 33 des États-Unis), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py guerreculturelle`. Notes de vérification : voir CLAUDE.md.
+Périmètre : la guerre culturelle comme conflit de valeurs, le récit national et l'enseignement de la race, le mot « woke », les livres retirés des écoles et les
+droits des parents, les entreprises prises entre deux camps, les musées. Ne reprend pas la polarisation partisane (fiche 15), les monuments confédérés
+(fiche 02), les droits des personnes trans (fiche 25), la religion et la prière à l'école (fiche 16), Harvard et les universités (fiche 32), ni la liberté
+d'expression et le Premier amendement (fiche 34).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='la-guerre-culturelle',
+  titre=("La guerre culturelle · Civilisation anglophone", "The culture war · Civilisation anglophone"),
+  og="La guerre culturelle", photo=IM + 'culture-heros.webp', pays='États-Unis', accent='#0d6f8a', gauche=4,
+  desc=("Cours complet sur la guerre culturelle aux États-Unis : le conflit de valeurs, le récit national, le mot woke, les livres retirés des écoles, "
+        "les entreprises et les musées, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=76,
+  kick=('Civilisation anglophone · États-Unis · Fiche 33', 'Civilisation · United States · Fiche 33'),
+  h1=("La guerre culturelle", 'The culture war'),
+  chapo=("La « guerre culturelle » oppose, depuis les années 1960, deux visions de l'Amérique : l'une attachée à la <strong>religion</strong>, à la famille et à la fierté nationale, l'autre aux <strong>droits des minorités</strong> et à un regard critique sur le passé. On s'y bat pour des symboles : un livre, un mot, un musée, une bière. L'enjeu n'est pas l'argent mais l'<strong>identité du pays</strong>, et chaque camp croit défendre la nation contre l'autre.",
+         "The “culture war” has pitted two visions of America against each other since the 1960s: one attached to <strong>religion</strong>, the family and national pride, the other to <strong>minority rights</strong> and a critical look at the past. The fighting is over symbols: a book, a word, a museum, a beer. What is at stake is not money but the <strong>identity of the country</strong>, and each camp believes it is defending the nation against the other."),
+  quote=("« Il y a une guerre de religion dans ce pays. C'est une guerre culturelle […] pour l'âme de l'<span style=\"white-space: nowrap\">Amérique. »</span>",
+         "“There is a religious war going on in this country. It is a cultural war […] for the soul of <span style=\"white-space: nowrap\">America.”</span>"),
+  qsrc=("Pat Buchanan, discours à la convention républicaine de Houston, 17 août 1992 (traduit)",
+        "Pat Buchanan, speech to the Republican National Convention, Houston, 17 August 1992"),
+  img=IM + 'culture-heros.webp',
+  alt=("Le socle d'une statue, couvert de graffitis de toutes les couleurs (« BLM », « Love »), avec un homme debout sur les marches", "A statue pedestal covered in colourful graffiti (“BLM”, “Love”), with a man standing on the steps"),
+  cap=("Richmond (Virginie), 8 septembre 2021 : le socle couvert de graffitis de la statue du général confédéré Lee, le jour où elle est retirée.",
+       "Richmond, Virginia, 8 September 2021: the graffiti-covered pedestal of the statue of Confederate general Lee, on the day it was taken down."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une guerre de valeurs", "A war of values"), ("Depuis Buchanan en 1992, le conflit porte sur l'identité du pays plus que sur l'argent, et il se joue sur des symboles.", "Since Buchanan in 1992 the conflict has been about the country's identity rather than money, and it is fought over symbols.")),
+    (("Le passé, les mots, les livres", "The past, words, books"), ("Le récit national, le mot « woke » et les livres des écoles sont les trois grands champs de bataille, souvent jugés devant les tribunaux.", "The national story, the word “woke” and school books are the three great battlefields, often settled in court.")),
+    (("Des entreprises et des musées au milieu", "Companies and museums in the middle"), ("Les marques reculent pour éviter les boycotts, et l'État veut peser sur le récit que racontent les musées.", "Brands back off to avoid boycotts, and the government wants to weigh on the story that museums tell.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Une guerre de valeurs, plus que d'argent", "A war of values, more than of money"),
+  subs=[
+    (("Buchanan donne son nom à la guerre culturelle en 1992", "Buchanan gives the culture war its name in 1992"),
+     ["Le 17 août 1992, à la convention républicaine de Houston, <strong>Pat Buchanan</strong> parle d'une « guerre culturelle […] pour l'âme de l'Amérique ». Quelques mois plus tôt, il avait défié le président George H. W. Bush dans les primaires de son propre parti, au nom de ces valeurs. Ancien conseiller de Richard Nixon et de Ronald Reagan, il mène une campagne populiste, hostile à l'immigration et au libre-échange. L'expression n'est pas nouvelle : le sociologue James Davison Hunter publie en 1991 un livre intitulé <i>Culture Wars</i>. Mais ce discours la fait entrer dans le vocabulaire de la <strong>politique</strong>.",
+      "On 17 August 1992, at the Republican convention in Houston, <strong>Pat Buchanan</strong> speaks of a “cultural war […] for the soul of America”. A few months earlier he had challenged President George H. W. Bush in his own party's primaries, in the name of these values. A former adviser to Richard Nixon and Ronald Reagan, he runs a populist campaign, hostile to immigration and free trade. The expression is not new: the sociologist James Davison Hunter published a book called <i>Culture Wars</i> in 1991. But this speech brings it into the vocabulary of <strong>politics</strong>."]),
+    (("Deux visions de l'Amérique s'opposent depuis les années 1960", "Two visions of America have been opposed since the 1960s"),
+     ["Depuis les années 1960, deux visions de l'Amérique s'opposent. La première est attachée à la <strong>religion</strong>, à la famille et à la fierté nationale. La seconde défend les <strong>droits des minorités</strong> et porte un regard critique sur le passé. Chacune croit défendre la nation contre l'autre. Le conflit ne passe pas entre riches et pauvres : il traverse les classes sociales, et c'est ce qui le distingue des querelles d'argent.",
+      "Since the 1960s two visions of America have been opposed. The first is attached to <strong>religion</strong>, the family and national pride. The second defends <strong>minority rights</strong> and takes a critical look at the past. Each believes it is defending the nation against the other. The conflict does not run between rich and poor: it cuts across social classes, and that is what sets it apart from quarrels over money."]),
+    (("On se bat pour des symboles : un livre, un mot, un musée, une bière", "The fight is over symbols: a book, a word, a museum, a beer"),
+     ["Faute d'accord possible sur les valeurs, la bataille se joue sur des <strong>symboles</strong>. Un livre retiré d'une bibliothèque, un mot comme « woke », un musée, une publicité de bière deviennent des champs de bataille, parce que chacun résume une identité. L'enjeu n'est pas l'argent, mais l'<strong>identité du pays</strong>. Les chapitres suivants prennent ces symboles un par un : le récit national, le mot « woke », les livres, les entreprises et les musées.",
+      "With no possible agreement on values, the battle is fought over <strong>symbols</strong>. A book removed from a library, a word like “woke”, a museum, a beer ad become battlefields, because each sums up an identity. What is at stake is not money but the <strong>identity of the country</strong>. The following chapters take these symbols one by one: the national story, the word “woke”, books, companies and museums."]),
+  ],
+  side=[
+    ('fig', IM + 'culture-buchanan-2.webp', ("Pat Buchanan, au centre, serre la main d'un caméraman devant des pancartes « Bush Quayle »", "Pat Buchanan, in the centre, shakes hands with a cameraman in front of “Bush Quayle” signs"),
+       ("Tallahassee (Floride), 1992 : Pat Buchanan serre des mains au Capitole de l'État, devant des pancartes « Bush Quayle ».", "Tallahassee (Florida), 1992: Pat Buchanan shakes hands at the State Capitol, in front of “Bush Quayle” signs.")),
+    ('lignes', ("Primaire républicaine du New Hampshire, février 1992", "New Hampshire Republican primary, February 1992"),
+       [(("George H. W. Bush", "George H. W. Bush"), ("53 %", "53%"), 100, '#14213d'),
+        (("Pat Buchanan", "Pat Buchanan"), ("37 %", "37%"), 70, '#b3282d')],
+       ("Résultats officiels, 1992", "Official results, 1992")),
+    ('texte', ("Ce que devient la bataille de 1992", "What becomes of the 1992 battle"),
+       [("Bush est battu en novembre par Bill Clinton, mais le mot de Buchanan reste dans la politique américaine.", "Bush is beaten in November by Bill Clinton, but Buchanan's phrase stays in American politics.")],
+       ("Résultats de l'élection de 1992", "1992 election results")),
+  ],
+  ret=("Depuis 1992, la guerre culturelle oppose deux visions de la nation, et elle se joue sur des symboles plus que sur l'argent.",
+       "Since 1992 the culture war has opposed two visions of the nation, and it is fought over symbols more than over money."),
+),
+dict(
+  t=("Le récit national est devenu un champ de bataille", "The national story has become a battlefield"),
+  subs=[
+    (("Dès 1995, une exposition sur Hiroshima est annulée", "As early as 1995 an exhibition on Hiroshima is cancelled"),
+     ["Raconter l'histoire du pays a toujours été un enjeu. En 1995, le musée de l'Air et de l'Espace du <strong>Smithsonian</strong> prépare une exposition autour de l'<strong>Enola Gay</strong>, l'avion qui a lancé la bombe sur Hiroshima. Des associations d'anciens combattants et des élus jugent que le projet met en doute la nécessité de l'attaque. Le 30 janvier 1995, le Smithsonian annule l'exposition, et son directeur démissionne peu après : l'histoire d'un musée national <strong>dépend déjà de la politique</strong>.",
+      "Telling the country's history has always been at stake. In 1995 the Smithsonian's Air and Space Museum prepares an exhibition around the <strong>Enola Gay</strong>, the plane that dropped the bomb on Hiroshima. Veterans' associations and lawmakers judge that the project casts doubt on the need for the attack. On 30 January 1995 the Smithsonian cancels the exhibition, and its director resigns soon after: the history of a national museum <strong>already depends on politics</strong>."]),
+    (("Faut-il raconter l'Amérique depuis 1776 ou depuis 1619 ?", "Should America be told from 1776 or from 1619?"),
+     ["En août 2019, le <i>New York Times Magazine</i> lance le <strong>projet 1619</strong>, qui place l'arrivée des premiers esclaves en Virginie au cœur de l'histoire du pays. La droite y voit un récit qui apprend à avoir <strong>honte</strong> de l'Amérique. Donald Trump crée une commission « 1776 » pour défendre un récit patriotique, et Joe Biden la dissout le 20 janvier 2021, dès son entrée en fonction. Choisir la date de départ, liberté ou esclavage, revient à choisir quelle Amérique on veut transmettre.",
+      "In August 2019 the <i>New York Times Magazine</i> launches the <strong>1619 Project</strong>, which places the arrival of the first slaves in Virginia at the heart of the country's history. The right sees an account that teaches people to feel <strong>ashamed</strong> of America. Donald Trump creates a “1776” commission to defend a patriotic story, and Joe Biden dissolves it on 20 January 2021, as soon as he takes office. Choosing the starting date, liberty or slavery, amounts to choosing which America to hand down."]),
+    (("Des États limitent la façon d'enseigner la race", "States limit how race may be taught"),
+     ["La bataille gagne l'école. Plus d'un tiers des États ont adopté une loi ou une règle qui limite la façon d'enseigner la race et le racisme, et presque tous ont examiné des textes dans ce sens depuis 2021. Ces lois visent souvent la « théorie critique de la race », une approche universitaire que beaucoup de textes appliquent à des cours bien plus larges. Leurs partisans veulent protéger les enfants d'une culpabilité, leurs adversaires dénoncent une <strong>censure</strong> de l'histoire. Les textes sont souvent flous, ce qui pousse des enseignants à s'autocensurer.",
+      "The battle reaches the school. More than a third of the states have adopted a law or a rule limiting how race and racism may be taught, and almost all have considered bills along these lines since 2021. These laws often target “critical race theory”, an academic approach that many bills apply to much broader courses. Their supporters want to protect children from guilt, their opponents denounce the <strong>censorship</strong> of history. The texts are often vague, which pushes some teachers to censor themselves."]),
+  ],
+  side=[
+    ('fig', IM + 'culture-conseil-2.webp', ("Un homme en casquette et t-shirt noir, un bras tendu, parle à un pupitre en bois, devant un mur clair", "A man in a cap and black t-shirt, one arm outstretched, speaks at a wooden lectern in front of a light wall"),
+       ("Caroline du Nord, 23 août 2021 : à une réunion du conseil scolaire d'Alamance-Burlington, un opposant à la « théorie critique de la race » prend la parole.", "North Carolina, 23 August 2021: at an Alamance-Burlington school board meeting, an opponent of “critical race theory” speaks.")),
+    ('lignes', ("États et enseignement de la race à l'école, depuis 2021", "States and the teaching of race in school, since 2021"),
+       [(("Ont présenté des textes ou pris des mesures", "Introduced bills or took action"), ("44", "44"), 100, '#14213d'),
+        (("Ont voté une loi ou une règle", "Passed a law or rule"), ("18", "18"), 41, '#b3282d')],
+       ("Education Week, 2025 et 2026", "Education Week, 2025 and 2026")),
+    ('texte', ("Le projet 1619", "The 1619 Project"),
+       [("Sa créatrice, la journaliste Nikole Hannah-Jones, reçoit le prix Pulitzer du commentaire en 2020.", "Its creator, the journalist Nikole Hannah-Jones, receives the Pulitzer Prize for commentary in 2020.")],
+       ("Prix Pulitzer, 2020", "Pulitzer Prizes, 2020")),
+  ],
+  ret=("Du musée à l'école, le récit national est disputé : 1776 ou 1619, et des lois qui encadrent la façon de parler de la race.",
+       "From the museum to the school, the national story is contested: 1776 or 1619, and laws that frame how race is discussed."),
+),
+dict(
+  t=("« Woke » est passé de l'éloge à l'insulte", "“Woke” has gone from praise to insult"),
+  subs=[
+    (("Un mot né dans l'anglais des Noirs américains", "A word born in African American English"),
+     ["« <strong>Stay woke</strong> », « reste éveillé », est d'abord un mot d'ordre de l'anglais des Noirs américains : il invite à rester vigilant face au racisme et aux injustices. Dans les années 2010, le mot se répand avec les mouvements antiracistes, puis la droite s'en saisit comme d'une <strong>insulte</strong> contre tout ce qu'elle juge excessif, de l'antiracisme au genre et à la diversité. Ses défenseurs y voient une façon de nommer les injustices, ses détracteurs un reproche permanent.",
+      "“<strong>Stay woke</strong>” starts out as a watchword of African American English: it urges vigilance against racism and injustice. In the 2010s the word spreads with the anti-racist movements, then the right seizes on it as an <strong>insult</strong> against anything it finds excessive, from anti-racism to gender and diversity. Its defenders see a way of naming injustices, its critics a permanent reproach."]),
+    (("Les Américains ne s'accordent pas sur ce que « woke » veut dire", "Americans do not agree on what “woke” means"),
+     ["Selon une enquête Ipsos de mars 2023, « woke » veut dire « être informé des injustices sociales » pour une majorité d'Américains, mais « surveiller le langage des autres » pour une part importante. Le mot est une insulte pour 40 % d'entre eux et un compliment pour 32 %, et une insulte pour <strong>60 % des républicains</strong>. Le même mot désigne donc deux réalités.",
+      "Polls show it. According to an Ipsos survey of March 2023, “woke” means “being informed about social injustices” for a majority of Americans, but “policing other people's language” for a sizeable share. The word is an insult for 40% of them and a compliment for 32%, and an insult for <strong>60% of Republicans</strong>. The same word thus covers two realities, which explains why each camp feels attacked by the other."]),
+    (("La Floride légifère, mais les juges annulent une grande partie de la loi", "Florida legislates, but judges strike down much of the law"),
+     ["En Floride, le gouverneur <strong>Ron DeSantis</strong> signe le 22 avril 2022 le <strong>Stop WOKE Act</strong>, qui limite les cours sur la race au travail et à l'université. Un juge suspend l'application aux universités dès novembre 2022, et le 7 juillet 2026, un juge fédéral annule les dispositions sur l'enseignement supérieur. Le mot sert aussi à dénoncer la « <strong>cancel culture</strong> » : en 2021, la société qui gère l'œuvre du Dr. Seuss cesse de publier six de ses livres, jugés racistes, ce que la droite présente comme de la censure.",
+      "In Florida, Governor <strong>Ron DeSantis</strong> signs the <strong>Stop WOKE Act</strong> on 22 April 2022, which limits courses on race at work and in universities. A judge suspends its application to universities in November 2022, and on 7 July 2026 a federal judge strikes down the higher-education provisions. The word is also used to denounce “<strong>cancel culture</strong>”: in 2021 the company that manages Dr. Seuss's work stops publishing six of his books, judged racist, which the right presents as censorship."]),
+  ],
+  side=[
+    ('fig', IM + 'culture-desantis.webp', ("Ron DeSantis, de profil sur fond sombre, avec un micro casque, le regard tourné vers la gauche", "Ron DeSantis in profile against a dark background, with a headset microphone, looking to the left"),
+       ("Des Moines (Iowa), 10 janvier 2024 : Ron DeSantis, gouverneur de Floride.", "Des Moines (Iowa), 10 January 2024: Ron DeSantis, governor of Florida.")),
+    ('lignes', ("Ce que « woke » veut dire, selon les Américains, 2023", "What “woke” means, according to Americans, 2023"),
+       [(("Conscient des injustices", "Aware of injustices"), ("56 %", "56%"), 100, '#14213d'),
+        (("Police du langage", "Language policing"), ("39 %", "39%"), 70, '#b3282d')],
+       ("Ipsos pour USA Today, mars 2023", "Ipsos for USA Today, March 2023")),
+    ('texte', ("Une origine ancienne", "An old origin"),
+       [("Le chanteur Lead Belly dit « stay woke » dès 1938, dans une chanson sur Scottsboro.", "The singer Lead Belly says “stay woke” as early as 1938, in a song about the Scottsboro case.")],
+       ("Histoire du mot", "History of the word")),
+  ],
+  ret=("« Woke » veut dire éveillé pour les uns, donneur de leçons pour les autres : un même mot, deux sens, et des lois qui s'en mêlent.",
+       "“Woke” means awake to some, preachy to others: one word, two meanings, and laws that join in."),
+),
+dict(
+  t=("Les bibliothèques scolaires, nouvelle ligne de front", "School libraries, the new front line"),
+  subs=[
+    (("Des parents s'organisent au nom des « droits des parents »", "Parents organise in the name of “parental rights”"),
+     ["Les conseils scolaires, élus localement, fixent les programmes et la liste des livres, et la colère contre les masques et les écoles fermées pendant le Covid donne naissance à des groupes de parents. <strong>Moms for Liberty</strong>, fondée en Floride au début de 2021 par trois membres de conseils scolaires, est le plus connu : elle défend les « <strong>droits des parents</strong> » à décider de ce que lisent leurs enfants, et présente des candidats à ces conseils. Ses adversaires y voient un groupe qui impose les valeurs d'un camp à tous.",
+      "School boards, elected locally, set the curriculum and the book lists, and anger over masks and closed schools during Covid gives rise to parent groups. <strong>Moms for Liberty</strong>, founded in Florida in early 2021 by three school board members, is the best known: it defends the “<strong>parental rights</strong>” to decide what their children read, and runs candidates for these boards. Its opponents see a group imposing one camp's values on everyone."]),
+    (("Les retraits de livres atteignent un record en 2025-2026", "Book removals hit a record in 2025-2026"),
+     ["Ces groupes font retirer des livres sur la race ou la sexualité, et leurs adversaires parlent de <strong>censure</strong>. L'association PEN America compte les retraits chaque année scolaire : ils passent de quelques milliers en 2021-2022 à un <strong>record</strong> en 2025-2026, mené par le Texas, qui vote une loi en 2025, et par la Floride. Un même titre peut être retiré dans plusieurs écoles, d'où deux façons de compter : les retraits et les titres différents.",
+      "These groups have books on race or sexuality removed, and their opponents speak of <strong>censorship</strong>. The association PEN America counts removals each school year: they rise from a few thousand in 2021-2022 to a <strong>record</strong> in 2025-2026, led by Texas, which passes a law in 2025, and by Florida. The same title can be removed in several schools, hence two ways of counting: removals and distinct titles."]),
+    (("Les juges laissent les élus décider", "Judges leave the decision to elected officials"),
+     ["Les tribunaux donnent plutôt raison aux autorités. En juin 2025, la Cour suprême juge par six voix contre trois que des parents du Maryland peuvent retirer leurs enfants des cours qui utilisent des livres jeunesse avec des personnages homosexuels ou transgenres, au nom de leur religion. En décembre 2025, elle refuse sans explication d'examiner l'affaire de <strong>Llano County</strong> : des habitants du Texas contestaient le retrait de dix-sept livres de la bibliothèque publique, mais la cour d'appel avait donné raison au comté.",
+      "The courts mostly side with the authorities. In June 2025 the Supreme Court rules by six votes to three that Maryland parents may pull their children from classes using children's books with gay or transgender characters, on religious grounds. In December 2025 it refuses without explanation to hear the <strong>Llano County</strong> case: Texas residents challenged the removal of seventeen books from the public library, but the appeals court had sided with the county."]),
+  ],
+  side=[
+    ('fig', IM + 'culture-livres-2.webp', ("Une table couverte d'une nappe noire et d'un ruban jaune « Caution », avec des livres exposés, dans une bibliothèque", "A table covered with a black cloth and yellow “Caution” tape, with books on display, in a library"),
+       ("Muskegon (Michigan), 22 septembre 2014 : à la bibliothèque Hackley, une table de livres souvent interdits, entourée d'un ruban « Caution », pour la semaine des livres interdits.", "Muskegon (Michigan), 22 September 2014: at the Hackley library, a table of frequently banned books, ringed with “Caution” tape, for banned books week.")),
+    ('lignes', ("Retraits de livres dans les écoles, en milliers", "Book removals in schools, in thousands"),
+       [(("2021-2022", "2021-2022"), ("2,5", "2.5"), 21, '#14213d'),
+        (("2025-2026", "2025-2026"), ("12", "12"), 100, '#b3282d')],
+       ("PEN America, octobre 2026", "PEN America, October 2026")),
+    ('texte', ("Moms for Liberty, selon elle-même", "Moms for Liberty, in its own words"),
+       [("275 des 500 candidats qu'elle a soutenus aux conseils scolaires ont été élus.", "275 of the 500 school board candidates it endorsed were elected.")],
+       ("Site de l'association", "The group's website")),
+  ],
+  ret=("Des parents organisés font retirer des livres, et les juges, de la Cour suprême aux tribunaux locaux, laissent surtout les autorités décider.",
+       "Organised parents have books removed, and the judges, from the Supreme Court to local courts, mostly let the authorities decide."),
+),
+dict(
+  t=("Les entreprises, prises entre deux camps, reculent", "Companies, caught between two camps, back off"),
+  subs=[
+    (("Bud Light : un boycott de la droite fait chuter les ventes", "Bud Light: a boycott from the right makes sales drop"),
+     ["En avril 2023, la marque de bière <strong>Bud Light</strong> publie une vidéo avec une influenceuse transgenre, Dylan Mulvaney. La droite appelle au boycott, les ventes de la marque chutent d'environ un quart en un an, et en mai 2023 une bière mexicaine, Modelo, la détrône comme <strong>bière la plus vendue</strong> du pays. La marque voulait toucher un public plus jeune et s'est brouillée avec une partie de son public habituel : un symbole peut coûter très cher.",
+      "In April 2023 the beer brand <strong>Bud Light</strong> posts a video with a transgender influencer, Dylan Mulvaney. The right calls for a boycott, the brand's sales fall by about a quarter in a year, and in May 2023 a Mexican beer, Modelo, dethrones it as the country's <strong>best-selling beer</strong>. The brand wanted to reach a younger audience and fell out with part of its usual one: a symbol can be very costly."]),
+    (("Après le retour de Trump, les entreprises effacent leurs programmes de diversité", "After Trump's return, companies erase their diversity programmes"),
+     ["Après le retour de Trump à la Maison-Blanche, et des décrets de janvier 2025 contre les programmes de diversité dans l'administration et chez ses fournisseurs, beaucoup d'entreprises effacent les leurs. Selon une étude de 2025 du Conference Board, le sigle « DEI » (diversité, équité et inclusion) disparaît nettement des rapports annuels des 500 plus grandes entreprises, et plus d'une sur dix le retire complètement. Le <strong>silence</strong> devient la stratégie la plus sûre : mieux vaut ne rien dire que se faire attaquer.",
+      "After Trump's return to the White House, and orders of January 2025 against diversity programmes in the administration and among its contractors, many companies erase theirs. According to a 2025 Conference Board study, the acronym “DEI” (diversity, equity and inclusion) clearly disappears from the annual reports of the 500 biggest companies, and more than one in ten removes it completely. <strong>Silence</strong> becomes the safest strategy: better to say nothing than to be attacked."]),
+    (("Mais le recul a un coût aussi : le cas de Target", "But backing off has a cost too: the Target case"),
+     ["Le recul a aussi un coût. En janvier 2025, <strong>Target</strong> met fin à ses objectifs de diversité. Des militants, dont le pasteur Jamal Bryant, lancent un boycott, le trafic dans les magasins baisse, et le directeur général, Brian Cornell, quitte son poste en août 2025. Des analystes attribuent les mauvaises ventes à des problèmes d'organisation plutôt qu'au boycott : on ne sait pas combien pèse chaque cause. Les entreprises se retrouvent <strong>prises entre deux boycotts</strong>.",
+      "Backing off has a cost too. In January 2025 <strong>Target</strong> ends its diversity goals. Activists, including Pastor Jamal Bryant, launch a boycott, store traffic falls, and the chief executive, Brian Cornell, leaves in August 2025. Analysts attribute the weak sales to operational problems rather than the boycott: nobody knows how much each cause weighs. Companies find themselves <strong>caught between two boycotts</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'culture-budlight-2.webp', ("Une main tient une canette bleue de Bud Light devant un parc ensoleillé, avec des vélos garés au fond", "A hand holds a blue can of Bud Light in front of a sunny park, with bicycles parked in the background"),
+       ("Juin 2024 : une canette de Bud Light, la bière visée par le boycott de 2023.", "June 2024: a can of Bud Light, the beer targeted by the 2023 boycott.")),
+    ('lignes', ("Le sigle « DEI » dans les rapports des 500 plus grandes entreprises, base 100 en 2024", "The “DEI” acronym in the reports of the 500 biggest companies, index 100 in 2024"),
+       [(("2024", "2024"), ("100", "100"), 100, '#14213d'),
+        (("2025", "2025"), ("32", "32"), 32, '#b3282d')],
+       ("Conference Board, 2025", "Conference Board, 2025")),
+    ('texte', ("Après Brian Cornell", "After Brian Cornell"),
+       [("Michael Fiddelke, un cadre de la maison, lui succède à la tête de Target.", "Michael Fiddelke, a company veteran, succeeds him at the head of Target.")],
+       ("Presse, août 2025", "Press, August 2025")),
+  ],
+  ret=("Le boycott de Bud Light et le retrait des programmes de diversité montrent des entreprises prises entre deux camps, où le silence ne protège pas toujours.",
+       "The Bud Light boycott and the withdrawal of diversity programmes show companies caught between two camps, where silence does not always protect."),
+),
+dict(
+  t=("Les musées et l'histoire officielle sont sous pression", "Museums and official history are under pressure"),
+  subs=[
+    (("Un décret veut « rétablir la vérité » dans l'histoire américaine", "An order wants to “restore truth” in American history"),
+     ["Le 27 mars 2025, un décret intitulé « <strong>Restoring Truth and Sanity to American History</strong> », « rétablir la vérité et la raison dans l'histoire américaine », s'attaque aux musées nationaux. Le <strong>Smithsonian</strong>, qui réunit une vingtaine de musées à Washington, est visé : il est financé en grande partie par l'État fédéral. Le texte reproche à certaines expositions de présenter l'histoire du pays de façon trop <strong>négative</strong>.",
+      "On 27 March 2025 an order titled “<strong>Restoring Truth and Sanity to American History</strong>” targets the national museums. The <strong>Smithsonian</strong>, which brings together about twenty museums in Washington, is aimed at: it is largely funded by the federal government. The text blames some exhibitions for presenting the country's history in too <strong>negative</strong> a way."]),
+    (("L'administration examine huit musées", "The administration reviews eight museums"),
+     ["En août 2025, Donald Trump demande un examen de huit musées du Smithsonian, priés de « célébrer l'exceptionnalisme américain ». En juillet 2026, un rapport du gouvernement accuse le musée national d'histoire américaine d'<strong>« activisme politique extrême »</strong>. Le Smithsonian est indépendant, mais une grande partie de son budget est publique : <strong>qui décide de ce qu'on montre</strong> ?",
+      "In August 2025 Donald Trump asks for a review of eight Smithsonian museums, urged to “celebrate American exceptionalism”. In July 2026 a government report accuses the National Museum of American History of “<strong>extreme political activism</strong>”. The Smithsonian is independent, but a large part of its budget is public money: <strong>who decides what is shown</strong>?"]),
+    (("Le secrétaire du Smithsonian part, la bataille continue", "The Smithsonian's secretary leaves, the battle goes on"),
+     ["Le 8 septembre 2026, <strong>Lonnie Bunch</strong>, le secrétaire du Smithsonian, annonce qu'il quittera sa fonction à la fin de l'année. Il dit que les critiques du président n'ont pas pesé sur sa décision. Reste une question que la guerre culturelle pose à toutes les institutions : celui qui paie peut-il dicter le récit ? Les musées, comme les universités ou les bibliothèques, sont au cœur d'un conflit qui <strong>n'est pas près de s'arrêter</strong>.",
+      "On 8 September 2026 <strong>Lonnie Bunch</strong>, the Smithsonian's secretary, announces that he will leave his post at the end of the year. He says the president's criticism did not weigh on his decision. One question remains, which the culture war puts to every institution: can whoever pays dictate the story? Museums, like universities or libraries, are at the heart of a conflict that <strong>is far from over</strong>."]),
+  ],
+  side=[
+    ('pers', IM + 'culture-portrait-bunch.webp', ("Portrait de Lonnie Bunch", "Portrait of Lonnie Bunch"),
+       ("<b>Lonnie Bunch</b>, secrétaire du Smithsonian depuis 2019", "<b>Lonnie Bunch</b>, Secretary of the Smithsonian since 2019")),
+    ('texte', ("Le Smithsonian", "The Smithsonian"),
+       [("Fondé en 1846 grâce au legs de l'Anglais James Smithson, il réunit des musées nationaux, des centres de recherche et un zoo.", "Founded in 1846 thanks to the bequest of the Englishman James Smithson, it brings together national museums, research centres and a zoo.")],
+       ("Smithsonian Institution", "Smithsonian Institution")),
+    ('texte', ("Un exemple de la bataille", "An example of the battle"),
+       [("Le 30 janvier 1995, il annule l'exposition sur l'Enola Gay.", "On 30 January 1995 it cancels the exhibition on the Enola Gay."),
+        ("En 2025 et 2026, il est la cible d'un décret, d'un examen de huit musées et d'un rapport officiel.", "In 2025 and 2026 it is the target of an order, a review of eight museums and an official report.")],
+       ("Smithsonian ; presse", "Smithsonian; press")),
+  ],
+  ret=("Après les livres et les mots, la guerre culturelle atteint les musées : le Smithsonian est visé par un décret, un examen et un rapport.",
+       "After books and words, the culture war reaches museums: the Smithsonian is targeted by an order, a review and a report."),
+),
+]
+
+MOTS = [('the culture war', 'la guerre culturelle'), ('woke', 'éveillé aux injustices (devenu une insulte à droite)'), ('cancel culture', "la culture de l'annulation"),
+        ('a book ban', "le retrait d'un livre"), ('critical race theory', 'la théorie critique de la race'), ('parental rights', 'les droits des parents'),
+        ('a school board', 'un conseil scolaire élu'), ('DEI (diversity, equity and inclusion)', 'les politiques de diversité'), ('political correctness', 'le politiquement correct'),
+        ('a backlash', 'un retour de bâton')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/pen-america-censorship-2026.html', img=A + 'pen-america-censorship.webp',
+  alt=("Illustration : une main lève un livre barré d'un signe d'interdiction, entre deux bibliothèques sur fond de flammes", "Illustration: a hand raises a book crossed out with a prohibition sign, between two bookcases against a background of flames"),
+  meta=("États-Unis · avril 2026", "United States · April 2026"),
+  titre=("PEN America face à la censure : quand la liberté d'expression devient un champ de bataille politique", "PEN America against censorship: when free speech becomes a political battlefield"),
+  resume=("Fondée en 1922, l'association d'écrivains <strong>PEN America</strong> recense depuis 2021 les livres retirés des écoles et dénonce une <strong>censure</strong> qui gagne les universités.",
+          "Founded in 1922, the writers' association <strong>PEN America</strong> has tracked books removed from schools since 2021 and denounces a <strong>censorship</strong> that is reaching universities."))
+
+SOURCES = [
+  (("5 oct. 2026", "5 Oct. 2026"), 'NBC News', '#efe8f6', '#5b3a8c',
+   ("La Floride et le Texas mènent un <strong>record</strong> de retraits de livres : près de 12 000 pendant l'année scolaire 2025-2026.",
+    "Florida and Texas lead a <strong>record</strong> of book removals: nearly 12,000 during the 2025-2026 school year."),
+   'https://www.nbcnews.com/news/us-news/florida-texas-lead-record-12000-school-book-bans-pen-america-report-fi-rcna601684', ("NBC News : a record 12,000 school book bans", "NBC News: a record 12,000 school book bans")),
+  (("8 sept. 2026", "8 Sept. 2026"), 'NPR', '#f6e8e8', '#9b2226',
+   ("Le secrétaire du <strong>Smithsonian</strong>, Lonnie Bunch, quitte la direction de l'institution à la fin de l'année.",
+    "The Smithsonian's secretary, <strong>Lonnie Bunch</strong>, will step down at the end of the year."),
+   'https://www.npr.org/2026/09/08/nx-s1-5961323/smithsonian-chief-lonnie-bunch-resigns', ("NPR : Smithsonian chief Lonnie Bunch steps down", "NPR: Smithsonian chief Lonnie Bunch steps down")),
+  (("7 juil. 2026", "7 July 2026"), 'WUSF', '#e6f3ef', '#1f6b4a',
+   ("Un juge fédéral <strong>annule</strong> les dispositions du Stop WOKE Act qui visaient l'enseignement supérieur en Floride.",
+    "A federal judge <strong>strikes down</strong> the provisions of the Stop WOKE Act aimed at higher education in Florida."),
+   'https://www.wusf.org/education/2026-07-07/federal-judge-strikes-down-floridas-stop-woke-act', ("WUSF : judge strikes down the Stop WOKE Act", "WUSF: judge strikes down the Stop WOKE Act")),
+]

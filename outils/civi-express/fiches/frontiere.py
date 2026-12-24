@@ -54,6 +54,9 @@ portrait officiel de Bob McNeely (Maison-Blanche, domaine public) ; Biden, portr
 domaine public) ; Trump : `pres-portrait-trump.webp` (fiche 09).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py frontiere "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-frontiere-avec-le-mexique',
     'surligne': 'rgba(140,140,40,.25)',

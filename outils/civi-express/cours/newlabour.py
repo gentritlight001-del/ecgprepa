@@ -1,0 +1,216 @@
+"""Cours complet « New Labour et Tony Blair » (fiche 04 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py newlabour`. Notes de vérification : voir CLAUDE.md.
+Périmètre : la rénovation du Labour, la victoire de 1997 et l'indépendance de la Banque d'Angleterre, le salaire minimum et les services publics, l'Irak, la crise de 2008, l'héritage.
+Ne reprend pas l'Écosse, le pays de Galles et l'Irlande du Nord (fiches 09 à 11, Vendredi saint non détaillé), la Special Relationship (15), les Lords (07), le NHS (26) ni l'État-providence (24).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='new-labour-et-tony-blair', dossier='royaume-uni',
+  titre=("New Labour et Tony Blair · Civilisation anglophone", "New Labour and Tony Blair · English-speaking civilisation"),
+  og="New Labour et Tony Blair", photo=IM + 'newlabour-blair-1997-2.webp', pays='Royaume-Uni', accent='#c4302b', gauche=4,
+  desc=("Cours complet sur New Labour et Tony Blair : la troisième voie, la victoire de 1997, le salaire minimum, la guerre d'Irak, "
+        "la crise de 2008 et l'héritage, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=66,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 04', 'Civilisation · United Kingdom · Fiche 04'),
+  h1=("New Labour et Tony Blair", 'New Labour and Tony Blair'),
+  chapo=("<strong>New Labour</strong> est le nom que Tony Blair donne au Parti travailliste dans les années 1990 : une gauche qui accepte le marché hérité de Thatcher, mais veut le rendre plus juste. Avec Blair puis Gordon Brown, elle gouverne de 1997 à 2010, treize ans d'affilée, un record pour le Labour. Cette période a modernisé le pays, mais elle s'achève avec la guerre d'Irak et la crise financière, et son héritage divise encore la gauche britannique.",
+         "<strong>New Labour</strong> is the name Tony Blair gives the Labour Party in the 1990s: a left that accepts the market inherited from Thatcher, but wants to make it fairer. With Blair and then Gordon Brown it governs from 1997 to 2010, thirteen years in a row, a record for Labour. The period modernised the country, but it ends with the Iraq war and the financial crisis, and its legacy still divides the British left."),
+  quote=("« Une aube nouvelle s'est levée, n'est-ce <span style=\"white-space: nowrap\">pas ? »</span>",
+         "“A new dawn has broken, has it <span style=\"white-space: nowrap\">not?”</span>"),
+  qsrc=("Tony Blair, discours de victoire, Royal Festival Hall, Londres, 2 mai 1997 (traduit)", "Tony Blair, victory speech, Royal Festival Hall, London, 2 May 1997"),
+  img=IM + 'newlabour-blair-1997.webp', pos='50% 20%',
+  alt=("Portrait de Tony Blair, jeune, en gros plan, souriant, sur un fond jaune", "Close-up portrait of a young Tony Blair, smiling, against a yellow background"),
+  cap=("Noordwijk (Pays-Bas), 23 mai 1997 : Tony Blair, Premier ministre depuis trois semaines, lors d'un sommet européen.", "Noordwijk (Netherlands), 23 May 1997: Tony Blair, Prime Minister for three weeks, at a European summit."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une gauche qui accepte le marché", "A left that accepts the market"), ("Après quatre défaites, Blair réécrit la clause IV et théorise la « troisième voie » entre socialisme et libéralisme.", "After four defeats Blair rewrites Clause IV and builds the “Third Way” between socialism and liberalism.")),
+    (("Un marché corrigé par l'État", "A market corrected by the state"), ("Banque d'Angleterre indépendante, salaire minimum, écoles et hôpitaux mieux financés : la croissance paie la justice sociale.", "An independent Bank of England, a minimum wage, better-funded schools and hospitals: growth pays for social justice.")),
+    (("Deux chocs qui ruinent le modèle", "Two shocks that ruin the model"), ("La guerre d'Irak en 2003 brise la confiance, la crise de 2008 ruine le modèle financier : le Labour perd en 2010.", "The Iraq war in 2003 breaks trust, the 2008 crisis ruins the financial model: Labour loses in 2010.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Reconstruire un parti de gauche qui peut gagner", "Rebuilding a left-wing party that can win"),
+  subs=[
+    (("Quatre défaites de suite poussent le Labour à changer", "Four defeats in a row push Labour to change"),
+     ["Entre 1979 et 1992, le Labour perd <strong>quatre élections</strong> de suite face aux conservateurs. Beaucoup d'électeurs le jugent prisonnier des syndicats et des nationalisations, et trop éloigné de la classe moyenne. Après la mort de son chef John Smith en 1994, le parti choisit un homme de quarante et un ans, <strong>Tony Blair</strong>, avocat devenu député en 1983, qui tire de ces défaites une conclusion claire : il faut changer.",
+      "Between 1979 and 1992 Labour loses <strong>four elections</strong> in a row to the Conservatives. Many voters see it as a prisoner of the unions and of nationalisations, and too far from the middle class. After the death of its leader John Smith in 1994, the party chooses a man of forty-one, <strong>Tony Blair</strong>, a lawyer turned MP in 1983, who draws a clear conclusion from these defeats: it must change."]),
+    (("Blair réécrit la clause IV et rebaptise le parti", "Blair rewrites Clause IV and renames the party"),
+     ["Le geste fondateur est la réécriture de la <strong>clause IV</strong>. Depuis 1918, cet article des statuts promettait la « propriété collective des moyens de production » et figurait au dos de la carte de chaque adhérent. En avril 1995, une conférence spéciale la remplace par l'éloge d'une « économie dynamique », où le marché s'allie à la coopération. Blair parle désormais de <strong>New Labour</strong> : le nom dit la rupture.",
+      "The founding gesture is the rewriting of <strong>Clause IV</strong>. Since 1918 this article of the constitution had promised “common ownership of the means of production” and was printed on the back of every member's card. In April 1995 a special conference replaces it with praise of a “dynamic economy”, in which the market allies with cooperation. Blair now speaks of <strong>New Labour</strong>: the name signals the break."]),
+    (("La « troisième voie » : un marché plus juste", "The “Third Way”: a fairer market"),
+     ["Le sociologue Anthony Giddens théorise ce projet en 1998 : la <strong>troisième voie</strong>, entre le vieux socialisme d'État et le libéralisme pur. Le principe tient en une formule, « pas de droits sans responsabilités » : l'État aide ceux qui font l'effort de travailler ou de se former. Cette gauche ne veut plus abolir le marché ni les privatisations de Thatcher, mais corriger leurs effets par l'investissement dans les personnes.",
+      "The sociologist Anthony Giddens theorises this project in 1998: the <strong>Third Way</strong>, between old state socialism and pure liberalism. The principle fits one phrase, “no rights without responsibilities”: the state helps those who make the effort to work or train. This left no longer wants to abolish the market or Thatcher's privatisations, but to correct their effects by investing in people."]),
+  ],
+  side=[
+    ('fig', IM + 'newlabour-central-hall-2.webp', ("Une grande salle à l'orgue monumental et aux balcons de bois, éclairée en violet et en rouge", "A large hall with a monumental organ and wooden balconies, lit in purple and red"),
+       ("Westminster, 2014 : la grande salle du Methodist Central Hall, où le Labour adopte sa nouvelle clause IV en avril 1995.", "Westminster, 2014: the great hall of the Methodist Central Hall, where Labour adopts its new Clause IV in April 1995.")),
+    ('pers', IM + 'newlabour-portrait-giddens.webp', ("Portrait d'Anthony Giddens", "Portrait of Anthony Giddens"),
+       ("<b>Anthony Giddens</b>, sociologue, directeur de la London School of Economics de 1997 à 2003", "<b>Anthony Giddens</b>, sociologist, director of the London School of Economics from 1997 to 2003")),
+    ('texte', ("Les conservateurs en 1992", "The Conservatives in 1992"),
+       [("Après leur dernière victoire, les conservateurs ont 336 sièges : ils en perdront plus de la moitié en 1997.", "After their last win the Conservatives hold 336 seats: they will lose more than half in 1997.")],
+       ("Résultats du Parlement", "UK Parliament results")),
+  ],
+  ret=("Quatre défaites poussent le Labour à renoncer à la propriété collective et à accepter le marché : c'est la troisième voie de Tony Blair.",
+       "Four defeats push Labour to give up common ownership and accept the market: this is Tony Blair's Third Way."),
+),
+dict(
+  t=("1997 : le raz-de-marée qui rassure les marchés", "1997: the landslide that reassures the markets"),
+  subs=[
+    (("Une campagne qui promet d'être sérieuse, pas de tout changer", "A campaign that promises seriousness, not revolution"),
+     ["Le 1er mai 1997, après dix-huit ans d'opposition, le Labour remporte la plus large victoire de son histoire. Pour rassurer les classes moyennes, la campagne a été réglée au mot près par <strong>Peter Mandelson</strong>, maître du « <strong>spin</strong> », la communication politique. Le programme tient sur une carte de cinq promesses modestes et chiffrées : la gauche ne promet plus de tout changer, elle promet d'être sérieuse.",
+      "On 1 May 1997, after eighteen years in opposition, Labour wins the widest victory in its history. To reassure the middle class, the campaign was tuned word by word by <strong>Peter Mandelson</strong>, master of “<strong>spin</strong>”, or political communication. The programme fits on a card of five modest, measurable pledges: the left no longer promises to change everything, it promises to be serious."]),
+    (("Brown rend la Banque d'Angleterre indépendante", "Brown makes the Bank of England independent"),
+     ["Quatre jours après sa nomination, le chancelier de l'Échiquier <strong>Gordon Brown</strong> annonce que la Banque d'Angleterre devient indépendante. Ce n'est plus le gouvernement, mais un comité d'experts qui fixe les <strong>taux d'intérêt</strong>, avec un objectif d'inflation. La gauche, qu'on accusait de mal gérer l'argent, se lie elle-même les mains pour gagner la <strong>confiance des marchés</strong>. Le geste est un symbole de la méthode New Labour.",
+      "Four days after taking office, the Chancellor of the Exchequer <strong>Gordon Brown</strong> announces that the Bank of England becomes independent. It is no longer the government but a committee of experts that sets <strong>interest rates</strong>, with an inflation target. The left, accused of mismanaging money, ties its own hands to win the <strong>confidence of the markets</strong>. The gesture symbolises the New Labour method."]),
+    (("Trois victoires de suite, un record pour le Labour", "Three wins in a row, a record for Labour"),
+     ["Le Labour gagne de nouveau en 2001 puis en 2005 : c'est la première fois de son histoire qu'il remporte trois élections de suite. Blair, plus jeune Premier ministre depuis 1812, domine la vie politique, avec Brown à l'économie : ce duo est aussi une <strong>rivalité</strong> qui dure dix ans. En juin 2007, Blair cède enfin la place à Brown, qui gouverne trois ans avant la défaite de 2010.",
+      "Labour wins again in 2001 and then in 2005: for the first time in its history it wins three elections in a row. Blair, the youngest Prime Minister since 1812, dominates political life, with Brown at the economy: this duo is also a <strong>rivalry</strong> that lasts ten years. In June 2007 Blair finally hands over to Brown, who governs for three years before the defeat of 2010."]),
+  ],
+  side=[
+    ('fig', IM + 'newlabour-banque-angleterre-2.webp', ("La façade de pierre claire de la Banque d'Angleterre, sous un ciel bleu, avec un bus rouge au pied du bâtiment", "The pale stone facade of the Bank of England, under a blue sky, with a red bus at the foot of the building"),
+       ("Londres, 2015 : la Banque d'Angleterre, qui fixe seule ses taux d'intérêt depuis 1997.", "London, 2015: the Bank of England, which has set its own interest rates since 1997.")),
+    ('lignes', ("Sièges aux Communes en 1997", "Seats in the Commons, 1997"),
+       [(("Labour", "Labour"), ("418", "418"), 100, '#c4302b'), (("Conservateurs", "Conservatives"), ("165", "165"), 39, '#9db4de')],
+       ("Résultats du Parlement", "UK Parliament results")),
+    ('pers', IM + 'newlabour-portrait-mandelson.webp', ("Portrait de Peter Mandelson", "Portrait of Peter Mandelson"),
+       ("<b>Peter Mandelson</b>, directeur de la communication du Labour, puis ministre", "<b>Peter Mandelson</b>, Labour's communications director, then minister")),
+  ],
+  ret=("En 1997, New Labour gagne en rassurant : un programme modeste, une Banque indépendante et trois victoires de suite.",
+       "In 1997 New Labour wins by reassuring: a modest programme, an independent Bank and three wins in a row."),
+),
+dict(
+  t=("Un marché corrigé : salaire minimum et services publics", "A corrected market: minimum wage and public services"),
+  subs=[
+    (("Le salaire minimum, symbole d'une gauche réaliste", "The minimum wage, symbol of a realistic left"),
+     ["Le <strong>salaire minimum</strong> national, institué en 1999, est une première au Royaume-Uni. Les conservateurs l'avaient combattu, et beaucoup d'économistes craignaient qu'il ne détruise des emplois. L'emploi a pourtant continué de progresser. Le symbole est fort : le marché reste libre, mais l'État fixe un plancher sous lequel on ne peut pas payer. Le conservateur Osborne l'étendra en 2016.",
+      "The national <strong>minimum wage</strong>, introduced in 1999, is a first in the United Kingdom. The Conservatives had fought it, and many economists feared it would destroy jobs. Employment nevertheless kept growing. The symbol is strong: the market remains free, but the state sets a floor below which one may not pay. The Conservative Osborne will extend it in 2016."]),
+    (("Écoles et hôpitaux profitent de la croissance", "Schools and hospitals benefit from growth"),
+     ["Dès 1996, Blair résume son programme par <strong>« Education, education, education »</strong>, et les dépenses pour les écoles et les hôpitaux augmentent fortement tout au long de la période. Gordon Brown crée aussi des <strong>crédits d'impôt</strong> pour les familles modestes qui travaillent. La croissance des années 2000, tirée par la finance, paie ces dépenses : le marché crée la richesse, l'État en redistribue une partie.",
+      "As early as 1996 Blair sums up his programme as <strong>“Education, education, education”</strong>, and spending on schools and hospitals rises sharply throughout the period. Gordon Brown also creates <strong>tax credits</strong> for low-income working families. The growth of the 2000s, driven by finance, pays for this spending: the market creates the wealth, the state redistributes part of it."]),
+    (("Le prix de la méthode : le « spin » et le recours au privé", "The price of the method: “spin” and the use of private money"),
+     ["La méthode a un prix. Le gouvernement soigne tellement sa communication que le mot <strong>« spin »</strong> devient une insulte : on lui reproche de présenter les faits sous leur meilleur jour. Pour construire écoles et hôpitaux sans alourdir la dette, il fait aussi appel à des financements privés, qui coûteront cher plus tard. Les critiques dénoncent une gauche qui a trop imité la droite.",
+      "The method has a price. The government cultivates its communication so much that the word <strong>“spin”</strong> becomes an insult: it is accused of presenting facts in their best light. To build schools and hospitals without raising the debt, it also turns to private finance, which will prove costly later. Critics denounce a left that has imitated the right too closely."]),
+  ],
+  side=[
+    ('fig', IM + 'newlabour-brown-cbi-2006-2.webp', ("Une tribune éclairée sous de grands écrans, où un homme parle devant un décor aux lettres « CBI »", "A rostrum lit under large screens, where a man speaks in front of a backdrop with the letters “CBI”"),
+       ("Londres, 28 novembre 2006 : Gordon Brown, chancelier, devant le congrès du patronat (CBI).", "London, 28 November 2006: Chancellor Gordon Brown at the employers' conference (CBI).")),
+    ('lignes', ("Le salaire minimum horaire", "The hourly minimum wage"),
+       [(("En 1999", "In 1999"), ("3,60 £", "£3.60"), 28, '#9db4de'), (("En 2026", "In 2026"), ("12,71 £", "£12.71"), 100, '#c4302b')],
+       ("GOV.UK", "GOV.UK")),
+    ('texte', ("Un effort pour les écoles", "A push for schools"),
+       [("Entre 1997 et 2010, la dépense par élève croît de 5 à 6 % par an.", "Between 1997 and 2010, spending per pupil grows by 5 to 6% a year.")],
+       ("Institute for Fiscal Studies", "Institute for Fiscal Studies")),
+  ],
+  ret=("New Labour garde le marché mais le corrige : un salaire minimum, des services publics mieux financés, au prix du « spin » et du recours au privé.",
+       "New Labour keeps the market but corrects it: a minimum wage, better-funded public services, at the price of “spin” and private finance."),
+),
+dict(
+  t=("La guerre d'Irak brise la confiance", "The Iraq war breaks trust"),
+  subs=[
+    (("Après le 11 septembre, Blair suit Washington", "After 11 September, Blair follows Washington"),
+     ["Après le 11 septembre 2001, Blair choisit de suivre les États-Unis contre l'Irak de Saddam Hussein, accusé de cacher des <strong>armes de destruction massive</strong>. Pour convaincre un pays sceptique, Downing Street publie en septembre 2002 un dossier qui affirme que l'Irak pourrait les employer en quarante-cinq minutes. Le procédé est très critiqué : le dossier est jugé <strong>exagéré</strong> par une partie du renseignement.",
+      "After 11 September 2001 Blair chooses to follow the United States against Saddam Hussein's Iraq, accused of hiding <strong>weapons of mass destruction</strong>. To convince a sceptical country, Downing Street publishes in September 2002 a dossier claiming that Iraq could use them within forty-five minutes. The method is heavily criticised: part of the intelligence community finds the dossier <strong>exaggerated</strong>."]),
+    (("La plus grande manifestation de l'histoire de Londres", "The biggest demonstration in London's history"),
+     ["Rien n'y fait : le 15 février 2003, Londres connaît la plus grande <strong>manifestation</strong> de son histoire. À la veille du vote, l'ancien ministre des Affaires étrangères <strong>Robin Cook</strong> quitte le gouvernement et prononce aux Communes un discours très applaudi. Le 18 mars, les députés autorisent pourtant la guerre. Une partie importante des travaillistes vote contre : le parti de Blair se divise.",
+      "It makes no difference: on 15 February 2003 London sees the biggest <strong>demonstration</strong> in its history. On the eve of the vote the former Foreign Secretary <strong>Robin Cook</strong> leaves the government and delivers a widely applauded speech in the Commons. On 18 March MPs nevertheless authorise the war. A large share of Labour MPs vote against: Blair's own party splits."]),
+    (("Le rapport Chilcot confirme la rupture de confiance", "The Chilcot report confirms the breach of trust"),
+     ["La guerre est vite gagnée, mais aucune arme n'est trouvée et l'occupation tourne au chaos. Beaucoup de Britanniques estiment avoir été <strong>trompés</strong>. En 2016, l'enquête Chilcot, longue de sept ans, conclut que la guerre a été lancée alors que les options pacifiques n'étaient pas épuisées, et sans plan sérieux pour l'après-guerre. Pour une partie de la gauche, l'Irak efface tout le reste du bilan de Blair.",
+      "The war is quickly won, but no weapons are found and the occupation turns to chaos. Many Britons feel they were <strong>deceived</strong>. In 2016 the seven-year Chilcot inquiry concludes that the war was launched when peaceful options had not been exhausted, and without a serious plan for the aftermath. For part of the left, Iraq wipes out all the rest of Blair's record."]),
+  ],
+  side=[
+    ('fig', IM + 'newlabour-marche-irak-2003-2.webp', ("Une foule immense de manifestants avec des pancartes, qui remplit une large avenue bordée d'arbres nus", "An immense crowd of demonstrators with placards, filling a wide avenue lined with bare trees"),
+       ("Londres, 15 février 2003 : la marche contre la guerre en Irak sur les quais de la Tamise.", "London, 15 February 2003: the march against the Iraq war along the Thames embankment.")),
+    ('lignes', ("Le vote des députés, 18 mars 2003", "The MPs' vote, 18 March 2003"),
+       [(("Pour la guerre", "For the war"), ("412", "412"), 100, '#9db4de'), (("Contre", "Against"), ("149", "149"), 36, '#c4302b')],
+       ("Parlement britannique", "UK Parliament")),
+    ('pers', IM + 'newlabour-portrait-cook.webp', ("Portrait de Robin Cook", "Portrait of Robin Cook"),
+       ("<b>Robin Cook</b>, ministre des Affaires étrangères de 1997 à 2001, mort en 2005", "<b>Robin Cook</b>, Foreign Secretary from 1997 to 2001, died in 2005")),
+  ],
+  ret=("La guerre d'Irak, lancée malgré la plus grande manifestation de l'histoire de Londres, ruine la confiance des Britanniques envers Blair.",
+       "The Iraq war, launched despite the biggest demonstration in London's history, ruins the British public's trust in Blair."),
+),
+dict(
+  t=("La crise de 2008 met fin au modèle", "The 2008 crisis ends the model"),
+  subs=[
+    (("Northern Rock : la première panique bancaire depuis 1866", "Northern Rock: the first bank run since 1866"),
+     ["Le modèle New Labour reposait sur une croissance tirée par la <strong>finance</strong> et le crédit, dont les impôts payaient les écoles et les hôpitaux. En septembre 2007, il montre sa fragilité : des épargnants font la queue devant la banque Northern Rock pour retirer leur argent, une scène que le pays n'avait pas vue depuis plus d'un siècle. Le gouvernement garantit les dépôts, puis nationalise la banque en 2008.",
+      "The New Labour model rested on growth driven by <strong>finance</strong> and credit, whose taxes paid for schools and hospitals. In September 2007 its fragility shows: savers queue outside the Northern Rock bank to withdraw their money, a scene the country had not seen for over a century. The government guarantees the deposits, then nationalises the bank in 2008."]),
+    (("Le sauvetage des banques de 2008", "The 2008 bank rescue"),
+     ["En octobre 2008, après la faillite de Lehman Brothers à New York, Brown lance un <strong>plan de sauvetage des banques</strong> : l'État entre au capital des plus fragiles, comme RBS et Lloyds, pour éviter l'effondrement du système. Le plan est copié à l'étranger, ce qui vaut à Brown un moment de gloire. Mais le pays plonge dans une <strong>récession</strong> profonde, et la dette publique s'envole.",
+      "In October 2008, after the collapse of Lehman Brothers in New York, Brown launches a <strong>bank rescue plan</strong>: the state takes a stake in the weakest banks, such as RBS and Lloyds, to prevent the system from collapsing. The plan is copied abroad, which brings Brown a moment of glory. But the country sinks into a deep <strong>recession</strong>, and public debt soars."]),
+    (("Dette, notes de frais et défaite de 2010", "Debt, expenses and the 2010 defeat"),
+     ["Un nouveau coup frappe le gouvernement en mai 2009 : les journaux révèlent que beaucoup de députés ont abusé de leurs <strong>notes de frais</strong>, ce qui discrédite toute la classe politique. En 2010, les électeurs renvoient le Labour dans l'opposition. Aucun parti n'a la majorité : les conservateurs de David Cameron forment une coalition avec les libéraux-démocrates, et l'ère New Labour est close.",
+      "A fresh blow hits the government in May 2009: the newspapers reveal that many MPs have abused their <strong>expenses</strong>, discrediting the whole political class. In 2010 voters send Labour back to opposition. No party has a majority: David Cameron's Conservatives form a coalition with the Liberal Democrats, and the New Labour era is over."]),
+  ],
+  side=[
+    ('fig', IM + 'newlabour-northern-rock-2007-2.webp', ("Des épargnants font la queue devant une agence bancaire à l'enseigne « northern rock », sur un trottoir de rue commerçante", "Savers queue outside a bank branch with a “northern rock” sign, on a shopping-street pavement"),
+       ("Brighton, 14 septembre 2007 : des épargnants font la queue devant Northern Rock.", "Brighton, 14 September 2007: savers queue outside Northern Rock.")),
+    ('texte', ("Le sauvetage des banques", "The bank rescue"),
+       [("En octobre 2008, l'État injecte 37 milliards de livres dans RBS et Lloyds.", "In October 2008 the state injects £37 billion into RBS and Lloyds.")],
+       ("National Audit Office", "National Audit Office")),
+    ('lignes', ("Part des voix du Labour", "Labour's vote share"),
+       [(("En 1997", "In 1997"), ("43,2 %", "43.2%"), 100, '#c4302b'), (("En 2010", "In 2010"), ("29,0 %", "29.0%"), 67, '#9db4de')],
+       ("Résultats du Parlement", "UK Parliament results")),
+  ],
+  ret=("La finance qui payait le modèle New Labour s'effondre en 2008 : sauvetage des banques, dette, et défaite du Labour en 2010.",
+       "The finance that paid for the New Labour model collapses in 2008: bank rescue, debt, and Labour's defeat in 2010."),
+),
+dict(
+  t=("Un héritage qui divise encore la gauche", "A legacy that still divides the left"),
+  subs=[
+    (("Un bilan social réel, un bilan moral contesté", "A real social record, a contested moral one"),
+     ["Le bilan est double. Du côté social, il reste un salaire minimum, des écoles et des hôpitaux mieux financés, et une baisse de la pauvreté des enfants dans les années 2000. Du côté moral, il reste l'Irak, le « spin » et l'argent facile de la finance. Pour ses partisans, Blair a rendu la gauche capable de gouverner ; pour ses détracteurs, il l'a <strong>trahie</strong> en acceptant le marché.",
+      "The record is double. On the social side there remain a minimum wage, better-funded schools and hospitals, and a fall in child poverty in the 2000s. On the moral side there remain Iraq, “spin” and the easy money of finance. For his supporters Blair made the left able to govern; for his critics he <strong>betrayed</strong> it by accepting the market, and the question still splits the party."]),
+    (("Le Labour après Blair : renier ou reprendre l'héritage", "Labour after Blair: disown or reclaim the legacy"),
+     ["Après 2010, le Labour s'est éloigné de Blair, jusqu'à la direction de Jeremy Corbyn, très à gauche et hostile à l'héritage de New Labour. Keir Starmer a repris le chemin de la modération et gagné avec une majorité écrasante en 2024, mais avec un tiers des voix. Il démissionne le 22 juin 2026, après une série de revers électoraux, et Andy Burnham devient Premier ministre.",
+      "After 2010 Labour moved away from Blair, up to the leadership of Jeremy Corbyn, far to the left and hostile to the New Labour legacy. Keir Starmer returned to the path of moderation and won with a huge majority in 2024, but with a third of the votes. He resigns on 22 June 2026 after a string of electoral setbacks, and Andy Burnham becomes Prime Minister."]),
+    (("Blair, toujours présent sur la scène internationale", "Blair, still present on the international stage"),
+     ["Tony Blair, lui, reste présent dans le débat public. Après avoir quitté le gouvernement, il a fondé un institut de conseil aux gouvernements, et en janvier 2026, Donald Trump le nomme au « <strong>Board of Peace</strong> » pour Gaza. Sa présence suscite des critiques, à cause de l'Irak. Elle montre que l'ancien Premier ministre est toujours considéré comme un acteur de la scène internationale.",
+      "Tony Blair himself remains present in public debate. After leaving government he founded an institute advising governments, and in January 2026 Donald Trump names him to the “<strong>Board of Peace</strong>” for Gaza. His presence draws criticism because of Iraq. It shows that the former Prime Minister is still regarded as an actor on the international stage."]),
+  ],
+  side=[
+    ('pers', IM + 'newlabour-portrait-blair.webp', ("Portrait de Tony Blair", "Portrait of Tony Blair"),
+       ("<b>Tony Blair</b>, Premier ministre de 1997 à 2007, le plus long mandat d'un travailliste", "<b>Tony Blair</b>, Prime Minister from 1997 to 2007, the longest term of any Labour leader")),
+    ('pers', IM + 'newlabour-portrait-brown.webp', ("Portrait de Gordon Brown", "Portrait of Gordon Brown"),
+       ("<b>Gordon Brown</b>, chancelier de 1997 à 2007, puis Premier ministre jusqu'en 2010", "<b>Gordon Brown</b>, Chancellor from 1997 to 2007, then Prime Minister until 2010")),
+    ('texte', ("Blair et Gaza", "Blair and Gaza"),
+       [("Le 16 janvier 2026, Donald Trump nomme Tony Blair au « Board of Peace » de Gaza.", "On 16 January 2026 Donald Trump names Tony Blair to the Gaza “Board of Peace”.")],
+       ("Al Jazeera, 16 janvier 2026", "Al Jazeera, 16 January 2026")),
+    ('texte', ("Un parti en crise en 2026", "A party in crisis in 2026"),
+       [("Le 22 juin 2026, Keir Starmer démissionne sous la pression de ses propres députés.", "On 22 June 2026 Keir Starmer resigns under pressure from his own MPs.")],
+       ("Article du site", "Site article")),
+  ],
+  ret=("New Labour a rendu la gauche capable de gouverner, mais l'Irak et la crise de 2008 continuent de diviser ceux qui s'en réclament.",
+       "New Labour made the left able to govern, but Iraq and the 2008 crisis still divide those who claim its legacy."),
+),
+]
+
+MOTS = [('New Labour', 'le « nouveau » Parti travailliste'), ('the Third Way', 'la troisième voie'), ('a landslide', 'un raz-de-marée électoral'), ('the minimum wage', 'le salaire minimum'),
+        ('public services', 'les services publics'), ('spin', 'la communication politique (« spin »)'), ('an anti-war march', 'une manifestation contre la guerre'),
+        ('a loss of trust', 'une perte de confiance'), ('a bank bailout', 'le sauvetage des banques'), ('a hung parliament', 'un Parlement sans majorité')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-starmer-resignation-2026.html', img=A + 'uk-starmer-resignation-2026.webp',
+  alt=("Keir Starmer, tête baissée, derrière le pupitre de Downing Street", "Keir Starmer, head bowed, behind the lectern in Downing Street"),
+  meta=("Royaume-Uni · juin 2026", "United Kingdom · June 2026"),
+  titre=("Keir Starmer démissionne : le Royaume-Uni s'apprête à connaître son 7e Premier ministre en dix ans", "Keir Starmer resigns: the United Kingdom is about to have its 7th Prime Minister in ten years"),
+  resume=("Le 22 juin 2026, <strong>Keir Starmer</strong> démissionne sous la pression de ses députés après une série de revers électoraux ; Andy Burnham, ancien maire du Grand Manchester, fait figure de <strong>favori</strong>.",
+          "On 22 June 2026, <strong>Keir Starmer</strong> resigned under pressure from his MPs after a string of electoral setbacks; Andy Burnham, former Mayor of Greater Manchester, was the clear <strong>favourite</strong>."))
+
+SOURCES = [
+  (("5 nov. 2026", "5 Nov. 2026"), 'Bank of England', '#e6eef9', '#1f4e96',
+   ("Indépendante depuis 1997, la Banque relève son taux à <strong>4 %</strong> par huit voix contre une.",
+    "Independent since 1997, the Bank raises its rate to <strong>4%</strong> by eight votes to one."),
+   'https://www.bankofengland.co.uk/monetary-policy-report/2026/november-2026', ("Bank of England: Monetary Policy Report, November 2026", "Bank of England: Monetary Policy Report, November 2026")),
+  (("1er avr. 2026", "1 Apr. 2026"), 'GOV.UK', '#e3f2ec', '#16704f',
+   ("Le salaire minimum adulte monte à <strong>12,71 £</strong> de l'heure, contre 3,60 £ en 1999.",
+    "The adult minimum wage rises to <strong>£12.71</strong> an hour, against £3.60 in 1999."),
+   'https://www.gov.uk/government/news/national-living-wage-increases-to-1271-per-hour', ("GOV.UK: National Living Wage increases to £12.71", "GOV.UK: National Living Wage increases to £12.71")),
+  (("16 janv. 2026", "16 Jan. 2026"), 'Al Jazeera', '#fbeee0', '#a2541a',
+   ("Donald Trump nomme Tony Blair et Jared Kushner au « <strong>Board of Peace</strong> » pour Gaza.",
+    "Donald Trump names Tony Blair and Jared Kushner to the Gaza “<strong>Board of Peace</strong>”."),
+   'https://www.aljazeera.com/news/2026/1/16/trump-names-tony-blair-jared-kushner-to-gaza-board-of-peace', ("Al Jazeera: Trump names Blair to Gaza Board of Peace", "Al Jazeera: Trump names Blair to Gaza Board of Peace")),
+]

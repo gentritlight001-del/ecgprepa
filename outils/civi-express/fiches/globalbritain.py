@@ -66,6 +66,9 @@ sur city-truss-demission.webp (Simon Dawson / No 10, CC BY 2.0) ; Johnson et Sta
 (partis-portrait-johnson.webp, asile-portrait-starmer.webp).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py globalbritain_uk "
+             "(module outils/civi-express/cours/globalbritain_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-global-britain',
     'surligne': 'rgba(0,110,170,.19)',

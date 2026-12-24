@@ -46,6 +46,9 @@ Limbaugh à la tribune du Congrès, 4 février 2020 (D. Myles Cullen, Maison-Bla
 décembre 2009 (Jim Henderson, CC0) ; palais de justice Leonard L. Williams de Wilmington, 28 juin 2025 (Farragutful, CC BY-SA 4.0) ;
 micro de NPR au siège de Washington, 27 février 2018 (Ted Eytan, CC BY-SA 2.0).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py medias "
+              "(module outils/civi-express/cours/medias.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'les-medias-et-la-polarisation',

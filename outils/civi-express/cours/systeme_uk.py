@@ -1,0 +1,216 @@
+"""Cours complet « Le système politique » (fiche 05 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py systeme_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : la Constitution non écrite, la souveraineté du Parlement, la fusion des pouvoirs, l'opposition, la « dictature élective » et ses contrepoids, les Premiers ministres sans élection.
+Ne reprend pas la monarchie (fiche 06), la Chambre des lords (07), le mode de scrutin et les partis (08), la dévolution (09 à 11) ni le Brexit (13).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-systeme-politique', dossier='royaume-uni',
+  titre=("Le système politique · Civilisation anglophone", "The political system · English-speaking civilisation"),
+  og="Le système politique", photo=IM + 'systeme-westminster.webp', pays='Royaume-Uni', accent='#4a3f8f', gauche=4,
+  desc=("Cours complet sur le système politique britannique : une Constitution non écrite, la souveraineté du Parlement, la fusion des pouvoirs, "
+        "l'opposition, la « dictature élective » et ses contrepoids, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=76,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 05', 'Civilisation · United Kingdom · Fiche 05'),
+  h1=("Le système politique", 'The political system'),
+  chapo=("Le Royaume-Uni est une <strong>monarchie parlementaire</strong> : le roi règne, mais c'est le Parlement de Westminster qui fait la loi et le Premier ministre qui gouverne. Ce système, copié dans le monde entier, n'a jamais été fixé dans un texte unique : il repose sur des siècles de lois, de jugements et d'<strong>habitudes</strong>. Il est souple, et tout y dépend de la retenue de ceux qui détiennent la majorité.",
+         "The United Kingdom is a <strong>parliamentary monarchy</strong>: the king reigns, but it is the Westminster Parliament that makes the law and the Prime Minister who governs. This system, copied across the world, has never been fixed in a single text: it rests on centuries of laws, judgments and <strong>habits</strong>. It is flexible, and everything in it depends on the restraint of those who hold the majority."),
+  quote=("« Le secret efficace de la Constitution anglaise est l'union étroite, la fusion presque complète, des pouvoirs exécutif et <span style=\"white-space: nowrap\">législatif. »</span>",
+         "“The efficient secret of the English Constitution may be described as the close union, the nearly complete fusion, of the executive and legislative <span style=\"white-space: nowrap\">powers.”</span>"),
+  qsrc=("Walter Bagehot, The English Constitution, 1867 (traduit)", "Walter Bagehot, The English Constitution, 1867"),
+  img=IM + 'systeme-westminster.webp', pos='45% 50%',
+  alt=("Le palais de Westminster et sa tour de l'horloge au bord de la Tamise, sous un ciel bleu, avec un pont et des feuilles d'automne au premier plan", "The Palace of Westminster and its clock tower on the bank of the Thames, under a blue sky, with a bridge and autumn leaves in the foreground"),
+  cap=("Londres, 17 novembre 2023 : le palais de Westminster, siège du Parlement, vu depuis la rive est de la Tamise.", "London, 17 November 2023: the Palace of Westminster, seat of Parliament, seen from the east bank of the Thames."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une Constitution sans texte unique", "A Constitution without a single text"), ("Lois, jugements et usages : une simple loi suffit à changer les règles, et le Parlement est souverain.", "Laws, judgments and customs: a simple Act is enough to change the rules, and Parliament is sovereign.")),
+    (("Un gouvernement qui sort des Communes", "A government that comes out of the Commons"), ("Le Premier ministre est le chef de la majorité : il peut tomber, ou changer, sans élection générale.", "The Prime Minister is the leader of the majority: he can fall, or be replaced, without a general election.")),
+    (("Des contrepoids fragiles", "Fragile checks and balances"), ("Opposition, juges et députés de la majorité limitent le pouvoir, mais seule leur retenue le garantit.", "The opposition, judges and MPs of the majority limit power, but only their restraint guarantees it.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Une Constitution non écrite", "An unwritten Constitution"),
+  subs=[
+    (("Les règles viennent de lois, de jugements et d'usages", "The rules come from laws, judgments and customs"),
+     ["Contrairement à la France ou aux États-Unis, le Royaume-Uni n'a jamais rassemblé ses règles politiques dans un <strong>texte unique</strong>. Sa Constitution s'est accumulée au fil des siècles : des lois votées par le Parlement, des décisions de justice et des <strong>conventions</strong>, des usages non écrits que tout le monde respecte. Aucune de ces règles n'est protégée par une procédure spéciale.",
+      "Unlike France or the United States, the United Kingdom has never gathered its political rules into a <strong>single text</strong>. Its Constitution has built up over the centuries: laws passed by Parliament, court decisions and <strong>conventions</strong>, unwritten customs that everyone respects. None of these rules is protected by a special procedure, and none stands above ordinary law."]),
+    (("La Grande Charte : le roi doit respecter la loi", "Magna Carta: the king must respect the law"),
+     ["Les plus anciennes règles remontent au Moyen Âge. <strong>La Grande Charte</strong>, imposée au roi Jean par ses barons en 1215, pose l'idée que le roi lui-même doit respecter la loi. Annulée par le pape quelques semaines plus tard, elle est confirmée par ses successeurs. Le <strong>Bill of Rights</strong> de 1689 ajoute que le roi ne peut ni lever d'impôt ni suspendre une loi sans l'accord du Parlement.",
+      "The oldest rules go back to the Middle Ages. <strong>Magna Carta</strong>, forced on King John by his barons in 1215, lays down the idea that the king himself must respect the law. Cancelled by the Pope a few weeks later, it is confirmed by his successors. The <strong>Bill of Rights</strong> of 1689 adds that the king can neither levy taxes nor suspend a law without Parliament's consent."]),
+    (("Une simple loi suffit à changer les règles du jeu", "A simple Act is enough to change the rules of the game"),
+     ["La souplesse du système se voit dans la loi sur les <strong>législatures à durée fixe</strong>. Votée en 2011 pour fixer d'avance la date des élections, elle est abrogée en 2022 par une loi ordinaire, qui rend au Premier ministre le choix du moment. Dans un pays où la Constitution est écrite, il aurait fallu une révision difficile. Ici, la majorité du jour modifie les règles comme n'importe quelle autre loi.",
+      "The flexibility of the system shows in the <strong>Fixed-term Parliaments</strong> Act. Passed in 2011 to set election dates in advance, it is repealed in 2022 by an ordinary law, which gives the Prime Minister back the choice of the moment. In a country with a written Constitution a difficult revision would have been needed. Here the majority of the day changes the rules like any other law."]),
+  ],
+  side=[
+    ('fig', IM + 'systeme-magna-carta-2.webp', ("Un parchemin couvert d'une écriture latine serrée et régulière, jauni par les siècles", "A parchment covered in tight, regular Latin script, yellowed by the centuries"),
+       ("Londres, British Library : un des quatre exemplaires originaux de la Grande Charte de 1215.", "London, British Library: one of the four original copies of the 1215 Magna Carta.")),
+    ('texte', ("Toujours en vigueur", "Still in force"),
+       [("Trois articles de la Charte, dans sa version de 1297, font toujours partie du droit britannique.", "Three articles of the Charter, in its 1297 version, are still part of British law.")],
+       ("legislation.gov.uk", "legislation.gov.uk")),
+    ('texte', ("Les deux tiers de 2011", "The two thirds of 2011"),
+       [("Pour provoquer une élection anticipée, la loi de 2011 exigeait les deux tiers des députés.", "To trigger an early election, the 2011 law required two thirds of MPs.")],
+       ("Fixed-term Parliaments Act", "Fixed-term Parliaments Act")),
+  ],
+  ret=("Le Royaume-Uni n'a pas de Constitution écrite : ses règles, très anciennes, se changent par une simple loi.",
+       "The United Kingdom has no written Constitution: its rules, very old, can be changed by a simple Act."),
+),
+dict(
+  t=("Le Parlement est souverain", "Parliament is sovereign"),
+  subs=[
+    (("Dicey : le Parlement fait et défait n'importe quelle loi", "Dicey: Parliament can make or unmake any law"),
+     ["En 1885, le juriste <strong>Albert Venn Dicey</strong> résume la règle centrale du système : le Parlement peut faire ou défaire <strong>n'importe quelle loi</strong>, et aucun juge ne peut écarter une loi votée. Pour Dicey, qui enseigne à Oxford, cette règle est le fondement de toute la Constitution. Elle fait du Parlement, composé des Communes, des Lords et du roi, la seule source suprême du droit, sans aucune autorité au-dessus de lui.",
+      "In 1885 the jurist <strong>Albert Venn Dicey</strong> sums up the central rule of the system: Parliament can make or unmake <strong>any law</strong>, and no judge can set aside a law that has been passed. For Dicey, who teaches at Oxford, this rule is the foundation of the whole Constitution. It makes Parliament, made up of the Commons, the Lords and the king, the sole supreme source of law, with no authority above it."]),
+    (("Aucun Parlement ne peut lier ses successeurs", "No Parliament can bind its successors"),
+     ["Dicey en tire une conséquence : un Parlement ne peut pas <strong>lier ses successeurs</strong>, car ce qu'une majorité a fait, la suivante peut le défaire. L'histoire montre jusqu'où va ce pouvoir. En 1716, <b>le Septennial Act</b> allonge de trois à sept ans la durée maximale d'une législature, et les députés se l'appliquent à eux-mêmes. En 1965, <b>le War Damage Act</b> efface rétroactivement une décision de justice qui déplaisait au gouvernement.",
+      "Dicey draws a consequence from this: a Parliament cannot <strong>bind its successors</strong>, because what one majority has done, the next can undo. History shows how far this power goes. In 1716 <b>the Septennial Act</b> extends the maximum length of a parliament from three to seven years, and MPs apply it to themselves. In 1965 <b>the War Damage Act</b> retroactively wipes out a court ruling that the government disliked."]),
+    (("Le vrai frein est politique : les élections et l'opinion", "The real brake is political: elections and public opinion"),
+     ["Si le Parlement peut tout faire, qu'est-ce qui l'arrête ? Presque rien de juridique. Le vrai frein est <strong>politique</strong> : les électeurs, la presse et l'opinion sanctionnent un gouvernement qui abuse de son pouvoir, et les députés de la majorité n'ont pas intérêt à voter n'importe quoi. Le système ne tient donc que par la <strong>retenue</strong> de ceux qui l'utilisent, une retenue que rien ne garantit par écrit.",
+      "If Parliament can do anything, what stops it? Almost nothing legal. The real brake is <strong>political</strong>: voters, the press and public opinion punish a government that abuses its power, and MPs of the majority have no interest in voting for just anything. The system therefore holds only through the <strong>restraint</strong> of those who use it, a restraint that nothing guarantees in writing."]),
+  ],
+  side=[
+    ('fig', IM + 'systeme-dicey-2.webp', ("Portrait de profil d'un homme à la barbe grise, en teintes sépia, tourné vers la gauche", "A profile portrait of a grey-bearded man, in sepia tones, turned to the left"),
+       ("Photographie d'avant 1922 : Albert Venn Dicey, professeur de droit à Oxford.", "Photograph from before 1922: Albert Venn Dicey, professor of law at Oxford.")),
+    ('texte', ("Burmah Oil contre le gouvernement", "Burmah Oil against the government"),
+       [("En 1964, les lords donnent raison à la compagnie par trois voix contre deux.", "In 1964 the Lords side with the company by three votes to two.")],
+       ("Chambre des lords, 21 avril 1964", "House of Lords, 21 April 1964")),
+    ('texte', ("Un professeur d'Oxford", "An Oxford professor"),
+       [("Dicey enseigne le droit à Oxford de 1882 à 1909.", "Dicey teaches law at Oxford from 1882 to 1909.")],
+       ("Dicey (1835-1922)", "Dicey (1835-1922)")),
+  ],
+  ret=("Le Parlement est souverain et ne peut pas lier ses successeurs : seul le jugement des électeurs l'arrête.",
+       "Parliament is sovereign and cannot bind its successors: only the voters' judgment stops it."),
+),
+dict(
+  t=("Le gouvernement sort des Communes", "The government comes out of the Commons"),
+  subs=[
+    (("Les électeurs élisent des députés, pas un Premier ministre", "Voters elect MPs, not a Prime Minister"),
+     ["Au Royaume-Uni, les électeurs ne choisissent pas le Premier ministre : ils élisent leurs <strong>députés</strong>. Le chef du parti qui a la majorité aux Communes forme le gouvernement, et ses ministres sont eux-mêmes des parlementaires : c'est la <strong>fusion des pouvoirs</strong> dont parle Bagehot. Il n'y a pas, comme aux États-Unis, deux élections distinctes pour le Parlement et pour l'exécutif : les deux viennent du même vote.",
+      "In the United Kingdom voters do not choose the Prime Minister: they elect their <strong>MPs</strong>. The leader of the party with a majority in the Commons forms the government, and its ministers are themselves parliamentarians: this is the <strong>fusion of powers</strong> Bagehot speaks of. There are not, as in the United States, two separate elections for Parliament and for the executive: both come from the same vote."]),
+    (("Les ministres sont aussi des votes assurés", "Ministers are also guaranteed votes"),
+     ["Cette fusion donne au gouvernement un grand pouvoir sur les Communes. Les ministres et leurs assistants parlementaires, qui doivent le soutenir, forment le <strong>« payroll vote »</strong>, un bloc de votes acquis. Les <strong>whips</strong>, députés chargés de la discipline, veillent à ce que la majorité vote comme le veut le gouvernement : un projet de loi gouvernemental passe presque toujours.",
+      "This fusion gives the government great power over the Commons. Ministers and their parliamentary aides, who must support the government, form what is called the <strong>“payroll vote”</strong>, a block of guaranteed votes. The <strong>whips</strong>, the MPs in charge of discipline, do the rest by making sure the majority votes as the government wishes. A government bill therefore almost always passes."]),
+    (("Un Premier ministre peut tomber sans élection générale", "A Prime Minister can fall without a general election"),
+     ["Le Premier ministre ne tient que tant que sa majorité le soutient. Si ses députés le lâchent, le parti se choisit un autre chef, qui entre à Downing Street <strong>sans élection générale</strong>. L'été 2022 l'a montré : après des mois de scandales, <strong>Boris Johnson</strong> est emporté par la démission en cascade de ses ministres, et Liz Truss, qui lui succède, ne tient que sept semaines.",
+      "The Prime Minister holds office only as long as his majority supports him. If his MPs desert him, the party chooses another leader, who enters Downing Street <strong>without a general election</strong>. Summer 2022 showed it: after months of scandals, <strong>Boris Johnson</strong> is swept away by the cascading resignation of his ministers, and Liz Truss, who succeeds him, lasts only seven weeks."]),
+  ],
+  side=[
+    ('fig', IM + 'systeme-downing-street-2.webp', ("La porte noire du 10 Downing Street, avec son numéro, son heurtoir en forme de lion et son imposte en éventail", "The black door of 10 Downing Street, with its number, lion-head knocker and fanlight"),
+       ("Londres, 15 juin 2020 : la porte du 10 Downing Street, résidence et bureau du Premier ministre.", "London, 15 June 2020: the door of 10 Downing Street, residence and office of the Prime Minister.")),
+    ('lignes', ("Des députés liés au pouvoir", "MPs tied to power"),
+       [(("Ministres", "Ministers"), ("92", "92"), 100, '#4a3f8f'), (("Assistants (PPS)", "Aides (PPS)"), ("61", "61"), 66, '#9db4de')],
+       ("Institute for Government, juillet 2026", "Institute for Government, July 2026")),
+    ('pers', IM + 'systeme-portrait-johnson.webp', ("Portrait de Boris Johnson", "Portrait of Boris Johnson"),
+       ("<b>Boris Johnson</b>, Premier ministre de 2019 à 2022, forcé de partir par son propre parti", "<b>Boris Johnson</b>, Prime Minister from 2019 to 2022, forced out by his own party")),
+  ],
+  ret=("Le gouvernement sort des Communes : il domine le Parlement tant qu'il a une majorité, et peut changer de chef sans nouvelle élection.",
+       "The government comes out of the Commons: it dominates Parliament as long as it has a majority, and can change leader without a new election."),
+),
+dict(
+  t=("L'opposition fait partie du système", "The opposition is part of the system"),
+  subs=[
+    (("L'opposition officielle : payée, organisée, prête à gouverner", "The official opposition: paid, organised, ready to govern"),
+     ["Le deuxième parti des Communes forme l'<strong>opposition officielle</strong>. Son chef reçoit un salaire de l'État depuis 1937 et réunit un <strong>cabinet fantôme</strong> : chaque ministre a en face de lui un porte-parole de l'opposition, prêt à prendre sa place. Certains jours de séance, c'est l'opposition qui choisit le sujet du débat. Elle ne peut presque jamais battre le gouvernement, mais elle l'oblige à s'expliquer et prépare l'alternance.",
+      "The second-largest party in the Commons forms the <strong>official opposition</strong>. Its leader has been paid by the state since 1937 and convenes a <strong>shadow cabinet</strong>: each minister faces an opposition spokesman, ready to take his place. On some sitting days the opposition chooses the subject of debate. It can almost never defeat the government, but it forces it to explain itself and prepares the alternation in power."]),
+    (("Les questions au Premier ministre : un duel hebdomadaire", "Prime Minister's Questions: a weekly duel"),
+     ["Le grand rendez-vous de la semaine, ce sont les <strong>questions au Premier ministre</strong>, chaque mercredi à midi : le chef de l'opposition l'interroge directement, devant des bancs qui se font face. Depuis l'arrivée des caméras aux Communes, en novembre 1989, ce duel est filmé, et ses meilleures répliques font l'actualité du jour. La salle est tendue et bruyante : les députés crient, applaudissent ou protestent.",
+      "The week's great event is <strong>Prime Minister's Questions</strong>, every Wednesday at noon: the leader of the opposition questions him directly, in front of benches that face each other. Since cameras arrived in the Commons in November 1989 this duel has been filmed, and its best retorts make the day's news. The chamber is tense and noisy: MPs shout, applaud or protest."]),
+    (("La motion de censure, arme ultime et rare", "The no-confidence motion: the ultimate, rarely used weapon"),
+     ["L'arme ultime de l'opposition est la <strong>motion de censure</strong> : si les Communes retirent leur confiance au gouvernement, il doit partir. Elle n'aboutit presque jamais, car la majorité soutient son gouvernement. Elle a pourtant déjà fait tomber des Premiers ministres : Robert Walpole en 1742, et plus récemment James Callaghan, battu d'une voix en 1979. L'histoire montre qu'une majorité fragile peut tout perdre en un vote.",
+      "The opposition's ultimate weapon is the <strong>no-confidence motion</strong>: if the Commons withdraw their confidence in the government, it must go. It almost never succeeds, because the majority backs its government. Yet it has already brought down Prime Ministers: Robert Walpole in 1742, and more recently James Callaghan, beaten by one vote in 1979. History shows that a fragile majority can lose everything in a single vote."]),
+  ],
+  side=[
+    ('fig', IM + 'systeme-pmqs-2.webp', ("Une Chambre des communes pleine, vue d'en haut : des députés sur les bancs verts de part et d'autre d'une allée centrale", "A full House of Commons seen from above: MPs on the green benches on either side of a central aisle"),
+       ("Londres, vers 2011 : les questions au Premier ministre devant une Chambre pleine.", "London, around 2011: Prime Minister's Questions in a packed House.")),
+    ('texte', ("Un essai devenu règle", "A trial that became a rule"),
+       [("Macmillan teste la séance le 18 juillet 1961, avant de la rendre permanente le 24 octobre.", "Macmillan tries the session on 18 July 1961, then makes it permanent on 24 October.")],
+       ("Parlement britannique", "UK Parliament")),
+    ('lignes', ("Des Communes trop petites", "A chamber too small"),
+       [(("Députés", "MPs"), ("650", "650"), 100, '#9db4de'), (("Places assises", "Seats"), ("427", "427"), 66, '#4a3f8f')],
+       ("UK Parliament, Britannica", "UK Parliament, Britannica")),
+  ],
+  ret=("L'opposition a un rôle reconnu : elle contrôle le gouvernement chaque semaine, et peut le faire tomber quand sa majorité se fissure.",
+       "The opposition has a recognised role: it scrutinises the government every week, and can bring it down when its majority cracks."),
+),
+dict(
+  t=("La « dictature élective » et ses contrepoids", "The “elective dictatorship” and its checks"),
+  subs=[
+    (("Hailsham dénonce un pouvoir sans limite", "Hailsham denounces a power without limits"),
+     ["En 1976, <strong>Lord Hailsham</strong>, juriste conservateur, dénonce une « <strong>dictature élective</strong> ». Un gouvernement qui a la majorité aux Communes fixe l'ordre du jour et fait voter ses projets : selon lui, c'est le gouvernement qui contrôle le Parlement, et non l'inverse. Il réclame une <strong>Constitution écrite</strong> pour limiter ce pouvoir, mais elle n'a jamais vu le jour, même quand il est devenu lui-même Lord Chancelier.",
+      "In 1976 <strong>Lord Hailsham</strong>, a Conservative jurist, denounces an “<strong>elective dictatorship</strong>”. A government with a majority in the Commons sets the agenda and has its bills passed: in his view it is the government that controls Parliament, not the other way round. He calls for a <strong>written Constitution</strong> to limit this power, but it has never come about, even when he himself became Lord Chancellor."]),
+    (("Les juges deviennent un contrepoids : l'arrêt Miller", "Judges become a check: the Miller ruling"),
+     ["Les contrepoids viennent surtout des <strong>juges</strong>. En 2019, en pleine crise du Brexit, Boris Johnson suspend le Parlement pour cinq semaines. La femme d'affaires <strong>Gina Miller</strong> porte l'affaire devant la Cour suprême, qui juge la suspension illégale, à l'unanimité de ses onze juges. Le Parlement reprend ses travaux le lendemain. Les juges n'annulent aucune loi, mais ils fixent des limites à l'usage du pouvoir par l'exécutif.",
+      "The counterweights come above all from <strong>judges</strong>. In 2019, in the middle of the Brexit crisis, Boris Johnson suspends Parliament for five weeks. The businesswoman <strong>Gina Miller</strong> takes the case to the Supreme Court, which finds the suspension unlawful, unanimously among its eleven judges. Parliament resumes work the next day. The judges strike down no law, but they set limits on the executive's use of power."]),
+    (("Des juges qui avertissent sans pouvoir annuler", "Judges who warn without being able to strike down"),
+     ["Deux réformes ont renforcé les juges. Le <strong>Human Rights Act</strong>, en vigueur depuis 2000, les autorise à déclarer une loi incompatible avec la Convention européenne des droits de l'homme, sans pouvoir l'annuler : au Parlement de réagir. La <strong>Cour suprême</strong>, ouverte en 2009, a remplacé la Chambre des lords comme plus haute juridiction. La souveraineté du Parlement reste entière, mais entourée d'avertissements.",
+      "Two reforms have strengthened the judges. The <strong>Human Rights Act</strong>, in force since 2000, allows them to declare a law incompatible with the European Convention on Human Rights, without being able to strike it down: it is for Parliament to react. The <strong>Supreme Court</strong>, opened in 2009, replaced the House of Lords as the highest court. Parliamentary sovereignty remains intact, but surrounded by warnings."]),
+  ],
+  side=[
+    ('fig', IM + 'systeme-cour-supreme-2.webp', ("Un bâtiment de pierre claire aux fenêtres nombreuses, au coin d'une rue pavée bordée de bornes", "A pale stone building with many windows, at the corner of a paved street lined with bollards"),
+       ("Londres, 23 septembre 2017 : l'ancien Middlesex Guildhall, siège de la Cour suprême depuis 2009.", "London, 23 September 2017: the former Middlesex Guildhall, seat of the Supreme Court since 2009.")),
+    ('pers', IM + 'systeme-portrait-miller.webp', ("Portrait de Gina Miller", "Portrait of Gina Miller"),
+       ("<b>Gina Miller</b>, née en Guyane britannique en 1965, requérante contre la suspension du Parlement en 2019", "<b>Gina Miller</b>, born in British Guiana in 1965, claimant against the suspension of Parliament in 2019")),
+    ('texte', ("Un Parlement fermé, puis rouvert", "A Parliament shut, then reopened"),
+       [("Annoncée le 28 août 2019 jusqu'au 14 octobre, la suspension est annulée par l'arrêt du 24 septembre.", "Announced on 28 August 2019 until 14 October, the suspension is voided by the ruling of 24 September.")],
+       ("Cour suprême, 2019", "Supreme Court, 2019")),
+  ],
+  ret=("Contre la « dictature élective », il n'y a ni Constitution écrite ni veto des juges, mais des juges de plus en plus prêts à fixer des limites.",
+       "Against the “elective dictatorship” there is neither a written Constitution nor a judicial veto, but judges increasingly ready to set limits."),
+),
+dict(
+  t=("Un système souple, qui dépend de la retenue", "A flexible system that depends on restraint"),
+  subs=[
+    (("Des Premiers ministres sans élection générale", "Prime Ministers without a general election"),
+     ["Depuis 2016, la plupart des Premiers ministres sont arrivés à Downing Street sans passer par une <strong>élection générale</strong> : Theresa May, Boris Johnson, Liz Truss, Rishi Sunak, puis Andy Burnham. Ce n'est pas illégal, puisque le Premier ministre est seulement le chef de la majorité. Mais cela montre que, dans le système britannique, le <strong>parti</strong> compte plus que l'électeur pour décider qui gouverne.",
+      "Since 2016 most Prime Ministers have arrived in Downing Street without a <strong>general election</strong>: Theresa May, Boris Johnson, Liz Truss, Rishi Sunak, then Andy Burnham. This is not illegal, since the Prime Minister is only the leader of the majority. But it shows that, in the British system, the <strong>party</strong> counts for more than the voter in deciding who governs."]),
+    (("Burnham, nouveau Premier ministre en juillet 2026", "Burnham, new Prime Minister in July 2026"),
+     ["Le 22 juin 2026, Keir Starmer démissionne sous la pression de ses propres députés après une série de revers électoraux. Seul candidat à sa succession, <strong>Andy Burnham</strong>, ancien maire du Grand Manchester, devient Premier ministre le 20 juillet. Son gouvernement compte un nombre record de députés liés au pouvoir, ce qui renforce son contrôle sur les Communes.",
+      "On 22 June 2026 Keir Starmer resigns under pressure from his own MPs after a string of electoral setbacks. As the only candidate to succeed him, <strong>Andy Burnham</strong>, former Mayor of Greater Manchester, becomes Prime Minister on 20 July. His government has a record number of MPs tied to power, which strengthens his control over the Commons."]),
+    (("Un débat qui revient : faut-il une Constitution écrite ?", "A recurring debate: should there be a written Constitution?"),
+     ["Cette instabilité relance un vieux débat : faut-il une <strong>Constitution écrite</strong> ? Ses partisans y voient une garantie contre les abus d'une majorité. Ses adversaires craignent de donner aux juges un pouvoir politique qui n'est pas le leur, et font valoir que le système a survécu plusieurs siècles. Faute d'accord, la souplesse l'emporte : le Royaume-Uni garde sa Constitution non écrite, et ses faiblesses comme ses atouts.",
+      "This instability revives an old debate: should there be a <strong>written Constitution</strong>? Its supporters see it as a guarantee against the abuses of a majority. Its opponents fear giving judges a political power that is not theirs, and point out that the system has survived for centuries. With no agreement, flexibility wins: the United Kingdom keeps its unwritten Constitution, with its weaknesses as well as its strengths."]),
+  ],
+  side=[
+    ('fig', IM + 'systeme-burnham-g20.webp', ("Un homme en costume sombre, la main sur le menton, assis derrière une plaque « United Kingdom » et des bouteilles d'eau bleues", "A man in a dark suit, hand on his chin, sitting behind a “United Kingdom” sign and blue water bottles"),
+       ("Doral (États-Unis), décembre 2026 : Andy Burnham au sommet du G20.", "Doral (United States), December 2026: Andy Burnham at the G20 summit.")),
+    ('texte', ("Une majorité qui pèse", "A majority that weighs"),
+       [("Le 7 décembre 2026, un projet de loi européen passe par 397 voix contre 116.", "On 7 December 2026 a European bill passes by 397 votes to 116.")],
+       ("Parlement britannique", "UK Parliament")),
+    ('texte', ("Le septième Premier ministre", "The seventh Prime Minister"),
+       [("Burnham le dit lui-même dans son premier discours de Premier ministre, le 20 juillet 2026.", "Burnham says it himself in his first speech as Prime Minister, on 20 July 2026.")],
+       ("GOV.UK", "GOV.UK")),
+  ],
+  ret=("Le Parlement peut tout, le Premier ministre dépend de son parti : le système britannique tient par la retenue, non par un texte.",
+       "Parliament can do anything, the Prime Minister depends on his party: the British system holds by restraint, not by a text."),
+),
+]
+
+MOTS = [('an uncodified constitution', 'une Constitution non écrite'), ('parliamentary sovereignty', 'la souveraineté du Parlement'), ('the fusion of powers', 'la fusion des pouvoirs'),
+        ('the Cabinet', 'le Conseil des ministres'), ('a backbencher', 'un simple député'), ('the Official Opposition', 'l’opposition officielle'),
+        ('the shadow cabinet', 'le cabinet fantôme'), ('a whip', 'un responsable de la discipline de vote'), ('an elective dictatorship', 'une dictature élective'),
+        ('a vote of no confidence', 'une motion de censure')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-starmer-resignation-2026.html', img=A + 'uk-starmer-resignation-2026.webp',
+  alt=("Keir Starmer, tête baissée, derrière le pupitre de Downing Street", "Keir Starmer, head bowed, behind the lectern in Downing Street"),
+  meta=("Royaume-Uni · juin 2026", "United Kingdom · June 2026"),
+  titre=("Keir Starmer démissionne : le Royaume-Uni s'apprête à connaître son 7e Premier ministre en dix ans", "Keir Starmer resigns: the United Kingdom is about to have its 7th Prime Minister in ten years"),
+  resume=("Le 22 juin 2026, <strong>Keir Starmer</strong> démissionne sous la pression de ses propres députés : sans élection générale, le Labour se choisit un nouveau chef, qui devient <strong>Premier ministre</strong>.",
+          "On 22 June 2026, <strong>Keir Starmer</strong> resigned under pressure from his own MPs: with no general election, Labour chose a new leader, who became <strong>Prime Minister</strong>."))
+
+SOURCES = [
+  (("20 juil. 2026", "20 July 2026"), 'GOV.UK', '#e6eef9', '#1f4e96',
+   ("Andy Burnham, premier discours : il se dit le <strong>septième Premier ministre</strong> depuis 2016.",
+    "Andy Burnham's first speech: he describes himself as the <strong>seventh Prime Minister</strong> since 2016."),
+   'https://www.gov.uk/government/speeches/andy-burnhams-first-speech-as-prime-minister-20-july-2026', ("GOV.UK: Andy Burnham's first speech as Prime Minister", "GOV.UK: Andy Burnham's first speech as Prime Minister")),
+  (("28 juil. 2026", "28 July 2026"), 'Institute for Government', '#efe8f8', '#6a3fa0',
+   ("Le gouvernement compte <strong>92 députés</strong> et 61 assistants : un record qui gonfle le « payroll vote ».",
+    "The government has <strong>92 MPs</strong> and 61 aides: a record that swells the “payroll vote”."),
+   'https://www.instituteforgovernment.org.uk/comment/six-things-learned-andy-burnhams-government-formation', ("IfG: Six things we learned from Burnham's government", "IfG: Six things we learned from Burnham's government")),
+  (("7 déc. 2026", "7 Dec. 2026"), 'UK Parliament', '#e3f2ec', '#16704f',
+   ("Les Communes adoptent le European Partnership Bill en deuxième lecture par <strong>397 voix contre 116</strong>.",
+    "The Commons pass the European Partnership Bill at second reading by <strong>397 votes to 116</strong>."),
+   'https://votes.parliament.uk/votes/commons/division/2519', ("UK Parliament: European Partnership Bill, second reading", "UK Parliament: European Partnership Bill, second reading")),
+]

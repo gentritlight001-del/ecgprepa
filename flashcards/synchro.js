@@ -16,11 +16,14 @@
    ECGFlashSync.enregistrer(D)   → écrit D dans le navigateur, puis l'envoie (quelques secondes après)
    ECGFlashSync.synchroniser()   → Promise : fusionne navigateur et compte tout de suite
    ECGFlashSync.surChangement(f) → f(D) quand une synchronisation a changé les données locales
+   ECGFlashSync.compte           → { total, paquets: { <id>: n } } : cartes à revoir aujourd'hui (null avant calcul) ;
+                                   événement « ecg:flashcards » sur document quand il change. Seul calcul du site.
    ECGFlashSync.surEtat(f)       → f(etat) : 'non-connecte', 'en-cours', 'ok', 'hors-ligne' */
 (function () {
   'use strict';
   if (window.ECGFlashSync) return;
 
+  var ICI = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
   var TABLE = 'flashcards';
   var DELAI = 3000;          // envoi groupé quelques secondes après la dernière modification
 
@@ -33,7 +36,7 @@
   }
   function neuf() {
     return { v: 1, mes: [], perso: [], srs: {}, ign: {}, hist: {}, nouv: {},
-             prefs: { nouv: 30, r2: 1, parties: {}, exclues: {}, jours: {}, sens: {}, saisie: {} } };
+             prefs: { nouv: 30, r2: 1, parties: {}, exclues: {}, ouvertes: {}, jours: {}, sens: {}, saisie: {} } };
   }
   function objet(x) { return x && typeof x === 'object' && !Array.isArray(x); }
 
@@ -58,7 +61,7 @@
   }
   function reconstruire(o) {
     var D = neuf(), mes = [];
-    D.prefs = { parties: {}, exclues: {}, jours: {}, sens: {}, saisie: {} };
+    D.prefs = { parties: {}, exclues: {}, ouvertes: {}, jours: {}, sens: {}, saisie: {} };
     Object.keys(o).forEach(function (k) {
       var i = k.indexOf('/'), type = k.slice(0, i), reste = k.slice(i + 1), v = o[k], j;
       if (type === 'mes') mes.push([v, reste]);
@@ -100,10 +103,44 @@
     return { f: f, t: t };
   }
 
+  /* ─── Remise à zéro des langues (22 décembre 2026) ───
+     Les anciens textes du jour ont été supprimés : la progression des cartes d'anglais, d'espagnol et d'allemand
+     enregistrée avant RAZ est effacée, dans le navigateur comme dans le compte. Chaque clé effacée prend l'heure
+     RAZ : une vieille copie sur un autre appareil ne peut pas la ramener. Rien d'autre n'est touché (autres matières,
+     paquets perso, thèmes, favoris, série de jours). Renvoie true si quelque chose a été effacé. */
+  var RAZ = 1797945108000, RAZ_LANGUES = { anglais: 1, espagnol: 1, allemand: 1 };
+  function remettreAZero(D) {
+    if (!objet(D)) return false;
+    var t = objet(D.tps) ? D.tps : {}, fait = false;
+    function effacer(o, k, cleTps) {
+      if ((t[cleTps] || 0) >= RAZ) return;
+      delete o[k]; t[cleTps] = RAZ; fait = true;
+    }
+    ['srs', 'ign'].forEach(function (n) {
+      if (objet(D[n])) Object.keys(D[n]).forEach(function (k) {
+        if (RAZ_LANGUES[k.split('/')[0]] === 1) effacer(D[n], k, n + '/' + k);
+      });
+    });
+    if (objet(D.nouv)) Object.keys(D.nouv).forEach(function (j) {
+      if (objet(D.nouv[j])) Object.keys(D.nouv[j]).forEach(function (p) {
+        if (RAZ_LANGUES[p] === 1) effacer(D.nouv[j], p, 'nouv/' + j + '/' + p);
+      });
+    });
+    if (fait) D.tps = t;
+    return fait;
+  }
+
   /* ─── Navigateur ─── */
   var ETAT = { cle: null, dernier: {}, t: {} };
   function lireLocal() {
-    try { var d = JSON.parse(localStorage.getItem(cle()) || 'null'); return objet(d) ? d : null; } catch (e) { return null; }
+    var d;
+    try { d = JSON.parse(localStorage.getItem(cle()) || 'null'); } catch (e) { return null; }
+    if (!objet(d)) return null;
+    if (remettreAZero(d)) {
+      ecrireLocal(d);
+      try { Object.keys(RAZ_LANGUES).forEach(function (l) { localStorage.removeItem('ecg-' + l + '-quotidien-a-revoir'); }); } catch (e) { /* rien */ }
+    }
+    return d;
   }
   function adopter(D) {        // D devient l'état de référence (rien de neuf à horodater)
     ETAT.cle = cle();
@@ -111,7 +148,7 @@
     ETAT.t = D && objet(D.tps) ? Object.assign({}, D.tps) : {};
   }
   function ecrireLocal(D) {
-    try { localStorage.setItem(cle(), JSON.stringify(D)); return true; } catch (e) { return false; }
+    try { localStorage.setItem(cle(), JSON.stringify(D)); recompter(); return true; } catch (e) { return false; }
   }
   function charger() {
     var D = lireLocal();
@@ -162,6 +199,7 @@
     }).then(function (r) {
       if (r.error) throw r.error;
       var distant = r.data && objet(r.data.donnees) ? r.data.donnees : null;
+      var nettoye = remettreAZero(distant);     // à renvoyer au compte même si rien d'autre n'a changé
       var local = lireLocal();
       if (!local && !distant) return null;      // rien nulle part : pas de ligne vide à créer
       if (ETAT.cle !== cle()) adopter(local);
@@ -171,7 +209,7 @@
       var D = reconstruire(M.f);
       D.tps = M.t;
       var localChange = !local || !memes(M.f, A.f);
-      var distantChange = !distant || !memes(M.f, B.f) || !memes(M.t, B.t);
+      var distantChange = !distant || nettoye || !memes(M.f, B.f) || !memes(M.t, B.t);
       if (localChange || !memes(M.t, A.t)) {
         if (local) Object.keys(local).forEach(function (k) { if (!(k in D)) D[k] = local[k]; });
         ecrireLocal(D);
@@ -184,6 +222,7 @@
         if (w.error) throw w.error;
       });
     }).then(function () {
+      recompter();
       annoncer('ok');
     }, function (e) {
       annoncer(e && e.message === 'non-connecte' ? 'non-connecte' : 'hors-ligne');
@@ -212,7 +251,7 @@
   function migrer(d, catalogue) {
     if (!objet(d)) return d;
     if (!objet(d.prefs)) d.prefs = neuf().prefs;
-    ['parties', 'exclues', 'jours'].forEach(function (k) { if (!objet(d.prefs[k])) d.prefs[k] = {}; });
+    ['parties', 'exclues', 'ouvertes', 'jours'].forEach(function (k) { if (!objet(d.prefs[k])) d.prefs[k] = {}; });
     var auj = jourCle(), mes = Array.isArray(d.mes) ? d.mes : [];
     (catalogue || []).forEach(function (l) {
       var id = l.id;
@@ -231,7 +270,97 @@
     return d;
   }
 
+  /* ─── Cartes à revoir aujourd'hui ───
+     Même règle que la page des flashcards (stats de flashcards.js) : seulement les cartes qui existent encore, dans un
+     paquet de l'élève et une partie cochée. Les cartes d'un thème comptent avec leur langue, celles
+     écrites par l'élève dans un paquet prêt à l'emploi avec ce paquet. donnees/cartes.json (écrit
+     par outils/flashcards.py) donne les cartes de chaque paquet. */
+  var INDEX = null;
+  function chargerIndex() {
+    if (!INDEX) INDEX = fetch(ICI + 'donnees/cartes.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('cartes.json ' + r.status);
+      return r.json();
+    }).catch(function (e) { INDEX = null; throw e; });
+    return INDEX;
+  }
+  function cartesEcrites(lien) {      // « + Ma carte » d'un chapitre
+    var ids = [];
+    try {
+      for (var k = 0; k < localStorage.length; k++) {
+        var c = localStorage.key(k);
+        if (!c || c.indexOf('ecg-hl:v1:') !== 0) continue;
+        var p = c.slice(10);
+        try { p = decodeURIComponent(p); } catch (e) { /* tel quel */ }
+        if (p.replace(/^\/+/, '').replace(/\.html$/, '') !== lien.replace(/\.html$/, '')) continue;
+        var d = JSON.parse(localStorage.getItem(c) || 'null'), cs = d && d.sheet && d.sheet.cards;
+        (Array.isArray(cs) ? cs : []).forEach(function (x) { if (x && x.q && x.a) ids.push('m-' + x.id); });
+      }
+    } catch (e) { /* stockage indisponible */ }
+    return ids;
+  }
+  function calculer(D, index) {
+    var o = { total: 0, paquets: {} };
+    if (!objet(D)) return o;
+    D = migrer(JSON.parse(JSON.stringify(D)), index);
+    var lib = {}, fin = new Date(), srs = objet(D.srs) ? D.srs : {}, ign = objet(D.ign) ? D.ign : {};
+    fin.setHours(23, 59, 59, 999); fin = fin.getTime();
+    index.forEach(function (l) { lib[l.id] = l; });
+    var mes = (Array.isArray(D.mes) ? D.mes : []).slice(), perso = {};
+    (Array.isArray(D.perso) ? D.perso : []).forEach(function (p) {
+      if (p && p.id) { perso[p.id] = p; if (mes.indexOf(p.id) === -1) mes.push(p.id); }
+    });
+    mes.forEach(function (id) {
+      var l = lib[id], q = perso[id], parties, ex = D.prefs.exclues[id], th = /^theme-(.+)$/.exec(id), pere = th || /^ecrites-(.+)$/.exec(id), vus = {}, n = 0;
+      ex = Array.isArray(ex) ? ex : [];
+      if (pere && !th && mes.indexOf(pere[1]) === -1) return;     // cartes écrites dans un paquet retiré
+      function hors(g) { return ex.indexOf(g.id) === -1; }
+      if (l && l.type === 'vocabulaire') {
+        var j = D.prefs.jours[id] || [];
+        parties = l.parties.filter(function (g) { return j.indexOf(g.id) !== -1; });
+      } else if (l) {
+        var toutes = l.parties.concat([{ id: 'mes', c: cartesEcrites(l.lien) }]);
+        var ouv = D.prefs.ouvertes[id];     // parties ouvertes ; sans ce réglage, celles déjà commencées (cartes vues)
+        parties = toutes.filter(function (g) { return g.id !== 'mes' && Array.isArray(ouv) ? ouv.indexOf(g.id) !== -1 : hors(g); });
+      } else if (q) {
+        parties = (Array.isArray(q.cartes) ? q.cartes : []).map(function (c) {
+          var m = /(\d{4})(\d{2})(\d{2})/.exec(c.i || '');
+          return { id: c.th || (m ? m[1] + '-' + m[2] + '-' + m[3] : ''), c: [c.i] };
+        });
+        if (th && lib[th[1]]) parties = parties.filter(hors);
+      } else return;
+      parties.forEach(function (g) {
+        g.c.forEach(function (i) {
+          var k = id + '/' + i, st = srs[k];
+          if (vus[i] || ign[k]) return;
+          vus[i] = 1;
+          if (st && st.s && st.d <= fin) n++;
+        });
+      });
+      var cible = pere && lib[pere[1]] && mes.indexOf(pere[1]) !== -1 ? pere[1] : id;
+      o.paquets[cible] = (o.paquets[cible] || 0) + n;
+      o.total += n;
+    });
+    return o;
+  }
+  var attente = 0;
+  function recompter() {      // regroupé : plusieurs écritures de suite ne font qu'un calcul
+    clearTimeout(attente);
+    attente = setTimeout(function () {
+      if (!utilisateur()) return;
+      chargerIndex().then(function (index) {
+        var c = calculer(lireLocal(), index);
+        if (memes(c, window.ECGFlashSync.compte)) return;
+        window.ECGFlashSync.compte = c;
+        document.dispatchEvent(new CustomEvent('ecg:flashcards', { detail: c }));
+      }).catch(function (e) { console.warn('[flashcards] compteur :', e && (e.message || e)); });
+    }, 50);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === cle()) recompter(); });   // révision dans un autre onglet
+
   window.ECGFlashSync = {
+    compte: null,
+    recompter: recompter,
+    _calculer: calculer,
     migrer: migrer,
     cle: cle,
     neuf: neuf,
@@ -244,4 +373,5 @@
     etat: function () { return etatCourant; },
     _fusionner: fusionner, _aplatir: aplatir, _reconstruire: reconstruire
   };
+  recompter();
 })();

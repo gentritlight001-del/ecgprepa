@@ -72,6 +72,9 @@ Portraits : Dewar, Strasbourg, 9 février 1999 (© Communautés européennes, at
 (gouvernement écossais, CC BY 2.0) ; Brown : portrait de la fiche New Labour.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py ecosse_uk "
+              "(module outils/civi-express/cours/ecosse_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'l-ecosse-et-l-independance',
     'surligne': 'rgba(0,94,184,.20)',

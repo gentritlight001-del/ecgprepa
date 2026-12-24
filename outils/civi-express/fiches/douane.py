@@ -41,6 +41,9 @@ Bibliothèque du Congrès, domaine public) ; allée des drapeaux du palais des N
 CC BY-SA 4.0) ; usine Stanley abandonnée à West End (Caroline du Nord), 7 juillet 2019 (Indy beetle, CC0) ; Trump et le tableau
 des droits « réciproques », 2 avril 2025 (Daniel Torok, Maison-Blanche, domaine public).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py douane "
+              "(module outils/civi-express/cours/douane.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'les-droits-de-douane',

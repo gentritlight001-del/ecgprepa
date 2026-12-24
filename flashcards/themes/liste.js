@@ -5,6 +5,8 @@
    Chargé avec ?v=<minute> (cache de Cloudflare, voir CLAUDE.md). */
 window.ECG_THEMES = {
   anglais: [
+    { date: "2026-12-24", titre: "Catherine Pollard nommée à la tête de l'ONU par intérim", phrases: 5, media: "franceinfo",
+      cartes: ["549e320c98", "81105a6063", "df55340f75"], aides: 8 },
     { date: "2026-12-21", titre: "Thaïlande : plus de 120 migrants sur une île déserte", phrases: 5, media: "franceinfo",
       cartes: ["e64bd1705c"], aides: 8 },
     { date: "2026-12-20", titre: "Au Chili, une mine de cuivre arrêtée après une pollution", phrases: 5, media: "Le Figaro",
@@ -13,6 +15,10 @@ window.ECG_THEMES = {
       cartes: ["ddb9b687cc", "6ada058eb0"], aides: 8 },
     { date: "2026-11-29", titre: "Refoulée par le Costa Rica, Francesca Albanese part pour le Mexique", phrases: 5, media: "Le Monde",
       cartes: ["e64bd1705c"], aides: 7 }
+  ],
+  espagnol: [
+    { date: "2026-12-24", titre: "Pérou : au moins 61 morts dans une coulée de boue", phrases: 5, media: "Le Monde",
+      cartes: [], aides: 8 }
   ],
   allemand: [
     { date: "2026-12-24", titre: "L'UE et Israël s'accordent sur une feuille de route", phrases: 5, media: "Le Monde",

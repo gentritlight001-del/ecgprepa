@@ -2134,7 +2134,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 1",
 "titre": "La Morale",
 "url": "deuxieme_annee/philosophie/notion-1-morale.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/morale-hercule.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2143,7 +2143,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 10",
 "titre": "La Justice",
 "url": "deuxieme_annee/philosophie/notion-10-justice.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/justice-prudhon.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2152,7 +2152,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 11",
 "titre": "L'Inconscient",
 "url": "deuxieme_annee/philosophie/notion-11-inconscient.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/inconscient-reve.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2161,7 +2161,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 12",
 "titre": "Le Travail",
 "url": "deuxieme_annee/philosophie/notion-12-travail.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/travail-raboteurs.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2170,7 +2170,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 13",
 "titre": "L'Art",
 "url": "deuxieme_annee/philosophie/notion-13-art.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/art-menines.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2179,7 +2179,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 14",
 "titre": "La Nature",
 "url": "deuxieme_annee/philosophie/notion-14-nature.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/nature-hokusai.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2188,7 +2188,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 15",
 "titre": "Le Temps",
 "url": "deuxieme_annee/philosophie/notion-15-temps.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/temps-danse.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2197,7 +2197,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 16",
 "titre": "La Religion",
 "url": "deuxieme_annee/philosophie/notion-16-religion.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/religion-angelus.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2206,7 +2206,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 17",
 "titre": "La Science",
 "url": "deuxieme_annee/philosophie/notion-17-science.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/science-newton.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2215,7 +2215,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 18",
 "titre": "Le Devoir",
 "url": "deuxieme_annee/philosophie/notion-18-devoir.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/devoir-leonidas.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2224,7 +2224,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 19",
 "titre": "La Raison",
 "url": "deuxieme_annee/philosophie/notion-19-raison.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/raison-ulysse.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2242,7 +2242,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 3",
 "titre": "L'État",
 "url": "deuxieme_annee/philosophie/notion-3-letat.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/etat-lorenzetti.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2251,7 +2251,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 4",
 "titre": "La Culture",
 "url": "deuxieme_annee/philosophie/notion-4-culture.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/culture-moisson.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2260,7 +2260,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 5",
 "titre": "Le Langage",
 "url": "deuxieme_annee/philosophie/notion-5-langage.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/langage-salon.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2269,7 +2269,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 6",
 "titre": "La Liberté",
 "url": "deuxieme_annee/philosophie/notion-6-liberte.html",
-"image": "deuxieme_annee/philosophie/images/portrait-descartes.webp",
+"image": "deuxieme_annee/philosophie/images/liberte-delacroix.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2278,7 +2278,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 7",
 "titre": "La Conscience",
 "url": "deuxieme_annee/philosophie/notion-7-conscience.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/conscience-narcisse.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2287,7 +2287,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 8",
 "titre": "La Technique",
 "url": "deuxieme_annee/philosophie/notion-8-technique.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/technique-turner.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {
@@ -2296,7 +2296,7 @@ window.ECG_NOUVEAUTES = [
 "meta": "Philosophie 2e année · notion 9",
 "titre": "La Vérité",
 "url": "deuxieme_annee/philosophie/notion-9-verite.html",
-"image": "",
+"image": "deuxieme_annee/philosophie/images/verite-tricheur.webp",
 "date": "2026-09-11T19:03:33+00:00"
 },
 {

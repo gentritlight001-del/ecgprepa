@@ -37,6 +37,10 @@ Portraits : voir la fin du compte rendu de la session (auteurs et licences : tou
 domaine public).
 """
 
+# Fiche refaite en « cours complet » le 22 décembre 2026, écrite à la main : voir outils/civi-express/cours/independance.py
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py independance "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'l-independance-et-les-peres-fondateurs',
     'surligne': 'rgba(200,150,30,.3)',

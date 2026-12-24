@@ -1,0 +1,213 @@
+"""Cours complet « Les crises économiques et la dette » (fiche 07 de l'Argentine), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py arcrises`. Base : ancien chapitre civi-argentine-7 et
+recherches de décembre 2026. La pauvreté est à la fiche 05, Milei à la fiche 08.
+"""
+IM = 'images/'
+ACT = '../../../../actualites/es/images/'
+
+META = dict(fichier='les-crises-economiques-et-la-dette', langue='espagnol', dossier='Argentine', fil=('Argentine', 'Crises et dette'),
+  titre=("Les crises économiques et la dette · Civilisation hispanophone", "Las crisis económicas y la deuda · Civilización hispánica"),
+  og="Crises économiques et dette", photo=IM + 'crises-heros.webp', pays='Argentine', accent='#8a6a14', gauche=3,
+  desc=("Cours complet sur les crises argentines : inflation, convertibilité, défaut de 2001, FMI et dette, "
+        "avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=44,
+  kick=('Civilisation hispanophone · Argentine · Fiche 07', 'Civilización hispánica · Argentina · Ficha 07'),
+  h1=("Crises<br>et dette", 'Crisis<br>y deuda'),
+  chapo=("L'Argentine a fait <strong>défaut</strong> neuf fois sur sa dette et connu plusieurs hyperinflations. Manque de dollars, déficits, emprunts et changements de cap reviennent en cycles. Le pays est aujourd'hui le plus gros débiteur du Fonds monétaire international, ce qui pèse sur chacune de ses politiques.",
+         "Argentina ha suspendido pagos nueve veces y ha sufrido varias hiperinflaciones. La falta de dólares, los déficits, los préstamos y los cambios de rumbo vuelven en ciclos. El país es hoy el mayor deudor del <strong>Fondo Monetario Internacional</strong>, lo que pesa en cada una de sus políticas."),
+  quote=('« On ne peut plus payer la dette au prix de la faim et de <span style="white-space: nowrap">l\'exclusion. »</span>',
+         '«No se puede volver a pagar deuda a costa del hambre y la <span style="white-space: nowrap">exclusión».</span>'),
+  qsrc=("Néstor Kirchner, discours d'investiture, 25 mai 2003 (traduit, abrégé)", 'Néstor Kirchner, discurso de asunción, 25 de mayo de 2003'),
+  img=IM + 'crises-heros.webp', pos='50% 45%',
+  alt=("Foule autour de l'Obélisque, fumées dans la rue", "Multitud junto al Obelisco, humo en la calle"),
+  cap=("L'Obélisque de Buenos Aires, le 20 décembre 2001, pendant les émeutes.", "El Obelisco de Buenos Aires, el 20 de diciembre de 2001, durante los disturbios."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Manque de dollars", "Falta de dólares"), ("La contrainte extérieure revient.", "La restricción externa vuelve.")),
+    (("Deux chocs", "Dos choques"), ("Hyperinflation 1989, défaut 2001.", "Hiperinflación 1989, impago 2001.")),
+    (("Le FMI", "El FMI"), ("Premier débiteur du Fonds.", "Primer deudor del Fondo.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Un cycle qui se répète", "Un ciclo que se repite"),
+  subs=[
+    (("La contrainte extérieure", "La restricción externa"),
+     ["L'économie argentine a besoin de <strong>dollars</strong> pour importer des machines, de l'énergie et rembourser sa dette. Elle en gagne surtout avec le soja, le maïs et la viande. Quand les cours baissent, qu'une sécheresse frappe ou que les capitaux partent, les dollars manquent. Le peso chute, les prix montent et l'État emprunte à nouveau. Ce mécanisme revient à chaque génération.",
+      "La economía argentina necesita <strong>dólares</strong> para importar máquinas y energía y para pagar su deuda. Los obtiene sobre todo con la soja, el maíz y la carne. Cuando caen los precios, hay una sequía o huyen los capitales, faltan dólares. El peso se desploma, los precios suben y el Estado vuelve a endeudarse. El mecanismo se repite en cada generación."]),
+    (("La hantise de l'inflation", "La pesadilla de la inflación"),
+     ["Les Argentins ont appris à se méfier de leur monnaie : on achète des dollars, on dépense vite, on indexe les loyers. Cette mémoire de l'<strong>inflation</strong> rend chaque hausse de prix plus rapide, car chacun l'anticipe. Des gouvernements financent les déficits en faisant fabriquer de la monnaie, ce qui alimente encore la spirale. Briser cette attente est la tâche la plus difficile.",
+      "Los argentinos aprendieron a desconfiar de su moneda: se compran dólares, se gasta rápido y se indexan los alquileres. Esa memoria de la <strong>inflación</strong> acelera cada subida, porque todos la anticipan. Algunos gobiernos financian el déficit emitiendo dinero, lo que alimenta la espiral. Romper esa expectativa es la tarea más difícil. La confianza es muy frágil en el país. No es fácil."]),
+    (("Les défauts", "Los impagos"),
+     ["Depuis son indépendance, le pays a cessé à plusieurs reprises de payer ses créanciers : on compte <strong>neuf défauts</strong>. Chacun ferme pour un temps les marchés financiers, renchérit le crédit et nourrit la méfiance. Le défaut n'est pas toujours un choix : il survient quand les réserves sont vides et que personne ne veut plus prêter. Il coûte cher, surtout aux plus modestes.",
+      "Desde la independencia el país ha dejado varias veces de pagar a sus acreedores: se cuentan <strong>nueve impagos</strong>. Cada uno cierra un tiempo los mercados, encarece el crédito y alimenta la desconfianza. El impago no siempre se elige: llega cuando las reservas están vacías y nadie quiere prestar más. Cuesta caro, sobre todo a los más humildes. Y deja una marca duradera."]),
+  ],
+  side=[
+    ('lignes', ("Défauts souverains", "Impagos soberanos"),
+       [(("Depuis l'indépendance", "Desde la independencia"), ("9", "9"), 100, '#8a6a14')],
+       ("Chiffre souvent cité", "Cifra citada habitualmente")),
+    ('texte', ("Restriction externe", "Restricción externa"),
+       [("Manque de devises qui freine la croissance d'un pays", "Falta de divisas que frena el crecimiento de un país"), ('Elle revient quand les dollars manquent', 'Vuelve cuando faltan dólares')],
+       ("Définition", "Definición")),
+    ('texte', ("Défaut", "Impago"),
+       [("Un État qui ne paie plus ses créanciers : « default » en espagnol courant", "Un Estado que deja de pagar a sus acreedores: «default»"), ('En 2001, il porte sur environ 100 milliards', 'En 2001 alcanza unos 100 000 millones')],
+       ("Vocabulaire", "Vocabulario")),
+  ],
+  ret=("Le manque de dollars déclenche des crises en chaîne.",
+       "La falta de dólares desata crisis en cadena."),
+),
+dict(
+  t=("1989 : l'hyperinflation", "1989: la hiperinflación"),
+  subs=[
+    (("Un héritage lourd", "Una herencia pesada"),
+     ["La dictature avait laissé une dette multipliée et une industrie affaiblie. Le gouvernement Alfonsín tente le <strong>plan Austral</strong> en 1985, avec une nouvelle monnaie, mais les prix repartent. Les créanciers ne prêtent plus, les réserves sont vides. En 1989, l'inflation annuelle dépasse 3 000 % : les prix changent plusieurs fois par jour, des magasins sont pillés. La confiance disparaît complètement.",
+      "La dictadura había dejado una deuda multiplicada y una industria debilitada. El Gobierno de Alfonsín intenta el <strong>plan Austral</strong> en 1985, con moneda nueva, pero los precios vuelven a subir. Los acreedores dejan de prestar y las reservas se vacían. En 1989 la inflación anual supera el 3000 %: los precios cambian varias veces al día y hay saqueos. La confianza desaparece por completo."]),
+    (("La convertibilité", "La convertibilidad"),
+     ["En <strong>1991</strong>, le ministre Domingo Cavallo lie par la loi un peso à un dollar. La monnaie ne peut être émise que si elle est couverte par des réserves. L'inflation s'effondre, les crédits reviennent, la classe moyenne voyage et achète des produits importés. Cette stabilité, très populaire, repose sur des privatisations et des emprunts qui masquent un déséquilibre croissant. Elle tient dix ans.",
+      "En <strong>1991</strong> el ministro Domingo Cavallo ata por ley un peso a un dólar. Solo se puede emitir moneda respaldada por reservas. La inflación se hunde, vuelve el crédito y la clase media viaja y compra productos importados. Esa estabilidad, muy popular, se apoya en privatizaciones y préstamos que ocultan un desequilibrio creciente. Parece un milagro. Dura diez años. Luego estalla."]),
+    (("Le piège", "La trampa"),
+     ["Avec un peso aussi fort qu'un dollar, les exportations deviennent chères et les usines ferment. Le chômage monte, la dette s'accumule. Les crises mexicaine, asiatique puis brésilienne secouent le pays ; la dévaluation du Brésil, en 1999, est un coup rude. Impossible d'ajuster la monnaie : il faudrait renoncer au dogme. La récession commence alors et dure plus de trois ans.",
+      "Con un peso tan fuerte como el dólar, las exportaciones se encarecen y cierran fábricas. Sube el paro y se acumula deuda. Las crisis mexicana, asiática y brasileña sacuden al país; la devaluación de Brasil, en 1999, es un duro golpe. No se puede ajustar la moneda sin renunciar al dogma. Empieza entonces una recesión que dura más de tres años."]),
+  ],
+  side=[
+    ('pers', IM + 'crises-cavallo.webp', ("Portrait de Domingo Cavallo", "Retrato de Domingo Cavallo"),
+       ("Domingo Cavallo, ministre de la convertibilité.", "Domingo Cavallo, ministro de la convertibilidad.")),
+    ('lignes', ("Inflation annuelle", "Inflación anual"),
+       [(("1989", "1989"), ("plus de 3 000 %", "más de 3000 %"), 100, '#b3282d'), (("1995", "1995"), ("environ 3 %", "cerca del 3 %"), 3, '#8a6a14'), (('1991, avant la loi', '1991, antes de la ley'), ('plus de 80 %', 'más del 80 %'), 27, '#9db4de')],
+       ("INDEC, ordres de grandeur", "INDEC, órdenes de magnitud")),
+    ('texte', ("Convertibilité", "Convertibilidad"),
+       [("Peso échangeable contre un dollar, à parité fixée par la loi (1991-2002)", "Peso canjeable por un dólar, con paridad fijada por ley (1991-2002)"), ('Elle est abandonnée en janvier 2002', 'Se abandona en enero de 2002')],
+       ("Définition", "Definición")),
+  ],
+  ret=("La convertibilité tue l'inflation mais emprisonne l'économie.",
+       "La convertibilidad mata la inflación pero aprisiona la economía."),
+),
+dict(
+  t=("2001 : l'effondrement", "2001: el colapso"),
+  subs=[
+    (("Le corralito", "El corralito"),
+     ["Fin 2001, les Argentins retirent leurs dépôts, craignant la fin de la parité. Le 1er décembre, le gouvernement limite les retraits : c'est le <strong>corralito</strong>, le « petit enclos ». Les classes moyennes ne peuvent plus toucher leur épargne. Les casseroles résonnent devant les banques. Le 19 et le 20 décembre, des émeutes et la répression font plusieurs dizaines de morts.",
+      "A finales de 2001 los argentinos retiran sus depósitos, temiendo el fin de la paridad. El 1 de diciembre el Gobierno limita las extracciones: es el <strong>corralito</strong>. La clase media ya no puede tocar sus ahorros y las cacerolas suenan ante los bancos. El 19 y el 20 de diciembre hay disturbios y una represión con decenas de muertos. El miedo se extiende."]),
+    (("Cinq présidents", "Cinco presidentes"),
+     ["Le président Fernando <strong>De la Rúa</strong> démissionne et quitte le palais en hélicoptère. En deux semaines, cinq chefs de l'État se succèdent. L'un d'eux annonce le défaut sur environ 100 milliards de dollars, le plus important jamais vu alors. En janvier 2002, la parité est abandonnée : le peso perd les trois quarts de sa valeur, et la pauvreté dépasse la moitié de la population.",
+      "El presidente Fernando <strong>De la Rúa</strong> dimite y deja el palacio en helicóptero. En dos semanas se suceden cinco jefes de Estado. Uno anuncia el impago de unos 100 000 millones de dólares, el mayor visto hasta entonces. En enero de 2002 se abandona la paridad: el peso pierde tres cuartas partes de su valor y la pobreza supera la mitad de la población."]),
+    (("La sortie de crise", "La salida"),
+     ["La reprise est rapide à partir de 2003 : la dévaluation relance les exportations et le boom du soja remplit les caisses. <strong>Néstor Kirchner</strong> obtient une forte décote lors de la restructuration de 2005, puis de 2010, et rembourse le FMI en une fois en 2006. Le pays retrouve la croissance sans revenir sur les marchés, ce qui limite ses possibilités de financement.",
+      "La recuperación es rápida desde 2003: la devaluación relanza las exportaciones y el auge de la soja llena las arcas. <strong>Néstor Kirchner</strong> logra una fuerte quita en las reestructuraciones de 2005 y 2010 y paga al FMI de una vez en 2006. El país recupera el crecimiento sin volver a los mercados, lo que limita su financiación. La pobreza tarda años en bajar."]),
+  ],
+  side=[
+    ('fig', IM + 'crises-cacerolazo.webp', ("Des épargnants défilent avec des pancartes", "Ahorristas marchan con carteles"),
+       ("Des épargnants réclament leurs dollars, à Buenos Aires, en 2001-2002.", "Ahorristas reclaman sus dólares en Buenos Aires, en 2001-2002.")),
+    ('texte', ("Cacerolazo", "Cacerolazo"),
+       [("Manifestation où l'on frappe des casseroles pour protester", "Protesta en la que se golpean cacerolas")],
+       ("Vocabulaire", "Vocabulario")),
+    ('texte', ("Que se vayan todos", "Que se vayan todos"),
+       [("« Qu'ils partent tous » : rejet de toute la classe politique", "Rechazo de toda la clase política")],
+       ("Slogan", "Lema")),
+  ],
+  ret=("2001 reste le traumatisme qui marque la politique argentine.",
+       "2001 sigue siendo el trauma que marca la política argentina."),
+),
+dict(
+  t=("Fonds vautours et FMI", "Fondos buitre y FMI"),
+  subs=[
+    (("Les fonds vautours", "Los fondos buitre"),
+     ["Des fonds spéculatifs, qui avaient acheté des titres à bas prix, refusent la décote et exigent le paiement intégral. La justice de New York, avec le juge Thomas Griesa, leur donne raison. En 2014, l'Argentine est de nouveau en <strong>défaut technique</strong>. En 2016, le gouvernement Macri paie ces créanciers pour revenir sur les marchés, ce que ses adversaires jugent humiliant.",
+      "Fondos especulativos que habían comprado títulos a bajo precio rechazan la quita y exigen cobrar todo. La justicia de Nueva York, con el juez Thomas Griesa, les da la razón. En 2014 Argentina cae de nuevo en <strong>default técnico</strong>. En 2016 el Gobierno de Macri paga a esos acreedores para volver a los mercados, algo que sus críticos consideran humillante."]),
+    (("Le prêt record de 2018", "El préstamo récord de 2018"),
+     ["Revenue aux marchés, l'Argentine emprunte beaucoup. En 2018, une crise de change la force à demander au FMI un prêt de <strong>57 milliards</strong> de dollars, alors le plus grand de l'histoire du Fonds. L'austérité qui l'accompagne creuse la récession. En 2020, le gouvernement Fernández restructure encore la dette privée, en pleine pandémie. Le cycle reprend. La récession s'aggrave encore. La leçon est rude.",
+      "De vuelta a los mercados, Argentina se endeuda mucho. En 2018 una crisis cambiaria la obliga a pedir al FMI un préstamo de <strong>57 000 millones</strong> de dólares, entonces el mayor de la historia del Fondo. La austeridad que lo acompaña agrava la recesión. En 2020 el Gobierno de Fernández vuelve a reestructurar la deuda privada, en plena pandemia. La recesión se agrava aún."]),
+    (("L'accord de 2025", "El acuerdo de 2025"),
+     ["En avril <strong>2025</strong>, le gouvernement Milei signe un nouveau programme de 20 milliards avec le FMI et lève une partie du contrôle des changes. En octobre 2025, avant les législatives, les États-Unis offrent un soutien de 20 milliards au peso. La dette envers le Fonds dépasse 55 milliards de dollars au printemps 2026 : un niveau unique au monde. Le montant reste très élevé.",
+      "En abril de <strong>2025</strong> el Gobierno de Milei firma un nuevo programa de 20 000 millones con el FMI y levanta parte del cepo cambiario. En octubre de 2025, antes de las legislativas, Estados Unidos ofrece 20 000 millones para sostener el peso. La deuda con el Fondo supera los 55 000 millones de dólares en la primavera de 2026: un nivel único en el mundo."]),
+  ],
+  side=[
+    ('lignes', ("Prêts du FMI", "Préstamos del FMI"),
+       [(("2018, sous Macri", "2018, con Macri"), ("57 Md$", "57 000 M"), 100, '#8a6a14'), (("2025, sous Milei", "2025, con Milei"), ("20 Md$", "20 000 M"), 35, '#14213d')],
+       ("Montants annoncés", "Montos anunciados")),
+    ('texte', ("Fonds vautours", "Fondos buitre"),
+       [("Investisseurs qui rachètent des dettes en détresse et exigent le plein paiement devant les tribunaux", "Inversores que compran deuda en apuros y exigen cobrarla íntegra en los tribunales")],
+       ("Définition", "Definición")),
+    ('texte', ("Cepo", "Cepo cambiario"),
+       [("Restriction à l'achat de devises, en vigueur de 2011 à 2015 puis de 2019 à 2025", "Restricción a la compra de divisas, en 2011-2015 y 2019-2025")],
+       ("Vocabulaire", "Vocabulario")),
+  ],
+  ret=("Chaque sauvetage prépare souvent la crise suivante.",
+       "Cada rescate suele preparar la crisis siguiente."),
+),
+dict(
+  t=("Pourquoi ça revient", "Por qué vuelve"),
+  subs=[
+    (("Des exportations fragiles", "Exportaciones frágiles"),
+     ["Le pays vend surtout des produits agricoles, dont le <strong>soja</strong>, dont les prix montent et chutent sur les marchés mondiaux. Une grande sécheresse, comme celle de 2023, fait disparaître des milliards de dollars de recettes. Le gaz et le pétrole de Vaca Muerta, ainsi que le lithium, offrent de nouvelles sources de devises, mais il faut des années et des investissements lourds pour en profiter pleinement.",
+      "El país vende sobre todo productos agrícolas, entre ellos la <strong>soja</strong>, cuyos precios suben y bajan en los mercados mundiales. Una gran sequía, como la de 2023, hace desaparecer miles de millones de dólares de ingresos. El gas y el petróleo de Vaca Muerta y el litio ofrecen nuevas divisas, pero hacen falta años e inversiones enormes para aprovecharlos. Es un desafío."]),
+    (("La fuite vers le dollar", "La huida hacia el dólar"),
+     ["Après tant de crises, les épargnants gardent une partie de leur argent en <strong>dollars</strong>, chez eux ou à l'étranger. Des milliards de dollars d'Argentins dorment hors du système bancaire. Cette prudence individuelle prive l'économie de crédit et l'État de recettes. Chaque gouvernement tente de faire rentrer ce capital, par des amnisties fiscales ou des taux attractifs, avec des résultats variables.",
+      "Tras tantas crisis, los ahorradores guardan parte de su dinero en <strong>dólares</strong>, en casa o fuera del país. Miles de millones de dólares de argentinos están fuera del sistema bancario. Esa prudencia individual priva a la economía de crédito y al Estado de ingresos. Cada gobierno intenta repatriar ese capital, con blanqueos o tasas atractivas, con resultados variables. No siempre funciona."]),
+    (("L'instabilité politique", "La inestabilidad política"),
+     ["Chaque alternance change les règles : impôts, contrôle des changes, commerce, privatisations. Les investisseurs attendent et les contrats longs sont rares. Des voisins comme le <strong>Chili</strong> ont gardé des règles stables pendant des décennies, avec moins d'inflation. Le débat argentin porte sur la recette, mais aussi sur la capacité des camps à s'entendre sur des règles durables, au-delà d'un mandat.",
+      "Cada alternancia cambia las reglas: impuestos, control de cambios, comercio, privatizaciones. Los inversores esperan y escasean los contratos largos. Vecinos como <strong>Chile</strong> han mantenido reglas estables durante décadas, con menos inflación. El debate argentino gira sobre la receta, pero también sobre la capacidad de los bandos para acordar reglas duraderas, más allá de un mandato. Ahí está el reto pendiente."]),
+  ],
+  side=[
+    ('texte', ("Blanqueo", "Blanqueo"),
+       [("Amnistie fiscale pour déclarer de l'argent caché", "Amnistía fiscal para declarar dinero no declarado")],
+       ("Vocabulaire", "Vocabulario")),
+    ('lignes', ("Trois causes", "Tres causas"),
+       [(("Exportations", "Exportaciones"), ("1", "1"), 100, '#8a6a14'), (("Dollar refuge", "Dólar refugio"), ("2", "2"), 100, '#14213d'), (("Instabilité", "Inestabilidad"), ("3", "3"), 100, '#b3282d')],
+       ("Explications courantes", "Explicaciones habituales")),
+    ('texte', ("Colchón", "Dólar colchón"),
+       [("« Dollars sous le matelas » : épargne gardée hors des banques", "Ahorro en dólares guardado fuera de los bancos")],
+       ("Expression", "Expresión")),
+  ],
+  ret=("Les crises ont des causes mêlées : économie, épargne et politique.",
+       "Las crisis mezclan causas: economía, ahorro y política."),
+),
+dict(
+  t=('Où en est-on ?', '¿Dónde estamos?'),
+  subs=[
+    (('Des prix sous contrôle ?', '¿Precios controlados?'),
+     ["L'inflation annuelle, supérieure à 200 % fin 2023, est tombée à <strong>31,9 %</strong> en novembre 2026, avec 1,5 % sur le mois. C'est un résultat majeur du gouvernement, obtenu par l'excédent budgétaire et un peso soutenu. Mais l'inflation reste forte selon les standards internationaux, et l'activité a reculé sur deux trimestres. La stabilité n'a pas encore fait place à la croissance. Le prochain gouvernement en héritera.",
+      'La inflación anual, superior al 200 % a finales de 2023, ha caído al <strong>31,9 %</strong> en noviembre de 2026, con un 1,5 % mensual. Es un logro importante del Gobierno, conseguido con superávit fiscal y un peso sostenido. Pero la inflación sigue alta para los estándares internacionales y la actividad ha caído dos trimestres. La estabilidad aún no se convierte en crecimiento.']),
+    (('Les réserves et le FMI', 'Las reservas y el FMI'),
+     ['En décembre 2026, les réserves brutes atteignent environ <strong>51,5 milliards</strong> de dollars, leur plus haut niveau depuis 2019, et un nouveau versement du FMI arrive. Le Fonds juge toutefois le niveau de réserves bas et le risque élevé : les paiements extérieurs de 2027 sont lourds. Tout choc, électoral ou mondial, peut relancer la fuite vers le dollar. Le marché reste sur ses gardes. La prudence domine encore. Rien n\'est acquis pour 2027.',
+      'En diciembre de 2026 las reservas brutas rondan los <strong>51 500 millones</strong> de dólares, su máximo desde 2019, y llega un nuevo desembolso del FMI. El Fondo considera sin embargo bajas las reservas y alto el riesgo: los pagos externos de 2027 pesan mucho. Cualquier choque, electoral o mundial, puede reactivar la huida hacia el dólar. El mercado sigue alerta.']),
+    (('Pour une copie', 'Para una redacción'),
+     ["N'attribue pas les crises à un seul camp : elles traversent militaires, péronistes et libéraux. Montre le mécanisme : <strong>dollars</strong>, déficit, dette, confiance. Puis compare deux remèdes opposés, la convertibilité et l'ajustement budgétaire actuel, et demande qui en paie le prix. Un bon exemple vaut mieux que dix chiffres : le corralito de 2001. Le reste vient ensuite. Sois concret. Termine sur une question ouverte. La réponse reste à écrire.",
+      'No atribuyas las crisis a un solo bando: atraviesan a militares, peronistas y liberales. Muestra el mecanismo: <strong>dólares</strong>, déficit, deuda, confianza. Compara luego dos remedios opuestos, la convertibilidad y el ajuste fiscal actual, y pregunta quién paga el precio. Un buen ejemplo vale más que diez cifras: el corralito de 2001. Lo demás viene después. Sé concreto y claro siempre.']),
+  ],
+  side=[
+    ('lignes', ('Inflation', 'Inflación'),
+       [(('Fin 2023', 'Fines de 2023'), ('211 %', '211 %'), 100, '#b3282d'), (('Novembre 2026', 'Noviembre de 2026'), ('31,9 %', '31,9 %'), 15, '#8a6a14')],
+       ('INDEC, sur douze mois', 'INDEC, interanual')),
+    ('texte', ('Réserves', 'Reservas'),
+       [('Devises détenues par la banque centrale, pour payer les dettes et défendre la monnaie', 'Divisas del banco central para pagar deudas y defender la moneda')],
+       ('Définition', 'Definición')),
+    ('fig', IM + 'crises-rua.webp', ('Fernando De la Rúa debout devant son bureau', 'Fernando De la Rúa de pie ante su escritorio'),
+       ('Fernando De la Rúa, président qui démissionne en décembre 2001.', 'Fernando De la Rúa, presidente que dimite en diciembre de 2001.')),
+  ],
+  ret=("L'inflation recule, mais la dette reste le point faible.", 'La inflación baja, pero la deuda sigue siendo el punto débil.'),
+),
+]
+
+MOTS = [('la deuda', 'la dette'), ('el impago', 'le défaut de paiement'), ('la inflación', "l'inflation"), ('el ajuste', "l'ajustement"), ('las reservas', 'les réserves'), ('el préstamo', 'le prêt'), ('el acreedor', 'le créancier'), ('la devaluación', 'la dévaluation'), ('el déficit', 'le déficit'), ('la recesión', 'la récession')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/argentine-passeport-dore.html',
+  img='../../../../actualites/es/images/argentine-passeport-dore.webp',
+  alt=("Illustration d'un passeport argentin", 'Ilustración de un pasaporte argentino'),
+  meta=('Argentine · octobre 2026', 'Argentina · octubre de 2026'),
+  titre=('Argentine : le gouvernement Milei annonce un « passeport doré » pour étrangers fortunés', 'Argentina: el Gobierno de Milei anuncia un «pasaporte dorado» para extranjeros ricos'),
+  resume=('La chasse aux <strong>dollars</strong> continue : la citoyenneté contre investissement (article en français et en espagnol).', 'La búsqueda de <strong>dólares</strong> continúa: ciudadanía a cambio de inversión (artículo en francés y en español).'))
+
+SOURCES = [
+  (('2026', '2026'), 'Infobae', '#e3eefb', '#1d4fa0',
+   ('Le rapport du FMI de décembre 2026.', 'El informe del FMI de diciembre de 2026.'),
+   'https://www.infobae.com/economia/2026/12/16/reservas-riesgo-pais-y-un-nuevo-perdon-las-claves-para-entender-el-nuevo-reporte-del-fmi-sobre-la-economia-argentina/', ('Infobae : ouvrir la source', 'Infobae: abrir la fuente')),
+  (('2026', '2026'), 'Buenos Aires Herald', '#dff1ee', '#0b6158',
+   ("L'inflation tombe à 1,5 % en novembre.", 'La inflación baja al 1,5 % en noviembre.'),
+   'https://buenosairesherald.com/economics/inflation-drops-to-1-5-in-november-matching-milei-era-low', ('Buenos Aires Herald : ouvrir la source', 'Buenos Aires Herald: abrir la fuente')),
+  (('Référence', 'Referencia'), 'Wikisource', '#efe6f6', '#6a3490',
+   ("Le discours d'investiture de Néstor Kirchner, 2003 (en espagnol).", 'Discurso de asunción de Néstor Kirchner, 2003.'),
+   'https://es.wikisource.org/wiki/Discurso_de_asunci%C3%B3n_de_N%C3%A9stor_Kirchner', ('Wikisource : ouvrir la source', 'Wikisource: abrir la fuente')),
+]

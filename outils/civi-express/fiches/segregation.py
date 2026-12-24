@@ -51,6 +51,9 @@ du nom « Jim Crow », dates de Brown (17 mai 1954), Till (28 août 1955), Montg
 (7 mars 1965), Voting Rights Act (6 août 1965), Civil Rights Act (2 juillet 1964).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py segregation "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'la-segregation-jim-crow',
     'surligne': 'rgba(40,140,90,.22)',

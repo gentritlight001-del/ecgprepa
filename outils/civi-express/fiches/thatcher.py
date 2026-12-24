@@ -91,6 +91,9 @@ copyright restrictions », 299 px de large seulement) ; Michael Heseltine, Stras
 1988, Parlement européen, réutilisation avec mention de la source).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py thatcher "
+              "(module outils/civi-express/cours/thatcher.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'l-ere-thatcher',
     'surligne': 'rgba(20,50,120,.18)',

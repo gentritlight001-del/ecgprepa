@@ -52,6 +52,9 @@ français, élève d'une école de pilotage ; Al-Hazmi à bord du vol 77 ; Obama
 Phrases d'équilibrage ajoutées : voir le compte rendu de la session.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py onzeseptembre "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-11-septembre',
     'surligne': 'rgba(90,100,120,.22)',

@@ -52,6 +52,9 @@ juin 2020 ; âge et durée de résidence du DREAM Act de 2010 ; Plyler v. Doe (1
 26 mars 1790 (nouvelles dates).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py immigration "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'l-immigration',
     'surligne': 'rgba(230,120,60,.2)',

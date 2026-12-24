@@ -1,0 +1,216 @@
+"""Cours complet « La révolution industrielle » (fiche 02 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py revolution`. Notes de vérification : voir CLAUDE.md.
+Périmètre : pourquoi le Royaume-Uni d'abord, la vapeur, l'usine et le coton, le chemin de fer, le coût humain, le mouvement ouvrier, la désindustrialisation.
+Ne reprend pas Thatcher ni la grève des mineurs (fiche 03), l'Empire (fiche 01), le « levelling up » (fiche 28), la City (fiche 27) ni le « net zero ».
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='la-revolution-industrielle', dossier='royaume-uni',
+  titre=("La révolution industrielle · Civilisation anglophone", "The Industrial Revolution · English-speaking civilisation"),
+  og="La révolution industrielle", photo=IM + 'revind-coalbrookdale-nuit.webp', pays='Royaume-Uni', accent='#b4501a', gauche=4,
+  desc=("Cours complet sur la révolution industrielle britannique : pourquoi le Royaume-Uni d'abord, la vapeur, l'usine, le chemin de fer, le coût humain, "
+        "le mouvement ouvrier et la désindustrialisation, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=62,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 02', 'Civilisation · United Kingdom · Fiche 02'),
+  h1=("La révolution industrielle", 'The Industrial Revolution'),
+  chapo=("La <strong>révolution industrielle</strong> commence au Royaume-Uni vers 1760 : des machines, mues par l'eau puis par la vapeur, remplacent le travail à la main. En un siècle, un pays de paysans devient le premier pays d'<strong>usines</strong> et de villes. Cette transformation a fait sa richesse et sa puissance, mais aussi des taudis, des enfants au travail et, deux siècles plus tard, des régions qui portent encore les traces de ce qu'elle a laissé.",
+         "The <strong>Industrial Revolution</strong> begins in the United Kingdom around 1760: machines, driven by water and then by steam, replace hand labour. Within a century a country of peasants becomes the first country of <strong>factories</strong> and cities. This transformation made it rich and powerful, but also created slums, working children and, two centuries later, regions that still bear the marks of what it left behind."),
+  quote=("« Jérusalem fut-elle bâtie ici, parmi ces sombres <span style=\"white-space: nowrap\">moulins sataniques ? »</span>",
+         "“And was Jerusalem builded here / Among these dark Satanic <span style=\"white-space: nowrap\">Mills?”</span>"),
+  qsrc=("William Blake, poète, préface de Milton, poème daté de 1804 (traduit)", "William Blake, poet, preface to Milton, a poem dated 1804"),
+  img=IM + 'revind-coalbrookdale-nuit.webp', pos='25% 50%',
+  alt=("Une vallée la nuit, avec des flammes orange qui jaillissent de hauts fourneaux entre des collines sombres et des bâtiments", "A valley at night, with orange flames bursting from blast furnaces between dark hills and buildings"),
+  cap=("Coalbrookdale, 1801 : « Coalbrookdale by Night », le tableau de Philip James de Loutherbourg montre les hauts fourneaux de la vallée de la Severn.", "Coalbrookdale, 1801: “Coalbrookdale by Night”, Philip James de Loutherbourg's painting, shows the blast furnaces of the Severn valley."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Le charbon, la vapeur et l'usine", "Coal, steam and the factory"), ("Une énergie bon marché et des salaires élevés rendent la machine rentable : l'industrie naît ici avant ailleurs.", "Cheap energy and high wages make the machine profitable: industry is born here before elsewhere.")),
+    (("Une richesse payée d'un coût humain", "A wealth paid for with a human cost"), ("Villes insalubres, enfants au travail : l'État et les ouvriers finissent par encadrer l'usine.", "Unhealthy cities, children at work: the state and the workers end up regulating the factory.")),
+    (("Premier industriel, premier désindustrialisé", "First industrial, first deindustrialised"), ("Rattrapé dès 1880, le pays a fermé ses dernières mines et centrales à charbon en 2015 et 2024.", "Caught up with by 1880, the country closed its last coal mines and power stations in 2015 and 2024.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Pourquoi le Royaume-Uni d'abord ?", "Why the United Kingdom first?"),
+  subs=[
+    (("Une énergie bon marché et des salaires élevés", "Cheap energy and high wages"),
+     ["Le pays a du <strong>charbon</strong> à fleur de sol, et il le transporte à bon compte par la mer et les canaux. Les salaires y sont plus élevés qu'ailleurs en Europe : remplacer des ouvriers par des machines qui brûlent du charbon devient rentable, ce qui n'est pas le cas en France ou en Chine. Ce calcul économique, plus que le génie des inventeurs, explique pourquoi l'industrie naît ici d'abord.",
+      "The country has <strong>coal</strong> close to the surface, and moves it cheaply by sea and canal. Wages are higher than elsewhere in Europe: replacing workers with machines that burn coal becomes profitable, which it is not in France or China. This economic calculation, more than the genius of inventors, explains why industry is born here first, in the eighteenth century."]),
+    (("Marchands, banques et empire apportent clients et capitaux", "Merchants, banks and empire bring customers and capital"),
+     ["Le pays est aussi riche de <strong>capitaux</strong> : des marchands enrichis par le commerce, une Banque d'Angleterre depuis 1694 et un crédit qui prête aux entrepreneurs. L'Empire joue un double rôle : il fournit le coton, le sucre et d'autres matières premières, et il achète les produits finis. Le Parlement, enfin, protège la propriété et ne s'oppose guère aux canaux ni aux routes à péage.",
+      "The country is also rich in <strong>capital</strong>: merchants enriched by trade, a Bank of England since 1694 and credit that lends to entrepreneurs. The Empire plays a double role: it supplies cotton, sugar and other raw materials, and it buys the finished goods. Parliament, lastly, protects property and hardly ever stands in the way of canals or toll roads."]),
+    (("La vapeur sort des mines, puis entre dans l'usine", "Steam leaves the mines, then enters the factory"),
+     ["La vapeur naît dans les mines : dès 1712, <b>la machine de Newcomen</b> pompe l'eau qui inonde les galeries, en brûlant un charbon qui ne coûte presque rien sur place. <strong>James Watt</strong> la rend bien plus économe, et l'industriel Matthew Boulton finance sa fabrication : <b>Boulton & Watt</b>, fondée en 1775 près de Birmingham, réunit l'inventeur et le capital. La vapeur peut alors quitter la mine pour faire tourner les usines.",
+      "Steam is born in the mines: as early as 1712, <b>the Newcomen engine</b> pumps out the water flooding the galleries, burning coal that costs almost nothing on the spot. <strong>James Watt</strong> makes it far more economical, and the industrialist Matthew Boulton finances its manufacture: <b>Boulton & Watt</b>, founded in 1775 near Birmingham, brings together the inventor and the capital. Steam can then leave the mine to drive factories."]),
+  ],
+  side=[
+    ('fig', IM + 'revind-machine-watt-1786-2.webp', ("Une grande machine à vapeur en bois et en fonte, avec un balancier et un volant, dans une salle de musée", "A large steam engine of wood and cast iron, with a beam and a flywheel, in a museum hall"),
+       ("Édimbourg, 2010 : une machine à vapeur Boulton & Watt de 1786, qui actionnait une brasserie de Londres.", "Edinburgh, 2010: a Boulton & Watt steam engine of 1786, which drove a London brewery.")),
+    ('pers', IM + 'revind-portrait-watt.webp', ("Portrait de James Watt", "Portrait of James Watt"),
+       ("<b>James Watt</b>, ingénieur écossais (1736-1819), inventeur du condenseur séparé", "<b>James Watt</b>, Scottish engineer (1736-1819), inventor of the separate condenser")),
+    ('texte', ("Un contrat à l'économie", "A contract on savings"),
+       [("Watt ne vend pas cher ses machines : il réclame le tiers du charbon que son client économise.", "Watt does not sell his engines dear: he asks for a third of the coal his customer saves.")],
+       ("Boulton & Watt, vers 1775", "Boulton & Watt, around 1775")),
+  ],
+  ret=("Le Royaume-Uni s'industrialise le premier parce que le charbon est bon marché, les salaires élevés et le capital abondant : la machine y est rentable.",
+       "The United Kingdom industrialises first because coal is cheap, wages are high and capital is plentiful: the machine pays off there."),
+),
+dict(
+  t=("L'usine remplace l'atelier", "The factory replaces the workshop"),
+  subs=[
+    (("Avant l'usine, on file et on tisse à la maison", "Before the factory, people spin and weave at home"),
+     ["Avant l'usine, on file et on tisse à domicile, au rythme de la famille, pour un marchand qui fournit la matière première. Les nouvelles <strong>machines à filer</strong>, trop grosses et trop chères pour une chaumière, imposent un autre lieu : l'<strong>usine</strong>, où l'ouvrier suit le rythme de la machine et de la cloche. Léger, bon marché et facile à mécaniser, le coton devient la première industrie de masse.",
+      "Before the factory, people spin and weave at home, at the pace of the family, for a merchant who supplies the raw material. The new <strong>spinning machines</strong>, too big and too expensive for a cottage, require another place: the <strong>factory</strong>, where the worker follows the pace of the machine and the bell. Light, cheap and easy to mechanise, cotton becomes the first mass industry."]),
+    (("Cromford, le modèle de la filature", "Cromford, the model for the cotton mill"),
+     ["Le modèle naît dans le Derbyshire : la filature de <b>Cromford</b>, construite par <strong>Richard Arkwright</strong>, tourne jour et nuit grâce à la force de l'eau, avec deux équipes qui se relaient. Elle emploie beaucoup d'enfants, moins payés et plus dociles, et loge ses ouvriers dans des maisons voisines. Arkwright y gagne une fortune et devient chevalier. D'autres usines copient son organisation dans tout le Lancashire.",
+      "The model is born in Derbyshire: the <b>Cromford</b> mill, built by <strong>Richard Arkwright</strong>, runs day and night on water power, with two shifts taking over from each other. It employs many children, cheaper and more docile, and houses its workers in nearby cottages. Arkwright makes a fortune there and is knighted. Other mills copy his organisation throughout Lancashire."]),
+    (("Le coton américain relie l'usine à l'esclavage", "American cotton links the factory to slavery"),
+     ["Cette réussite repose sur un coton cultivé par des <strong>esclaves</strong> dans le Sud des États-Unis, d'où vient l'essentiel du coton brut importé. Quand la guerre de Sécession coupe les livraisons, <b>la famine du coton</b> ferme les filatures et plonge le Lancashire dans la misère. Les ouvriers de Manchester soutiennent pourtant le blocus du Sud, et Lincoln les en remercie par une lettre en janvier 1863.",
+      "This success rests on cotton grown by <strong>slaves</strong> in the American South, where most of the imported raw cotton comes from. When the Civil War cuts the supply, <b>the cotton famine</b> closes the mills and plunges Lancashire into poverty. The workers of Manchester nevertheless back the blockade of the South, and Lincoln thanks them in a letter in January 1863."]),
+  ],
+  side=[
+    ('fig', IM + 'revind-tissage-1835-2.webp', ("Une longue salle de tissage où des ouvrières surveillent des rangées de métiers à tisser entraînés par des courroies, sur une gravure", "A long weaving room where women watch rows of looms driven by belts, in an engraving"),
+       ("Angleterre, 1835 : une salle de tissage mécanique, où des ouvrières surveillent des métiers entraînés par des courroies.", "England, 1835: a power-loom weaving shed, where women tend looms driven by belts.")),
+    ('lignes', ("D'où vient le coton brut", "Where raw cotton comes from"),
+       [(("États-Unis", "United States"), ("80 %", "80%"), 80, '#b4501a'), (("Autres pays", "Other countries"), ("20 %", "20%"), 20, '#9db4de')],
+       ("Avant la guerre de Sécession", "Before the Civil War")),
+    ('pers', IM + 'revind-portrait-arkwright.webp', ("Portrait de Richard Arkwright", "Portrait of Richard Arkwright"),
+       ("<b>Richard Arkwright</b>, ancien perruquier (1732-1792), fondateur de Cromford en 1771", "<b>Richard Arkwright</b>, a former wigmaker (1732-1792), founder of Cromford in 1771")),
+  ],
+  ret=("Avec l'usine, le travail quitte la maison pour la machine et la cloche, et le coton, premier produit de masse, dépend de l'esclavage.",
+       "With the factory, work leaves the home for the machine and the bell, and cotton, the first mass product, depends on slavery."),
+),
+dict(
+  t=("Le chemin de fer rétrécit le pays", "The railway shrinks the country"),
+  subs=[
+    (("Le rail relie les mines, les usines et les ports", "The railway links mines, factories and ports"),
+     ["Le chemin de fer naît de la mine. En 1830, la ligne <b>Liverpool-Manchester</b> ouvre comme première ligne interurbaine à horaires, pour les voyageurs comme pour les marchandises : le coton arrive du port à l'usine en quelques heures. Son ingénieur, <strong>George Stephenson</strong>, était d'abord un mécanicien de mine. En une génération, le pays se couvre de lignes qui relient charbon, usines et ports.",
+      "The railway is born in the mine. In 1830 the <b>Liverpool and Manchester</b> line opens as the first intercity line with timetables, for passengers and goods alike: cotton travels from the port to the mill in a few hours. Its engineer, <strong>George Stephenson</strong>, began as a mine mechanic. Within a generation the country is covered with lines linking coal, factories and ports."]),
+    (("Un marché national, une heure nationale", "A national market, a national time"),
+     ["Le train unifie le pays. Les marchandises, les journaux et les hommes circulent à la même vitesse partout, et les prix s'égalisent. Chaque ville vivait à sa propre heure, réglée sur le soleil, ce qui devient absurde avec des horaires de train : les compagnies adoptent l'heure de Londres dès les années 1840, et une loi de 1880 l'impose à tout le <strong>pays</strong>.",
+      "The train unifies the country. Goods, newspapers and people travel at the same speed everywhere, and prices even out. Each town lived on its own time, set by the sun, which becomes absurd with train timetables: the companies adopt London time from the 1840s, and an 1880 law imposes it on the whole <strong>country</strong>, so that a timetable can be read the same everywhere."]),
+    (("L'« atelier du monde » exporte fer et coton", "The “workshop of the world” exports iron and cotton"),
+     ["En 1851, la <b>Grande Exposition</b> de Londres, dans le Crystal Palace, montre au monde les machines britanniques : le pays est alors l'« <strong>atelier du monde</strong> ». Il exporte du coton, du fer, des locomotives et des rails, et finance des chemins de fer à l'étranger. Mais cette avance ne durera pas : les États-Unis et l'Allemagne s'industrialisent à leur tour et la rattrapent à la fin du siècle.",
+      "In 1851 the <b>Great Exhibition</b> in London, in the Crystal Palace, shows the world British machines: the country is then the “<strong>workshop of the world</strong>”. It exports cotton, iron, locomotives and rails, and finances railways abroad. But this lead will not last: the United States and Germany industrialise in turn and catch up with it by the end of the century."]),
+  ],
+  side=[
+    ('fig', IM + 'revind-liverpool-manchester-1831-2.webp', ("Une locomotive à vapeur et son train devant une gare de pierre, avec des voyageurs sur le quai, sur une gravure coloriée", "A steam locomotive and its train in front of a stone station, with passengers on the platform, in a coloured engraving"),
+       ("Ligne Liverpool-Manchester, 1831 : une locomotive et son train, entourés de voyageurs.", "Liverpool and Manchester line, 1831: a locomotive and its train, surrounded by passengers.")),
+    ('lignes', ("Part de la production industrielle mondiale", "Share of world industrial output"),
+       [(("En 1750", "In 1750"), ("1,9 %", "1.9%"), 8, '#9db4de'), (("En 1880", "In 1880"), ("22,9 %", "22.9%"), 100, '#b4501a')],
+       ("Paul Bairoch, 1982", "Paul Bairoch, 1982")),
+    ('pers', IM + 'revind-portrait-stephenson.webp', ("Portrait de George Stephenson", "Portrait of George Stephenson"),
+       ("<b>George Stephenson</b>, ingénieur (1781-1848), vainqueur du concours de Rainhill en 1829 avec la Rocket", "<b>George Stephenson</b>, engineer (1781-1848), winner of the Rainhill trials in 1829 with the Rocket")),
+  ],
+  ret=("Le rail fait du pays un seul marché et une seule heure, et le met à la tête de l'industrie mondiale, mais pas pour longtemps.",
+       "The railway makes the country one market and one time, and puts it at the head of world industry, but not for long."),
+),
+dict(
+  t=("Le progrès a un coût humain", "Progress has a human cost"),
+  subs=[
+    (("Les villes grossissent plus vite que les logements", "Cities grow faster than housing"),
+     ["Les ouvriers affluent vers les usines, et les villes grossissent à toute allure. Manchester, Leeds ou Birmingham s'entassent de maisons étroites, sans égouts ni eau propre, où le <strong>choléra</strong> et le typhus tuent par vagues. Pour la première fois dans l'histoire, un grand pays compte plus de citadins que de paysans. La fumée de charbon noircit l'air, et ces villes deviennent le symbole de la misère ouvrière.",
+      "Workers flock to the factories, and the cities grow at breakneck speed. Manchester, Leeds or Birmingham pile up narrow houses without sewers or clean water, where <strong>cholera</strong> and typhus kill in waves. For the first time in history a large country has more town-dwellers than peasants. Coal smoke blackens the air, and these cities become the symbol of working-class poverty."]),
+    (("Les enquêtes révèlent l'ampleur de la misère", "Investigations reveal the scale of the misery"),
+     ["Des témoins décrivent ce que personne ne voulait voir. En 1842, l'avocat <strong>Edwin Chadwick</strong> publie à ses frais un rapport sur la santé des ouvriers : la saleté tue plus que la maladie seule. À Manchester, le jeune <strong>Friedrich Engels</strong> observe les quartiers ouvriers et en tire un livre, « La situation de la classe laborieuse en Angleterre ». Ces écrits alertent l'opinion et préparent les premières lois.",
+      "Witnesses describe what nobody wanted to see. In 1842 the lawyer <strong>Edwin Chadwick</strong> publishes at his own expense a report on workers' health: dirt kills more than disease alone. In Manchester the young <strong>Friedrich Engels</strong> observes the working-class districts and draws from them a book, “The Condition of the Working Class in England”. These writings alert public opinion and prepare the first laws."]),
+    (("Des enfants travaillent dès l'âge de sept ans", "Children work from the age of seven"),
+     ["Les <strong>enfants</strong> travaillent dans les filatures et dans les mines, souvent dès sept ans, pour des journées très longues. Leur travail est bon marché, et leurs petits doigts se glissent sous les machines. Une loi de 1833 est la première à limiter sérieusement ce travail dans le textile, mais avec seulement quatre inspecteurs pour tout le pays : la règle est loin d'être appliquée partout.",
+      "<strong>Children</strong> work in the mills and the mines, often from the age of seven, for very long days. Their labour is cheap, and their small fingers slip under the machines. An 1833 law is the first to limit this work seriously in the textile trade, but with only four inspectors for the whole country: the rule is far from being applied everywhere, and many mill owners simply ignore it."]),
+  ],
+  side=[
+    ('fig', IM + 'revind-dore-londres-1872-2.webp', ("Une gravure de maisons ouvrières entassées et de cours étroites, vues d'en haut depuis un viaduc de chemin de fer", "An engraving of crowded workers' houses and narrow courtyards, seen from above from a railway viaduct"),
+       ("Londres, 1872 : des maisons ouvrières vues depuis un viaduc, par Gustave Doré.", "London, 1872: workers' houses seen from a viaduct, by Gustave Doré.")),
+    ('lignes', ("Part des citadins", "Urban share"),
+       [(("En 1801", "In 1801"), ("35 %", "35%"), 35, '#9db4de'), (("En 1851", "In 1851"), ("50 %", "50%"), 50, '#14213d'), (("En 1901", "In 1901"), ("77 %", "77%"), 77, '#b4501a')],
+       ("Angleterre et pays de Galles, recensements", "England and Wales, censuses")),
+    ('pers', IM + 'revind-portrait-engels.webp', ("Portrait de Friedrich Engels", "Portrait of Friedrich Engels"),
+       ("<b>Friedrich Engels</b>, fils d'industriel allemand (1820-1895), envoyé à Manchester en 1842", "<b>Friedrich Engels</b>, son of a German industrialist (1820-1895), sent to Manchester in 1842")),
+  ],
+  ret=("Les villes grossissent plus vite que les logements : enquêtes et rapports révèlent la misère, et l'État commence à encadrer le travail.",
+       "Cities grow faster than housing: investigations reveal the misery, and the state begins to regulate work."),
+),
+dict(
+  t=("Les ouvriers s'organisent, l'État encadre", "Workers organise, the state regulates"),
+  subs=[
+    (("Briser les machines ne suffit pas : il faut s'organiser", "Breaking machines is not enough: workers must organise"),
+     ["Les premiers à réagir sont des artisans menacés par les machines. Entre 1811 et 1816, les <strong>luddites</strong> brisent des métiers à tisser dans le Nord, et le gouvernement leur oppose l'armée et la peine de mort. Les ouvriers comprennent qu'il vaut mieux s'organiser que détruire : les syndicats sont autorisés en 1824, d'abord discrets, puis de plus en plus puissants dans les mines, le textile et les chantiers navals.",
+      "The first to react are craftsmen threatened by machines. Between 1811 and 1816 the <strong>Luddites</strong> smash looms in the North, and the government meets them with the army and the death penalty. Workers realise it is better to organise than to destroy: trade unions are legalised in 1824, discreet at first, then more and more powerful in mining, textiles and shipyards."]),
+    (("La Charte du peuple réclame le droit de vote", "The People's Charter demands the vote"),
+     ["La <strong>Charte du peuple</strong>, lancée en 1838, réclame le suffrage pour tous les hommes et le vote secret. Les <strong>chartistes</strong> présentent trois énormes pétitions au Parlement, qui les rejette, et le mouvement s'éteint vers 1848. Mais presque tous ses points seront adoptés ensuite : le droit de vote s'étend aux ouvriers des villes en 1867, et les travailleurs deviennent une force politique.",
+      "The <strong>People's Charter</strong>, launched in 1838, demands the vote for all men and the secret ballot. The <strong>Chartists</strong> present three huge petitions to Parliament, which rejects them, and the movement fades around 1848. But almost all its points are adopted later: the vote is extended to urban workers in 1867, and workers become a political force that Parliament can no longer ignore."]),
+    (("L'État finit par encadrer l'usine et la ville", "The state ends up regulating the factory and the city"),
+     ["Peu à peu, l'État intervient. La loi de 1847 limite à dix heures le travail des femmes et des adolescents dans le textile, et celle de 1848 crée un conseil de la santé publique, né du rapport Chadwick. Les ouvriers qualifiés fondent des syndicats puissants, qui se fédèrent en 1868 dans le <strong>Trades Union Congress</strong>. Le pays invente ainsi un compromis social, qui deviendra celui de tout l'Occident.",
+      "Little by little, the state steps in. The 1847 law limits the work of women and teenagers in textiles to ten hours, and that of 1848 creates a board of public health, born of the Chadwick report. Skilled workers found powerful unions, which federate in 1868 in the <strong>Trades Union Congress</strong>. The country thus invents a social compromise that will become that of the whole West."]),
+  ],
+  side=[
+    ('texte', ("Les points de la Charte", "The Charter's points"),
+       [("Vote secret pour tous les hommes", "The secret ballot for all men"),
+        ("Circonscriptions égales, députés payés", "Equal constituencies, paid MPs"),
+        ("Pas de condition de fortune, élection annuelle", "No property test, annual elections")],
+       ("Charte du peuple, 1838", "People's Charter, 1838")),
+    ('lignes', ("Les pétitions des chartistes", "The Chartist petitions"),
+       [(("En 1839", "In 1839"), ("1,3 M", "1.3 M"), 39, '#9db4de'), (("En 1842", "In 1842"), ("3,3 M", "3.3 M"), 100, '#b4501a')],
+       ("Signatures déclarées", "Signatures claimed")),
+    ('texte', ("Pas de pitié pour les luddites", "No mercy for the Luddites"),
+       [("En 1812, Londres fait voter la peine de mort contre le bris de machines.", "In 1812 London passes the death penalty for machine-breaking.")],
+       ("Frame Breaking Act, 1812", "Frame Breaking Act, 1812")),
+  ],
+  ret=("Face à l'usine, les ouvriers passent du bris de machines au syndicat et au vote, et l'État fixe peu à peu des règles au travail et à la ville.",
+       "Faced with the factory, workers move from machine-breaking to the union and the vote, and the state gradually sets rules for work and the city."),
+),
+dict(
+  t=("Premier industriel, premier désindustrialisé", "First industrial, first deindustrialised"),
+  subs=[
+    (("Rattrapé dès la fin du XIXe siècle par ses rivaux", "Caught up by its rivals by the late nineteenth century"),
+     ["Dès la fin du XIXe siècle, les <strong>États-Unis</strong> et l'<strong>Allemagne</strong> rattrapent puis dépassent le Royaume-Uni : leurs usines sont plus modernes et leurs marchés plus vastes. La production de charbon, elle, atteint son maximum en 1913, et les mines emploient alors plus d'un million d'hommes. Deux guerres mondiales, la perte de l'Empire et la concurrence asiatique feront le reste.",
+      "By the late nineteenth century the <strong>United States</strong> and <strong>Germany</strong> catch up with and overtake the United Kingdom: their factories are more modern and their markets larger. Coal output reaches its peak in 1913, and the mines then employ over a million men. Two world wars, the loss of the Empire and Asian competition will do the rest, leaving an industry that no longer leads the world."]),
+    (("Depuis 1970, l'usine cède la place aux services", "Since 1970, the factory gives way to services"),
+     ["Depuis les années 1970, l'industrie recule plus vite qu'ailleurs, remplacée par les <strong>services</strong> et la finance. Les usines ferment dans le Nord, les Midlands et le pays de Galles, et les villes qui s'étaient enrichies par l'industrie s'appauvrissent. Ce déclin pèse encore sur la politique : il nourrit le sentiment que certaines régions ont été laissées pour compte.",
+      "Since the 1970s industry has declined faster than elsewhere, replaced by <strong>services</strong> and finance. Factories close in the North, the Midlands and Wales, and the towns that grew rich through industry grow poorer. This decline still weighs on politics: it feeds the feeling that some regions have been left behind by the rest of the country, and it shapes how many of their voters think about politics."]),
+    (("Les dernières mines, centrales et hauts fourneaux ferment", "The last mines, power stations and blast furnaces close"),
+     ["Les symboles tombent un à un. La dernière mine profonde de charbon, Kellingley, ferme en 2015, et la dernière centrale à charbon, Ratcliffe-on-Soar, en 2024. L'<strong>acier</strong> devient une affaire d'État : les hauts fourneaux de Port Talbot s'éteignent en 2024, et le gouvernement nationalise British Steel en juillet 2026 pour garder les derniers hauts fourneaux du pays, à Scunthorpe.",
+      "The symbols fall one by one. The last deep coal mine, Kellingley, closes in 2015, and the last coal power station, Ratcliffe-on-Soar, in 2024. <strong>Steel</strong> becomes a matter for the state: the Port Talbot blast furnaces go out in 2024, and in July 2026 the government nationalises British Steel to keep the country's last blast furnaces, at Scunthorpe, in Lincolnshire."]),
+  ],
+  side=[
+    ('fig', IM + 'revind-ratcliffe-on-soar-2.webp', ("Des tours de refroidissement qui rejettent de la vapeur blanche dans un ciel d'hiver, au-dessus de champs", "Cooling towers releasing white steam into a winter sky, above fields"),
+       ("Ratcliffe-on-Soar (Nottinghamshire), 21 janvier 2011 : les tours de la dernière centrale à charbon.", "Ratcliffe-on-Soar (Nottinghamshire), 21 January 2011: the towers of the last coal power station.")),
+    ('lignes', ("L'industrie dans l'emploi", "Industry's share of jobs"),
+       [(("En 1970", "In 1970"), ("33 %", "33%"), 100, '#b4501a'), (("En 2023", "In 2023"), ("7 %", "7%"), 21, '#9db4de')],
+       ("Hansard, 1976, et université de Cambridge", "Hansard, 1976, and University of Cambridge")),
+    ('texte', ("Le charbon en 2025", "Coal in 2025"),
+       [("Presque plus rien : 120 000 tonnes, contre 292 millions en 1913.", "Almost nothing: 120,000 tonnes, against 292 million in 1913.")],
+       ("DESNZ, DUKES 2026", "DESNZ, DUKES 2026")),
+  ],
+  ret=("Premier pays industriel, le Royaume-Uni a aussi été le premier à fermer ses mines et ses usines, et l'État rachète aujourd'hui ses derniers hauts fourneaux.",
+       "The first industrial country was also the first to close its mines and factories, and the state is now taking over its last blast furnaces."),
+),
+]
+
+MOTS = [('the Industrial Revolution', 'la révolution industrielle'), ('the steam engine', 'la machine à vapeur'), ('a cotton mill', 'une filature de coton'), ('the factory system', 'le système de l’usine'),
+        ('the workshop of the world', 'l’atelier du monde'), ('child labour', 'le travail des enfants'), ('a slum', 'un taudis'), ('the working class', 'la classe ouvrière'),
+        ('urbanisation', 'l’urbanisation'), ('deindustrialisation', 'la désindustrialisation')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-burnham-brexit-neet-plan-jeunes-2026.html', img=A + 'uk-burnham-brexit-neet-plan-jeunes-2026.webp',
+  alt=("Un homme à lunettes, en costume sombre et cravate claire, se retourne devant une grille noire", "A man in glasses, in a dark suit and light tie, turns round in front of a black gate"),
+  meta=("Royaume-Uni · novembre 2026", "United Kingdom · November 2026"),
+  titre=("Royaume-Uni : Burnham juge le Brexit perdant et annonce un plan pour les jeunes NEET", "United Kingdom: Burnham judges Brexit a loser and announces a plan for young NEETs"),
+  resume=("Plus d'<strong>un million</strong> de jeunes Britanniques n'ont ni emploi ni formation ; le 17 novembre 2026, le gouvernement d'Andy Burnham leur promet une <strong>garantie</strong> d'opportunités et de soutien.",
+          "More than <strong>a million</strong> young Britons are not in work, education or training; on 17 November 2026, Andy Burnham's government promised them a <strong>guarantee</strong> of opportunity and support."))
+
+SOURCES = [
+  (("29 juil. 2026", "29 July 2026"), 'DESNZ', '#e3f2ec', '#16704f',
+   ("Le Royaume-Uni n'a extrait que <strong>120 000 tonnes</strong> de charbon en 2025, et la consommation a chuté de plus de moitié.",
+    "The United Kingdom mined only <strong>120,000 tonnes</strong> of coal in 2025, and consumption fell by more than half."),
+   'https://assets.publishing.service.gov.uk/media/6a6a1c5724593dd070ba47cc/DUKES_2026_Chapter_2.pdf', ("DESNZ: DUKES 2026, chapter 2, solid fuels", "DESNZ: DUKES 2026, chapter 2, solid fuels")),
+  (("19 mars 2026", "19 Mar. 2026"), 'GOV.UK', '#e6eef9', '#1f4e96',
+   ("La stratégie pour l'acier vise <strong>jusqu'à 50 %</strong> d'acier fabriqué au pays, contre 30 % aujourd'hui.",
+    "The steel strategy aims for <strong>up to 50%</strong> of the steel used to be made at home, against 30% today."),
+   'https://www.gov.uk/government/news/uk-steel-industry-backed-by-major-new-trade-measure-and-strategy', ("GOV.UK: The UK steel strategy, March 2026", "GOV.UK: The UK steel strategy, March 2026")),
+  (("4 juin 2026", "4 June 2026"), 'East Midlands CCA', '#efe6f7', '#6b3fa0',
+   ("Ratcliffe-on-Soar, fermée en 2024, sera démontée en <strong>quatre ans</strong> et ses tours ne tomberont pas avant 2029.",
+    "Ratcliffe-on-Soar, closed in 2024, will be dismantled over <strong>four years</strong> and its towers will not come down before 2029."),
+   'https://www.eastmidlands-cca.gov.uk/news/ratcliffe-demolition-partner/', ("East Midlands CCA: Ratcliffe demolition partner", "East Midlands CCA: Ratcliffe demolition partner")),
+]

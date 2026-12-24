@@ -67,6 +67,9 @@ non-alignement ; Mia Mottley avocate, première femme Première ministre ; « le
 prenait le plus à cœur » (lecture courante, pas une citation).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py commonwealth_uk "
+             "(module outils/civi-express/cours/commonwealth_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-commonwealth',
     'surligne': 'rgba(40,110,160,.18)',

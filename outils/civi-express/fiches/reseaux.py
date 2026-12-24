@@ -38,6 +38,9 @@ public) ; adolescente qui écrit un message sur son téléphone, 11 février 201
 (Coolcaesar, CC BY 4.0) ; palais de justice Stanley Mosk de la Cour supérieure de Los Angeles, 30 avril 2014 (Visitor7,
 CC BY-SA 3.0).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py reseaux "
+              "(module outils/civi-express/cours/reseaux.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'les-reseaux-sociaux',

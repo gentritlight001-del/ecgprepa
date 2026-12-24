@@ -89,6 +89,9 @@ sénateur en octobre 2013 ; McCarthy premier président de la Chambre renvoyé e
 de la majorité démocrate au Sénat de 1955 à 1961.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py congres "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-congres',
     'surligne': 'rgba(150,110,60,.22)',

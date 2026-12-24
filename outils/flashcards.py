@@ -181,7 +181,7 @@ def paquets_langues():
                 dans.add(k)
                 cartes.append(dict(mots_[k], g=gid, s=rub))
             parties.append({'id': gid, 'nom': 'Jour %d · %s' % (j['numero'], j['titre']), 'n': len(dans),
-                            'date': j['date']})
+                            'date': j['date'], 'img': j['img']})
         paquets.append({
             'id': langue, 'matiere': 'langues', 'annee': 1, 'type': 'vocabulaire',
             'titre': '%s au quotidien' % nom, 'court': nom,
@@ -320,13 +320,47 @@ def image_cours(chemin, texte):
 
 def photo_cours(chemin, texte):
     """Grande photo du chapitre (héros), pour l'en-tête du paquet dans l'espace flashcards."""
-    for motif in (r'class="ch-hero-media[^"]*"[^>]*>.*?<img[^>]+src="([^"]+)"', r'class="t-photo[^"]*"[^>]*><img[^>]+src="([^"]+)"'):
+    for motif in (r'<img class="ch-hero-media"[^>]*src="([^"]+)"', r'class="ch-hero-media[^"]*"[^>]*>.*?<img[^>]+src="([^"]+)"', r'class="t-photo[^"]*"[^>]*><img[^>]+src="([^"]+)"'):
         m = re.search(motif, texte, re.S)
         if m:
             img = image_site(chemin, m.group(1))
             if img:
                 return img
     return ''
+
+
+def images_parties(chemin, texte, nb):
+    """Une photo par grande partie du chapitre (petits paquets de l'espace flashcards) : la photo de la partie, sinon sa
+    première photo en paysage (ni carte, ni portrait, ni couverture), jamais deux fois la même."""
+    from PIL import Image
+    debuts = [m.start() for m in re.finditer(r'class="[^"]*\bhgg-part-title\b', texte)]
+    if len(debuts) != nb:
+        return [''] * nb
+    out = []
+    for k, d in enumerate(debuts):
+        zone = texte[d:debuts[k + 1] if k + 1 < nb else len(texte)]
+        zone = re.split(r'<section class="(?:bilan|plus2)', zone)[0]
+        choix = ''
+        for m in re.finditer(r'<img[^>]*>', zone):
+            src = re.search(r'src="([^"]+)"', m.group(0))
+            if not src or 'object-fit:contain' in m.group(0):
+                continue
+            src = src.group(1).replace('%20', ' ')
+            if re.search(r'carte|map|portrait|affiche|couverture|vignettes|civilisations|pivot|communautes|\.svg|^data:', src):
+                continue
+            img = image_site(chemin, src)
+            if not img or img in out or os.path.basename(img) in IMAGES_ECARTEES:
+                continue
+            w, h = Image.open(os.path.join(RACINE, img)).size
+            if w >= 500 and w > 1.2 * h or 'hgg-part-photo' in m.group(0):
+                choix = img
+                break
+        out.append(choix)
+    return out
+
+
+# Photos trop peu parlantes en petit : on prend la suivante de la partie
+IMAGES_ECARTEES = set()
 
 
 def paquet_chapitre(chemin):
@@ -368,6 +402,9 @@ def paquet_chapitre(chemin):
             ordre.append(c['g'])
     parties = [{'id': g, 'nom': propre(parts.get(g, 'Partie ' + g)), 'n': sum(1 for c in cartes if c['g'] == g)}
                for g in ordre]
+    for g, img in zip(parties, images_parties(chemin, texte, len(parties))):
+        if img:
+            g['img'] = img
     return {
         'id': pid, 'matiere': matiere, 'annee': annee, 'num': num, 'type': 'cours',
         'titre': titre, 'court': court, 'sous': '',
@@ -397,12 +434,15 @@ def main():
     os.makedirs(SORTIE, exist_ok=True)
     paquets = paquets_langues() + paquets_chapitres()
     catalogue = []
+    index = []    # cartes.json : identifiants des cartes, pour le compteur « à revoir » de synchro.js
     gardes = {'catalogue.js'}
     for p in paquets:
         cartes = p.pop('cartes')
         p['n'] = len({c['i'] for c in cartes})   # un mot présent dans plusieurs jours compte une fois
         p['v'] = cle(json.dumps(cartes, ensure_ascii=False))   # change quand le paquet change
         catalogue.append(p)
+        index.append({'id': p['id'], 'type': p['type'], 'lien': p['lien'],
+                      'parties': [{'id': g['id'], 'c': [c['i'] for c in cartes if c['g'] == g['id']]} for g in p['parties']]})
         nom = p['id'] + '.js'
         gardes.add(nom)
         with open(SORTIE + nom, 'w', encoding='utf-8') as f:
@@ -414,6 +454,8 @@ def main():
     with open(SORTIE + 'catalogue.js', 'w', encoding='utf-8') as f:
         f.write(ENTETE)
         f.write('window.ECG_FC_CATALOGUE = %s;\n' % json.dumps(catalogue, ensure_ascii=False, indent=1))
+    with open(SORTIE + 'cartes.json', 'w', encoding='utf-8') as f:
+        json.dump(index, f, ensure_ascii=False, separators=(',', ':'))
     for vieux in glob.glob(SORTIE + '*.js'):
         if os.path.basename(vieux) not in gardes:
             os.remove(vieux)

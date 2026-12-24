@@ -68,6 +68,9 @@ lords-salisbury-1927.webp, Bassano, 1927, domaine public) ; Grey-Thompson et Fal
 Harris, CC BY 3.0).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py lords_uk "
+              "(module outils/civi-express/cours/lords_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-chambre-des-lords',
     'surligne': 'rgba(190,45,35,.2)',

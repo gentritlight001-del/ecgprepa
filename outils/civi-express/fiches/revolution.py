@@ -78,6 +78,9 @@ Wright of Derby, vers 1790 (Derby Museum) ; Stephenson, gravure d'après John Lu
 Gallery) ; Engels, photographie anonyme de 1864 (Historisches Zentrum Wuppertal).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py revolution "
+              "(module outils/civi-express/cours/revolution.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-revolution-industrielle',
     'surligne': 'rgba(140,150,165,.28)',

@@ -531,23 +531,19 @@
         }).join('') + '<p class="q2-pv-bas">Chaque point renvoie à sa leçon de 1re année.</p>';
     }
 
-    /* Flashcards : cartes d'anglais à revoir aujourd'hui (même calcul que la pastille du menu), sinon le nombre de mots */
+    /* Flashcards : cartes de la langue à revoir aujourd'hui (compteur commun de flashcards/synchro.js), sinon le nombre de mots */
     var fc = document.getElementById('fc-carte');
     if (fc) {
-      var n = 0, D = null;
-      try {
-        var u = window.ECGAuth && window.ECGAuth.current && window.ECGAuth.current();
-        D = JSON.parse(localStorage.getItem('ecg-flashcards:v1' + (u && u.email ? ':' + u.email : '')) || 'null');
-        if (D && D.srs && Array.isArray(D.mes) && D.mes.indexOf(LANGUE) !== -1) {
-          var finJ = new Date(); finJ.setHours(23, 59, 59, 999); finJ = finJ.getTime();
-          Object.keys(D.srs).forEach(function (k) { var st = D.srs[k]; if (k.split('/')[0] === LANGUE && st && st.s && st.d <= finJ && !(D.ign && D.ign[k])) n++; });
-        }
-      } catch (er) { n = 0; }
       var mots = JOURS.reduce(function (t, j) { return t + (j.mots || 0); }, 0);
       fc.href = RACINE + 'flashcards/index.html#paquet/' + LANGUE;
-      fc.innerHTML = '<div class="q2-lab clair">Flashcards</div>' + (n
-        ? '<b>' + n + '</b><span>mot' + (n > 1 ? 's' : '') + ' des textes à revoir aujourd’hui</span>'
-        : '<b>' + mots + '</b><span>mots dans les textes, à garder en mémoire</span>') + '<em>Réviser →</em>';
+      var carteFc = function () {
+        var c = window.ECGFlashSync && window.ECGFlashSync.compte, n = (c && c.paquets[LANGUE]) || 0;
+        fc.innerHTML = '<div class="q2-lab clair">Flashcards</div>' + (n
+          ? '<b>' + n + '</b><span>carte' + (n > 1 ? 's' : '') + ' à revoir aujourd’hui</span>'
+          : '<b>' + mots + '</b><span>mots dans les textes, à garder en mémoire</span>') + '<em>Réviser →</em>';
+      };
+      carteFc();
+      document.addEventListener('ecg:flashcards', carteFc);
     }
 
     /* Le thème du jour (flashcards/themes/liste.js) */

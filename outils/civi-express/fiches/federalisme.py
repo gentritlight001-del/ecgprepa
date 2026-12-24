@@ -61,6 +61,9 @@ Reagan, portrait officiel de 1981 par Michael Evans (Maison-Blanche) ; Newsom, p
 (bureau du gouverneur de Californie).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py federalisme "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-federalisme',
     'surligne': 'rgba(120,80,170,.2)',

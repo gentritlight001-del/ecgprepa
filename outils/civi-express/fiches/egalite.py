@@ -74,6 +74,9 @@ réutilisation autorisée avec mention) ; Jess Phillips (portrait officiel 2024,
 Hurley / No 10 Downing Street, OGL 3) ; Thatcher : portrait déjà sur le site (fiche 03).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py egalite_uk "
+             "(module outils/civi-express/cours/egalite_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'les-inegalites-de-genre',
     'surligne': 'rgba(110,40,140,.18)',

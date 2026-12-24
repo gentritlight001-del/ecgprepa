@@ -61,6 +61,9 @@ la photo de Mansourah, 1960, déjà sur le site (deuxieme_annee/hgg/images/nasse
 Mansoura, 1960.jpg »).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py empire "
+              "(module outils/civi-express/cours/empire.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'l-empire-britannique',
     'surligne': 'rgba(180,90,120,.2)',

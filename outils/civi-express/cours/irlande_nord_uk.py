@@ -1,0 +1,215 @@
+"""Cours complet « L'Irlande du Nord et la frontière » (fiche 11 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py irlande_nord_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : la partition de 1921 et l'État unioniste, les Troubles, l'accord du Vendredi saint, le partage du pouvoir de 2007 à 2024, la frontière après le Brexit (protocole, cadre de Windsor, accord sanitaire de 2026), le budget, l'identité et la porte de la réunification.
+Ne reprend ni le Vendredi saint comme simple date de New Labour (04), ni l'Écosse (09), ni le Brexit en général (13). La réunification vue de Dublin reste aux fiches de l'Irlande.
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-irlande-du-nord-et-la-frontiere', dossier='royaume-uni',
+  titre=("L'Irlande du Nord et la frontière · Civilisation anglophone", "Northern Ireland and the border · English-speaking civilisation"),
+  og="L'Irlande du Nord et la frontière", photo=IM + 'irlande-free-derry.webp', pays='Royaume-Uni', accent='#5a6b1a', gauche=4,
+  desc=("Cours complet sur l'Irlande du Nord : la partition, les Troubles, l'accord du Vendredi saint, le partage du pouvoir, "
+        "la frontière après le Brexit et l'avenir, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=60,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 11', 'Civilisation · United Kingdom · Fiche 11'),
+  h1=("L'Irlande du Nord et la frontière", 'Northern Ireland and the border'),
+  chapo=("L'Irlande du Nord est née en 1921 d'un compromis : couper l'île en deux pour garder une majorité <strong>protestante</strong> dans une province britannique. Ce choix a nourri trente ans de violences, puis un accord de paix en 1998 qui repose sur le partage du pouvoir. Le Brexit a rouvert la question de la frontière avec la République d'Irlande. Aujourd'hui, la paix tient, mais elle dépend d'équilibres fragiles entre deux identités.",
+         "Northern Ireland was born in 1921 of a compromise: cut the island in two to keep a <strong>Protestant</strong> majority in a British province. That choice fed thirty years of violence, then a peace agreement in 1998 built on power-sharing. Brexit reopened the question of the border with the Republic of Ireland. Today the peace holds, but it depends on fragile balances between two identities."),
+  quote=("« Le droit de naissance de tous les habitants d'Irlande du Nord à se définir et à être acceptés comme Irlandais ou Britanniques, ou les deux, selon leur <span style=\"white-space: nowrap\">choix. »</span>",
+         "“The birthright of all the people of Northern Ireland to identify themselves and be accepted as Irish or British, or both, as they may so <span style=\"white-space: nowrap\">choose.”</span>"),
+  qsrc=("Accord du Vendredi saint, article 1 (vi), 10 avril 1998 (traduit)", "Good Friday Agreement, article 1 (vi), 10 April 1998"),
+  img=IM + 'irlande-nord-mur-de-paix.webp', pos='50% 50%',
+  alt=("Un haut mur vert surmonté d'un grillage longe une route de Belfast, tandis qu'une passante marche sur le trottoir", "A high green wall topped with a mesh fence runs along a Belfast road while a woman walks on the pavement"),
+  cap=("Belfast, 22 mai 2010 : le « mur de paix » de Cupar Way, qui sépare un quartier catholique (Falls) d'un quartier protestant (Shankill).", "Belfast, 22 May 2010: the “peace wall” on Cupar Way, which separates a Catholic area (Falls) from a Protestant one (Shankill)."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une province née d'une partition", "A province born of a partition"), ("En 1921, six comtés restent britanniques : l'État y est dominé par les protestants, et les catholiques en sont tenus à l'écart.", "In 1921 six counties stay British: the state is dominated by Protestants, and Catholics are kept at arm's length.")),
+    (("La paix passe par le partage du pouvoir", "Peace rests on power-sharing"), ("Après 3 532 morts, l'accord de 1998 oblige unionistes et nationalistes à gouverner ensemble, et il garantit le droit d'être irlandais, britannique ou les deux.", "After 3,532 deaths, the 1998 agreement obliges unionists and nationalists to govern together, and it guarantees the right to be Irish, British or both.")),
+    (("Le Brexit a fait renaître la frontière", "Brexit brought the border back"), ("Pour éviter des contrôles entre les deux Irlande, la frontière douanière passe en mer d'Irlande, ce qui crée un autre malaise.", "To avoid checks between the two Irelands, the customs border moves into the Irish Sea, which creates another unease.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Une province née de la partition", "A province born of partition"),
+  subs=[
+    (("1921 : l'île est coupée en deux", "1921: the island is cut in two"),
+     ["Au début du XXe siècle, la majorité catholique de l'Irlande réclame l'autonomie, mais le nord-est de l'île, peuplé surtout de <strong>protestants</strong>, veut rester britannique. La loi de 1920 prévoit deux parlements, et en 1921 l'Irlande du Nord est créée avec six comtés. Le reste de l'île devient indépendant en quelques mois : la <strong>partition</strong> est un compromis qui ne contente personne.",
+      "At the start of the twentieth century the Catholic majority of Ireland demands self-rule, but the north-east of the island, mostly <strong>Protestant</strong>, wants to stay British. The 1920 act provides for two parliaments, and in 1921 Northern Ireland is created with six counties. The rest of the island becomes independent within months: <strong>partition</strong> is a compromise that satisfies nobody."]),
+    (("Un État dominé par les unionistes", "A state run by unionists"),
+     ["Le Parlement de Belfast, installé à <strong>Stormont</strong>, est dominé pendant cinquante ans par le même parti unioniste, car le découpage des circonscriptions favorise les protestants. Les catholiques, qui forment une forte minorité, subissent des discriminations dans l'emploi et le logement. À Derry, ville à majorité catholique, ils n'ont pourtant qu'une minorité de sièges au conseil municipal.",
+      "The Belfast parliament, housed at <strong>Stormont</strong>, is dominated for fifty years by the same unionist party, because the drawing of constituencies favours Protestants. Catholics, a large minority, face discrimination in jobs and housing. In Derry, a mostly Catholic city, they nonetheless hold only a minority of the council seats. The system looks democratic but is built to keep power in one camp."]),
+    (("Deux identités, bien plus que deux religions", "Two identities, far more than two religions"),
+     ["Les mots « protestant » et « catholique » désignent surtout une <strong>appartenance culturelle</strong>, pas une pratique religieuse. Les unionistes et les loyalistes se sentent britanniques et tiennent à l'Union avec Londres ; les nationalistes et les républicains se sentent irlandais et rêvent d'une Irlande unie. Chaque camp a ses drapeaux, ses quartiers, ses écoles et ses commémorations, ce qui nourrit la méfiance.",
+      "The words “Protestant” and “Catholic” mostly mean a <strong>cultural belonging</strong>, not a religious practice. Unionists and loyalists feel British and cling to the Union with London; nationalists and republicans feel Irish and dream of a united Ireland. Each camp has its flags, its districts, its schools and its commemorations, which feeds mistrust."]),
+  ],
+  side=[
+    ('fig', IM + 'irlande-nord-stormont.webp', ("Le Parlement de Stormont, bâtiment néoclassique blanc entouré d'arbres sur une colline", "Stormont Parliament, a white neoclassical building surrounded by trees on a hill"),
+       ("Belfast : l'édifice de Stormont, siège du Parlement d'Irlande du Nord depuis 1932 et de l'Assemblée d'aujourd'hui.", "Belfast: Stormont, seat of the Northern Ireland Parliament since 1932 and of today's Assembly.")),
+    ('pers', IM + 'irlande-nord-portrait-craig.webp', ("Portrait de James Craig", "Portrait of James Craig"),
+       ("<b>James Craig</b>, Premier ministre d'Irlande du Nord de 1921 à sa mort en 1940", "<b>James Craig</b>, Prime Minister of Northern Ireland from 1921 until his death in 1940")),
+    ('texte', ("Les mots de Craig", "Craig's words"),
+       [("Devant la Chambre, le 24 avril 1934 : « un Parlement protestant et un État protestant ».", "Before the House, 24 April 1934: “a Protestant Parliament and a Protestant State”.")],
+       ("Débats du Parlement d'Irlande du Nord", "Northern Ireland Parliament debates")),
+  ],
+  ret=("Née de la partition de 1921, l'Irlande du Nord est un État où l'identité, plus que la foi, sépare deux communautés.",
+       "Born of the partition of 1921, Northern Ireland is a state where identity, more than faith, separates two communities."),
+),
+dict(
+  t=("Les Troubles, trente ans de violences", "The Troubles, thirty years of violence"),
+  subs=[
+    (("La rue réclame l'égalité, la répression répond", "The street demands equality, repression answers"),
+     ["À la fin des années 1960, un mouvement pour les <strong>droits civiques</strong> réclame le droit de vote local pour tous, des logements justement attribués et la fin du découpage truqué. Ses marches pacifiques, à Derry surtout, sont attaquées par des loyalistes et par la police. En août 1969, l'armée britannique est envoyée dans les rues, d'abord pour protéger les catholiques, puis elle apparaît comme une armée d'occupation.",
+      "At the end of the 1960s a <strong>civil rights</strong> movement demands the local vote for all, fair housing and an end to rigged constituencies. Its peaceful marches, in Derry above all, are attacked by loyalists and by the police. In August 1969 the British army is sent into the streets, first to protect Catholics, then it comes to look, in the eyes of many, like an occupying force."]),
+    (("Le Bloody Sunday fait basculer vers la guerre", "Bloody Sunday tips the country into war"),
+     ["Le 30 janvier 1972, à Derry, des parachutistes britanniques tirent sur des manifestants non armés : treize personnes meurent sur le coup, et une quatorzième plus tard. Le <strong>Bloody Sunday</strong> pousse des centaines de jeunes catholiques vers l'IRA, l'organisation républicaine qui prône la lutte armée. Pour beaucoup de nationalistes, l'armée n'est plus une protection mais l'ennemi.",
+      "On 30 January 1972 in Derry, British paratroopers fire on unarmed demonstrators: thirteen people die on the spot, and a fourteenth later. <strong>Bloody Sunday</strong> pushes hundreds of young Catholics towards the IRA, the republican organisation that preaches armed struggle. For many nationalists the army is no longer a protection but the enemy."]),
+    (("Trois camps, des civils en première ligne", "Three camps, civilians on the front line"),
+     ["Entre 1969 et 2001, le conflit fait des milliers de morts, dont une majorité de <strong>civils</strong>. Les groupes républicains en tuent le plus, mais les groupes loyalistes et les forces de sécurité britanniques en ont aussi la responsabilité. Les attentats frappent Belfast, Londres et l'Irlande du Nord rurale, et la ville se couvre de « murs de paix » : des barrières qui séparent les quartiers jusqu'à aujourd'hui.",
+      "Between 1969 and 2001 the conflict kills thousands, a majority of them <strong>civilians</strong>. Republican groups kill the most, but loyalist groups and the British security forces are also responsible. Bombings strike Belfast, London and rural Northern Ireland, and the city is covered with “peace walls”: barriers, some of them still standing today, that separate neighbouring districts."]),
+  ],
+  side=[
+    ('fig', IM + 'irlande-free-derry.webp', ("Un pignon jaune portant les mots « You are now entering Free Derry », avec une grande fresque de mur voisin", "A yellow gable wall bearing the words “You are now entering Free Derry”, with a large mural on the next wall"),
+       ("Derry : le pignon de « Free Derry », peint en 1969 au Bogside, quartier catholique.", "Derry: the “Free Derry” gable, painted in 1969 in the Catholic Bogside.")),
+    ('texte', ("Le bilan humain", "The human toll"),
+       [("<b>3 532 morts</b> de 1969 à 2001, dont <b>1 840 civils</b>. Républicains : 2 058 ; loyalistes : 1 027.", "<b>3,532 deaths</b> from 1969 to 2001, <b>1,840 civilians</b> among them. Republicans: 2,058; loyalists: 1,027.")],
+       ("CAIN (Université d'Ulster)", "CAIN (Ulster University)")),
+    ('texte', ("Un parlement fermé", "A parliament shut down"),
+       [("Londres suspend Stormont le <b>30 mars 1972</b> et gouverne directement la province.", "London suspends Stormont on <b>30 March 1972</b> and rules the province directly.")],
+       ("Parlement britannique", "UK Parliament")),
+  ],
+  ret=("Né d'une revendication d'égalité, le conflit nord-irlandais devient une guerre à trois camps qui sépare durablement les quartiers.",
+       "Born of a claim for equality, the Northern Irish conflict becomes a three-sided war that durably separates districts."),
+),
+dict(
+  t=("L'accord du Vendredi saint, une paix négociée", "The Good Friday Agreement, a negotiated peace"),
+  subs=[
+    (("Des cessez-le-feu, puis une table de négociation", "Ceasefires, then a negotiating table"),
+     ["Dans les années 1990, les cessez-le-feu des paramilitaires ouvrent la voie à des négociations. Le sénateur américain George Mitchell préside des pourparlers qui réunissent, pour la première fois, les partis <strong>unionistes</strong> et <strong>nationalistes</strong>, dont le Sinn Féin, ainsi que les gouvernements de Londres et de Dublin. Chacun doit accepter de parler avec l'ancien adversaire.",
+      "In the 1990s paramilitary ceasefires open the way to negotiations. The American senator George Mitchell chairs talks that bring together, for the first time, <strong>unionist</strong> and <strong>nationalist</strong> parties, Sinn Féin included, and the governments of London and Dublin. Everyone must agree to talk with the former enemy, which many people on both sides find hard to accept."]),
+    (("Partager le pouvoir et garantir le consentement", "Share power and guarantee consent"),
+     ["Signé le 10 avril 1998, l'accord repose sur deux piliers. Le premier est le <strong>partage du pouvoir</strong> : le gouvernement régional doit réunir les deux camps, et aucun ne peut gouverner seul. Le second est le <strong>principe du consentement</strong> : l'Irlande du Nord reste britannique tant qu'une majorité le veut, et Londres doit organiser un référendum si une majorité semble vouloir l'Irlande unie.",
+      "Signed on 10 April 1998, the agreement rests on two pillars. The first is <strong>power-sharing</strong>: the regional government must bring together both camps, and neither can govern alone. The second is the <strong>consent principle</strong>: Northern Ireland stays British as long as a majority wishes, and London must call a referendum if a majority appears to want a united Ireland."]),
+    (("Une paix approuvée, une paix imparfaite", "A peace approved, an imperfect peace"),
+     ["L'accord est massivement approuvé par référendum, le 22 mai 1998, au Nord comme au Sud. Mais des groupes dissidents refusent la paix : en août 1998, la <strong>Real IRA</strong> tue vingt-neuf personnes à Omagh avec une voiture piégée, le pire attentat du conflit. La vie politique, elle, continue de s'organiser autour de deux camps, et les murs de paix restent debout.",
+      "The agreement is massively approved by referendum on 22 May 1998, in the North and in the South. But dissident groups reject peace: in August 1998 the <strong>Real IRA</strong> kills twenty-nine people at Omagh with a car bomb, the worst attack of the conflict. Political life still organises itself around two camps, and the peace walls stay up, a reminder of how far reconciliation has still to go."]),
+  ],
+  side=[
+    ('fig', IM + 'irlande-nord-derry-sculpture.webp', ("Deux hommes en bronze se tendent la main au-dessus d'un mur de pierre sèche", "Two bronze men reach out their hands above a dry stone wall"),
+       ("Derry : « Hands Across the Divide », la sculpture de Maurice Harron (1992), devenue un symbole de la réconciliation.", "Derry: “Hands Across the Divide”, Maurice Harron's sculpture (1992), become a symbol of reconciliation.")),
+    ('lignes', ("Le oui au référendum du 22 mai 1998", "The yes vote in the 22 May 1998 referendum"),
+       [(("Irlande du Nord", "Northern Ireland"), ("71,1 %", "71.1%"), 75, '#5a6b1a'), (("République d'Irlande", "Republic of Ireland"), ("94,4 %", "94.4%"), 100, '#2b7a2e')],
+       ("CAIN (Université d'Ulster)", "CAIN (Ulster University)")),
+    ('pers', IM + 'irlande-nord-portrait-hume.webp', ("Portrait de John Hume", "Portrait of John Hume"),
+       ("<b>John Hume</b>, chef du parti nationaliste modéré SDLP, prix Nobel de la paix 1998", "<b>John Hume</b>, leader of the moderate nationalist SDLP, Nobel Peace Prize 1998")),
+  ],
+  ret=("L'accord de 1998 ne règle pas la question nationale : il organise la coexistence de deux identités dans un même gouvernement.",
+       "The 1998 agreement does not settle the national question: it organises the coexistence of two identities within one government."),
+),
+dict(
+  t=("Un partage du pouvoir fragile, de 2007 à 2024", "A fragile power-sharing, from 2007 to 2024"),
+  subs=[
+    (("2007 : deux ennemis jurés gouvernent ensemble", "2007: two sworn enemies govern together"),
+     ["Il faut près de dix ans pour que l'accord entre vraiment en vigueur. L'IRA annonce la fin de sa lutte armée en 2005, et le 8 mai 2007, le pasteur <strong>Ian Paisley</strong>, chef du parti unioniste DUP, devient Premier ministre, avec l'ancien chef de l'IRA Martin McGuinness comme adjoint. Les deux hommes, qui ne se parlaient pas, travaillent côte à côte et s'attirent le surnom de « frères hilares ».",
+      "It takes nearly ten years for the agreement to truly come into force. The IRA announces the end of its armed struggle in 2005, and on 8 May 2007 the Reverend <strong>Ian Paisley</strong>, leader of the unionist DUP, becomes First Minister, with the former IRA leader Martin McGuinness as his deputy. The two men, who did not speak to each other, work side by side and earn the nickname “the Chuckle Brothers”."]),
+    (("Un exécutif souvent paralysé", "An executive often paralysed"),
+     ["Le système exige que les deux grands partis acceptent de gouverner ensemble, et il suffit que l'un s'en retire pour que tout s'arrête. L'Assemblée est ainsi suspendue à plusieurs reprises, et la plus récente <strong>paralysie</strong> dure deux ans : le DUP bloque le fonctionnement de l'exécutif, de février 2022 à février 2024, pour protester contre le nouveau régime douanier né du Brexit.",
+      "The system requires the two main parties to agree to govern together, and it is enough for one to withdraw for everything to stop. The Assembly has thus been suspended several times, and the most recent <strong>paralysis</strong> lasts two years: the DUP blocks the executive, from February 2022 to February 2024, to protest against the new customs regime born of Brexit."]),
+    (("2024 : une nationaliste dirige le gouvernement", "2024: a nationalist heads the government"),
+     ["Le 3 février 2024, <strong>Michelle O'Neill</strong>, du Sinn Féin, devient la première nationaliste à diriger le gouvernement nord-irlandais, un siècle après la création de la province. Le DUP, désormais deuxième, accepte le poste de vice-Première ministre pour Emma Little-Pengelly. Le symbole est fort, car la vocation de ce parti, la réunification de l'Irlande, n'est pourtant pas à l'ordre du jour.",
+      "On 3 February 2024 <strong>Michelle O'Neill</strong> of Sinn Féin becomes the first nationalist to head the Northern Irish government, a century after the province was created. The DUP, now second, accepts the post of deputy First Minister for Emma Little-Pengelly. The symbol is strong, even though the party's aim, the reunification of Ireland, is not on the agenda."]),
+  ],
+  side=[
+    ('pers', IM + 'irlande-nord-portrait-paisley.webp', ("Portrait d'Ian Paisley", "Portrait of Ian Paisley"),
+       ("<b>Ian Paisley</b>, fondateur du DUP, Premier ministre d'Irlande du Nord en 2007-2008", "<b>Ian Paisley</b>, founder of the DUP, First Minister of Northern Ireland in 2007-2008")),
+    ('texte', ("Deux postes, un seul gouvernement", "Two posts, one government"),
+       [("Premier ministre et adjoint ont <b>les mêmes pouvoirs</b> : l'un ne peut rien décider sans l'autre.", "First Minister and deputy have <b>the same powers</b>: neither can decide anything without the other.")],
+       ("Bureau exécutif d'Irlande du Nord", "Northern Ireland Executive Office")),
+    ('pers', IM + 'irlande-nord-portrait-oneill.webp', ("Portrait de Michelle O'Neill", "Portrait of Michelle O'Neill"),
+       ("<b>Michelle O'Neill</b>, vice-présidente du Sinn Féin, Première ministre depuis février 2024", "<b>Michelle O'Neill</b>, vice-president of Sinn Féin, First Minister since February 2024")),
+    ('texte', ("Un an pour reprendre", "A year to resume"),
+       [("Le Sinn Féin devient premier parti en <b>mai 2022</b> ; il faut attendre février 2024 pour qu'il gouverne.", "Sinn Féin becomes the first party in <b>May 2022</b>; it takes until February 2024 for it to govern.")],
+       ("Élections à l'Assemblée", "Assembly elections")),
+  ],
+  ret=("L'accord a tenu, mais il suffit qu'un camp se retire pour que l'exécutif cesse de fonctionner.",
+       "The agreement has held, but it takes one camp withdrawing for the executive to stop functioning."),
+),
+dict(
+  t=("Le Brexit et la frontière en mer d'Irlande", "Brexit and the Irish Sea border"),
+  subs=[
+    (("Une frontière que l'on ne voit plus", "A border one no longer sees"),
+     ["Depuis la paix, la frontière entre l'Irlande du Nord et la République, longue de plusieurs centaines de kilomètres, a disparu des routes : on la franchit sans s'en rendre compte. Le Brexit en fait une frontière entre le Royaume-Uni et l'Union européenne. Or rétablir des postes de contrôle, symboles du conflit, risquerait de réveiller les <strong>tensions</strong> : c'est le casse-tête des négociations de 2016 à 2020.",
+      "Since the peace, the border between Northern Ireland and the Republic, several hundred kilometres long, has vanished from the roads: one crosses it without noticing. Brexit turns it into a border between the United Kingdom and the European Union. Yet reinstating checkpoints, symbols of the conflict, could wake the <strong>tensions</strong> again: this is the headache of the 2016-2020 negotiations."]),
+    (("Le protocole : la frontière passe en mer", "The protocol: the border moves to the sea"),
+     ["La solution, en vigueur début 2021, est le <strong>protocole</strong> : l'Irlande du Nord reste soumise aux règles européennes pour les marchandises, et les contrôles se font dans ses ports, pour les produits venus de Grande-Bretagne. La frontière douanière passe donc en mer d'Irlande. Les unionistes protestent, car cette frontière sépare la province du reste du Royaume-Uni et affaiblit à leurs yeux l'Union.",
+      "The solution, in force in early 2021, is the <strong>protocol</strong>: Northern Ireland stays subject to European rules for goods, and checks take place in its ports, for products coming from Great Britain. The customs border thus moves into the Irish Sea. Unionists protest, since this border separates the province from the rest of the United Kingdom and, in their eyes, weakens the Union."]),
+    (("Le cadre de Windsor, puis l'accord sanitaire de 2026", "The Windsor Framework, then the 2026 health agreement"),
+     ["Le <strong>cadre de Windsor</strong>, annoncé en février 2023, allège les formalités avec un circuit vert pour les produits qui restent dans la province, et donne à l'Assemblée un droit de regard sur les nouvelles règles européennes. En novembre 2026, un accord sanitaire entre Londres et Bruxelles doit supprimer, à partir de mars 2028, l'essentiel des contrôles de routine sur l'alimentation venue de Grande-Bretagne.",
+      "The <strong>Windsor Framework</strong>, announced in February 2023, eases formalities with a green lane for products that stay in the province, and gives the Assembly a say over new European rules. In November 2026 a health agreement between London and Brussels is meant to remove, from March 2028, most routine checks on food coming from Great Britain."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-frontiere-belleek.webp', ("Une route ordinaire avec des panneaux de limitation de vitesse et une station-service, à la frontière irlandaise", "An ordinary road with speed limit signs and a petrol station at the Irish border"),
+       ("Belleek, comté de Fermanagh : une route ordinaire, sans aucun contrôle, à la frontière avec la République d'Irlande. Depuis la paix, on la franchit sans le savoir.", "Belleek, County Fermanagh: an ordinary road, with no checks at all, at the border with the Republic of Ireland. Since the peace, one crosses it without knowing.")),
+    ('fig', IM + 'irlande-nord-duncrue.webp', ("Un panneau vert « DAERA Duncrue Street » devant une clôture métallique pointue", "A green sign “DAERA Duncrue Street” in front of a spiked metal fence"),
+       ("Belfast, Duncrue Street : l'entrée du poste où sont inspectés les produits agroalimentaires venus de Grande-Bretagne depuis la mise en place du protocole.", "Belfast, Duncrue Street: the entrance to the post where agri-food products coming from Great Britain are inspected since the protocol took effect.")),
+  ],
+  ret=("Pour préserver la paix sur l'île, le Brexit déplace la frontière douanière en mer, ce qui crée un autre malaise pour les unionistes.",
+       "To preserve peace on the island, Brexit moves the customs border to the sea, which creates another unease for unionists."),
+),
+dict(
+  t=("Et demain ? Argent, identité, réunification", "And tomorrow? Money, identity, reunification"),
+  subs=[
+    (("Un budget au bord de la rupture", "A budget at breaking point"),
+     ["Le gouvernement nord-irlandais gère des hôpitaux, des écoles et des transports, mais il dépend presque entièrement de l'argent de Londres. En 2026, il affirme que ses finances sont « au point de rupture » et réclame un <strong>financement équitable</strong>. Début décembre, il demande à Andy Burnham de couvrir un trou d'environ un milliard de livres, notamment pour les salaires du secteur public.",
+      "The Northern Irish government is responsible for running hospitals, schools and transport, yet it depends almost entirely on money coming from London. In 2026 it says that its finances are “at breaking point” and demands <strong>fair funding</strong>. In early December it asks Andy Burnham to cover a hole of about one billion pounds, notably to pay public sector workers."]),
+    (("Une société où plus personne n'est majoritaire", "A society where nobody is a majority any more"),
+     ["Au recensement de 2021, les personnes issues d'un milieu catholique sont, pour la première fois, plus nombreuses que celles d'un milieu protestant. Mais le sentiment d'appartenance est partagé en trois : britannique, irlandais, nord-irlandais. Beaucoup ne se reconnaissent plus dans l'un des deux camps, et le parti <strong>Alliance</strong>, qui refuse cette division, progresse depuis une dizaine d'années.",
+      "In the 2021 census, people from a Catholic background outnumber, for the first time, those from a Protestant background. But the sense of belonging is split three ways: British, Irish, Northern Irish. Many no longer recognise themselves in either of the two camps, and the <strong>Alliance</strong> party, which rejects this division, has been rising steadily for about ten years."]),
+    (("La réunification, une porte entrouverte", "Reunification, a door ajar"),
+     ["L'accord de 1998 permet à Londres d'organiser un référendum d'unification si une majorité semble la souhaiter. Les sondages donnent pour l'instant plutôt l'avantage au maintien dans le <strong>Royaume-Uni</strong>, et des spécialistes jugent que la province n'est pas « en territoire de référendum ». La question reste ouverte : seules les élections et l'évolution de la société décideront.",
+      "The 1998 agreement allows London to call a unification referendum if a majority seems to want one. For now polls give the edge rather to staying in the <strong>United Kingdom</strong>, and specialists judge that the province is not yet “in border poll territory”. The question remains open: only elections and slow changes in society will decide, not a calendar."]),
+  ],
+  side=[
+    ('lignes', ("Identités, recensement 2021", "Identities, 2021 census"),
+       [(("Britannique seulement", "British only"), ("31,9 %", "31.9%"), 100, '#9db4de'), (("Irlandaise seulement", "Irish only"), ("29,1 %", "29.1%"), 91, '#2b7a2e'), (("Nord-irlandaise seulement", "Northern Irish only"), ("19,8 %", "19.8%"), 62, '#5a6b1a')],
+       ("NISRA", "NISRA")),
+    ('texte', ("Un budget à part", "A budget apart"),
+       [("« Nous ne sommes pas financés sur la même base que l'Écosse et le pays de Galles. »", "“We are not funded on the same basis as Scotland and Wales.”")],
+       ("Executive Office, 27 août 2026", "Executive Office, 27 August 2026")),
+    ('lignes', ("Avenir constitutionnel", "Constitutional future"),
+       [(("Rester", "Remain"), ("47,3 %", "47.3%"), 100, '#9db4de'), (("Quitter", "Leave"), ("33,2 %", "33.2%"), 70, '#2b7a2e')],
+       ("Université de Liverpool, déc. 2025", "University of Liverpool, Dec. 2025")),
+  ],
+  ret=("L'avenir de l'Irlande du Nord se joue moins dans un référendum lointain que dans l'argent, l'identité et la capacité à gouverner ensemble.",
+       "The future of Northern Ireland is decided less in a distant referendum than in money, identity and the ability to govern together."),
+),
+]
+
+MOTS = [('the Troubles', "les « Troubles », le conflit nord-irlandais"), ('sectarian', 'confessionnel, communautaire'), ('power-sharing', 'le partage du pouvoir'),
+        ('a ceasefire', 'un cessez-le-feu'), ('a paramilitary group', 'un groupe paramilitaire'), ('direct rule', "l'administration directe par Londres"),
+        ('a peace wall', 'un « mur de paix »'), ('a hard border', 'une frontière physique, avec contrôles'), ('the consent principle', 'le principe du consentement'),
+        ('a customs check', 'un contrôle douanier')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-sommet-ue-bruxelles-reset-2026.html', img=A + 'uk-sommet-ue-bruxelles-reset-2026.webp',
+  alt=("Ursula von der Leyen, Andy Burnham et António Costa se serrent la main devant le panneau du sommet UE-Royaume-Uni à Bruxelles", "Ursula von der Leyen, Andy Burnham and António Costa shake hands in front of the EU-UK summit sign in Brussels"),
+  meta=("Royaume-Uni · novembre 2026", "United Kingdom · November 2026"),
+  titre=("Royaume-Uni : accords avec l'UE sur l'alimentation et les jeunes, frais de scolarité en suspens", "United Kingdom: deals with the EU on food and young people, tuition fees pending"),
+  resume=("Au sommet de Bruxelles, Londres et l'UE concluent un accord sanitaire qui doit supprimer l'essentiel des contrôles de la <strong>frontière en mer d'Irlande</strong>.",
+          "At the Brussels summit, London and the EU conclude a health agreement that should remove most checks on the <strong>Irish Sea border</strong>."))
+
+SOURCES = [
+  (("20 nov. 2026", "20 Nov. 2026"), 'GOV.UK', '#eceff1', '#263238',
+   ("L'accord sanitaire s'applique à partir du <strong>1er mars 2028</strong> et le cadre de Windsor reste en place.",
+    "The health agreement applies from <strong>1 March 2028</strong> and the Windsor Framework stays in place."),
+   'https://www.gov.uk/guidance/how-the-sps-agreement-affects-northern-ireland', ("GOV.UK : the SPS Agreement and Northern Ireland", "GOV.UK: the SPS Agreement and Northern Ireland")),
+  (("27 août 2026", "27 Aug. 2026"), 'Executive Office', '#e4f2ef', '#16705f',
+   ("Les deux chefs de l'exécutif demandent à Andy Burnham un <strong>financement équitable</strong>.",
+    "The two heads of the executive ask Andy Burnham for <strong>fair funding</strong>."),
+   'https://www.executiveoffice-ni.gov.uk/news/first-minister-and-deputy-first-minister-meet-prime-minister-press-urgent-action-budget', ("Executive Office : meeting the Prime Minister", "Executive Office: meeting the Prime Minister")),
+  (("22 sept. 2022", "22 Sept. 2022"), 'NISRA', '#efe7f6', '#5b2a86',
+   ("Les personnes issues d'un milieu catholique sont <strong>45,7 %</strong> de la population, celles d'un milieu protestant 43,5 %.",
+    "People from a Catholic background are <strong>45.7%</strong> of the population, those from a Protestant background 43.5%."),
+   'https://www.nisra.gov.uk/system/files/statistics/census-2021-main-statistics-for-northern-ireland-phase-1-statistical-bulletin-national-identity.pdf', ("NISRA : Census 2021, national identity", "NISRA: Census 2021, national identity")),
+]

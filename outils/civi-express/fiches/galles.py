@@ -63,6 +63,9 @@ Rhodri Morgan « longtemps écarté par la direction du New Labour » (Alun Mich
 gallois reste très parlé.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py galles_uk "
+              "(module outils/civi-express/cours/galles_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'le-pays-de-galles',
     'surligne': 'rgba(200,16,46,.17)',

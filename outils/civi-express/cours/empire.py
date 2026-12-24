@@ -1,0 +1,217 @@
+"""Cours complet « L'Empire britannique » (fiche 01 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py empire`. Notes de vérification : voir CLAUDE.md.
+Périmètre : la construction, l'Inde, l'apogée, la domination, la décolonisation et ce qu'il en reste (frontières, Hong Kong, Chagos).
+Ne reprend pas le Commonwealth (fiche 16) ni la mémoire de l'Empire (fiche 17 : excuses, réparations, statues, bronzes du Bénin, indemnités de 1833).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-empire-britannique', dossier='royaume-uni',
+  titre=("L'Empire britannique · Civilisation anglophone", "The British Empire · English-speaking civilisation"),
+  og="L'Empire britannique", photo=IM + 'monarchie-jubile-victoria-1897.webp', pays='Royaume-Uni', accent='#9b2335', gauche=4,
+  desc=("Cours complet sur l'Empire britannique : un empire né du commerce, l'Inde au cœur, l'apogée, la domination, la décolonisation de 1947 à Suez, "
+        "et ce qu'il en reste, des frontières aux Chagos, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=72,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 01', 'Civilisation · United Kingdom · Fiche 01'),
+  h1=("L'Empire britannique", 'The British Empire'),
+  chapo=("Au début des années 1920, l'<strong>Empire britannique</strong> couvre près d'un quart des terres du globe. Né du commerce et de la puissance navale, il a fait d'une petite île la première puissance mondiale, avant de se défaire en moins de trente ans. Il a laissé l'<strong>anglais</strong>, des frontières encore disputées et un pays qui continue de se demander ce qu'il fut. Le comprendre, c'est comprendre le Royaume-Uni d'aujourd'hui.",
+         "In the early 1920s the <strong>British Empire</strong> covers almost a quarter of the globe's land. Born of trade and naval power, it made a small island the world's first power, before coming apart in under thirty years. It left behind <strong>English</strong>, borders that are still disputed and a country that keeps asking itself what the Empire was. To understand it is to understand the United Kingdom today."),
+  quote=("« Je ne suis pas devenu le Premier ministre du roi pour présider à la liquidation de l'Empire <span style=\"white-space: nowrap\">britannique. »</span>",
+         "“I have not become the King's First Minister in order to preside over the liquidation of the British <span style=\"white-space: nowrap\">Empire.”</span>"),
+  qsrc=("Winston Churchill, Premier ministre, discours à Mansion House (Londres), 10 novembre 1942 (traduit)", "Winston Churchill, Prime Minister, speech at the Mansion House, London, 10 November 1942"),
+  img=IM + 'monarchie-jubile-victoria-1897.webp', pos='30% 50%',
+  alt=("Un cortège de voitures et de cavaliers en uniforme rouge devant la cathédrale Saint-Paul, avec des milliers de spectateurs sur des gradins", "A procession of carriages and horsemen in red uniforms in front of St Paul's Cathedral, with thousands of spectators on stands"),
+  cap=("Londres, 22 juin 1897 : le cortège du jubilé de diamant de la reine Victoria devant la cathédrale Saint-Paul, au sommet de l'Empire.", "London, 22 June 1897: Queen Victoria's Diamond Jubilee procession in front of St Paul's Cathedral, at the height of the Empire."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un empire de marchands devenu État", "An empire of merchants that became a state"), ("Des compagnies privées, puis la Couronne : l'Inde en est le cœur, la Royal Navy le garant.", "Private companies, then the Crown: India is its heart, the Royal Navy its guarantor.")),
+    (("Une domination qui repose sur la force", "A rule that rests on force"), ("La « mission civilisatrice » donne bonne conscience, mais le système tient par l'armée et par la division.", "The “civilising mission” gives a good conscience, but the system holds by the army and by division.")),
+    (("Une fin rapide, des séquelles durables", "A quick end, lasting scars"), ("L'Inde en 1947, Suez en 1956, puis Hong Kong en 1997 : l'Empire disparaît, ses frontières restent.", "India in 1947, Suez in 1956, then Hong Kong in 1997: the Empire vanishes, its borders remain.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Un empire né du commerce plus que d'un plan", "An empire born of trade more than of a plan"),
+  subs=[
+    (("Des compagnies privées ouvrent la voie, l'État suit", "Private companies lead the way, the state follows"),
+     ["L'Empire n'est pas d'abord un projet de l'État. En 1600, Élisabeth Ire accorde à la <strong>Compagnie des Indes orientales</strong>, une société de marchands, le monopole du commerce avec l'Asie. Elle a ses comptoirs, ses navires et bientôt sa propre armée. La <strong>Royal Navy</strong> protège les routes maritimes : on commence par commercer, puis on défend ce qu'on a acquis, puis on gouverne.",
+      "The Empire is not at first a state project. In 1600 Elizabeth I grants the <strong>East India Company</strong>, a company of London merchants, a monopoly on trade with Asia. It has its own trading posts, its ships and soon its own army. The <strong>Royal Navy</strong> protects the sea lanes: first one trades, then one defends what one has acquired, then one governs, and the flag follows the trade."]),
+    (("Le sucre et la traite financent un premier empire atlantique", "Sugar and the slave trade finance a first Atlantic empire"),
+     ["Au XVIIe siècle, l'Empire se construit d'abord à l'ouest : colonies de peuplement en Amérique du Nord, îles à sucre aux Antilles. Ces îles produisent une richesse immense grâce à des <strong>esclaves africains</strong> transportés par des navires britanniques, et Londres n'interdit la traite qu'en 1807. La perte des Treize colonies, en 1783, ne brise pas l'Empire : elle déplace son centre vers l'Asie.",
+      "In the seventeenth century the Empire is built first in the west: settler colonies in North America, sugar islands in the Caribbean. These islands produce immense wealth thanks to <strong>African slaves</strong> carried on British ships. London becomes one of the main players in the slave trade, which it bans only in 1807. The loss of the Thirteen Colonies in 1783 does not break the Empire: it shifts its centre of gravity towards Asia."]),
+    (("Le libre-échange s'impose par la flotte", "Free trade is imposed by the fleet"),
+     ["Au XIXe siècle, première puissance industrielle, le Royaume-Uni veut des marchés ouverts, et envoie ses navires pour les obtenir. Pendant <b>la guerre de l'opium</b>, sa flotte force la Chine à laisser entrer l'opium de ses marchands, et il obtient en 1842 l'île de Hong Kong. Les historiens parlent d'« empire informel » : on domine un pays par le commerce, sans toujours l'administrer.",
+      "In the nineteenth century, as the first industrial power, the United Kingdom wants open markets, and does not hesitate to send its ships to get them. During <b>the Opium War</b> its fleet forces China to let in the opium its merchants sell, and in 1842 it obtains the island of Hong Kong. Historians call this the “informal empire”: one dominates a country through trade, without always administering it."]),
+  ],
+  side=[
+    ('fig', IM + 'empire-navires-deptford-2.webp', ("Des grands voiliers à quai sur un fleuve, devant un chantier naval aux bâtiments de brique, sous un ciel nuageux", "Tall sailing ships at a quay on a river, in front of a shipyard with brick buildings, under a cloudy sky"),
+       ("Deptford (Londres), vers 1683 : des navires de la Compagnie des Indes orientales sur la Tamise.", "Deptford (London), about 1683: ships of the East India Company on the Thames.")),
+    ('texte', ("Une armée privée", "A private army"),
+       [("Vers 1800, la Compagnie compte environ 200 000 soldats, plus que la plupart des armées d'Europe.", "Around 1800 the Company has about 200,000 soldiers, more than most European armies.")],
+       ("Estimation courante des historiens", "Common historians' estimate")),
+    ('texte', ("L'Empire d'avant 1783", "The Empire before 1783"),
+       [("Ses colonies d'Amérique, les plus peuplées, font sécession en 1776 : c'est la révolution américaine.", "Its American colonies, the most populous, secede in 1776: this is the American Revolution.")],
+       ("Voir la fiche 01 des États-Unis", "See US fiche 01")),
+  ],
+  ret=("L'Empire naît du commerce et de la mer : des marchands d'abord, la Couronne ensuite, et la flotte pour imposer l'ordre.",
+       "The Empire is born of trade and the sea: merchants first, the Crown afterwards, and the fleet to impose order."),
+),
+dict(
+  t=("L'Inde, cœur de l'Empire", "India, heart of the Empire"),
+  subs=[
+    (("Plassey transforme des marchands en puissance territoriale", "Plassey turns merchants into a territorial power"),
+     ["Le tournant a lieu au Bengale. En 1757, à la bataille de <b>Plassey</b>, les troupes de la Compagnie battent le nawab, le souverain local, grâce à la trahison d'un de ses généraux. Huit ans plus tard, l'empereur moghol lui confie le droit de lever l'impôt sur toute la province. Une société de marchands devient une <strong>puissance territoriale</strong> : elle règne désormais sur des millions de sujets et vit de leurs impôts.",
+      "The turning point comes in Bengal. In 1757, at the battle of <b>Plassey</b>, the Company's troops beat the nawab, the local ruler, thanks to the betrayal of one of his generals. Eight years later the Mughal emperor grants it the right to collect taxes across the whole province. A company of merchants becomes a <strong>territorial power</strong>: it now rules millions of subjects and lives off their taxes."]),
+    (("La révolte de 1857 pousse la Couronne à gouverner elle-même", "The 1857 revolt pushes the Crown to rule directly"),
+     ["En 1857, les soldats indiens de la Compagnie, les cipayes, se soulèvent. L'étincelle est une rumeur : les cartouches des nouveaux fusils seraient graissées de gras animal, interdit aux hindous comme aux musulmans. La répression est féroce. Londres conclut que l'Inde est trop précieuse pour des marchands : en 1858, la <strong>Couronne</strong> la gouverne par un vice-roi, c'est le <strong>Raj</strong>.",
+      "In 1857 the Company's Indian soldiers, the sepoys, rise up. The spark is a rumour: the cartridges of the new rifles are said to be greased with animal fat, forbidden to Hindus and Muslims alike. The repression is ferocious. London concludes that India is too precious to leave to merchants: in 1858 the <strong>Crown</strong> takes over, governing through a viceroy. This is the <strong>Raj</strong>."]),
+    (("L'Inde paie l'Empire : marché, armée et impôts", "India pays for the Empire: market, army and taxes"),
+     ["Pour Londres, l'Inde est le « joyau de la Couronne ». Elle achète les <strong>tissus</strong> du Lancashire pendant que son propre artisanat décline. Ses impôts financent son administration et une armée de soldats indiens, envoyée aux quatre coins de l'Empire. En 1877, la reine Victoria y est proclamée impératrice des Indes, un titre qui fait du pays le symbole du prestige impérial.",
+      "For London India is the “jewel in the crown”. It buys the <strong>cloth</strong> of Lancashire while its own crafts decline. Its taxes finance its administration and an army of Indian soldiers, sent to the four corners of the Empire. In 1877 Queen Victoria is proclaimed Empress of India there, a title that makes the country the symbol of imperial prestige and of British power."]),
+  ],
+  side=[
+    ('fig', IM + 'empire-durbar-delhi-1903-2.webp', ("Un cortège d'éléphants richement parés devant une grande mosquée rouge, au milieu d'une foule en uniformes", "A procession of richly decorated elephants in front of a large red mosque, amid a crowd in uniform"),
+       ("Delhi, 29 décembre 1902 : le vice-roi Lord Curzon entre en ville à dos d'éléphant pour le durbar de 1903.", "Delhi, 29 December 1902: the viceroy Lord Curzon enters the city on an elephant for the 1903 durbar.")),
+    ('lignes', ("Part de l'Inde dans le PIB mondial", "India's share of world GDP"),
+       [(("En 1700", "In 1700"), ("24 %", "24%"), 24, '#9db4de'), (("En 1950", "In 1950"), ("4 %", "4%"), 4, '#9b2335')],
+       ("Angus Maddison, estimations", "Angus Maddison, estimates")),
+    ('pers', IM + 'empire-portrait-victoria.webp', ("Portrait de la reine Victoria en 1882", "Portrait of Queen Victoria in 1882"),
+       ("<b>Victoria</b>, reine de 1837 à 1901, impératrice des Indes à partir de 1877", "<b>Victoria</b>, queen from 1837 to 1901, Empress of India from 1877")),
+  ],
+  ret=("L'Inde fait de l'Empire un empire : des marchands y deviennent un État, puis la Couronne s'y installe pour ne plus la lâcher.",
+       "India makes the Empire an empire: merchants become a state there, then the Crown moves in and will not let go."),
+),
+dict(
+  t=("L'apogée : un quart du monde sous la Couronne", "The peak: a quarter of the world under the Crown"),
+  subs=[
+    (("Autonomie pour les colons, gouverneurs pour les colonisés", "White settlers win self-rule, the others are governed"),
+     ["L'Empire n'est pas uniforme. Les colonies peuplées d'Européens, comme le Canada, l'Australie, la Nouvelle-Zélande ou l'Afrique du Sud, deviennent des <strong>dominions</strong> : elles se gouvernent seules et ne dépendent de Londres que pour la défense et la diplomatie. L'Asie et l'Afrique sont dirigées par des gouverneurs britanniques. Ce traitement inégal entre colons blancs et peuples colonisés est au cœur du système.",
+      "The Empire is not uniform. The colonies populated by Europeans, such as Canada, Australia, New Zealand or South Africa, become <strong>dominions</strong>: they govern themselves and depend on London only for defence and diplomacy. Asia and Africa are run by British governors. This unequal treatment of white settlers and colonised peoples lies at the heart of the system."]),
+    (("L'Afrique se partage entre puissances européennes", "Africa is carved up between European powers"),
+     ["À partir de 1884, à la conférence de Berlin, les Européens se <strong>partagent l'Afrique</strong> en fixant des règles pour se l'attribuer. Les Britanniques rêvent d'une ligne de colonies « du Cap au Caire » et prennent l'Égypte, le Kenya, le Nigeria et l'Afrique australe. Les frontières sont tracées sur des cartes, sans tenir compte des peuples : plusieurs sont aujourd'hui celles d'États indépendants.",
+      "From 1884, at the Berlin conference, Europeans <strong>divide up Africa</strong> by setting rules to claim its territories. The British dream of a line of colonies “from the Cape to Cairo” and take Egypt, Kenya, Nigeria and southern Africa. The borders are drawn on maps, without regard for the peoples concerned: several of them are today the borders of independent states."]),
+    (("La Grande Guerre mène l'Empire à son maximum et ses limites", "The Great War takes the Empire to its maximum and its limits"),
+     ["En 1914, l'Empire entre en guerre d'un seul bloc : des millions d'hommes des dominions et de l'Inde combattent pour Londres. Il s'agrandit ensuite d'anciens territoires allemands et ottomans, comme la Palestine et l'Irak, confiés à la Grande-Bretagne en <strong>mandat</strong> par la Société des Nations. Mais la guerre l'a épuisé : les dominions signent Versailles en leur nom propre, et les nationalismes s'éveillent.",
+      "In 1914 the Empire goes to war as a single bloc: millions of men from the dominions and India fight for London. It then grows with former German and Ottoman territories, such as Palestine and Iraq, entrusted to Britain as a <strong>mandate</strong> by the League of Nations. But the war has exhausted it: the dominions sign Versailles in their own name, and nationalisms awaken."]),
+  ],
+  side=[
+    ('lignes', ("Les habitants de l'Empire en 1913", "People of the Empire in 1913"),
+       [(("Empire britannique", "British Empire"), ("412 M", "412 M"), 100, '#9b2335'), (("Royaume-Uni", "United Kingdom"), ("46 M", "46 M"), 11, '#9db4de')],
+       ("Estimations courantes", "Common estimates")),
+    ('texte', ("Près d'un quart des terres", "Nearly a quarter of the land"),
+       [("Vers 1920, l'Empire couvre environ 35,5 millions de km², soit plus de cent fois la superficie du Royaume-Uni.", "Around 1920 the Empire covers about 35.5 million km², more than a hundred times the area of the United Kingdom.")],
+       ("Estimation courante", "Common estimate")),
+    ('texte', ("Un empire où le soleil ne se couche pas", "An empire where the sun never sets"),
+       [("La formule est devenue proverbiale : de Londres à Sydney, il y a toujours un territoire britannique en plein jour.", "The phrase has become proverbial: from London to Sydney, there is always a British territory in daylight.")],
+       ("Formule courante", "Common saying")),
+  ],
+  ret=("Vers 1920, l'Empire atteint sa taille maximale, mais il repose sur deux traitements, l'un pour les colons blancs, l'autre pour les peuples colonisés.",
+       "Around 1920 the Empire reaches its maximum size, but it rests on two treatments, one for white settlers, the other for colonised peoples."),
+),
+dict(
+  t=("Une « mission civilisatrice » tenue par la force", "A “civilising mission” held by force"),
+  subs=[
+    (("La « mission civilisatrice » donne bonne conscience", "The “civilising mission” provides a good conscience"),
+     ["Les Britanniques justifient leur domination par une <strong>mission civilisatrice</strong> : ils disent apporter le chemin de fer, le droit et l'école à des peuples jugés inférieurs. En 1899, Rudyard Kipling en donne la formule la plus célèbre avec <strong>« Le fardeau de l'homme blanc »</strong>, poème qui décrit la colonisation comme un devoir pénible mais généreux. Cette bonne conscience aide les Britanniques eux-mêmes à accepter la conquête.",
+      "The British justify their rule by a <strong>civilising mission</strong>: they say they bring railways, law and schools to peoples they judge inferior. In 1899 Rudyard Kipling gives its most famous formula with <strong>“The White Man's Burden”</strong>, a poem that describes colonisation as a painful but generous duty. This good conscience helps the British themselves to accept the conquest."]),
+    (("Quelques Britanniques gouvernent en divisant", "A few Britons govern by dividing"),
+     ["L'Inde compte des centaines de millions d'habitants, et les Britanniques qui la gouvernent sont à peine quelques milliers. Ils s'appuient donc sur des <strong>élites locales</strong>, comme les princes, qui gardent leurs États en échange de leur loyauté, et sur des soldats indiens. Ils jouent aussi des différences entre communautés, en séparant les électorats hindou et musulman : c'est le « <strong>diviser pour régner</strong> ».",
+      "India has hundreds of millions of inhabitants, and the British who govern it number barely a few thousand. They therefore rely on <strong>local elites</strong>, such as princes, who keep their states in return for loyalty, and on Indian soldiers. They also play on differences between communities, separating Hindu and Muslim electorates: this is “<strong>divide and rule</strong>”."]),
+    (("Amritsar : la force se retourne contre l'Empire", "Amritsar: force turns against the Empire"),
+     ["Le 13 avril 1919, à Amritsar, le général Dyer fait tirer sans sommation sur une foule désarmée rassemblée dans un jardin clos. Le bilan officiel est de plusieurs centaines de morts. Au lieu de soumettre l'Inde, le massacre la retourne contre Londres. <strong>Gandhi</strong>, qui avait soutenu l'effort de guerre britannique, lance en 1920 la <strong>non-coopération</strong> : boycott des produits, des écoles et des tribunaux britanniques.",
+      "On 13 April 1919, in Amritsar, General Dyer has troops fire without warning on an unarmed crowd gathered in an enclosed garden. The official toll is several hundred dead. Instead of subduing India, the massacre turns it against London. <strong>Gandhi</strong>, who had supported the British war effort, launches <strong>non-cooperation</strong> in 1920: a boycott of British goods, schools and courts."]),
+  ],
+  side=[
+    ('fig', IM + 'empire-amritsar-impacts-2.webp', ("Un mur de briques rouges où des impacts de balles sont encadrés de traits blancs", "A red brick wall where bullet impacts are framed with white lines"),
+       ("Amritsar (Inde), 2014 : des impacts de balles du massacre de 1919 sur un mur.", "Amritsar (India), 2014: bullet marks from the 1919 massacre on a wall.")),
+    ('lignes', ("Le bilan d'Amritsar", "The Amritsar toll"),
+       [(("Bilan britannique", "British toll"), ("379", "379"), 38, '#9db4de'), (("Estimation indienne", "Indian estimate"), ("1 000+", "1,000+"), 100, '#9b2335')],
+       ("Commission Hunter et estimations", "Hunter Commission and estimates")),
+    ('texte', ("Le poème de Kipling", "Kipling's poem"),
+       [("Publié en 1899, « Le fardeau de l'homme blanc » demande aux Américains de garder les Philippines.", "Published in 1899, “The White Man's Burden” urges Americans to keep the Philippines.")],
+       ("McClure's Magazine, 1899", "McClure's Magazine, 1899")),
+  ],
+  ret=("L'Empire se dit civilisateur, mais il tient par l'armée, des élites locales et la division : Amritsar montre ce que cela coûte.",
+       "The Empire calls itself civilising, but it holds through the army, local elites and division: Amritsar shows what that costs."),
+),
+dict(
+  t=("Un empire qui s'effondre en une génération", "An empire that collapses in a generation"),
+  subs=[
+    (("La guerre de 1939 ruine Londres et fait basculer l'Inde", "The Second World War ruins London and tips India over"),
+     ["La Seconde Guerre mondiale achève ce que la précédente a commencé. Le Royaume-Uni gagne la guerre, mais il est endetté et dépend de l'aide américaine. L'Inde a fourni la plus grande armée de volontaires de l'histoire, tout en réclamant l'indépendance : en 1942, Gandhi lance « <strong>Quit India</strong> ». En 1945, le travailliste Attlee conclut que le pays n'a plus les moyens de garder l'Inde.",
+      "The Second World War completes what the previous one began. The United Kingdom wins the war, but it is in debt and depends on American aid. India has supplied the largest volunteer army in history while demanding independence: in 1942 Gandhi launches “<strong>Quit India</strong>”. In 1945 the Labour leader Attlee concludes that the country can no longer afford to keep India."]),
+    (("L'Inde indépendante ouvre la voie, au prix de la partition", "India's independence opens the way, at the price of partition"),
+     ["Le 15 août 1947, le vice-roi Mountbatten remet le pouvoir. L'Inde devient indépendante, mais elle est coupée en deux, entre une Inde à majorité hindoue et un <strong>Pakistan</strong> musulman. La frontière est tracée en quelques semaines par un juriste, Cyril Radcliffe, qui n'avait jamais mis les pieds en Inde. Des millions de personnes fuient dans les deux sens, au milieu de massacres. Le <strong>Cachemire</strong> reste disputé depuis.",
+      "On 15 August 1947 the viceroy Mountbatten hands over power. India becomes independent, but it is split in two, between a mainly Hindu India and a Muslim <strong>Pakistan</strong>. The border is drawn in a few weeks by a lawyer, Cyril Radcliffe, who had never set foot in India. Millions of people flee in both directions, amid massacres. <strong>Kashmir</strong> has been disputed ever since."]),
+    (("Suez prouve que Londres ne décide plus seule", "Suez proves London is no longer an independent great power"),
+     ["En 1956, l'Égypte de Nasser nationalise le canal de Suez. Londres, Paris et Israël envoient leurs troupes, mais Washington refuse de les soutenir et menace la livre : les Britanniques se retirent, et le Premier ministre Eden démissionne. <strong>Sans l'accord des États-Unis</strong>, le pays ne peut plus agir en grande puissance. Les indépendances se multiplient : le Ghana en 1957, puis presque toute l'Afrique britannique.",
+      "In 1956 Nasser's Egypt nationalises the Suez Canal. London, Paris and Israel send in troops, but Washington refuses to back them and threatens the pound: the British withdraw, and Prime Minister Eden resigns. <strong>Without American consent</strong> the country can no longer act as a great power. Independences multiply: Ghana in 1957, then almost all of British Africa."]),
+  ],
+  side=[
+    ('fig', IM + 'empire-partition-refugies-2.webp', ("Vue d'avion d'une plaine où de longues colonnes de chars à bœufs et de personnes avancent sur les routes", "An aerial view of a plain where long columns of ox carts and people move along roads"),
+       ("Pendjab, septembre 1947 : des colonnes de réfugiés non musulmans fuient le Pakistan vers l'Inde.", "Punjab, September 1947: columns of non-Muslim refugees flee Pakistan for India.")),
+    ('lignes', ("Les soldats de l'armée des Indes", "Soldiers of the Indian Army"),
+       [(("En 1939", "In 1939"), ("0,2 M", "0.2 M"), 8, '#9db4de'), (("En 1945", "In 1945"), ("2,5 M", "2.5 M"), 100, '#9b2335')],
+       ("Imperial War Museum", "Imperial War Museum")),
+    ('pers', IM + 'empire-portrait-nasser.webp', ("Portrait de Gamal Abdel Nasser", "Portrait of Gamal Abdel Nasser"),
+       ("<b>Nasser</b>, président d'Égypte de 1956 à 1970, nationalise le canal de Suez le 26 juillet 1956", "<b>Nasser</b>, president of Egypt from 1956 to 1970, nationalises the Suez Canal on 26 July 1956")),
+  ],
+  ret=("L'Empire ne résiste ni à la ruine de 1945 ni à l'Inde, et Suez montre que Londres dépend désormais de Washington.",
+       "The Empire resists neither the ruin of 1945 nor India, and Suez shows that London now depends on Washington."),
+),
+dict(
+  t=("Ce qu'il en reste : frontières, territoires et un dossier ouvert", "What remains: borders, territories and an open file"),
+  subs=[
+    (("L'anglais, le droit et des frontières héritées de l'Empire", "English, law and borders inherited from the Empire"),
+     ["L'Empire laisse d'abord une <strong>langue</strong> : l'anglais est devenu la langue commune de l'Inde, du Nigeria ou de Singapour, et celle du commerce et des sciences. Il laisse aussi des institutions, comme la common law et des parlements calqués sur Westminster, et des <strong>frontières</strong> tracées par des administrateurs : le Cachemire, la Palestine que Londres quitte en 1948, ou celles de plusieurs États africains.",
+      "The Empire leaves first a <strong>language</strong>: English has become the common language of India, Nigeria or Singapore, and that of trade and science. It also leaves institutions, such as common law and parliaments modelled on Westminster. And it leaves <strong>borders</strong> drawn by administrators and rarely revised: Kashmir, Palestine, which London leaves in 1948, or those of several African states."]),
+    (("Hong Kong marque la fin, mais des territoires demeurent", "Hong Kong marks the symbolic end, but territories remain"),
+     ["Le 1er juillet 1997, Hong Kong est rendue à la <strong>Chine</strong> : pour beaucoup, c'est la fin de l'Empire. Mais quatorze territoires d'outre-mer restent britanniques, de Gibraltar aux Malouines. Leurs habitants décident de leur sort, et Londres respecte leur choix : Gibraltar n'est pas rendue à l'Espagne ni les Malouines à l'Argentine. Un visa spécial permet aussi aux Hongkongais de s'installer au Royaume-Uni.",
+      "On 1 July 1997 Hong Kong is handed back to <strong>China</strong>: for many, it is the end of the Empire. But fourteen overseas territories remain British, from Gibraltar to the Falklands. Their inhabitants decide their own fate, and London respects their choice: Gibraltar is not returned to Spain nor the Falklands to Argentina. A special visa also lets Hong Kongers settle in the United Kingdom."]),
+    (("Les Chagos, dernier dossier colonial encore ouvert", "The Chagos, the last colonial file still open"),
+     ["Les <strong>Chagos</strong>, archipel de l'océan Indien, sont détachés de Maurice avant son indépendance, puis leurs habitants sont expulsés pour la base américaine de Diego Garcia. Le 22 mai 2025, Londres signe un traité qui rend l'archipel à Maurice et loue la base pour 99 ans. Donald Trump s'y oppose et la ratification est suspendue. Les Britanniques, eux, sont partagés sur leur passé impérial.",
+      "The <strong>Chagos</strong>, an archipelago in the Indian Ocean, were detached from Mauritius before its independence, then their inhabitants were expelled for the American base on Diego Garcia. On 22 May 2025 London signs a treaty returning the archipelago to Mauritius and leasing the base for 99 years. Donald Trump opposes it and ratification is suspended. The British themselves are divided over their imperial past."]),
+  ],
+  side=[
+    ('texte', ("Les visas de Hong Kong", "Hong Kong visas"),
+       [("Depuis 2021, 189 347 visas BN(O) ont été accordés à des Hongkongais.", "Since 2021, 189,347 BN(O) visas have been granted to Hong Kongers.")],
+       ("Home Office, septembre 2026", "Home Office, September 2026")),
+    ('lignes', ("Que pensent les Britanniques de l'Empire ?", "What do Britons think of the Empire?"),
+       [(("Plutôt fiers", "Rather proud"), ("33 %", "33%"), 33, '#9b2335'), (("Ni fiers ni honteux", "Neither proud nor ashamed"), ("39 %", "39%"), 39, '#9db4de'), (("Plutôt honteux", "Rather ashamed"), ("21 %", "21%"), 21, '#14213d')],
+       ("YouGov, janvier 2025", "YouGov, January 2025")),
+    ('texte', ("Un traité signé, jamais ratifié", "A treaty signed, never ratified"),
+       [("En avril 2026, Londres met la loi sur les Chagos de côté, faute d'appui américain.", "In April 2026 London sets the Chagos bill aside, lacking Washington's support.")],
+       ("Al Jazeera, 11 avril 2026", "Al Jazeera, 11 April 2026")),
+  ],
+  ret=("L'Empire a disparu, mais il reste une langue, des frontières, quatorze territoires et les Chagos : un passé qui n'est pas soldé.",
+       "The Empire has vanished, but it leaves a language, borders, fourteen territories and the Chagos: a past that is not settled."),
+),
+]
+
+MOTS = [('the British Empire', 'l’Empire britannique'), ('a colony', 'une colonie'), ('a dominion', 'un dominion'), ('the Raj', 'le Raj (l’Inde britannique)'),
+        ('the jewel in the crown', 'le joyau de la Couronne'), ('the civilising mission', 'la mission civilisatrice'), ('divide and rule', 'diviser pour régner'),
+        ('decolonisation', 'la décolonisation'), ('partition', 'la partition'), ('an overseas territory', 'un territoire d’outre-mer')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/commonwealth-chogm-antigua-barbuda-2026.html', img=A + 'commonwealth-chogm-antigua-barbuda-2026.webp',
+  alt=("Une salle de conférence, une tribune devant une rangée de drapeaux des pays du Commonwealth et un écran « CHOGM »", "A conference hall with a rostrum in front of a row of Commonwealth flags and a screen reading “CHOGM”"),
+  meta=("Antigua-et-Barbuda · novembre 2026", "Antigua and Barbuda · November 2026"),
+  titre=("Commonwealth : au sommet d'Antigua, le roi exprime sa « tristesse » sur la traite, sans excuses", "Commonwealth: at the Antigua summit, the King expresses “sorrow” over the slave trade, without apologies"),
+  resume=("Le 3 novembre 2026, le roi Charles III exprime sa <strong>tristesse</strong> à propos de la traite des esclaves devant les dirigeants du Commonwealth, mais n'offre pas d'excuses officielles.",
+          "On 3 November 2026 King Charles III expresses his <strong>sorrow</strong> over the slave trade before Commonwealth leaders, but offers no formal apology."))
+
+SOURCES = [
+  (("26 nov. 2026", "26 Nov. 2026"), 'Home Office', '#e3f2ec', '#16704f',
+   ("Le Royaume-Uni a accordé <strong>189 347</strong> visas BN(O) depuis janvier 2021 aux habitants de Hong Kong.",
+    "The United Kingdom has granted <strong>189,347</strong> BN(O) visas to Hong Kong residents since January 2021."),
+   'https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-come-to-the-uk-via-safe-and-legal-humanitarian-routes', ("Home Office: Safe and legal routes, Sept 2026", "Home Office: Safe and legal routes, Sept 2026")),
+  (("11 avr. 2026", "11 Apr. 2026"), 'Al Jazeera', '#fbeede', '#a3570f',
+   ("Londres <strong>met de côté</strong> le projet de loi sur les Chagos, faute de soutien de Washington.",
+    "London <strong>holds off</strong> on the Chagos bill, for lack of support from Washington."),
+   'https://www.aljazeera.com/news/2026/4/11/uk-to-hold-off-on-deal-ceding-chagos-islands-amid-us-opposition', ("Al Jazeera: UK to hold off on Chagos deal", "Al Jazeera: UK to hold off on Chagos deal")),
+  (("29 janv. 2025", "29 Jan. 2025"), 'YouGov', '#efe6f7', '#6b3fa0',
+   ("Un tiers des Britanniques jugent l'Empire plutôt <strong>source de fierté</strong>, un cinquième de honte.",
+    "A third of Britons see the Empire as rather a <strong>source of pride</strong>, a fifth of shame."),
+   'https://yougov.com/en-gb/articles/51483-british-attitudes-to-the-british-empire', ("YouGov: British attitudes to the Empire", "YouGov: British attitudes to the Empire")),
+]

@@ -1,0 +1,211 @@
+"""Cours complet « Les communautés autonomes » (fiche 08 de l'Espagne), contenu bilingue (fr, es).
+
+Construit par `python3 outils/civi-express/cours/bati.py autonomies`. Base : l'ancien chapitre « Les communautés
+autonomes » (vérifié en novembre 2026) et des recherches de décembre 2026.
+"""
+IM = 'images/'
+A = '../../../../actualites/es/images/'
+
+META = dict(fichier='les-communautes-autonomes', langue='espagnol', dossier='Espagne', fil=('Espagne', 'Les autonomies'),
+  titre=("Les communautés autonomes · Civilisation hispanophone", "Las comunidades autónomas · Civilización hispánica"),
+  og="Les communautés autonomes", photo=IM + 'autonomies-parlement-andalousie.webp', pays='Espagne', accent='#a2490f', gauche=4,
+  desc=("Cours complet sur l'État des autonomies : dix-sept régions, leurs compétences, le financement foral et commun, la crise catalane, "
+        "le poids politique des régions et les débats sur le modèle, avec 10 mots pour ta copie. En français et en espagnol."))
+
+HERO = dict(h1size=60,
+  kick=('Civilisation hispanophone · Espagne · Fiche 08', 'Civilización hispánica · España · Ficha 08'),
+  h1=("Les<br>communautés<br>autonomes", 'Las<br>comunidades<br>autónomas'),
+  chapo=("L'Espagne n'est ni un État centralisé ni une fédération : c'est l'<strong>État des autonomies</strong>, avec dix-sept régions dotées d'un parlement et d'un gouvernement. Elles gèrent l'<strong>école</strong> et la <strong>santé</strong>, tandis que leur <strong>financement</strong> reste un conflit permanent. Ce modèle né en 1978 répond à la diversité du pays, mais la crise catalane en a montré les limites.",
+         "España no es un Estado centralizado ni una federación: es el <strong>Estado de las autonomías</strong>, con diecisiete comunidades con parlamento y gobierno propios. Gestionan la <strong>escuela</strong> y la <strong>sanidad</strong>, mientras su <strong>financiación</strong> sigue siendo un conflicto permanente. Este modelo nacido en 1978 responde a la diversidad del país, pero la crisis catalana ha mostrado sus límites."),
+  quote=("« La Constitution reconnaît et garantit le droit à l'autonomie des <span style=\"white-space: nowrap\">nationalités et des régions. »</span>",
+         "«La Constitución reconoce y garantiza el derecho a la autonomía de las <span style=\"white-space: nowrap\">nacionalidades y regiones».</span>"),
+  qsrc=("Constitution espagnole de 1978, article 2 (extrait)", "Constitución Española de 1978, artículo 2 (extracto)"),
+  img=IM + 'autonomies-parlement-andalousie.webp',
+  alt=("Façade du Parlement d'Andalousie derrière une grille, avec les drapeaux andalou, espagnol et européen", "Fachada del Parlamento de Andalucía tras una verja, con las banderas andaluza, española y europea"),
+  cap=("Séville : le Parlement d'Andalousie, avec les drapeaux andalou, espagnol et européen.",
+       "Sevilla: el Parlamento de Andalucía, con las banderas andaluza, española y europea."),
+  ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
+    (("Un État très décentralisé", "Un Estado muy descentralizado"), ("Les régions gèrent l'essentiel de l'État social : santé, école, services.", "Las comunidades gestionan lo esencial del Estado social: sanidad, escuela, servicios.")),
+    (("Une égalité inégale", "Una igualdad desigual"), ("Pays basque et Navarre lèvent leurs impôts, les autres dépendent d'un partage.", "País Vasco y Navarra recaudan sus impuestos; las demás dependen de un reparto.")),
+    (("Un conflit permanent", "Un conflicto permanente"), ("Financement et crise catalane obligent à renégocier sans cesse le modèle.", "La financiación y la crisis catalana obligan a renegociar sin cesar el modelo.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Ni fédéral ni unitaire", "Ni federal ni unitario"),
+  subs=[
+    (("La Constitution associe unité et autonomie", "La Constitución une unidad y autonomía"),
+     ["Rompre avec le centralisme de Franco sans provoquer l'armée : tel est le défi de 1978. L'article 2 proclame l'<strong>unité</strong> indissoluble de la nation et reconnaît en même temps le droit à l'autonomie des « nationalités et régions ». Le mot <strong>fédéral</strong> n'apparaît nulle part. La Constitution ne dessine aucune carte : elle ouvre seulement une procédure que les territoires peuvent utiliser pour se constituer en communauté autonome.",
+      "Romper con el centralismo de Franco sin provocar al ejército: ese es el reto de 1978. El artículo 2 proclama la <strong>unidad</strong> indisoluble de la nación y reconoce a la vez el derecho a la autonomía de las «nacionalidades y regiones». La palabra <strong>federal</strong> no aparece. La Constitución no dibuja ningún mapa: solo abre un procedimiento que los territorios pueden usar para constituirse en comunidad autónoma."]),
+    (("La carte est née de la négociation", "El mapa nació de la negociación"),
+     ["La Catalogne et le Pays basque ouvrent la voie dès 1979, mais l'<strong>Andalousie</strong> exige par référendum les mêmes compétences. Peu à peu, toutes les régions réclament leur statut : c'est le « <strong>café para todos</strong> », l'autonomie pour tous. En 1983, la carte des dix-sept communautés est complète ; Ceuta et Melilla deviennent villes autonomes en 1995. Cette généralisation a évité une Espagne à deux vitesses, mais dilué les identités historiques.",
+      "Cataluña y el País Vasco abren el camino ya en 1979, pero <strong>Andalucía</strong> exige en referéndum las mismas competencias. Poco a poco, todas las regiones piden su estatuto: es el «<strong>café para todos</strong>», la autonomía generalizada. En 1983 el mapa de las diecisiete comunidades está completo; Ceuta y Melilla se convierten en ciudades autónomas en 1995. La generalización evitó una España a dos velocidades, pero diluyó las identidades históricas."]),
+    (("Chaque communauté a ses institutions", "Cada comunidad tiene sus instituciones"),
+     ["Une communauté autonome possède un <strong>parlement</strong> élu, un gouvernement et un président, et vote ses propres lois dans ses domaines. Sa règle fondamentale est le <strong>statut d'autonomie</strong>, adopté comme loi organique par les Cortes : une sorte de petite constitution régionale. Le Tribunal constitutionnel tranche les conflits avec l'État. Ce double niveau de pouvoir donne aux Espagnols deux gouvernements à élire et à <strong>juger</strong>.",
+      "Una comunidad autónoma tiene un <strong>parlamento</strong> elegido, un gobierno y un presidente, y aprueba sus propias leyes en sus materias. Su norma básica es el <strong>estatuto de autonomía</strong>, aprobado como ley orgánica por las Cortes: una especie de pequeña constitución regional. El Tribunal Constitucional resuelve los conflictos con el Estado. Este doble nivel de poder da a los españoles dos gobiernos que elegir y <strong>juzgar</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'autonomies-carte.webp', ("Carte en couleurs des dix-sept communautés autonomes et de Ceuta et Melilla", "Mapa en colores de las diecisiete comunidades autónomas y de Ceuta y Melilla"),
+       ("Les dix-sept communautés autonomes et les deux villes autonomes.", "Las diecisiete comunidades autónomas y las dos ciudades autónomas.")),
+    ('fig', IM + 'autonomies-diada-1977.webp', ("Visage d'un jeune enfant coiffé d'un bandeau dans la foule, en noir et blanc", "Rostro de un niño con una cinta en la cabeza entre la multitud, en blanco y negro"),
+       ("Barcelone, 1977 : la Diada pour l'autonomie.", "Barcelona, 1977: la Diada por la autonomía.")),
+    ('texte', ("Une ou plusieurs provinces", "Una o varias provincias"),
+       [("<b>Sept</b> communautés n'ont qu'une province, la Castille-et-León en compte <b>neuf</b>", "<b>Siete</b> comunidades tienen una sola provincia; Castilla y León, <b>nueve</b>")],
+       ("Découpage provincial", "División provincial")),
+  ],
+  ret=("L'État des autonomies est un compromis : l'unité de la nation et une autonomie généralisée mais négociée.",
+       "El Estado de las autonomías es un compromiso: la unidad de la nación y una autonomía generalizada pero negociada."),
+),
+dict(
+  t=("Ce que font les régions", "Lo que hacen las comunidades"),
+  subs=[
+    (("La santé et l'école dépendent des régions", "La sanidad y la escuela dependen de las comunidades"),
+     ["L'État garde la défense, la diplomatie, la monnaie, la nationalité et le droit pénal. Les communautés gèrent l'essentiel de la vie quotidienne : les <strong>hôpitaux</strong>, les centres de santé, les écoles et une grande partie de l'action sociale. L'Espagne est ainsi l'un des pays les plus <strong>décentralisés</strong> d'Europe. Cela explique des écarts parfois importants d'une région à l'autre, par exemple dans les listes d'attente à l'hôpital ou dans les résultats scolaires des élèves.",
+      "El Estado conserva la defensa, la política exterior, la moneda, la nacionalidad y el derecho penal. Las comunidades gestionan lo esencial de la vida cotidiana: los <strong>hospitales</strong>, los centros de salud, los colegios y buena parte de los servicios sociales. España es así uno de los países más <strong>descentralizados</strong> de Europa. Eso explica diferencias entre territorios, por ejemplo en las listas de espera o en los resultados escolares."]),
+    (("Certaines ont police, droit et langue propres", "Algunas tienen policía, derecho y lengua propios"),
+     ["Toutes les communautés n'ont pas les mêmes pouvoirs. La Catalogne a sa police, les <strong>Mossos d'Esquadra</strong>, le Pays basque l'<strong>Ertzaintza</strong> et la Navarre sa police forale. Plusieurs régions conservent un droit civil particulier, et le catalan, le basque, le galicien ou le valencien sont officiels à côté du castillan. Ces « faits différentiels » nourrissent les revendications des nationalistes, qui veulent être reconnus comme des nations.",
+      "No todas las comunidades tienen los mismos poderes. Cataluña tiene su policía, los <strong>Mossos d'Esquadra</strong>, el País Vasco la <strong>Ertzaintza</strong> y Navarra su policía foral. Varias regiones conservan un derecho civil particular, y el catalán, el euskera, el gallego o el valenciano son oficiales junto al castellano. Estos «hechos diferenciales» alimentan las reivindicaciones de los nacionalistas, que quieren ser reconocidos como naciones."]),
+    (("La DANA de 2024 a révélé les failles", "La DANA de 2024 mostró las grietas"),
+     ["Le 29 octobre <strong>2024</strong>, des inondations font plus de 220 morts dans la région de Valence. L'alerte à la population, compétence régionale, arrive tard, et Valence comme Madrid se renvoient la responsabilité. La colère est immense, et le président régional finit par <strong>démissionner</strong>. La catastrophe pose une question centrale : quand la crise dépasse les moyens d'une région, qui doit prendre le <strong>commandement</strong> ?",
+      "El 29 de octubre de <strong>2024</strong>, unas inundaciones causan más de 220 muertos en la región de Valencia. La alerta a la población, competencia autonómica, llega tarde, y Valencia y Madrid se culpan mutuamente. La indignación es enorme y el presidente de la Generalitat Valenciana acaba <strong>dimitiendo</strong>. La catástrofe plantea una pregunta central: cuando la crisis supera los medios de una región, ¿quién debe tomar el <strong>mando</strong>?"]),
+  ],
+  side=[
+    ('fig', IM + 'autonomies-mossos.webp', ("Trois policiers des Mossos d'Esquadra de dos devant des manifestants assis", "Tres agentes de los Mossos d'Esquadra de espaldas ante manifestantes sentados"),
+       ("Barcelone, 2012 : des Mossos d'Esquadra face à des manifestants.", "Barcelona, 2012: Mossos d'Esquadra ante unos manifestantes.")),
+    ('fig', IM + 'autonomies-dana-2024.webp', ("Des voitures entassées dans la boue après une inondation", "Coches amontonados en el barro tras una riada"),
+       ("Catarroja, 30 octobre 2024 : des voitures emportées par la DANA.", "Catarroja, 30 de octubre de 2024: coches arrastrados por la DANA.")),
+    ('lignes', ("Santé publique (2024)", "Sanidad pública (2024)"),
+       [(("Part de la dépense gérée par les régions", "Parte del gasto gestionada por las comunidades"), ("93,6 %", "93,6 %"), 94, '#14213d')],
+       ("Ministère de la Santé", "Ministerio de Sanidad")),
+  ],
+  ret=("Les régions gèrent les services du quotidien, avec des pouvoirs inégaux et des responsabilités parfois floues.",
+       "Las comunidades gestionan los servicios cotidianos, con poderes desiguales y responsabilidades a veces confusas."),
+),
+dict(
+  t=("Financer l'autonomie", "Financiar la autonomía"),
+  subs=[
+    (("Deux régions lèvent leurs propres impôts", "Dos comunidades recaudan sus impuestos"),
+     ["Le Pays basque et la Navarre ont un régime <strong>foral</strong>, héritier de privilèges médiévaux que la Constitution protège. Leurs institutions collectent presque tous les impôts, puis versent à l'État une somme négociée, le <strong>cupo</strong> au Pays basque, pour les services communs comme la défense. Ce système leur donne de gros moyens. Ses critiques le jugent trop favorable à des régions riches, ses défenseurs y voient une autonomie responsable.",
+      "El País Vasco y Navarra tienen un régimen <strong>foral</strong>, heredero de privilegios medievales que la Constitución protege. Sus instituciones recaudan casi todos los impuestos y después entregan al Estado una cantidad negociada, el <strong>cupo</strong> en el País Vasco, por los servicios comunes como la defensa. El sistema les da muchos recursos. Sus críticos lo ven demasiado favorable a regiones ricas; sus defensores, una autonomía responsable."]),
+    (("Les quinze autres dépendent d'un partage", "Las otras quince dependen de un reparto"),
+     ["Dans le régime <strong>commun</strong>, l'État collecte les grands impôts, en cède la moitié de l'impôt sur le revenu et de la TVA aux communautés, puis redistribue le reste par des fonds. Le calcul tient compte de la population, de son âge et de la superficie. Les régions riches se plaignent de trop donner, les régions pauvres ou vieillissantes réclament la <strong>solidarité</strong>. Ce système n'a pas été réformé depuis 2009, faute d'accord.",
+      "En el régimen <strong>común</strong>, el Estado recauda los grandes impuestos, cede a las comunidades la mitad del IRPF y del IVA y reparte el resto mediante fondos. El cálculo tiene en cuenta la población, su edad y la superficie. Las regiones ricas se quejan de dar demasiado; las pobres o envejecidas piden <strong>solidaridad</strong>. El sistema no se ha reformado desde 2009 por falta de acuerdo."]),
+    (("La réforme de 2026 n'est pas devenue loi", "La reforma de 2026 no llegó a ser ley"),
+     ["Pour être investi en 2024, le socialiste <strong>Salvador Illa</strong> promet à ses alliés un financement « singulier » pour la Catalogne. Le gouvernement central en tire en 2026 une réforme générale, qui promet près de 21 milliards d'euros de plus aux régions. Elle est approuvée en septembre avec le soutien de la seule Catalogne et des Canaries. La <strong>dissolution</strong> d'octobre l'a interrompue avant qu'une loi soit votée.",
+      "Para ser investido en 2024, el socialista <strong>Salvador Illa</strong> promete a sus socios una financiación «singular» para Cataluña. El Gobierno central saca de ahí en 2026 una reforma general que promete casi 21 000 millones de euros más a las comunidades. Se aprueba en septiembre con el apoyo solo de Cataluña y Canarias. La <strong>disolución</strong> de octubre la dejó sin llegar a convertirse en ley."]),
+  ],
+  side=[
+    ('fig', IM + 'autonomies-diputacion-bizkaia.webp', ("Grand palais de pierre à coupoles au coin d'une avenue de Bilbao", "Gran palacio de piedra con cúpulas en una esquina de una avenida de Bilbao"),
+       ("Bilbao : la députation forale de Biscaye, qui lève l'impôt à la place de l'État.", "Bilbao: la Diputación Foral de Bizkaia, que recauda los impuestos en lugar del Estado.")),
+    ('lignes', ("Impôt sur le revenu cédé aux régions", "IRPF cedido a las comunidades"),
+       [(("1997", "1997"), ("15 %", "15 %"), 30, '#14213d'), (("2002", "2002"), ("33 %", "33 %"), 66, '#14213d'), (("2009", "2009"), ("50 %", "50 %"), 100, '#14213d'), (("Projet de 2026", "Propuesta de 2026"), ("55 %", "55 %"), 100, '#b3282d')],
+       ("Lois de financement et ministère des Finances", "Leyes de financiación y Ministerio de Hacienda")),
+  ],
+  ret=("Deux systèmes coexistent, l'un fiscalement autonome, l'autre redistributif et en crise permanente.",
+       "Conviven dos sistemas: uno fiscalmente autónomo y otro redistributivo y en crisis permanente."),
+),
+dict(
+  t=("La crise catalane, le test des limites", "La crisis catalana, la prueba de los límites"),
+  subs=[
+    (("Le juge a corrigé le statut de 2006", "El tribunal recortó el estatuto de 2006"),
+     ["En 2006, les Catalans approuvent par référendum un nouveau statut qui élargit leurs pouvoirs et les définit comme une <strong>nation</strong>. Saisi par le Parti populaire, le Tribunal constitutionnel annule en 2010 une partie du texte et prive le mot nation de valeur juridique. Des centaines de milliers de personnes manifestent. Pour beaucoup, la voie d'une autonomie plus large est fermée, et l'<strong>indépendantisme</strong> prend son essor.",
+      "En 2006, los catalanes aprueban en referéndum un nuevo estatuto que amplía sus poderes y los define como <strong>nación</strong>. Recurrido por el Partido Popular, el Tribunal Constitucional anula en 2010 parte del texto y priva de valor jurídico a la palabra nación. Cientos de miles de personas se manifiestan. Para muchos, la vía de una autonomía más amplia queda cerrada y el <strong>independentismo</strong> despega."]),
+    (("L'article 155 a suspendu l'autonomie", "El artículo 155 suspendió la autonomía"),
+     ["Après un référendum interdit le 1er octobre <strong>2017</strong>, le Parlement catalan proclame l'indépendance. Le Sénat autorise alors, pour la première fois, l'application de <strong>l'article 155</strong> : le gouvernement régional est destitué et des élections sont convoquées. Des dirigeants sont emprisonnés, d'autres s'exilent. L'épisode montre que l'autonomie n'est pas une souveraineté : elle s'exerce dans le cadre fixé par la Constitution et sous son contrôle.",
+      "Tras un referéndum prohibido el 1 de octubre de <strong>2017</strong>, el Parlamento catalán proclama la independencia. El Senado autoriza entonces, por primera vez, la aplicación del <strong>artículo 155</strong>: se destituye al Gobierno autonómico y se convocan elecciones. Unos dirigentes van a prisión y otros se exilian. El episodio muestra que la autonomía no es soberanía: se ejerce dentro del marco constitucional."]),
+    (("L'amnistie ouvre une détente fragile", "La amnistía abre una distensión frágil"),
+     ["Entre 2024 et 2026, une <strong>loi d'amnistie</strong> efface les poursuites liées à la crise, en échange du soutien indépendantiste au gouvernement central. Le socialiste Illa préside la Generalitat depuis 2024. En décembre <strong>2026</strong>, Carles Puigdemont rentre d'exil, acclamé par ses partisans. La tension a baissé, mais la demande d'un référendum n'a pas disparu, et la droite au pouvoir à Madrid pourrait relancer l'affrontement.",
+      "Entre 2024 y 2026, una <strong>ley de amnistía</strong> anula las causas ligadas a la crisis, a cambio del apoyo independentista al Gobierno central. El socialista Illa preside la Generalitat desde 2024. En diciembre de <strong>2026</strong>, Carles Puigdemont regresa del exilio, aclamado por los suyos. La tensión ha bajado, pero la demanda de un referéndum no ha desaparecido y la derecha, ahora en el poder en Madrid, podría reavivar el pulso con Barcelona."]),
+  ],
+  side=[
+    ('fig', IM + 'autonomies-parlament-catalunya.webp', ("Hémicycle aux fauteuils rouges sous de grands lustres", "Hemiciclo de sillones rojos bajo grandes lámparas"),
+       ("Barcelone : l'hémicycle du Parlement de Catalogne.", "Barcelona: el hemiciclo del Parlamento de Cataluña.")),
+    ('lignes', ("Référendum sur le statut, 2006", "Referéndum del estatuto, 2006"),
+       [(("Oui", "Sí"), ("73,9 %", "73,9 %"), 74, '#14213d'), (("Participation", "Participación"), ("48,9 %", "48,9 %"), 49, '#b3282d')],
+       ("Résultats officiels du 18 juin 2006", "Resultados oficiales del 18 de junio de 2006")),
+    ('texte', ("Les suites judiciaires", "Las consecuencias judiciales"),
+       [("<b>2019</b> : condamnation des dirigeants", "<b>2019</b>: condena de los dirigentes"), ("<b>2021</b> : grâces accordées aux prisonniers", "<b>2021</b>: indultos a los presos")],
+       ("Tribunal suprême et gouvernement", "Tribunal Supremo y Gobierno")),
+  ],
+  ret=("La crise catalane a montré la force de l'État central et la fragilité du consensus territorial.",
+       "La crisis catalana mostró la fuerza del Estado central y la fragilidad del consenso territorial."),
+),
+dict(
+  t=("Des régions au cœur de la politique", "Las comunidades en el centro de la política"),
+  subs=[
+    (("Le PP gouverne la plupart des régions", "El PP gobierna en la mayoría de las comunidades"),
+     ["Avant même sa victoire nationale de 2026, le Parti populaire dirigeait une large majorité des communautés. Les régions jouent un rôle de contre-pouvoir : quand le gouvernement central est à gauche, les exécutifs de droite contestent ses lois devant le juge ou refusent de les appliquer. Avec la droite à Madrid, la <strong>Catalogne</strong> ou les Asturies pourraient reprendre ce <strong>rôle</strong>.",
+      "Antes incluso de su victoria en las elecciones generales de 2026, el Partido Popular ya gobernaba la gran mayoría de las comunidades autónomas del país. Los territorios actúan como contrapoder: cuando el Gobierno central es de izquierdas, los ejecutivos de derechas recurren sus leyes o se niegan a aplicarlas. Con la derecha en Madrid, <strong>Cataluña</strong> o Asturias podrían asumir ese <strong>papel</strong>."]),
+    (("PP et Vox y testent leur alliance", "PP y Vox ensayan allí su alianza"),
+     ["En 2026, le PP et <strong>Vox</strong> gouvernent ensemble en Estrémadure, en Aragon, en Castille-et-León et en Andalousie. Ces coalitions appliquent des programmes sur l'immigration, les impôts ou la mémoire, et servent de répétition avant l'accord national. Les régions sont donc des <strong>laboratoires</strong> politiques. Elles permettent aussi aux partis de former des cadres et de se donner une image de gouvernement avant de viser le <strong>sommet</strong> de l'État.",
+      "En 2026, el PP y <strong>Vox</strong> gobiernan juntos en Extremadura, Aragón, Castilla y León y Andalucía. Esas coaliciones aplican programas comunes sobre inmigración, impuestos o memoria histórica y sirven de ensayo antes de un posible acuerdo nacional. Las comunidades son, pues, <strong>laboratorios</strong> políticos. Permiten también a los partidos formar cuadros y ganar imagen de gobierno antes de aspirar a la <strong>cima</strong> del Estado."]),
+    (("Chaque région vote à sa propre date", "Cada comunidad vota en su propia fecha"),
+     ["Les élections régionales n'ont pas toutes lieu le même jour. Certaines régions, comme la Catalogne, le Pays basque, la Galice ou l'Andalousie, choisissent leur propre <strong>calendrier</strong> ; la plupart des autres votent ensemble avec les municipales, prochainement en mai <strong>2027</strong>. Le pays est ainsi presque toujours en campagne quelque part, et chaque scrutin régional est lu comme un test pour le gouvernement central.",
+      "Las elecciones autonómicas no se celebran todas el mismo día. Algunas comunidades, como Cataluña, el País Vasco, Galicia o Andalucía, fijan su propio <strong>calendario</strong>; la mayoría de las demás votan junto a las municipales, la próxima vez en mayo de <strong>2027</strong>. Así el país casi siempre está en campaña en algún lugar, y cada comicio autonómico se lee como un test para el Gobierno central."]),
+  ],
+  side=[
+    ('lignes', ("Qui préside les 17 communautés", "Quién preside las 17 comunidades"),
+       [(("Parti populaire", "Partido Popular"), ("11", "11"), 100, '#14213d'), (("PSOE et PSC", "PSOE y PSC"), ("4", "4"), 36, '#b3282d'), (("PNV (Pays basque)", "PNV (País Vasco)"), ("1", "1"), 9, '#14213d'), (("Coalition canarienne", "Coalición Canaria"), ("1", "1"), 9, '#14213d')],
+       ("Gouvernements en place en décembre 2026", "Gobiernos en ejercicio en diciembre de 2026")),
+    ('texte', ("Quatre élections avant le 29-N", "Cuatro elecciones antes del 29-N"),
+       [("<b>Décembre 2025</b> : Estrémadure", "<b>Diciembre de 2025</b>: Extremadura"), ("<b>Février 2026</b> : Aragon", "<b>Febrero de 2026</b>: Aragón"), ("<b>Mars 2026</b> : Castille-et-León", "<b>Marzo de 2026</b>: Castilla y León"), ("<b>Mai 2026</b> : Andalousie, le PP à 53 sièges sur 109", "<b>Mayo de 2026</b>: Andalucía, el PP con 53 escaños de 109")],
+       ("Scrutins régionaux", "Comicios autonómicos")),
+  ],
+  ret=("Les régions sont des contre-pouvoirs et des laboratoires d'alliances, au premier rang desquels PP et Vox.",
+       "Las comunidades son contrapoderes y laboratorios de alianzas, empezando por el PP y Vox."),
+),
+dict(
+  t=("Un modèle toujours disputé", "Un modelo siempre discutido"),
+  subs=[
+    (("Égalité des citoyens contre différences", "Igualdad de los ciudadanos frente a diferencias"),
+     ["Le débat central oppose deux principes. Pour les uns, chaque Espagnol doit avoir les mêmes droits et des services <strong>comparables</strong>, où qu'il vive. Pour les autres, certaines nations ont une histoire et une langue qui justifient un traitement <strong>particulier</strong>. La Constitution reconnaît les deux, et chaque négociation budgétaire réveille la querelle. Le financement de la Catalogne cristallise aujourd'hui cette tension entre égalité et différence.",
+      "El debate central sobre el modelo enfrenta dos principios opuestos. Para unos, cada español debe tener los mismos derechos y servicios <strong>comparables</strong>, viva donde viva. Para otros, algunas naciones tienen una historia y una lengua que justifican un trato <strong>particular</strong>. La Constitución reconoce ambos, y cada negociación presupuestaria reaviva la disputa. La financiación de Cataluña concentra hoy esa tensión entre igualdad y diferencia."]),
+    (("Recentraliser ou fédéraliser", "Recentralizar o federalizar"),
+     ["Vox réclame la suppression des autonomies ou le retour de compétences à l'État, au nom de l'unité et des économies. À l'inverse, des socialistes et une partie de la gauche proposent de <strong>fédéraliser</strong> le système, avec un Sénat représentant réellement les territoires. Les nationalistes veulent plus de souveraineté. Aucune de ces voies n'a de majorité suffisante pour réviser la Constitution, ce qui laisse le modèle en <strong>équilibre</strong> instable.",
+      "Vox reclama suprimir las autonomías o devolver competencias al Estado, en nombre de la unidad y del ahorro. En sentido contrario, socialistas y parte de la izquierda proponen <strong>federalizar</strong> el sistema, con un Senado que represente de verdad a los territorios. Los nacionalistas quieren más soberanía. Ninguna de estas vías tiene mayoría para reformar la Constitución, lo que deja el modelo en un <strong>equilibrio</strong> inestable."]),
+    (("Un système souple qui dure", "Un sistema flexible que perdura"),
+     ["Malgré les crises, l'État des autonomies a permis à la démocratie de reconnaître la diversité et de rapprocher les services des citoyens. Sa force est sa <strong>souplesse</strong> : on peut transférer des compétences sans changer la Constitution. Sa faiblesse est la même : faute de règles claires, tout se <strong>négocie</strong> au cas par cas, souvent selon les besoins d'une majorité au Congrès. C'est un fédéralisme qui ne dit pas son nom.",
+      "A pesar de las crisis, el Estado de las autonomías ha permitido a la democracia reconocer la diversidad y acercar los servicios a los ciudadanos. Su fuerza es la <strong>flexibilidad</strong>: se pueden transferir competencias sin cambiar la Constitución. Su debilidad es la misma: sin reglas claras, todo se <strong>negocia</strong> caso por caso, a menudo según las necesidades de una mayoría en el Congreso. Es un federalismo que no dice su nombre."]),
+  ],
+  side=[
+    ('fig', IM + 'autonomies-ministere-hacienda.webp', ("Longue façade de brique et de pierre d'un ministère à Madrid", "Larga fachada de ladrillo y piedra de un ministerio en Madrid"),
+       ("Madrid : le ministère des Finances, où se négocie l'argent des régions.", "Madrid: el Ministerio de Hacienda, donde se negocia el dinero de las comunidades.")),
+    ('fig', IM + 'autonomies-arbre-gernika.webp', ("Vieux tronc abrité sous une rotonde de colonnes dans un jardin", "Viejo tronco protegido bajo un templete de columnas en un jardín"),
+       ("Guernica : le vieil arbre sous lequel les seigneurs juraient de respecter les fueros.", "Gernika: el viejo árbol bajo el que los señores juraban los fueros.")),
+    ('texte', ("Et ailleurs en Europe ?", "¿Y en el resto de Europa?"),
+       [("<b>Allemagne</b> : les Länder votent les lois au Bundesrat", "<b>Alemania</b>: los Länder votan las leyes en el Bundesrat")],
+       ("Loi fondamentale allemande", "Ley Fundamental alemana")),
+  ],
+  ret=("Entre recentralisation et fédéralisme, l'Espagne garde un modèle souple, puissant et toujours contesté.",
+       "Entre recentralización y federalismo, España mantiene un modelo flexible, potente y siempre discutido."),
+),
+]
+
+MOTS = [('la comunidad autónoma', 'la communauté autonome'), ('el estatuto de autonomía', "le statut d'autonomie"),
+        ('las competencias', 'les compétences'), ('el café para todos', "l'autonomie pour tous"),
+        ('el régimen foral', 'le régime foral'), ('el cupo', 'la quote-part versée à l\'État'),
+        ('la financiación autonómica', 'le financement des régions'), ('el artículo 155', "l'article 155"),
+        ('el traspaso de competencias', 'le transfert de compétences'), ('la recentralización', 'la recentralisation')]
+
+ARTICLE = dict(href='../../../../actualites/es/articles/espagne-retour-puigdemont-catalogne-ciutadella-2026.html', img=A + 'espagne-retour-puigdemont-catalogne-ciutadella-2026.webp',
+  alt=("Carles Puigdemont acclamé à Barcelone à son retour", "Carles Puigdemont aclamado en Barcelona a su regreso"),
+  meta=("Espagne · décembre 2026", "España · diciembre de 2026"),
+  titre=("Espagne : Puigdemont rentre en Catalogne après neuf ans d'exil, acclamé à la Ciutadella", "España: Puigdemont regresa a Cataluña tras nueve años de exilio, aclamado en la Ciutadella"),
+  resume=("Le <strong>12 décembre 2026</strong>, l'ancien président catalan revient après l'<strong>amnistie</strong> et appelle l'indépendantisme à reconstruire une majorité.",
+          "El <strong>12 de diciembre de 2026</strong>, el expresidente catalán vuelve tras la <strong>amnistía</strong> y llama al independentismo a rehacer mayorías."))
+
+SOURCES = [
+  (("4 septembre 2026", "4 septiembre 2026"), 'Hacienda', '#fbe9ea', '#a3232a',
+   ("Le compte rendu du <strong>Conseil de politique fiscale</strong> qui approuve le nouveau modèle de financement.",
+    "La nota del <strong>Consejo de Política Fiscal</strong> que aprueba el nuevo modelo de financiación."),
+   'https://www.hacienda.gob.es/es-es/prensa/noticias/paginas/2026/20260904-np-cpff-directo.aspx', ("Hacienda : Consejo de Política Fiscal y Financiera", "Hacienda: Consejo de Política Fiscal y Financiera")),
+  (("13 mai 2026", "13 mayo 2026"), 'Sanidad', '#dff1ee', '#0b6158',
+   ("La <strong>dépense de santé</strong> par région : les communautés en gèrent la très grande part.",
+    "El <strong>gasto sanitario</strong> por comunidades: las autonomías gestionan la gran mayoría."),
+   'https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=6908', ("Ministère de la Santé : gasto sanitario 2024", "Ministerio de Sanidad: gasto sanitario 2024")),
+  (("Texte consolidé", "Texto consolidado"), 'BOE', '#efe6f6', '#6a3490',
+   ("La <strong>loi organique de financement</strong> des communautés autonomes (LOFCA).",
+    "La <strong>Ley Orgánica de Financiación</strong> de las Comunidades Autónomas (LOFCA)."),
+   'https://www.boe.es/buscar/act.php?id=BOE-A-1980-21166', ("BOE : LOFCA", "BOE: LOFCA")),
+]

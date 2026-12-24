@@ -1,0 +1,217 @@
+"""Cours complet « Le Brexit » (fiche 13 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py brexit_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : un Européen à reculons (1973, 1975, rabais, euro, Schengen), le référendum de 2016, les trois ans d'impasse, l'accord de commerce de 2021 et le prix des frictions, le regret et le rapprochement de 2025-2026, les lignes rouges du European Partnership Bill.
+Ne reprend ni « Get Brexit done » et 2019 (08), ni le protocole et le cadre de Windsor (11), ni les résultats par nation et l'identité anglaise (12), ni les accords commerciaux hors UE (14), ni l'immigration (18).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-brexit', dossier='royaume-uni',
+  titre=("Le Brexit · Civilisation anglophone", "Brexit · English-speaking civilisation"),
+  og="Le Brexit", photo=IM + 'brexit-foule-31-janvier-2020.webp', pays='Royaume-Uni', accent='#27306b', gauche=4,
+  desc=("Cours complet sur le Brexit : un Européen à reculons, le référendum de 2016, les années d'impasse, l'accord de 2021, "
+        "le regret et le rapprochement, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=84,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 13', 'Civilisation · United Kingdom · Fiche 13'),
+  h1=("Le Brexit", 'Brexit'),
+  chapo=("Le Brexit est la sortie du Royaume-Uni de l'Union européenne, décidée par référendum en 2016 et effective en 2020. Il vient d'un pays entré tard et sans enthousiasme, qui a toujours gardé ses <strong>distances</strong>. Il laisse une relation de commerce sans droits de douane mais pleine de formalités, et un regret grandissant dans l'opinion. En 2026, le gouvernement d'Andy Burnham négocie un rapprochement, tout en refusant le retour dans le marché unique.",
+         "Brexit is the withdrawal of the United Kingdom from the European Union, decided by referendum in 2016 and effective in 2020. It comes from a country that joined late and without enthusiasm, and has always kept its <strong>distance</strong>. It leaves a trade relationship with no tariffs but full of formalities, and a growing regret in public opinion. In 2026 the government of Andy Burnham negotiates a rapprochement, while refusing to return to the single market."),
+  quote=("« Je ne pense pas qu'il serait juste que je sois le capitaine qui conduit notre pays vers sa prochaine <span style=\"white-space: nowrap\">destination. »</span>",
+         "“I do not think it would be right for me to try to be the captain that steers our country to its next <span style=\"white-space: nowrap\">destination.”</span>"),
+  qsrc=("David Cameron, devant Downing Street, 24 juin 2016 (traduit)", "David Cameron, outside Downing Street, 24 June 2016"),
+  img=IM + 'brexit-foule-31-janvier-2020.webp', pos='45% 50%',
+  alt=("Une foule nocturne agite des Union Jacks sur Parliament Square, devant l'abbaye de Westminster", "A night-time crowd waves Union Jacks on Parliament Square in front of Westminster Abbey"),
+  cap=("Parliament Square, Londres, 31 janvier 2020 : des partisans du Brexit fêtent la sortie de l'Union européenne.", "Parliament Square, London, 31 January 2020: Brexit supporters celebrate the exit from the European Union."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un pays resté à distance", "A country that kept its distance"), ("Entré en 1973, doté d'un rabais, hors de l'euro et de Schengen, le Royaume-Uni est un membre à part.", "Joined in 1973, with a rebate, outside the euro and Schengen, the United Kingdom is a member apart.")),
+    (("Un référendum, un pays coupé en deux", "A referendum, a country split in two"), ("Le départ l'emporte de peu en 2016, puis trois ans d'impasse précèdent un accord de commerce en 2021.", "Leaving wins narrowly in 2016, then three years of deadlock precede a trade agreement in 2021.")),
+    (("Un regret qui nourrit le rapprochement", "A regret that feeds rapprochement"), ("Dix ans après, une majorité juge le départ une erreur, et le gouvernement conclut de nouveaux accords avec l'Union.", "Ten years on, a majority judges leaving a mistake, and the government concludes new agreements with the Union.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Un Européen à reculons, de 1945 à 2013", "A reluctant European, from 1945 to 2013"),
+  subs=[
+    (("Entré tard, après deux refus", "Joined late, after two refusals"),
+     ["Après la guerre, le Royaume-Uni croit que son avenir est dans le Commonwealth et dans l'alliance américaine, et il reste à l'écart de la construction européenne. Quand il demande à y entrer, la France de de Gaulle refuse deux fois, en 1963 et en 1967. Il n'adhère finalement qu'en <strong>1973</strong>, avec l'Irlande et le Danemark, dans un marché commun qu'il n'a pas contribué à bâtir.",
+      "After the war the United Kingdom believes its future lies in the Commonwealth and the American alliance, and it stays aloof from European construction. When it eventually asks to join, de Gaulle's France refuses twice, in 1963 and in 1967. It finally joins only in <strong>1973</strong>, with Ireland and Denmark, in a common market that others had already built and shaped without it."]),
+    (("1975 : un oui sans enthousiasme", "1975: a yes without enthusiasm"),
+     ["En 1975, le gouvernement travailliste de Harold Wilson organise un <strong>référendum</strong> sur le maintien dans la Communauté, car son parti est profondément divisé. Le oui l'emporte nettement, mais l'attachement au projet européen reste tiède : beaucoup y voient un marché commun, utile pour le commerce, plutôt qu'une union politique, ce qui laisse la question ouverte.",
+      "In 1975 Harold Wilson's Labour government holds a <strong>referendum</strong> on staying in the Community, because its party is deeply divided over the question. Yes wins clearly, but attachment to the European project stays lukewarm: many see a common market, useful for trade, rather than a political union to which the country would truly belong, which keeps the question alive."]),
+    (("Des exceptions pour rester à distance", "Exceptions to keep one's distance"),
+     ["Le pays obtient peu à peu un statut à part. En 1984, Margaret Thatcher arrache un <strong>rabais</strong> sur sa contribution au budget européen. Plus tard, le Royaume-Uni refuse l'euro et ne rejoint pas l'espace Schengen, qui supprime les contrôles aux frontières entre pays membres. À Bruxelles, il passe pour un partenaire utile mais exigeant, toujours prêt à demander une exception.",
+      "The country gradually obtains a special status. In 1984 Margaret Thatcher wins a <strong>rebate</strong> on its contribution to the European budget. Later the United Kingdom refuses the euro and does not join the Schengen area, which abolishes border checks between member states. In Brussels it is seen as a useful but demanding partner, always ready to ask for an exception."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-heath-1972.webp', ("Edward Heath, assis à une table, signe un document, entouré de diplomates en costume", "Edward Heath, seated at a table, signs a document, surrounded by diplomats in suits"),
+       ("Bruxelles, 22 janvier 1972 : le Premier ministre Edward Heath signe le traité d'adhésion aux Communautés européennes.", "Brussels, 22 January 1972: Prime Minister Edward Heath signs the treaty of accession to the European Communities.")),
+    ('texte', ("Un oui net", "A clear yes"),
+       [("Référendum du 5 juin 1975 : <b>67,2 %</b> de oui au maintien.", "Referendum of 5 June 1975: <b>67.2%</b> yes to staying in.")],
+       ("Résultats officiels", "Official results")),
+    ('pers', IM + 'thatcher-portrait-thatcher.webp', ("Portrait de Margaret Thatcher", "Portrait of Margaret Thatcher"),
+       ("<b>Margaret Thatcher</b>, Première ministre conservatrice de 1979 à 1990", "<b>Margaret Thatcher</b>, Conservative Prime Minister from 1979 to 1990")),
+  ],
+  ret=("Membre sans enthousiasme, le Royaume-Uni a toujours cherché des exceptions, et l'Europe n'est jamais devenue pour lui un projet commun.",
+       "A member without enthusiasm, the United Kingdom has always sought exceptions, and Europe never became a shared project for it."),
+),
+dict(
+  t=("Le référendum de 2016", "The 2016 referendum"),
+  subs=[
+    (("Cameron promet un référendum pour calmer son parti", "Cameron promises a referendum to calm his party"),
+     ["Le 23 janvier 2013, le Premier ministre conservateur David Cameron promet un <strong>référendum</strong> sur l'appartenance à l'Union s'il est réélu. Il veut calmer l'aile eurosceptique de son parti et couper l'herbe sous le pied de UKIP, le parti qui réclame la sortie. En février 2016, il rapporte de Bruxelles quelques concessions, jugées maigres, et il fait campagne pour rester.",
+      "On 23 January 2013 the Conservative Prime Minister David Cameron promises a <strong>referendum</strong> on membership of the Union if re-elected. He wants to calm the eurosceptic wing of his party and cut the ground from under UKIP, the party that demands exit. In February 2016 he brings back from Brussels a few concessions, judged meagre, and campaigns to remain."]),
+    (("« Reprendre le contrôle » : souveraineté, immigration, argent", "“Take back control”: sovereignty, immigration, money"),
+     ["La campagne pour le départ, <strong>Vote Leave</strong>, tient en trois mots : « Take back control ». Elle promet de redonner à Westminster le dernier mot sur les lois, de maîtriser l'immigration venue de l'Union et de garder l'argent versé à Bruxelles. Boris Johnson, ancien maire de Londres, en devient le visage, après avoir hésité : il avait écrit un article pour chaque camp.",
+      "The campaign to leave, <strong>Vote Leave</strong>, boils down to three words: “Take back control”. It promises to give Westminster the last word on laws back, to control immigration coming from the Union and to keep the money paid to Brussels. Boris Johnson, former mayor of London, becomes its face, after hesitating: he had written an article for each camp."]),
+    (("Un vote serré, une démission immédiate", "A narrow vote, an immediate resignation"),
+     ["Le 23 juin 2016, à peine plus de la moitié des électeurs choisit de partir. Le vote sépare aussi les âges : les jeunes ont voté pour rester, les plus âgés pour partir. Le lendemain matin, devant Downing Street, Cameron annonce sa <strong>démission</strong> : il estime ne pas être celui qui doit conduire le pays vers sa nouvelle destination, et il laisse la place à un successeur.",
+      "On 23 June 2016 barely more than half of voters choose to leave. The vote also splits ages: the young voted to remain, the old to leave. The next morning, outside Downing Street, in front of the cameras, Cameron announces his <strong>resignation</strong>: he considers that he is not the one who should steer the country towards its new destination, and he steps aside to make way for a successor."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-cameron-2016.webp', ("David Cameron, en costume bleu devant une porte noire, derrière un pupitre aux armes royales", "David Cameron, in a blue suit in front of a black door, behind a lectern bearing the royal arms"),
+       ("Londres, 24 juin 2016 : David Cameron annonce sa démission devant le 10 Downing Street, au lendemain du référendum.", "London, 24 June 2016: David Cameron announces his resignation outside 10 Downing Street, the day after the referendum.")),
+    ('lignes', ("Le résultat du référendum", "The referendum result"),
+       [(("Partir", "Leave"), ("51,89 %", "51.89%"), 100, '#27306b'), (("Rester", "Remain"), ("48,11 %", "48.11%"), 93, '#9db4de')],
+       ("Commission électorale", "Electoral Commission")),
+    ('texte', ("Le vote des âges", "The vote by age"),
+       [("<b>73 %</b> des 18-24 ans pour rester ; <b>60 %</b> des 65 ans et plus pour partir.", "<b>73%</b> of 18-24s to remain; <b>60%</b> of those aged 65 and over to leave.")],
+       ("Sondage Lord Ashcroft, 23 juin 2016", "Lord Ashcroft poll, 23 June 2016")),
+  ],
+  ret=("Promis pour des raisons de politique intérieure, le référendum de 2016 est gagné de peu par un camp qui n'a pas de plan pour la suite.",
+       "Promised for reasons of domestic politics, the 2016 referendum is narrowly won by a camp with no plan for what follows."),
+),
+dict(
+  t=("Trois ans d'impasse, de 2016 à 2020", "Three years of deadlock, from 2016 to 2020"),
+  subs=[
+    (("L'article 50, ou deux ans pour tout négocier", "Article 50, or two years to negotiate everything"),
+     ["Theresa May, qui succède à Cameron, déclenche le 29 mars 2017 l'<strong>article 50</strong> du traité de l'Union, qui ouvre un compte à rebours de deux ans pour négocier le divorce et la future relation. C'est un délai très court, et le gouvernement ne sait pas encore s'il veut rester proche du marché unique ou s'en détacher complètement. Les Européens, eux, restent unis et refusent de négocier à la carte.",
+      "Theresa May, who succeeds Cameron, triggers on 29 March 2017 <strong>Article 50</strong> of the Union's treaty, which opens a two-year countdown to negotiate the divorce and the future relationship. It is a very short deadline, and the government still does not know whether it wants to stay close to the single market or break away completely. The Europeans, for their part, stay united and refuse to negotiate à la carte."]),
+    (("L'accord de May, rejeté par le Parlement", "May's deal, rejected by Parliament"),
+     ["Le gouvernement conclut avec Bruxelles un accord de retrait, mais il ne parvient pas à le faire voter. Les partisans d'une rupture nette le trouvent trop proche de l'Union, et les partisans du maintien le jugent pire que de rester. Le 15 janvier 2019, les députés le rejettent par une majorité écrasante : c'est la plus lourde <strong>défaite</strong> d'un gouvernement britannique depuis plus d'un siècle.",
+      "The government concludes a withdrawal agreement with Brussels, but fails to get it voted through. Supporters of a clean break find it too close to the Union, and supporters of remaining judge it worse than staying. On 15 January 2019 MPs reject it by an overwhelming majority: it is the heaviest <strong>defeat</strong> of a British government in over a century."]),
+    (("Des reports, puis la sortie du 31 janvier 2020", "Postponements, then the exit of 31 January 2020"),
+     ["Faute d'accord, la date de sortie est repoussée plusieurs fois, et May démissionne en 2019. Son successeur, Boris Johnson, obtient un nouvel accord de retrait. Le Royaume-Uni quitte officiellement l'Union le 31 janvier 2020, puis entre dans une <strong>période de transition</strong> qui dure jusqu'à la fin de l'année, le temps de négocier un accord de commerce avec les Vingt-Sept.",
+      "With no agreement, the exit date is pushed back several times, and May resigns in 2019. Her successor, Boris Johnson, obtains a new withdrawal agreement. The United Kingdom officially leaves the Union on 31 January 2020, then enters a <strong>transition period</strong> that lasts until the end of the year, to leave time to negotiate a trade agreement with the Twenty-Seven."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-peoples-vote-2019.webp', ("Une foule dense de manifestants brandit des drapeaux européens dans une rue de Londres", "A dense crowd of demonstrators waves European flags in a London street"),
+       ("Londres, 23 mars 2019 : la « People's Vote March », qui réclame un second référendum, sous les drapeaux européens.", "London, 23 March 2019: the “People's Vote March”, demanding a second referendum, under European flags.")),
+    ('pers', IM + 'global-portrait-may.webp', ("Portrait de Theresa May", "Portrait of Theresa May"),
+       ("<b>Theresa May</b>, Première ministre conservatrice de 2016 à 2019", "<b>Theresa May</b>, Conservative Prime Minister from 2016 to 2019")),
+    ('lignes', ("Vote sur l'accord de May", "Vote on May's deal"),
+       [(("Contre", "Against"), ("432", "432"), 100, '#27306b'), (("Pour", "For"), ("202", "202"), 47, '#9db4de')],
+       ("Chambre des communes, 15 janvier 2019", "House of Commons, 15 January 2019")),
+  ],
+  ret=("Trois ans de blocage montrent qu'on peut voter pour partir sans s'être mis d'accord sur la manière de le faire.",
+       "Three years of deadlock show that one can vote to leave without agreeing on how to do it."),
+),
+dict(
+  t=("Le divorce : l'accord de commerce de 2021", "The divorce: the 2021 trade agreement"),
+  subs=[
+    (("Pas de droits de douane, mais des formalités", "No tariffs, but formalities"),
+     ["L'accord de commerce, appliqué depuis le 1er janvier 2021, évite les droits de douane et les quotas sur les marchandises : c'est l'essentiel de ce que voulait Londres. Mais le Royaume-Uni n'est plus dans le marché unique ni dans l'union douanière : chaque envoi doit désormais faire l'objet de <strong>déclarations</strong>, de certificats et de contrôles sanitaires. La paperasserie rallonge les délais, surtout dans les ports comme Douvres.",
+      "The trade agreement, applied since 1 January 2021, avoids tariffs and quotas on goods: this is most of what London wanted. But the United Kingdom is no longer in the single market or the customs union: every consignment must now go through <strong>declarations</strong>, certificates and health checks. The red tape lengthens delays, especially in ports such as Dover."]),
+    (("Un coût mesuré à long terme", "A cost measured over the long run"),
+     ["Le bureau de la responsabilité budgétaire, organisme public indépendant, estime que l'accord réduit durablement la <strong>productivité</strong> du pays par rapport à un maintien dans l'Union, et qu'il diminue le commerce dans les deux sens. Ses prévisions, reprises par la presse, servent de référence au débat, même si les partisans du Brexit contestent l'idée que ces pertes soient définitives.",
+      "The Office for Budget Responsibility, an independent public body, estimates that the agreement durably lowers the country's <strong>productivity</strong> compared with staying in the Union, and that it reduces trade in both directions. Its forecasts, relayed by the press, serve as a benchmark for the debate, even though supporters of Brexit dispute the idea that these losses are permanent."]),
+    (("La fin de la libre circulation, et celle d'Erasmus", "The end of free movement, and of Erasmus"),
+     ["Le Brexit met fin à la libre circulation des personnes : les Européens qui veulent travailler au Royaume-Uni, et les Britanniques qui veulent s'installer dans l'Union, ont besoin de <strong>visas</strong>. Le pays quitte aussi le programme d'échanges Erasmus+, qui permettait à des milliers d'étudiants d'étudier à l'étranger, et le remplace par un programme britannique, qui ne couvre que les départs vers le reste du monde.",
+      "Brexit ends the free movement of people: Europeans who want to work in the United Kingdom, and Britons who want to settle in the Union, need <strong>visas</strong>. The country also leaves the Erasmus+ exchange programme, which let thousands of students study abroad, and replaces it with a British programme, which only covers departures to the rest of the world."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-douvres-2024.webp', ("Une file de camions attend sur le port de Douvres, avec la falaise blanche derrière", "A line of lorries waits at the port of Dover, with the white cliff behind"),
+       ("Douvres, 4 juillet 2024 : des poids lourds attendent sur le port, porte d'entrée des marchandises du continent.", "Dover, 4 July 2024: lorries wait at the port, the gateway for goods from the continent.")),
+    ('lignes', ("L'accord, selon l'OBR", "The agreement, according to the OBR"),
+       [(("Productivité à long terme", "Long-run productivity"), ("−4 %", "−4%"), 27, '#27306b'), (("Échanges", "Trade"), ("−15 %", "−15%"), 100, '#9db4de')],
+       ("OBR, par rapport à un maintien dans l'UE", "OBR, compared with staying in the EU")),
+    ('texte', ("L'UE, premier client", "The EU, first customer"),
+       [("<b>41 %</b> des exportations vont encore vers l'UE (2024).", "<b>41%</b> of exports still go to the EU (2024).")],
+       ("ONS", "ONS")),
+  ],
+  ret=("L'accord de 2021 supprime les droits de douane, mais pas les frictions : la sortie a un coût que les chiffres confirment.",
+       "The 2021 agreement removes tariffs, but not friction: leaving has a cost that the figures confirm."),
+),
+dict(
+  t=("Du regret au rapprochement, 2025-2026", "From regret to rapprochement, 2025-2026"),
+  subs=[
+    (("Un regret devenu majoritaire", "A regret become a majority"),
+     ["Dix ans après le référendum, l'opinion a changé. Selon un sondage YouGov repris par un centre de réflexion européen en juin 2026, seule une minorité juge encore que partir était juste, et près de six personnes sur dix y voient une <strong>erreur</strong>. Une majorité se dit aussi prête, si on lui pose la question, à revenir dans l'Union, même si l'enthousiasme dépend beaucoup des conditions.",
+      "Ten years after the referendum, opinion has changed. According to a YouGov poll relayed by a European think tank in June 2026, only a minority still judges that leaving was right, and nearly six people in ten see a <strong>mistake</strong>. A majority also says it is ready, if asked, to return to the Union, although enthusiasm depends a great deal on the conditions."]),
+    (("Deux sommets pour un « reset »", "Two summits for a “reset”"),
+     ["Le travailliste Keir Starmer, élu en 2024, ouvre un premier sommet avec l'Union en mai 2025. Un second se tient à Bruxelles le 20 novembre 2026 sous Andy Burnham : trois accords sont conclus, un <strong>espace sanitaire</strong> commun pour l'alimentation, le lien entre les marchés du carbone et un programme de mobilité pour les jeunes. Seule l'application de l'accord sanitaire est déjà datée, au 1er mars 2028.",
+      "The Labour Prime Minister Keir Starmer, elected in 2024, opens a first summit with the Union in May 2025. A second takes place in Brussels on 20 November 2026 under Andy Burnham: three agreements are concluded, a shared <strong>health area</strong> for food, a link between carbon markets and a mobility programme for young people. Only the application of the health agreement is already dated, 1 March 2028."]),
+    (("Burnham : le Brexit a fait « plus de mal que de bien »", "Burnham: Brexit did “more harm than good”"),
+     ["En septembre 2026, au congrès du Labour à Liverpool, le Premier ministre dit que le Brexit a fait plus de mal que de bien, et il n'exclut plus, à terme, un retour dans l'Union. Aucun chef de gouvernement britannique n'avait évoqué ce scénario depuis 2016. Mais il reste lié par le programme de 2024, qui <strong>exclut</strong> le marché unique et l'union douanière pour toute la législature.",
+      "In September 2026, at the Labour conference in Liverpool, the Prime Minister says Brexit did more harm than good, and he no longer rules out, in the long term, a return to the Union. No British head of government had mentioned this scenario since 2016. But he remains bound by the 2024 manifesto, which <strong>rules out</strong> the single market and the customs union for the whole parliament."]),
+  ],
+  side=[
+    ('fig', IM + 'brexit-sommet-2025.webp', ("David Lammy et Kaja Kallas, assis face à face dans un salon, entre un drapeau britannique et un drapeau européen", "David Lammy and Kaja Kallas, seated facing each other in a drawing room, between a British flag and a European flag"),
+       ("Londres, 19 mai 2025 : David Lammy reçoit Kaja Kallas, de la Commission, au premier sommet avec l'UE.", "London, 19 May 2025: David Lammy receives Kaja Kallas, of the Commission, at the first summit with the EU.")),
+    ('lignes', ("Le départ était-il juste ?", "Was leaving right?"),
+       [(("Une erreur", "A mistake"), ("58 %", "58%"), 100, '#27306b'), (("Juste", "Right"), ("29 %", "29%"), 50, '#9db4de')],
+       ("YouGov, via CER, juin 2026", "YouGov, via CER, June 2026")),
+    ('texte', ("Les jeunes, bientôt de retour", "Young people, soon back"),
+       [("Jusqu'à <b>100 000</b> jeunes de chaque côté, pour trois ans au plus.", "Up to <b>100,000</b> young people on each side, for up to three years.")],
+       ("Déclaration commune, 20 novembre 2026", "Joint statement, 20 November 2026")),
+  ],
+  ret=("Dix ans après, le regret grandit, et le rapprochement avec l'Union se fait par petits accords techniques plutôt que par un retour.",
+       "Ten years on, regret grows, and rapprochement with the Union proceeds by small technical agreements rather than by a return."),
+),
+dict(
+  t=("Quelle relation avec l'Europe demain ?", "What relationship with Europe tomorrow?"),
+  subs=[
+    (("Des lignes rouges écrites dans la loi", "Red lines written into law"),
+     ["Le gouvernement présente en novembre 2026 un projet de loi, le <strong>European Partnership Bill</strong>, qui applique les accords sur l'alimentation et sur le carbone. Il y inscrit ses lignes rouges : pas de libre circulation, pas de marché unique, pas d'union douanière. Le texte passe en deuxième lecture à la Chambre des communes début décembre, à une large majorité.",
+      "In November 2026 the government introduces a bill, the <strong>European Partnership Bill</strong>, which implements the agreements on food and carbon. It writes its red lines into it: no free movement of people, no return to the single market, no customs union. The text passes second reading in the House of Commons in early December, by a large majority."]),
+    (("Les conditions comptent plus que le principe", "The terms matter more than the principle"),
+     ["Un sondage YouGov de novembre 2026 teste dix-huit scénarios de retour dans l'Union. Les réponses changent beaucoup selon les <strong>conditions</strong> : le oui l'emporte nettement si le pays garde son rabais et reste hors de l'euro et de Schengen, mais il perd si l'euro est obligatoire et le rabais supprimé. Le débat ne porte donc plus sur le principe d'une adhésion, mais sur son prix.",
+      "A YouGov poll of November 2026 tests eighteen scenarios for returning to the Union. Answers change greatly according to the <strong>terms</strong>: yes wins clearly if the country keeps its rebate and stays outside the euro and Schengen, but loses if the euro is compulsory and the rebate abolished. The debate is therefore no longer about the principle of membership, but about its price."]),
+    (("Un référendum, peut-être, mais pas maintenant", "A referendum, maybe, but not now"),
+     ["Interrogé sur un référendum, Burnham répond que « tout est possible », mais que ce n'est pas le moment. Son parti pourrait en faire la promesse aux élections de 2029. Les eurosceptiques répondent par avance : Nigel Farage, chef de Reform UK, juge qu'un nouveau vote apporterait « la division complète ». Le <strong>Brexit</strong> reste donc un sujet qui divise, dix ans après le premier vote.",
+      "Asked about a referendum, Burnham answers that “everything is possible”, but that this is not the time. His party could make it a promise at the 2029 elections. Eurosceptics answer in advance: Nigel Farage, leader of Reform UK, judges that a new vote would bring “complete division”. <strong>Brexit</strong> thus remains a divisive subject, ten years after the first vote."]),
+  ],
+  side=[
+    ('texte', ("Un vote large", "A broad vote"),
+       [("Deuxième lecture, 7 décembre 2026 : <b>397 voix contre 116</b>.", "Second reading, 7 December 2026: <b>397 votes to 116</b>.")],
+       ("Presse (Express & Star)", "Press (Express & Star)")),
+    ('lignes', ("Revenir dans l'UE, selon les conditions", "Rejoining the EU, by terms"),
+       [(("Question simple, pour", "Simple question, for"), ("52 %", "52%"), 93, '#27306b'), (("Avec rabais, sans euro, pour", "With rebate, no euro, for"), ("56 %", "56%"), 100, '#2b7a2e'), (("Euro obligatoire, pour", "Euro compulsory, for"), ("35 %", "35%"), 63, '#9db4de')],
+       ("YouGov, 17 novembre 2026", "YouGov, 17 November 2026")),
+    ('texte', ("Les eurosceptiques en force", "Eurosceptics in force"),
+       [("Reform UK, favorable à la sortie, arrive en tête des élections locales de mai 2026.", "Reform UK, which backs leaving, comes first in the local elections of May 2026.")],
+       ("Élections locales, 7 mai 2026", "Local elections, 7 May 2026")),
+  ],
+  ret=("Le Brexit n'est pas réglé : entre accords techniques, lignes rouges et sondages, l'Europe reste le sujet qui divise le plus la politique britannique.",
+       "Brexit is not settled: between technical agreements, red lines and polls, Europe remains the subject that divides British politics most."),
+),
+]
+
+MOTS = [('Eurosceptic', "eurosceptique, hostile à l'intégration européenne"), ('an opt-out', 'une exemption, une dérogation'), ('to take back control', 'reprendre le contrôle'),
+        ('the single market', 'le marché unique'), ('the customs union', "l'union douanière"), ('free movement', 'la libre circulation des personnes'),
+        ('a withdrawal agreement', 'un accord de retrait'), ('red tape', 'la paperasserie, les formalités'), ('a Remainer', "un partisan du maintien dans l'UE"),
+        ('to rejoin', 'rejoindre de nouveau, réintégrer')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-burnham-retour-union-europeenne-2026.html', img=A + 'uk-burnham-retour-union-europeenne-2026.webp',
+  alt=("Andy Burnham sourit devant un fond rouge, à la conférence du Labour", "Andy Burnham smiles in front of a red backdrop, at the Labour conference"),
+  meta=("Royaume-Uni · septembre 2026", "United Kingdom · September 2026"),
+  titre=("Brexit : le Premier ministre Andy Burnham n'exclut plus un retour du Royaume-Uni dans l'UE", "Brexit: Prime Minister Andy Burnham no longer rules out the UK returning to the EU"),
+  resume=("À la conférence du Labour, Andy Burnham juge que le Brexit a fait <strong>plus de mal que de bien</strong> et n'exclut plus, à terme, un retour dans l'Union.",
+          "At the Labour conference, Andy Burnham judges that Brexit did <strong>more harm than good</strong> and no longer rules out, in the long term, a return to the Union."))
+
+SOURCES = [
+  (("26 nov. 2026", "26 Nov. 2026"), 'GOV.UK', '#e7eefb', '#1d4f9c',
+   ("Le projet de loi inscrit trois <strong>lignes rouges</strong> : ni libre circulation, ni marché unique, ni union douanière.",
+    "The bill writes in three <strong>red lines</strong>: no free movement, no single market, no customs union."),
+   'https://www.gov.uk/government/publications/european-partnership-bill/european-partnership-bill-explainer-html', ("GOV.UK : European Partnership Bill explainer", "GOV.UK: European Partnership Bill explainer")),
+  (("17 nov. 2026", "17 Nov. 2026"), 'YouGov', '#fbe7ea', '#a3122c',
+   ("Les réponses sur un retour dans l'Union varient de <strong>+33 à −8 points</strong> selon les conditions du retour.",
+    "Answers on returning to the Union range from <strong>+33 to −8 points</strong> depending on the terms."),
+   'https://yougov.com/en-gb/articles/55989-rejoin-referendum-the-terms-of-a-deal-make-a-big-difference-to-voting-intention', ("YouGov : the terms of a rejoin deal", "YouGov: the terms of a rejoin deal")),
+  (("22 juin 2026", "22 June 2026"), 'CER', '#eef3e2', '#4d6b12',
+   ("Dix ans après le référendum, une nette majorité juge le départ <strong>erroné</strong>.",
+    "Ten years after the referendum, a clear majority judges leaving <strong>mistaken</strong>."),
+   'https://www.cer.eu/node/12130', ("CER : Ten years after the Brexit referendum", "CER: Ten years after the Brexit referendum")),
+]

@@ -71,6 +71,9 @@ public ; Charles III, juillet 2023, photo de la Maison-Blanche, domaine public ;
 of Defence, Open Government Licence 3.0 ; Diana, Washington, 17 juin 1997, John Mathew Smith (celebrity-photos.com), CC BY-SA 2.0.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py monarchie_uk "
+              "(module outils/civi-express/cours/monarchie_uk.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 FICHE = {
     'slug': 'la-monarchie',
     'surligne': 'rgba(210,170,40,.26)',

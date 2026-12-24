@@ -68,6 +68,9 @@ Cullen (Maison-Blanche, domaine public ; la Maison-Blanche demande de ne pas ret
 McGovern par Louis Fabian Bachrach Jr. (PD-US-no_notice, publié sans mention de copyright entre 1931 et 1977).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py election "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'l-election-presidentielle-et-le-college-electoral',
     'surligne': 'rgba(110,160,40,.22)',

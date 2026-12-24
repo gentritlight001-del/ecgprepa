@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ECG Prépa — Mes thèmes</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --bg: #f2efe9; --carte: #fff; --encre: #1d1c1a; --gris: #5d5a53; --filet: #ddd8cd; --champ: #fbfaf7;
+    --nuit: #16171b; --nuit2: #2a2c33; --nuit-texte: #ecebe6; --nuit-gris: #a9a79f;
+    --vert: #1d6b3f; --rouge: #9c1620; --orange: #b4600c; --lien: #1f5fa8;
+    --en: #2f5fd0; --es: #c2333a; --de: #a87a06;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--encre); font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5; min-height: 100vh; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--lien); outline-offset: 2px; }
+
+  nav.barre { position: sticky; top: 0; z-index: 100; height: 60px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #000; color: #fff; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; color: #fff; text-decoration: none; white-space: nowrap; }
+  .fil { display: flex; gap: 8px; font-size: 13px; color: #c9c7c0; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .fil a { color: #c9c7c0; text-decoration: none; }
+  .fil a:hover { color: #fff; }
+  .fil .ici { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+
+  .volets { display: grid; grid-template-columns: 290px minmax(0, 1fr) minmax(0, 560px); min-height: calc(100vh - 60px); }
+  .cote, .apercu { position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
+
+  /* Gauche : la semaine */
+  .cote { background: var(--nuit); color: var(--nuit-texte); padding: 28px 18px 32px; }
+  .cote h1 { margin: 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1; }
+  .cote .compte { margin: 8px 6px 0; font-size: 14px; color: var(--nuit-gris); }
+  .semaine { margin: 22px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .semaine b { font-size: 14px; text-align: center; flex: 1; }
+  .fl { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #3a3c44; background: transparent; color: #fff; font-size: 16px; }
+  .fl:hover { background: var(--nuit2); }
+  .auj { display: block; margin: 0 auto 14px; border: 0; background: none; color: var(--nuit-gris); font-size: 13px; text-decoration: underline; }
+  .jours { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .jour { padding: 9px 10px; border-radius: 12px; }
+  .jour.today { background: #1f2026; }
+  .jour .d { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .jour .d small { font-weight: 400; color: var(--nuit-gris); font-size: 12px; }
+  .lgs { display: flex; gap: 6px; }
+  .lg { flex: 1; height: 32px; border-radius: 9px; border: 1px solid #3a3c44; background: transparent; color: var(--nuit-gris); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .lg i { width: 8px; height: 8px; border-radius: 50%; background: #4a4c55; }
+  .lg.encours i { background: #f0a43a; }
+  .lg.pret i { background: #4cc38a; }
+  .lg.envoye i { background: #6c9cff; }
+  .lg.encours, .lg.pret, .lg.envoye { color: #fff; }
+  .lg:hover { background: var(--nuit2); }
+  .lg[aria-pressed="true"] { background: #fff; color: var(--nuit); border-color: #fff; }
+  .legende { margin: 22px 8px 0; display: grid; gap: 6px; font-size: 12.5px; color: var(--nuit-gris); }
+  .legende span { display: flex; align-items: center; gap: 8px; }
+  .legende i { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* Centre : le formulaire */
+  .form { padding: 28px 32px 60px; min-width: 0; }
+  .f-haut { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pastille { padding: 3px 11px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+  .f-haut h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 1.2; }
+  .etat { margin-left: auto; font-size: 13px; color: var(--gris); }
+  .etat.err { color: var(--rouge); }
+  .carte { margin-top: 18px; background: var(--carte); border: 1px solid var(--filet); border-radius: 16px; padding: 20px 22px 22px; }
+  .carte h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gris); margin-bottom: 4px; }
+  .champ { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gris); margin-top: 14px; }
+  .champ input, .champ textarea { border: 1px solid var(--filet); border-radius: 10px; background: var(--champ); padding: 10px 12px; font-weight: 400; font-size: 15px; color: var(--encre); width: 100%; }
+  .champ textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+  .champ input:focus, .champ textarea:focus { outline: none; border-color: var(--encre); background: #fff; }
+  .champ.titre input { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 600; }
+  .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .phrase { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; margin-top: 14px; align-items: start; }
+  .phrase .n { width: 30px; height: 30px; margin-top: 6px; border-radius: 50%; background: var(--encre); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .phrase textarea { border: 1px solid var(--filet); border-radius: 10px; background: var(--champ); padding: 10px 12px; font-size: 15px; line-height: 1.45; width: 100%; min-height: 70px; resize: none; overflow: hidden; }
+  .phrase textarea:focus { outline: none; border-color: var(--encre); background: #fff; }
+  .phrase .cpt { grid-column: 2; margin-top: -4px; font-size: 12px; color: var(--gris); text-align: right; }
+  .phrase .cpt.trop { color: var(--rouge); font-weight: 600; }
+  .coller { margin-top: 10px; font-size: 13px; color: var(--gris); }
+  .coller button { border: 0; background: none; color: var(--lien); text-decoration: underline; font-size: 13px; }
+  .photo { margin-top: 14px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .depot { height: 140px; border: 2px dashed var(--filet); border-radius: 12px; background: var(--champ); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--gris); cursor: pointer; overflow: hidden; position: relative; padding: 10px; }
+  .depot.over { border-color: var(--encre); }
+  .depot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .depot input { display: none; }
+  .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--filet); background: var(--carte); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .btn:hover { border-color: var(--encre); }
+  .btn.plein { background: var(--encre); border-color: var(--encre); color: #fff; }
+  .btn.plein:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.suppr { color: var(--rouge); margin-left: auto; }
+  .envoye { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .envoye input { width: 18px; height: 18px; accent-color: var(--lien); }
+  .manque { margin-top: 10px; font-size: 13px; color: var(--orange); }
+  .manque.ok { color: var(--vert); }
+
+  /* Droite : l'aperçu du PDF */
+  .apercu { background: #d9d5cc; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .apercu .t { font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #4a473f; display: flex; justify-content: space-between; }
+  .apercu .t a { color: var(--lien); letter-spacing: 0; text-transform: none; font-weight: 600; }
+  .apercu iframe { flex: 1; width: 100%; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.18); min-height: 500px; }
+
+  @media (max-width: 1300px) {
+    .volets { grid-template-columns: 260px minmax(0, 1fr); }
+    .apercu { display: none; }
+  }
+  @media (max-width: 860px) {
+    .volets { grid-template-columns: 1fr; }
+    .cote { position: static; height: auto; }
+    .form { padding: 22px 16px 48px; }
+    .g2, .photo { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="barre">
+  <a class="nav-logo" href="index.html">ECG Prépa</a>
+  <div class="fil" aria-label="Fil d'Ariane">
+    <a href="index.html">Accueil</a><span aria-hidden="true">/</span>
+    <a href="admin.html">Administration</a><span aria-hidden="true">/</span>
+    <span class="ici">Mes thèmes</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<div class="volets">
+  <aside class="cote">
+    <h1>Mes thèmes</h1>
+    <p class="compte" id="compte">Les thèmes du jour, préparés à l’avance.</p>
+    <div class="semaine">
+      <button class="fl" id="prec" type="button" aria-label="Semaine précédente">←</button>
+      <b id="sem"></b>
+      <button class="fl" id="suiv" type="button" aria-label="Semaine suivante">→</button>
+    </div>
+    <button class="auj" id="auj" type="button">Revenir à cette semaine</button>
+    <ul class="jours" id="jours"></ul>
+    <div class="legende">
+      <span><i style="background:#4a4c55"></i>Rien d’écrit</span>
+      <span><i style="background:#f0a43a"></i>Commencé</span>
+      <span><i style="background:#4cc38a"></i>Prêt : le PDF peut partir</span>
+      <span><i style="background:#6c9cff"></i>Envoyé à Claude</span>
+    </div>
+  </aside>
+
+  <main class="form" id="form"></main>
+
+  <section class="apercu" aria-label="Aperçu du PDF">
+    <div class="t"><span>Aperçu du PDF · une page</span><a href="#" id="ouvrir" target="_blank" rel="noopener">Ouvrir en grand</a></div>
+    <iframe id="pdf" title="Aperçu du PDF"></iframe>
+  </section>
+</div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var BUCKET = 'newsletters', FICHIER = 'themes/themes.json', DOSSIER_PHOTOS = 'themes/photos/', CACHE = 'ecg-mes-themes';
+  var LANGUES = {
+    en: { code: 'EN', nom: 'anglais', couleur: '#2f5fd0' },
+    es: { code: 'ES', nom: 'espagnol', couleur: '#c2333a' },
+    de: { code: 'DE', nom: 'allemand', couleur: '#a87a06' }
+  };
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var CHAMPS = ['titre', 'media', 'article', 'url', 'dateArticle', 'credit'];
+
+  var themes = {}, client = null, lundi = debutSemaine(new Date()), choix = { date: iso(new Date()), lg: 'en' };
+  var images = {}, minuterie = null, minuterieApercu = null, urlApercu = null;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function deIso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function debutSemaine(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function ajoute(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function dateLongue(s, annee) { var d = deIso(s); var t = JOURS[d.getDay()] + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + MOIS[d.getMonth()] + (annee ? ' ' + d.getFullYear() : ''); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function cle() { return choix.date + '|' + choix.lg; }
+  function theme() { var k = cle(); if (!themes[k]) themes[k] = { phrases: ['', '', '', '', ''] }; return themes[k]; }
+  function vide(t) { return !t || (!CHAMPS.some(function (c) { return (t[c] || '').trim(); }) && !t.photo && !(t.phrases || []).some(function (p) { return (p || '').trim(); })); }
+  function manquants(t) {
+    var m = [];
+    if (!(t.titre || '').trim()) m.push('le titre');
+    if (!(t.media || '').trim()) m.push('le média');
+    if (!(t.url || '').trim()) m.push('l’adresse de l’article');
+    var n = (t.phrases || []).filter(function (p) { return (p || '').trim(); }).length;
+    if (n < 5) m.push((5 - n) + ' phrase' + (5 - n > 1 ? 's' : ''));
+    if (!t.photo) m.push('la photo');
+    if (!(t.credit || '').trim()) m.push('le crédit de la photo');
+    return m;
+  }
+  function statut(t) { if (vide(t)) return ''; if (t.envoye) return 'envoye'; return manquants(t).length ? 'encours' : 'pret'; }
+
+  /* ---------- Stockage (bucket privé « newsletters », comme Mes newsletters) ---------- */
+  function etat(t, err) { var e = $('#etat'); if (e) { e.textContent = t; e.className = 'etat' + (err ? ' err' : ''); } }
+  function charger() {
+    try { themes = JSON.parse(localStorage.getItem(CACHE) || '{}'); } catch (e) { themes = {}; }
+    if (!client) return Promise.resolve();
+    return client.storage.from(BUCKET).download(FICHIER).then(function (r) {
+      if (r.error) { if (/not found|Object not found|404/i.test(r.error.message || '')) return; throw r.error; }
+      return r.data.text().then(function (t) { themes = JSON.parse(t || '{}'); localStorage.setItem(CACHE, JSON.stringify(themes)); });
+    }).catch(function (e) { etat('Lecture impossible : ' + (e.message || e), true); });
+  }
+  function enregistrer() {
+    Object.keys(themes).forEach(function (k) { if (vide(themes[k])) delete themes[k]; });
+    localStorage.setItem(CACHE, JSON.stringify(themes));
+    if (!client) { etat('Enregistré sur cet appareil'); return Promise.resolve(); }
+    etat('Enregistrement…');
+    var blob = new Blob([JSON.stringify(themes, null, 1)], { type: 'application/json' });
+    return client.storage.from(BUCKET).upload(FICHIER, blob, { upsert: true, contentType: 'application/json' }).then(function (r) {
+      if (r.error) throw r.error;
+      etat('Enregistré');
+    }).catch(function (e) { etat('Non enregistré en ligne : ' + (e.message || e), true); });
+  }
+  function plusTard() { etat('Modifications…'); clearTimeout(minuterie); minuterie = setTimeout(enregistrer, 1200); }
+
+  /* Photo : redimensionnée (1600 px au plus), en JPEG, rangée dans themes/photos/ */
+  function preparerPhoto(fichier) {
+    return new Promise(function (ok, ko) {
+      var img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { ok({ blob: b, w: c.width, h: c.height, data: c.toDataURL('image/jpeg', .86) }); }, 'image/jpeg', .86);
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = function () { ko(new Error('Image illisible')); };
+      img.src = URL.createObjectURL(fichier);
+    });
+  }
+  function deposerPhoto(fichier) {
+    if (!fichier || !/^image\//.test(fichier.type)) return;
+    var t = theme(), ancien = t.photo;
+    etat('Photo en cours d’envoi…');
+    preparerPhoto(fichier).then(function (p) {
+      var chemin = DOSSIER_PHOTOS + choix.date + '-' + choix.lg + '-' + Date.now() + '.jpg';
+      t.photo = chemin; t.photoW = p.w; t.photoH = p.h;
+      return chargeImage(p.data).then(function (im) { images[chemin] = im; rendreForm(); rendreSemaine(); apercu(); p.chemin = chemin; return p; });
+    }).then(function (p) {
+      var chemin = p.chemin;
+      if (!client) return enregistrer();
+      return client.storage.from(BUCKET).upload(chemin, p.blob, { contentType: 'image/jpeg', upsert: true }).then(function (r) {
+        if (r.error) throw r.error;
+        if (ancien) client.storage.from(BUCKET).remove([ancien]);
+        return enregistrer();
+      });
+    }).catch(function (e) { etat('Photo non envoyée : ' + (e.message || e), true); });
+  }
+  function chargeImage(data) {
+    return new Promise(function (ok, ko) {
+      var img = new Image();
+      img.onload = function () { ok({ data: data, w: img.naturalWidth, h: img.naturalHeight, img: img }); };
+      img.onerror = ko; img.src = data;
+    });
+  }
+  function image(chemin) {
+    if (!chemin) return Promise.resolve(null);
+    if (images[chemin]) return Promise.resolve(images[chemin]);
+    if (!client) return Promise.resolve(null);
+    return client.storage.from(BUCKET).download(chemin).then(function (r) {
+      if (r.error) throw r.error;
+      return new Promise(function (ok) {
+        var fr = new FileReader();
+        fr.onload = function () { ok(fr.result); };
+        fr.readAsDataURL(r.data);
+      }).then(chargeImage).then(function (im) { images[chemin] = im; return im; });
+    }).catch(function () { return null; });
+  }
+
+  /* ---------- La semaine ---------- */
+  function rendreSemaine() {
+    var dim = ajoute(lundi, 6);
+    $('#sem').textContent = 'Du ' + lundi.getDate() + (lundi.getMonth() !== dim.getMonth() ? ' ' + MOIS[lundi.getMonth()] : '') + ' au ' + dim.getDate() + ' ' + MOIS[dim.getMonth()];
+    var auj = iso(new Date()), html = '', prets = 0, total = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = iso(ajoute(lundi, i));
+      html += '<li class="jour' + (d === auj ? ' today' : '') + '"><div class="d"><span>' + esc(dateLongue(d)) + '</span>' + (d === auj ? '<small>aujourd’hui</small>' : '') + '</div><div class="lgs">';
+      Object.keys(LANGUES).forEach(function (lg) {
+        var st = statut(themes[d + '|' + lg]);
+        if (st) total++;
+        if (st === 'pret' || st === 'envoye') prets++;
+        var sel = choix.date === d && choix.lg === lg;
+        html += '<button type="button" class="lg ' + st + '" data-d="' + d + '" data-lg="' + lg + '" aria-pressed="' + sel + '" title="' + esc(LANGUES[lg].nom) + '"><i></i>' + LANGUES[lg].code + '</button>';
+      });
+      html += '</div></li>';
+    }
+    $('#jours').innerHTML = html;
+    $('#compte').textContent = total ? prets + ' thème' + (prets > 1 ? 's' : '') + ' prêt' + (prets > 1 ? 's' : '') + ' sur ' + total + ' commencé' + (total > 1 ? 's' : '') + ' cette semaine' : 'Rien de préparé cette semaine.';
+  }
+
+  /* ---------- Le formulaire ---------- */
+  function rendreForm() {
+    var t = themes[cle()] || { phrases: ['', '', '', '', ''] }, L = LANGUES[choix.lg];
+    var ph = (t.phrases || []).concat(['', '', '', '', '']).slice(0, 5);
+    var m = manquants(t);
+    $('#form').innerHTML =
+      '<div class="f-haut"><span class="pastille" style="background:' + L.couleur + '">' + L.code + '</span><h2>Thème du ' + esc(dateLongue(choix.date, true).toLowerCase()) + '</h2><span class="etat" id="etat"></span></div>' +
+      '<div class="carte"><h3>L’article</h3>' +
+        '<label class="champ titre">Titre du thème (en gros sur le PDF)<input data-c="titre" value="' + esc(t.titre) + '" placeholder="Plus de 120 migrants découverts sur une île inhabitée de Thaïlande"></label>' +
+        '<div class="g2"><label class="champ">Média<input data-c="media" value="' + esc(t.media) + '" placeholder="franceinfo"></label>' +
+        '<label class="champ">Date de l’article<input data-c="dateArticle" value="' + esc(t.dateArticle) + '" placeholder="20 décembre 2026"></label></div>' +
+        '<label class="champ">Titre exact de l’article (si différent)<input data-c="article" value="' + esc(t.article) + '" placeholder="… une enquête ouverte pour traite d’êtres humains"></label>' +
+        '<label class="champ">Adresse de l’article<input data-c="url" type="url" value="' + esc(t.url) + '" placeholder="https://www.francetvinfo.fr/…"></label>' +
+      '</div>' +
+      '<div class="carte"><h3>Les 5 phrases</h3>' +
+        ph.map(function (p, i) {
+          return '<div class="phrase"><span class="n">' + (i + 1) + '</span><textarea data-p="' + i + '" placeholder="Phrase ' + (i + 1) + ', telle qu’elle est dans l’article">' + esc(p) + '</textarea>' + compteur(p) + '</div>';
+        }).join('') +
+        '<p class="coller">Tout le texte d’un coup ? <button type="button" id="coller">Coller 5 phrases et les répartir</button></p>' +
+      '</div>' +
+      '<div class="carte"><h3>La photo</h3><div class="photo">' +
+        '<label class="depot" id="depot"><input type="file" accept="image/*" id="fichier"><span>Glisse la photo ici<br>ou clique pour la choisir</span></label>' +
+        '<div><label class="champ" style="margin-top:0">Crédit de la photo<input data-c="credit" value="' + esc(t.credit) + '" placeholder="Border Patrol Police Unit 426 / AFP, via franceinfo"></label>' +
+        '<p class="manque" style="color:var(--gris)">JPEG, PNG ou WebP. Elle est réduite à 1 600 px et gardée dans le stockage privé du site.</p></div>' +
+      '</div></div>' +
+      '<p class="manque' + (m.length ? '' : ' ok') + '">' + (m.length ? 'Il manque ' + m.join(', ') + '.' : 'Tout est là : le PDF est prêt.') + '</p>' +
+      '<div class="actions">' +
+        '<button type="button" class="btn plein" id="telecharger"' + (vide(t) ? ' disabled' : '') + '>Télécharger le PDF</button>' +
+        '<label class="envoye"><input type="checkbox" id="envoye"' + (t.envoye ? ' checked' : '') + '>Envoyé à Claude</label>' +
+        (vide(t) ? '' : '<button type="button" class="btn suppr" id="effacer">Effacer ce thème</button>') +
+      '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('.phrase textarea'), taille);
+    if (t.photo) image(t.photo).then(function (im) {
+      if (!im || t.photo == null) return;
+      var d = $('#depot'); if (!d) return;
+      var el = d.querySelector('img') || d.appendChild(document.createElement('img'));
+      el.src = im.data; el.alt = 'Photo du thème';
+    });
+  }
+  function taille(el) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
+  function compteur(p) {
+    var n = (p || '').trim().length;
+    return '<span class="cpt' + (n > 200 ? ' trop' : '') + '">' + (n ? n + ' / 200 caractères' + (n > 200 ? ' : trop long pour le thème (3 lignes au plus)' : '') : '') + '</span>';
+  }
+  function majEtatForm() {
+    var t = themes[cle()] || {}, m = manquants(t), el = $('.manque:not([style])');
+    if (el) { el.className = 'manque' + (m.length ? '' : ' ok'); el.textContent = m.length ? 'Il manque ' + m.join(', ') + '.' : 'Tout est là : le PDF est prêt.'; }
+    var b = $('#telecharger'); if (b) b.disabled = vide(t);
+  }
+
+  /* ---------- Le PDF (une page A4) ---------- */
+  var CP1252 = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+  function propre(s) {
+    return String(s || '').replace(/[\u202f\u2009\u2007]/g, '\u00a0').replace(/[\u2010\u2011]/g, '-').replace(/\u2212/g, '-')
+      .replace(/[^\n\x20-\xff]/g, function (c) { return CP1252.indexOf(c) >= 0 ? c : '?'; }).trim();
+  }
+  function rgb(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+
+  function fabriquerPdf(t, date, lg, im) {
+    var J = window.jspdf.jsPDF, doc = new J({ unit: 'mm', format: 'a4' });
+    var L = LANGUES[lg], acc = rgb(L.couleur), M = 18, W = 210 - 2 * M, H = 297, BAS = H - 16;
+    var phrases = (t.phrases || []).map(propre).filter(Boolean);
+    doc.setProperties({ title: L.code + ' - Thème du jour : ' + dateLongue(date), subject: JSON.stringify({ ecgTheme: 1, date: date, langue: lg, titre: t.titre || '', media: t.media || '', article: t.article || '', url: t.url || '', dateArticle: t.dateArticle || '', credit: t.credit || '', phrases: (t.phrases || []).filter(function (p) { return (p || '').trim(); }) }), keywords: 'ecg-prepa theme-du-jour', creator: 'ECG Prépa · Mes thèmes' });
+
+    /* Bandeau du haut */
+    doc.setFillColor(22, 23, 27); doc.rect(0, 0, 210, 30, 'F');
+    doc.setFillColor(acc[0], acc[1], acc[2]); doc.rect(0, 30, 210, 1.6, 'F');
+    doc.setFont('times', 'bold'); doc.setFontSize(17); doc.setTextColor(255, 255, 255); doc.text('ECG Prépa', M, 13.5);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(169, 167, 159);
+    doc.text(propre('THÈME DU JOUR · ' + L.nom.toUpperCase()), M, 20.5, { charSpace: .6 });
+    doc.setFillColor(acc[0], acc[1], acc[2]); doc.roundedRect(210 - M - 15, 9.5, 15, 8, 2, 2, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(255, 255, 255); doc.text(L.code, 210 - M - 7.5, 15, { align: 'center' });
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(236, 235, 230);
+    doc.text(propre(dateLongue(date, true)), 210 - M - 19, 15, { align: 'right' });
+
+    function mise(tp) {
+      var y = 44, plan = [];
+      /* Titre */
+      doc.setFont('times', 'bold'); doc.setFontSize(tp.titre);
+      var tl = doc.splitTextToSize(propre(t.titre || 'Titre du thème'), W);
+      plan.push({ k: 'titre', y: y, l: tl }); y += tl.length * tp.titre * .42 + 3;
+      /* Source */
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+      var src = (t.media ? t.media : 'Média') + (t.article ? ', « ' + t.article + ' »' : '') + (t.dateArticle ? ', ' + t.dateArticle : '');
+      var sl = doc.splitTextToSize(propre('Source : ' + src), W);
+      plan.push({ k: 'source', y: y, l: sl }); y += sl.length * 4.3 + 6;
+      /* Phrases */
+      plan.push({ k: 'etiquette', y: y }); y += 7;
+      doc.setFont('times', 'normal'); doc.setFontSize(tp.phrase);
+      var lh = tp.phrase * .43;
+      (phrases.length ? phrases : ['…']).forEach(function (p, i) {
+        var pl = doc.splitTextToSize(p, W - 10);
+        plan.push({ k: 'phrase', y: y, l: pl, n: i + 1, lh: lh }); y += pl.length * lh + tp.ecart;
+      });
+      return { plan: plan, y: y };
+    }
+    var reglages = [{ titre: 22, phrase: 13, ecart: 4.2 }, { titre: 21, phrase: 12.5, ecart: 3.6 }, { titre: 20, phrase: 12, ecart: 3.2 }, { titre: 19, phrase: 11.5, ecart: 2.8 }, { titre: 18, phrase: 11, ecart: 2.4 }];
+    var photoMin = im ? 55 : 0, choisi = null;
+    for (var r = 0; r < reglages.length; r++) {
+      var m = mise(reglages[r]);
+      choisi = { tp: reglages[r], m: m };
+      if (BAS - m.y - 9 >= photoMin) break;
+    }
+    var tp = choisi.tp;
+    choisi.m.plan.forEach(function (b) {
+      if (b.k === 'titre') {
+        doc.setFont('times', 'bold'); doc.setFontSize(tp.titre); doc.setTextColor(29, 28, 26);
+        b.l.forEach(function (l, i) { doc.text(l, M, b.y + i * tp.titre * .42); });
+      } else if (b.k === 'source') {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+        b.l.forEach(function (l, i) {
+          var yy = b.y + i * 4.3;
+          if (i === 0) {
+            doc.setFont('helvetica', 'bold'); doc.setTextColor(29, 28, 26); doc.text('Source :', M, yy);
+            var w0 = doc.getTextWidth('Source : ');
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(t.url ? 31 : 93, t.url ? 95 : 90, t.url ? 168 : 83);
+            doc.text(l.replace(/^Source : /, ''), M + w0, yy);
+            if (t.url) doc.link(M, yy - 3.4, W, 4.6, { url: t.url });
+          } else {
+            doc.setTextColor(t.url ? 31 : 93, t.url ? 95 : 90, t.url ? 168 : 83); doc.text(l, M, yy);
+            if (t.url) doc.link(M, yy - 3.4, W, 4.6, { url: t.url });
+          }
+        });
+      } else if (b.k === 'etiquette') {
+        doc.setDrawColor(221, 216, 205); doc.setLineWidth(.3); doc.line(M, b.y - 4, 210 - M, b.y - 4);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(acc[0], acc[1], acc[2]);
+        doc.text(propre('5 PHRASES À TRADUIRE EN ' + L.nom.toUpperCase()), M, b.y + 1, { charSpace: .5 });
+      } else if (b.k === 'phrase') {
+        doc.setFillColor(acc[0], acc[1], acc[2]); doc.circle(M + 3, b.y - 1.3, 3, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(255, 255, 255); doc.text(String(b.n), M + 3, b.y - .1, { align: 'center' });
+        doc.setFont('times', 'normal'); doc.setFontSize(tp.phrase); doc.setTextColor(29, 28, 26);
+        b.l.forEach(function (l, i) { doc.text(l, M + 10, b.y + i * b.lh); });
+      }
+    });
+
+    /* Photo : elle occupe toute la place qui reste, recadrée au centre */
+    var y0 = choisi.m.y + 2, hDispo = BAS - y0 - 7;
+    if (im && hDispo > 20) {
+      var hPhoto = Math.min(hDispo, W * im.h / im.w, 110), wPhoto = W;
+      var c = document.createElement('canvas'), ratio = wPhoto / hPhoto, sw = im.w, sh = im.h, sx = 0, sy = 0;
+      if (im.w / im.h > ratio) { sw = im.h * ratio; sx = (im.w - sw) / 2; } else { sh = im.w / ratio; sy = (im.h - sh) / 2; }
+      c.width = Math.round(Math.min(sw, 1600)); c.height = Math.round(c.width / ratio);
+      c.getContext('2d').drawImage(im.img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      doc.addImage(c.toDataURL('image/jpeg', .85), 'JPEG', M, y0, wPhoto, hPhoto);
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(8); doc.setTextColor(120, 116, 108);
+      doc.text(propre('Photo : ' + (t.credit || 'crédit à compléter')), 210 - M, y0 + hPhoto + 4.2, { align: 'right', maxWidth: W });
+    }
+
+    /* Pied */
+    doc.setDrawColor(221, 216, 205); doc.setLineWidth(.3); doc.line(M, H - 11, 210 - M, H - 11);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(120, 116, 108);
+    doc.text('ecg-prepa.fr', M, H - 6.5);
+    doc.text(propre('Thème du jour d’' + L.nom + ' · ' + dateLongue(date, true)), 210 - M, H - 6.5, { align: 'right' });
+    return doc;
+  }
+  function nomPdf(date, lg) { return (LANGUES[lg].code + ' - Theme du jour - ' + dateLongue(date, true) + '.pdf').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+  function apercuPlusTard() { clearTimeout(minuterieApercu); minuterieApercu = setTimeout(apercu, 500); }
+  function apercu() {
+    var t = themes[cle()] || { phrases: [] }, d = choix.date, lg = choix.lg;
+    image(t.photo).then(function (im) {
+      if (d !== choix.date || lg !== choix.lg) return;
+      var doc = fabriquerPdf(t, d, lg, im);
+      if (urlApercu) URL.revokeObjectURL(urlApercu);
+      urlApercu = URL.createObjectURL(doc.output('blob'));
+      $('#pdf').src = urlApercu + '#toolbar=0&navpanes=0&view=FitH';
+      $('#ouvrir').href = urlApercu;
+    });
+  }
+  function telecharger() {
+    var t = theme();
+    image(t.photo).then(function (im) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(fabriquerPdf(t, choix.date, choix.lg, im).output('blob'));
+      a.download = nomPdf(choix.date, choix.lg); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    });
+  }
+
+  /* ---------- Événements ---------- */
+  function choisir(d, lg) { choix = { date: d, lg: lg }; rendreSemaine(); rendreForm(); apercu(); }
+  function brancher() {
+    $('#prec').addEventListener('click', function () { lundi = ajoute(lundi, -7); rendreSemaine(); });
+    $('#suiv').addEventListener('click', function () { lundi = ajoute(lundi, 7); rendreSemaine(); });
+    $('#auj').addEventListener('click', function () { lundi = debutSemaine(new Date()); choisir(iso(new Date()), choix.lg); });
+    $('#jours').addEventListener('click', function (e) { var b = e.target.closest('.lg'); if (b) choisir(b.dataset.d, b.dataset.lg); });
+    var f = $('#form');
+    f.addEventListener('input', function (e) {
+      var el = e.target, t = theme();
+      if (el.dataset.c) t[el.dataset.c] = el.value;
+      else if (el.dataset.p != null) {
+        t.phrases = (t.phrases || []).concat(['', '', '', '', '']).slice(0, 5); t.phrases[+el.dataset.p] = el.value;
+        el.parentNode.querySelector('.cpt').outerHTML = compteur(el.value); taille(el);
+      } else return;
+      t.envoye = false; var ev = $('#envoye'); if (ev) ev.checked = false;
+      majEtatForm(); rendreSemaine(); plusTard(); apercuPlusTard();
+    });
+    f.addEventListener('change', function (e) {
+      if (e.target.id === 'fichier') { deposerPhoto(e.target.files[0]); e.target.value = ''; }
+      if (e.target.id === 'envoye') { theme().envoye = e.target.checked; rendreSemaine(); enregistrer(); }
+    });
+    f.addEventListener('click', function (e) {
+      if (e.target.id === 'telecharger') telecharger();
+      if (e.target.id === 'effacer' && confirm('Effacer le thème du ' + dateLongue(choix.date).toLowerCase() + ' (' + LANGUES[choix.lg].nom + ') ?')) {
+        var t = themes[cle()];
+        if (t && t.photo && client) client.storage.from(BUCKET).remove([t.photo]);
+        delete themes[cle()]; rendreForm(); rendreSemaine(); apercu(); enregistrer();
+      }
+      if (e.target.id === 'coller') {
+        var txt = prompt('Colle ici les 5 phrases (une par ligne ; les tirets du début sont retirés) :');
+        if (!txt) return;
+        var lignes = txt.split(/\n+/).map(function (l) { return l.replace(/^\s*[-–•*\d.)]+\s*/, '').trim(); }).filter(Boolean).slice(0, 5);
+        var t = theme(); t.phrases = lignes.concat(['', '', '', '', '']).slice(0, 5); t.envoye = false;
+        rendreForm(); rendreSemaine(); plusTard(); apercu();
+      }
+    });
+    ['dragenter', 'dragover'].forEach(function (tp) { f.addEventListener(tp, function (e) { var d = e.target.closest && e.target.closest('#depot'); if (d) { e.preventDefault(); d.classList.add('over'); } }); });
+    ['dragleave', 'drop'].forEach(function (tp) { f.addEventListener(tp, function (e) { var d = e.target.closest && e.target.closest('#depot'); if (d) { e.preventDefault(); d.classList.remove('over'); if (tp === 'drop') deposerPhoto(e.dataTransfer.files[0]); } }); });
+  }
+
+  function demarrer() {
+    brancher();
+    var A = window.ECGAuth;
+    var pret = A && A.client ? A.client().then(function (c) { client = c; }).catch(function () {}) : Promise.resolve();
+    pret.then(charger).then(function () { rendreSemaine(); rendreForm(); apercu(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
+})();
+</script>
+</body>
+</html>

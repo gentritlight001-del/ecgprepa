@@ -79,6 +79,9 @@ public) ; Old Campus de Yale, 2 août 2007 (DimiTalen, CC0) ; affiche « Resist 
 Davis, CC BY 2.0 selon Commons et Flickr, alors que les métadonnées du fichier portent « All Rights Reserved »).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py education "
+              "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'l-education-et-les-universites',
     'surligne': 'rgba(255,190,90,.3)',

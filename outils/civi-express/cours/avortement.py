@@ -1,0 +1,223 @@
+"""Cours complet « L'avortement » (fiche 29 des États-Unis), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py avortement`. Notes de vérification : voir CLAUDE.md.
+Périmètre : Roe et Casey (un droit né des juges), les deux camps, l'argent (amendement Hyde, Planned Parenthood), les référendums depuis le Kansas, la pilule abortive
+et la téléconsultation, le patchwork d'États. Ne reprend pas l'arrêt Dobbs comme date repère (idée de la fiche 08, il n'apparaît ici que dans la citation d'ouverture
+et en passant), ni la Moral Majority et la droite religieuse (fiche 16), ni les droits des femmes au travail (fiche 24).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-avortement',
+  titre=("L'avortement · Civilisation anglophone", "Abortion · Civilisation anglophone"),
+  og="L'avortement", photo=IM + 'avort-heros.webp', pays='États-Unis', accent='#c2447f', gauche=4,
+  desc=("Cours complet sur l'avortement aux États-Unis : Roe et Casey, les deux camps, l'amendement Hyde, les référendums depuis le Kansas, la pilule abortive, "
+        "un pays devenu patchwork de lois, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=76,
+  kick=('Civilisation anglophone · États-Unis · Fiche 29', 'Civilisation · United States · Fiche 29'),
+  h1=("L'avortement", 'Abortion'),
+  chapo=("L'avortement, ou interruption volontaire de grossesse, est l'une des questions qui divisent le plus les Américains. Depuis 2022, il n'existe plus de règle nationale : chaque État fixe la sienne, si bien qu'une femme peut avorter en <strong>Californie</strong> jusqu'à la viabilité du fœtus, mais presque jamais au <strong>Texas</strong>. Le sujet touche à la fois au <strong>droit</strong>, à la religion, à la santé et aux élections, et il revient à chaque campagne. Il pose une question de fond : <strong>qui doit décider</strong>, les juges, les élus, les électeurs ou chaque femme ?",
+         "Abortion, the voluntary termination of a pregnancy, is one of the issues that divide Americans the most. Since 2022 there has been no national rule: each state sets its own, so a woman can have an abortion in <strong>California</strong> up to fetal viability, but almost never in <strong>Texas</strong>. The issue involves <strong>the law</strong>, religion, health and elections all at once, and it comes back in every campaign. It raises a basic question: <strong>who should decide</strong>, judges, lawmakers, voters or each woman?"),
+  quote=("« Il est temps d'écouter la Constitution et de rendre la question de l'avortement aux représentants élus du <span style=\"white-space: nowrap\">peuple. »</span>",
+         "“It is time to heed the Constitution and return the issue of abortion to the people's elected <span style=\"white-space: nowrap\">representatives.”</span>"),
+  qsrc=("Samuel Alito, juge à la Cour suprême, arrêt Dobbs v. Jackson Women's Health Organization, 24 juin 2022 (traduit)",
+        "Samuel Alito, Supreme Court justice, Dobbs v. Jackson Women's Health Organization, 24 June 2022"),
+  img=IM + 'avort-heros.webp',
+  alt=("Une foule de manifestantes brandit des pancartes roses et bleues pour le droit à l'avortement, devant des immeubles", "A crowd of women holds pink and blue signs for abortion rights, in front of buildings"),
+  cap=("New York, 14 mai 2022 : manifestation « Bans Off Our Bodies » (« Pas touche à nos corps »), après la fuite du projet d'arrêt qui allait annuler Roe. Sur une pancarte : « L'avortement est un soin ».",
+       "New York, 14 May 2022: “Bans Off Our Bodies” demonstration, after the leak of the draft ruling that would overturn Roe. On one sign: “Abortion is health care”."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un droit né des juges", "A right born of judges"), ("Aucune loi nationale n'a jamais garanti l'avortement : un arrêt l'a créé en 1973, un arrêt l'a rendu aux États en 2022.", "No national law has ever guaranteed abortion: a ruling created it in 1973, a ruling handed it back to the states in 2022.")),
+    (("Deux camps, deux valeurs", "Two camps, two values"), ("La vie du fœtus et la liberté de la femme sont deux valeurs que chaque camp juge absolues : le conflit ne s'use pas, et il se joue sur l'argent, le vote et la poste.", "The life of the fetus and the freedom of the woman are two values each camp judges absolute: the conflict does not wear out, and it plays out over money, votes and the mail.")),
+    (("Un pays patchwork", "A patchwork country"), ("Les électeurs protègent souvent le droit par référendum, les États interdisent ou protègent, et la pilule abortive fait circuler l'avortement d'un État à l'autre.", "Voters often protect the right by referendum, states ban or protect, and the abortion pill makes abortion travel from state to state.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Un droit né des juges, jamais inscrit dans une loi", "A right born of judges, never written into law"),
+  subs=[
+    (("Roe déduit l'avortement du droit à la vie privée", "Roe derives abortion from the right to privacy"),
+     ["Pendant un demi-siècle, aucune loi ne garantit l'avortement : c'est la Cour suprême qui le déduit de la Constitution, en jugeant qu'il relève de la <strong>vie privée</strong>. Elle le fait dans le procès de « Jane Roe », une Texane enceinte qui, par la voix de deux jeunes avocates, attaque en 1970 la loi de son État. Le 22 janvier 1973, par sept voix contre deux, l'arrêt <strong>Roe v. Wade</strong>, écrit par le juge Harry Blackmun, annule cette loi. Un droit né d'un arrêt est <strong>fragile</strong>.",
+      "For half a century no law guarantees abortion: it is the Supreme Court that derives it from the Constitution, ruling that it falls under <strong>privacy</strong>. It does so in the case of “Jane Roe”, a pregnant Texan who, through two young lawyers, challenges her state's law in 1970. On 22 January 1973, by seven votes to two, <strong>Roe v. Wade</strong>, written by Justice Harry Blackmun, strikes down that law. A right born of a ruling is <strong>fragile</strong>."]),
+    (("Casey en 1992 permet les limites qui ne sont pas excessives", "Casey in 1992 allows limits that are not excessive"),
+     ["Le 29 juin 1992, l'arrêt <strong>Planned Parenthood v. Casey</strong> maintient le droit, mais change la règle : les États peuvent le limiter, tant qu'ils n'imposent pas une <strong>« charge excessive »</strong> (undue burden) aux femmes. Délais d'attente, consentement des parents pour les mineures, informations imposées avant l'acte : de nombreuses limites passent ce test. Le droit existe donc, mais sa portée dépend d'un critère que chaque tribunal interprète à sa manière.",
+      "On 29 June 1992 <strong>Planned Parenthood v. Casey</strong> upholds the right but changes the rule: states may limit it, as long as they do not impose an <strong>“undue burden”</strong> on women. Waiting periods, parental consent for minors, information required before the procedure: many limits pass this test. The right therefore exists, but its reach depends on a standard that each court interprets in its own way."]),
+    (("Le Congrès n'a jamais tranché la question", "Congress has never settled the question"),
+     ["Le Congrès, lui, a toujours laissé la question aux juges. Quand il tente enfin de la trancher, il échoue : le <strong>Women's Health Protection Act</strong>, qui voulait garantir l'avortement dans tout le pays, est voté par la Chambre en septembre 2021, puis bloqué au Sénat le 11 mai 2022, faute des soixante voix nécessaires pour passer l'obstruction. <strong>Faute de loi</strong>, l'avortement reste suspendu à la composition de la Cour : changer ses juges suffit à changer le droit.",
+      "Congress, for its part, has always left the question to judges. When it finally tries to settle it, it fails: the <strong>Women's Health Protection Act</strong>, which would have guaranteed abortion across the country, is passed by the House in September 2021, then blocked in the Senate on 11 May 2022, short of the sixty votes needed to overcome the filibuster. <strong>For lack of a law</strong>, abortion remains hostage to the make-up of the Court: changing its judges is enough to change the right."]),
+  ],
+  side=[
+    ('fig', IM + 'avort-roe-2.webp', ("Norma McCorvey et Gloria Allred posent sur les marches de la Cour suprême, avec un grand panneau « Keep abortion legal »", "Norma McCorvey and Gloria Allred pose on the Supreme Court steps, with a large “Keep abortion legal” sign"),
+       ("Washington, 1989 : Norma McCorvey, la « Jane Roe » de l'arrêt de 1973, et son avocate Gloria Allred devant la Cour suprême.", "Washington, 1989: Norma McCorvey, the “Jane Roe” of the 1973 ruling, and her lawyer Gloria Allred outside the Supreme Court.")),
+    ('pers', IM + 'avort-portrait-blackmun.webp', ("Portrait de Harry Blackmun", "Portrait of Harry Blackmun"),
+       ("<b>Harry Blackmun</b>, juge à la Cour suprême, 1908-1999", "<b>Harry Blackmun</b>, Supreme Court justice, 1908-1999")),
+    ('lignes', ("Le vote du Women's Health Protection Act au Sénat, 11 mai 2022", "The Women's Health Protection Act vote in the Senate, 11 May 2022"),
+       [(("Pour", "For"), ("49", "49"), 82, '#14213d'),
+        (("Contre", "Against"), ("51", "51"), 85, '#b3282d'),
+        (("Voix requises", "Votes required"), ("60", "60"), 100, '#9db4de')],
+       ("Sénat des États-Unis", "United States Senate")),
+  ],
+  ret=("Roe en 1973 et Casey en 1992 ont fait de l'avortement un droit des juges : sans loi nationale, il dépend de la composition de la Cour.",
+       "Roe in 1973 and Casey in 1992 made abortion a right of judges: without a national law, it depends on the make-up of the Court."),
+),
+dict(
+  t=("Deux camps, deux valeurs que chacun juge absolues", "Two camps, two values each judges absolute"),
+  subs=[
+    (("Chaque camp défend ce qu'il juge essentiel", "Each camp defends what it deems essential"),
+     ["Les deux camps ne parlent pas de la même chose. Pour les uns, il s'agit d'un être humain à protéger, pour les autres, d'une femme qui doit <strong>rester maîtresse de sa vie</strong> : aucune des deux positions ne peut céder sans trahir ce qu'elle juge essentiel. C'est pourquoi le conflit ne s'apaise pas avec le temps, et que chaque camp s'organise pour <strong>durer</strong>. D'un côté, on se dit « pour la vie » (pro-life), de l'autre « pour le droit de choisir » (pro-choice) : chacun choisit le mot qui lui donne raison.",
+      "The two camps are not talking about the same thing. For some, it is a human being to protect, for others a woman who must <strong>remain in charge of her life</strong>: neither position can yield without betraying what it deems essential. This is why the conflict does not fade with time, and each camp organises to <strong>endure</strong>. One side calls itself “pro-life”, the other “pro-choice”: each picks the word that proves it right."]),
+    (("La Marche pour la vie fait d'un rituel un rendez-vous politique", "The March for Life turns a ritual into a political event"),
+     ["Le camp opposé à l'avortement le montre dès 1974 avec la <strong>Marche pour la vie</strong>, que l'avocate catholique Nellie Gray organise à Washington un an après l'arrêt Roe. Chaque année, à la même date, la foule défile jusqu'à la Cour suprême. En 2020, Donald Trump s'adresse en personne aux manifestants, une première pour un président en exercice : un <strong>rituel militant</strong> est devenu un rendez-vous politique.",
+      "The anti-abortion camp shows it from 1974 with the <strong>March for Life</strong>, which the Catholic lawyer Nellie Gray organises in Washington a year after Roe. Each year, on the same date, the crowd marches to the Supreme Court. In 2020 Donald Trump addresses the marchers in person, a first for a sitting president: an <strong>activist ritual</strong> has become a political event."]),
+    (("L'opinion est favorable au droit, mais les partis s'éloignent", "Opinion favours the right, but the parties drift apart"),
+     ["Une majorité d'Américains veut que l'avortement soit légal dans la plupart des cas, mais cette moyenne cache une <strong>fracture partisane</strong> : l'écart entre démocrates et républicains a doublé depuis 2007. Chaque parti est désormais prisonnier de sa base, et aucun n'a intérêt à céder du terrain. Le sujet ne se règle donc pas par le compromis, parce que les électeurs les plus mobilisés ne le veulent pas : <strong>chaque campagne rouvre le débat</strong>.",
+      "A majority of Americans want abortion to be legal in most cases, but this average hides a <strong>partisan divide</strong>: the gap between Democrats and Republicans has doubled since 2007. Each party is now a prisoner of its base, and none has an interest in giving ground. The issue is therefore not settled by compromise, because the most mobilised voters do not want it: <strong>each campaign reopens the debate</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'avort-marche-2.webp', ("De jeunes manifestants en sweats rouges, assis sur l'herbe du Mall, pendant un rassemblement", "Young demonstrators in red sweatshirts sitting on the Mall's grass during a rally"),
+       ("Washington, 19 janvier 2018 : le rassemblement de la 45e Marche pour la vie, contre l'avortement.", "Washington, 19 January 2018: the rally of the 45th March for Life, against abortion.")),
+    ('pers', IM + 'avort-portrait-gray.webp', ("Portrait de Nellie Gray", "Portrait of Nellie Gray"),
+       ("<b>Nellie Gray</b>, avocate et militante, 1924-2012", "<b>Nellie Gray</b>, lawyer and activist, 1924-2012")),
+    ('lignes', ("Pour un avortement légal, 2026", "For legal abortion, 2026"),
+       [(("Tous les Américains", "All Americans"), ("60 %", "60%"), 60, '#9db4de'),
+        (("Démocrates", "Democrats"), ("84 %", "84%"), 84, '#14213d'),
+        (("Républicains", "Republicans"), ("36 %", "36%"), 36, '#b3282d')],
+       ("Pew Research Center, 12 mars 2026", "Pew Research Center, 12 March 2026")),
+  ],
+  ret=("Vie du fœtus contre liberté de la femme : chaque camp juge sa valeur absolue, et les partis s'éloignent sur la question.",
+       "The life of the fetus against the woman's freedom: each camp judges its value absolute, and the parties drift apart on the question."),
+),
+dict(
+  t=("Un droit ne vaut rien sans argent", "A right is worth nothing without money"),
+  subs=[
+    (("L'amendement Hyde interdit à Medicaid de payer l'avortement", "The Hyde Amendment bars Medicaid from paying for abortion"),
+     ["Reconnaître un droit ne dit pas qui paie. Le 30 septembre 1976, le Congrès, qui passe outre le veto du président Ford sur la loi de finances, interdit à <strong>Medicaid</strong>, l'assurance santé des plus modestes, de payer l'avortement, sauf pour sauver la vie de la femme (puis en cas de viol ou d'inceste). Son auteur, <strong>Henry Hyde</strong>, ne cache pas qu'il veut réduire le nombre d'avortements par ce moyen. L'amendement est renouvelé chaque année depuis.",
+      "Recognising a right does not say who pays. On 30 September 1976 Congress, overriding President Ford's veto of the spending bill, bars <strong>Medicaid</strong>, the health insurance of the poorest, from paying for abortion, except to save the woman's life (later also in cases of rape or incest). Its author, <strong>Henry Hyde</strong>, makes no secret of wanting to reduce the number of abortions by this means. The amendment has been renewed every year since."]),
+    (("La Cour valide la règle : un droit n'oblige pas à le financer", "The Court upholds the rule: a right does not oblige funding it"),
+     ["Le 30 juin 1980, l'arrêt <strong>Harris v. McRae</strong>, par cinq voix contre quatre, valide la règle : un droit, dit la Cour, n'oblige pas l'État à <strong>financer</strong> son exercice. La règle frappe d'abord les plus pauvres, mais elle n'est pas uniforme : une partie des États, dont la Californie et New York, paient l'avortement avec leur propre argent et couvrent donc les patientes de Medicaid. Selon sa résidence, une femme au revenu identique voit sa couverture changer.",
+      "On 30 June 1980 <strong>Harris v. McRae</strong>, by five votes to four, upholds the rule: a right, says the Court, does not oblige the state to <strong>fund</strong> its exercise. The rule hits the poorest first, but it is not uniform: some states, California and New York among them, pay for abortion with their own money and so cover Medicaid patients. Depending on where she lives, a woman with the same income sees her coverage change."]),
+    (("Planned Parenthood est privé de fonds fédéraux en 2025", "Planned Parenthood loses federal funds in 2025"),
+     ["Le 4 juillet 2025, la loi budgétaire dite « <strong>One Big Beautiful Bill Act</strong> » prive Planned Parenthood, le plus grand réseau de cliniques du pays, des remboursements de Medicaid pendant un an. Ces fonds ne payaient pas l'avortement, mais d'autres soins, comme la contraception et les dépistages : une vingtaine de cliniques ferment, selon un rapport démocrate et NPR, près de trente selon Planned Parenthood. <strong>L'argent devient une arme</strong> pour réduire l'accès, sans rien interdire.",
+      "On 4 July 2025 the budget law known as the “<strong>One Big Beautiful Bill Act</strong>” strips Planned Parenthood, the country's largest network of clinics, of Medicaid reimbursements for a year. These funds did not pay for abortion, but for other care, such as contraception and screenings: about twenty clinics close, according to a Democratic report and NPR, nearly thirty according to Planned Parenthood. <strong>Money becomes a weapon</strong> to reduce access, without banning anything."]),
+  ],
+  side=[
+    ('fig', IM + 'avort-planning-2.webp', ("Des manifestantes tiennent des pancartes roses « Stand with Planned Parenthood » et « Don't take away my birth control »", "Demonstrators hold pink signs “Stand with Planned Parenthood” and “Don't take away my birth control”"),
+       ("New York, 26 février 2011 : rassemblement de soutien au Planned Parenthood, menacé de perdre ses fonds fédéraux. Sur les pancartes : « Je soutiens Planned Parenthood », « Ne m'enlevez pas ma contraception ».", "New York, 26 February 2011: rally in support of Planned Parenthood, threatened with losing its federal funds. On the signs: “Stand with Planned Parenthood”, “Don't take away my birth control”.")),
+    ('pers', IM + 'avort-portrait-hyde.webp', ("Portrait de Henry Hyde", "Portrait of Henry Hyde"),
+       ("<b>Henry Hyde</b>, représentant républicain de l'Illinois, 1924-2007", "<b>Henry Hyde</b>, Republican representative from Illinois, 1924-2007")),
+    ('texte', ("Un amendement renouvelé chaque année", "An amendment renewed every year"),
+       [("L'amendement Hyde n'est pas une loi permanente : il est ajouté chaque année à la loi de finances, ce qui en fait un enjeu de chaque budget.", "The Hyde Amendment is not a permanent law: it is added every year to the spending bill, making it an issue in every budget.")],
+       ("Congrès", "Congress")),
+  ],
+  ret=("Sans argent public, un droit reste théorique : Hyde, McRae et la fin des fonds de Planned Parenthood réduisent l'accès sans rien interdire.",
+       "Without public money a right stays theoretical: Hyde, McRae and the end of Planned Parenthood's funds reduce access without banning anything."),
+),
+dict(
+  t=("Les électeurs protègent le droit quand on leur demande", "Voters protect the right when asked"),
+  subs=[
+    (("Au Kansas, un État conservateur refuse de retirer le droit", "In Kansas, a conservative state refuses to remove the right"),
+     ["Les élus et les électeurs ne votent pas toujours dans le même sens. Au Kansas, l'amendement qui aurait <strong>retiré le droit à l'avortement</strong> de la Constitution de l'État est mis aux voix en août 2022, quelques semaines après la fin de Roe. Dans un État où les républicains dominent, il est rejeté nettement, avec une forte participation : les électeurs ont refusé ce que leurs élus avaient proposé.",
+      "Lawmakers and voters do not always vote the same way. In Kansas, the amendment that would have <strong>removed the right to abortion</strong> from the state constitution is put to a vote in August 2022, a few weeks after the end of Roe. In a state dominated by Republicans, it is clearly rejected, with high turnout: voters refused what their lawmakers had proposed."]),
+    (("Sept référendums sur dix tournent en faveur du droit en 2024", "Seven of ten referendums favour the right in 2024"),
+     ["Le mouvement s'étend. Le 5 novembre 2024, <strong>sept des dix référendums</strong> sur l'avortement tournent en faveur du droit. Les règles du vote comptent presque autant que les opinions : en Floride, l'amendement 4 recueille plus de la moitié des voix, mais la Constitution de l'État exige <strong>les trois cinquièmes</strong> pour être modifiée, et il échoue. En Ohio, en 2023, une majorité simple suffit. Chaque État fixe son propre seuil, qui facilite ou bloque le choix du peuple.",
+      "The movement spreads. On 5 November 2024 <strong>seven of the ten referendums</strong> on abortion go in favour of the right. Voting rules matter almost as much as opinions: in Florida, Amendment 4 wins more than half the votes, but the state constitution requires <strong>three fifths</strong> to be amended, and it fails. In Ohio, in 2023, a simple majority is enough. Each state sets its own threshold, which eases or blocks the people's choice."]),
+    (("En 2026, le Missouri refuse de revenir en arrière", "In 2026, Missouri refuses to go back"),
+     ["Le 3 novembre 2026, au Missouri, l'amendement 3, qui voulait abroger celui de 2024 sur l'avortement, est rejeté par environ <strong>55 %</strong> des voix. Les électeurs d'un État conservateur refusent donc deux fois un retour en arrière. L'initiative populaire devient un nouveau champ de bataille : les élus conservateurs tentent d'en <strong>durcir les conditions</strong>.",
+      "On 3 November 2026, in Missouri, Amendment 3, which would have repealed the 2024 one on abortion, is rejected by about <strong>55%</strong> of the vote. Voters in a conservative state therefore refuse a rollback twice. The popular initiative becomes a new battlefield: conservative lawmakers try to <strong>tighten its conditions</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'avort-viera-2.webp', ("Un rassemblement de manifestants au bord d'un carrefour, sous un ciel bleu, en Floride", "A gathering of demonstrators at the edge of a crossroads, under a blue sky, in Florida"),
+       ("Viera (Floride), 14 mai 2022 : rassemblement « Bans Off Our Bodies » pour le droit à l'avortement, au bord d'un carrefour.", "Viera (Florida), 14 May 2022: “Bans Off Our Bodies” rally for abortion rights, at the edge of a crossroads.")),
+    ('lignes', ("Résultat des référendums sur l'avortement : part du oui", "Abortion referendums: share of yes votes"),
+       [(("Kansas, 2 août 2022 (part du non)", "Kansas, 2 August 2022 (share of no)"), ("58,97 %", "58.97%"), 59, '#14213d'),
+        (("Ohio, 7 novembre 2023", "Ohio, 7 November 2023"), ("56,78 %", "56.78%"), 57, '#14213d'),
+        (("Floride, 5 novembre 2024 (60 % requis)", "Florida, 5 November 2024 (60% required)"), ("57,17 %", "57.17%"), 57, '#b3282d')],
+       ("Ballotpedia", "Ballotpedia")),
+  ],
+  ret=("Au Kansas, en Ohio ou au Missouri, les électeurs protègent le droit à l'avortement, mais les seuils de vote de chaque État décident du résultat.",
+       "In Kansas, Ohio or Missouri, voters protect abortion rights, but each state's voting thresholds decide the outcome."),
+),
+dict(
+  t=("La pilule abortive déplace la bataille vers la poste", "The abortion pill moves the battle to the mail"),
+  subs=[
+    (("Les femmes cherchent un autre chemin, qui passe par la boîte aux lettres", "Women seek another path, one that goes through the mailbox"),
+     ["Quand les cliniques ferment, les femmes cherchent un autre chemin, et celui-ci passe par la <strong>boîte aux lettres</strong>. La téléconsultation, une pilule prescrite en ligne et envoyée par courrier, représente désormais une part croissante des avortements, et la quasi-totalité de ceux qui ont lieu dans les États qui l'interdisent. Les médecins s'appuient sur des <strong>lois bouclier</strong> de leur État, qui les protègent des poursuites venues d'ailleurs. Le nombre d'avortements ne baisse pas : il augmente.",
+      "When clinics close, women look for another path, and this one goes through the <strong>mailbox</strong>. Telehealth, a pill prescribed online and sent by mail, now accounts for a growing share of abortions, and almost all of those that take place in states that ban it. Doctors rely on their state's <strong>shield laws</strong>, which protect them from lawsuits coming from elsewhere. The number of abortions is not falling: it is rising."]),
+    (("La justice attaque la pilule, la Cour suprême la maintient", "Courts attack the pill, the Supreme Court keeps it"),
+     ["Les pilules abortives sont des médicaments approuvés, que la <strong>justice peut donc attaquer</strong> au nom de leur sécurité. En 2023, un juge conservateur du Texas, Matthew Kacsmaryk, suspend l'autorisation de la mifépristone ; le 13 juin 2024, la Cour suprême écarte la plainte à l'unanimité, car les médecins qui l'ont déposée n'ont <strong>subi aucun préjudice</strong> personnel. Le 14 mai 2026, elle suspend aussi une décision qui imposait de remettre la pilule en personne : la téléconsultation continue pendant la procédure.",
+      "Abortion pills are approved drugs, which <strong>courts can therefore attack</strong> in the name of their safety. In 2023 a conservative judge in Texas, Matthew Kacsmaryk, suspends the approval of mifepristone; on 13 June 2024 the Supreme Court dismisses the suit unanimously, because the doctors who filed it had <strong>suffered no personal harm</strong>. On 14 May 2026 it also suspends a decision that required the pill to be handed over in person: telehealth continues during the proceedings."]),
+    (("Un État inculpe un médecin d'un autre État", "One state indicts a doctor from another state"),
+     ["La bataille se joue aussi entre les États : un médecin installé dans un État protecteur peut prescrire à une patiente d'un État qui interdit. En 2025, la <strong>Louisiane inculpe une médecin de New York</strong>, Margaret Carpenter, qui a envoyé des pilules à une adolescente. La gouverneure de New York, Kathy Hochul, refuse de la livrer, en vertu d'une loi bouclier, par un « ni maintenant, ni jamais ». Chaque État protège ses règles, et la <strong>frontière</strong> décide du droit.",
+      "The battle is also fought between states: a doctor based in a protective state can prescribe to a patient in a state that bans abortion. In 2025 <strong>Louisiana indicts a New York doctor</strong>, Margaret Carpenter, who sent pills to a teenager. New York's governor, Kathy Hochul, refuses to hand her over, under a shield law, with a “not now, not ever”. Each state protects its rules, and the <strong>border</strong> decides the law."]),
+  ],
+  side=[
+    ('fig', IM + 'avort-pilule-2.webp', ("La boîte rouge et blanche d'un kit « AntiPREG » et sa plaquette de comprimés sur un fond violet", "The red and white box of an “AntiPREG” kit and its blister pack of tablets on a purple background"),
+       ("Un kit générique fabriqué en Inde, photographié en 2025 : mifépristone et misoprostol.", "A generic kit made in India, photographed in 2025: mifepristone and misoprostol.")),
+    ('lignes', ("Avortements par téléconsultation", "Abortions by telehealth"),
+       [(("Tout le pays, déc. 2025", "Nationwide, Dec. 2025"), ("29 %", "29%"), 29, '#14213d'),
+        (("États qui l'interdisent", "Ban states"), ("97 à 100 %", "97 to 100%"), 100, '#b3282d')],
+       ("#WeCount, 10 juin 2026", "#WeCount, 10 June 2026")),
+    ('lignes', ("Avortements par mois en moyenne", "Average abortions per month"),
+       [(("2023", "2023"), ("85 780", "85,780"), 91, '#9db4de'),
+        (("2025", "2025"), ("93 900", "93,900"), 100, '#14213d')],
+       ("#WeCount", "#WeCount")),
+  ],
+  ret=("Quand les cliniques ferment, la pilule passe par la poste : la justice l'attaque, la Cour suprême la maintient, et les États s'affrontent.",
+       "When clinics close, the pill goes through the mail: courts attack it, the Supreme Court keeps it, and states clash."),
+),
+dict(
+  t=("Un pays patchwork : la frontière décide du droit", "A patchwork country: the border decides the law"),
+  subs=[
+    (("Près de vingt États interdisent ou limitent très fortement", "Nearly twenty states ban or sharply limit"),
+     ["Depuis la fin de Roe, il n'existe plus de règle nationale. D'après le suivi de la fondation KFF, près d'une vingtaine d'États interdisent l'avortement ou le limitent aux premières semaines, avec des exceptions souvent <strong>très étroites</strong>. Le Texas montre la voie : sa loi SB 8, en vigueur le 1er septembre 2021, interdit l'avortement vers six semaines et laisse de <strong>simples citoyens</strong> poursuivre ceux qui aident, et la Cour suprême refuse de la suspendre.",
+      "Since the end of Roe there is no national rule. According to the KFF foundation's tracker, nearly twenty states ban abortion or limit it to the first weeks, with exceptions often <strong>very narrow</strong>. Texas shows the way: its law SB 8, in force on 1 September 2021, bans abortion at about six weeks and lets <strong>ordinary citizens</strong> sue those who help, and the Supreme Court refuses to suspend it."]),
+    (("À l'autre bout du pays, d'autres États protègent le droit", "At the other end of the country, other states protect the right"),
+     ["À l'autre bout, des États comme la Californie garantissent l'avortement jusqu'à la viabilité du fœtus, par la loi ou par leur Constitution, et se dotent de lois bouclier qui protègent les médecins soignant des patientes venues d'ailleurs. Une femme qui veut avorter peut donc <strong>voyager</strong> : l'avortement ne disparaît pas, il se déplace.",
+      "At the other end, states such as California guarantee abortion up to fetal viability, by law or by their constitution, and adopt shield laws that protect doctors treating patients from elsewhere. A woman who wants an abortion can therefore <strong>travel</strong>: abortion does not disappear, it moves."]),
+    (("Juges, élus et électeurs : personne n'a le dernier mot", "Judges, lawmakers and voters: nobody has the last word"),
+     ["Qui doit décider ? Trois réponses coexistent. Les <strong>juges</strong> ont créé le droit en 1973, puis l'ont rendu aux États. Les <strong>élus</strong> n'ont jamais voté de loi nationale et laissent chaque législature trancher. Les <strong>électeurs</strong>, par référendum, protègent souvent le droit, à rebours de leurs élus. Aucune ne s'impose : <strong>la question reste ouverte</strong>.",
+      "Who should decide? Three answers coexist. <strong>Judges</strong> created the right in 1973, then handed it back to the states. <strong>Lawmakers</strong> have never passed a national law and leave each legislature to decide. <strong>Voters</strong>, by referendum, often protect the right, against their lawmakers. None prevails: <strong>the question remains open</strong>."]),
+  ],
+  side=[
+    ('lignes', ("États selon leur règle sur l'avortement, octobre 2026", "States by their abortion rule, October 2026"),
+       [(("Interdiction presque totale", "Near-total ban"), ("13", "13"), 13, '#b3282d'),
+        (("Limite entre 6 et 12 semaines", "Limit between 6 and 12 weeks"), ("6", "6"), 6, '#14213d'),
+        (("Autres États", "Other states"), ("31", "31"), 31, '#9db4de')],
+       ("KFF, 16 octobre 2026", "KFF, 16 October 2026")),
+    ('texte', ("Texas SB 8, un modèle d'application", "Texas SB 8, a model of enforcement"),
+       [("Au lieu de punir lui-même, l'État laisse n'importe quel citoyen poursuivre ceux qui aident une femme à avorter : il est donc plus difficile d'attaquer la loi devant un juge.", "Instead of punishing itself, the state lets any citizen sue those who help a woman have an abortion: the law is therefore harder to challenge before a judge.")],
+       ("Cour suprême, 2021", "Supreme Court, 2021")),
+  ],
+  ret=("Sans règle nationale, l'avortement dépend de l'adresse : trois acteurs, juges, élus et électeurs, s'affrontent et personne n'a le dernier mot.",
+       "Without a national rule, abortion depends on the address: three players, judges, lawmakers and voters, clash and nobody has the last word."),
+),
+]
+
+MOTS = [('pro-life', "opposé à l'avortement (« pour la vie »)"), ('pro-choice', 'pour le droit de choisir, favorable à l’avortement'), ('reproductive rights', 'les droits reproductifs'),
+        ('an abortion ban', "une interdiction de l'avortement"), ('fetal viability', 'la viabilité du fœtus'), ('to terminate a pregnancy', 'interrompre une grossesse'),
+        ('a ballot measure', 'une question soumise au vote des électeurs'), ('the abortion pill', 'la pilule abortive'), ('telehealth', 'la téléconsultation'),
+        ('a shield law', 'une loi bouclier, qui protège les médecins')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/abortion-usa-2026.html', img=A + '1abortion-usa-2026.webp',
+  alt=("Des manifestantes lèvent des pancartes pour le droit à l'avortement devant une grande banderole « Legal abortion on demand », dans une rue bordée de palmiers et de tours", "Demonstrators raise signs for abortion rights before a large “Legal abortion on demand” banner, on a street lined with palm trees and towers"),
+  meta=("États-Unis · avril 2026", "United States · April 2026"),
+  titre=("La question de l'avortement aux États-Unis : de Roe v. Wade à l'ère post-Dobbs", "The abortion question in the United States: from Roe v. Wade to the post-Dobbs era"),
+  resume=("De Roe en 1973 à Casey en 1992, la Cour a protégé ce droit, puis l'a rendu aux États : le pays est devenu un <strong>patchwork</strong> de lois, et la question reste l'une des plus <strong>clivantes</strong>.",
+          "From Roe in 1973 to Casey in 1992, the Court protected this right, then handed it back to the states: the country has become a <strong>patchwork</strong> of laws, and the issue remains one of the most <strong>divisive</strong>."))
+
+SOURCES = [
+  (("16 oct. 2026", "16 Oct. 2026"), 'KFF', '#e3f1f0', '#0f6b66',
+   ("<strong>13 États</strong> interdisent l'avortement et 6 le limitent entre 6 et 12 semaines, avec des exceptions souvent <strong>très étroites</strong>.",
+    "<strong>13 states</strong> ban abortion and 6 limit it between 6 and 12 weeks, with exceptions often <strong>very narrow</strong>."),
+   'https://www.kff.org/womens-health-policy/exceptions-in-state-abortion-bans-and-early-gestational-limits/', ("KFF : Exceptions to state abortion bans", "KFF: Exceptions to state abortion bans")),
+  (("10 juin 2026", "10 June 2026"), 'Society of Family Planning', '#fbe6f0', '#a3245e',
+   ("<strong>1,13 million</strong> d'avortements en 2025, dont plus de la moitié des téléconsultations sous <strong>lois bouclier</strong>.",
+    "<strong>1.13 million</strong> abortions in 2025, more than half of the telehealth ones under <strong>shield laws</strong>."),
+   'https://societyfp.org/research/wecount/wecount-december-2025-data/', ("Society of Family Planning : #WeCount report, 2025", "Society of Family Planning: #WeCount report, 2025")),
+  (("12 mars 2026", "12 Mar. 2026"), 'Pew Research Center', '#e6eef9', '#1f4e96',
+   ("<strong>60 %</strong> des Américains veulent un avortement légal dans la plupart des cas, mais le soutien recule chez les <strong>républicains</strong>.",
+    "<strong>60%</strong> of Americans want abortion legal in most cases, but support is falling among <strong>Republicans</strong>."),
+   'https://www.pewresearch.org/politics/2026/03/12/majority-of-americans-continue-to-say-abortion-should-be-legal-in-all-or-most-cases/', ("Pew : most Americans still back legal abortion", "Pew: most Americans still back legal abortion")),
+]

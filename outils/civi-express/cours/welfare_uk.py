@@ -1,0 +1,215 @@
+"""Cours complet « Le Welfare State et l'austérité » (fiche 24 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py welfare_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : le rapport Beveridge (1942) et la naissance de l'État-providence (5 juillet 1948), l'austérité de 2010, l'Universal Credit (2013), la fronde travailliste de 2025 sur les aides au handicap et le rapport Timms (2026), la dépense sociale et les retraites.
+Ne reprend rien de la fiche 23 (pauvreté : Rowntree, banques alimentaires, limite des deux enfants, bouclier énergétique), ni de la fiche 03 (rupture de Thatcher avec le consensus), ni de la fiche 04 (salaire minimum). Laisse la création du NHS à la fiche 26 et le logement à la fiche 25.
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='le-welfare-state-et-l-austerite', dossier='royaume-uni',
+  titre=("Le Welfare State et l'austérité · Civilisation anglophone", "The welfare state and austerity · English-speaking civilisation"),
+  og="Le Welfare State et l'austérité", photo=IM + 'welfare-marche-alternative-2011.webp', pays='Royaume-Uni', accent='#3b6b4f', gauche=4,
+  desc=("Cours complet sur l'État-providence britannique : du rapport Beveridge à l'austérité de 2010 et au rapport Timms de 2026, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=50,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 24', 'Civilisation · United Kingdom · Fiche 24'),
+  h1=("Le Welfare State et l'austérité", 'The welfare state and austerity'),
+  chapo=("Le Royaume-Uni passe pour le pays de naissance de l'<strong>État-providence</strong> moderne. Le rapport Beveridge de 1942 promet de protéger chacun « du berceau à la tombe », et la loi de 1948 met fin à des siècles de loi sur les pauvres. Mais depuis 2010, l'austérité et la réforme des aides ont transformé ce système, et les débats sur le handicap et les prestations en font en 2026 l'un des sujets les plus disputés.",
+         "The United Kingdom is regarded as the birthplace of the modern <strong>welfare state</strong>. The 1942 Beveridge report promises to protect everyone “from the cradle to the grave”, and the 1948 law ends centuries of Poor Law. But since 2010 austerity and the reform of benefits have transformed this system, and the debates on disability and benefits make it in 2026 one of the most disputed subjects."),
+  quote=("« Un moment révolutionnaire de l'histoire du monde est un temps pour les révolutions, non pour le <span style=\"white-space: nowrap\">rapiéçage. »</span>",
+         "“A revolutionary moment in the world's history is a time for revolutions, not for <span style=\"white-space: nowrap\">patching.”</span>"),
+  qsrc=("William Beveridge, rapport sur l'assurance sociale, décembre 1942 (traduit)", "William Beveridge, report on social insurance, December 1942"),
+  img=IM + 'welfare-affiche-beveridge-1944.webp', pos='50% 30%',
+  alt=("Affiche en noir et blanc titrée « Demand the Beveridge Plan », avec une liste des prestations promises sur des panneaux en forme de flèches", "Black and white poster titled “Demand the Beveridge Plan”, with a list of promised benefits on arrow-shaped panels"),
+  cap=("1944 : affiche de la Social Security League qui demande d'appliquer le plan Beveridge et énumère les aides promises.", "1944: Social Security League poster demanding that the Beveridge Plan be applied and listing the promised benefits."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Un plan de guerre devenu loi", "A wartime plan turned into law"), ("Le rapport Beveridge de 1942 est appliqué par Attlee, et la loi du 5 juillet 1948 termine la loi sur les pauvres.", "The 1942 Beveridge report is applied by Attlee, and the law of 5 July 1948 ends the Poor Law.")),
+    (("Un système moins généreux", "A less generous system"), ("Dès l'origine, l'État-providence reste plus prudent que le plan, puis l'austérité de 2010 gèle et plafonne les aides.", "From the start the welfare state is more cautious than the plan, then 2010 austerity freezes and caps benefits.")),
+    (("Un débat qui revient", "A debate that returns"), ("L'Universal Credit, le handicap et le rapport Timms montrent que la question de savoir qui aide qui n'est jamais réglée.", "Universal Credit, disability and the Timms report show that the question of who helps whom is never settled.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Beveridge et les cinq géants", "Beveridge and the five giants"),
+  subs=[
+    (("Un rapport de guerre devenu best-seller", "A wartime report that becomes a best-seller"),
+     ["Au cœur de la guerre, le gouvernement charge l'économiste libéral William Beveridge de revoir les assurances sociales. Son rapport, publié début décembre 1942, désigne cinq « géants » à abattre : le besoin, la maladie, l'ignorance, la misère du logement et l'oisiveté. Le public fait la queue pour l'acheter, et plus de 600 000 exemplaires du rapport et de ses résumés se vendent.",
+      "In the middle of the war, the government asks the liberal economist William Beveridge to review social insurance. His report, published in early December 1942, names five “giants” to be slain: want, disease, ignorance, squalor and idleness. The public queues to buy it, and more than 600,000 copies of the report and its summaries are sold."]),
+    (("Une assurance du berceau à la tombe", "Insurance from the cradle to the grave"),
+     ["Le projet repose sur l'<strong>assurance nationale</strong> : chacun cotise, et chacun est couvert contre le chômage, la maladie et la vieillesse, « du berceau à la tombe ». Les prestations sont forfaitaires, les mêmes pour tous, et visent à garantir un minimum national sous lequel personne ne doit tomber. L'idée est simple, et c'est ce qui explique son immense succès populaire.",
+      "The project rests on <strong>national insurance</strong>: everyone contributes, and everyone is covered against unemployment, illness and old age, “from the cradle to the grave”. Benefits are flat-rate, the same for all, and aim to guarantee a national minimum below which no one should fall. The idea is simple, and that explains its huge popular success."]),
+    (("1943-1945 : le débat, puis la victoire d'Attlee", "1943-1945: the debate, then Attlee's victory"),
+     ["Le gouvernement de guerre accueille le rapport avec prudence. Lors du débat du 18 février 1943, un amendement travailliste en faveur de sa mise en œuvre immédiate est rejeté par 325 voix contre 119. En 1945, les <strong>travaillistes</strong> de Clement Attlee, qui promettent de l'appliquer, remportent 393 sièges et prennent le pouvoir.",
+      "The wartime government receives the report with caution. In the debate of 18 February 1943 a Labour amendment in favour of its immediate implementation is rejected by 325 votes to 119. In 1945 Clement Attlee's <strong>Labour</strong> party, which promises to apply it, wins 393 seats and takes power."]),
+  ],
+  side=[
+    ('fig', IM + 'welfare-beveridge-1943.webp', ("William Beveridge à son bureau devant une caricature de David Low sur son rapport", "William Beveridge at his desk in front of a David Low cartoon about his report"),
+       ("Oxford, 1943 : Beveridge dans son bureau d'University College.", "Oxford, 1943: Beveridge in his study at University College.")),
+    ('pers', IM + 'welfare-portrait-beveridge.webp', ("Portrait de William Beveridge", "Portrait of William Beveridge"),
+       ("<b>William Beveridge</b>, économiste libéral (1879-1963)", "<b>William Beveridge</b>, liberal economist (1879-1963)")),
+    ('lignes', ("Allocation par enfant, sauf l'aîné", "Allowance per child, except the eldest"),
+       [(("Demandée par Beveridge", "Asked for by Beveridge"), ("8 shillings", "8 shillings"), 100, '#3b6b4f'), (("Loi de 1945", "1945 law"), ("5 shillings", "5 shillings"), 63, '#8fb8a0')],
+       ("Hansard, Wikipédia", "Hansard, Wikipedia")),
+  ],
+  ret=("Le rapport Beveridge propose une sécurité du berceau à la tombe, et le Labour de 1945 se charge de la réaliser.",
+       "The Beveridge report proposes security from cradle to grave, and the Labour government of 1945 sets about delivering it."),
+),
+dict(
+  t=("5 juillet 1948 : la fin de la loi sur les pauvres", "5 July 1948: the end of the Poor Law"),
+  subs=[
+    (("Une loi sur les pauvres vieille de plusieurs siècles", "A Poor Law centuries old"),
+     ["Pendant des siècles, l'aide aux pauvres repose sur la loi sur les pauvres d'Élisabeth Ire. En 1834, une réforme applique le principe de « moindre éligibilité » : l'aide doit rester moins attrayante que le pire des emplois, et elle est donnée surtout dans les <strong>workhouses</strong>, des hospices-ateliers. Le mot reste associé à la honte, même après leur rebaptisation en 1930.",
+      "For centuries aid to the poor rests on Elizabeth I's Poor Law. In 1834 a reform applies the principle of “less eligibility”: aid must remain less attractive than the worst job, and it is given mostly in <strong>workhouses</strong>. The word remains associated with shame, even after they are renamed in 1930."]),
+    (("Le « jour désigné » : la naissance de l'État-providence", "The “appointed day”: the birth of the welfare state"),
+     ["Le 5 juillet 1948, le « jour désigné », le National Assistance Act entre en vigueur et met fin à la loi sur les pauvres, après plus de trois siècles. L'assurance nationale couvre désormais les grands risques de la vie, et une assistance nationale aide ceux qui n'ont pas cotisé. C'est l'acte de naissance de l'<strong>État-providence</strong> britannique, rendu possible par la victoire travailliste de 1945.",
+      "On 5 July 1948, the “appointed day”, the National Assistance Act comes into force and ends the Poor Law, after more than three centuries. National insurance now covers the great risks of life, and national assistance helps those who have not contributed. It is the birth certificate of the British <strong>welfare state</strong>, made possible by the Labour victory of 1945."]),
+    (("Un compromis plus prudent que le plan", "A compromise more cautious than the plan"),
+     ["Dès le départ, le système est plus prudent que le plan de Beveridge. Les allocations familiales de 1946 sont plus basses que celles qu'il demandait, et elles ne sont pas versées pour l'aîné des enfants. Le nouvel État-providence naît donc d'un <strong>compromis</strong>, entre la promesse d'un minimum national et les contraintes budgétaires d'un pays ruiné par la guerre.",
+      "From the start the system is more cautious than Beveridge's plan. The 1946 family allowances are lower than those he asked for, and they are not paid for the eldest child. The new welfare state is thus born of a <strong>compromise</strong>, between the promise of a national minimum and the budget constraints of a country ruined by war."]),
+  ],
+  side=[
+    ('fig', IM + 'welfare-attlee-george-vi-1945.webp', ("Clement Attlee aux côtés du roi George VI, devant le palais de Buckingham", "Clement Attlee beside King George VI, in front of Buckingham Palace"),
+       ("Buckingham, 26 juillet 1945 : Attlee aux côtés du roi, le jour de la victoire travailliste.", "Buckingham, 26 July 1945: Attlee beside the king, on the day of the Labour victory.")),
+    ('pers', IM + 'welfare-portrait-attlee.webp', ("Portrait de Clement Attlee", "Portrait of Clement Attlee"),
+       ("<b>Clement Attlee</b>, Premier ministre travailliste de 1945 à 1951", "<b>Clement Attlee</b>, Labour Prime Minister from 1945 to 1951")),
+    ('texte', ("Les allocations familiales", "Family allowances"),
+       [("Sanction royale le <b>15 juin 1945</b>, sous un gouvernement conservateur de transition ; premiers versements le <b>6 août 1946</b>.", "Royal assent on <b>15 June 1945</b>, under a caretaker Conservative government; first payments on <b>6 August 1946</b>.")],
+       ("Hansard, Wikipédia", "Hansard, Wikipedia")),
+  ],
+  ret=("La loi de 1948 abolit la loi sur les pauvres et fonde l'État-providence, au prix d'un compromis avec le plan.",
+       "The 1948 law abolishes the Poor Law and founds the welfare state, at the price of a compromise with the plan."),
+),
+dict(
+  t=("2010 : l'austérité", "2010: austerity"),
+  subs=[
+    (("Le budget du 22 juin 2010 inaugure l'austérité", "The budget of 22 June 2010 inaugurates austerity"),
+     ["Après la crise de 2008, la coalition de David Cameron et de Nick Clegg veut réduire le déficit. Le budget d'urgence du chancelier George Osborne, le 22 juin 2010, change l'indexation des aides, gèle certaines allocations pendant trois ans et plafonne l'aide au logement. Le mot d'ordre est l'<strong>austérité</strong>, et son slogan : « nous sommes tous dans le même bateau ».",
+      "After the 2008 crisis, the coalition of David Cameron and Nick Clegg wants to cut the deficit. Chancellor George Osborne's emergency budget, on 22 June 2010, changes the indexation of benefits, freezes some allowances for three years and caps housing aid. The watchword is <strong>austerity</strong>, and its slogan: “we are all in this together”."]),
+    (("Les « volets fermés » des allocataires", "The “closed blinds” of claimants"),
+     ["En octobre 2012, devant le congrès conservateur, Osborne oppose le travailleur qui voit les <strong>volets fermés</strong> de son voisin allocataire à celui qui se lève tôt. Le discours prépare de nouvelles coupes : une hausse des aides limitée à 1 % par an et la « bedroom tax », qui réduit l'aide au logement des allocataires jugés avoir une chambre en trop.",
+      "In October 2012, before the Conservative conference, Osborne contrasts the worker who sees his neighbour's <strong>closed blinds</strong>, a benefit claimant, with the one who gets up early. The speech prepares new cuts: a rise in benefits limited to 1% a year and the “bedroom tax”, which reduces housing aid for claimants judged to have a spare bedroom."]),
+    (("Un gel des aides qui dure quatre ans", "A freeze on benefits that lasts four years"),
+     ["À partir d'avril 2016, une loi gèle la plupart des aides des personnes en âge de travailler pour quatre ans, jusqu'en mars 2020. Un plafond limite aussi le total des aides qu'un foyer peut recevoir, fixé à 26 000 livres par an en 2013. Avec l'inflation, ces gels reviennent à une <strong>baisse réelle</strong>, que ressentent d'abord les familles les plus modestes.",
+      "From April 2016 a law freezes most working-age benefits for four years, until March 2020. A cap also limits the total benefits a household can receive, set at £26,000 a year in 2013. With inflation, these freezes amount to a <strong>real-terms cut</strong>, felt first by the most modest families."]),
+  ],
+  side=[
+    ('fig', IM + 'welfare-marche-alternative-2011.webp', ("Une foule de manifestants avec banderoles remontant une large avenue de Londres", "A crowd of protesters with banners walking up a wide London avenue"),
+       ("Londres, 26 mars 2011 : la « Marche pour l'alternative » remonte Whitehall.", "London, 26 March 2011: the “March for the Alternative” walks up Whitehall.")),
+    ('pers', IM + 'welfare-portrait-osborne.webp', ("Portrait de George Osborne", "Portrait of George Osborne"),
+       ("<b>George Osborne</b>, chancelier de l'Échiquier de 2010 à 2016", "<b>George Osborne</b>, Chancellor of the Exchequer from 2010 to 2016")),
+    ('texte', ("La « bedroom tax »", "The “bedroom tax”"),
+       [("En vigueur le <b>1er avril 2013</b> : aide réduite de <b>14 %</b> pour une chambre en trop, <b>25 %</b> pour deux ; <b>559 000</b> foyers touchés en mai 2013.", "In force on <b>1 April 2013</b>: aid cut by <b>14%</b> for one spare bedroom, <b>25%</b> for two; <b>559,000</b> households hit in May 2013.")],
+       ("JRF, Wikipédia", "JRF, Wikipedia")),
+  ],
+  ret=("L'austérité de 2010 ne supprime pas l'État-providence, mais elle gèle, plafonne et réduit des aides une à une.",
+       "The 2010 austerity does not abolish the welfare state, but it freezes, caps and cuts benefits one by one."),
+),
+dict(
+  t=("Universal Credit, une aide unique", "Universal Credit, a single benefit"),
+  subs=[
+    (("Six aides fusionnées en une", "Six benefits merged into one"),
+     ["Le Welfare Reform Act, qui reçoit la sanction royale le 9 mars 2012, crée l'<strong>Universal Credit</strong>, qui fusionne six aides en une seule. Son inspirateur est le ministre du Travail Iain Duncan Smith, ancien chef du Parti conservateur. Les premières demandes sont enregistrées le 29 avril 2013, à Ashton-under-Lyne, et la réforme s'étend ensuite à tout le pays.",
+      "The Welfare Reform Act, which receives royal assent on 9 March 2012, creates <strong>Universal Credit</strong>, which merges six benefits into one. Its inspirer is the Work and Pensions Secretary Iain Duncan Smith, a former Conservative leader. The first claims are registered on 29 April 2013, in Ashton-under-Lyne, and the reform then spreads across the country."]),
+    (("Le délai de cinq semaines et l'engagement", "The five-week wait and the commitment"),
+     ["L'Universal Credit est versé à terme échu : il faut compter un mois d'évaluation, plus sept jours, avant le premier paiement, car le montant dépend de ce qu'on a gagné pendant le mois. Ce <strong>délai de cinq semaines</strong> oblige à demander une avance, qu'il faut ensuite rembourser. En contrepartie, chaque allocataire signe un « claimant commitment », un engagement de chercher du travail sous peine de sanctions.",
+      "Universal Credit is paid in arrears: one must allow a month of assessment, plus seven days, before the first payment, because the amount depends on what the claimant earned during the month. This <strong>five-week wait</strong> forces claimants to ask for an advance, which must then be repaid. In return, each claimant signs a “claimant commitment”, an undertaking to look for work on pain of sanctions."]),
+    (("Duncan Smith démissionne, « Moi, Daniel Blake »", "Duncan Smith resigns, “I, Daniel Blake”"),
+     ["Le 18 mars 2016, Iain Duncan Smith démissionne pour protester contre de nouvelles coupes dans les aides aux personnes handicapées. Deux mois plus tard, le film <strong>Moi, Daniel Blake</strong> de Ken Loach reçoit la Palme d'or à Cannes : il raconte un menuisier veuf de Newcastle, âgé de 59 ans, malade du cœur, déclaré apte au travail et pris dans les démarches en ligne. Le film met un visage sur des règles abstraites.",
+      "On 18 March 2016 Iain Duncan Smith resigns in protest at new cuts to disability benefits. Two months later Ken Loach's film <strong>I, Daniel Blake</strong> wins the Palme d'Or at Cannes: it tells of a 59-year-old widowed joiner from Newcastle with a heart condition, declared fit for work and caught in online procedures. The film puts a human face on abstract rules."]),
+  ],
+  side=[
+    ('fig', IM + 'welfare-jobcentre-cardiff-2026.webp', ("L'intérieur d'une agence Jobcentre Plus, avec des bureaux, des écrans et quelques personnes qui attendent", "The inside of a Jobcentre Plus office, with desks, screens and a few people waiting"),
+       ("Cardiff, août 2026 : l'intérieur d'une agence Jobcentre Plus.", "Cardiff, August 2026: inside a Jobcentre Plus office.")),
+    ('pers', IM + 'welfare-portrait-duncansmith.webp', ("Portrait d'Iain Duncan Smith", "Portrait of Iain Duncan Smith"),
+       ("<b>Iain Duncan Smith</b>, ministre du Travail et des Retraites de 2010 à 2016", "<b>Iain Duncan Smith</b>, Work and Pensions Secretary from 2010 to 2016")),
+    ('lignes', ("Universal Credit", "Universal Credit"),
+       [(("Déc. 2023", "Dec. 2023"), ("6,3 millions", "6.3 million"), 75, '#8fb8a0'), (("Août 2025", "August 2025"), ("8,0 millions", "8.0 million"), 95, '#5f9479'), (("Août 2026", "August 2026"), ("8,4 millions", "8.4 million"), 100, '#3b6b4f')],
+       ("DWP, Wikipédia", "DWP, Wikipedia")),
+  ],
+  ret=("L'Universal Credit simplifie les aides sur le papier, mais son délai et ses sanctions deviennent un objet de colère.",
+       "Universal Credit simplifies benefits on paper, but its wait and sanctions become an object of anger."),
+),
+dict(
+  t=("2025 : la fronde sur les aides au handicap", "2025: the revolt over disability benefits"),
+  subs=[
+    (("Un livre vert pour réformer les aides", "A green paper to reform benefits"),
+     ["Le 18 mars 2025, le gouvernement travailliste publie un livre vert, « Pathways to Work », pour réformer les aides liées à la santé et au handicap. Il vise 5 milliards de livres d'économies d'ici 2030, notamment en exigeant quatre points sur une seule activité pour obtenir le <strong>PIP</strong>, l'aide versée aux personnes handicapées, qu'elles travaillent ou non.",
+      "On 18 March 2025 the Labour government publishes a green paper, “Pathways to Work”, to reform health and disability benefits. It aims at £5 billion of savings by 2030, in particular by requiring four points on a single activity to obtain <strong>PIP</strong>, the benefit paid to disabled people, whether or not they work."]),
+    (("126 députés travaillistes contre leur gouvernement", "126 Labour MPs against their government"),
+     ["Plus de cent vingt députés travaillistes signent un amendement de Meg Hillier contre le projet. Pour éviter la défaite, la ministre du Travail Liz Kendall envoie une lettre aux rebelles et accepte de nombreuses <strong>concessions</strong>. Le 1er juillet 2025, la deuxième lecture est adoptée par 335 voix contre 260, mais le durcissement du PIP a été abandonné, et 49 députés du Labour votent contre.",
+      "More than a hundred and twenty Labour MPs sign an amendment by Meg Hillier against the bill. To avoid defeat, Work and Pensions Secretary Liz Kendall writes a letter to the rebels and agrees to many <strong>concessions</strong>. On 1 July 2025 the second reading passes by 335 votes to 260, but the tightening of PIP has been dropped, and 49 Labour MPs vote against."]),
+    (("Le rapport Timms du 24 novembre 2026", "The Timms report of 24 November 2026"),
+     ["Pour sortir de l'impasse, le gouvernement confie une revue du PIP à un comité dirigé par Stephen Timms. Son rapport final, le 24 novembre 2026, recommande que le PIP reste une aide en espèces, sans condition de ressources ni impôt, ouverte à ceux qui travaillent comme à ceux qui ne travaillent pas. Ce sont des <strong>recommandations</strong>, non encore la politique du gouvernement.",
+      "To break the deadlock the government entrusts a review of PIP to a committee led by Stephen Timms. Its final report, on 24 November 2026, recommends that PIP remain a cash benefit, with no means test or tax, open to those who work as well as to those who do not. These are <strong>recommendations</strong>, not yet government policy."]),
+  ],
+  side=[
+    ('fig', IM + 'welfare-crips-against-cuts-2025.webp', ("Une manifestante portant une pancarte « Toujours pas assez handicapé pour le PIP » lors d'une manifestation", "A protester carrying a sign “Still not disabled enough for PIP” at a demonstration"),
+       ("Portsmouth, avril 2025 : manifestation du collectif Crips Against Cuts.", "Portsmouth, April 2025: a demonstration by the collective Crips Against Cuts.")),
+    ('pers', IM + 'welfare-portrait-kendall.webp', ("Portrait de Liz Kendall", "Portrait of Liz Kendall"),
+       ("<b>Liz Kendall</b>, ministre du Travail de juillet 2024 à septembre 2025", "<b>Liz Kendall</b>, Work and Pensions Secretary from July 2024 to September 2025")),
+    ('texte', ("Crédit universel : les chiffres", "Universal Credit: the figures"),
+       [("<b>37,6 %</b> des personnes à l'Universal Credit ont un emploi en juillet 2026 ; la loi sur le crédit universel est promulguée le <b>3 septembre 2025</b>.", "<b>37.6%</b> of people on Universal Credit are in work in July 2026; the Universal Credit law is enacted on <b>3 September 2025</b>.")],
+       ("DWP, 17 novembre 2026", "DWP, 17 November 2026")),
+  ],
+  ret=("Le projet de 2025 échoue à durcir le PIP, et la revue Timms propose de le préserver comme aide à tous.",
+       "The 2025 bill fails to tighten PIP, and the Timms review proposes to preserve it as a benefit for all."),
+),
+dict(
+  t=("2026 : un État-providence sous contrainte", "2026: a welfare state under constraint"),
+  subs=[
+    (("La dépense sociale ne s'envole pas", "Welfare spending does not soar"),
+     ["La part des dépenses sociales dans la richesse nationale est aujourd'hui inférieure à son sommet de 2012-2013, juge l'Office for Budget Responsibility. Mais les aides liées à la santé et au handicap pèsent de plus en plus lourd, et c'est sur elles que se concentrent les débats. Dire que l'<strong>État-providence</strong> coûte trop cher dépend donc de la prestation visée.",
+      "The share of welfare spending in national income is today below its 2012-2013 peak, says the Office for Budget Responsibility. But health and disability benefits weigh ever more heavily, and the debates focus on them. To say that the <strong>welfare state</strong> costs too much therefore depends on the benefit in question."]),
+    (("Les retraités mieux protégés", "Pensioners better protected"),
+     ["Les retraités sont mieux protégés que les autres allocataires. Depuis 2011, le « triple verrou » relève la pension de l'État du plus élevé de trois taux : la hausse des salaires, celle des prix ou 2,5 %. Cette garantie est chère, mais elle est politiquement très difficile à remettre en cause, car les <strong>retraités</strong> votent beaucoup.",
+      "Pensioners are better protected than other claimants. Since 2011 the “triple lock” raises the state pension by the highest of three rates: wage growth, price growth or 2.5%. This guarantee is expensive, but it is politically very hard to challenge, because <strong>pensioners</strong> vote a lot."]),
+    (("Un livre blanc attendu pour 2027", "A white paper expected for 2027"),
+     ["Le rapport Milburn propose de remplacer, pour les 16-24 ans, les aides liées à la santé par une allocation jeunesse, liée à une garantie d'emploi ou de formation. Le gouvernement doit publier un livre blanc sur les aides début 2027. Le débat entre protéger, contrôler et <strong>réformer</strong> reste ouvert, et c'est l'un des grands chantiers du Premier ministre Andy Burnham.",
+      "The Milburn report proposes to replace, for 16-24 year-olds, health-related benefits with a youth allowance, tied to a guarantee of work or training. The government is due to publish a white paper on benefits in early 2027. The debate between protecting, controlling and <strong>reforming</strong> remains open, and it is one of Prime Minister Andy Burnham's great projects."]),
+  ],
+  side=[
+    ('lignes', ("Dépenses sociales, en % du PIB", "Welfare spending, as % of GDP"),
+       [(("Pic de 2012-2013", "2012-2013 peak"), ("12,3 %", "12.3%"), 100, '#8fb8a0'), (("2026", "2026"), ("11,1 %", "11.1%"), 90, '#3b6b4f')],
+       ("OBR, octobre 2026", "OBR, October 2026")),
+    ('texte', ("Les aides liées à la santé", "Health-related benefits"),
+       [("<b>2,8 %</b> du PIB en 2025-2026.", "<b>2.8%</b> of GDP in 2025-2026.")],
+       ("OBR", "OBR")),
+    ('texte', ("La pension d'État", "The state pension"),
+       [("La pension complète est de <b>241,30 £</b> par semaine depuis avril 2026, soit <b>+4,8 %</b> en un an.", "The full pension is <b>£241.30</b> a week since April 2026, up <b>4.8%</b> in a year.")],
+       ("GOV.UK", "GOV.UK")),
+  ],
+  ret=("En 2026, l'État-providence coûte moins qu'en 2012, mais les aides au handicap et les retraites restent au cœur du débat.",
+       "In 2026 the welfare state costs less than in 2012, but disability benefits and pensions remain at the heart of the debate."),
+),
+]
+
+MOTS = [('the welfare state', "l'État-providence"), ('from the cradle to the grave', 'du berceau à la tombe'),
+        ('national insurance', "l'assurance nationale (les cotisations)"), ('austerity', "l'austérité"),
+        ('spending cuts', 'les coupes budgétaires'), ('a benefit claimant', 'un allocataire'),
+        ('the benefit cap', 'le plafonnement des aides'), ('the five-week wait', 'le délai de cinq semaines'),
+        ('a disability benefit', 'une allocation pour handicap'), ('the triple lock', 'le « triple verrou » des retraites')]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-burnham-brexit-neet-plan-jeunes-2026.html', img=A + 'uk-burnham-brexit-neet-plan-jeunes-2026.webp',
+  alt=("Andy Burnham, Premier ministre britannique, prononce un discours", "Andy Burnham, British Prime Minister, delivers a speech"),
+  meta=("Royaume-Uni · novembre 2026", "United Kingdom · November 2026"),
+  titre=("Royaume-Uni : Burnham juge le Brexit perdant et annonce un plan pour les jeunes NEET", "United Kingdom: Burnham judges Brexit a loser and announces a plan for NEET youth"),
+  resume=("Le rapport Milburn propose une <strong>allocation jeunesse</strong> à la place des aides santé des 16-24 ans ; un livre blanc sur les aides est attendu début 2027.",
+          "The Milburn report proposes a <strong>youth allowance</strong> in place of health benefits for 16-24 year-olds; a white paper on benefits is expected in early 2027."))
+
+SOURCES = [
+  (("24 nov. 2026", "24 Nov. 2026"), 'The Timms Review', '#f3ecfb', '#6a3a9a',
+   ("Le rapport final recommande que le PIP reste une <strong>aide en espèces</strong>, ouverte à tous.",
+    "The final report recommends that PIP remain a <strong>cash benefit</strong>, open to all."),
+   'https://www.gov.uk/government/publications/the-timms-review-final-report', ("GOV.UK : final report of the Timms Review", "GOV.UK: final report of the Timms Review")),
+  (("17 nov. 2026", "17 Nov. 2026"), 'Department for Work and Pensions', '#e6f3ef', '#16674f',
+   ("Le nombre d'allocataires de l'Universal Credit atteint <strong>8,4 millions</strong> en août 2026.",
+    "The number of Universal Credit claimants reaches <strong>8.4 million</strong> in August 2026."),
+   'https://www.gov.uk/government/statistics/universal-credit-statistics-29-april-2013-to-13-august-2026', ("GOV.UK : Universal Credit statistics to August 2026", "GOV.UK: Universal Credit statistics to August 2026")),
+  (("Oct. 2026", "Oct. 2026"), 'Office for Budget Responsibility', '#fbf1dc', '#8a5a00',
+   ("Les dépenses sociales sont <strong>sous le pic</strong> de 2012-2013 en part du PIB.",
+    "Welfare spending is <strong>below the peak</strong> of 2012-2013 as a share of GDP."),
+   'https://obr.uk/box/trends-in-welfare-spending/', ("OBR : trends in welfare spending", "OBR: trends in welfare spending")),
+]

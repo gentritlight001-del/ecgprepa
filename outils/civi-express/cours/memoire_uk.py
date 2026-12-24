@@ -1,0 +1,218 @@
+"""Cours complet « La mémoire de l'Empire » (fiche 17 du Royaume-Uni), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py memoire_uk`. Notes de vérification : voir CLAUDE.md.
+Périmètre : le débat d'aujourd'hui sur le passé colonial et esclavagiste : l'abolition de 1833 qui indemnise les maîtres, le Kenya (Hola, Hanslope Park, Mau Mau), les statues (Colston, Rhodes), les bronzes du Bénin, les excuses et les réparations (Apia 2024, Burnham et Miliband 2026), les chiffres et les fonds privés.
+Ne reprend rien de la fiche 01 (Amritsar, partition, Suez, Chagos, sondage de janvier 2025 sur la fierté) ni de la fiche 16 (Commonwealth : Barbade, Gabon et Togo).
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='la-memoire-de-l-empire', dossier='royaume-uni',
+  titre=("La mémoire de l'Empire · Civilisation anglophone", "The memory of Empire · English-speaking civilisation"),
+  og="La mémoire de l'Empire", photo=IM + 'memoire-colston-m-shed.webp', pays='Royaume-Uni', accent='#8c4a2f', gauche=4,
+  desc=("Cours complet sur la mémoire de l'Empire britannique : l'abolition de 1833, le Kenya, les statues, les bronzes du Bénin, "
+        "les excuses et les réparations, avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=62,
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 17', 'Civilisation · United Kingdom · Fiche 17'),
+  h1=("La mémoire de l'Empire", 'The memory of Empire'),
+  chapo=("Le Royaume-Uni débat depuis dix ans de la façon de regarder son passé colonial et esclavagiste. Faut-il garder ou retirer les statues, rendre les objets pillés, présenter des excuses, verser des réparations ? Chaque question oppose ceux qui veulent <strong>assumer</strong> cette histoire à ceux qui craignent de la réécrire. En 2026, le gouvernement d'Andy Burnham se dit ouvert à des excuses, mais refuse les réparations.",
+         "The United Kingdom has been debating for ten years how to look at its colonial and slave-owning past. Should statues be kept or removed, looted objects returned, apologies made, reparations paid? Every question sets those who want to <strong>own up</strong> to this history against those who fear rewriting it. In 2026 Andy Burnham's government says it is open to apologies, but refuses reparations."),
+  quote=("« Les torts du passé sont une source de la plus grande tristesse et du plus profond <span style=\"white-space: nowrap\">regret. »</span>",
+         "“The wrongdoings of the past are a cause of the greatest sorrow and the deepest <span style=\"white-space: nowrap\">regret.”</span>"),
+  qsrc=("Charles III, banquet d'État à Nairobi, Kenya, 31 octobre 2023 (traduit)", "Charles III, state banquet in Nairobi, Kenya, 31 October 2023"),
+  img=IM + 'memoire-rhodes-oriel.webp', pos='50% 40%',
+  alt=("La statue de Cecil Rhodes dans une niche de la façade d'Oriel College, au-dessus d'une inscription latine à son nom", "The statue of Cecil Rhodes in a niche on the facade of Oriel College, above a Latin inscription bearing his name"),
+  cap=("Oxford, mai 2017 : la statue de Cecil Rhodes sur la façade d'Oriel College, cible du mouvement Rhodes Must Fall.", "Oxford, May 2017: the statue of Cecil Rhodes on the facade of Oriel College, target of the Rhodes Must Fall movement."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("Une abolition qui paie les maîtres", "An abolition that pays the owners"), ("En 1833, l'État indemnise les propriétaires d'esclaves et non les esclaves : cette dette n'est remboursée qu'en 2015.", "In 1833 the state compensates slave owners and not the enslaved: this debt is repaid only in 2015.")),
+    (("Des symboles contestés", "Contested symbols"), ("Statues, objets pillés, archives cachées : chaque symbole du passé colonial devient un objet de dispute publique.", "Statues, looted objects, hidden archives: each symbol of the colonial past becomes a subject of public dispute.")),
+    (("Des excuses, pas de réparations", "Apologies, not reparations"), ("En 2026, Londres envisage des excuses mais refuse toute indemnisation, et l'opinion le suit sur ce point.", "In 2026 London considers apologies but refuses any compensation, and public opinion follows it on this point.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("1833 : l'abolition qui indemnise les maîtres", "1833: the abolition that compensates the owners"),
+  subs=[
+    (("Une loi d'abolition qui paie les propriétaires", "An abolition law that pays the owners"),
+     ["Le 28 août 1833, le Parlement vote l'abolition de l'esclavage dans l'Empire. Mais la loi prévoit une <strong>indemnité</strong> de 20 millions de livres, versée aux propriétaires d'esclaves pour la perte de leurs « biens ». Les esclaves libérés ne reçoivent rien : ils doivent même rester « apprentis » de leurs anciens maîtres jusqu'au 1er août 1838, travaillant sans salaire pour eux plusieurs années encore.",
+      "On 28 August 1833 Parliament votes the abolition of slavery in the Empire. But the law provides for <strong>compensation</strong> of £20 million, paid to slave owners for the loss of their “property”. The freed slaves receive nothing: they must even remain “apprentices” of their former masters until 1 August 1838, working for them without pay for several more years."]),
+    (("Les héritiers : l'exemple de John Gladstone", "The heirs: the example of John Gladstone"),
+     ["Parmi les bénéficiaires, John Gladstone, négociant de Liverpool et père d'un futur Premier ministre, reçoit la plus grosse indemnité, pour plus de 2 500 esclaves en Guyane britannique et en Jamaïque. Ses descendants ont longtemps vécu de cette fortune. En 2023, l'un d'eux, Charles Gladstone, présente ses <strong>excuses</strong> à la population du Guyana, pour le rôle de sa famille dans l'esclavage.",
+      "Among the beneficiaries, John Gladstone, a Liverpool merchant and father of a future Prime Minister, receives the biggest compensation, for more than 2,500 enslaved people in British Guiana and Jamaica. His descendants lived off this fortune for a long time. In 2023 one of them, Charles Gladstone, offers his <strong>apologies</strong> to the people of Guyana, for his family's role in slavery."]),
+    (("Un fait oublié, redécouvert en 2018", "A forgotten fact, rediscovered in 2018"),
+     ["Cette histoire est restée longtemps dans l'ombre. En février 2018, le ministère des Finances publie sur les réseaux sociaux un message qui souligne, de façon admirative, que tous les Britanniques ont contribué à abolir l'esclavage grâce à l'<strong>emprunt</strong> de 1833. Le tweet est jugé choquant, car il oublie les victimes, et il est effacé. Il montre que cette histoire reste mal connue du grand public.",
+      "This story long remained in the shadows. In February 2018 the Treasury posts on social media a message that notes, admiringly, that all Britons helped to abolish slavery through the <strong>loan</strong> of 1833. The tweet is judged shocking, because it forgets the victims, and it is deleted. It shows that this history is still poorly known to the general public."]),
+  ],
+  side=[
+    ('fig', IM + 'memoire-emancipation-1834-2.webp', ("Une gravure montre un homme noir libéré, les bras levés, entouré de femmes et d'enfants", "An engraving shows a freed Black man, arms raised, surrounded by women and children"),
+       ("Gravure « Aux amis de l'émancipation des Noirs » : l'abolition dans l'Empire.", "“To the friends of Negro emancipation”: an engraving that celebrates the abolition of slavery in the Empire.")),
+    ('texte', ("Un poids énorme", "An enormous weight"),
+       [("L'indemnité représente près de <b>40 %</b> des dépenses de l'État cette année-là.", "The compensation represents nearly <b>40%</b> of state spending that year.")],
+       ("Trésor britannique", "UK Treasury")),
+    ('texte', ("Une dette très longue", "A very long debt"),
+       [("L'emprunt contracté pour payer l'indemnité n'est remboursé qu'en <b>2015</b>.", "The loan taken out to pay the compensation is repaid only in <b>2015</b>.")],
+       ("Trésor britannique", "UK Treasury")),
+  ],
+  ret=("En 1833, l'abolition est aussi une affaire d'argent : l'État dédommage les maîtres, jamais les esclaves.",
+       "In 1833 abolition is also a matter of money: the state compensates the masters, never the enslaved."),
+),
+dict(
+  t=("Le Kenya : la violence coloniale reconnue", "Kenya: colonial violence acknowledged"),
+  subs=[
+    (("Les années 1950 : la répression des Mau Mau", "The 1950s: the repression of the Mau Mau"),
+     ["Entre 1952 et 1960, l'administration britannique réprime au Kenya la révolte des Mau Mau, un mouvement composé surtout de Kikuyu privés de leurs terres par les colons. Des dizaines de milliers de personnes sont enfermées dans des <strong>camps de détention</strong>, où les mauvais traitements sont fréquents. À Hola, le 3 mars 1959, onze détenus sont battus à mort, et les autorités parlent d'abord d'eau contaminée.",
+      "Between 1952 and 1960 the British administration represses in Kenya the Mau Mau revolt, a movement made up mostly of Kikuyu deprived of their land by settlers. Tens of thousands of people are locked in <strong>detention camps</strong>, where ill-treatment is frequent. At Hola, on 3 March 1959, eleven detainees are beaten to death, and the authorities first blame contaminated water."]),
+    (("Les archives cachées de Hanslope Park", "The hidden archives of Hanslope Park"),
+     ["Pendant des décennies, le gouvernement nie l'ampleur de ces violences. En 2009, cinq anciens détenus portent plainte à Londres. Au cours de la procédure, le gouvernement doit admettre, en 2011, qu'il garde à <strong>Hanslope Park</strong>, un site secret, des milliers de dossiers venus de ses anciennes colonies, déplacés avant les indépendances. Ils sont ensuite versés aux Archives nationales.",
+      "For decades the government denies the extent of this violence. In 2009 five former detainees file a lawsuit in London. During the proceedings the government has to admit, in 2011, that it keeps at <strong>Hanslope Park</strong>, a secret site, thousands of files from its former colonies, moved before independence in an operation called “Legacy”. They are then transferred to the National Archives."]),
+    (("2013 : des regrets, sans responsabilité juridique", "2013: regrets, without legal responsibility"),
+     ["Le 6 juin 2013, le ministre des Affaires étrangères William Hague déclare aux Communes que le gouvernement regrette sincèrement les <strong>mauvais traitements</strong> infligés aux détenus. Un accord prévoit une indemnisation et un mémorial à Nairobi. Mais le gouvernement refuse d'admettre une responsabilité juridique, de crainte de créer un précédent pour d'autres plaintes.",
+      "On 6 June 2013 the Foreign Secretary William Hague tells the Commons that the government sincerely regrets the <strong>ill-treatment</strong> inflicted on detainees. An agreement provides for compensation and a memorial in Nairobi. But the government refuses to admit legal responsibility, because it fears that the agreement would set a precedent for other claims from its former colonies."]),
+  ],
+  side=[
+    ('fig', IM + 'memoire-mau-mau-nairobi.webp', ("Un monument de bronze montre deux silhouettes paysannes qui se tendent un panier, devant une plaque commémorative", "A bronze monument shows two peasant figures handing each other a basket, in front of a memorial plaque"),
+       ("Nairobi, février 2025 : le mémorial aux victimes de la torture à l'époque coloniale (1952-1960), prévu par l'accord de 2013.", "Nairobi, February 2025: the memorial to the victims of torture in the colonial era (1952-1960), provided for by the 2013 agreement.")),
+    ('pers', IM + 'memoire-portrait-hague.webp', ("Portrait de William Hague", "Portrait of William Hague"),
+       ("<b>William Hague</b>, ministre des Affaires étrangères de 2010 à 2014", "<b>William Hague</b>, Foreign Secretary from 2010 to 2014")),
+    ('texte', ("L'accord de 2013, en chiffres", "The 2013 agreement, in figures"),
+       [("<b>5 228</b> plaignants, pour <b>19,9 millions</b> de livres au total.", "<b>5,228</b> claimants, for <b>£19.9 million</b> in total.")],
+       ("Gouvernement britannique, 6 juin 2013", "UK government, 6 June 2013")),
+  ],
+  ret=("Au Kenya, le Royaume-Uni reconnaît des violences et paie, mais refuse d'en assumer juridiquement la responsabilité.",
+       "In Kenya the United Kingdom acknowledges violence and pays, but refuses to accept legal responsibility for it."),
+),
+dict(
+  t=("Les statues : Colston et Rhodes", "The statues: Colston and Rhodes"),
+  subs=[
+    (("Colston jeté à l'eau, le 7 juin 2020", "Colston thrown into the water, 7 June 2020"),
+     ["Le 7 juin 2020, lors d'une manifestation antiraciste après la mort de George Floyd aux États-Unis, la statue d'Edward Colston est jetée dans le port de Bristol. Marchand du XVIIe siècle, Colston a fait fortune dans la Royal African Company, qui a déporté des dizaines de milliers d'<strong>Africains</strong>. Quatre accusés sont acquittés en 2022. La statue, repêchée, est exposée couchée dans un musée.",
+      "On 7 June 2020, during an anti-racist demonstration after the death of George Floyd in the United States, the statue of Edward Colston is thrown into Bristol harbour. A seventeenth-century merchant, Colston made his fortune in the Royal African Company, which deported tens of thousands of <strong>Africans</strong>. Four defendants are acquitted in 2022. The statue, fished out, is displayed lying in a museum."]),
+    (("Rhodes Must Fall : du Cap à Oxford", "Rhodes Must Fall: from Cape Town to Oxford"),
+     ["Cecil Rhodes, fondateur de la compagnie de diamants De Beers, devient Premier ministre de la colonie du Cap en 1890 et fait de l'expansion britannique en Afrique son combat. En 2015, des étudiants du Cap obtiennent le retrait de sa statue. À Oxford, le mouvement <strong>Rhodes Must Fall</strong> réclame la même chose, mais l'université renonce, en 2021, à retirer la sienne, pour des raisons de coût et de règles du patrimoine.",
+      "Cecil Rhodes, founder of the De Beers diamond company, becomes Prime Minister of the Cape Colony in 1890 and makes British expansion in Africa his cause. In 2015 students in Cape Town obtain the removal of his statue. In Oxford the <strong>Rhodes Must Fall</strong> movement asks for the same, but the college gives up, in 2021, removing its own, on grounds of cost and heritage rules."]),
+    (("« Retain and explain » : garder et expliquer", "“Retain and explain”: keep and explain"),
+     ["En janvier 2021, le ministre Robert Jenrick fixe la ligne du gouvernement : <strong>garder</strong> les statues et ajouter des panneaux qui expliquent leur histoire, plutôt que les retirer. Cette politique, qui a pour but d'éviter une « censure du passé », est reprise par ses successeurs. En 2023, interrogé aux Communes, Rishi Sunak refuse de « défaire notre histoire », et la polémique ne s'éteint pas.",
+      "In January 2021 the minister Robert Jenrick sets the government's line: <strong>keep</strong> the statues and add panels explaining their history, rather than remove them. This policy, aimed at avoiding a “censorship of the past”, is taken up by his successors. In 2023, questioned in the Commons, Rishi Sunak refuses to “unpick our history”, and the controversy does not die down."]),
+  ],
+  side=[
+    ('fig', IM + 'memoire-colston-m-shed.webp', ("La statue de bronze de Colston, couchée dans une vitrine, couverte de traces de peinture rouge", "The bronze statue of Colston, lying in a display case, covered in traces of red paint"),
+       ("Bristol, juin 2021 : la statue de Colston, couverte de peinture, couchée au musée M Shed.", "Bristol, June 2021: the statue of Colston, covered in paint, lying in the M Shed museum.")),
+    ('pers', IM + 'memoire-portrait-colston.webp', ("Portrait d'Edward Colston", "Portrait of Edward Colston"),
+       ("<b>Edward Colston</b>, marchand de Bristol, administrateur de la Royal African Company", "<b>Edward Colston</b>, Bristol merchant, official of the Royal African Company")),
+    ('pers', IM + 'memoire-portrait-rhodes.webp', ("Portrait de Cecil Rhodes", "Portrait of Cecil Rhodes"),
+       ("<b>Cecil Rhodes</b>, fondateur de De Beers, Premier ministre du Cap", "<b>Cecil Rhodes</b>, founder of De Beers, Prime Minister of the Cape")),
+    ('texte', ("Une statue tardive", "A late statue"),
+       [("La statue de Colston date de <b>1895</b>, deux siècles après sa vie.", "Colston's statue dates from <b>1895</b>, two centuries after his life.")],
+       ("Historic England", "Historic England")),
+  ],
+  ret=("Pour les statues, le gouvernement choisit de garder et d'expliquer, alors que la rue peut décider de les renverser.",
+       "On statues the government chooses to keep and explain, while the street may decide to topple them."),
+),
+dict(
+  t=("Les bronzes du Bénin et la restitution", "The Benin Bronzes and restitution"),
+  subs=[
+    (("1897 : le sac de Benin City", "1897: the sack of Benin City"),
+     ["En janvier 1897, des Britanniques sont tués dans une embuscade près de Benin City, dans l'actuel Nigeria. Le mois suivant, un corps expéditionnaire d'environ 1 200 hommes prend la ville, la pille et l'incendie. L'oba, le souverain, est exilé à Calabar. Des milliers d'objets, dont les célèbres plaques de bronze du palais, sont emportés, et beaucoup sont <strong>vendus</strong> pour payer l'expédition.",
+      "In January 1897 Britons are killed in an ambush near Benin City, in present-day Nigeria. The following month an expeditionary force of about 1,200 men takes the city, loots it and burns it. The oba, the sovereign, is exiled to Calabar. Thousands of objects, including the palace's famous bronze plaques, are carried off, and many are <strong>sold</strong> to pay for the expedition."]),
+    (("Des musées qui rendent, d'autres qui gardent", "Museums that return, others that keep"),
+     ["Un siècle plus tard, la question des restitutions est posée. Le musée Horniman, à Londres, transfère en novembre 2022 la propriété d'objets au <strong>Nigeria</strong>. L'université de Cambridge fait de même en février 2026 pour plus d'une centaine d'objets. Mais le British Museum, qui possède de loin la plus grande collection, refuse de céder les siens et invoque la loi qui lui interdit de se défaire de ses collections.",
+      "A century later the question of restitution is raised. The Horniman Museum in London transfers ownership of objects to <strong>Nigeria</strong> in November 2022. Cambridge University does the same in February 2026 for over a hundred objects. But the British Museum, which holds by far the largest collection, refuses to part with its own and invokes the law that forbids it to dispose of its collections."]),
+    (("Une loi de 1963 qui verrouille les musées nationaux", "A 1963 law that locks national museums"),
+     ["Cette loi est le British Museum Act de 1963 : elle interdit aux administrateurs du musée de se défaire d'un objet de ses collections, sauf dans des cas très limités. Le même texte explique pourquoi les <strong>marbres du Parthénon</strong>, que la Grèce réclame, restent à Londres. Seul un changement de la loi, voté par le Parlement, permettrait des restitutions, ce que le gouvernement n'a pas proposé.",
+      "This law is the British Museum Act of 1963: it forbids the museum's trustees to dispose of any object in its collections, except in very limited cases. The same text explains why the <strong>Parthenon Marbles</strong>, which Greece claims, remain in London. Only a change in the law, passed by Parliament, would allow restitutions, which the government has not proposed."]),
+  ],
+  side=[
+    ('fig', IM + 'memoire-bronzes-benin-2.webp', ("Des plaques de bronze sculptées du royaume du Bénin, fixées sur des tiges verticales dans une salle de musée", "Carved bronze plaques from the kingdom of Benin, fixed on vertical rods in a museum room"),
+       ("Londres, 2010 : les plaques du palais royal du Bénin exposées au British Museum.", "London, 2010: the plaques of the royal palace of Benin displayed at the British Museum.")),
+    ('lignes', ("Objets rendus au Nigeria", "Objects returned to Nigeria"),
+       [(("Horniman, 2022", "Horniman, 2022"), ("72", "72"), 62, '#8c4a2f'), (("Cambridge, 2026", "Cambridge, 2026"), ("116", "116"), 100, '#8c4a2f')],
+       ("Horniman, Museums Association", "Horniman, Museums Association")),
+    ('texte', ("Ce que garde le British Museum", "What the British Museum keeps"),
+       [("Plus de <b>900</b> objets, selon la presse.", "More than <b>900</b> objects, according to the press.")],
+       ("Presse britannique", "British press")),
+  ],
+  ret=("Pour les objets pillés, la loi pèse autant que la morale : les musées nationaux ne peuvent rendre que si le Parlement les y autorise.",
+       "For looted objects the law weighs as much as morality: national museums can return only if Parliament allows them."),
+),
+dict(
+  t=("Excuses et réparations : le débat de 2026", "Apologies and reparations: the 2026 debate"),
+  subs=[
+    (("Des regrets, mais pas d'excuses", "Regrets, but no apologies"),
+     ["Les gouvernements britanniques ont longtemps refusé de s'excuser. En 2006, Tony Blair exprime sa « profonde tristesse » pour la traite, sans présenter d'excuses. En 2023, Rishi Sunak répond « non » à la question de savoir si le pays doit s'excuser, car il ne veut pas « défaire notre histoire ». La peur de s'engager sur des <strong>réparations</strong> explique la prudence des gouvernements successifs.",
+      "British governments long refused to apologise. In 2006 Tony Blair expresses his “deep sorrow” for the slave trade, without apologising. In 2023 Rishi Sunak answers “no” to the question whether the country should apologise, because he does not want to “unpick our history”. The fear of committing to <strong>reparations</strong> explains this long caution of successive governments."]),
+    (("Apia 2024 : la justice réparatrice entre au Commonwealth", "Apia 2024: reparatory justice enters the Commonwealth"),
+     ["En octobre 2024, au sommet d'Apia, dans le Pacifique, le communiqué final juge que « le moment est venu » d'une conversation sur la justice réparatrice. Keir Starmer refuse de parler d'argent, et Charles III dit que l'on ne peut pas changer le passé. Les États des Caraïbes, qui s'appuient sur un plan en dix points de la <strong>CARICOM</strong> défini en 2014, continuent de réclamer des réparations.",
+      "In October 2024, at the Apia summit in the Pacific, the final communiqué judges that “the time has come” for a conversation on reparatory justice. Keir Starmer refuses to talk about money, and Charles III says one cannot change the past. The Caribbean states, drawing on a ten-point <strong>CARICOM</strong> plan defined in 2014, keep demanding reparations."]),
+    (("2026 : Burnham ouvre la porte, pas le portefeuille", "2026: Burnham opens the door, not the wallet"),
+     ["Le 30 octobre 2026, dans une tribune, Andy Burnham se dit ouvert à des excuses officielles pour la traite, mais pas à des réparations. Le ministre Ed Miliband dit que des excuses sont envisageables d'ici le G20 de Manchester, en novembre 2027, alors que les réparations ne sont « pas réalisables ». Un sondage montre que l'opinion suit ce chemin : une majorité pour des excuses, très peu pour des <strong>réparations</strong>.",
+      "On 30 October 2026, in an op-ed, Andy Burnham says he is open to an official apology for the slave trade, but not to reparations. The minister Ed Miliband says an apology is possible by the Manchester G20 in November 2027, while reparations are “not feasible”. A poll shows that public opinion follows this path: a majority for an apology, very few for <strong>reparations</strong>."]),
+  ],
+  side=[
+    ('fig', IM + 'memoire-marche-reparations.webp', ("Des marcheurs aux drapeaux rouge, jaune et vert défilent dans une rue de Londres", "Marchers with red, yellow and green flags walk down a London street"),
+       ("Londres, 1er août 2017 : la marche annuelle pour les réparations, le jour de l'émancipation, sur Kennington Road.", "London, 1 August 2017: the annual march for reparations, on Emancipation Day, on Kennington Road.")),
+    ('pers', IM + 'memoire-portrait-burnham.webp', ("Portrait d'Andy Burnham", "Portrait of Andy Burnham"),
+       ("<b>Andy Burnham</b>, Premier ministre travailliste depuis le 20 juillet 2026", "<b>Andy Burnham</b>, Labour Prime Minister since 20 July 2026")),
+    ('lignes', ("Ce que veulent les Britanniques", "What Britons want"),
+       [(("Pour des excuses", "For an apology"), ("52 %", "52%"), 100, '#8c4a2f'), (("Pour des réparations", "For reparations"), ("21 %", "21%"), 40, '#9db4de')],
+       ("YouGov, 4 novembre 2026", "YouGov, 4 November 2026")),
+  ],
+  ret=("En 2026, Londres envisage des excuses sans réparations, un compromis qui suit l'opinion mais ne satisfait pas les Caraïbes.",
+       "In 2026 London considers apologies without reparations, a compromise that follows opinion but does not satisfy the Caribbean."),
+),
+dict(
+  t=("Peut-on payer pour le passé ?", "Can one pay for the past?"),
+  subs=[
+    (("Des chiffres qui donnent le vertige", "Figures that make one dizzy"),
+     ["Les partisans des réparations avancent des chiffres considérables. Une étude présentée en 2023 par un cabinet d'économistes évalue à des milliers de milliards de dollars le montant dû par le Royaume-Uni, une somme supérieure à plusieurs fois son produit intérieur brut annuel. Ces <strong>estimations</strong> sont très discutées : elles dépendent d'hypothèses de calcul, et d'autres sources aboutissent à des montants différents.",
+      "Supporters of reparations put forward considerable figures. A study presented in 2023 by a firm of economists puts at thousands of billions of dollars the amount owed by the United Kingdom, a sum several times larger than its annual gross domestic product. These <strong>estimates</strong> are much debated: they depend on calculation assumptions, and other sources reach different amounts."]),
+    (("Des fonds privés pour réparer, sans l'État", "Private funds to repair, without the state"),
+     ["Faute d'initiative de l'État, des institutions privées agissent. En janvier 2023, l'<strong>Église d'Angleterre</strong> annonce un fonds de 100 millions de livres pour réparer son rôle dans la traite, après avoir découvert que l'un de ses fonds d'investissement venait en partie de profits issus de l'esclavage. Des familles et des universités ouvrent leurs archives. Ces gestes restent toutefois isolés.",
+      "In the absence of state initiative, private institutions act. In January 2023 the <strong>Church of England</strong> announces a £100 million fund to repair its role in the slave trade, after discovering that one of its investment funds came partly from profits tied to slavery. Families and universities open their archives. These gestures nevertheless remain isolated."]),
+    (("Le modèle français, un exemple pour la Caraïbe", "The French model, an example for the Caribbean"),
+     ["En décembre 2026, l'Assemblée nationale française adopte en première lecture, par 134 voix contre aucune, un projet de loi sur les <strong>réparations</strong> de l'esclavage, avec deux comités chargés d'évaluer le préjudice et la dette envers Haïti. Une campagne caribéenne demande aussitôt au Royaume-Uni de faire de même. Le texte français n'est pas encore une loi, et le gouvernement britannique n'a pas répondu à l'appel.",
+      "In December 2026 the French National Assembly adopts at first reading, by 134 votes to none, a bill on <strong>reparations</strong> for slavery, with two committees to assess the harm and the debt owed to Haiti. A Caribbean campaign immediately asks the United Kingdom to do the same. The French text is not yet law, and the British government has not answered the Caribbean appeal."]),
+  ],
+  side=[
+    ('lignes', ("Une estimation contestée", "A contested estimate"),
+       [(("Montant avancé, 2023", "Amount put forward, 2023"), ("24 000 Md$", "$24,000bn"), 100, '#8c4a2f'), (("PIB du R.-U., 2024", "UK GDP, 2024"), ("3 600 Md$", "$3,600bn"), 15, '#9db4de')],
+       ("Brattle Group, FMI", "Brattle Group, IMF")),
+    ('texte', ("L'Église montre la voie", "The Church shows the way"),
+       [("Le fonds de l'Église d'Angleterre est annoncé le <b>10 janvier 2023</b>.", "The Church of England fund is announced on <b>10 January 2023</b>.")],
+       ("Church Times", "Church Times")),
+    ('texte', ("Une voix à Paris", "A voice in Paris"),
+       [("Le projet français passe par <b>134 voix contre 0</b>, avec 49 abstentions.", "The French bill passes with <b>134 votes to 0</b>, with 49 abstentions.")],
+       ("Presse caribéenne, 5 déc. 2026", "Caribbean press, 5 Dec. 2026")),
+  ],
+  ret=("Faute de réponse de l'État, la mémoire de l'esclavage avance par des fonds privés, des études et des comparaisons avec la France.",
+       "In the absence of a state response, the memory of slavery advances through private funds, studies and comparisons with France."),
+),
+]
+
+MOTS = [('a formal apology', 'des excuses officielles'), ('reparatory justice', 'la justice réparatrice'), ('to compensate', 'indemniser'),
+        ('the slave trade', 'la traite négrière'), ('to topple a statue', 'déboulonner une statue'), ('to loot', 'piller'),
+        ('restitution', 'la restitution'), ('to acknowledge', 'reconnaître'), ('to come to terms with the past', 'assumer son passé'),
+        ('to rewrite history', "réécrire l'histoire")]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/uk-burnham-excuses-traite-esclaves-2026.html', img=A + 'uk-burnham-excuses-traite-esclaves-2026.webp',
+  alt=("Andy Burnham, Premier ministre britannique", "Andy Burnham, British Prime Minister"),
+  meta=("Royaume-Uni · novembre 2026", "United Kingdom · November 2026"),
+  titre=("Andy Burnham se dit ouvert à des excuses pour la traite négrière, mais exclut toute réparation", "Andy Burnham says he is open to an apology for the slave trade, but rules out reparations"),
+  resume=("Dans une tribune, le Premier ministre se dit <strong>ouvert à des excuses</strong> officielles pour la traite, mais refuse les réparations et propose une initiative sur la dette.",
+          "In an op-ed the Prime Minister says he is <strong>open to an official apology</strong> for the slave trade, but refuses reparations and proposes a debt initiative."))
+
+SOURCES = [
+  (("6 déc. 2026", "6 Dec. 2026"), 'Gleaner', '#e6f3e8', '#1f6b35',
+   ("Une campagne caribéenne demande au Royaume-Uni de suivre la <strong>France</strong>, qui avance sur les réparations.",
+    "A Caribbean campaign urges the United Kingdom to follow <strong>France</strong>, which is moving on reparations."),
+   'https://jamaica-gleaner.com/article/news/20261206/caribbean-campaign-urges-uk-follow-france-slavery-reparations', ("Gleaner : urging the UK to follow France", "Gleaner: urging the UK to follow France")),
+  (("4 nov. 2026", "4 Nov. 2026"), 'Yahoo News', '#efe7f8', '#5b2a9a',
+   ("Pour Ed Miliband, les réparations ne sont « <strong>pas réalisables</strong> », des excuses restent possibles.",
+    "For Ed Miliband reparations are “<strong>not feasible</strong>”, while an apology remains possible."),
+   'https://ca.news.yahoo.com/slavery-reparations-not-feasible-uk-111351774.html', ("Yahoo News : reparations “not feasible”", "Yahoo News: reparations “not feasible”")),
+  (("9 févr. 2026", "9 Feb. 2026"), 'Museums Association', '#fbeee0', '#9a4a0c',
+   ("L'université de Cambridge transfère la propriété de <strong>116 bronzes</strong> du Bénin au Nigeria.",
+    "Cambridge University transfers ownership of <strong>116 Benin Bronzes</strong> to Nigeria."),
+   'https://www.museumsassociation.org/museums-journal/news/2026/02/cambridge-university-transfers-ownership-of-116-benin-bronzes-to-nigeria/', ("Museums Journal : Cambridge and the Benin bronzes", "Museums Journal: Cambridge and the Benin bronzes")),
+]

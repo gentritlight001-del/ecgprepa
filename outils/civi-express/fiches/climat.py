@@ -47,6 +47,9 @@ Nixon signe le Clean Air Act, 31 décembre 1970 (Archives nationales, domaine pu
 Nagin à Tulane, 1er mai 2007 (Tulane Public Relations, CC BY 2.0) ; usine Hanwha Qcells de Dalton, 2 mars 2019 (Q CELLS, CC BY-SA 4.0).
 De mémoire : l'agrandissement de l'usine de Dalton après l'IRA (annonces de Qcells en 2023).
 """
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py climat "
+              "(module outils/civi-express/cours/climat.py). Ne pas la regénérer avec fiche.py : cela effacerait le cours.")
+
 
 FICHE = {
     'slug': 'le-climat-et-la-politique',

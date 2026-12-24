@@ -1,0 +1,217 @@
+"""Cours complet « L'immigration et le multiculturalisme » (fiche 07 du Canada), contenu bilingue (fr, en).
+
+Construit par `python3 outils/civi-express/cours/bati.py immigration_ca` (suffixe _ca). Notes de vérification : voir CLAUDE.md.
+Périmètre : de la politique « blanche » du XIXe siècle aux plafonds de 2026 : taxe d'entrée chinoise, Komagata Maru, système de points (1967), multiculturalisme (1971, 1988), réfugiés, composition de la population (2021), hausse des résidents temporaires, plans de niveaux 2026-2029.
+Ne reprend ni les peuples autochtones (fiche 06), ni la langue et la laïcité au Québec (05), ni le logement (09) ; le Québec n'apparaît que par ses pouvoirs de sélection.
+"""
+IM = 'images/'
+A = '../../../../actualites/en/images/'
+
+META = dict(fichier='l-immigration-et-le-multiculturalisme', dossier='canada', fil=('Canada', "Immigration"),
+  titre=("L'immigration et le multiculturalisme · Civilisation anglophone", "Immigration and multiculturalism · English-speaking civilisation"),
+  og="L'immigration et le multiculturalisme", photo=IM + 'immigration-pier-21.webp', pays='Canada', accent='#b87400', gauche=4,
+  desc=("Cours complet sur l'immigration au Canada : de la préférence européenne au multiculturalisme, réfugiés, plafonds de 2026, "
+        "avec 10 mots pour ta copie. En français et en anglais."))
+
+HERO = dict(h1size=52,
+  kick=('Civilisation anglophone · Canada · Fiche 04', 'Civilisation · Canada · Fiche 04'),
+  h1=("L'immigration et le multiculturalisme", 'Immigration and multiculturalism'),
+  chapo=("Le Canada accueille chaque année des centaines de milliers de nouveaux résidents et se présente comme un pays multiculturel. Cette image est récente : jusqu'aux années 1960, sa politique favorisait les Européens et fermait la porte à beaucoup d'autres. Ce cours suit le chemin parcouru, de la taxe imposée aux Chinois en 1885 aux plafonds de 2026, quand la hausse des arrivées a fait basculer l'opinion et poussé le gouvernement à freiner.",
+         "Canada welcomes hundreds of thousands of new residents every year and presents itself as a multicultural country. This image is recent: until the 1960s its policy favoured Europeans and closed the door to many others. This course follows the road travelled, from the tax imposed on the Chinese in 1885 to the 2026 caps, when the rise in arrivals tipped public opinion and pushed the government to slow down."),
+  quote=("« Bien qu'il y ait deux langues officielles, il n'y a pas de culture officielle, et aucun groupe ethnique n'a la préséance sur un <span style=\"white-space: nowrap\">autre. »</span>",
+         "“Although there are two official languages, there is no official culture, nor does any ethnic group take precedence over any <span style=\"white-space: nowrap\">other.”</span>"),
+  qsrc=("Pierre Elliott Trudeau, Premier ministre, à la Chambre des communes, 8 octobre 1971", "Pierre Elliott Trudeau, Prime Minister, in the House of Commons, 8 October 1971"),
+  img=IM + 'immigration-pier-21.webp', pos='50% 50%',
+  alt=("Des nouveaux arrivants examinés à des tables par des agents dans la salle d'examen de l'immigration du Quai 21, en noir et blanc", "New arrivals being examined at tables by officers in the Immigration Examination Hall at Pier 21, in black and white"),
+  cap=("Quai 21, Halifax, mai 1952 : des nouveaux arrivants examinés dans la salle d'immigration.", "Pier 21, Halifax, May 1952: new arrivals examined in the immigration hall."),
+  ess=(("L'essentiel en 3 idées", 'The key points in 3 ideas'), [
+    (("D'un pays fermé à un pays divers", "From a closed country to a diverse one"), ("Jusqu'aux années 1960, la préférence va aux Européens ; la sélection par points de 1967 ouvre le pays au monde.", "Until the 1960s the preference goes to Europeans; the 1967 points system opens the country to the world.")),
+    (("Le multiculturalisme, une politique d'État", "Multiculturalism, a state policy"), ("Lancé en 1971, inscrit dans la Charte et dans une loi en 1988, il fait de la diversité un principe officiel.", "Launched in 1971, written into the Charter and a law in 1988, it makes diversity an official principle.")),
+    (("2026 : un virage", "2026: a turn"), ("Après des arrivées record, Ottawa plafonne les résidents temporaires et fixe 380 000 résidents permanents par an.", "After record arrivals Ottawa caps temporary residents and sets 380,000 permanent residents a year.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Un pays ouvert surtout aux Européens (1867-1945)", "A country open mainly to Europeans (1867-1945)"),
+  subs=[
+    (("Peupler l'Ouest avec des agriculteurs", "Settling the West with farmers"),
+     ["Après 1867, le Canada veut peupler les Prairies pour les protéger des États-Unis. Il recrute des agriculteurs, surtout britanniques et européens, en leur offrant des terres presque gratuites. Sous l'impulsion de Clifford Sifton, ministre de l'Intérieur à partir de 1896, des centaines de milliers d'Ukrainiens, d'Allemands et de Scandinaves arrivent. Le pays reste cependant peu accueillant pour les Asiatiques et les Noirs.",
+      "After 1867 Canada wants to settle the Prairies to protect them from the United States. It recruits farmers, mostly British and European, offering them almost free land. Under Clifford Sifton, Minister of the Interior from 1896, hundreds of thousands of Ukrainians, Germans and Scandinavians arrive. The country nevertheless remains unwelcoming to Asians and Black people."]),
+    (("Une taxe d'entrée imposée aux Chinois", "An entry tax imposed on the Chinese"),
+     ["Pour construire le chemin de fer du Pacifique, le Canada fait venir des milliers de travailleurs chinois. Une fois la ligne terminée, la loi de 1885 leur impose une <strong>taxe d'entrée</strong> de 50 dollars, portée à 500 dollars en 1903. En 1923, une nouvelle loi interdit presque toute immigration chinoise, et cette exclusion dure jusqu'en 1947. Le gouvernement présente des excuses officielles en 2006.",
+      "To build the Pacific railway Canada brings in thousands of Chinese workers. Once the line is finished, the 1885 law imposes an <strong>entry tax</strong> of $50 on them, raised to $500 in 1903. In 1923 a new law bans almost all Chinese immigration, and this exclusion lasts until 1947. The government makes an official apology in 2006, long after the damage was done."]),
+    (("Le Komagata Maru et l'internement de 1942", "The Komagata Maru and the 1942 internment"),
+     ["En 1914, le navire Komagata Maru arrive à Vancouver avec 376 passagers venus d'Inde, surtout des sikhs. Une règle exige un voyage sans escale depuis le pays d'origine, impossible à respecter : presque tous sont <strong>refoulés</strong> après deux mois. En 1942, au nom de la sécurité, le gouvernement interne plus de 20 000 Canadiens d'origine japonaise de la côte pacifique, et leur confisque leurs biens.",
+      "In 1914 the Komagata Maru arrives in Vancouver with 376 passengers from India, mostly Sikhs. A rule demands a non-stop voyage from the country of origin, impossible to meet: almost all are <strong>turned back</strong> after two months. In 1942, in the name of security, the government interns more than 20,000 Canadians of Japanese origin from the Pacific coast, and confiscates their property."]),
+  ],
+  side=[
+    ('fig', IM + 'immigration-komagata-maru.webp', ("Des passagers entassés sur le pont du Komagata Maru, en noir et blanc", "Passengers crowded on the deck of the Komagata Maru, in black and white"),
+       ("Vancouver, 1914 : des passagers sikhs entassés à bord du Komagata Maru, dans English Bay, que le navire n'est pas autorisé à quitter.", "Vancouver, 1914: Sikh passengers crowded aboard the Komagata Maru, in English Bay, where the ship is not allowed to leave its anchorage.")),
+    ('fig', IM + 'immigration-taxe-chinoise.webp', ("Un reçu de la taxe d'entrée chinoise, avec la photo de son titulaire", "A receipt for the Chinese head tax, with the holder's photograph"),
+       ("Reçu de la taxe d'entrée imposée aux immigrants chinois, avec la photo de son titulaire jointe au document.", "Receipt for the head tax imposed on Chinese immigrants, with its holder's photograph attached to the document.")),
+  ],
+  ret=("Jusqu'en 1945, le Canada recrute des Européens pour peupler le pays et ferme sa porte aux Asiatiques par des taxes et des règles.",
+       "Until 1945 Canada recruits Europeans to populate the country and shuts its door to Asians through taxes and rules."),
+),
+dict(
+  t=("1962-1988 : de la préférence européenne au multiculturalisme", "1962-1988: from European preference to multiculturalism"),
+  subs=[
+    (("1962-1967 : la discrimination raciale est abandonnée", "1962-1967: racial discrimination is dropped"),
+     ["En 1962, le Canada supprime de ses règlements la préférence pour les Européens. En 1967, il adopte un <strong>système de points</strong> : on évalue chaque candidat sur son éducation, son âge, sa connaissance du français ou de l'anglais et sa profession, sans tenir compte de son origine. Ce choix ouvre le pays à l'Asie, aux Caraïbes et à l'Afrique, d'où viennent désormais la plupart des arrivants.",
+      "In 1962 Canada removes the preference for Europeans from its regulations. In 1967 it adopts a <strong>points system</strong>: each applicant is assessed on education, age, knowledge of French or English and occupation, regardless of origin. This choice opens the country to Asia, the Caribbean and Africa, from where most arrivals now come, a change that reshapes Canadian cities."]),
+    (("1971 : le multiculturalisme devient une politique", "1971: multiculturalism becomes a policy"),
+     ["Le 8 octobre 1971, Pierre Elliott Trudeau annonce à la Chambre une politique de <strong>multiculturalisme</strong> dans un cadre bilingue. Elle soutient les cultures des communautés, aide les immigrants à apprendre une langue officielle et combat les préjugés. Pour ses défenseurs, elle évite de privilégier un seul modèle culturel. Ses critiques, au Québec surtout, y voient une manière de diluer la dualité linguistique du pays.",
+      "On 8 October 1971 Pierre Elliott Trudeau announces to the House a policy of <strong>multiculturalism</strong> within a bilingual framework. It supports community cultures, helps immigrants learn an official language and fights prejudice. For its defenders it avoids favouring a single cultural model. Its critics, in Quebec above all, see it as a way of diluting the country's linguistic duality."]),
+    (("1982 et 1988 : la Charte et la loi", "1982 and 1988: the Charter and the Act"),
+     ["La Charte de 1982 demande d'interpréter les droits à la lumière du <strong>patrimoine multiculturel</strong> des Canadiens. En 1988, le Parlement adopte la Loi sur le multiculturalisme, qui fait de la diversité un principe officiel et demande aux institutions fédérales d'en tenir compte. Le Canada est ainsi parmi les premiers pays à reconnaître cette diversité par une loi nationale, ce qui nourrit son image à l'étranger.",
+      "The 1982 Charter asks that rights be interpreted in light of Canadians' <strong>multicultural heritage</strong>. In 1988 Parliament adopts the Multiculturalism Act, which makes diversity an official principle and asks federal institutions to take it into account. Canada is thus among the first countries to recognise this diversity through a national law, which feeds its image abroad."]),
+  ],
+  side=[
+    ('fig', IM + 'immigration-pier-21.webp', ("Des nouveaux arrivants examinés à des tables par des agents dans la salle d'immigration du Quai 21, en noir et blanc", "New arrivals being examined at tables by officers in the immigration hall at Pier 21, in black and white"),
+       ("Quai 21, Halifax, mai 1952 : la salle d'examen des nouveaux arrivants.", "Pier 21, Halifax, May 1952: the examination hall for new arrivals.")),
+    ('texte', ("Le seuil de 1967", "The 1967 threshold"),
+       [("Il faut atteindre <b>50</b> points sur <b>100</b> pour être admis.", "An applicant needs <b>50</b> points out of <b>100</b> to be admitted.")],
+       ("Encyclopédie canadienne", "The Canadian Encyclopedia")),
+    ('texte', ("Un consensus entre partis", "A cross-party consensus"),
+       [("La loi de 1988 est adoptée sous le conservateur <b>Brian Mulroney</b>, qui présente aussi des excuses aux Japonais-Canadiens.", "The 1988 Act is passed under the Conservative <b>Brian Mulroney</b>, who also apologises to Japanese Canadians.")],
+       ("Encyclopédie canadienne", "The Canadian Encyclopedia")),
+  ],
+  ret=("De 1962 à 1988, le Canada passe de la préférence européenne au système de points puis à une politique officielle de diversité.",
+       "From 1962 to 1988 Canada moves from European preference to the points system and then to an official policy of diversity."),
+),
+dict(
+  t=("Accueillir des réfugiés : une tradition", "Welcoming refugees: a tradition"),
+  subs=[
+    (("1979-1980 : l'accueil des « boat people »", "1979-1980: welcoming the “boat people”"),
+     ["À la fin des années 1970, des centaines de milliers de Vietnamiens fuient leur pays en bateau. Le Canada en accueille environ 60 000 en deux ans, dont plus de la moitié grâce à des groupes de citoyens qui les <strong>parrainent</strong>. Cette mobilisation, qui touche des villes grandes et petites, transforme la perception de l'asile : accueillir des réfugiés devient, pour beaucoup de Canadiens, une fierté nationale.",
+      "In the late 1970s hundreds of thousands of Vietnamese flee their country by boat. Canada welcomes about 60,000 of them in two years, more than half thanks to groups of citizens who <strong>sponsor</strong> them. This mobilisation, which reaches large and small towns, changes the perception of asylum: welcoming refugees becomes, for many Canadians, a source of national pride."]),
+    (("Le parrainage privé, une particularité", "Private sponsorship, a distinctive feature"),
+     ["Depuis 1978, la loi permet à des groupes de citoyens, à des Églises ou à des associations de parrainer des réfugiés et de financer leur première année. Ce système, presque unique au monde, <strong>complète</strong> l'aide de l'État. Il crée des liens entre les familles qui accueillent et les nouveaux arrivants, et d'autres pays s'en sont inspirés. Il explique en partie la forte adhésion des Canadiens à l'accueil des réfugiés.",
+      "Since 1978 the law allows groups of citizens, churches or associations to sponsor refugees and fund their first year. This system, almost unique in the world, <strong>complements</strong> state aid. It creates ties between the families who welcome and the newcomers, and other countries have drawn inspiration from it. It explains in part Canadians' strong support for welcoming refugees."]),
+    (("2015-2016 : les réfugiés syriens", "2015-2016: Syrian refugees"),
+     ["Dès son arrivée au pouvoir, en novembre 2015, Justin Trudeau tient une promesse de campagne : accueillir rapidement un grand nombre de réfugiés <strong>syriens</strong>. Des milliers de bénévoles participent à leur installation, et le pays en reçoit ensuite des dizaines de milliers d'autres. Cet accueil est cité en exemple dans le monde, et il renforce l'image d'un Canada ouvert, que le gouvernement met en avant dans sa diplomatie.",
+      "On taking office in November 2015, Justin Trudeau keeps a campaign promise: to welcome a large number of <strong>Syrian</strong> refugees quickly. Thousands of volunteers help settle them, and the country then receives tens of thousands more. This welcome is cited as an example around the world, and it strengthens the image of an open Canada, which the government highlights in its diplomacy."]),
+  ],
+  side=[
+    ('texte', ("La médaille Nansen", "The Nansen Medal"),
+       [("En <b>1986</b>, le « peuple canadien » reçoit la médaille Nansen du HCR, une seule fois attribuée à un pays entier.", "In <b>1986</b> the “people of Canada” receive the UNHCR's Nansen Medal, the only time it was awarded to a whole country.")],
+       ("HCR", "UNHCR")),
+    ('texte', ("Cinq citoyens suffisent", "Five citizens are enough"),
+       [("Un groupe de <b>cinq</b> personnes peut parrainer un réfugié.", "A group of <b>five</b> people can sponsor a refugee.")],
+       ("Immigration, Réfugiés et Citoyenneté Canada", "Immigration, Refugees and Citizenship Canada")),
+    ('texte', ("L'objectif atteint", "The target reached"),
+       [("<b>25 000</b> réfugiés syriens sont arrivés le <b>29 février 2016</b>, comme promis.", "<b>25,000</b> Syrian refugees had arrived by <b>29 February 2016</b>, as promised.")],
+       ("Presse canadienne", "Canadian Press")),
+  ],
+  ret=("Du Vietnam à la Syrie, l'accueil des réfugiés, appuyé sur le parrainage de citoyens, devient un trait de l'identité canadienne.",
+       "From Vietnam to Syria, welcoming refugees, backed by citizen sponsorship, becomes a feature of Canadian identity."),
+),
+dict(
+  t=("Qui sont les Canadiens d'aujourd'hui ?", "Who are today's Canadians?"),
+  subs=[
+    (("Près d'un habitant sur quatre est né à l'étranger", "Nearly one resident in four was born abroad"),
+     ["Au recensement de 2021, la part des immigrants dans la population est la plus élevée depuis plus de 150 ans et dépasse celle des autres pays du G7. Les grandes villes comme Toronto et Vancouver comptent près de la moitié d'habitants nés à l'étranger, et la majorité de leur population appartient à une <strong>minorité visible</strong>, selon la catégorie de Statistique Canada.",
+      "In the 2021 census the immigrant share of the population is the highest in more than 150 years and exceeds that of the other G7 countries. Large cities such as Toronto and Vancouver have nearly half of their residents born abroad, and most of their population belongs to a <strong>visible minority</strong>, in Statistics Canada's own category, a sign of how fast the country has changed."]),
+    (("Une immigration venue surtout d'Asie", "Immigration coming mostly from Asia"),
+     ["Depuis les années 1990, la plupart des nouveaux arrivants viennent d'<strong>Asie</strong> : l'Inde, les Philippines et la Chine forment les principaux pays d'origine. Les immigrants s'installent surtout à Toronto, à Vancouver et à Montréal. Le pays compte aussi de plus en plus de personnes d'origine mixte, et le nombre de langues parlées à la maison ne cesse de croître, ce qui change le visage des écoles.",
+      "Since the 1990s most newcomers come from <strong>Asia</strong>: India, the Philippines and China are the main countries of origin. Immigrants settle mostly in Toronto, Vancouver and Montreal. The country also has more and more people of mixed origin, and the number of languages spoken at home keeps growing, which changes the face of schools."]),
+    (("Le Québec choisit ses immigrants", "Quebec chooses its immigrants"),
+     ["En vertu d'un accord conclu avec Ottawa en 1991, le Québec sélectionne lui-même la plupart de ses immigrants économiques, selon des critères qui valorisent le français. Il parle d'<strong>interculturalisme</strong> plutôt que de multiculturalisme : une culture commune de langue française, à laquelle les nouveaux arrivants s'intègrent en gardant leurs différences. Les tensions sur la laïcité montrent les limites de ce modèle.",
+      "Under an agreement concluded with Ottawa in 1991 Quebec selects most of its economic immigrants itself, using criteria that favour French. It speaks of <strong>interculturalism</strong> rather than multiculturalism: a common culture in the French language, which newcomers join while keeping their differences. The tensions over secularism show the limits of this model."]),
+  ],
+  side=[
+    ('lignes', ("La population en 2021", "The population in 2021"),
+       [(("Immigrants, Canada", "Immigrants, Canada"), ("23,0 %", "23.0%"), 49, '#b87400'), (("Immigrants, Toronto", "Immigrants, Toronto"), ("46,6 %", "46.6%"), 100, '#b87400'),
+        (("Minorités visibles, Canada", "Visible minorities, Canada"), ("26,5 %", "26.5%"), 57, '#e0b266'), (("Minorités visibles, Toronto", "Visible minorities, Toronto"), ("55,7 %", "55.7%"), 100, '#e0b266')],
+       ("Statistique Canada, recensement de 2021", "Statistics Canada, 2021 census")),
+    ('fig', IM + 'immigration-serment-citoyennete-1947.webp', ("Un juge en robe rouge remet un certificat à un homme en costume, en noir et blanc", "A judge in a red robe hands a certificate to a man in a suit, in black and white"),
+       ("Ottawa, 3 janvier 1947 : la première cérémonie de citoyenneté canadienne.", "Ottawa, 3 January 1947: the first Canadian citizenship ceremony.")),
+  ],
+  ret=("En 2021, près d'un Canadien sur quatre est né à l'étranger, une part record, surtout venue d'Asie.",
+       "In 2021 nearly one Canadian in four was born abroad, a record share, mostly from Asia."),
+),
+dict(
+  t=("2022-2025 : une croissance record, une opinion qui bascule", "2022-2025: record growth, public opinion turns"),
+  subs=[
+    (("Des résidents temporaires par centaines de milliers", "Temporary residents by the hundreds of thousands"),
+     ["Après la pandémie, Ottawa relève ses cibles d'immigration permanente et laisse aussi croître le nombre de <strong>résidents temporaires</strong> : étudiants étrangers, travailleurs agricoles ou de services, demandeurs d'asile. La population augmente de plus de 3 % en 2023, le rythme le plus rapide du G7. En 2024, environ trois millions de personnes détiennent un statut temporaire, un nombre jamais atteint dans l'histoire du pays.",
+      "After the pandemic Ottawa raises its permanent immigration targets and also lets the number of <strong>temporary residents</strong> grow: international students, farm or service workers, asylum claimants. The population rises by more than 3% in 2023, the fastest pace in the G7. In 2024 about three million people hold temporary status, a number never reached in the country's history."]),
+    (("Logement et services : l'opinion se retourne", "Housing and services: opinion turns"),
+     ["Cette croissance coïncide avec la hausse des loyers et des prix des logements et avec la saturation de services comme la santé. Le gouvernement de Justin Trudeau reconnaît que le rythme était <strong>trop rapide</strong>. Selon l'institut Environics, la part des Canadiens qui jugent qu'il y a trop d'immigrants atteint en 2024 son plus haut niveau depuis 1998, après une hausse de plus de 30 points en trois ans.",
+      "This growth coincides with rising rents and house prices and with the saturation of services such as health care. Justin Trudeau's government admits that the pace was <strong>too fast</strong>. According to the Environics Institute, the share of Canadians who think there are too many immigrants reaches in 2024 its highest level since 1998, after a rise of more than 30 points in three years."]),
+    (("Le virage de 2024 et 2025", "The turn of 2024 and 2025"),
+     ["En 2024, le gouvernement plafonne les permis d'études et révise les règles du travail temporaire. Il réduit aussi la cible de résidents permanents pour 2025, qui passe de 500 000 à <strong>395 000</strong>. Pour la première fois depuis longtemps, le Canada annonce moins d'immigrants que l'année précédente. Les conservateurs de Pierre Poilievre, eux, réclament des plafonds plus bas encore et un lien explicite avec la construction de logements.",
+      "In 2024 the government caps study permits and revises the rules on temporary work. It also lowers the permanent-resident target for 2025, from 500,000 to <strong>395,000</strong>. For the first time in a long while Canada announces fewer immigrants than the year before. Pierre Poilievre's Conservatives call for even lower caps and an explicit link with housing construction."]),
+  ],
+  side=[
+    ('lignes', ("Cibles de résidents permanents", "Permanent-resident targets"),
+       [(("Pour 2025, ancien plan", "For 2025, old plan"), ("500 000", "500,000"), 100, '#e0b266'), (("Pour 2025, nouveau plan", "For 2025, new plan"), ("395 000", "395,000"), 79, '#b87400'),
+        (("Pour 2026", "For 2026"), ("380 000", "380,000"), 76, '#b87400')],
+       ("Immigration, Réfugiés et Citoyenneté Canada", "Immigration, Refugees and Citizenship Canada")),
+    ('texte', ("Trop d'immigrants ?", "Too many immigrants?"),
+       [("<b>58 %</b> des Canadiens le disent en 2024, <b>56 %</b> à l'automne 2025.", "<b>58%</b> of Canadians say so in 2024, <b>56%</b> in autumn 2025.")],
+       ("Environics Institute", "Environics Institute")),
+    ('texte', ("Un pic de résidents temporaires", "A peak of temporary residents"),
+       [("Les non-permanents atteignent un pic de <b>7,6 %</b> de la population.", "Non-permanent residents reach a peak of <b>7.6%</b> of the population.")],
+       ("Immigration, Réfugiés et Citoyenneté Canada", "Immigration, Refugees and Citizenship Canada")),
+  ],
+  ret=("Entre 2022 et 2025, la hausse des résidents temporaires et la crise du logement font basculer l'opinion et forcent un virage.",
+       "Between 2022 and 2025 the rise in temporary residents and the housing crisis turn opinion and force a change of course."),
+),
+dict(
+  t=("2026 : un plan à 380 000 et des arrivées en baisse", "2026: a plan of 380,000 and falling arrivals"),
+  subs=[
+    (("Le plan 2026-2028 stabilise l'immigration permanente", "The 2026-2028 plan stabilises permanent immigration"),
+     ["Publié en novembre 2025, le plan du gouvernement de Mark Carney fixe l'admission de résidents permanents à <strong>380 000</strong> par an de 2026 à 2028. Il met l'accent sur l'immigration économique et sur les personnes déjà présentes dans le pays. Le 5 novembre 2026, le plan 2027-2029 est publié avec le budget et reprend les mêmes cibles, ce qui montre que ce niveau est devenu la nouvelle référence.",
+      "Published in November 2025, the plan of Mark Carney's government sets permanent-resident admissions at <strong>380,000</strong> a year from 2026 to 2028. It stresses economic immigration and people already in the country. On 5 November 2026 the 2027-2029 plan is published with the budget and repeats the same targets, which shows that this level has become the new benchmark."]),
+    (("Moins de résidents temporaires", "Fewer temporary residents"),
+     ["Pour 2026, Ottawa réduit presque de moitié les arrivées de <strong>résidents temporaires</strong>, avant de les stabiliser les années suivantes. L'objectif est de ramener leur part sous 5 % de la population à la fin de 2027, alors qu'ils ont atteint un pic bien supérieur. Le Programme des travailleurs étrangers temporaires doit aussi être réformé, pour mieux tenir compte des besoins de chaque région.",
+      "For 2026 Ottawa cuts arrivals of <strong>temporary residents</strong> almost in half, before stabilising them at a lower level in the following years. The aim is to bring their share below 5% of the population by the end of 2027, whereas it had peaked far higher. The Temporary Foreign Worker Program must also be reformed, to take better account of each region's needs."]),
+    (("La population recule, le statut change", "The population shrinks, status changes"),
+     ["La population du Canada recule de 0,1 % au premier trimestre de 2026, pour le troisième trimestre consécutif. Le budget propose aussi de donner la résidence permanente à <strong>200 000</strong> résidents temporaires présents depuis longtemps et dont la demande est déjà déposée. Les conservateurs jugent que cette mesure contourne les cibles annoncées, alors que le gouvernement y voit une façon de régulariser des personnes déjà intégrées.",
+      "Canada's population falls by 0.1% in the first quarter of 2026, for the third consecutive quarter. The budget also proposes granting permanent residence to <strong>200,000</strong> long-standing temporary residents whose application has already been filed. The Conservatives judge that this measure sidesteps the announced targets, while the government sees it as a way of regularising people who are already integrated."]),
+  ],
+  side=[
+    ('lignes', ("Arrivées temporaires par an", "Temporary arrivals per year"),
+       [(("En 2025", "In 2025"), ("673 650", "673,650"), 100, '#e0b266'), (("En 2026", "In 2026"), ("385 000", "385,000"), 57, '#b87400'),
+        (("À partir de 2027", "From 2027"), ("370 000", "370,000"), 55, '#b87400')],
+       ("Immigration, Réfugiés et Citoyenneté Canada", "Immigration, Refugees and Citizenship Canada")),
+    ('texte', ("Travailleurs et étudiants", "Workers and students"),
+       [("<b>220 000</b> travailleurs et <b>150 000</b> étudiants chaque année à partir de 2027.", "<b>220,000</b> workers and <b>150,000</b> students each year from 2027.")],
+       ("Presse canadienne", "Canadian Press")),
+    ('texte', ("Les admissions de 2025", "The 2025 admissions"),
+       [("Environ <b>393 000</b> résidents permanents ont été admis, tout près de la cible.", "About <b>393,000</b> permanent residents were admitted, very close to the target.")],
+       ("Immigration, Réfugiés et Citoyenneté Canada", "Immigration, Refugees and Citizenship Canada")),
+  ],
+  ret=("En 2026, le Canada stabilise l'immigration permanente à 380 000 par an et réduit fortement les arrivées temporaires.",
+       "In 2026 Canada stabilises permanent immigration at 380,000 a year and sharply reduces temporary arrivals."),
+),
+]
+
+MOTS = [('an immigrant', 'un immigrant'), ('a refugee', 'un réfugié'), ('citizenship', 'la citoyenneté'),
+        ('multiculturalism', 'le multiculturalisme'), ('a work permit', 'un permis de travail'),
+        ('a newcomer', 'un nouvel arrivant'), ('to sponsor', 'parrainer'), ('a points system', 'un système de points'),
+        ('an asylum claimant', "un demandeur d'asile"), ('integration', "l'intégration")]
+
+ARTICLE = dict(href='../../../../actualites/en/articles/canada-budget-federal-carney-2026.html', img=A + 'canada-budget-federal-carney-2026.webp',
+  alt=("Le Premier ministre Mark Carney, en costume bleu, parle devant un micro, assis à une table, devant une rangée de drapeaux canadiens", "Prime Minister Mark Carney, in a blue suit, speaks into a microphone seated at a table in front of a row of Canadian flags"),
+  meta=("Canada · novembre 2026", "Canada · November 2026"),
+  titre=("Canada : le deuxième budget de Mark Carney mise sur l'investissement, avec 62,3 milliards de dollars de déficit", "Canada: Mark Carney's second budget bets on investment, with a C$62.3 billion deficit"),
+  resume=("Le plan d'immigration 2027-2029 a été publié le <strong>5 novembre 2026</strong>, le jour du budget que cet article analyse.",
+          "The 2027-2029 immigration plan was published on <strong>5 November 2026</strong>, the day of the budget this article analyses."))
+
+SOURCES = [
+  (("26 oct. 2022", "26 Oct. 2022"), 'Statistique Canada', '#e7eefb', '#25509a',
+   ("Au recensement de 2021, les immigrants forment <strong>23 %</strong> de la population, un record depuis plus de 150 ans.",
+    "In the 2021 census immigrants make up <strong>23%</strong> of the population, a record in more than 150 years."),
+   'https://www150.statcan.gc.ca/n1/daily-quotidien/221026/dq221026a-eng.htm', ("Statistique Canada : le recensement de 2021, immigration et diversité", "Statistics Canada: the 2021 census, immigration and diversity")),
+  (("5 nov. 2026", "5 Nov. 2026"), 'Presse canadienne (BNN Bloomberg)', '#fbe9ee', '#a3244a',
+   ("Le plan 2027-2029 maintient <strong>380 000</strong> résidents permanents et <strong>370 000</strong> résidents temporaires par an.",
+    "The 2027-2029 plan keeps <strong>380,000</strong> permanent residents and <strong>370,000</strong> temporary residents a year."),
+   'https://www.bnnbloomberg.ca/business/politics/2026/11/05/ottawa-to-shift-more-temporary-residents-to-permanent-status-as-broad-levels-flatten/', ("BNN Bloomberg : Ottawa to shift more temporary residents to permanent status", "BNN Bloomberg: Ottawa to shift more temporary residents to permanent status")),
+  (("2025", "2025"), 'Environics Institute', '#e6f3ef', '#16674f',
+   ("Le sondage de l'automne 2025 : <strong>56 %</strong> des Canadiens jugent qu'il y a trop d'immigrants.",
+    "The autumn 2025 survey: <strong>56%</strong> of Canadians think there are too many immigrants."),
+   'https://environicsinstitute.org/canadian-public-opinion-about-immigration-and-refugees-2025/', ("Environics Institute : l'opinion sur l'immigration et les réfugiés, 2025", "Environics Institute: Canadian public opinion about immigration and refugees, 2025")),
+]

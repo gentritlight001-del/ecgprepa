@@ -25,8 +25,8 @@ CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 IMAGES_EN = IMAGES = {
     'us': {1: 'etats-unis/images/histoire-declaration.webp', 2: 'etats-unis/images/esclavage-fort-sumter.webp', 3: 'etats-unis/images/segregation-fontaine.webp',
            4: 'etats-unis/images/newdeal-social-security-act.webp', 5: 'etats-unis/images/guerrefroide-mur-berlin.webp',
-           6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constit-we-the-people.webp',
-           8: 'etats-unis/images/fede-capitole-texas.webp', 9: 'etats-unis/images/pres-nixon-depart.webp',
+           6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constit-we-the-people-2.webp',
+           8: 'etats-unis/images/fede-capitole-texas-2.webp', 9: 'etats-unis/images/pres-nixon-depart-2.webp',
            10: 'etats-unis/images/congres-etat-union-2019.webp', 11: 'etats-unis/images/cour-salle-audience.webp',
            12: 'etats-unis/images/elec-file-brooklyn.webp', 13: 'etats-unis/images/argent-k-street.webp',
            14: 'etats-unis/images/vote-panneau-madison.webp', 15: 'etats-unis/images/polar-heros.webp', 16: 'etats-unis/images/relig-heros.webp',
@@ -67,12 +67,14 @@ IMAGES_EN = IMAGES = {
            27: 'royaume-uni/images/city-gherkin-eglise.webp', 28: 'royaume-uni/images/levelling-ange-du-nord.webp', 29: 'royaume-uni/images/medias-broadcasting-house.webp',
            30: ACT + 'uk-social-media-ban-under16-2026.webp', 31: ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp',
            32: 'royaume-uni/images/pop-beatles-new-york.webp', 33: 'royaume-uni/images/climat-eolien-barrow.webp'},
-    'ca': {2: ACT + 'canada-alberta-referendum-2026.webp', 4: ACT + 'canada-budget-federal-carney-2026.webp',
-           6: ACT + 'canada-journee-verite-reconciliation-2026.webp', 10: ACT + 'canada-lng-phase-2-pipeline-2026.webp',
-           11: ACT + 'canada-incendies.webp', 13: ACT + 'canada-carney-trump-apec-shenzhen-accord-commercial-2026.webp'},
-    'au': {3: ACT + 'australia-indigenous-compensation.webp', 7: ACT + 'australia-social-media.webp', 10: ACT + 'aukus-2026.webp'},
-    'ie': {2: 'royaume-uni/images/irlande-free-derry.webp', 3: 'royaume-uni/images/brexit-frontiere-belleek.webp',
-           6: ACT + 'irlande-manifestation-data-centers-2026.webp'},
+    'ca': {1: 'canada/images/federalisme-chambre-des-communes.webp', 2: 'canada/images/quebec-chateau-frontenac.webp',
+           3: 'canada/images/autochtones-chandails-orange.webp', 4: 'canada/images/immigration-pier-21.webp',
+           5: 'canada/images/etats-unis-pont-ambassador.webp', 6: ACT + 'canada-lng-phase-2-pipeline-2026.webp'},
+    'au': {1: 'australie/images/politique-whitlam-1975.webp', 2: 'australie/images/aborigenes-uluru.webp',
+           3: 'australie/images/immigration-manus-2012.webp', 4: 'australie/images/economie-paraburdoo.webp',
+           5: 'australie/images/chine-hmas-rankin.webp'},
+    'ie': {1: 'irlande/images/famine-bridget-odonnel.webp', 2: 'irlande/images/independance-naissance-republique.webp', 3: 'irlande/images/brexit-frontiere-belleek.webp',
+           4: 'irlande/images/neutralite-soldats.webp', 5: 'irlande/images/celtic-spire.webp', 6: 'irlande/images/eglise-heros.webp'},
 }
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
 CADRAGE_EN = CADRAGE = {('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
@@ -95,7 +97,7 @@ SUJETS_EN = SUJETS = [
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
 SUJ_US = {'Histoire': [4, 5], 'Institutions': [0], 'Société': [7], 'Le monde': [6], 'Économie, numérique, climat': [1]}
 # Autres pays : sujets du moment rangés au début de la rangée de leur thème.
-SUJ_AUTRES = {('uk', 'Brexit et le monde'): [3], ('uk', 'Économie, médias, numérique'): [1], ('ca', 'Économie, environnement, monde'): [2]}
+SUJ_AUTRES = {('uk', 'Brexit et le monde'): [3], ('uk', 'Économie, médias, numérique'): [1], ('ca', 'Économie, climat, monde'): [2]}
 FAITES = {'le-soft-power', 'les-relations-avec-la-chine', 'la-politique-etrangere', 'l-energie', 'le-welfare-state-et-l-austerite', 'le-climat-et-la-politique', 'l-intelligence-artificielle', 'les-medias-et-la-polarisation', 'les-fausses-informations', 'les-reseaux-sociaux', 'les-geants-du-numerique-gafam', 'la-dette-publique', 'les-droits-de-douane', 'le-capitalisme-et-wall-street', 'la-liberte-d-expression', 'la-guerre-culturelle', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-avortement', 'l-ecosse-et-l-independance', 'l-education-et-les-universites', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-identite-anglaise', 'l-immigration', 'l-immigration-et-l-asile', 'l-independance-et-les-peres-fondateurs', 'l-irlande-du-nord-et-la-frontiere', 'la-chambre-des-lords', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-global-britain', 'la-guerre-froide', 'la-justice-penale', 'la-memoire-de-l-empire', 'la-monarchie', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-city-et-l-economie', 'le-levelling-up', 'le-nhs', 'le-logement', 'la-pauvrete-et-le-cout-de-la-vie', 'l-education-et-le-systeme-de-classes', 'les-droits-trans-et-la-guerre-culturelle', 'le-racisme-et-le-multiculturalisme', 'la-segregation-jim-crow', 'la-special-relationship', 'le-11-septembre', 'le-brexit', 'le-commonwealth', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-logement-et-les-sans-abri', 'le-new-deal', 'le-pays-de-galles', 'le-reve-americain', 'le-systeme-de-sante', 'le-systeme-politique', 'les-armes-a-feu', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-opioides', 'les-partis-et-les-elections', 'les-pouvoirs-du-president', 'new-labour-et-tony-blair'}
 
 
@@ -317,10 +319,10 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES}, une={'us': 47, 'uk': 28}, une_index=True,
+                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES}, une={'us': 47, 'uk': 28, 'ca': 6, 'au': 4, 'ie': 3}, une_index=True,
                    # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
-                   une_code='uk',
-                   une_texte='Cinq idées, quatre chiffres, cinq dates et dix mots pour comprendre le « levelling up », des Special Areas de 1934 à la « Northern Powerhouse », à la HS2 coupée et au plan « Pride in Place ».',
+                   une_code='ie',
+                   une_texte='Six chapitres et dix mots pour comprendre le Brexit vu de Dublin : la frontière, le cadre de Windsor, le rapprochement de 2026 et le débat sur la réunification de l\u2019île.',
                    de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
@@ -335,9 +337,9 @@ def configurer(nom):
         import espagnol as E
         BASE = os.path.join(RACINE, 'deuxieme_annee', 'langues', 'espagnol')
         DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees-espagnol.json'), encoding='utf-8'))
-        DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
+        DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, getattr(E, 'CADRAGE', {})
         CFG = dict(langue='espagnol', sn='espagnol', matiere='Espagnol', sur='ESPAGNOL · 2E ANNÉE', titre='Civilisation hispanophone',
-                   suj_pays=E.SUJ_PAYS, une={}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
+                   suj_pays=E.SUJ_PAYS, une={'es': 26, 'mx': 11, 'cu': 9, 'ar': 9, 'cl': 10, 've': 9, 'co': 5, 'pe': 5, 'bo': 3, 'ec': 3, 'gt': 3, 'sv': 3}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
                    desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019espagnol.')
 
 

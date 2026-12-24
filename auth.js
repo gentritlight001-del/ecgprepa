@@ -384,7 +384,7 @@
 
   /* Pages réservées aux administrateurs : un membre connecté qui
      connaît l'adresse est arrêté et renvoyé vers l'accueil. */
-  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html', 'mon-planning.html'];
+  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html', 'mes-themes.html'];
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (file.indexOf('.') === -1) file = file + '.html';
@@ -594,12 +594,12 @@
      par défaut, tant qu'aucun réglage manuel n'existe pour la page. Les
      pages d'accueil de chaque langue restent ouvertes. */
   var FICHES_CIVI_GRATUITES = [
-    'l-independance-et-les-peres-fondateurs', 'l-empire-britannique', 'l-histoire-du-canada', 'l-histoire-de-l-australie',
+    'l-independance-et-les-peres-fondateurs', 'l-empire-britannique', 'canada/le-federalisme-et-les-institutions', 'australie/le-systeme-politique',
     'la-grande-famine-et-la-diaspora', 'la-reconquista-l-empire-et-le-siecle-d-or', 'l-histoire-du-mexique', 'l-histoire-de-cuba',
-    'l-histoire-de-l-argentine', 'l-histoire-du-chili', 'l-histoire-du-venezuela', 'l-histoire-de-la-colombie',
-    'l-histoire-du-perou-et-l-heritage-inca', 'l-histoire-de-la-bolivie-et-les-peuples-indigenes', 'l-histoire-du-guatemala',
-    'l-histoire-du-nicaragua', 'l-histoire-de-la-republique-dominicaine', 'l-histoire-de-l-equateur', 'l-histoire-de-l-uruguay',
-    'l-histoire-du-paraguay', 'l-histoire-du-costa-rica', 'l-histoire-du-panama', 'l-histoire-du-honduras', 'l-histoire-du-salvador',
+    'l-histoire-de-l-argentine', 'l-histoire-du-chili', 'l-histoire-du-venezuela', 'le-conflit-arme-et-les-farc',
+    'le-sentier-lumineux', 'evo-morales-et-les-peuples-indigenes', 'la-guerre-civile-et-le-genocide-maya',
+    'la-revolution-sandiniste', 'haiti-et-la-frontiere', 'correa-et-la-revolution-citoyenne', 'la-dictature-militaire-en-uruguay',
+    'stroessner-et-le-parti-colorado', 'une-democratie-sans-armee', 'le-canal-de-panama', 'la-violence-et-la-migration', 'la-guerre-civile-du-salvador',
     'l-histoire-de-l-allemagne', 'l-histoire-de-l-autriche', 'l-histoire-de-la-suisse'
   ];
   function estCoursLangue2(id) {
@@ -609,8 +609,9 @@
     if (/^deuxieme_annee\/langues\/[^/]+\/sujets\//.test(id || '')) return false;
     /* Fiches express : la première fiche de chaque pays est gratuite (liste de
        outils/civi-express, fiche n° 1 de chaque pays). */
-    var m1 = /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/([^/]+)\.html$/.exec(id || '');
-    if (m1 && FICHES_CIVI_GRATUITES.indexOf(m1[1]) !== -1) return false;
+    /* Une entrée « pays/fiche » ne vise que ce pays : « le-systeme-politique » existe aussi au Royaume-Uni. */
+    var m1 = /^deuxieme_annee\/langues\/[^/]+\/([^/]+)\/([^/]+)\.html$/.exec(id || '');
+    if (m1 && (FICHES_CIVI_GRATUITES.indexOf(m1[2]) !== -1 || FICHES_CIVI_GRATUITES.indexOf(m1[1] + '/' + m1[2]) !== -1)) return false;
     return /^deuxieme_annee\/langues\/[^/]+\/[^/]+\/.+/.test(id || '') ||
            /^deuxieme_annee\/langues\/[^/]+\/(?!index\.html$)[^/]+\.html$/.test(id || '');
   }
@@ -2885,7 +2886,6 @@
     ct: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
     adm: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
     idee: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
-    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     out: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>'
   };
   function item(id, ic, texte, aide, apres, cls) {
@@ -2978,7 +2978,7 @@
         item('ecg-admin', 'adm', 'Espace administrateur') +
         item('ecg-idees', 'idee', 'Idées pour le site') +
         item('ecg-mes-nl', 'nl', 'Mes newsletters') +
-        item('ecg-planning', 'cal', 'Mon planning') : '') +
+        item('ecg-mes-themes', 'nl', 'Mes thèmes') : '') +
       '<div class="titre">Mon compte</div>' +
       item('ecg-newsletter', 'nl', 'Ma newsletter') +
       item('ecg-abonnement', 'ab', 'Mon abonnement', admin ? '' : 'Gratuit · Premium bientôt') +
@@ -3054,7 +3054,7 @@
     if (admin) wrap.querySelector('#ecg-admin').addEventListener('click', function () { location.href = ADMIN_URL; });
     if (admin) wrap.querySelector('#ecg-idees').addEventListener('click', function () { location.href = BASE + 'idees-articles.html'; });
     if (admin) wrap.querySelector('#ecg-mes-nl').addEventListener('click', function () { location.href = BASE + 'mes-newsletters.html'; });
-    if (admin) wrap.querySelector('#ecg-planning').addEventListener('click', function () { location.href = BASE + 'mon-planning.html'; });
+    if (admin) wrap.querySelector('#ecg-mes-themes').addEventListener('click', function () { location.href = BASE + 'mes-themes.html'; });
     menuParticuliers(wrap, s, admin);
     wrap.querySelector('#ecg-logout').addEventListener('click', function () { Auth.logout(); });
 
@@ -3068,28 +3068,20 @@
     rafraichir();
     document.addEventListener('ecg:favoris', rafraichir);
 
-    /* Pastille « Mes flashcards » : cartes déjà vues dont la révision tombe aujourd'hui
-       (données de flashcards/flashcards.js). */
+    /* Pastille « Mes flashcards » : cartes à revoir aujourd'hui, comptées par flashcards/synchro.js (chargé par
+       favoris.js), qui prévient à chaque synchronisation et à chaque carte révisée. */
     var pastilleFc = wrap.querySelector('#ecg-fc-count');
     function aReviser() {
-      var n = 0;
-      try {
-        var d = JSON.parse(localStorage.getItem('ecg-flashcards:v1:' + s.email) || 'null');
-        if (d && d.srs && Array.isArray(d.mes)) {
-          var fin = new Date(); fin.setHours(23, 59, 59, 999); fin = fin.getTime();
-          var mes = {};
-          d.mes.forEach(function (id) { mes[id] = 1; });
-          Object.keys(d.srs).forEach(function (k) {
-            var st = d.srs[k];
-            if (st && st.s && st.d <= fin && mes[k.split('/')[0]] && !(d.ign && d.ign[k])) n++;
-          });
-        }
-      } catch (e) {}
+      var c = window.ECGFlashSync && window.ECGFlashSync.compte, n = c ? c.total : 0;
       pastilleFc.textContent = n ? n + ' à revoir' : '';
       pastilleFc.style.display = n ? 'inline-block' : 'none';
     }
     aReviser();
-    btn.addEventListener('click', aReviser);
+    document.addEventListener('ecg:flashcards', aReviser);
+    btn.addEventListener('click', function () {      // ouverture du menu : ce qui a été fait sur un autre appareil
+      var S = window.ECGFlashSync;
+      if (S) { S.recompter(); S.synchroniser(); }
+    });
   }
 })();
 

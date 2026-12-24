@@ -69,6 +69,9 @@ et Alamy : signalé) ; Chetty, « Raj Chetty recieving the 2019 A.SK Social Scie
 recadré).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py reve "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-reve-americain',
     'surligne': 'rgba(240,200,0,.3)',

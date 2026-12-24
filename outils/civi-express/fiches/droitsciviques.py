@@ -93,6 +93,9 @@ Watts en août 1965 ; Malcolm X a quitté la Nation of Islam en mars 1964 ; King
 fils de pasteur ; « bank of justice is bankrupt » ; Rustin pacifiste quaker.
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py droitsciviques "
+             "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'les-droits-civiques',
     'surligne': 'rgba(180,90,40,.2)',

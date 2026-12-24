@@ -43,6 +43,9 @@ du Nasdaq à Times Square, 19 septembre 2021 (Ajay Suresh, CC BY 2.0) ; siège d
 CC BY-SA 3.0) ; parc Zuccotti, 9 octobre 2011 (Phineas Azcuy, compte Flickr hardtopeel, CC BY-SA 2.0).
 """
 
+REMPLACEE = ("Cette fiche est maintenant un cours complet, construit par : python3 outils/civi-express/cours/bati.py wallstreet "
+              "(ne pas régénérer l'ancienne version).")
+
 FICHE = {
     'slug': 'le-capitalisme-et-wall-street',
     'surligne': 'rgba(60,200,90,.2)',
