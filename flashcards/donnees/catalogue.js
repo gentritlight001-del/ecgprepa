@@ -999,6 +999,49 @@ window.ECG_FC_CATALOGUE = [
   "v": "54248f7170"
  },
  {
+  "id": "humanite-cours3",
+  "matiere": "humanite",
+  "annee": 0,
+  "num": 3,
+  "type": "cours",
+  "titre": "Le devoir d'humanité",
+  "court": "Cours 3",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "humanite/cours-humanite/Cours/cours3.html",
+  "img": "",
+  "photo": "humanite/cours-humanite/Cours/images/samaritain-van-gogh.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Comprendre le sujet : que veut dire « le devoir d'humanité » ?",
+    "n": 9,
+    "img": "humanite/cours-humanite/Cours/images/cain-cormon.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · Affirmer la dignité humaine : s'approprier son humanité",
+    "n": 8,
+    "img": "humanite/cours-humanite/Cours/images/locke-kneller.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Douter de l'universel : ambivalences et faillite du devoir d'humanité",
+    "n": 7,
+    "img": "humanite/cours-humanite/Cours/images/goya-tres-de-mayo.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Reconnaître l'autre : une exigence éthique à l'épreuve de la diversité",
+    "n": 8,
+    "img": "humanite/cours-humanite/Cours/images/misericorde-brueghel.webp"
+   }
+  ],
+  "n": 32,
+  "v": "eef97a0fb0"
+ },
+ {
   "id": "philo1-ch4",
   "matiere": "philo",
   "annee": 1,
