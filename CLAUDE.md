@@ -2011,6 +2011,13 @@ propriétaire (règle « maquette d'abord », section 1).
     services environnementaux, électricité, tourisme, mer, contradictions et Crucitas. À actualiser : homicides, budget de
     l'éducation 2027, référendum sur la mine de Crucitas (TSE, date), chlorothalonil (autorisation temporaire). L'article du site
     `costa-rica-politique` dit 30 sièges pour le PPSO au lieu de 31.
+    **Uruguay, les 2 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, l'autre Premium, FR / ES) : modules `uydictature`,
+    `uymodele`, images `Uruguay/images/`, `une={'uy': 2}`. Périmètres : la dictature (01) de la crise des années 1960 aux Tupamaros,
+    au coup d'État de 1973, à la répression, au plébiscite de 1980, à la transition et à la mémoire ; le modèle (02) batllisme,
+    démocratie, droits (avortement, mariage, cannabis, euthanasie), électricité renouvelable, pauvreté, violence, école. À actualiser :
+    liste des disparus et recherches, projet de retraite à 60 ans, homicides, pauvreté, popularité d'Orsi. L'article du site
+    `orsi-politique` contient des erreurs (mort de Mujica datée de septembre 2025 au lieu du 13 mai 2025, Orsi donné battu à
+    Montevideo) : les fiches ne le lient pas.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
