@@ -2018,6 +2018,12 @@ propriétaire (règle « maquette d'abord », section 1).
     liste des disparus et recherches, projet de retraite à 60 ans, homicides, pauvreté, popularité d'Orsi. L'article du site
     `orsi-politique` contient des erreurs (mort de Mujica datée de septembre 2025 au lieu du 13 mai 2025, Orsi donné battu à
     Montevideo) : les fiches ne le lient pas.
+    **Paraguay, les 2 fiches en ligne** (24 décembre 2026, fiche 01 gratuite, l'autre Premium, FR / ES) : modules `pystroessner`,
+    `pysoja`, images `Paraguay/images/`, `une={'py': 2}`. Périmètres : Stroessner et les Colorados (01) des guerres à la crise de
+    2026, en passant par la dictature, la répression et les alternances ; soja et barrages (02) l'économie, la terre, Itaipú,
+    Yacyretá, la maquila et les centres de données. **Tous les pays hispanophones validés sont faits.** À actualiser : procès
+    de Santiago Peña, tarif d'Itaipú et annexe C (à conclure en 2027), récolte de soja, excédent d'électricité, pauvreté,
+    fouilles pour les disparus. L'article du site `paraguay-eau-crise` est à vérifier (« pays doublement enclavé » est faux).
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
     `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (25)** : *Histoire* (6) : histoire ; Weimar
