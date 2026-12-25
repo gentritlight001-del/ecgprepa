@@ -2046,8 +2046,9 @@ propriétaire (règle « maquette d'abord », section 1).
     de 2025 ; Est-Ouest (12) les écarts d'aujourd'hui, sans redire la Treuhand de la fiche 03 ; l'État social (13) assurances,
     Grundsicherung, retraites et santé ; la démographie (14) sans redire la réforme des retraites de la 13 ; l'éducation (15) école,
     PISA et apprentissage. À actualiser : asile (BAMF), réforme des retraites (renvoyée à 2027), naturalisations, PISA, contrats
-    d'apprentissage (BIBB, décembre), cotisation maladie. Wikimedia limite fortement les requêtes de la session (429 pendant des
-    heures) : lancer les téléchargements tôt, lentement, en arrière-plan.
+    d'apprentissage (BIBB, décembre), cotisation maladie. Wikimedia a refusé tous les téléchargements (429) : aucune photo neuve,
+    seulement des images déjà sur le site et des cartes de texte ; des photos propres à ces fiches restent à ajouter si le
+    propriétaire le demande.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Première fiche en ligne : « 25 ans après le 11-Septembre »** (6 décembre 2026, maquette validée par le propriétaire sur la toile, planches `Fiche911` EN et `Fiche911fr` FR) :
     `deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html` (images dans `sujets/images/`), page unique avec interrupteur EN / FR,
