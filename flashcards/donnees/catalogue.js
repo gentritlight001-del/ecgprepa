@@ -1049,6 +1049,49 @@ window.ECG_FC_CATALOGUE = [
   "v": "cb1427c22e"
  },
  {
+  "id": "humanite-cours5",
+  "matiere": "humanite",
+  "annee": 0,
+  "num": 5,
+  "type": "cours",
+  "titre": "Le privilège de l'humanité",
+  "court": "Cours 5",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "humanite/cours-humanite/Cours/cours5.html",
+  "img": "",
+  "photo": "humanite/cours-humanite/Cours/images/paradis-brueghel-rubens.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Comprendre le sujet : en quoi l'humanité serait-elle un privilège ?",
+    "n": 6,
+    "img": "humanite/cours-humanite/Cours/images/nuit-4-aout-1789.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · Un privilège réel : des possibilités d'existence exceptionnelles",
+    "n": 7,
+    "img": "humanite/cours-humanite/Cours/images/cueva-de-las-manos.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Un privilège suspect : incertain, ambigu, contestable",
+    "n": 11,
+    "img": "humanite/cours-humanite/Cours/images/pompe-a-air-wright.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Le vrai privilège : des responsabilités plutôt que des avantages",
+    "n": 8,
+    "img": "humanite/cours-humanite/Cours/images/arche-hicks.webp"
+   }
+  ],
+  "n": 32,
+  "v": "0826a8e6a7"
+ },
+ {
   "id": "philo1-ch4",
   "matiere": "philo",
   "annee": 1,
