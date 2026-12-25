@@ -685,6 +685,18 @@ il affiche un **second cours réécrit**, lisible en 10 minutes (≈ 2 300 mots)
 `python3 outils/cours-focus-pdf.py <page> <dossier>/resume-chapitreN.pdf` (vérifier que la partie I commence dès la page 1 : sinon resserrer l'en-tête du bloc d'impression, pas le texte) (A4, sans marge de notes, 7 pages : héros du cours complet à sa taille normale (photo jamais agrandie, refusé), plan, puis le cours focus pleine largeur ; chaque sous-partie = titre et chiffre clé **en haut**, contenu dessous, jamais titre à gauche et texte à droite), à
 relancer après toute modification du cours focus.
 
+**Mode focus « Le manuel » (maquette M validée par le propriétaire le 25 décembre 2026, toile https://claude.ai/artifact/MtDBamnJHjT97Xo78Fi8qg)** : remplace
+la formule ci-dessus (chiffre clé, arguments numérotés) ; fait pour le chapitre 8 de 1re année, les autres un par un, sur demande. Contenu dans
+`outils/focus-hgg/<hgg1|hgg2>-chapitreN.py` (`PAGE`, `Q`, `PARTIES`, `SP`, `FIN`), posé dans la page par `python3 outils/focus-hgg/generer.py <nom>` ; feuille
+commune `focus-hgg.css` à la racine (ne modifier ni la section `#focus` dans la page, ni son style). Ordre : la question du chapitre ; par partie un bandeau de couleur
+(I orange, II bleu, III vert, IV violet, **les mêmes pour tous les chapitres**), puis par sous-partie une marge (numéro, auteur avec portrait s'il y en a un, notion définie,
+« Dates à savoir », la plus récente en haut) et le cours (idée en une phrase, photo du chapitre, 3 ou 4 points courts) ; à la fin, une conclusion (le bilan est masqué).
+**Version « Atlas »** (demandée par le propriétaire le même jour, en plus du manuel ; chapitre 8 de 1re année) : même cours, une carte par sous-partie, dans
+`outils/focus-hgg/atlas/<nom>.html` ; dès que ce fichier existe, le script ajoute le choix « Manuel / Atlas » en haut du mode focus (`focus-hgg.js`, manuel par défaut, choix
+gardé dans `ecg-cours:focus-vue`). **Retirés à sa demande** : le sommaire de l'atlas et la barre « notion à définir / auteur à citer / cacher ces mots ». Le PDF reste celui du manuel.
+Environ 1 500 mots, tout vient du cours, une photo différente par sous-partie et différente de celle du héros. But : **apprendre le cours**. Refusés : style trop proche de
+L'Humanité, mise en scène trop graphique (atlas, duels, grands chiffres). Ensuite `outils/cours-focus-pdf.py` pour refaire `resume-chapitreN.pdf` (5 pages).
+
 **Mode éditeur** (`editeur.js`, administrateur seulement) : `<script src="../../../editeur.js" data-racine="#cours" defer>`
 en fin de `<body>`. Le propriétaire modifie le texte sur la page et l'enregistre **directement sur `main`** via l'API
 GitHub (jeton dans son navigateur). Conséquence : **avant de travailler sur un chapitre, toujours repartir du `main` le plus

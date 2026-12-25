@@ -33,6 +33,9 @@ with sync_playwright() as p:
     page.evaluate("document.fonts.ready")
     if not page.evaluate("document.body.classList.contains('focus') && !!document.querySelector('#cours .fc')"):
         sys.exit("❌ pas de cours focus (.fc) sur cette page")
+    # images en chargement différé : toutes prêtes avant l'impression
+    page.evaluate("""async () => { const im = [...document.querySelectorAll('#cours .fc img, #cours .ch-hero img')];
+        im.forEach(i => i.loading = 'eager'); await Promise.all(im.map(i => i.decode().catch(() => 0))); }""")
     page.emulate_media(media="print")
     page.pdf(path=dst, format="A4", print_background=True,
              margin={"top": "8mm", "bottom": "8mm", "left": "8mm", "right": "8mm"})
