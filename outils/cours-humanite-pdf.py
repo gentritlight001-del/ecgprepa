@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Résumé PDF (mode focus imprimé, A4) d'un cours d'Humanité.
 
-    python3 outils/cours-humanite-pdf.py humanite/cours-humanite/Cours/cours3.html \
-        humanite/cours-humanite/Cours/resume-cours3.pdf
+    python3 outils/cours-humanite-pdf.py humanite/cours-humanite/Cours/cours2.html \
+        humanite/cours-humanite/Cours/resume-cours2.pdf
 
 Ouvre la page en mode focus (auth.js vide) et l'imprime avec la feuille CSS ci-dessous :
 titre et image du héros, plan, puis les parties du cours focus. À relancer après toute
