@@ -276,7 +276,8 @@
         '<aside class="nl-droite" aria-label="Aperçu et envoi">' +
           '<div class="nl-mail" aria-label="Aperçu du courriel">' +
             '<div class="h"><span><b>De :</b> ' + NOM_SITE + '</span><span><b>Objet :</b> <span id="nl-ap-objet"></span></span></div>' +
-            '<div class="c"><span class="logo">' + NOM_SITE + '</span><div id="nl-apercu"></div><div id="nl-ap-pj" style="display:flex;flex-direction:column;gap:6px"></div></div>' +
+            '<div class="c"><span class="logo">' + NOM_SITE + '</span><div id="nl-apercu"></div><div id="nl-ap-pj" style="display:flex;flex-direction:column;gap:6px"></div>' +
+            '<p style="font-size:13px;opacity:.75;margin:0">La photo et le titre du dernier article de l’édition sont ajoutés tout seuls au-dessus de ton texte, et trois autres articles en dessous. « M’envoyer un essai » montre le résultat.</p></div>' +
           '</div>' +
           '<div class="card nl-envoi">' +
             '<p id="nl-compte">Choisis au moins une rubrique.</p>' +

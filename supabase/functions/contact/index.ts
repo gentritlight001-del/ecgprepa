@@ -17,6 +17,7 @@
    ══════════════════════════════════════════════════════════════════ */
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { mailContact } from '../_partage/mail.ts';
 
 const SUPABASE_URL   = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY    = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -39,37 +40,7 @@ const entetes = {
 const reponse = (corps: unknown, code = 200) =>
   new Response(JSON.stringify(corps), { status: code, headers: entetes });
 
-const echapper = (s: string) => String(s ?? '').replace(/[&<>"]/g, (c) =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
-
 const EMAIL_OK = /^[^\s@<>",;]+@[^\s@<>",;]+\.[a-z]{2,}$/i;
-
-function habiller(motif: string, email: string, message: string, page: string, quand: string) {
-  const corps = echapper(message).replace(/\n/g, '<br>');
-  return `<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f4f2ed">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ed;padding:32px 16px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e4e0d6;border-radius:10px">
-  <tr><td style="padding:28px 32px 0">
-    <div style="font:700 20px/1.2 Georgia,'Times New Roman',serif;color:#8a6d33">${echapper(NOM_EXPEDITEUR)} · Contact</div>
-    <div style="height:2px;width:38px;background:#c8a96e;margin:12px 0 0"></div>
-  </td></tr>
-  <tr><td style="padding:22px 32px 0;font:400 14px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#5a564d">
-    <b style="color:#2c2a26">Motif :</b> ${echapper(motif)}<br>
-    <b style="color:#2c2a26">De :</b> <a href="mailto:${echapper(email)}" style="color:#8a6d33">${echapper(email)}</a><br>
-    <b style="color:#2c2a26">Reçu le :</b> ${echapper(quand)}${page ? ` · depuis ${echapper(page)}` : ''}
-  </td></tr>
-  <tr><td style="padding:20px 32px 8px;font:400 15px/1.7 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2c2a26">
-    <div style="border-left:3px solid #c8a96e;padding:4px 0 4px 16px">${corps}</div>
-  </td></tr>
-  <tr><td style="padding:8px 32px 28px;border-top:1px solid #eeebe3">
-    <p style="margin:18px 0 0;font:400 12px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#8a8880">
-      Message envoyé depuis le formulaire de contact du site. « Répondre » écrit directement à ${echapper(email)}.
-    </p>
-  </td></tr>
-</table></td></tr></table></body></html>`;
-}
 
 async function envoyerResend(a: string[], repondre: string, objet: string, html: string, texte: string) {
   const r = await fetch('https://api.resend.com/emails', {
@@ -147,7 +118,7 @@ Deno.serve(async (req) => {
   if (!a.length) {
     erreur = 'Adresse du propriétaire introuvable.';
   } else if (expedier) {
-    try { await expedier(a, email, objet, habiller(motif, email, message, page, quand), texte); mail = true; }
+    try { await expedier(a, email, objet, mailContact(motif, email, message, quand), texte); mail = true; }
     catch (e) { erreur = String((e as Error).message ?? e).slice(0, 500); }
   } else {
     erreur = 'Aucun service d\'envoi configuré.';
