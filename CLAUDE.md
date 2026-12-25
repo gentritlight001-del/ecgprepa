@@ -1383,12 +1383,12 @@ Contenu dans `outils/fiche-oeuvre/<slug>.json` (copier `le-cri.json`, garder les
 regarder). À gauche : image pleine largeur, auteur, date, genre, contexte, citation, 2 œuvres à rapprocher ; à droite : phrase clé, « En bref »,
 4 détails / scènes / passages à citer, 3 idées, « Dans une copie » (« Pour commencer », « Pour argumenter »). But : être réutilisable
 directement dans une copie. **Refusés** : liste de sujets, « piège » ou « à éviter », « Pour conclure », ligne « Repère », page trop vide ou trop
-remplie. Couleur par rubrique (art orange, cinéma bleu, littérature vert). Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
+remplie. **Couleur : celle de la page de l'œuvre sur le site** (demande du propriétaire, 25 décembre 2026 ; `--c` et `--c-soft`, lues par le script), jamais une couleur par rubrique. Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
 une œuvre en largeur
 (*Guernica*) : champ `detail`, un détail recadré en grand et l'œuvre entière dessous, et `legende` si l'image est une copie. Puis
 `python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
 (emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*,
-*Blade Runner*, *1984*. Citations en français (demande du propriétaire). **Citation, règle validée le 25 décembre 2026** (surtout pour l'art), dans cet
+*Blade Runner*, *1984*, *Guernica*. Citations en français (demande du propriétaire). **Citation, règle validée le 25 décembre 2026** (surtout pour l'art), dans cet
 ordre : 1. une phrase de l'artiste, avec une source sérieuse ; 2. sinon une phrase d'un critique ou d'un témoin sur l'œuvre ; 3. sinon une phrase
 d'un philosophe ou d'un écrivain qui l'éclaire (Pascal et le « roseau pensant » pour *Le Penseur*) ; 4. sinon un fait marquant à la place. Le champ
 `source` dit toujours qui parle. Jamais de citation inventée ni forcée : beaucoup de phrases d'artistes qui circulent en ligne sont fausses.

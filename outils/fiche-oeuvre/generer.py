@@ -11,10 +11,10 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI))
-RUB = {  # rubrique : nom, couleur, fond, titre des quatre éléments à citer
-    "art": ("Art", "#b0360e", "#fbeee7", "Les détails à citer"),
-    "cinema": ("Cinéma", "#1f4d8f", "#e9eff8", "Les scènes à citer"),
-    "litterature": ("Littérature", "#1c6547", "#e7f2ec", "Les passages à citer"),
+RUB = {  # rubrique : nom, titre des quatre éléments à citer
+    "art": ("Art", "Les détails à citer"),
+    "cinema": ("Cinéma", "Les scènes à citer"),
+    "litterature": ("Littérature", "Les passages à citer"),
 }
 CSS = """
 @page{size:794px 1123px;margin:0} *{box-sizing:border-box} body{margin:0}
@@ -40,8 +40,14 @@ def nb(s):
     f = lambda t: re.sub(r" ([:;!?»%])", "\u00a0\\1", t).replace("« ", "«\u00a0")
     return "".join(p if p.startswith("<") else f(p) for p in re.split(r"(<[^>]+>)", s))
 
+def couleurs(o):
+    """La fiche a les couleurs de sa page sur le site : --c et --c-soft."""
+    html = open(os.path.join(RACINE, "humanite", o["rubrique"], slug + ".html"), encoding="utf-8").read()
+    return [re.search(rf"{v}:\s*(#[0-9a-fA-F]{{3,6}})", html).group(1) for v in ("--c", "--c-soft")]
+
 def page(o):
-    nom, c, t, cite = RUB[o["rubrique"]]
+    nom, cite = RUB[o["rubrique"]]
+    c, t = couleurs(o)
     img = "file://" + os.path.normpath(os.path.join(ICI, o["image"]))
     if o.get("detail"):  # œuvre en largeur : un détail en grand, l'œuvre entière dessous
         visuel = f'<div class="duo"><img class="det-img" src="file://{os.path.normpath(os.path.join(ICI, o["detail"]))}" alt=""><img src="{img}" alt=""></div>'
