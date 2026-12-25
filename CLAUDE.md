@@ -2052,7 +2052,7 @@ propriétaire (règle « maquette d'abord », section 1).
     de Santiago Peña, tarif d'Itaipú et annexe C (à conclure en 2027), récolte de soja, excédent d'électricité, pauvreté,
     fouilles pour les disparus. L'article du site `paraguay-eau-crise` a été vérifié et corrigé le 24 décembre 2026.
   - **Civilisation germanophone, en ligne le 6 décembre 2026** (même format, `python3 outils/civi-express/pages.py allemand`, données dans
-    `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune) :
+    `allemand.py` / `donnees-allemand.json`, fond de page doré ; l'espagnol a un fond rouge, réglé par `data-langue` dans la feuille commune ; sur l'index, **la tuile Allemagne prend toute la largeur, Autriche et Suisse côte à côte dessous**, demande du propriétaire du 25 décembre 2026) :
     `deuxieme_annee/langues/allemand/index.html` + `allemagne/`, `autriche/`, `suisse/`. **Allemagne (24 ; la fiche « histoire de l'Allemagne » a été retirée le 24 décembre 2026 à la demande du propriétaire, les autres ont reculé d'un rang)** : *Histoire* (5) : Weimar
     et nazisme ; division et RDA ; chute du Mur et réunification ; travail de mémoire ; ère Merkel. *Institutions* (5) : système politique ;
     fédéralisme et Länder ; partis et coalitions ; Cour de Karlsruhe ; AfD. *Société* (6) : immigration ; fractures Est-Ouest ; État social ;
