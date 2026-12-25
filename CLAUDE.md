@@ -1387,7 +1387,10 @@ remplie. Couleur par rubrique (art orange, cinéma bleu, littérature vert). Con
 une œuvre en largeur reste à tester. Puis
 `python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
 (emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*,
-*Blade Runner*, *1984*. Citations en français (demande du propriétaire).
+*Blade Runner*, *1984*. Citations en français (demande du propriétaire). **Citation, règle validée le 25 décembre 2026** (surtout pour l'art), dans cet
+ordre : 1. une phrase de l'artiste, avec une source sérieuse ; 2. sinon une phrase d'un critique ou d'un témoin sur l'œuvre ; 3. sinon une phrase
+d'un philosophe ou d'un écrivain qui l'éclaire (Pascal et le « roseau pensant » pour *Le Penseur*) ; 4. sinon un fait marquant à la place. Le champ
+`source` dit toujours qui parle. Jamais de citation inventée ni forcée : beaucoup de phrases d'artistes qui circulent en ligne sont fausses.
 
 ### Fiches auteurs (Cours Humanité)
 
