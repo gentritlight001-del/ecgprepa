@@ -2028,6 +2028,14 @@ propriétaire (règle « maquette d'abord », section 1).
     chute du Mur (03) 1989-1990 et le prix de l'unité ; la mémoire (04) du nazisme et de la RDA ; Merkel (05) 2005-2026. À actualiser :
     AfD (interdiction, Saxe-Anhalt), mémoriaux, actes antisémites (RIAS 2025). Photos prises sur Wikimedia Commons : le site limite les
     téléchargements (429, « Retry-After » : attendre et ralentir, vignettes aux tailles standard 960 ou 1280 px).
+    **Allemagne, fiches 06 à 10 « cours complet » en ligne** (25 décembre 2026, groupe « Institutions », Premium, FR / DE) : modules
+    `systeme_de`, `federalisme_de`, `partis_de`, `karlsruhe_de`, `extremedroite_de` ; `une={'de': 10}`. Base : anciens chapitres
+    `civi-de-2` et `11` et recherches. Périmètres : le système (06) la Loi fondamentale, le Bundestag, le chancelier, la dissolution, le
+    président ; le fédéralisme (07) les Länder, le Bundesrat, la péréquation ; les partis (08) les familles et les coalitions ; Karlsruhe
+    (09) la Cour, ses grands arrêts, sa protection ; l'extrême droite (10) l'histoire longue, la violence et les réponses, sans redire le
+    grand sujet « La percée de l'AfD ». À actualiser : élection présidentielle du 30 janvier 2027, coalition à Berlin, sondages, réforme
+    électorale, recours bavarois sur la péréquation, procès de Cologne sur l'AfD (à partir de mars 2027), groupe de travail du Bundesrat
+    (novembre 2027).
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Première fiche en ligne : « 25 ans après le 11-Septembre »** (6 décembre 2026, maquette validée par le propriétaire sur la toile, planches `Fiche911` EN et `Fiche911fr` FR) :
     `deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html` (images dans `sujets/images/`), page unique avec interrupteur EN / FR,
