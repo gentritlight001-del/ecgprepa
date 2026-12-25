@@ -1455,7 +1455,7 @@ d'un philosophe ou d'un écrivain qui l'éclaire (Pascal et le « roseau pensant
   maquette 1, toile https://claude.ai/artifact/BKg5QFeRP8cA2JUVrRiaMj, page « Fiches auteurs ») : le même que les fiches à imprimer des œuvres, mêmes
   refus (ni sujets, ni piège, ni conclusion). Contenu dans `outils/fiche-oeuvre/<slug>.json` (`"rubrique": "auteur"`, copier `rousseau.json` ; portrait converti en JPEG dans `images/`, garder les
   longueurs), puis `python3 outils/fiche-oeuvre/generer.py <slug>` remplace `fiche-<slug>.pdf` ; couleur `--accent` de la page ; citations reprises de
-  la fiche du site. Ajouter `?v=2` au lien du PDF dans la page (cache de 4 h). Faite : Rousseau ; les 19 autres ont encore l'infographie.
+  la fiche du site. Ajouter `?v=2` au lien du PDF dans la page (cache de 4 h). Les 20 fiches sont faites (25 décembre 2026) ; l’infographie décrite juste après (`outils/fiche-auteur/`) est abandonnée. Citations trop longues coupées par […] ; après une modification d’un PDF, augmenter `?v=2` dans la page.
 - **Fiche PDF d'une page** (« infographie », choisie par le propriétaire parmi 4 propositions, novembre 2026) : source
   `outils/fiche-auteur/<slug>.html` (copier `rousseau.html` : en-tête noir avec portrait rond, 1 « Ce qui fait l'homme »
   (tuiles et fourche), 2 schéma à 4 étapes avec pictogrammes et étiquettes de résultat **alignées en bas**, 3 remèdes,

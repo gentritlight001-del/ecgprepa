@@ -75,7 +75,7 @@ def page(o):
     det = "".join(f"<div><b>{a}</b>{b}</div>" for a, b in o["details"])
     ide = "".join(f'<div><span class="n">{i}</span><div><b>{a}.</b> {b}</div></div>' for i, (a, b) in enumerate(o["idees"], 1))
     corps = nb(f"""<div class="p" style="--c:{c};--t:{t}"><div class="g">{visuel}<div class="gt">
-<div><b style="font-size:16px">{o['auteur']}, {o['date']}</b><br>{o['genre']}{legende}</div>
+<div><b style="font-size:16px">{o['auteur']}, <span style="white-space:nowrap">{o['date']}</span></b><br>{o['genre']}{legende}</div>
 <div><div class="lab">Le contexte</div>{o['contexte']}</div>
 {posterite}<div><div class="cit">« {o['citation']} »</div><div class="src">{o['source']}</div></div>
 {oeuvres}<div><div class="lab">À rapprocher</div>{rap}</div></div></div>
