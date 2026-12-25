@@ -41,5 +41,21 @@ with sync_playwright() as p:
              margin={"top": "8mm", "bottom": "8mm", "left": "8mm", "right": "8mm"})
     nav.close()
 srv.shutdown()
-from pypdf import PdfReader
-print("✅ %s : %d pages" % (dst, len(PdfReader(dst).pages)))
+from pypdf import PdfReader, PdfWriter
+# photos ramenées à 1100 px et en JPEG : le PDF se télécharge vite sur téléphone
+w = PdfWriter(clone_from=dst)
+vues = set()
+for pg in w.pages:
+    for im in pg.images:
+        ref = im.indirect_reference
+        if ref is None or ref.idnum in vues or im.image is None or im.image.width * im.image.height < 40000:
+            continue
+        vues.add(ref.idnum)
+        if "/SMask" in ref.get_object():
+            continue
+        i = im.image.convert("RGB")
+        i.thumbnail((1100, 1100))
+        im.replace(i, quality=80)
+w.compress_identical_objects(remove_orphans=True)
+w.write(dst)
+print("✅ %s : %d pages, %.1f Mo" % (dst, len(PdfReader(dst).pages), os.path.getsize(dst) / 1e6))
