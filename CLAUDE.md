@@ -2081,6 +2081,16 @@ propriétaire (règle « maquette d'abord », section 1).
     américains ; la politique étrangère (24) Russie, Chine, Israël, ONU. À actualiser : sommet budgétaire (janvier 2027), élection
     française de 2027, retrait des soldats américains, effectifs et service militaire, déficit avec la Chine, armes vers Israël.
     Aucune photo neuve (Wikimedia refuse les téléchargements) : images du site.
+    **Autriche et Suisse : listes resserrées, validées par le propriétaire le 25 décembre 2026** (« que les choses vraiment importantes ») :
+    **Autriche (4)** : le système politique ; l'extrême droite et le FPÖ ; la mémoire du nazisme ; la neutralité et l'Union européenne.
+    **Suisse (5)** : la démocratie directe et le fédéralisme ; la neutralité ; la Suisse et l'Union européenne ; l'immigration et les
+    frontaliers ; l'économie et la place financière. Fiche 01 de chaque pays gratuite (`autriche/le-systeme-politique`,
+    `suisse/la-democratie-directe-et-le-federalisme` dans `FICHES_CIVI_GRATUITES`). Elles remplacent les listes de 10 citées plus haut.
+    **Autriche, les 4 fiches « cours complet » en ligne** (25 décembre 2026, FR / DE) : modules `systeme_at`, `fpo_at`, `memoire_at`,
+    `neutralite_at`, images `autriche/images/`, `une={'de': 24, 'at': 4}`. À actualiser : passage de Babler à Marterbauer
+    (janvier 2027), sondages sur le FPÖ, budget et prévisions, asile, présidentielle de 2028. Wikimedia a refusé la suite des
+    téléchargements (« robot policy ») : ne pas insister ; Kickl, Haider, Vranitzky, Kreisky et le traité d'État restent sans photo.
+    La fiche 03 reprend des images de l'Allemagne et de l'HGG. Suisse : fiches pas encore écrites.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Première fiche en ligne : « 25 ans après le 11-Septembre »** (6 décembre 2026, maquette validée par le propriétaire sur la toile, planches `Fiche911` EN et `Fiche911fr` FR) :
     `deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html` (images dans `sujets/images/`), page unique avec interrupteur EN / FR,

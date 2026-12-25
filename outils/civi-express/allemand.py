@@ -64,39 +64,24 @@ PAYS = [
         ]),
     ]),
     ('at', 'Autriche', 'AT', [
-        ('Histoire', [
-            (1, "L'histoire de l'Autriche", "De l'Empire des Habsbourg à la république."),
-            (2, "L'Anschluss et la mémoire", "1938 : l'annexion par le Reich et la question de la responsabilité."),
-            (3, "La neutralité autrichienne", "Inscrite dans la Constitution depuis 1955."),
+        ('Institutions et politique', [
+            (1, "Le système politique", "Présidence, chancellerie, Länder, coalitions et partenariat social."),
+            (2, "L'extrême droite et le FPÖ", "Un parti fondé par d'anciens nazis devenu la première force du pays."),
         ]),
-        ('Institutions', [
-            (4, "Le système politique autrichien", "Une république fédérale parlementaire."),
-            (5, "Le partenariat social", "Syndicats, patronat et État : une tradition de compromis."),
-            (6, "L'extrême droite et le FPÖ", "Un parti installé durablement dans le jeu politique."),
-        ]),
-        ('Europe, société, économie', [
-            (7, "L'Autriche dans l'Union européenne", "Membre depuis 1995 et pays neutre."),
-            (8, "Vienne, capitale culturelle", "Musique, café, héritage impérial : un rayonnement singulier."),
-            (9, "L'immigration et la politique d'asile", "Un sujet central du débat politique."),
-            (10, "L'économie autrichienne et le tourisme", "Un pays de services, de montagne et d'industrie."),
+        ('Mémoire et monde', [
+            (3, "La mémoire du nazisme", "De l'Anschluss au mythe de la première victime, puis à la reconnaissance."),
+            (4, "La neutralité et l'Union européenne", "Neutre depuis 1955, membre de l'Union depuis 1995."),
         ]),
     ]),
     ('ch', 'Suisse', 'CH', [
-        ('Histoire et institutions', [
-            (1, "L'histoire de la Suisse", "De la Confédération de 1291 à l'État fédéral de 1848."),
-            (2, "Le fédéralisme suisse", "Vingt-six cantons et des compétences partagées."),
-            (3, "La démocratie directe et les votations", "Initiatives, référendums : le peuple décide souvent."),
-            (4, "La neutralité suisse", "Une tradition ancienne, un principe débattu."),
+        ('Institutions et monde', [
+            (1, "La démocratie directe et le fédéralisme", "Votations, cantons et quatre langues nationales."),
+            (2, "La neutralité", "Une tradition ancienne, un principe débattu."),
+            (3, "La Suisse et l'Union européenne", "Des accords bilatéraux plutôt qu'une adhésion."),
         ]),
-        ('Société', [
-            (5, "Le plurilinguisme suisse", "Quatre langues nationales et un équilibre à préserver."),
-            (6, "L'immigration et les travailleurs frontaliers", "Un pays où les étrangers sont nombreux."),
-            (7, "L'environnement et les enjeux alpins", "Glaciers, énergie, transports : une montagne sous pression."),
-        ]),
-        ('Économie et monde', [
-            (8, "La place financière et le secret bancaire", "Banques, fin du secret et pression internationale."),
-            (9, "La Suisse et l'Union européenne", "Des accords bilatéraux plutôt qu'une adhésion."),
-            (10, "Le modèle économique suisse", "Précision, innovation et stabilité."),
+        ('Société et économie', [
+            (4, "L'immigration et les frontaliers", "Un pays où les étrangers sont nombreux."),
+            (5, "L'économie et la place financière", "Industrie de pointe, banques et fin du secret bancaire."),
         ]),
     ]),
 ]
@@ -112,9 +97,9 @@ IMAGES = {
            20: ACT + 'allemagne-bundestag-generaldebatte-haushalt-2027-2026.webp', 21: ACT + 'allemagne-france-merz-macron-moteurs-thermiques-2026.webp',
            22: '../../../premiere_annee/hgg/chapitre-12/images/parlement-europeen.webp', 23: ACT + 'allemagne-bundeswehr-fin-drones-chinois-entrainement-2026.webp',
            24: ACT + 'allemagne-merz-asie-singapour-tokyo-seoul-2026.webp'},
-    'at': {},
-    'ch': {4: ACT + 'suisse-initiative-neutralite.webp', 7: ACT + 'suisse-glaciers-annee-catastrophique-2026.webp',
-           9: ACT + 'suisse-bilaterales.webp'},
+    'at': {1: 'autriche/images/at-parlement2.webp', 2: 'autriche/images/at-demo-2025.webp',
+           3: 'autriche/images/at-anschluss.webp', 4: 'autriche/images/at-hofburg.webp'},
+    'ch': {2: ACT + 'suisse-initiative-neutralite.webp', 3: ACT + 'suisse-bilaterales.webp'},
 }
 A = '../../../actualites/de/articles/'
 SUJETS = [
