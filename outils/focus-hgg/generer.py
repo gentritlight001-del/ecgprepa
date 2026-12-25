@@ -67,7 +67,7 @@ def main(nom):
     if '—' in sec:
         sys.exit('❌ tiret cadratin')
     s = open(page, encoding='utf-8').read()
-    a = s.index('<div class="fv"') if '<div class="fv"' in s else s.index('<section class="fc')
+    a = s.index('<div class="fv"') if '<div class="fv"' in s else re.search(r'<section[^>]*class="fc[ "]', s).start()
     b = s.rindex('</section>', a, s.index('<div class="content"', a)) + len('</section>')
     s = s[:a] + sec + s[b:]
     # ancien habillage « chiffre clé, arguments numérotés »
@@ -77,7 +77,9 @@ def main(nom):
     s = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2\?family=Bitter[^>]*>\n', '', s)
     s = re.sub(r'<link rel="stylesheet" href="[./]*focus-hgg.css">\n|<script src="[./]*focus-hgg.js"></script>\n', '', s)
     if atlas:
-        s = s.replace('<script src="' + rac + '/editeur.js"', f'<script src="{rac}/focus-hgg.js"></script>\n<script src="{rac}/editeur.js"', 1)
+        s, n = re.subn(r'(<script[^>]*/editeur\.js")', lambda m: f'<script src="{rac}/focus-hgg.js"></script>\n' + m[1], s, count=1)
+        if not n:
+            sys.exit('❌ editeur.js introuvable dans la page')
     pol = POLICES.replace('{atlas}', '&family=Alegreya:ital,wght@0,500;0,800;1,500&family=Alegreya+Sans:wght@400;700;800' if atlas else '')
     s = s.replace('</head>', f'{pol}\n<link rel="stylesheet" href="{rac}/focus-hgg.css">\n</head>', 1)
     open(page, 'w', encoding='utf-8').write(s)
