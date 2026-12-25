@@ -22,6 +22,7 @@ CSS = """
  -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .g{position:absolute;left:0;top:0;width:270px;height:1123px;background:var(--t);display:flex;flex-direction:column}
 .g>img{display:block;width:270px;height:392px;object-fit:cover;flex:none}
+.g .duo{flex:none;height:392px;display:flex;flex-direction:column;justify-content:space-between} .duo img{display:block;width:270px} .duo .det-img{flex:1;min-height:0;object-fit:cover;margin-bottom:4px}
 .gt{flex:1;padding:20px 24px 30px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:21px}
 .lab{font-weight:700;line-height:20px;color:var(--c);margin-bottom:3px} .rap{margin-bottom:5px}
 .cit{font-family:'Young Serif',serif;font-size:22px;line-height:29px;color:var(--c)} .src{font-size:12.5px;line-height:17px;margin-top:5px}
@@ -42,11 +43,16 @@ def nb(s):
 def page(o):
     nom, c, t, cite = RUB[o["rubrique"]]
     img = "file://" + os.path.normpath(os.path.join(ICI, o["image"]))
+    if o.get("detail"):  # œuvre en largeur : un détail en grand, l'œuvre entière dessous
+        visuel = f'<div class="duo"><img class="det-img" src="file://{os.path.normpath(os.path.join(ICI, o["detail"]))}" alt=""><img src="{img}" alt=""></div>'
+    else:
+        visuel = f"""<img src="{img}" style="object-position:{o.get('cadrage', '50% 50%')}" alt="">"""
+    legende = f'<div class="src">{o["legende"]}</div>' if o.get("legende") else ""
     rap = "".join(f'<div class="rap"><b>{a}</b> : {b}</div>' for a, b in o["rapprocher"])
     det = "".join(f"<div><b>{a}</b>{b}</div>" for a, b in o["details"])
     ide = "".join(f'<div><span class="n">{i}</span><div><b>{a}.</b> {b}</div></div>' for i, (a, b) in enumerate(o["idees"], 1))
-    corps = nb(f"""<div class="p" style="--c:{c};--t:{t}"><div class="g"><img src="{img}" style="object-position:{o.get('cadrage', '50% 50%')}" alt=""><div class="gt">
-<div><b style="font-size:16px">{o['auteur']}, {o['date']}</b><br>{o['genre']}</div>
+    corps = nb(f"""<div class="p" style="--c:{c};--t:{t}"><div class="g">{visuel}<div class="gt">
+<div><b style="font-size:16px">{o['auteur']}, {o['date']}</b><br>{o['genre']}{legende}</div>
 <div><div class="lab">Le contexte</div>{o['contexte']}</div>
 <div><div class="cit">« {o['citation']} »</div><div class="src">{o['source']}</div></div>
 <div><div class="lab">À rapprocher</div>{rap}</div></div></div>

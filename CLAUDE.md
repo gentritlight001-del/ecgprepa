@@ -1384,7 +1384,8 @@ regarder). À gauche : image pleine largeur, auteur, date, genre, contexte, cita
 4 détails / scènes / passages à citer, 3 idées, « Dans une copie » (« Pour commencer », « Pour argumenter »). But : être réutilisable
 directement dans une copie. **Refusés** : liste de sujets, « piège » ou « à éviter », « Pour conclure », ligne « Repère », page trop vide ou trop
 remplie. Couleur par rubrique (art orange, cinéma bleu, littérature vert). Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
-une œuvre en largeur reste à tester. Puis
+une œuvre en largeur
+(*Guernica*) : champ `detail`, un détail recadré en grand et l'œuvre entière dessous, et `legende` si l'image est une copie. Puis
 `python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
 (emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*,
 *Blade Runner*, *1984*. Citations en français (demande du propriétaire). **Citation, règle validée le 25 décembre 2026** (surtout pour l'art), dans cet
