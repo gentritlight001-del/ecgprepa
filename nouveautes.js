@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "humanite",
+"rubrique": "Humanité",
+"meta": "Cours 5",
+"titre": "Le privilège de l'humanité",
+"url": "humanite/cours-humanite/Cours/cours5.html",
+"image": "humanite/cours-humanite/Cours/images/paradis-brueghel-rubens.webp",
+"date": "2026-12-24T21:05:32+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "Australie",
@@ -1954,16 +1963,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/law-of-the-journey-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T09:59:20+00:00"
-},
-{
-"t": "humanite",
-"rubrique": "Humanité",
-"meta": "Art",
-"titre": "Les Ambassadeurs",
-"url": "humanite/art/les-ambassadeurs.html",
-"image": "humanite/art/images/les-ambassadeurs-oeuvre.webp",
-"portrait": false,
-"date": "2026-10-20T09:45:01+00:00"
 },
 {
 "t": "fr",
