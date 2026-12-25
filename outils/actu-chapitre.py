@@ -3,6 +3,7 @@
 
 Maquette N3 validée par le propriétaire (25 décembre 2026). Les emplacements sont dans outils/actu-chapitres.json :
   "<page>": [ {"apres": "<id de la section.sp>", "suite": 0 ou 1, "articles": [{"lien", "titre", "date", "cadre" (facultatif)}, …]} ]
+« {"fin": true, "articles": [6]} » remplit « Pour aller plus loin » : que de l'actualité, sans phrase, photos toutes de même taille.
 « suite » saute le nombre de sections sans id qui prolongent la sous-partie (feuille trombone). L'article le plus récent passe en premier.
 Un article n'est retenu que s'il prolonge directement le paragraphe juste au-dessus ; sinon, pas de bloc.
 « phrase » obligatoire (vérifiée dans l'article) ; « cadre » = object-position de la photo si le sujet est mal cadré.
@@ -34,24 +35,46 @@ CSS = """
 .actu-fil.af-2 .af-x{left:24px;right:24px;width:auto;top:auto;bottom:20px;transform:none}
 .actu-fil.af-2 .af-n{font-size:1.4rem}
 @media (max-width:860px){.actu-fil.af-2{grid-template-columns:1fr}#cours .actu-fil a,#cours .actu-fil.af-2 a{height:auto;padding-top:170px}.actu-fil img,.actu-fil.af-2 img{width:100%;height:190px}.actu-fil a::after,.actu-fil.af-2 a::after{inset:0 0 auto;height:191px;background:linear-gradient(180deg,rgba(21,23,29,0) 55%,#15171d)}.actu-fil .af-x,.actu-fil.af-2 .af-x{position:relative;display:block;left:0;right:auto;top:0;bottom:auto;transform:none;width:auto;padding:12px 18px 20px}.actu-fil .af-n,.actu-fil.af-2 .af-n{font-size:1.35rem}}
-@media print{.actu-fil{display:none!important}}
+#cours .plus2.af-fin{display:block;background:none;box-shadow:none;padding:0;margin-bottom:24px}
+.af-fin .af-h{display:block;margin:6px 0 18px;font-family:var(--cit);font-weight:600;font-size:1.75rem;line-height:1.1;color:var(--ink)}
+.af-fin .af-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#cours .af-fin a{display:block;position:relative;height:235px;overflow:hidden;background:#15171d;color:#fff;text-decoration:none}
+.af-fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+#cours .af-fin a:hover img{transform:scale(1.03)}
+.af-fin a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,23,29,.05) 25%,rgba(21,23,29,.93) 76%)}
+.af-fin .af-x{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}
+.af-fin .af-k{display:block;font-family:var(--mono);font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#ffb8bd;margin-bottom:5px}
+.af-fin .af-n{display:block;font-family:var(--cit);font-weight:600;font-size:1.32rem;line-height:1.16;text-wrap:balance}
+#cours .af-fin a:hover .af-n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#cours .af-fin a:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+@media (max-width:860px){.af-fin .af-g{grid-template-columns:1fr 1fr;gap:10px}#cours .af-fin a{height:190px}.af-fin .af-x{left:13px;right:11px;bottom:13px}.af-fin .af-k{font-size:.68rem;letter-spacing:.05em}.af-fin .af-n{font-size:1.04rem}}
+@media print{.af-fin,.actu-fil{display:none!important}}
 """
 
 
-def bloc(page, articles):
+def carte(page, a, etiquette, phrase=True):
+    """Un article : lien, photo, étiquette, titre et, dans un bandeau, sa phrase."""
     rel = os.path.relpath(RACINE, os.path.dirname(os.path.join(RACINE, page)))
-    out = []
-    for a in articles:
-        dossier, slug = os.path.split(a['lien'])
-        img = a.get('image') or f"{os.path.dirname(dossier)}/images/{slug.replace('.html', '.webp')}"
-        for f in (a['lien'], img):
-            if not os.path.exists(os.path.join(RACINE, f)):
-                sys.exit(f'❌ introuvable : {f}')
-        cadre = f' style="object-position:{a["cadre"]}"' if a.get('cadre') else ''
-        out.append(f'<a href="{rel}/{a["lien"]}"><img loading="lazy" src="{rel}/{img}" alt=""{cadre}><span class="af-x">'
-                   f'<span class="af-k">Dans l\'actualité · {a["date"]}</span><span class="af-n">{html.escape(a["titre"], quote=False)}</span>'
-                   f'<span class="af-r">{html.escape(a["phrase"], quote=False)}</span></span></a>')
+    dossier, slug = os.path.split(a['lien'])
+    img = a.get('image') or f"{os.path.dirname(dossier)}/images/{slug.replace('.html', '.webp')}"
+    for f in (a['lien'], img):
+        if not os.path.exists(os.path.join(RACINE, f)):
+            sys.exit(f'❌ introuvable : {f}')
+    cadre = f' style="object-position:{a["cadre"]}"' if a.get('cadre') else ''
+    r = f'<span class="af-r">{html.escape(a["phrase"], quote=False)}</span>' if phrase else ''
+    return (f'<a href="{rel}/{a["lien"]}"><img loading="lazy" src="{rel}/{img}" alt=""{cadre}><span class="af-x">'
+            f'<span class="af-k">{etiquette}</span><span class="af-n">{html.escape(a["titre"], quote=False)}</span>{r}</span></a>')
+
+
+def bloc(page, articles):
+    out = [carte(page, a, f"Dans l'actualité · {a['date']}") for a in articles]
     return f'{DEBUT}<div class="actu-fil{" af-2" if len(out) == 2 else ""}">{"".join(out)}</div>{FIN}\n'
+
+
+def bloc_fin(page, articles):
+    """« Pour aller plus loin » : six articles, toutes les photos de la même taille."""
+    cartes = ''.join(carte(page, a, a['date'], phrase=False) for a in articles)
+    return f'<section class="plus2 nf af-fin"><span class="af-h">Pour aller plus loin</span><div class="af-g">{cartes}</div></section>'
 
 
 def fin_section(t, i):
@@ -71,7 +94,16 @@ def main():
         t = open(f, encoding='utf-8').read()
         t = re.sub(re.escape(DEBUT) + r'.*?' + re.escape(FIN) + r'\n?', '', t, flags=re.S)
         t = re.sub(re.escape(CSS_D) + r'.*?' + re.escape(CSS_F) + r'\n?', '', t, flags=re.S)
+        vus = [a['lien'] for l in lieux for a in l['articles']]
+        doublons = {v for v in vus if vus.count(v) > 1}
+        if doublons:
+            sys.exit(f'❌ article en double : {doublons}')
         for l in lieux:
+            if l.get('fin'):
+                t, n = re.subn(r'<section class="plus2.*?</section>', lambda m: bloc_fin(page, l['articles']), t, flags=re.S)
+                if n != 1:
+                    sys.exit(f'❌ {page} : « Pour aller plus loin » introuvable')
+                continue
             m = re.search(r'<section\b[^>]*\bid="' + re.escape(l['apres']) + '"', t)
             if not m:
                 sys.exit(f"❌ {page} : section {l['apres']} introuvable")
