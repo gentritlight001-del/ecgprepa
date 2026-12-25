@@ -1,6 +1,33 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Cancer du pancréas : Macron annonce un accès accéléré au Rasonque, espéré dès janvier",
+"url": "actualites/fr/articles/france-rasonque-cancer-pancreas-acces-accelere-2026.html",
+"image": "actualites/fr/images/france-rasonque-cancer-pancreas-acces-accelere-2026.webp",
+"date": "2026-12-25T09:58:57+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis et Chine prolongent leur trêve commerciale jusqu'au 10 juillet 2027",
+"url": "actualites/en/articles/us-chine-treve-commerciale-juillet-2027-terres-rares.html",
+"image": "actualites/en/images/us-chine-treve-commerciale-juillet-2027-terres-rares.webp",
+"date": "2026-12-25T09:58:57+00:00"
+},
+{
+"t": "de",
+"rubrique": "Actu Allemand",
+"meta": "Allemagne",
+"titre": "Allemagne : pour son dernier Noël, Steinmeier oppose la gratitude à la haine et à l'indignation",
+"url": "actualites/de/articles/allemagne-steinmeier-derniere-allocution-noel-2026.html",
+"image": "actualites/de/images/allemagne-steinmeier-derniere-allocution-noel-2026.webp",
+"date": "2026-12-25T09:58:57+00:00"
+},
+{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1380,15 +1407,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-14T10:00:13+00:00"
 },
 {
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : Carney conclut un accord de libre-échange avec les Philippines au sommet de l'ASEAN",
-"url": "actualites/en/articles/canada-carney-asean-philippines-accord-commercial-2026.html",
-"image": "actualites/en/images/canada-carney-asean-philippines-accord-commercial-2026.webp",
-"date": "2026-11-14T09:49:32+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Paraguay",
@@ -2026,15 +2044,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/fr/articles/france-cyberattaque-frigos-supermarches.html",
 "image": "actualites/fr/images/france-cyberattaque-frigos-supermarches.webp",
 "date": "2026-10-14T17:33:09+00:00"
-},
-{
-"t": "de",
-"rubrique": "Actu Allemand",
-"meta": "Allemagne",
-"titre": "Allemagne : Reiche relève la prévision de croissance 2026 à 1,3 %, contre 0,5 % au printemps",
-"url": "actualites/de/articles/allemagne-herbstprojektion-2026.html",
-"image": "actualites/de/images/allemagne-herbstprojektion-2026.webp",
-"date": "2026-10-10T19:03:28+00:00"
 },
 {
 "t": "fr",
