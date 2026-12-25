@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : à Noël, Felipe VI alerte sur la détérioration de l'État-providence",
+"url": "actualites/es/articles/espagne-felipe-vi-message-noel-etat-providence-2026.html",
+"image": "actualites/es/images/espagne-felipe-vi-message-noel-etat-providence-2026.webp",
+"date": "2026-12-25T09:49:33+00:00"
+},
+{
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Cours 5",
@@ -1560,15 +1569,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/chili-lyceens-rabat-reductions-peines-2026.html",
 "image": "actualites/es/images/chili-lyceens-rabat-reductions-peines-2026.webp",
 "date": "2026-11-07T22:09:22+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Paraguay",
-"titre": "Paraguay : Peña annonce sa démission",
-"url": "actualites/es/articles/paraguay-demission-pena-ueno-bank-2026.html",
-"image": "actualites/es/images/paraguay-demission-pena-ueno-bank-2026.webp",
-"date": "2026-11-06T15:05:17+00:00"
 },
 {
 "t": "de",
