@@ -1,0 +1,215 @@
+"""Cours complet « L'immigration et l'intégration » (fiche 11 de l'Allemagne), contenu bilingue (fr, de).
+
+Construit par `python3 outils/civi-express/cours/bati.py immigration_de`. Base : ancien chapitre civi-de-10 (historique git),
+articles du site et recherches de décembre 2026 (BAMF, chiffres d'asile à fin octobre 2026 ; Destatis : naturalisations
+2025 et population avec une histoire d'immigration ; IAB, rapport court 17/2025 sur les réfugiés de 2015 ; registre des
+étrangers et IAB sur les Ukrainiens, mai et juin 2026).
+"""
+IM = 'images/'
+A = '../../../../actualites/de/images/'
+
+META = dict(fichier='l-immigration-et-l-integration', langue='allemand', dossier='allemagne', fil=('Allemagne', "L'immigration"),
+  titre=("L'immigration · Civilisation germanophone", "Einwanderung · Landeskunde"),
+  og="L'immigration et l'intégration", photo=A + 'durcissement-migratoire-securitaire.webp', pays='Allemagne', accent='#1f6f7a', gauche=3,
+  desc=("Cours complet sur l'immigration en Allemagne : travailleurs invités, asile et violences des années 1990, loi sur la "
+        "nationalité, 2015, virage restrictif et société diverse, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=54,
+  kick=('Civilisation germanophone · Allemagne · Fiche 11', 'Landeskunde · Deutschland · Blatt 11'),
+  h1=("L'immigration<br>et l'intégration", 'Einwanderung<br>und Integration'),
+  chapo=("L'Allemagne est devenue un <strong>pays d'immigration</strong> presque malgré elle. Elle a fait venir des travailleurs, accueilli des réfugiés, puis longtemps refusé d'admettre qu'ils resteraient. Aujourd'hui, elle a besoin de main-d'œuvre étrangère tout en <strong>durcissant</strong> l'asile. L'enjeu est double : maîtriser les arrivées et faire réussir l'intégration.",
+         "Deutschland ist fast wider Willen zum <strong>Einwanderungsland</strong> geworden. Es hat Arbeitskräfte geholt, Flüchtlinge aufgenommen und lange bestritten, dass sie bleiben. Heute braucht das Land ausländische Arbeitskräfte und <strong>verschärft</strong> zugleich das Asylrecht. Die Aufgabe ist doppelt: Zuwanderung steuern und Integration gelingen lassen."),
+  quote=("« On a fait venir des bras, et ce sont des hommes <span style=\"white-space: nowrap\">qui arrivent. »</span>",
+         "„Man hat Arbeitskräfte gerufen, und es <span style=\"white-space: nowrap\">kommen Menschen.“</span>"),
+  qsrc=("Max Frisch, écrivain suisse, 1965, à propos des travailleurs italiens en Suisse", "Max Frisch, Schweizer Schriftsteller, 1965, über die italienischen Arbeiter in der Schweiz"),
+  img=A + 'durcissement-migratoire-securitaire.webp',
+  alt=("Un panneau frontière bleu « Bundesrepublik Deutschland » entouré des étoiles de l'Union européenne", "Ein blaues Grenzschild „Bundesrepublik Deutschland“ mit den Sternen der EU"),
+  cap=("À la frontière allemande, un panneau aux étoiles de l'Union européenne.", "An der deutschen Grenze: ein Schild mit den Sternen der Europäischen Union."),
+  ess=(("L'essentiel en 3 idées", 'Das Wichtigste in 3 Punkten'), [
+    (("Des vagues successives", "Mehrere Wellen"), ("Expulsés de 1945, travailleurs invités, demandeurs d'asile, réfugiés de 2015, Ukrainiens.", "Vertriebene 1945, Gastarbeiter, Asylsuchende, Flüchtlinge 2015, Ukrainer.")),
+    (("Une reconnaissance tardive", "Späte Einsicht"), ("La nationalité et l'intégration ne sont réformées qu'à partir de 2000.", "Staatsangehörigkeit und Integration werden erst ab 2000 reformiert.")),
+    (("Ouvrir et fermer à la fois", "Öffnen und schließen"), ("Le besoin de main-d'œuvre s'oppose à une politique d'asile plus stricte.", "Der Bedarf an Arbeitskräften trifft auf eine strengere Asylpolitik.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Les « travailleurs invités »", "Die „Gastarbeiter“"),
+  subs=[
+    (("Des bras pour le miracle économique", "Hände für das Wirtschaftswunder"),
+     ["Après 1945, la RFA accueille d'abord des millions d'Allemands chassés de l'Est. Dans les années 1950, le <strong>miracle économique</strong> manque pourtant de bras. Bonn signe des accords de recrutement avec l'<strong>Italie</strong> (1955), puis l'Espagne, la Grèce, la <strong>Turquie</strong> (1961), le Maroc, le Portugal, la Tunisie et la Yougoslavie. On parle de <strong>Gastarbeiter</strong>, de « travailleurs invités » : chacun pense qu'ils repartiront après quelques années.",
+      "Nach 1945 nimmt die Bundesrepublik zunächst Millionen vertriebene Deutsche auf. In den 1950er-Jahren fehlen dem <strong>Wirtschaftswunder</strong> dennoch Arbeitskräfte. Bonn schließt Anwerbeabkommen mit <strong>Italien</strong> (1955), dann mit Spanien, Griechenland, der <strong>Türkei</strong> (1961), Marokko, Portugal, Tunesien und Jugoslawien. Man spricht von <strong>Gastarbeitern</strong>: Alle gehen davon aus, dass sie nach einigen Jahren heimkehren."]),
+    (("Invités pour un temps, restés pour toujours", "Auf Zeit gerufen, für immer geblieben"),
+     ["En 1973, le choc pétrolier met fin au recrutement. L'effet est inattendu : beaucoup de travailleurs, craignant de ne plus pouvoir revenir, <strong>restent</strong> et font venir leur famille. Des millions d'autres repartent, mais ceux qui demeurent, surtout des Turcs, forment le noyau de l'immigration actuelle. L'État ne propose pourtant presque <strong>aucune politique d'intégration</strong> : ni cours de langue organisés ni accès facile à la nationalité, alors que les enfants grandissent en Allemagne.",
+      "1973 beendet die Ölkrise die Anwerbung. Die Folge ist unerwartet: Viele Arbeiter fürchten, nicht zurückkehren zu können, <strong>bleiben</strong> und holen ihre Familien. Millionen andere gehen, doch die Gebliebenen, vor allem Türken, bilden den Kern der heutigen Zuwanderung. Der Staat bietet dennoch fast <strong>keine Integrationspolitik</strong>: weder organisierte Sprachkurse noch einen leichten Weg zur Staatsbürgerschaft, während die Kinder in Deutschland aufwachsen."]),
+    (("La RDA aussi a fait venir des étrangers", "Auch die DDR holte Ausländer"),
+     ["De l'autre côté du Mur, la RDA recrute aussi, surtout à partir des années 1970 : des <strong>travailleurs sous contrat</strong> (Vertragsarbeiter) venus de pays « frères » comme le <strong>Vietnam</strong>, le Mozambique ou Cuba. Logés à part, avec peu de droits et peu de contacts avec la population, ils doivent repartir à la fin de leur contrat. En 1990, la réunification les laisse souvent sans statut ni emploi.",
+      "Auf der anderen Seite der Mauer wirbt auch die DDR an, vor allem seit den 1970er-Jahren: <strong>Vertragsarbeiter</strong> aus „Bruderstaaten“ wie <strong>Vietnam</strong>, Mosambik oder Kuba. Sie wohnen abgesondert, haben wenig Rechte und wenig Kontakt zur Bevölkerung und sollen nach Vertragsende gehen. 1990 stehen viele von ihnen ohne Status und ohne Arbeit da."]),
+  ],
+  side=[
+    ('fig', IM + 'imm-wolfsburg.webp', ("Un logement pour travailleurs étrangers à Wolfsburg", "Eine Unterkunft für Gastarbeiter in Wolfsburg"),
+       ("Wolfsburg : le logement de travailleurs étrangers de l'usine Volkswagen.", "Wolfsburg: Unterkunft ausländischer Arbeiter des Volkswagenwerks.")),
+    ('texte', ("Les premiers accords", "Die ersten Abkommen"),
+       [("1955 : accord avec l'Italie, le premier.", "1955: Abkommen mit Italien, das erste."),
+        ("1960 : accords avec l'Espagne et la Grèce.", "1960: Abkommen mit Spanien und Griechenland."),
+        ("1961 : accord avec la Turquie.", "1961: Abkommen mit der Türkei."),
+        ("1968 : accord avec la Yougoslavie.", "1968: Abkommen mit Jugoslawien."),
+        ("1964 : un Portugais, millionième travailleur invité, reçoit une mobylette.", "1964: Der millionste Gastarbeiter, ein Portugiese, bekommt ein Moped.")],
+       ("Gouvernement fédéral", "Bundesregierung")),
+  ],
+  ret=("Recrutés comme « invités », des millions de travailleurs sont devenus des habitants, sans que l'État organise leur intégration.",
+       "Als „Gäste“ angeworben, wurden Millionen Arbeiter zu Einwohnern, ohne dass der Staat ihre Integration gestaltete."),
+),
+dict(
+  t=("L'asile et la violence des années 1990", "Asyl und Gewalt in den 1990er-Jahren"),
+  subs=[
+    (("Un droit d'asile très large", "Ein sehr weites Asylrecht"),
+     ["En 1949, les auteurs de la Loi fondamentale, marqués par l'exil sous le nazisme, inscrivent une phrase nette : les <strong>persécutés politiques jouissent du droit d'asile</strong>. Peu de pays garantissent un droit aussi fort dans leur constitution. Après la chute du Mur et les guerres de Yougoslavie, les demandes explosent et atteignent un <strong>record</strong> en 1992. Les communes sont débordées et le débat sur l'« abus » du droit d'asile devient très violent.",
+      "1949 schreiben die Verfasser des Grundgesetzes, vom Exil unter den Nazis geprägt, einen klaren Satz hinein: <strong>Politisch Verfolgte genießen Asylrecht</strong>. Kaum ein Land verankert ein so starkes Recht in seiner Verfassung. Nach dem Mauerfall und den Jugoslawienkriegen schnellen die Anträge hoch und erreichen 1992 einen <strong>Rekord</strong>. Die Kommunen sind überfordert, und der Streit über den „Missbrauch“ des Asylrechts wird sehr heftig."]),
+    (("La violence raciste éclate", "Rassistische Gewalt bricht aus"),
+     ["Le climat se dégrade brutalement. Des foyers et des familles d'origine étrangère sont attaqués à <strong>Hoyerswerda</strong> (1991), à <strong>Rostock-Lichtenhagen</strong> (1992), où une foule applaudit les incendiaires, puis à <strong>Mölln</strong> (trois morts) et à <strong>Solingen</strong> (1993, cinq morts, toutes d'origine turque). Ces violences choquent le pays et provoquent de grandes manifestations en chaîne. Elles montrent que l'intégration est aussi une question de sécurité.",
+      "Das Klima kippt. Heime und Familien ausländischer Herkunft werden angegriffen: in <strong>Hoyerswerda</strong> (1991), in <strong>Rostock-Lichtenhagen</strong> (1992), wo eine Menge den Brandstiftern applaudiert, dann in <strong>Mölln</strong> (drei Tote) und in <strong>Solingen</strong> (1993, fünf Tote, alle türkischer Herkunft). Die Gewalt erschüttert das Land und löst große Lichterketten aus. Sie zeigt, dass Integration auch eine Frage der Sicherheit ist."]),
+    (("1993, le droit d'asile est réduit", "1993 wird das Asylrecht eingeschränkt"),
+     ["En 1993, la CDU/CSU, le FDP et l'opposition SPD s'accordent sur le <strong>compromis sur l'asile</strong>. Le nouvel article 16a exclut en principe les personnes arrivées par un <strong>pays tiers sûr</strong> ou venant d'un pays jugé sûr. Comme l'Allemagne est entourée de pays sûrs, les demandes chutent fortement dans les années suivantes. Ce double mouvement revient souvent : durcir l'asile tout en condamnant la violence.",
+      "1993 einigen sich CDU/CSU, FDP und die oppositionelle SPD auf den <strong>Asylkompromiss</strong>. Der neue Artikel 16a schließt in der Regel aus, wer über einen <strong>sicheren Drittstaat</strong> einreist oder aus einem als sicher geltenden Land kommt. Da Deutschland von sicheren Staaten umgeben ist, sinken die Anträge in den Folgejahren stark. Dieses Doppel kehrt oft wieder: das Asyl verschärfen und zugleich die Gewalt verurteilen."]),
+  ],
+  side=[
+    ('lignes', ("Demandes d'asile en Allemagne", "Asylanträge in Deutschland"),
+       [(("1988", "1988"), "≈ 103 000", 14, '#9db4de'), (("1990", "1990"), "≈ 193 000", 26, '#9db4de'), (("1992", "1992"), "≈ 438 000", 59, '#b3282d'), (("1994", "1994"), "≈ 127 000", 17, '#14213d'), (("2016", "2016"), "≈ 746 000", 100, '#1f6b4a')],
+       ("Office fédéral des migrations (BAMF)", "Bundesamt für Migration (BAMF)")),
+    ('texte', ("Ce que change 1993", "Was 1993 ändert"),
+       [("L'article 16 est remplacé par l'article 16a.", "Artikel 16 wird durch Artikel 16a ersetzt."),
+        ("Une procédure accélérée est créée aux aéroports.", "An Flughäfen wird ein Eilverfahren eingeführt."),
+        ("La liste des pays sûrs est fixée par la loi.", "Sichere Herkunftsländer werden per Gesetz festgelegt.")],
+       ("Loi fondamentale", "Grundgesetz")),
+  ],
+  ret=("Face à une forte hausse des demandes et à des violences racistes, l'Allemagne a restreint son droit d'asile en 1993.",
+       "Angesichts vieler Anträge und rassistischer Gewalt schränkte Deutschland 1993 sein Asylrecht ein."),
+),
+dict(
+  t=("Reconnaître un pays d'immigration", "Ein Einwanderungsland anerkennen"),
+  subs=[
+    (("« Pas un pays d'immigration »", "„Kein Einwanderungsland“"),
+     ["Jusqu'à la fin des années 1990, les gouvernements répètent que l'Allemagne n'est <strong>pas un pays d'immigration</strong>. Des millions de personnes y vivent pourtant depuis des décennies. Cette fiction a un prix : l'immigration passe pour provisoire, donc l'école, la langue et le logement ne sont guère pensés pour elle. Les retards pris alors pèsent encore : écarts scolaires, discriminations à l'embauche, quartiers séparés.",
+      "Bis Ende der 1990er-Jahre wiederholen die Regierungen, Deutschland sei <strong>kein Einwanderungsland</strong>. Dabei leben Millionen Menschen seit Jahrzehnten hier. Diese Fiktion hat ihren Preis: Zuwanderung gilt als vorübergehend, deshalb denken Schule, Sprachförderung und Wohnen kaum an sie. Die damals entstandenen Rückstände wirken bis heute: Bildungslücken, Diskriminierung bei der Jobsuche, getrennte Viertel."]),
+    (("2000, le droit du sol entre dans la loi", "2000 kommt das Geburtsortsprinzip"),
+     ["La nationalité reposait depuis 1913 sur le <strong>droit du sang</strong> : on était Allemand parce qu'on descendait d'Allemands. La coalition SPD-Verts de Gerhard Schröder introduit en 2000 une part de <strong>droit du sol</strong> : un enfant né en Allemagne de parents étrangers installés depuis huit ans devient allemand. La droite obtient alors une limite : à l'âge adulte, beaucoup devront choisir entre leurs deux nationalités.",
+      "Die Staatsangehörigkeit beruhte seit 1913 auf dem <strong>Abstammungsprinzip</strong>: Deutsch war, wer von Deutschen abstammte. Die rot-grüne Koalition unter Gerhard Schröder führt 2000 ein Stück <strong>Geburtsortsprinzip</strong> ein: In Deutschland geborene Kinder ausländischer Eltern, die seit acht Jahren hier leben, werden Deutsche. Die Union setzt eine Grenze durch: Als Erwachsene müssen sich viele für eine Staatsangehörigkeit entscheiden."]),
+    (("2005, l'État organise l'intégration", "2005 gestaltet der Staat die Integration"),
+     ["La loi sur l'immigration de 2005 reconnaît enfin que l'Allemagne attire des migrants. Elle crée des <strong>cours d'intégration</strong> : apprentissage de l'allemand et connaissance des institutions et des valeurs. La logique est celle du <strong>fördern und fordern</strong>, encourager et exiger : l'État aide, mais attend des efforts en retour. Les débats restent vifs, comme en 2010 autour du livre de Thilo Sarrazin, très critique envers l'immigration musulmane.",
+      "Das Zuwanderungsgesetz von 2005 erkennt endlich an, dass Deutschland Zuwanderer anzieht. Es schafft <strong>Integrationskurse</strong>: Deutschunterricht und Wissen über Institutionen und Werte. Es gilt das Prinzip <strong>Fördern und Fordern</strong>: Der Staat hilft, erwartet aber eigene Anstrengung. Die Debatten bleiben heftig, etwa 2010 um das Buch von Thilo Sarrazin, das die muslimische Zuwanderung scharf kritisiert."]),
+  ],
+  side=[
+    ('texte', ("Deux façons d'être Allemand", "Zwei Wege zur Staatsbürgerschaft"),
+       [("Droit du sang : la nationalité des parents.", "Abstammung: die Staatsangehörigkeit der Eltern."),
+        ("Droit du sol : le lieu de naissance.", "Geburtsort: der Ort der Geburt."),
+        ("Depuis 2000, l'Allemagne combine les deux.", "Seit 2000 verbindet Deutschland beides."),
+        ("2014 : la plupart des jeunes nés ici n'ont plus à choisir.", "2014: Die meisten hier Geborenen müssen nicht mehr wählen.")],
+       ("Loi sur la nationalité", "Staatsangehörigkeitsgesetz")),
+    ('fig', IM + 'imm-cours.webp', ("Un cours pour des travailleurs étrangers à Walsum", "Unterricht für Gastarbeiter in Walsum"),
+       ("Walsum, années 1960 : un cours pour des travailleurs étrangers.", "Walsum, 1960er-Jahre: Unterricht für ausländische Arbeiter.")),
+  ],
+  ret=("Il faut attendre 2000 et 2005 pour que l'Allemagne accepte d'être un pays d'immigration et s'en donne les moyens.",
+       "Erst 2000 und 2005 akzeptiert Deutschland, ein Einwanderungsland zu sein, und schafft dafür Instrumente."),
+),
+dict(
+  t=("2015, l'année qui change tout", "2015, das Jahr der Wende"),
+  subs=[
+    (("« Nous y arriverons »", "„Wir schaffen das“"),
+     ["En 2015, la guerre en Syrie et les conflits en Irak et en Afghanistan poussent des centaines de milliers de personnes vers l'Europe. Le 31 août, Angela Merkel déclare : « <strong>Wir schaffen das</strong> » (nous y arriverons). Début septembre, des réfugiés bloqués en Hongrie sont autorisés à entrer. Environ <strong>890 000</strong> personnes arrivent cette année-là. Aux gares, des bénévoles les accueillent avec des vivres : on parle de <strong>Willkommenskultur</strong>.",
+      "2015 treiben der Krieg in Syrien und die Konflikte im Irak und in Afghanistan Hunderttausende nach Europa. Am 31. August sagt Angela Merkel: „<strong>Wir schaffen das</strong>“. Anfang September dürfen in Ungarn festsitzende Flüchtlinge einreisen. Rund <strong>890 000</strong> Menschen kommen in diesem Jahr. An den Bahnhöfen empfangen Freiwillige sie mit Lebensmitteln: Man spricht von <strong>Willkommenskultur</strong>."]),
+    (("Le travail, clé de l'intégration", "Arbeit als Schlüssel"),
+     ["Le bilan est nuancé, mais plus positif qu'on ne le dit. Selon l'institut de recherche sur l'emploi (IAB), <strong>neuf ans après</strong> leur arrivée, une large majorité des réfugiés de 2015 avaient un emploi, pas très loin du niveau de l'ensemble de la population. Mais l'écart est net entre les sexes : les femmes travaillent beaucoup moins, souvent faute de garde d'enfants ou de diplômes reconnus. Les salaires restent aussi inférieurs.",
+      "Die Bilanz ist gemischt, aber besser als oft behauptet. Laut dem Institut für Arbeitsmarktforschung (IAB) hatten <strong>neun Jahre</strong> nach der Ankunft die meisten Geflüchteten von 2015 eine Arbeit, nicht weit vom Niveau der Gesamtbevölkerung. Doch die Kluft zwischen den Geschlechtern ist groß: Frauen arbeiten deutlich seltener, oft wegen fehlender Kinderbetreuung oder nicht anerkannter Abschlüsse. Auch die Löhne bleiben niedriger."]),
+    (("Un choc politique durable", "Ein dauerhafter politischer Schock"),
+     ["L'arrivée massive divise le pays. Les agressions de la Saint-Sylvestre 2015 à <strong>Cologne</strong> retournent une partie de l'opinion. En mars 2016, l'Union européenne conclut avec la <strong>Turquie</strong> un accord qui réduit fortement les passages. L'<strong>AfD</strong>, née comme parti anti-euro, fait de l'immigration son premier thème et entre au Bundestag en 2017. L'asile devient un sujet central de chaque élection, et le reste.",
+      "Die hohen Zahlen spalten das Land. Die Übergriffe in der Silvesternacht 2015 in <strong>Köln</strong> lassen die Stimmung teilweise kippen. Im März 2016 schließt die EU mit der <strong>Türkei</strong> ein Abkommen, das die Überfahrten stark verringert. Die <strong>AfD</strong>, als Anti-Euro-Partei gegründet, macht die Migration zu ihrem Hauptthema und zieht 2017 in den Bundestag ein. Asyl wird zum zentralen Thema jeder Wahl und bleibt es."]),
+  ],
+  side=[
+    ('fig', IM + 'imm-koeln2015.webp', ("Des réfugiés arrivent à l'aéroport de Cologne-Bonn", "Geflüchtete kommen am Flughafen Köln/Bonn an"),
+       ("Cologne-Bonn, 5 octobre 2015 : des réfugiés descendent d'un avion.", "Köln/Bonn, 5. Oktober 2015: Geflüchtete bei der Ankunft.")),
+    ('lignes', ("En emploi après 9 ans (arrivés en 2015)", "Beschäftigt nach 9 Jahren (Zuzug 2015)"),
+       [(("Hommes réfugiés", "Geflüchtete Männer"), "76 %", 76, '#14213d'), (("Ensemble des réfugiés", "Alle Geflüchteten"), "64 %", 64, '#1f4e96'), (("Femmes réfugiées", "Geflüchtete Frauen"), "35 %", 35, '#b3282d'), (("Population totale", "Gesamtbevölkerung"), "70 %", 70, '#9db4de')],
+       ("IAB, rapport court 17/2025", "IAB-Kurzbericht 17/2025")),
+  ],
+  ret=("2015 a montré la capacité d'accueil de l'Allemagne et ouvert une fracture politique qui n'est pas refermée.",
+       "2015 zeigte, wie viel Deutschland aufnehmen kann, und riss eine politische Kluft auf, die nicht geschlossen ist."),
+),
+dict(
+  t=("Le virage restrictif", "Die Wende zur Härte"),
+  subs=[
+    (("Les Ukrainiens, une autre voie", "Die Ukrainer, ein anderer Weg"),
+     ["Après l'invasion russe de 2022, les Ukrainiens bénéficient de la <strong>protection temporaire</strong> européenne : ils obtiennent un titre de séjour et le droit de travailler sans passer par l'asile. L'Allemagne devient leur premier pays d'accueil dans l'Union : environ <strong>1,4 million</strong> d'Ukrainiens y vivaient en juin 2026. Leur insertion reste lente : en mai 2026, un peu moins de quatre sur dix occupaient un emploi.",
+      "Nach dem russischen Überfall 2022 erhalten Ukrainer den europäischen <strong>vorübergehenden Schutz</strong>: Sie bekommen ohne Asylverfahren Aufenthaltsrecht und Arbeitserlaubnis. Deutschland wird ihr wichtigstes Aufnahmeland in der EU: Im Juni 2026 lebten hier rund <strong>1,4 Millionen</strong> Ukrainer. Die Integration in Arbeit geht langsam: Im Mai 2026 hatten knapp vier von zehn eine Stelle."]),
+    (("Des attaques durcissent le débat", "Anschläge verschärfen die Debatte"),
+     ["Des attaques commises à <strong>Solingen</strong> (août 2024), <strong>Magdebourg</strong> (décembre 2024) et <strong>Aschaffenburg</strong> (janvier 2025) relancent le débat sur la sécurité et l'immigration. Fin janvier 2025, en pleine campagne, la CDU/CSU fait adopter au Bundestag une motion sur la migration avec les voix de l'<strong>AfD</strong>. Le scandale est immense : pour beaucoup, le <strong>cordon sanitaire</strong> (Brandmauer) a été franchi.",
+      "Anschläge in <strong>Solingen</strong> (August 2024), <strong>Magdeburg</strong> (Dezember 2024) und <strong>Aschaffenburg</strong> (Januar 2025) heizen die Debatte über Sicherheit und Zuwanderung an. Ende Januar 2025, mitten im Wahlkampf, bringt die Union einen Antrag zur Migration mit den Stimmen der <strong>AfD</strong> durch den Bundestag. Der Aufschrei ist groß: Für viele wurde die <strong>Brandmauer</strong> durchbrochen."]),
+    (("La « Migrationswende » de Merz", "Die „Migrationswende“ unter Merz"),
+     ["Depuis mai 2025, le ministre de l'Intérieur Alexander Dobrindt (CSU) applique un <strong>virage migratoire</strong> : contrôles à toutes les frontières, refoulements de demandeurs d'asile (jugés illégaux par le tribunal administratif de Berlin), regroupement familial suspendu pour certains protégés, fin de la naturalisation accélérée et expulsions vers l'Afghanistan et la Syrie. Les demandes d'asile reculent nettement, aussi à cause de la chute d'Assad.",
+      "Seit Mai 2025 setzt Innenminister Alexander Dobrindt (CSU) eine <strong>Migrationswende</strong> um: Kontrollen an allen Grenzen, Zurückweisungen von Asylsuchenden (vom Verwaltungsgericht Berlin für rechtswidrig erklärt), ausgesetzter Familiennachzug für manche Schutzberechtigte, Ende der Turbo-Einbürgerung und Abschiebungen nach Afghanistan und Syrien. Die Asylzahlen sinken deutlich, auch wegen des Sturzes von Assad."]),
+  ],
+  side=[
+    ('lignes', ("Premières demandes d'asile", "Asylerstanträge"),
+       [(("2023", "2023"), "329 120", 100, '#14213d'), (("2024", "2024"), "229 751", 70, '#1f4e96'), (("2025", "2025"), "113 236", 34, '#9db4de'), (("Janv.-oct. 2026", "Jan.–Okt. 2026"), "61 319", 19, '#b3282d')],
+       ("BAMF ; 2026 : nouvelles arrivées", "BAMF; 2026: Neuzugänge")),
+    ('fig', A + 'allemagne-return-hub-ruanda-2026.webp', ("Des ministres européens devant des drapeaux à Vienne", "Europäische Minister vor Flaggen in Wien"),
+       ("Vienne, novembre 2026 : des États européens, dont l'Allemagne, préparent des centres de retour au Rwanda.", "Wien, November 2026: europäische Staaten, darunter Deutschland, planen Rückkehrzentren in Ruanda.")),
+  ],
+  ret=("Depuis 2025, la priorité est de réduire les arrivées, au prix de tensions juridiques et politiques.",
+       "Seit 2025 gilt: weniger Zuwanderung, auch um den Preis rechtlicher und politischer Konflikte."),
+),
+dict(
+  t=("Une société diverse, un débat ouvert", "Eine vielfältige Gesellschaft, eine offene Debatte"),
+  subs=[
+    (("Plus d'un habitant sur quatre", "Mehr als jeder Vierte"),
+     ["Selon l'Office fédéral de la statistique, <strong>21,8 millions</strong> de personnes avaient en 2025 une <strong>histoire d'immigration</strong> : elles ont immigré elles-mêmes, ou leurs deux parents, depuis 1950. C'est plus d'un quart de la population. Elles sont en moyenne plus jeunes et vivent surtout dans les villes de l'Ouest. Les Turcs, les Polonais, les Russes, les Syriens et les Ukrainiens comptent parmi les groupes les plus nombreux.",
+      "Laut Statistischem Bundesamt hatten 2025 <strong>21,8 Millionen</strong> Menschen eine <strong>Einwanderungsgeschichte</strong>: Sie selbst oder beide Eltern sind seit 1950 zugewandert. Das ist mehr als ein Viertel der Bevölkerung. Sie sind im Schnitt jünger und leben vor allem in westdeutschen Städten. Türken, Polen, Russen, Syrer und Ukrainer zählen zu den größten Gruppen."]),
+    (("Devenir Allemand, plus facilement", "Deutscher werden, einfacher"),
+     ["La réforme de 2024, votée sous la coalition d'Olaf Scholz, permet de demander la nationalité après <strong>cinq ans</strong> au lieu de huit et autorise la <strong>double nationalité</strong>. Résultat : un record de <strong>naturalisations</strong> en 2025, avec en tête les Syriens arrivés vers 2015, puis les Turcs et les Russes. La durée de séjour moyenne avant de devenir Allemand reste pourtant longue : environ douze ans.",
+      "Die Reform von 2024, unter der Ampel beschlossen, erlaubt den Antrag nach <strong>fünf Jahren</strong> statt acht und lässt die <strong>doppelte Staatsangehörigkeit</strong> zu. Das Ergebnis: ein Rekord an <strong>Einbürgerungen</strong> im Jahr 2025, angeführt von Syrern, die um 2015 kamen, dann Türken und Russen. Im Schnitt lebt man allerdings immer noch rund zwölf Jahre hier, bevor man Deutscher wird."]),
+    (("Un pays qui a besoin de bras", "Ein Land, das Arbeitskräfte braucht"),
+     ["Le paradoxe est là : l'économie manque de travailleurs, surtout dans les soins, l'artisanat et le bâtiment. La loi sur l'immigration des <strong>travailleurs qualifiés</strong> et la <strong>Chancenkarte</strong> (carte des opportunités, 2024), un titre à points pour venir chercher un emploi, veulent les attirer. Mais la reconnaissance lente des diplômes, la bureaucratie et un climat hostile freinent. Fermer d'un côté peut décourager de l'autre.",
+      "Darin liegt das Paradox: Der Wirtschaft fehlen Arbeitskräfte, vor allem in Pflege, Handwerk und Bau. Das <strong>Fachkräfteeinwanderungsgesetz</strong> und die <strong>Chancenkarte</strong> (2024), ein Punktesystem zur Jobsuche, sollen sie anziehen. Doch die langsame Anerkennung von Abschlüssen, Bürokratie und ein raues Klima bremsen. Abschottung auf der einen Seite kann auf der anderen abschrecken."]),
+  ],
+  side=[
+    ('lignes', ("Naturalisations", "Einbürgerungen"),
+       [(("2024", "2024"), "292 000", 88, '#1f4e96'), (("2025", "2025"), "332 500", 100, '#14213d')],
+       ("Destatis, résultats provisoires", "Destatis, vorläufige Ergebnisse")),
+    ('texte', ("En tête des nouveaux Allemands, 2025", "Neue Deutsche 2025, an der Spitze"),
+       [("Syriens : 65 600, soit un sur cinq.", "Syrer: 65 600, jeder Fünfte."),
+        ("Turcs : 34 100 ; Russes : 19 700.", "Türken: 34 100; Russen: 19 700.")],
+       ("Destatis", "Destatis")),
+    ('texte', ("D'autres voies pour venir", "Weitere Wege"),
+       [("La Carte bleue européenne, pour les diplômés bien payés.", "Die Blaue Karte EU für gut bezahlte Akademiker."),
+        ("La règle « 3+2 » : rester après un apprentissage.", "Die „3+2-Regelung“: nach der Ausbildung bleiben.")],
+       ("Droit du séjour", "Aufenthaltsrecht")),
+  ],
+  ret=("Pays d'immigration de fait et de droit, l'Allemagne cherche encore l'équilibre entre ouverture, contrôle et cohésion.",
+       "Faktisch und rechtlich Einwanderungsland, sucht Deutschland noch das Gleichgewicht zwischen Offenheit, Kontrolle und Zusammenhalt."),
+),
+]
+
+MOTS = [('das Einwanderungsland', "le pays d'immigration"), ('der Gastarbeiter', 'le travailleur invité'), ('das Asylrecht', "le droit d'asile"),
+        ('der Geflüchtete', 'le réfugié'), ('die Einbürgerung', 'la naturalisation'), ('die Staatsangehörigkeit', 'la nationalité'),
+        ('der Familiennachzug', 'le regroupement familial'), ('die Abschiebung', "l'expulsion"), ('die Fachkraft', 'le travailleur qualifié'),
+        ('die Willkommenskultur', "la culture de l'accueil")]
+
+ARTICLE = dict(href='../../../../actualites/de/articles/durcissement-migratoire-securitaire.html',
+  img=A + 'durcissement-migratoire-securitaire.webp',
+  alt=("Image de l'article sur le durcissement migratoire", "Bild zum Artikel über die schärfere Migrationspolitik"),
+  meta=("Allemagne · Août 2026", "Deutschland · August 2026"),
+  titre=("L'Allemagne durcit encore sa politique migratoire", "Deutschland verschärft die Migrationspolitik weiter"),
+  resume=("Contrôles aux frontières prolongés, regroupement familial suspendu : le <strong>virage sécuritaire</strong> continue.",
+          "Verlängerte Grenzkontrollen, ausgesetzter Familiennachzug: Die <strong>Sicherheitswende</strong> geht weiter."))
+
+SOURCES = [
+  (("Juin 2026", "Juni 2026"), 'DS', '#e3eefb', '#1d4fa0',
+   ("Les naturalisations de 2025 selon l'Office fédéral de la statistique (en allemand).", "Die Einbürgerungen 2025 laut Statistischem Bundesamt."),
+   'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_186_125.html', ("Destatis : ouvrir la source", "Destatis: Quelle öffnen")),
+  (("2026", "2026"), 'DS', '#fbe9ea', '#a3232a',
+   ("La page migration et intégration de l'Office fédéral de la statistique (en allemand).", "Die Themenseite Migration und Integration des Statistischen Bundesamtes."),
+   'https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/_inhalt.html', ("Destatis : ouvrir la source", "Destatis: Quelle öffnen")),
+  (("2025", "2025"), 'IAB', '#dff1ee', '#0b6158',
+   ("Le rapport de l'IAB sur l'emploi des réfugiés de 2015 (en allemand).", "Der IAB-Bericht zur Beschäftigung der Geflüchteten von 2015."),
+   'https://doku.iab.de/kurzber/2025/kb2025-17.pdf', ("IAB : ouvrir la source", "IAB: Quelle öffnen")),
+]

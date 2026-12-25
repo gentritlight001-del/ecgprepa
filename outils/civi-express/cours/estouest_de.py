@@ -1,0 +1,215 @@
+"""Cours complet « Les fractures Est-Ouest » (fiche 12 de l'Allemagne), contenu bilingue (fr, de).
+
+Construit par `python3 outils/civi-express/cours/bati.py estouest_de`. Base : ancien chapitre civi-de-17 (historique git) et
+recherches de décembre 2026 (Destatis, salaires 2024 ; rapport 2026 de la déléguée à l'Allemagne de l'Est : patrimoine 2023 et
+représentation 2026 ; Elitenmonitor 2024). Le choc économique de 1990 est traité par la fiche 03, on ne le répète pas.
+"""
+IM = 'images/'
+A = '../../../../actualites/de/images/'
+
+META = dict(fichier='les-fractures-est-ouest', langue='allemand', dossier='allemagne', fil=('Allemagne', 'Est-Ouest'),
+  titre=("Les fractures Est-Ouest · Civilisation germanophone", "Ost und West · Landeskunde"),
+  og="Les fractures Est-Ouest", photo=IM + 'ow-stahlwerker.webp', pays='Allemagne', accent='#7a4a1f', gauche=3,
+  desc=("Cours complet sur les fractures entre l'Est et l'Ouest de l'Allemagne : salaires, patrimoine, élites, vote et mémoire, "
+        "plus de trente ans après l'unité, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=54,
+  kick=('Civilisation germanophone · Allemagne · Fiche 12', 'Landeskunde · Deutschland · Blatt 12'),
+  h1=("Les fractures<br>Est-Ouest", 'Die Kluft zwischen<br>Ost und West'),
+  chapo=("L'Allemagne est unie depuis 1990, mais deux histoires continuent de peser. L'Est a rattrapé beaucoup de retard, pas tout : les <strong>salaires</strong> et surtout le <strong>patrimoine</strong> restent plus faibles, les élites viennent majoritairement de l'Ouest et le <strong>vote</strong> diffère nettement. Le débat porte autant sur l'argent que sur la <strong>reconnaissance</strong>.",
+         "Deutschland ist seit 1990 vereint, doch zwei Geschichten wirken nach. Der Osten hat viel aufgeholt, aber nicht alles: <strong>Löhne</strong> und vor allem <strong>Vermögen</strong> bleiben niedriger, die Eliten stammen überwiegend aus dem Westen, und es wird deutlich anders <strong>gewählt</strong>. Gestritten wird über Geld ebenso wie über <strong>Anerkennung</strong>."),
+  quote=("« Maintenant va grandir ensemble <span style=\"white-space: nowrap\">ce qui va ensemble. »</span>",
+         "„Jetzt wächst zusammen, <span style=\"white-space: nowrap\">was zusammengehört.“</span>"),
+  qsrc=("Willy Brandt, ancien chancelier, Berlin, 10 novembre 1989", "Willy Brandt, früherer Bundeskanzler, Berlin, 10. November 1989"),
+  img=IM + 'ow-stahlwerker.webp',
+  alt=("Des ouvriers de la sidérurgie manifestent devant le siège de la Treuhand", "Stahlarbeiter demonstrieren vor der Treuhandanstalt"),
+  cap=("Berlin, décembre 1990 : des sidérurgistes protestent devant la Treuhand.", "Berlin, Dezember 1990: Stahlarbeiter protestieren vor der Treuhandanstalt."),
+  ess=(("L'essentiel en 3 idées", 'Das Wichtigste in 3 Punkten'), [
+    (("Un rattrapage inachevé", "Aufholen, aber nicht ganz"), ("Salaires et économie se rapprochent, sans rejoindre l'Ouest.", "Löhne und Wirtschaft nähern sich an, erreichen den Westen aber nicht.")),
+    (("Des écarts qui se transmettent", "Unterschiede, die sich vererben"), ("Moins de patrimoine et moins de places dans les élites.", "Weniger Vermögen und weniger Plätze in den Eliten.")),
+    (("Une fracture politique", "Ein politischer Riss"), ("L'AfD et Die Linke pèsent beaucoup plus à l'Est.", "AfD und Linke sind im Osten weit stärker.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Deux histoires, un seul État", "Zwei Geschichten, ein Staat"),
+  subs=[
+    (("Quarante ans de vies différentes", "Vierzig Jahre verschiedene Leben"),
+     ["De 1949 à 1990, les Allemands de l'Est et de l'Ouest ne vivent pas la même chose. En RDA, l'économie est planifiée, le parti unique surveille, mais les femmes travaillent presque toutes et la <strong>garde des enfants</strong> est répandue. La pratique religieuse y est devenue très faible. En 1990, ce n'est pas seulement un régime qui disparaît : c'est tout un <strong>cadre de vie</strong> qui change en quelques mois pour les gens de l'Est.",
+      "Von 1949 bis 1990 erleben Ost- und Westdeutsche Verschiedenes. In der DDR wird die Wirtschaft geplant, die Einheitspartei überwacht, doch fast alle Frauen arbeiten und <strong>Kinderbetreuung</strong> ist weit verbreitet. Die Religion spielt kaum noch eine Rolle. 1990 verschwindet nicht nur ein Regime: Für die Menschen im Osten ändert sich binnen Monaten der ganze <strong>Alltag</strong>."]),
+    (("Un bouleversement vécu d'un seul côté", "Ein Umbruch, den nur eine Seite erlebt"),
+     ["À l'Ouest, la vie continue à peu près comme avant. À l'Est, des millions de personnes perdent leur emploi, leur statut ou la valeur de leurs diplômes. Les chercheurs parlent d'<strong>expérience de la transformation</strong> : une mémoire de rupture, transmise ensuite aux enfants. Les grands transferts de l'Ouest (le <strong>Solidaritätszuschlag</strong>, créé en 1991) ont refait routes et centres-villes, sans effacer le sentiment d'avoir été traité en second.",
+      "Im Westen geht das Leben ungefähr weiter wie zuvor. Im Osten verlieren Millionen die Arbeit, den Status oder den Wert ihrer Abschlüsse. Forscher sprechen von der <strong>Transformationserfahrung</strong>: eine Erinnerung an den Bruch, die an die Kinder weitergegeben wird. Die großen Transfers aus dem Westen (der <strong>Solidaritätszuschlag</strong> von 1991) haben Straßen und Innenstädte erneuert, das Gefühl, zweitrangig zu sein, aber nicht beseitigt."]),
+    (("Les jeunes sont partis", "Die Jungen sind gegangen"),
+     ["Dans les années 1990 et 2000, beaucoup d'habitants de l'Est, surtout des <strong>jeunes femmes</strong> diplômées, partent travailler à l'Ouest. Des villages vieillissent, des écoles ferment, les services s'éloignent. Ce départ pèse encore sur la démographie et sur l'économie. La tendance s'est toutefois ralentie, et certaines villes, comme <strong>Leipzig</strong>, attirent désormais des habitants venus de partout.",
+      "In den 1990er- und 2000er-Jahren ziehen viele Ostdeutsche, vor allem gut ausgebildete <strong>junge Frauen</strong>, zum Arbeiten in den Westen. Dörfer altern, Schulen schließen, Dienstleistungen rücken in die Ferne. Das belastet Demografie und Wirtschaft bis heute. Der Trend hat sich aber verlangsamt, und manche Städte wie <strong>Leipzig</strong> ziehen heute Menschen von überall an."]),
+  ],
+  side=[
+    ('fig', IM + 'ow-kundgebung.webp', ("Un rassemblement contre les coupes sociales en 1990", "Eine Kundgebung gegen Sozialabbau 1990"),
+       ("Été 1990 : une manifestation contre le recul social en RDA.", "Sommer 1990: Protest gegen den Sozialabbau in der DDR.")),
+    ('pers', IM + 'ow-breuel.webp', ("Birgit Breuel", "Birgit Breuel"),
+       ("<b>Birgit Breuel</b>, présidente de la Treuhand de 1991 à 1994.", "<b>Birgit Breuel</b>, Präsidentin der Treuhand von 1991 bis 1994.")),
+    ('texte', ("La fin des grands transferts", "Das Ende der großen Transfers"),
+       [("2019 : le deuxième pacte de solidarité expire.", "2019: Der Solidarpakt II läuft aus."),
+        ("2021 : le Soli est supprimé pour la plupart des contribuables.", "2021: Der Soli entfällt für die meisten Steuerzahler.")],
+       ("Gouvernement fédéral", "Bundesregierung")),
+  ],
+  ret=("L'unité a donné la liberté à tous, mais n'a imposé une rupture complète de vie qu'à ceux de l'Est.",
+       "Die Einheit brachte allen Freiheit, den radikalen Bruch im Leben aber erlebten nur die Ostdeutschen."),
+),
+dict(
+  t=("L'économie : un rattrapage inachevé", "Die Wirtschaft: unvollendetes Aufholen"),
+  subs=[
+    (("Des salaires encore plus bas", "Löhne noch immer niedriger"),
+     ["L'écart s'est énormément réduit depuis la réunification, quand un salaire de l'Est était très loin de celui de l'Ouest. Il n'a pourtant pas disparu. En 2024, un salarié à plein temps de l'Ouest gagnait encore environ <strong>un cinquième</strong> de plus qu'un salarié de l'Est, selon l'Office de la statistique. Les conventions collectives couvrent moins d'entreprises à l'Est, et les grands employeurs y sont plus rares.",
+      "Der Abstand ist seit der Einheit enorm geschrumpft, als ein Ostlohn weit unter dem im Westen lag. Verschwunden ist er nicht. 2024 verdienten Vollzeitbeschäftigte im Westen laut Statistischem Bundesamt noch rund <strong>ein Fünftel</strong> mehr als im Osten. Tarifverträge gelten im Osten für weniger Betriebe, und große Arbeitgeber sind seltener."]),
+    (("Une économie de petites entreprises", "Eine Wirtschaft kleiner Betriebe"),
+     ["L'Est compte peu de <strong>sièges de grands groupes</strong>. Ses usines appartiennent souvent à des entreprises de l'Ouest ou étrangères, qui gardent ailleurs la direction et une partie de la recherche. Moins de sièges signifie moins de postes bien payés, moins d'impôts locaux et moins de <strong>recherche privée</strong>. Cette structure, plus que la seule productivité des salariés, explique en partie la persistance de l'écart.",
+      "Im Osten gibt es wenige <strong>Konzernzentralen</strong>. Viele Werke gehören Firmen aus dem Westen oder dem Ausland, die Leitung und einen Teil der Forschung anderswo behalten. Weniger Zentralen heißt weniger gut bezahlte Stellen, weniger Gewerbesteuer und weniger <strong>private Forschung</strong>. Diese Struktur, mehr als die Leistung der Beschäftigten allein, erklärt einen Teil des anhaltenden Abstands."]),
+    (("Des pôles, et des paris fragiles", "Leuchttürme und riskante Wetten"),
+     ["Certains territoires réussissent : <strong>Dresde</strong> est devenue un centre de la micro-électronique, Iéna de l'optique, et Tesla produit à Grünheide, près de Berlin. L'Est fournit beaucoup d'<strong>énergie éolienne</strong>. Mais les grands projets restent fragiles : en 2025, l'américain <strong>Intel</strong> a renoncé à construire une usine de puces à Magdebourg, malgré des milliards d'aides promises.",
+      "Manche Regionen sind erfolgreich: <strong>Dresden</strong> wurde ein Zentrum der Mikroelektronik, Jena der Optik, und Tesla produziert in Grünheide bei Berlin. Der Osten liefert viel <strong>Windstrom</strong>. Große Vorhaben bleiben aber unsicher: 2025 gab der US-Konzern <strong>Intel</strong> den Bau einer Chipfabrik in Magdeburg auf, trotz zugesagter Milliardenhilfen."]),
+  ],
+  side=[
+    ('lignes', ("Salaire brut mensuel, plein temps, 2024", "Bruttomonatsverdienst, Vollzeit, 2024"),
+       [(("Ouest (avec Berlin)", "West (mit Berlin)"), "4 810 €", 100, '#14213d'), (("Est", "Ost"), "3 973 €", 83, '#b3282d')],
+       ("Destatis, sans les primes", "Destatis, ohne Sonderzahlungen")),
+    ('texte', ("Il y a plus de trente ans", "Vor über dreißig Jahren"),
+       [("En 1991, un salarié de l'Est gagnait 924 euros bruts par mois, contre 1 987 à l'Ouest.", "1991 verdiente man im Osten 924 Euro brutto im Monat, im Westen 1987.")],
+       ("Destatis", "Destatis")),
+    ('texte', ("Où sont les sièges ?", "Wo sitzen die Zentralen?"),
+       [("Les grands groupes cotés au DAX ont presque tous leur siège à l'Ouest ou à Berlin.", "Die DAX-Konzerne sitzen fast alle im Westen oder in Berlin.")],
+       ("Repères", "Eckdaten")),
+  ],
+  ret=("L'Est s'est rapproché de l'Ouest, mais sa structure économique freine encore la convergence.",
+       "Der Osten hat sich dem Westen genähert, doch seine Wirtschaftsstruktur bremst die Angleichung."),
+),
+dict(
+  t=("Le patrimoine, l'écart le plus profond", "Das Vermögen, die tiefste Kluft"),
+  subs=[
+    (("Un ménage de l'Est possède moitié moins", "Ostdeutsche Haushalte haben halb so viel"),
+     ["C'est sur le <strong>patrimoine</strong> (Vermögen) que la fracture est la plus forte. En 2023, un ménage de l'Est possédait en moyenne environ la moitié de ce que possède un ménage de l'Ouest. Les Allemands de l'Est détiennent moins souvent des actions, des assurances-vie ou un logement. Ce n'est pas seulement une affaire de revenu : sans épargne ni bien immobilier, on prend moins de <strong>risques</strong> et on ouvre moins facilement une entreprise.",
+      "Beim <strong>Vermögen</strong> ist die Kluft am größten. 2023 besaß ein ostdeutscher Haushalt im Schnitt etwa halb so viel wie ein westdeutscher. Ostdeutsche haben seltener Aktien, Lebensversicherungen oder ein Eigenheim. Das ist nicht nur eine Frage des Einkommens: Ohne Ersparnisse oder Immobilie geht man weniger <strong>Risiken</strong> ein und gründet seltener ein Unternehmen."]),
+    (("La RDA n'a presque rien laissé à transmettre", "Die DDR hinterließ wenig zu vererben"),
+     ["La RDA limitait la <strong>propriété privée</strong> : on épargnait peu et l'on héritait rarement d'un capital. Après 1990, de nombreux immeubles de l'Est ont été achetés par des investisseurs de l'Ouest. Une ou deux générations d'avance manquent donc aux familles de l'Est. L'écart de patrimoine se corrige beaucoup plus lentement que l'écart de salaire, car il se construit sur des décennies.",
+      "Die DDR beschränkte das <strong>Privateigentum</strong>: Man sparte wenig und erbte selten Kapital. Nach 1990 kauften westdeutsche Anleger viele Häuser im Osten. Den ostdeutschen Familien fehlen also ein bis zwei Generationen Vorsprung. Die Vermögenslücke schließt sich viel langsamer als die Lohnlücke, weil sie über Jahrzehnte entsteht."]),
+    (("Des héritages concentrés à l'Ouest", "Erbschaften vor allem im Westen"),
+     ["Chaque année, l'essentiel des <strong>héritages</strong> et des donations se transmet à l'Ouest. L'inégalité se reproduit ainsi d'une génération à l'autre. La déléguée du gouvernement pour l'Est, Elisabeth Kaiser, propose de taxer davantage les grandes successions et de répartir cet impôt entre les Länder. La <strong>Frühstartrente</strong>, une petite épargne retraite versée par l'État aux enfants, doit aussi aider les familles sans patrimoine.",
+      "Jedes Jahr werden die meisten <strong>Erbschaften</strong> und Schenkungen im Westen weitergegeben. So vererbt sich die Ungleichheit von Generation zu Generation. Die Ostbeauftragte Elisabeth Kaiser schlägt vor, große Erbschaften stärker zu besteuern und die Steuer unter den Ländern auszugleichen. Die <strong>Frühstartrente</strong>, eine kleine staatliche Vorsorge für Kinder, soll auch Familien ohne Vermögen helfen."]),
+  ],
+  side=[
+    ('lignes', ("Patrimoine moyen par ménage, 2023", "Durchschnittsvermögen je Haushalt, 2023"),
+       [(("Ouest", "West"), "257 100 €", 100, '#14213d'), (("Est", "Ost"), "125 500 €", 49, '#b3282d')],
+       ("Rapport 2026 sur l'Allemagne de l'Est", "Bericht der Ostbeauftragten 2026")),
+    ('lignes', ("Dont l'immobilier", "Davon Immobilien"),
+       [(("Ouest", "West"), "214 500 €", 100, '#14213d'), (("Est", "Ost"), "97 800 €", 46, '#b3282d')],
+       ("Rapport 2026 sur l'Allemagne de l'Est", "Bericht der Ostbeauftragten 2026")),
+    ('texte', ("La Frühstartrente", "Die Frühstartrente"),
+       [("L'État verse 10 euros par mois pour les enfants de 6 à 18 ans.", "Der Staat zahlt 10 Euro im Monat für Kinder von 6 bis 18.")],
+       ("Gouvernement fédéral", "Bundesregierung")),
+  ],
+  ret=("Faute d'héritages, l'Est rattrape lentement son retard de patrimoine, et l'inégalité se transmet.",
+       "Ohne Erbschaften holt der Osten beim Vermögen nur langsam auf, und die Ungleichheit vererbt sich."),
+),
+dict(
+  t=("Peu d'Est-Allemands au sommet", "Wenige Ostdeutsche an der Spitze"),
+  subs=[
+    (("Des élites venues surtout de l'Ouest", "Eliten vor allem aus dem Westen"),
+     ["Dans les <strong>postes de direction</strong> (politique, justice, économie, médias, universités), les Allemands de l'Est sont très minoritaires, loin de leur poids réel dans la population. Après 1990, des cadres de l'Ouest ont pris la tête des administrations, des tribunaux et des universités de l'Est. Beaucoup sont restés, et les réseaux qui permettent d'accéder au sommet se sont formés autour d'eux.",
+      "In <strong>Führungspositionen</strong> (Politik, Justiz, Wirtschaft, Medien, Hochschulen) sind Ostdeutsche stark in der Minderheit, weit unter ihrem Anteil an der Bevölkerung. Nach 1990 übernahmen Westdeutsche die Spitzen von Verwaltungen, Gerichten und Universitäten im Osten. Viele blieben, und um sie herum entstanden die Netzwerke, die den Weg nach oben öffnen."]),
+    (("Des progrès lents mais réels", "Langsame, aber echte Fortschritte"),
+     ["La situation s'améliore surtout là où l'État peut agir. Depuis 2023, le gouvernement fédéral suit un plan pour recruter davantage d'Est-Allemands dans son administration. Dans les plus hautes autorités fédérales, leur part progresse depuis 2022. Mais la règle reste la même : <strong>plus le poste est élevé</strong>, moins on y trouve d'Est-Allemands, et sans Berlin les chiffres sont bien plus faibles.",
+      "Besser wird es vor allem dort, wo der Staat eingreifen kann. Seit 2023 verfolgt der Bund ein Konzept, um mehr Ostdeutsche in seine Verwaltung zu holen. In den obersten Bundesbehörden steigt ihr Anteil seit 2022. Doch die Regel bleibt: <strong>Je höher der Posten</strong>, desto weniger Ostdeutsche, und ohne Berlin sind die Zahlen viel niedriger."]),
+    (("Angela Merkel, une exception trompeuse", "Angela Merkel, eine trügerische Ausnahme"),
+     ["Angela Merkel, élevée en RDA, a dirigé le pays de 2005 à 2021. Sa réussite n'a pas effacé le sentiment de <strong>sous-représentation</strong>, d'autant qu'elle mettait peu en avant ses origines. Les causes avancées sont les <strong>réseaux</strong> (ce qu'on appelle le « Vitamin B »), l'absence de grands sièges à l'Est, l'héritage des nominations de 1990 et parfois des préjugés envers les biographies de l'Est.",
+      "Angela Merkel, in der DDR aufgewachsen, regierte von 2005 bis 2021. Ihr Erfolg hat das Gefühl der <strong>Unterrepräsentation</strong> nicht beseitigt, zumal sie ihre Herkunft selten betonte. Als Ursachen gelten <strong>Netzwerke</strong> („Vitamin B“), fehlende Konzernzentralen im Osten, die Personalentscheidungen von 1990 und mitunter Vorurteile gegenüber ostdeutschen Lebensläufen."]),
+  ],
+  side=[
+    ('lignes', ("Part des Est-Allemands dans les élites", "Ostdeutsche in den Eliten"),
+       [(("2018", "2018"), "10,9 %", 55, '#9db4de'), (("2024", "2024"), "12,1 %", 61, '#14213d'), (("Population", "Bevölkerung"), "≈ 20 %", 100, '#b3282d')],
+       ("Elitenmonitor, universités de Leipzig et Iéna", "Elitenmonitor, Unis Leipzig und Jena")),
+    ('lignes', ("Plus hautes autorités fédérales, 2026", "Oberste Bundesbehörden, 2026"),
+       [(("Avec Berlin", "Mit Berlin"), "16,3 %", 82, '#14213d'), (("Sans Berlin", "Ohne Berlin"), "8,9 %", 45, '#1f4e96')],
+       ("Rapport 2026 sur l'Allemagne de l'Est", "Bericht der Ostbeauftragten 2026")),
+    ('pers', IM + 'merkel-portrait-2019.webp', ("Angela Merkel", "Angela Merkel"),
+       ("<b>Angela Merkel</b>, chancelière de 2005 à 2021.", "<b>Angela Merkel</b>, Kanzlerin von 2005 bis 2021.")),
+  ],
+  ret=("Plus de trente ans après l'unité, le pouvoir reste surtout entre les mains de gens venus de l'Ouest.",
+       "Mehr als dreißig Jahre nach der Einheit liegt die Macht vor allem bei Menschen aus dem Westen."),
+),
+dict(
+  t=("Un vote qui diffère", "Anders wählen"),
+  subs=[
+    (("L'AfD, premier parti à l'Est", "Die AfD, stärkste Kraft im Osten"),
+     ["Depuis quelques années, l'<strong>AfD</strong> domine les scrutins de l'Est. Elle arrive en tête en Thuringe en 2024, une première pour elle dans une élection régionale. En septembre 2026, elle l'emporte nettement en <strong>Saxe-Anhalt</strong> et arrive aussi première dans le Mecklembourg-Poméranie occidentale. À l'Ouest, elle progresse, mais reste d'ordinaire derrière les grands partis traditionnels. La carte électorale rappelle souvent celle de l'ancienne frontière.",
+      "Seit einigen Jahren beherrscht die <strong>AfD</strong> die Wahlen im Osten. 2024 wird sie in Thüringen erstmals stärkste Kraft bei einer Landtagswahl. Im September 2026 gewinnt sie klar in <strong>Sachsen-Anhalt</strong> und liegt auch in Mecklenburg-Vorpommern vorn. Im Westen wächst sie ebenfalls, bleibt aber meist hinter den Volksparteien. Die Wahlkarte erinnert oft an die alte Grenze."]),
+    (("La gauche aussi est différente", "Auch links ist es anders"),
+     ["<strong>Die Linke</strong>, héritière en partie de l'ancien parti communiste de la RDA, reste plus forte à l'Est depuis 1990. Elle a gouverné la Thuringe et arrive en tête à <strong>Berlin</strong> en 2026. En 2024, le <strong>BSW</strong> de Sahra Wagenknecht, à gauche sur l'économie mais dur sur l'immigration, réalise une percée dans plusieurs Länder de l'Est. Les partis établis de l'Ouest, CDU et SPD, y ont des bases plus étroites et moins de militants.",
+      "Die <strong>Linke</strong>, teils Nachfolgerin der DDR-Staatspartei, ist im Osten seit 1990 stärker. Sie führte Thüringen und wird 2026 in <strong>Berlin</strong> stärkste Kraft. 2024 gelingt dem <strong>BSW</strong> von Sahra Wagenknecht, wirtschaftlich links und bei der Migration hart, in mehreren Ost-Ländern der Durchbruch. CDU und SPD haben dort eine schmalere Basis und weniger Mitglieder."]),
+    (("Protestation et conviction", "Protest und Überzeugung"),
+     ["Les chercheurs avancent plusieurs explications qui se combinent : la mémoire de la transformation, un <strong>attachement faible aux partis</strong>, la peur de l'immigration et du déclassement, la défiance envers les « élites » et les médias, le vieillissement de régions qui se vident. Une partie de ce vote est une <strong>protestation</strong>, une autre une véritable adhésion. L'AfD joue aussi sur la mémoire de 1989, au grand dam d'anciens opposants à la RDA.",
+      "Forscher nennen mehrere Ursachen, die zusammenwirken: die Erfahrung der Transformation, eine <strong>schwache Parteibindung</strong>, Angst vor Zuwanderung und Abstieg, Misstrauen gegenüber „Eliten“ und Medien, die Alterung schrumpfender Regionen. Ein Teil dieser Stimmen ist <strong>Protest</strong>, ein anderer echte Überzeugung. Die AfD beruft sich auch auf 1989, sehr zum Ärger früherer DDR-Oppositioneller."]),
+  ],
+  side=[
+    ('lignes', ("Score de l'AfD aux élections régionales", "AfD bei Landtagswahlen"),
+       [(("Thuringe, 2024", "Thüringen, 2024"), "32,8 %", 75, '#9db4de'), (("Saxe-Anhalt, 2026", "Sachsen-Anhalt, 2026"), "43,8 %", 100, '#14213d'), (("Mecklembourg, 2026", "Mecklenburg-Vorpommern, 2026"), "38,2 %", 87, '#1f4e96'), (("Saxe, 2024", "Sachsen, 2024"), "30,6 %", 70, '#9db4de'), (("Brandebourg, 2024", "Brandenburg, 2024"), "29,2 %", 67, '#9db4de')],
+       ("Résultats officiels", "Amtliche Ergebnisse")),
+    ('fig', A + 'victoire-afd-saxe-anhalt.webp', ("Un responsable de l'AfD à la tribune devant des drapeaux allemands", "Ein AfD-Politiker am Rednerpult vor Deutschlandfahnen"),
+       ("Un responsable de l'AfD à la tribune après la victoire en Saxe-Anhalt.", "Ein AfD-Politiker am Rednerpult nach dem Sieg in Sachsen-Anhalt.")),
+  ],
+  ret=("Le vote de l'Est exprime à la fois un vécu historique, des inquiétudes présentes et des convictions.",
+       "Das Wahlverhalten im Osten spiegelt Geschichte, heutige Sorgen und Überzeugungen zugleich."),
+),
+dict(
+  t=("Identités et reconnaissance", "Identitäten und Anerkennung"),
+  subs=[
+    (("« Ossis » et « Wessis »", "„Ossis“ und „Wessis“"),
+     ["Les surnoms <strong>Ossis</strong> et <strong>Wessis</strong> restent dans le langage courant. Beaucoup à l'Est se sentent regardés de haut, comme des citoyens de seconde zone ; à l'Ouest, certains jugent l'effort financier peu reconnu. Le sociologue Steffen Mau décrit une <strong>société de transformation</strong>, et le germaniste Dirk Oschmann soutient, dans un essai à succès de 2023, que « l'Est » est une invention de l'Ouest.",
+      "Die Spitznamen <strong>Ossi</strong> und <strong>Wessi</strong> sind geblieben. Viele im Osten fühlen sich von oben herab behandelt, wie Bürger zweiter Klasse; im Westen finden manche, der finanzielle Beitrag werde zu wenig gewürdigt. Der Soziologe Steffen Mau beschreibt eine <strong>Transformationsgesellschaft</strong>, und der Germanist Dirk Oschmann behauptet 2023 in einem Bestseller, „der Osten“ sei eine Erfindung des Westens."]),
+    (("Une génération née après le Mur", "Eine Generation nach der Mauer"),
+     ["Les « enfants de la Wende », nés autour de 1990, ont grandi dans une Allemagne unie, mais héritent des histoires de leurs parents. Une enquête publiée avec le rapport 2026 trouve que les Allemands de l'Est et de l'Ouest jugent leurs conditions de vie et leurs chances de <strong>réussite</strong> de façon largement semblable. La fracture existe, mais elle n'est pas un mur dans toutes les têtes.",
+      "Die um 1990 geborenen „Wendekinder“ sind im vereinten Deutschland aufgewachsen, tragen aber die Geschichten ihrer Eltern mit. Eine zum Bericht 2026 veröffentlichte Befragung zeigt: Ost- und Westdeutsche beurteilen ihre Lebensverhältnisse und <strong>Aufstiegschancen</strong> weitgehend ähnlich. Die Kluft gibt es, aber sie ist keine Mauer in allen Köpfen."]),
+    (("Un clivage parmi d'autres", "Eine Spaltung unter mehreren"),
+     ["La fracture Est-Ouest se mêle à d'autres : <strong>villes et campagnes</strong>, régions riches et anciennes régions industrielles, générations. La Ruhr ou des zones rurales de l'Ouest connaissent aussi le déclin, tandis que Potsdam, Leipzig ou Iéna prospèrent à l'Est. Dans une copie, évitez l'opposition en deux blocs : parlez de <strong>moyennes</strong>, de perceptions, et montrez la diversité interne de chaque côté.",
+      "Die Ost-West-Kluft mischt sich mit anderen: <strong>Stadt und Land</strong>, reiche Regionen und alte Industriereviere, Generationen. Das Ruhrgebiet oder ländliche Gebiete im Westen erleben ebenfalls Niedergang, während Potsdam, Leipzig oder Jena im Osten aufblühen. In einer Erörterung sollte man das Zweiblock-Denken meiden: Von <strong>Durchschnitten</strong> und Wahrnehmungen sprechen und die Vielfalt auf beiden Seiten zeigen."]),
+  ],
+  side=[
+    ('texte', ("Des livres qui ont lancé le débat", "Bücher, die die Debatte prägten"),
+       [("Steffen Mau, « Lütten Klein », 2019 : la vie d'un quartier de Rostock.", "Steffen Mau, „Lütten Klein“, 2019: das Leben in einem Rostocker Viertel."),
+        ("Dirk Oschmann, « Der Osten: eine westdeutsche Erfindung », 2023.", "Dirk Oschmann, „Der Osten: eine westdeutsche Erfindung“, 2023.")],
+       ("Ullstein et Suhrkamp", "Ullstein und Suhrkamp")),
+    ('fig', IM + 'mur-leipzig-1989.webp', ("Une foule de manifestants à Leipzig avec des banderoles", "Demonstranten in Leipzig mit Transparenten"),
+       ("Leipzig, 1989 : la révolution pacifique, un héritage que chacun revendique.", "Leipzig 1989: die friedliche Revolution, ein umkämpftes Erbe.")),
+    ('pers', IM + 'ow-kaiser.webp', ("Elisabeth Kaiser", "Elisabeth Kaiser"),
+       ("<b>Elisabeth Kaiser</b> (SPD), déléguée pour l'Est, née en RDA.", "<b>Elisabeth Kaiser</b> (SPD), Ostbeauftragte, in der DDR geboren.")),
+  ],
+  ret=("La fracture Est-Ouest est réelle mais nuancée : elle se joue autant sur la reconnaissance que sur l'argent.",
+       "Die Ost-West-Kluft ist real, aber differenziert: Es geht um Anerkennung ebenso wie um Geld."),
+),
+]
+
+MOTS = [('die Wiedervereinigung', 'la réunification'), ('die neuen Bundesländer', "les nouveaux Länder"), ('die Treuhand', "l'agence de privatisation"),
+        ('das Vermögen', 'le patrimoine'), ('die Erbschaft', "l'héritage"), ('die Führungsposition', 'le poste de direction'),
+        ('die Abwanderung', "l'exode"), ('der Ostbeauftragte', "le délégué à l'Est"), ('die Angleichung', 'la convergence'),
+        ('die Mauer in den Köpfen', 'le mur dans les têtes')]
+
+ARTICLE = dict(href='../../../../actualites/de/articles/jour-unite-allemande-breme.html',
+  img=A + 'jour-unite-allemande-breme.webp',
+  alt=("Image de l'article sur la fête de l'unité", "Bild zum Artikel über den Tag der Deutschen Einheit"),
+  meta=("Allemagne · Octobre 2026", "Deutschland · Oktober 2026"),
+  titre=("Brême fête l'unité allemande", "Bremen feiert die Deutsche Einheit"),
+  resume=("Pour le <strong>36e anniversaire</strong>, Steinmeier met en garde contre la démagogie extrémiste.",
+          "Zum <strong>36. Jahrestag</strong> warnt Steinmeier vor extremistischer Demagogie."))
+
+SOURCES = [
+  (("Septembre 2026", "September 2026"), 'BR', '#e3eefb', '#1d4fa0',
+   ("Le rapport 2026 de la déléguée du gouvernement pour l'Est (en allemand).", "Der Bericht der Ostbeauftragten 2026."),
+   'https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/bericht-ostbeauftragte-2026-2454772', ("Bundesregierung : ouvrir la source", "Bundesregierung: Quelle öffnen")),
+  (("2026", "2026"), 'DS', '#fbe9ea', '#a3232a',
+   ("Les écarts de salaire entre Est et Ouest selon l'Office de la statistique (en allemand).", "Verdienstunterschiede zwischen Ost und West laut Statistischem Bundesamt."),
+   'https://www.destatis.de/DE/Themen/Querschnitt/35-Jahre-Deutsche-Einheit/Vermoegen-Einkommen/Textbausteine/01_verdienstunterschiede.html', ("Destatis : ouvrir la source", "Destatis: Quelle öffnen")),
+  (("Août 2026", "August 2026"), 'L-IZ', '#dff1ee', '#0b6158',
+   ("Le nouvel Elitenmonitor de Leipzig sur les Allemands de l'Est (en allemand).", "Der neue Leipziger Elitenmonitor zu Ostdeutschen."),
+   'https://www.l-iz.de/bildung/forschung/2026/08/neuer-elitenmonitor-aus-leipzig-ein-paar-ostdeutsche-mehr-in-spitzenpositionen-668202', ("L-IZ : ouvrir la source", "L-IZ: Quelle öffnen")),
+]
