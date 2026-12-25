@@ -686,7 +686,7 @@ il affiche un **second cours réécrit**, lisible en 10 minutes (≈ 2 300 mots)
 relancer après toute modification du cours focus.
 
 **Mode focus « Le manuel » (maquette M validée par le propriétaire le 25 décembre 2026, toile https://claude.ai/artifact/MtDBamnJHjT97Xo78Fi8qg)** : remplace
-la formule ci-dessus (chiffre clé, arguments numérotés) ; fait pour le chapitre 8 de 1re année, les autres un par un, sur demande. Contenu dans
+la formule ci-dessus (chiffre clé, arguments numérotés) ; fait pour les chapitres 8 et 9 de 1re année, les autres un par un, sur demande. Contenu dans
 `outils/focus-hgg/<hgg1|hgg2>-chapitreN.py` (`PAGE`, `Q`, `PARTIES`, `SP`, `FIN`), posé dans la page par `python3 outils/focus-hgg/generer.py <nom>` ; feuille
 commune `focus-hgg.css` à la racine (ne modifier ni la section `#focus` dans la page, ni son style). Ordre : la question du chapitre ; par partie un bandeau de couleur
 (I orange, II bleu, III vert, IV violet, **les mêmes pour tous les chapitres**), puis par sous-partie une marge (numéro, auteur avec portrait s'il y en a un, notion définie,
@@ -694,6 +694,9 @@ commune `focus-hgg.css` à la racine (ne modifier ni la section `#focus` dans la
 **Version « Atlas »** (demandée par le propriétaire le même jour, en plus du manuel ; chapitre 8 de 1re année) : même cours, une carte par sous-partie, dans
 `outils/focus-hgg/atlas/<nom>.html` ; dès que ce fichier existe, le script ajoute le choix « Manuel / Atlas » en haut du mode focus (`focus-hgg.js`, manuel par défaut, choix
 gardé dans `ecg-cours:focus-vue`). **Retirés à sa demande** : le sommaire de l'atlas et la barre « notion à définir / auteur à citer / cacher ces mots ». Le PDF reste celui du manuel.
+Cartes : champ `carte` de chaque sous-partie (modèle `hgg1-chapitre9.py`), puis `python3 outils/focus-hgg/atlas.py <nom> --modules <dossier>` (dossier du
+scratchpad où `npm i world-atlas topojson-client d3-geo` a été lancé) écrit le fragment ; ensuite `generer.py`, puis `pdf.py`. Carte en hauteur : garder lieux
+et noms entre x = 90 et 470 (les bords sont rognés). Regarder chaque carte.
 Environ 1 500 mots, tout vient du cours, une photo différente par sous-partie et différente de celle du héros. But : **apprendre le cours**. Refusés : style trop proche de
 L'Humanité, mise en scène trop graphique (atlas, duels, grands chiffres). Ensuite `python3 outils/focus-hgg/pdf.py <nom>` pour refaire `resume-chapitreN.pdf` : mise en page propre au papier (4 pages A4 pleines, « ecg-prepa.fr » en bas de chaque page à la demande du propriétaire, en-tête sombre avec la photo du héros, les photos prennent la place qui reste, aucun blanc en bas ; la page web imprimée, avec son héros de travers et ses bas de page vides, a été refusée), et augmenter le `?v=` du lien.
 
