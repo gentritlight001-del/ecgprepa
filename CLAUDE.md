@@ -516,7 +516,7 @@ d'abord** (globe 3D qui tourne, un événement à la fois pendant 9 s, puis la f
 flèches, globe à tourner à la main), puis « Mois par mois » (les trois événements du mois, **photos de même taille**, « Voir le film »).
 La pellicule des douze mois sert aux deux vues. Données dans la page : `ANNEE` (événements), `P` (lieux : longitude, latitude), `LIEU` (lieu de
 chaque événement, même ordre qu'`ANNEE`) ; photos dans `actualites/annee-2026/` (`<img>.webp`, et `<img>-mini.webp` pour la photo du mois sur la
-pellicule) ; `annee-2026/globe.js` = d3-geo et les contours des terres. Page gratuite. Refusés : la carte du monde à plat avec des flèches, une vue qui
+pellicule) ; `annee-2026/globe.js` = d3-geo et les contours des terres. Page gratuite. **Entrée du site** : grande bannière `.an26` (titre jaune, phrase, bouton, globe `annee-2026/globe.webp`, **sans pellicule** : refusée) en haut de `actualites/actualites.html`, entre le titre et les journaux ; à remplacer vers février par une entrée plus discrète. Refusés : la carte du monde à plat avec des flèches, une vue qui
 redit « mois par mois », une photo plus grande que les autres.
 
 ### Carte dans les listes
