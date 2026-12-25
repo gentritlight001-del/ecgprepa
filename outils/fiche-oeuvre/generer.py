@@ -28,7 +28,7 @@ CSS = """
 .cit{font-family:'Young Serif',serif;font-size:22px;line-height:29px;color:var(--c)} .src{font-size:12.5px;line-height:17px;margin-top:5px}
 .d{position:absolute;left:270px;top:0;width:524px;height:1123px;padding:26px 34px 30px 28px;display:flex;flex-direction:column;justify-content:space-between;font-size:16px;line-height:22.5px}
 .rub{font-weight:700;font-size:14px;line-height:18px;color:var(--c)}
-h1{margin:0;font:400 60px/64px 'Young Serif',serif} h1.long{font-size:42px;line-height:47px}
+h1{margin:0;font:400 60px/64px 'Young Serif',serif} h1.long{font-size:42px;line-height:47px} h1.acc{padding-top:7px}
 h2{margin:0 0 6px;font:400 21px/26px 'Young Serif',serif;color:var(--c)} p{margin:0}
 .these{margin-top:6px;font-size:17.5px;line-height:24px;font-weight:600;text-wrap:balance}
 .det{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px} .det b{display:block}
@@ -62,7 +62,7 @@ def page(o):
 <div><div class="lab">Le contexte</div>{o['contexte']}</div>
 <div><div class="cit">« {o['citation']} »</div><div class="src">{o['source']}</div></div>
 <div><div class="lab">À rapprocher</div>{rap}</div></div></div>
-<div class="d"><div><div class="rub">{nom}</div><h1{' class="long"' if len(o['titre']) > 14 else ''}>{o['titre']}</h1><p class="these">{o['these']}</p></div>
+<div class="d"><div><div class="rub">{nom}</div><h1 class="{'long' if len(o['titre']) > 14 else ''}{' acc' if o['titre'][0] in 'ÀÂÉÈÊÎÔ' else ''}">{o['titre']}</h1><p class="these">{o['these']}</p></div>
 <div><h2>En bref</h2><p>{o['bref']}</p></div>
 <div><h2>{cite}</h2><div class="det">{det}</div></div>
 <div><h2>Ce que l’œuvre nous apprend</h2><div class="ide">{ide}</div></div>
