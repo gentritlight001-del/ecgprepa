@@ -168,8 +168,8 @@ dict(
   t=("Vents contraires", "Gegenwind"),
   subs=[
     (("Les droits de douane américains", "Die US-Zölle"),
-     ["En août 2025, les États-Unis imposent <strong>39 %</strong> de droits de douane sur les produits suisses, l'un des taux les plus élevés pour un pays riche. Un accord de novembre 2025 les ramène à 15 %. La Cour suprême américaine a ensuite annulé une partie de ces droits, mais de nouvelles taxes maintiennent environ 15 % pour la Suisse.",
-      "Im August 2025 verhängen die USA <strong>39 Prozent</strong> Zölle auf Schweizer Waren, einen der höchsten Sätze für ein reiches Land. Ein Abkommen vom November 2025 senkt sie auf 15 Prozent. Der Oberste Gerichtshof kippte später einen Teil, neue Zölle halten die Schweiz bei rund 15 Prozent."]),
+     ["En août 2025, les États-Unis imposent <strong>39 %</strong> de droits de douane sur les produits suisses, l'un des taux les plus élevés pour un pays riche. En novembre 2025, une entente de principe les ramène à 15 %. La Cour suprême les a ensuite annulés en partie, mais d'autres taxes maintiennent environ 15 %.",
+      "Im August 2025 verhängen die USA <strong>39 Prozent</strong> Zölle auf Schweizer Waren, einen der höchsten Sätze für ein reiches Land. Eine Grundsatzeinigung vom November 2025 senkt sie auf 15 Prozent. Der Oberste Gerichtshof kippte später einen Teil, neue Zölle halten die Schweiz bei rund 15 Prozent."]),
     (("Le chômage des jeunes", "Jugendarbeitslosigkeit"),
      ["Au troisième trimestre 2026, le chômage des 15-24 ans a atteint <strong>12,6 %</strong> au sens du Bureau international du travail, un record. Les diplômés des hautes écoles sont les plus touchés, avec le rachat de Credit Suisse et l'intelligence artificielle parmi les causes avancées. Le taux officiel du gouvernement, plus restreint, reste bien plus bas.",
       "Im dritten Quartal 2026 lag die Arbeitslosigkeit der 15- bis 24-Jährigen nach ILO-Definition bei <strong>12,6 %</strong>, ein Rekord. Am stärksten trifft es Hochschulabgänger; genannt werden die CS-Übernahme und die KI. Die amtliche Quote des SECO, enger gefasst, liegt viel tiefer."]),
