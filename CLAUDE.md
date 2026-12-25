@@ -1389,7 +1389,7 @@ une œuvre en largeur
 `python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
 (emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*,
 *Blade Runner*, *1984*, *Guernica*, *Le Penseur*, *Le Radeau de la Méduse*, *Les Glaneuses*, *La Colonne brisée*, *Le Voyageur contemplant une mer de nuages*
-(les autres : `ls humanite/*/fiche-*.pdf`). Méthode : par groupes de 5, montrés au propriétaire avant la mise en ligne. Citations en français (demande du propriétaire). **Citation, règle validée le 25 décembre 2026** (surtout pour l'art), dans cet
+(les autres : `ls humanite/*/fiche-*.pdf`). Méthode : par groupes de 5, vérifiés puis mis en ligne directement (demande du propriétaire). Citations en français (demande du propriétaire). **Citation, règle validée le 25 décembre 2026** (surtout pour l'art), dans cet
 ordre : 1. une phrase de l'artiste, avec une source sérieuse ; 2. sinon une phrase d'un critique ou d'un témoin sur l'œuvre ; 3. sinon une phrase
 d'un philosophe ou d'un écrivain qui l'éclaire (Pascal et le « roseau pensant » pour *Le Penseur*) ; 4. sinon un fait marquant à la place. Le champ
 `source` dit toujours qui parle. Jamais de citation inventée ni forcée : beaucoup de phrases d'artistes qui circulent en ligne sont fausses.
