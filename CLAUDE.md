@@ -508,6 +508,17 @@ nombre d'articles, la une avec photo, 2 brèves). **Chaque journal entier est un
 de son édition** (`<code>/index-<code>.html` : « Le monde », « English-speaking world »…), sans lien à l'intérieur. Le script lit `ACTU_DATA` de
 chaque `tous-<code>.html` : rien à mettre à jour à la main.
 
+### Toute l'année 2026 (`actualites/annee-2026.html`)
+
+Rétrospective de l'année (maquettes validées par le propriétaire le 24 décembre 2026, toile https://claude.ai/artifact/C9CLg6xHJyNazGEWebLum9) :
+36 événements, 3 par mois, chacun avec photo, texte, « Pourquoi ça compte » et lien vers une page du site. Deux vues : **« Le globe »
+d'abord** (globe 3D qui tourne, un événement à la fois pendant 9 s, puis la fiche disparaît et le globe part au lieu suivant ; Pause,
+flèches, globe à tourner à la main), puis « Mois par mois » (les trois événements du mois, **photos de même taille**, « Voir le film »).
+La pellicule des douze mois sert aux deux vues. Données dans la page : `ANNEE` (événements), `P` (lieux : longitude, latitude), `LIEU` (lieu de
+chaque événement, même ordre qu'`ANNEE`) ; photos dans `actualites/annee-2026/` (`<img>.webp`, et `<img>-mini.webp` pour la photo du mois sur la
+pellicule) ; `annee-2026/globe.js` = d3-geo et les contours des terres. Page gratuite. Refusés : la carte du monde à plat avec des flèches, une vue qui
+redit « mois par mois », une photo plus grande que les autres.
+
 ### Carte dans les listes
 
 Ajouter l'entrée **en tête** de `ACTU_DATA`, dans `tous-<code>.html` **et** dans la

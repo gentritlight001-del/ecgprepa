@@ -12,10 +12,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-12-24",
-  "img": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp",
-  "photo": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp",
+  "maj": "2026-12-25",
+  "img": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
+  "photo": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
   "parties": [
+   {
+    "id": "2026-12-25",
+    "nom": "Jour 6 · Pacific Drought: Australia Sends Water to Tonga and Widens Its Aid",
+    "n": 30,
+    "date": "2026-12-25",
+    "img": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp"
+   },
    {
     "id": "2026-12-24",
     "nom": "Jour 5 · Senate Confirms Over 100 Trump Nominees Before Handing Power to Democrats",
@@ -52,8 +59,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
    }
   ],
-  "n": 145,
-  "v": "4c0513598d"
+  "n": 172,
+  "v": "01262bb8b3"
  },
  {
   "id": "espagnol",
