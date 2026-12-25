@@ -6,7 +6,8 @@
 
 Contenu : outils/fiche-oeuvre/<slug>.json (copier le-cri.json, garder les longueurs).
 Le script refuse une page qui déborde ou trop serrée."""
-import json, os, re, subprocess, sys, tempfile
+import io, json, os, re, subprocess, sys, tempfile
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI))
@@ -69,9 +70,12 @@ with sync_playwright() as p:
     ecarts, polices, images = pg.evaluate("""() => [[...document.querySelectorAll('.gt,.d')].map(e => {const k=[...e.children];
       return Math.round(Math.min(...k.slice(1).map((x,i)=>x.getBoundingClientRect().top-k[i].getBoundingClientRect().bottom)))}),
       document.fonts.check("400 20px 'Young Serif'") && document.fonts.check("400 20px 'Schibsted Grotesk'"), [...document.images].every(i => i.naturalWidth)]""")
+    apercu = pg.screenshot()  # aperçu affiché sur la page de l'œuvre (voir poser.py)
     if "--png" in sys.argv: pg.screenshot(path=sys.argv[sys.argv.index("--png") + 1])
     nav.close()
 print(f"Espace entre les blocs : {ecarts[0]} px à gauche, {ecarts[1]} px à droite (viser 20 à 70)")
 if min(ecarts) < 16 or not polices or not images: sys.exit("❌ page trop pleine, police ou image absente : raccourcir le texte ou vérifier l'image")
 subprocess.run([sys.executable, os.path.join(RACINE, "outils/fiche-civi/generer.py"), f.name, dst], check=True)
 os.unlink(f.name); print(dst)
+im = Image.open(io.BytesIO(apercu)).convert("RGB"); im.thumbnail((420, 600), Image.LANCZOS)
+im.save(os.path.join(RACINE, "humanite", o["rubrique"], "images", f"fiche-{slug}-apercu.webp"), "WEBP", quality=88)
