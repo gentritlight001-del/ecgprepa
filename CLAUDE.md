@@ -1374,6 +1374,26 @@ Procédure de A à Z, sans poser de question jusqu'à la mise en ligne :
   Turner pour *Le Radeau de la Méduse*) : ressemblances, puis la différence qui éclaire l'œuvre de la fiche.
   Le texte sous le nom de l'auteur dans le bandeau (`.pitch`) fait **3 lignes** à 1280, 1440 et 1920 px, jamais 4.
 
+### Fiches à imprimer des œuvres (PDF d'une page)
+
+Gabarit « La colonne » validé par le propriétaire (25 décembre 2026, toile https://claude.ai/artifact/BKg5QFeRP8cA2JUVrRiaMj, 3e rangée de la
+page « La colonne · version corrigée »), le même pour l'art, le cinéma et la littérature. Demande type : « Fais la fiche à imprimer de X ».
+Contenu dans `outils/fiche-oeuvre/<slug>.json` (copier `le-cri.json`, garder les mêmes longueurs), puis
+`python3 outils/fiche-oeuvre/generer.py <slug>` écrit `humanite/<rubrique>/fiche-<slug>.pdf` (une page, contrôlée ; `--png <image>` pour la
+regarder). À gauche : image pleine largeur, auteur, date, genre, contexte, citation, 2 œuvres à rapprocher ; à droite : phrase clé, « En bref »,
+4 détails / scènes / passages à citer, 3 idées, « Dans une copie » (« Pour commencer », « Pour argumenter »). But : être réutilisable
+directement dans une copie. **Refusés** : liste de sujets, « piège » ou « à éviter », « Pour conclure », ligne « Repère », page trop vide ou trop
+remplie. **Couleur : celle de la page de l'œuvre sur le site** (demande du propriétaire, 25 décembre 2026 ; `--c` et `--c-soft`, lues par le script), jamais une couleur par rubrique. Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
+une œuvre en largeur
+(*Guernica*) : champ `detail`, un détail recadré en grand et l'œuvre entière dessous, et `legende` si l'image est une copie. Puis
+`python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
+(emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*,
+*Blade Runner*, *1984*, *Guernica*, *Le Penseur*, *Le Radeau de la Méduse*, *Les Glaneuses*, *La Colonne brisée*, *Le Voyageur contemplant une mer de nuages*
+(les autres : `ls humanite/*/fiche-*.pdf`) ; **les 30 fiches d'art sont faites** (25 décembre 2026). Films (21 en tout avec *Blade Runner*, groupe par groupe) : *Les Temps modernes*, *Metropolis*, *2001*, *Elephant Man*, *La Liste de Schindler* faits. Citation d'un film : une réplique traduite, vérifiée, avec le personnage. *La fillette au napalm* : le PDF montre un détail de la photo (le frère), jamais l'enfant nue, choix à garder. Méthode : par groupes de 5, vérifiés puis mis en ligne directement (demande du propriétaire). Citations en français (demande du propriétaire). **Citation, règle validée le 25 décembre 2026** (surtout pour l'art), dans cet
+ordre : 1. une phrase de l'artiste, avec une source sérieuse ; 2. sinon une phrase d'un critique ou d'un témoin sur l'œuvre ; 3. sinon une phrase
+d'un philosophe ou d'un écrivain qui l'éclaire (Pascal et le « roseau pensant » pour *Le Penseur*) ; 4. sinon un fait marquant à la place. Le champ
+`source` dit toujours qui parle. Jamais de citation inventée ni forcée : beaucoup de phrases d'artistes qui circulent en ligne sont fausses.
+
 ### Fiches auteurs (Cours Humanité)
 
 - `humanite/cours-humanite/Fiches auteurs/` : index `fiches-auteurs.html`, une **frise des siècles**
