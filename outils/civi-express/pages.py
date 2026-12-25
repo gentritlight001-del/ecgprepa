@@ -331,7 +331,7 @@ def configurer(nom):
         DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees-allemand.json'), encoding='utf-8'))
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
         CFG = dict(langue='allemand', sn='allemand', matiere='Allemand', sur='ALLEMAND · 2E ANNÉE', titre='Civilisation germanophone',
-                   suj_pays=E.SUJ_PAYS, une={'de': 5}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
+                   suj_pays=E.SUJ_PAYS, une={'de': 10}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
                    desc_index='Civilisation germanophone : des fiches de 5 minutes sur l\u2019Allemagne, l\u2019Autriche et la Suisse, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019allemand.')
     else:
         import espagnol as E

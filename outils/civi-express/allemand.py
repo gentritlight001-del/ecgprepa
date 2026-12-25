@@ -103,8 +103,8 @@ PAYS = [
 
 IMAGES = {
     'de': {5: 'allemagne/images/merkel-portrait-2019.webp', 2: 'allemagne/images/rda-mur-1985.webp', 1: 'allemagne/images/weimar-reichstag-1933.webp', 3: 'allemagne/images/mur-porte-brandebourg.webp', 4: 'allemagne/images/memoire-mahnmal.webp',
-           6: ACT + 'reunion-fraction-cdu-csu.webp', 7: ACT + 'elections-regionales-mecklembourg-berlin.webp',
-           8: ACT + 'allemagne-budget-2027-compromis-coalition-2026.webp', 10: ACT + 'victoire-afd-saxe-anhalt.webp',
+           6: ACT + 'plan-action-terrorisme-islamiste.webp', 7: ACT + 'allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp',
+           8: ACT + 'elections-communales-basse-saxe.webp', 9: 'allemagne/images/kar-karlsruhe.webp', 10: ACT + 'manifestations-anti-extreme-droite.webp',
            11: ACT + 'durcissement-migratoire-securitaire.webp', 13: ACT + 'allemagne-schweitzer-ministre-travail.webp',
            14: ACT + 'demografische-lage-nation-2045.webp', 15: ACT + 'pisa-2025-recul-education-allemande.webp',
            16: ACT + 'ouverture-oktoberfest-munich.webp', 17: ACT + 'previsions-economiques-relevees.webp',
