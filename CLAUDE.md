@@ -1374,6 +1374,21 @@ Procédure de A à Z, sans poser de question jusqu'à la mise en ligne :
   Turner pour *Le Radeau de la Méduse*) : ressemblances, puis la différence qui éclaire l'œuvre de la fiche.
   Le texte sous le nom de l'auteur dans le bandeau (`.pitch`) fait **3 lignes** à 1280, 1440 et 1920 px, jamais 4.
 
+### Fiches à imprimer des œuvres (PDF d'une page)
+
+Gabarit « La colonne » validé par le propriétaire (25 décembre 2026, toile https://claude.ai/artifact/BKg5QFeRP8cA2JUVrRiaMj, 3e rangée de la
+page « La colonne · version corrigée »), le même pour l'art, le cinéma et la littérature. Demande type : « Fais la fiche à imprimer de X ».
+Contenu dans `outils/fiche-oeuvre/<slug>.json` (copier `le-cri.json`, garder les mêmes longueurs), puis
+`python3 outils/fiche-oeuvre/generer.py <slug>` écrit `humanite/<rubrique>/fiche-<slug>.pdf` (une page, contrôlée ; `--png <image>` pour la
+regarder). À gauche : image pleine largeur, auteur, date, genre, contexte, citation, 2 œuvres à rapprocher ; à droite : phrase clé, « En bref »,
+4 détails / scènes / passages à citer, 3 idées, « Dans une copie » (« Pour commencer », « Pour argumenter »). But : être réutilisable
+directement dans une copie. **Refusés** : liste de sujets, « piège » ou « à éviter », « Pour conclure », ligne « Repère », page trop vide ou trop
+remplie. Couleur par rubrique (art orange, cinéma bleu, littérature vert). Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
+une œuvre en largeur reste à tester. Puis
+`python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
+(emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*.
+Textes prêts, PDF à générer et à poser sur demande : *Blade Runner*, *1984* (affiche et couverture sans doute protégées : signalé au propriétaire).
+
 ### Fiches auteurs (Cours Humanité)
 
 - `humanite/cours-humanite/Fiches auteurs/` : index `fiches-auteurs.html`, une **frise des siècles**
