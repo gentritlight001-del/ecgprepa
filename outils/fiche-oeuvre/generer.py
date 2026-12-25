@@ -4,6 +4,9 @@
     python3 outils/fiche-oeuvre/generer.py le-cri            # écrit humanite/art/fiche-le-cri.pdf
     python3 outils/fiche-oeuvre/generer.py le-cri --png x.png  # et une image pour vérifier
 
+Fiche auteur (« rubrique » : « auteur », modèle rousseau.json) : écrit
+humanite/cours-humanite/Fiches auteurs/fiche-<slug>.pdf.
+
 Contenu : outils/fiche-oeuvre/<slug>.json (copier le-cri.json, garder les longueurs).
 Le script refuse une page qui déborde ou trop serrée."""
 import io, json, os, re, subprocess, sys, tempfile
@@ -16,7 +19,11 @@ RUB = {  # rubrique : nom, titre des quatre éléments à citer
     "cinema": ("Cinéma", "Les scènes à citer"),
     "litterature": ("Littérature", "Les passages à citer"),
     "musique": ("Musique", "Les moments à écouter"),
+    "auteur": ("Philosophe", "Les notions à citer"),
 }
+def dossier(rub):
+    return os.path.join(RACINE, "humanite", "cours-humanite/Fiches auteurs" if rub == "auteur" else rub)
+
 CSS = """
 @page{size:794px 1123px;margin:0} *{box-sizing:border-box} body{margin:0}
 .p{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff;color:#1a1f22;font-family:'Schibsted Grotesk',sans-serif;
@@ -44,11 +51,15 @@ def nb(s):
 
 def couleurs(o):
     """La fiche a les couleurs de sa page sur le site : --c et --c-soft."""
-    html = open(os.path.join(RACINE, "humanite", o["rubrique"], slug + ".html"), encoding="utf-8").read()
+    html = open(os.path.join(dossier(o["rubrique"]), slug + ".html"), encoding="utf-8").read()
+    if o["rubrique"] == "auteur":  # une seule couleur, --accent ; le fond est la même, très éclaircie
+        c = re.search(r"--accent:\s*(#[0-9a-fA-F]{6})", html).group(1)
+        return [c, "#" + "".join(f"{round(255 - (255 - int(c[i:i+2], 16)) * .11):02x}" for i in (1, 3, 5))]
     return [re.search(rf"{v}:\s*(#[0-9a-fA-F]{{3,6}})", html).group(1) for v in ("--c", "--c-soft")]
 
 def page(o):
     nom, cite = RUB[o["rubrique"]]
+    nom = o.get("metier", nom)  # auteur : « Philosophe », « Psychanalyste »…
     c, t = couleurs(o)
     img = "file://" + os.path.normpath(os.path.join(ICI, o["image"]))
     if o.get("detail"):  # œuvre en largeur : un détail en grand, l'œuvre entière dessous
@@ -58,6 +69,8 @@ def page(o):
     legende = f'<div class="src">{o["legende"]}</div>' if o.get("legende") else ""
     # musique : la pochette carrée laisse la place d'un bloc de plus
     posterite = f'<div><div class="lab">Sa postérité</div>{o["posterite"]}</div>\n' if o.get("posterite") else ""
+    oeuvres = '<div><div class="lab">Ses œuvres clés</div>' + "".join(f"<div><b>{a}</b> <i>{b}</i></div>" for a, b in o["oeuvres"]) + "</div>\n" if o.get("oeuvres") else ""
+    apprend = f"Ce que {o['titre']} nous apprend" if o["rubrique"] == "auteur" else "Ce que l’œuvre nous apprend"
     rap = "".join(f'<div class="rap"><b>{a}</b> : {b}</div>' for a, b in o["rapprocher"])
     det = "".join(f"<div><b>{a}</b>{b}</div>" for a, b in o["details"])
     ide = "".join(f'<div><span class="n">{i}</span><div><b>{a}.</b> {b}</div></div>' for i, (a, b) in enumerate(o["idees"], 1))
@@ -65,11 +78,11 @@ def page(o):
 <div><b style="font-size:16px">{o['auteur']}, {o['date']}</b><br>{o['genre']}{legende}</div>
 <div><div class="lab">Le contexte</div>{o['contexte']}</div>
 {posterite}<div><div class="cit">« {o['citation']} »</div><div class="src">{o['source']}</div></div>
-<div><div class="lab">À rapprocher</div>{rap}</div></div></div>
+{oeuvres}<div><div class="lab">À rapprocher</div>{rap}</div></div></div>
 <div class="d"><div><div class="rub">{nom}</div><h1 class="{'long' if len(o['titre']) > 14 or 'n°' in o['titre'] else ''}{' acc' if o['titre'][0] in 'ÀÂÉÈÊÎÔ' else ''}">{o['titre']}</h1><p class="these">{o['these']}</p></div>
 <div><h2>En bref</h2><p>{o['bref']}</p></div>
 <div><h2>{cite}</h2><div class="det">{det}</div></div>
-<div><h2>Ce que l’œuvre nous apprend</h2><div class="ide">{ide}</div></div>
+<div><h2>{apprend}</h2><div class="ide">{ide}</div></div>
 <div><h2>Dans une copie</h2><div class="cop"><div><b>Pour commencer.</b> {o['commencer']}</div><div><b>Pour argumenter.</b> {o['argumenter']}</div></div></div></div></div>""")
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{o['titre']} · Fiche à imprimer · ECG Prépa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap"><style>{CSS}</style></head><body>{corps}</body></html>"""
@@ -77,7 +90,7 @@ def page(o):
 slug = sys.argv[1]
 o = json.load(open(os.path.join(ICI, slug + ".json"), encoding="utf-8"))
 if "—" in json.dumps(o, ensure_ascii=False): sys.exit("❌ tiret cadratin dans le texte")
-dst = os.path.join(RACINE, "humanite", o["rubrique"], f"fiche-{slug}.pdf")
+dst = os.path.join(dossier(o["rubrique"]), f"fiche-{slug}.pdf")
 with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f: f.write(page(o))
 with sync_playwright() as p:
     nav = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH", "/opt/pw-browsers/chromium"))
@@ -93,5 +106,6 @@ print(f"Espace entre les blocs : {ecarts[0]} px à gauche, {ecarts[1]} px à dro
 if min(ecarts) < 16 or not polices or not images: sys.exit("❌ page trop pleine, police ou image absente : raccourcir le texte ou vérifier l'image")
 subprocess.run([sys.executable, os.path.join(RACINE, "outils/fiche-civi/generer.py"), f.name, dst], check=True)
 os.unlink(f.name); print(dst)
+if o["rubrique"] == "auteur": sys.exit()  # la page de l'auteur a déjà son lien, sans aperçu
 im = Image.open(io.BytesIO(apercu)).convert("RGB"); im.thumbnail((420, 600), Image.LANCZOS)
 im.save(os.path.join(RACINE, "humanite", o["rubrique"], "images", f"fiche-{slug}-apercu.webp"), "WEBP", quality=88)
