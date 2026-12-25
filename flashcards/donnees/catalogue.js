@@ -1006,17 +1006,17 @@ window.ECG_FC_CATALOGUE = [
   "v": "54248f7170"
  },
  {
-  "id": "humanite-cours3",
+  "id": "humanite-cours2",
   "matiere": "humanite",
   "annee": 0,
-  "num": 3,
+  "num": 2,
   "type": "cours",
   "titre": "Le devoir d'humanité",
-  "court": "Cours 3",
+  "court": "Cours 2",
   "sous": "",
   "recto": "Question",
   "verso": "Réponse",
-  "lien": "humanite/cours-humanite/Cours/cours3.html",
+  "lien": "humanite/cours-humanite/Cours/cours2.html",
   "img": "",
   "photo": "humanite/cours-humanite/Cours/images/samaritain-van-gogh.webp",
   "parties": [
@@ -1049,17 +1049,17 @@ window.ECG_FC_CATALOGUE = [
   "v": "cb1427c22e"
  },
  {
-  "id": "humanite-cours5",
+  "id": "humanite-cours3",
   "matiere": "humanite",
   "annee": 0,
-  "num": 5,
+  "num": 3,
   "type": "cours",
   "titre": "Le privilège de l'humanité",
-  "court": "Cours 5",
+  "court": "Cours 3",
   "sous": "",
   "recto": "Question",
   "verso": "Réponse",
-  "lien": "humanite/cours-humanite/Cours/cours5.html",
+  "lien": "humanite/cours-humanite/Cours/cours3.html",
   "img": "",
   "photo": "humanite/cours-humanite/Cours/images/paradis-brueghel-rubens.webp",
   "parties": [
