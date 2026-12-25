@@ -27,15 +27,8 @@
       titre: 'Bienvenue',
       objet: 'Bienvenue sur ECG Prépa, {{prenom}}',
       corps:
-        'Bonjour {{prenom}},\n\n' +
-        'Ton compte est ouvert : tu as désormais accès à l\'ensemble des cours, ' +
-        'des fiches de culture générale et des analyses d\'actualité du site.\n\n' +
-        'Deux conseils pour commencer :\n' +
-        '• passe par la page Agenda pour te caler un rythme de révision ;\n' +
-        '• mets en favori les fiches que tu relis souvent, elles se retrouvent ' +
-        'toutes au même endroit.\n\n' +
-        'Si quelque chose te manque ou te semble faux, réponds simplement à ce message.\n\n' +
-        'Bon travail,\nL\'équipe ECG Prépa'
+        'Ton compte est ouvert. Tout ce qu\'il te faut pour la prépa est au même endroit : ' +
+        'les cours, l\'actualité, tes langues et la culture générale.'
     },
     {
       id: 'compte-valide', ordre: 20,
