@@ -595,12 +595,12 @@
      pages d'accueil de chaque langue restent ouvertes. */
   var FICHES_CIVI_GRATUITES = [
     'l-independance-et-les-peres-fondateurs', 'l-empire-britannique', 'canada/le-federalisme-et-les-institutions', 'australie/le-systeme-politique',
-    'la-grande-famine-et-la-diaspora', 'la-reconquista-l-empire-et-le-siecle-d-or', 'l-histoire-du-mexique', 'l-histoire-de-cuba',
-    'l-histoire-de-l-argentine', 'l-histoire-du-chili', 'l-histoire-du-venezuela', 'le-conflit-arme-et-les-farc',
+    'la-grande-famine-et-la-diaspora', 'la-reconquista-l-empire-et-le-siecle-d-or', 'la-revolution-mexicaine-et-le-pri', 'la-revolution-et-fidel-castro',
+    'le-peronisme', 'allende-et-la-dictature-de-pinochet', 'le-chavisme-et-hugo-chavez', 'le-conflit-arme-et-les-farc',
     'le-sentier-lumineux', 'evo-morales-et-les-peuples-indigenes', 'la-guerre-civile-et-le-genocide-maya',
     'la-revolution-sandiniste', 'haiti-et-la-frontiere', 'correa-et-la-revolution-citoyenne', 'la-dictature-militaire-en-uruguay',
     'stroessner-et-le-parti-colorado', 'une-democratie-sans-armee', 'le-canal-de-panama', 'la-violence-et-la-migration', 'la-guerre-civile-du-salvador',
-    'l-histoire-de-l-allemagne', 'l-histoire-de-l-autriche', 'l-histoire-de-la-suisse'
+    'weimar-et-le-nazisme', 'l-histoire-de-l-autriche', 'l-histoire-de-la-suisse'
   ];
   function estCoursLangue2(id) {
     /* Première leçon de chaque pays (civi-xx-1) : gratuite. */

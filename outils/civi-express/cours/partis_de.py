@@ -1,0 +1,212 @@
+"""Cours complet « Les partis et les coalitions » (fiche 08 de l'Allemagne), contenu bilingue (fr, de).
+
+Construit par `python3 outils/civi-express/cours/bati.py partis_de`. Base : ancien chapitre civi-de-2 (historique git),
+recherches de décembre 2026 (sondages INSA, adhérents, coalitions régionales, plainte du BSW).
+"""
+IM = 'images/'
+A = '../../../../actualites/de/images/'
+S = '../sujets/images/'
+
+META = dict(fichier='les-partis-et-les-coalitions', langue='allemand', dossier='allemagne', fil=('Allemagne', 'Les partis'),
+  titre=("Les partis et les coalitions · Civilisation germanophone", "Parteien und Koalitionen · Landeskunde"),
+  og="Les partis et les coalitions", photo=A + 'elections-communales-basse-saxe.webp', pays='Allemagne', accent='#a35412', gauche=3,
+  desc=("Cours complet sur les partis et les coalitions en Allemagne : rôle constitutionnel, grands partis populaires, nouveaux venus, "
+        "barre des 5 %, art de la coalition et paysage éclaté de 2026, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=54,
+  kick=('Civilisation germanophone · Allemagne · Fiche 08', 'Landeskunde · Deutschland · Blatt 08'),
+  h1=("Les partis et<br>les coalitions", 'Parteien und<br>Koalitionen'),
+  chapo=("En Allemagne, presque aucun parti ne gouverne seul. Depuis 1949, des <strong>coalitions</strong> se forment à Berlin comme dans les Länder, après des semaines de négociation. Longtemps dominé par la CDU/CSU et le SPD, le système compte aujourd'hui les Verts, Die Linke et l'AfD. Les majorités sont plus <strong>difficiles</strong> à réunir, et le choix des alliés est devenu un enjeu politique majeur.",
+         "In Deutschland regiert fast nie eine Partei allein. Seit 1949 bilden sich im Bund wie in den Ländern <strong>Koalitionen</strong>, oft nach wochenlangen Verhandlungen. Lange prägten CDU/CSU und SPD das System; heute gehören Grüne, Linke und AfD dazu. Mehrheiten sind <strong>schwerer</strong> zu finden, und die Wahl der Partner ist selbst zum großen Streitpunkt geworden."),
+  quote=("« Les partis concourent à la formation de la volonté politique <span style=\"white-space: nowrap\">du peuple. »</span>",
+         "„Die Parteien wirken bei der politischen Willensbildung des <span style=\"white-space: nowrap\">Volkes mit.“</span>"),
+  qsrc=("Loi fondamentale, article 21", "Grundgesetz, Artikel 21"),
+  img=A + 'elections-communales-basse-saxe.webp',
+  alt=("Un drapeau de la CDU", "Eine CDU-Flagge"),
+  cap=("Un drapeau de la CDU, parti qui a fourni six des dix chanceliers.", "Eine CDU-Flagge: Die Partei stellte sechs der zehn Bundeskanzler."),
+  ess=(("L'essentiel en 3 idées", 'Das Wichtigste in 3 Punkten'), [
+    (("Des partis protégés par la Constitution", "Parteien mit Verfassungsrang"), ("La Loi fondamentale leur donne un rôle, mais impose une organisation démocratique.", "Das Grundgesetz gibt ihnen eine Aufgabe, verlangt aber eine demokratische Ordnung.")),
+    (("La coalition est la règle", "Die Koalition ist die Regel"), ("Le contrat de coalition fixe le programme pour toute la législature.", "Der Koalitionsvertrag legt das Programm der Wahlperiode fest.")),
+    (("Un paysage éclaté", "Eine zersplitterte Landschaft"), ("Le recul des grands partis et le refus de l'AfD compliquent les majorités.", "Der Rückgang der Volksparteien und die Absage an die AfD erschweren Mehrheiten.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Des partis au statut constitutionnel", "Parteien mit Verfassungsrang"),
+  subs=[
+    (("La Constitution les reconnaît", "Die Verfassung erkennt sie an"),
+     ["Après l'expérience de Weimar et de la dictature, la Loi fondamentale fait des partis des <strong>acteurs légitimes</strong> de la démocratie. Ils peuvent être fondés librement, mais leur organisation interne doit respecter les principes démocratiques et ils doivent rendre compte de leurs finances. En échange, ils sont protégés : seule la Cour constitutionnelle peut <strong>interdire</strong> un parti qui veut détruire l'ordre libéral.",
+      "Nach Weimar und der Diktatur macht das Grundgesetz die Parteien zu <strong>legitimen Akteuren</strong> der Demokratie. Sie können frei gegründet werden, müssen aber innerlich demokratisch organisiert sein und über ihre Finanzen Rechenschaft ablegen. Dafür sind sie geschützt: Nur das Bundesverfassungsgericht kann eine Partei <strong>verbieten</strong>, die die freiheitliche Ordnung zerstören will."]),
+    (("Un financement public", "Staatliche Finanzierung"),
+     ["Les partis vivent de cotisations, de dons et de <strong>subventions publiques</strong> liées à leurs voix. Des <strong>fondations politiques</strong> proches de chaque famille, comme la fondation Konrad Adenauer ou Friedrich Ebert, forment des étudiants, produisent des études et travaillent à l'étranger. Depuis 2024, le petit parti d'extrême droite héritier du NPD est privé de cet argent, après une décision de la Cour de Karlsruhe.",
+      "Die Parteien leben von Beiträgen, Spenden und <strong>staatlichen Zuschüssen</strong> nach ihren Stimmen. Parteinahe <strong>Stiftungen</strong> wie die Konrad-Adenauer- oder die Friedrich-Ebert-Stiftung bilden Studierende, forschen und arbeiten im Ausland. Seit 2024 erhält die kleine rechtsextreme NPD-Nachfolgepartei kein Staatsgeld mehr, nach einem Urteil aus Karlsruhe."]),
+    (("Des adhérents en recul, puis un sursaut", "Weniger Mitglieder, dann ein Schub"),
+     ["Les grands partis ont perdu des centaines de milliers de membres depuis les années 1970. Fin 2025, la CDU dépasse de peu le SPD en <strong>nombre d'adhérents</strong>. Pourtant, certaines formations grandissent vite : Die Linke a plus que doublé ses effectifs en un an. L'engagement ne disparaît pas, il se <strong>déplace</strong> vers des partis plus marqués.",
+      "Die großen Parteien haben seit den siebziger Jahren Hunderttausende Mitglieder verloren. Ende 2025 liegt die CDU bei den <strong>Mitgliedern</strong> knapp vor der SPD. Manche Parteien wachsen dagegen rasch: Die Linke hat ihre Mitgliederzahl in einem Jahr mehr als verdoppelt. Das Engagement verschwindet nicht, es <strong>wandert</strong> zu profilierteren Parteien."]),
+  ],
+  side=[
+    ('lignes', ("Adhérents, fin 2025", "Mitglieder, Ende 2025"),
+       [(("CDU", "CDU"), "357 000", 100, '#14213d'), (("SPD", "SPD"), "348 000", 98, '#b3282d'), (("Verts", "Grüne"), "184 000", 52, '#1f6b4a'), (("Die Linke", "Die Linke"), "124 000", 35, '#7a2a6a')],
+       ("Chiffres arrondis", "Gerundete Zahlen")),
+    ('fig', A + 'reunion-fraction-cdu-csu.webp', ("Le logo du groupe parlementaire CDU/CSU", "Das Logo der CDU/CSU-Fraktion"),
+       ("Au Bundestag, la CDU et la CSU forment un seul groupe parlementaire.", "Im Bundestag bilden CDU und CSU eine gemeinsame Fraktion.")),
+  ],
+  ret=("Les partis sont au cœur de la démocratie allemande : protégés, financés en partie par l'État et soumis à des règles.",
+       "Parteien stehen im Zentrum der Demokratie: geschützt, teils staatlich finanziert und an Regeln gebunden."),
+),
+dict(
+  t=("Le temps des grands partis", "Die Zeit der Volksparteien"),
+  subs=[
+    (("Deux partis populaires", "Zwei Volksparteien"),
+     ["Pendant des décennies, la <strong>CDU/CSU</strong> et le <strong>SPD</strong> rassemblent des électeurs de tous les milieux, d'où leur nom de partis populaires. Les démocrates-chrétiens défendent une économie sociale de marché et l'ancrage à l'Ouest ; les sociaux-démocrates, la justice sociale et les salariés. En 1976, ces deux camps réunissent plus de <strong>neuf électeurs sur dix</strong>. Ils structurent alors la vie politique. Leurs programmes attirent bien au-delà de leur base.",
+      "Jahrzehntelang sammeln <strong>CDU/CSU</strong> und <strong>SPD</strong> Wähler aus allen Schichten, daher der Name Volksparteien. Die Christdemokraten stehen für soziale Marktwirtschaft und Westbindung, die Sozialdemokraten für soziale Gerechtigkeit und die Arbeitnehmer. 1976 erreichen beide Lager zusammen mehr als <strong>neun von zehn Wählern</strong>. Sie prägen damals die Politik. Ihre Programme ziehen weit über den Kern hinaus an."]),
+    (("Le petit FDP, faiseur de rois", "Die kleine FDP als Königsmacherin"),
+     ["Le parti libéral <strong>FDP</strong>, plus petit, a souvent choisi le chancelier en changeant de partenaire. En 1969, il s'allie au SPD de Willy Brandt ; en 1982, il rejoint la CDU d'Helmut Kohl. Cette position de pivot lui donne une influence sans commune mesure avec son score. En 2025, il échoue sous la barre des 5 % et quitte le Bundestag, pour la seconde fois de son histoire. Ce calcul coûte parfois des voix au parti.",
+      "Die kleinere liberale <strong>FDP</strong> hat oft durch Partnerwechsel den Kanzler bestimmt. 1969 geht sie mit Willy Brandts SPD, 1982 mit Helmut Kohls CDU. Diese Scharnierrolle gibt ihr weit mehr Einfluss als ihr Stimmenanteil. 2025 scheitert sie an der Fünfprozenthürde und verlässt zum zweiten Mal in ihrer Geschichte den Bundestag. Dieses Kalkül kostet die Partei mitunter Stimmen."]),
+    (("Un recul continu", "Ein stetiger Rückgang"),
+     ["Depuis la réunification, les grands partis perdent des voix : milieux ouvriers et catholiques se dispersent, les électeurs sont plus <strong>volatils</strong>. En 2025, à eux deux, ils ne réunissent plus la <strong>moitié</strong> des suffrages. Ce recul oblige à des coalitions plus larges et parfois plus <strong>hétérogènes</strong>.",
+      "Seit der Einheit verlieren die großen Parteien: Arbeiter- und katholische Milieus lösen sich auf, die Wähler werden <strong>wechselhafter</strong>. 2025 erreichen beide zusammen nicht einmal mehr die <strong>Hälfte</strong> der Stimmen. Das zwingt zu breiteren und oft <strong>ungleichen</strong> Bündnissen."]),
+  ],
+  side=[
+    ('lignes', ("Élection fédérale de 1976", "Bundestagswahl 1976"),
+       [(("CDU/CSU", "CDU/CSU"), "48,6 %", 100, '#14213d'), (("SPD", "SPD"), "42,6 %", 88, '#b3282d'), (("FDP", "FDP"), "7,9 %", 16, '#d6b24a')],
+       ("Secondes voix", "Zweitstimmen")),
+    ('texte', ("Le doyen des partis", "Die älteste Partei"),
+       [("Le SPD fait remonter ses origines à 1863, avec l'association fondée par Ferdinand Lassalle.", "Die SPD führt ihre Ursprünge auf 1863 zurück, auf den Verein Ferdinand Lassalles.")],
+       ("Histoire du SPD", "Geschichte der SPD")),
+    ('texte', ("L'économie sociale de marché", "Die soziale Marktwirtschaft"),
+       [("Associée aux démocrates-chrétiens, elle mêle la liberté du marché et la protection des salariés.", "Sie wird mit den Christdemokraten verbunden und vereint Marktfreiheit und Schutz der Arbeitnehmer.")],
+       ("Un héritage des années 1950", "Ein Erbe der fünfziger Jahre")),
+  ],
+  ret=("La domination de deux grands partis, avec le FDP en arbitre, a longtemps assuré des gouvernements stables.",
+       "Die Vorherrschaft zweier Volksparteien mit der FDP als Zünglein sorgte lange für stabile Regierungen."),
+),
+dict(
+  t=("Les nouveaux venus", "Die Neuankömmlinge"),
+  subs=[
+    (("Les Verts, de la rue au gouvernement", "Die Grünen: von der Straße in die Regierung"),
+     ["Nés en 1980 des mouvements antinucléaires, pacifistes et écologistes, les <strong>Verts</strong> entrent au Bundestag en 1983. Ils divisent d'abord les réalistes, prêts à gouverner, et les tenants d'une opposition radicale. Les premiers l'emportent : ils gouvernent avec le SPD de 1998 à 2005, puis avec le SPD et le FDP de 2021 à 2024. Ils sont devenus un parti de gouvernement à part entière. Leurs résultats varient fortement entre villes et campagnes.",
+      "1980 aus der Anti-Atom-, Friedens- und Umweltbewegung entstanden, ziehen die <strong>Grünen</strong> 1983 in den Bundestag ein. Lange streiten Realos, die regieren wollen, mit Anhängern radikaler Opposition. Die Realos setzen sich durch: 1998 bis 2005 regieren sie mit der SPD, 2021 bis 2024 mit SPD und FDP. Heute sind sie eine Regierungspartei wie andere. Ihre Ergebnisse unterscheiden sich stark zwischen Stadt und Land."]),
+    (("La gauche de la gauche", "Links der SPD"),
+     ["<strong>Die Linke</strong> réunit en 2007 l'héritière du parti au pouvoir en RDA et des déçus des réformes sociales du SPD. Elle reste longtemps forte à l'Est. En 2024, Sahra Wagenknecht la quitte et fonde sa propre formation, le <strong>BSW</strong>, qui échoue de peu en 2025 avec 4,98 %. La Cour de Karlsruhe a rejeté en novembre 2026 sa plainte pour un recomptage des voix. Le BSW mêle des positions sociales à une critique de l'immigration.",
+      "<strong>Die Linke</strong> vereint 2007 die Nachfolgerin der DDR-Staatspartei mit Enttäuschten der SPD-Sozialreformen. Lange ist sie vor allem im Osten stark. 2024 verlässt Sahra Wagenknecht die Partei und gründet das <strong>BSW</strong>, das 2025 mit 4,98 % knapp scheitert. Im November 2026 wies Karlsruhe seine Beschwerde auf Neuauszählung zurück. Das BSW verbindet soziale Forderungen mit Kritik an der Zuwanderung."]),
+    (("L'AfD bouscule le jeu", "Die AfD verändert das Spiel"),
+     ["Fondée en 2013 contre les plans de sauvetage de l'euro, l'<strong>AfD</strong> s'est radicalisée après 2015. En 2025, elle devient la première force d'opposition. Les autres partis refusent toute alliance avec elle : c'est le <strong>pare-feu</strong>. Plus elle grandit, plus les autres doivent s'allier entre eux, quelle que soit leur distance politique. Son poids oblige les autres partis à revoir leurs alliances.",
+      "2013 gegen die Euro-Rettung gegründet, hat sich die <strong>AfD</strong> nach 2015 radikalisiert. 2025 wird sie stärkste Oppositionskraft. Die anderen Parteien lehnen jedes Bündnis mit ihr ab: die <strong>Brandmauer</strong>. Je größer sie wird, desto eher müssen sich die anderen zusammentun, egal wie fern sie sich politisch stehen. Ihr Gewicht zwingt die anderen, ihre Bündnisse neu zu denken."]),
+  ],
+  side=[
+    ('pers', S + 'afd-weidel-chrupalla.webp', ("Alice Weidel et Tino Chrupalla", "Alice Weidel und Tino Chrupalla"),
+       ("<b>Alice Weidel</b> et <b>Tino Chrupalla</b>, à la tête de l'AfD depuis 2022", "<b>Alice Weidel</b> und <b>Tino Chrupalla</b> führen die AfD seit 2022")),
+    ('lignes', ("Élections fédérales, 2025", "Bundestagswahl 2025"),
+       [(("CDU/CSU", "CDU/CSU"), "28,5 %", 100, '#14213d'), (("AfD", "AfD"), "20,8 %", 73, '#1f4e96'), (("SPD", "SPD"), "16,4 %", 58, '#b3282d'), (("Verts", "Grüne"), "11,6 %", 41, '#1f6b4a'), (("Die Linke", "Die Linke"), "8,8 %", 31, '#7a2a6a')],
+       ("Secondes voix", "Zweitstimmen")),
+    ('texte', ("Vieux partis, nouveaux mots", "Alte Parteien, neue Begriffe"),
+       [("L'AfD appelle « Altparteien » les partis établis, un terme polémique.", "Die AfD nennt die etablierten Parteien „Altparteien“, ein polemischer Begriff.")],
+       ("Vocabulaire politique", "Politisches Vokabular")),
+  ],
+  ret=("Les Verts, Die Linke puis l'AfD ont fait passer l'Allemagne d'un système à trois à un paysage très divisé.",
+       "Grüne, Linke und AfD haben aus einem Dreiparteiensystem eine stark zersplitterte Landschaft gemacht."),
+),
+dict(
+  t=("L'art de la coalition", "Die Kunst der Koalition"),
+  subs=[
+    (("Négocier avant de gouverner", "Erst verhandeln, dann regieren"),
+     ["Après l'élection, les partis mènent des discussions exploratoires, puis des négociations détaillées. Elles aboutissent à un <strong>contrat de coalition</strong> qui répartit les ministères et fixe les réformes. Les adhérents ou des congrès l'approuvent souvent. En cas de désaccord, un <strong>comité de coalition</strong> réunit les chefs des partis. Ce texte écrit rassure les alliés, mais laisse peu de place à l'imprévu. Les ministères sont souvent le sujet le plus disputé.",
+      "Nach der Wahl führen die Parteien Sondierungen, dann Verhandlungen. Am Ende steht ein <strong>Koalitionsvertrag</strong>, der Ministerien verteilt und Reformen festlegt. Oft stimmen Mitglieder oder Parteitage ab. Bei Streit tagt ein <strong>Koalitionsausschuss</strong> der Parteispitzen. Der Vertrag beruhigt die Partner, lässt aber wenig Raum für Unvorhergesehenes. Um die Ministerien wird meist am härtesten gerungen."]),
+    (("La grande coalition, solution de secours", "Die Große Koalition als Ausweg"),
+     ["Quand aucune autre majorité n'est possible, les deux grands partis gouvernent ensemble. Cette <strong>grande coalition</strong> a eu lieu de 1966 à 1969, puis trois fois sous Angela Merkel, à partir de 2005. Elle offre une large majorité, mais efface les différences et profite parfois aux partis extrêmes, qui deviennent l'opposition la plus visible. L'actuelle coalition noire-rouge de 2025 reprend cette formule. Elle sert aussi à faire passer des réformes difficiles. Elle reste pourtant un choix par défaut.",
+      "Wenn keine andere Mehrheit möglich ist, regieren die beiden Großen zusammen. Diese <strong>Große Koalition</strong> gab es 1966 bis 1969, dann dreimal unter Angela Merkel ab 2005. Sie bietet eine breite Mehrheit, verwischt aber Unterschiede und nützt mitunter radikalen Parteien, die zur sichtbarsten Opposition werden. Schwarz-Rot von 2025 folgt diesem Muster. Sie dient auch dazu, schwierige Reformen durchzusetzen. Sie bleibt aber eine Notlösung."]),
+    (("La coalition à trois éclate", "Die Dreierkoalition zerbricht"),
+     ["En 2021, pour la première fois au niveau fédéral depuis les années 1950, trois groupes s'associent : SPD, Verts et FDP, surnommés le <strong>feu tricolore</strong>. Les désaccords sur le budget, le climat et l'aide à l'Ukraine s'accumulent. La coalition éclate en novembre 2024. L'épisode montre qu'une alliance à trois est possible, mais que ses <strong>compromis</strong> s'usent vite. Les trois partenaires n'avaient pas la même vision de l'économie.",
+      "2021 bilden erstmals seit den fünfziger Jahren auf Bundesebene drei Partner ein Bündnis: SPD, Grüne und FDP, die <strong>Ampel</strong>. Streit über Haushalt, Klima und Ukrainehilfe häuft sich. Im November 2024 zerbricht die Koalition. Ein Dreierbündnis ist also möglich, doch seine <strong>Kompromisse</strong> verschleißen rasch. Die drei Partner hatten sehr verschiedene Vorstellungen von der Wirtschaft."]),
+  ],
+  side=[
+    ('fig', IM + 'par-koalitionsvertrag-2018.webp', ("La signature du contrat de coalition de 2018", "Die Unterzeichnung des Koalitionsvertrags 2018"),
+       ("12 mars 2018 : signature du contrat de coalition entre CDU, CSU et SPD.", "12. März 2018: Unterzeichnung des Koalitionsvertrags von CDU, CSU und SPD.")),
+    ('texte', ("Les noms des alliances", "Die Namen der Bündnisse"),
+       [("Feu tricolore : SPD, Verts, FDP.", "Ampel: SPD, Grüne, FDP."),
+        ("Noire-rouge : CDU/CSU et SPD.", "Schwarz-Rot: CDU/CSU und SPD."),
+        ("Jamaïque : CDU/CSU, Verts, FDP.", "Jamaika: CDU/CSU, Grüne, FDP.")],
+       ("D'après les couleurs des partis", "Nach den Parteifarben")),
+    ('texte', ("Un accord qui engage", "Ein bindender Vertrag"),
+       [("Le contrat de coalition n'a pas de valeur juridique, mais son non-respect peut faire tomber le gouvernement.", "Der Koalitionsvertrag ist rechtlich nicht bindend, doch sein Bruch kann die Regierung sprengen.")],
+       ("Pratique politique", "Politische Praxis")),
+  ],
+  ret=("Le contrat de coalition organise le pouvoir, mais chaque alliance a un prix : la clarté du choix politique.",
+       "Der Koalitionsvertrag ordnet die Macht, doch jedes Bündnis hat seinen Preis: die klare Alternative."),
+),
+dict(
+  t=("Les Länder, laboratoires d'alliances", "Die Länder als Versuchslabor"),
+  subs=[
+    (("Des coalitions inédites à l'Est", "Neue Bündnisse im Osten"),
+     ["En Mecklembourg-Poméranie, l'AfD arrive en tête en septembre 2026. La sociale-démocrate Manuela Schwesig forme pourtant la première alliance <strong>rouge-rouge-verte</strong> du Land, avec Die Linke et les Verts. La CDU, sous la barre des 5 %, sort du parlement. Ces montages permettent de tenir l'AfD à l'écart, mais mettent ensemble des partis aux projets parfois très <strong>différents</strong>.",
+      "In Mecklenburg-Vorpommern liegt die AfD im September 2026 vorn. Die Sozialdemokratin Manuela Schwesig bildet dennoch das erste <strong>rot-rot-grüne</strong> Bündnis des Landes mit Linken und Grünen. Die CDU scheitert an der Fünfprozenthürde. Solche Bündnisse halten die AfD fern, vereinen aber Parteien mit teils sehr <strong>verschiedenen</strong> Programmen."]),
+    (("Une coalition de gauche négociée à Berlin", "Rot-Grün-Rot in Berlin?"),
+     ["À Berlin, Die Linke d'Elif Eralp arrive en tête le 20 septembre, une première. Elle négocie avec le SPD et les Verts, avec le budget comme principal point de friction. Le contrat doit être présenté début janvier 2027, puis soumis aux adhérents. Ce serait la première fois qu'une élue de Die Linke dirige la capitale, un signe de sa <strong>renaissance</strong>.",
+      "In Berlin wird Elif Eralps Linke am 20. September erstmals stärkste Kraft. Sie verhandelt mit SPD und Grünen, Hauptstreitpunkt ist der Haushalt. Der Vertrag soll Anfang Januar 2027 vorgestellt und dann den Mitgliedern vorgelegt werden. Erstmals würde eine Linke die Hauptstadt regieren, ein Zeichen ihrer <strong>Wiedergeburt</strong>."]),
+    (("La CDU face à ses lignes rouges", "Die CDU und ihre roten Linien"),
+     ["Depuis 2018, la CDU refuse de coopérer avec l'AfD comme avec <strong>Die Linke</strong>. Cette double exclusion devient difficile à tenir quand ces deux partis rassemblent beaucoup d'électeurs, surtout à l'Est. Certains veulent l'assouplir, d'autres craignent d'y perdre leur crédibilité. Ce débat interne pèse sur la stratégie du chancelier Merz et sur l'avenir de son <strong>parti</strong>.",
+      "Seit 2018 schließt die CDU eine Zusammenarbeit mit der AfD wie mit der <strong>Linken</strong> aus. Diese doppelte Absage wird schwer durchzuhalten, wenn beide viele Wähler haben, vor allem im Osten. Manche wollen sie lockern, andere fürchten einen Glaubwürdigkeitsverlust. Die Debatte belastet die Strategie von Kanzler Merz und die Zukunft seiner <strong>Partei</strong>."]),
+  ],
+  side=[
+    ('pers', A + 'allemagne-mecklembourg-coalition-rouge-rouge-verte-2026.webp', ("Manuela Schwesig à un pupitre", "Manuela Schwesig am Rednerpult"),
+       ("<b>Manuela Schwesig</b> (SPD), réélue ministre-présidente le 16 novembre 2026", "<b>Manuela Schwesig</b> (SPD), am 16. November 2026 wiedergewählt")),
+    ('lignes', ("Mecklembourg, 2026", "Mecklenburg 2026"),
+       [(("AfD", "AfD"), "38,2 %", 100, '#1f4e96'), (("SPD", "SPD"), "35,5 %", 93, '#b3282d'), (("Participation", "Wahlbeteiligung"), "78 %", 100, '#9db4de')],
+       ("Résultats du 20 septembre", "Ergebnisse vom 20. September")),
+    ('texte', ("La coalition en chiffres", "Die Koalition in Zahlen"),
+       [("Le gouvernement de Schwerin dispose de 39 sièges sur 71, soit trois de plus que la majorité.", "Die Regierung in Schwerin hat 39 von 71 Sitzen, drei mehr als die Mehrheit.")],
+       ("Landtag de Mecklembourg-Poméranie", "Landtag Mecklenburg-Vorpommern")),
+  ],
+  ret=("Dans les Länder, des alliances nouvelles se forment pour contourner un parti devenu trop grand pour être ignoré.",
+       "In den Ländern entstehen neue Bündnisse, um eine Partei zu umgehen, die zu groß zum Ignorieren ist."),
+),
+dict(
+  t=("2027 et au-delà", "2027 und danach"),
+  subs=[
+    (("L'AfD en tête des sondages", "Die AfD führt in Umfragen"),
+     ["Fin décembre 2026, plusieurs instituts placent l'AfD <strong>nettement devant</strong> la CDU/CSU. La coalition au pouvoir n'aurait plus de majorité avec ses seuls partenaires actuels. Les élections fédérales ne sont prévues qu'en <strong>2029</strong>, et beaucoup de choses peuvent changer. Les sondages disent un climat, pas un résultat.",
+      "Ende Dezember 2026 sehen mehrere Institute die AfD <strong>deutlich vor</strong> CDU/CSU. Die Regierungsparteien hätten allein keine Mehrheit mehr. Die nächste Bundestagswahl ist erst <strong>2029</strong> geplant, bis dahin kann sich viel ändern. Umfragen zeigen eine Stimmung, kein Ergebnis."]),
+    (("Des coalitions plus difficiles à former", "Koalitionen werden schwieriger"),
+     ["Si aucune alliance à deux n'obtient la majorité, l'Allemagne devra gouverner à trois, négocier avec Die Linke ou accepter un <strong>gouvernement minoritaire</strong>, rare au niveau fédéral. Chacune de ces options coûte cher politiquement. Les électeurs risquent d'avoir l'impression que leur vote change peu la composition du pouvoir, ce qui alimente la <strong>défiance</strong>.",
+      "Findet kein Zweierbündnis eine Mehrheit, muss Deutschland zu dritt regieren, mit der Linken verhandeln oder eine <strong>Minderheitsregierung</strong> wagen, im Bund eine Seltenheit. Jede Option kostet politisch viel. Wähler könnten den Eindruck gewinnen, ihre Stimme ändere wenig an der Regierung, was das <strong>Misstrauen</strong> nährt."]),
+    (("Un système qui reste démocratique", "Ein System, das demokratisch bleibt"),
+     ["Le multipartisme traduit aussi une société plus diverse, où chacun trouve un parti proche de ses idées. La coalition oblige à l'<strong>écoute</strong> et au compromis, deux traditions fortes en Allemagne. Le défi est de gouverner clairement avec des alliés nombreux, sans laisser le débat se réduire à la seule question du pare-feu. La <strong>stabilité</strong> n'est plus garantie, elle se construit.",
+      "Das Mehrparteiensystem spiegelt auch eine vielfältigere Gesellschaft, in der jeder eine nahe Partei findet. Die Koalition zwingt zu <strong>Zuhören</strong> und Kompromiss, zwei starke deutsche Traditionen. Die Aufgabe ist, mit vielen Partnern klar zu regieren, ohne alles auf die Brandmauer zu verkürzen. <strong>Stabilität</strong> ist nicht mehr garantiert, sie muss erarbeitet werden."]),
+  ],
+  side=[
+    ('lignes', ("Sondage INSA, 20 décembre 2026", "INSA-Umfrage, 20. Dezember 2026"),
+       [(("AfD", "AfD"), "29 %", 100, '#1f4e96'), (("CDU/CSU", "CDU/CSU"), "20 %", 69, '#14213d'), (("SPD", "SPD"), "15 %", 52, '#b3282d'), (("Verts", "Grüne"), "13 %", 45, '#1f6b4a')],
+       ("Institut INSA pour Bild am Sonntag", "INSA für die „Bild am Sonntag“")),
+    ('fig', A + 'allemagne-stromsteuer-koalitionsausschuss-2026.webp', ("Friedrich Merz devant des caméras", "Friedrich Merz vor Kameras"),
+       ("En novembre 2026, le chancelier Merz a réuni ses alliés en comité de coalition.", "Im November 2026 beriet Kanzler Merz im Koalitionsausschuss mit seinen Partnern.")),
+  ],
+  ret=("L'avenir des coalitions dépendra de la capacité des partis à proposer des choix clairs tout en s'accordant.",
+       "Die Zukunft der Koalitionen hängt davon ab, ob die Parteien klare Alternativen bieten und sich doch einigen."),
+),
+]
+
+MOTS = [('die Partei', 'le parti'), ('die Koalition', 'la coalition'), ('der Koalitionsvertrag', 'le contrat de coalition'), ('die Volkspartei', 'le parti populaire'),
+        ('die Opposition', "l'opposition"), ('der Wähler', "l'électeur"), ('die Brandmauer', 'le pare-feu'),
+        ('die Minderheitsregierung', 'le gouvernement minoritaire'), ('die Sondierung', 'les discussions exploratoires'), ('die Fraktion', 'le groupe parlementaire')]
+
+ARTICLE = dict(href='../../../../actualites/de/articles/allemagne-mecklembourg-coalition-rouge-rouge-verte-2026.html',
+  img=A + 'allemagne-mecklembourg-coalition-rouge-rouge-verte-2026.webp',
+  alt=("Image de l'article sur la coalition en Mecklembourg", "Bild zum Artikel über die Koalition in Mecklenburg"),
+  meta=("Allemagne · Novembre 2026", "Deutschland · November 2026"),
+  titre=("Une première rouge-rouge-verte", "Erstmals Rot-Rot-Grün"),
+  resume=("En Mecklembourg-Poméranie, le SPD, <strong>Die Linke</strong> et les Verts gouvernent ensemble malgré la première place de l'AfD.",
+          "In Mecklenburg-Vorpommern regieren SPD, <strong>Linke</strong> und Grüne, obwohl die AfD vorn liegt."))
+
+SOURCES = [
+  (("En ligne", "Online"), 'bpb', '#e3eefb', '#1d4fa0',
+   ("Le dossier du bpb sur les partis (en allemand).", "Das Dossier der bpb zu den Parteien."),
+   'https://www.bpb.de/themen/parteien/', ("bpb : ouvrir la source", "bpb: Quelle öffnen")),
+  (("En ligne", "Online"), 'BWL', '#fbe9ea', '#a3232a',
+   ("La liste des partis auprès de la directrice fédérale des élections (en allemand).", "Die Parteien bei der Bundeswahlleiterin."),
+   'https://www.bundeswahlleiterin.de/parteien.html', ("Bundeswahlleiterin : ouvrir", "Bundeswahlleiterin: öffnen")),
+  (("2025", "2025"), 'BWL', '#dff1ee', '#0b6158',
+   ("Les résultats officiels des élections fédérales de 2025 (en allemand).", "Die amtlichen Ergebnisse der Bundestagswahl 2025."),
+   'https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html', ("Résultats : ouvrir la source", "Ergebnisse: Quelle öffnen")),
+]

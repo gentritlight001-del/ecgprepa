@@ -12,7 +12,7 @@ META = dict(fichier='le-chavisme-et-hugo-chavez', langue='espagnol', dossier='Ve
         "polarisation, la diplomatie anti-américaine et l'héritage, avec 10 mots pour ta copie."))
 
 HERO = dict(h1size=46,
-  kick=('Civilisation hispanophone · Venezuela · Fiche 02', 'Civilización hispánica · Venezuela · Ficha 02'),
+  kick=('Civilisation hispanophone · Venezuela · Fiche 01', 'Civilización hispánica · Venezuela · Ficha 01'),
   h1=('Le chavisme<br>et Hugo Chávez', 'El chavismo<br>y Hugo Chávez'),
   chapo=("Élu en 1998, <strong>Hugo Chávez</strong> gouverne le Venezuela jusqu'à sa mort en 2013. Porté par un pétrole cher, il finance des programmes sociaux massifs, concentre les pouvoirs et fait de son pays le chef de file d'une gauche latino-américaine hostile à Washington. Son nom désigne encore un camp politique : le <strong>chavisme</strong>.",
          "Elegido en 1998, <strong>Hugo Chávez</strong> gobierna Venezuela hasta su muerte en 2013. Impulsado por un petróleo caro, financia programas sociales masivos, concentra los poderes y hace de su país el líder de una izquierda latinoamericana hostil a Washington. Su nombre designa todavía a un bando político: el <strong>chavismo</strong>."),

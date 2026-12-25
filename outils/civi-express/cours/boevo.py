@@ -199,7 +199,7 @@ ARTICLE = dict(href='../../../../actualites/es/articles/bolivie-politique.html',
   img='../../../../actualites/es/images/bolivie-politique.webp',
   alt=("Luis Arce, écharpe présidentielle, le poing levé", "Luis Arce con la banda presidencial y el puño en alto"),
   meta=("Bolivie · Avril 2026", "Bolivia · Abril de 2026"),
-  titre=("Bolivie : la fracture Morales–Arce et l'impasse d'un État en crise", "Bolivia: la fractura Morales-Arce y el bloqueo de un Estado en crisis"),
+  titre=("Bolivie : comment la fracture Morales–Arce a fait chuter la gauche", "Bolivia: cómo la fractura Morales-Arce hizo caer a la izquierda"),
   resume=("Comment le parti de Morales s'est <strong>déchiré</strong> avant de perdre le pouvoir.",
           "Cómo se <strong>rompió</strong> el partido de Morales antes de perder el poder."))
 
