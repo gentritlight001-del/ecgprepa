@@ -600,7 +600,7 @@
     'le-sentier-lumineux', 'evo-morales-et-les-peuples-indigenes', 'la-guerre-civile-et-le-genocide-maya',
     'la-revolution-sandiniste', 'haiti-et-la-frontiere', 'correa-et-la-revolution-citoyenne', 'la-dictature-militaire-en-uruguay',
     'stroessner-et-le-parti-colorado', 'une-democratie-sans-armee', 'le-canal-de-panama', 'la-violence-et-la-migration', 'la-guerre-civile-du-salvador',
-    'weimar-et-le-nazisme', 'l-histoire-de-l-autriche', 'l-histoire-de-la-suisse'
+    'weimar-et-le-nazisme', 'autriche/le-systeme-politique', 'suisse/la-democratie-directe-et-le-federalisme'
   ];
   function estCoursLangue2(id) {
     /* Première leçon de chaque pays (civi-xx-1) : gratuite. */
