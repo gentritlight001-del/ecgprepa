@@ -1386,8 +1386,8 @@ directement dans une copie. **Refusés** : liste de sujets, « piège » ou « �
 remplie. Couleur par rubrique (art orange, cinéma bleu, littérature vert). Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
 une œuvre en largeur reste à tester. Puis
 `python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
-(emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*.
-Textes prêts, PDF à générer et à poser sur demande : *Blade Runner*, *1984* (affiche et couverture sans doute protégées : signalé au propriétaire).
+(emplacement validé le 25 décembre 2026 ; les notions passent sous la phrase), relançable après une modification du PDF. En ligne : *Le Cri*,
+*Blade Runner*, *1984*. Citations en français (demande du propriétaire).
 
 ### Fiches auteurs (Cours Humanité)
 
