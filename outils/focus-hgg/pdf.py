@@ -74,7 +74,7 @@ def main(nom):
     fm = fm[fm.index('>') + 1:].replace(' loading="lazy"', '')
     q = re.search(r'<header class="fm-hd"><h2>(.*?)</h2></header>', fm)
     fm = fm.replace(q[0], '')
-    hero = s[s.index('ch-hero"'):s.index('<nav class="plan"')]
+    hero = s[s.index('ch-hero"'):s.index('class="plan"')]
     titre = re.sub(r'<[^>]+>|\s+', ' ', re.search(r'<h1[^>]*>(.*?)</h1>', hero, re.S)[1]).strip()
     img = re.search(r'<img[^>]*src="([^"]+)"', hero)[1]
     aut = re.search(r'class="auteur-cours"[^>]*>(.*?)</span>', hero, re.S)
