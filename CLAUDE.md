@@ -1227,7 +1227,15 @@ minutes**. Un schéma, pas une carte.
   **chaque œuvre à une seule place** (demande du propriétaire : le corrigé citait *Zoo* cinq fois, Rousseau, Boulle, Zola, Fontenay et Singer deux fois). En ligne le 25 décembre 2026
   (titre gardé par le propriétaire) ; toile https://claude.ai/artifact/C1uCy2i24wmBQVQqxYK2Bc. Citations écrites
   de mémoire, à revérifier : Kundera, Camus, Levinas (Bobby), Beaumarchais, Vercors, Bentham en français ; « Infiniment proches » (Sabrina Krief) introuvable, titre non cité.
-  Résumé PDF (mode focus imprimé, 3 pages) : `python3 outils/cours-humanite-pdf.py <page> <resume-coursN.pdf>`, à relancer après toute modification du mode focus.
+  Résumé PDF (mode focus imprimé, 2 ou 3 pages) : `python3 outils/cours-humanite-pdf.py <page> <resume-coursN.pdf>`, à relancer après toute modification du mode focus.
+- **Mode focus des cours d'Humanité : « Mots, auteurs, œuvres »** (maquette D2 validée le 25 décembre 2026, toile https://claude.ai/artifact/PJfMN7yh21nQ6RB997iZtR ; fait
+  pour les cours 1, 2 et 3). Il remplace le format repris de l'HGG (chiffre clé, arguments numérotés), jugé inadapté. Contenu dans `outils/focus-humanite/coursN.py` (`Q`, `MOTS`,
+  `QUESTIONS`, `OEUVRES`, `FIN`), écrit dans la page par `python3 outils/focus-humanite/generer.py [N]` ; feuille commune `Cours/focus.css` (couleurs du cours). Ne pas modifier la section
+  `#focus` dans la page. Ordre : la question du cours ; 3 définitions ; 3 à 5 questions qui s'enchaînent, chacune avec sa réponse en une phrase et ses auteurs (3 en colonnes, photo au-dessus,
+  ou 2 / 4 avec la photo à gauche) : thèse, 4 à 6 lignes, phrase à retenir en couleur ; puis 7 ou 11 œuvres (3 en largeur, puis des rangées de 4 couvertures), chacune « À citer avec <auteur> » ;
+  réponse finale. **Pas de vide** : les textes d'une même rangée finissent à la même hauteur (mesurer à 1280 px, 30 px d'écart au plus). **Un auteur ou une œuvre qui a sa fiche sur le site y renvoie**
+  (champ `fiche` : pastille « Voir la fiche → » sur la photo et nom en lien) ; vérifier que la fiche porte bien sur la même œuvre (« Qu'est-ce que les Lumières ? » du site est le texte
+  de Foucault, pas celui de Kant). Une nouvelle fiche d'auteur ou d'œuvre citée dans un cours : ajouter son `fiche`. Citations reprises du cours seulement.
 - **Liste des cours** (`humanite/cours-humanite/Cours/cours.html`, lien « Tous les cours → ») : même habillage « cabinet
   clair » (maquette validée, novembre 2026), plus l'atlas nocturne. Héros « Penser l'humanité » (boutons « Commencer par le
   cours 1 → » et « Fiches auteurs », photos des cours en tirages de travers), « 01 · Le programme du cours » (une ligne
