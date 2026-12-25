@@ -98,6 +98,9 @@ def main(nom):
         if not r:
             sys.exit('❌ une sous-partie dépasse une page')
         page.evaluate('Promise.all([...document.images].map(i => i.decode()))')
+        # page peu remplie : tout grandit un peu, pour que la photo reste en largeur
+        page.evaluate("""() => document.querySelectorAll('.pg').forEach(p => { const haute = () => [...p.querySelectorAll('figure>div')].some(f => f.clientHeight > f.clientWidth * .72);
+          for (let z = 1; haute() && z < 1.16; ) { z += .03; p.style.cssText = `zoom:${z};width:${794 / z}px;height:${1122 / z}px`; } })""")
         trop = page.evaluate("[...document.querySelectorAll('.pg')].filter(p => p.scrollHeight > p.clientHeight + 1).length")
         page.pdf(path=dst, format='A4', print_background=True, prefer_css_page_size=True)
         nav.close()
@@ -113,7 +116,6 @@ def main(nom):
             i = im.image.convert('RGB')
             i.thumbnail((1300, 1300))
             im.replace(i, quality=82)
-    w.compress_identical_objects()
     w.write(dst)
     n = len(PdfReader(dst).pages)
     print(f'{"✅" if n == len(r) and not trop else "❌"} {os.path.relpath(dst, RACINE)} : {n} pages, {os.path.getsize(dst) / 1e6:.1f} Mo, remplissage avant photos {r} / 1095')

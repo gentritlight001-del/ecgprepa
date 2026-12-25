@@ -84,5 +84,5 @@ def main(nom):
     print(f'✅ {d["PAGE"]} : {len(re.sub("<[^>]+>", " ", sec).split())} mots' + (" (manuel et atlas)" if atlas else ""))
 
 
-for n in sys.argv[1:]:
+for n in sys.argv[1:] if __name__ == '__main__' else []:
     main(n)
