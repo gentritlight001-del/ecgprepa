@@ -5,6 +5,7 @@ Maquette M1 validée par le propriétaire (25 décembre 2026). Les emplacements 
   "<page>": [ {"apres": "<id de la section.sp>", "suite": 0 ou 1, "articles": [{"lien", "titre", "date", "cadre" (facultatif)}, …]} ]
 « suite » saute le nombre de sections sans id qui prolongent la sous-partie (feuille trombone). L'article le plus récent passe en premier.
 Un article n'est retenu que s'il prolonge directement le paragraphe juste au-dessus ; sinon, pas de bloc.
+Article seul : « phrase » obligatoire (version S1 : photo plus grande, une phrase vérifiée dans l'article ; masquée sur téléphone).
 Balises a, span, img et div seulement : l'éditeur (editeur.js) s'appuie sur le rang des p, li et h*.
 
   python3 outils/actu-chapitre.py            refait les blocs de toutes les pages du JSON (relançable)
@@ -29,7 +30,12 @@ CSS = """
 #cours .actu-fil a:focus-visible{outline:2px solid var(--a1);outline-offset:6px}
 .actu-fil .af-d{display:block;margin-top:5px;font-size:.88rem;color:var(--dimC)}
 .actu-fil .af-1{grid-template-columns:1fr}
-@media (max-width:860px){.actu-fil .af-g{grid-template-columns:1fr;gap:28px}.actu-fil .af-t{font-size:.94rem;margin-bottom:24px}#cours .actu-fil a{grid-template-columns:128px minmax(0,1fr);gap:17px}.actu-fil img{height:88px}.actu-fil .af-n{font-size:1.19rem}}
+#cours .actu-fil .af-1 a{grid-template-columns:270px minmax(0,1fr);gap:34px}
+.actu-fil .af-1 img{height:158px}
+.actu-fil .af-1 .af-n{font-size:1.75rem;line-height:1.15}
+.actu-fil .af-r{display:block;margin-top:10px;font-family:var(--cit);font-size:1.12rem;line-height:1.5;color:#3a3f4c;text-wrap:pretty}
+.actu-fil .af-1 .af-d{margin-top:10px}
+@media (max-width:860px){.actu-fil .af-g{grid-template-columns:1fr;gap:28px}.actu-fil .af-t{font-size:.94rem;margin-bottom:24px}#cours .actu-fil a,#cours .actu-fil .af-1 a{grid-template-columns:128px minmax(0,1fr);gap:17px}.actu-fil img,.actu-fil .af-1 img{height:88px}.actu-fil .af-n,.actu-fil .af-1 .af-n{font-size:1.19rem;line-height:1.2}.actu-fil .af-r{display:none}.actu-fil .af-1 .af-d{margin-top:5px}}
 @media print{.actu-fil{display:none!important}}
 """
 
@@ -44,8 +50,9 @@ def bloc(page, articles):
             if not os.path.exists(os.path.join(RACINE, f)):
                 sys.exit(f'❌ introuvable : {f}')
         cadre = f' style="object-position:{a["cadre"]}"' if a.get('cadre') else ''
+        phrase = f'<span class="af-r">{html.escape(a["phrase"], quote=False)}</span>' if len(articles) == 1 else ''
         out.append(f'<a href="{rel}/{a["lien"]}"><span class="af-p"><img loading="lazy" src="{rel}/{img}" alt=""{cadre}></span>'
-                   f'<span><span class="af-n">{html.escape(a["titre"], quote=False)}</span><span class="af-d">{a["date"]}</span></span></a>')
+                   f'<span><span class="af-n">{html.escape(a["titre"], quote=False)}</span>{phrase}<span class="af-d">{a["date"]}</span></span></a>')
     return f'{DEBUT}<div class="actu-fil"><span class="af-t">Dans l\'actualité</span><div class="af-g{" af-1" if len(out) == 1 else ""}">{"".join(out)}</div></div>{FIN}\n'
 
 
