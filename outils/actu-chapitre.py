@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""« Dans l'actualité » au fil d'un chapitre d'HGG : deux articles du site, avec leur photo, entre deux sous-parties.
+"""« Dans l'actualité » au fil d'un chapitre d'HGG : un article du site, deux au plus, avec leur photo, entre deux sous-parties.
 
 Maquette M1 validée par le propriétaire (25 décembre 2026). Les emplacements sont dans outils/actu-chapitres.json :
   "<page>": [ {"apres": "<id de la section.sp>", "suite": 0 ou 1, "articles": [{"lien", "titre", "date", "cadre" (facultatif)}, …]} ]
 « suite » saute le nombre de sections sans id qui prolongent la sous-partie (feuille trombone). L'article le plus récent passe en premier.
+Un article n'est retenu que s'il prolonge directement le paragraphe juste au-dessus ; sinon, pas de bloc.
 Balises a, span, img et div seulement : l'éditeur (editeur.js) s'appuie sur le rang des p, li et h*.
 
   python3 outils/actu-chapitre.py            refait les blocs de toutes les pages du JSON (relançable)
@@ -27,6 +28,7 @@ CSS = """
 #cours .actu-fil a:hover .af-n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #cours .actu-fil a:focus-visible{outline:2px solid var(--a1);outline-offset:6px}
 .actu-fil .af-d{display:block;margin-top:5px;font-size:.88rem;color:var(--dimC)}
+.actu-fil .af-1{grid-template-columns:1fr}
 @media (max-width:860px){.actu-fil .af-g{grid-template-columns:1fr;gap:28px}.actu-fil .af-t{font-size:.94rem;margin-bottom:24px}#cours .actu-fil a{grid-template-columns:128px minmax(0,1fr);gap:17px}.actu-fil img{height:88px}.actu-fil .af-n{font-size:1.19rem}}
 @media print{.actu-fil{display:none!important}}
 """
@@ -44,7 +46,7 @@ def bloc(page, articles):
         cadre = f' style="object-position:{a["cadre"]}"' if a.get('cadre') else ''
         out.append(f'<a href="{rel}/{a["lien"]}"><span class="af-p"><img loading="lazy" src="{rel}/{img}" alt=""{cadre}></span>'
                    f'<span><span class="af-n">{html.escape(a["titre"], quote=False)}</span><span class="af-d">{a["date"]}</span></span></a>')
-    return f'{DEBUT}<div class="actu-fil"><span class="af-t">Dans l\'actualité</span><div class="af-g">{"".join(out)}</div></div>{FIN}\n'
+    return f'{DEBUT}<div class="actu-fil"><span class="af-t">Dans l\'actualité</span><div class="af-g{" af-1" if len(out) == 1 else ""}">{"".join(out)}</div></div>{FIN}\n'
 
 
 def fin_section(t, i):
