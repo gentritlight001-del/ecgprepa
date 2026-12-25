@@ -2088,6 +2088,14 @@ propriétaire (règle « maquette d'abord », section 1).
     (18) ; la transition énergétique (19) ; la dette (20). À actualiser : jugement de Karlsruhe sur la redevance (début 2027),
     résiliation des traités de radiodiffusion en Saxe-Anhalt, échéance de 2035 au Conseil de l'Union, réforme du frein à l'endettement,
     budget 2028. Aucune photo neuve (Wikimedia refuse les téléchargements) : images du site et cartes de texte.
+    **Allemagne, fiches 21 à 24 « cours complet » en ligne** (25 décembre 2026, groupe « Europe et monde », Premium, FR / DE) : modules
+    `couple_de`, `europe_de`, `defense_de`, `politique_de` (pages `le-couple-franco-allemand`, `l-allemagne-dans-l-union-europeenne`,
+    `la-defense-et-la-zeitenwende`, `la-politique-etrangere`) ; `une={'de': 24}` : **les 24 fiches de l'Allemagne sont faites**. Base :
+    anciens chapitres `civi-de-12` à `14` (historique git), articles du site et recherches. Périmètres : le couple (21) avec le SCAF et la
+    dissuasion française ; l'Union (22) sans le couple, Karlsruhe ni la crise de l'euro ; la défense (23) avec le retrait de soldats
+    américains ; la politique étrangère (24) Russie, Chine, Israël, ONU. À actualiser : sommet budgétaire (janvier 2027), élection
+    française de 2027, retrait des soldats américains, effectifs et service militaire, déficit avec la Chine, armes vers Israël.
+    Aucune photo neuve (Wikimedia refuse les téléchargements) : images du site.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Première fiche en ligne : « 25 ans après le 11-Septembre »** (6 décembre 2026, maquette validée par le propriétaire sur la toile, planches `Fiche911` EN et `Fiche911fr` FR) :
     `deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html` (images dans `sujets/images/`), page unique avec interrupteur EN / FR,
