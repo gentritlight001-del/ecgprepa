@@ -15,6 +15,7 @@ RUB = {  # rubrique : nom, titre des quatre éléments à citer
     "art": ("Art", "Les détails à citer"),
     "cinema": ("Cinéma", "Les scènes à citer"),
     "litterature": ("Littérature", "Les passages à citer"),
+    "musique": ("Musique", "Les moments à écouter"),
 }
 CSS = """
 @page{size:794px 1123px;margin:0} *{box-sizing:border-box} body{margin:0}
@@ -22,6 +23,7 @@ CSS = """
  -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .g{position:absolute;left:0;top:0;width:270px;height:1123px;background:var(--t);display:flex;flex-direction:column}
 .g>img{display:block;width:270px;height:392px;object-fit:cover;flex:none}
+.g>img.carre{height:270px} /* pochette : entière */
 .g .duo{flex:none;height:392px;display:flex;flex-direction:column;justify-content:space-between} .duo img{display:block;width:270px} .duo .det-img{flex:1;min-height:0;object-fit:cover;margin-bottom:4px}
 .gt{flex:1;padding:20px 24px 30px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:21px}
 .lab{font-weight:700;line-height:20px;color:var(--c);margin-bottom:3px} .rap{margin-bottom:5px}
@@ -52,17 +54,19 @@ def page(o):
     if o.get("detail"):  # œuvre en largeur : un détail en grand, l'œuvre entière dessous
         visuel = f'<div class="duo"><img class="det-img" src="file://{os.path.normpath(os.path.join(ICI, o["detail"]))}" alt=""><img src="{img}" alt=""></div>'
     else:
-        visuel = f"""<img src="{img}" style="object-position:{o.get('cadrage', '50% 50%')}" alt="">"""
+        visuel = f"""<img{' class="carre"' if o["rubrique"] == "musique" else ""} src="{img}" style="object-position:{o.get('cadrage', '50% 50%')}" alt="">"""
     legende = f'<div class="src">{o["legende"]}</div>' if o.get("legende") else ""
+    # musique : la pochette carrée laisse la place d'un bloc de plus
+    posterite = f'<div><div class="lab">Sa postérité</div>{o["posterite"]}</div>\n' if o.get("posterite") else ""
     rap = "".join(f'<div class="rap"><b>{a}</b> : {b}</div>' for a, b in o["rapprocher"])
     det = "".join(f"<div><b>{a}</b>{b}</div>" for a, b in o["details"])
     ide = "".join(f'<div><span class="n">{i}</span><div><b>{a}.</b> {b}</div></div>' for i, (a, b) in enumerate(o["idees"], 1))
     corps = nb(f"""<div class="p" style="--c:{c};--t:{t}"><div class="g">{visuel}<div class="gt">
 <div><b style="font-size:16px">{o['auteur']}, {o['date']}</b><br>{o['genre']}{legende}</div>
 <div><div class="lab">Le contexte</div>{o['contexte']}</div>
-<div><div class="cit">« {o['citation']} »</div><div class="src">{o['source']}</div></div>
+{posterite}<div><div class="cit">« {o['citation']} »</div><div class="src">{o['source']}</div></div>
 <div><div class="lab">À rapprocher</div>{rap}</div></div></div>
-<div class="d"><div><div class="rub">{nom}</div><h1 class="{'long' if len(o['titre']) > 14 else ''}{' acc' if o['titre'][0] in 'ÀÂÉÈÊÎÔ' else ''}">{o['titre']}</h1><p class="these">{o['these']}</p></div>
+<div class="d"><div><div class="rub">{nom}</div><h1 class="{'long' if len(o['titre']) > 14 or 'n°' in o['titre'] else ''}{' acc' if o['titre'][0] in 'ÀÂÉÈÊÎÔ' else ''}">{o['titre']}</h1><p class="these">{o['these']}</p></div>
 <div><h2>En bref</h2><p>{o['bref']}</p></div>
 <div><h2>{cite}</h2><div class="det">{det}</div></div>
 <div><h2>Ce que l’œuvre nous apprend</h2><div class="ide">{ide}</div></div>
