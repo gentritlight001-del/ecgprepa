@@ -8,11 +8,10 @@
    2. l'enregistre dans la table messages_contact ;
    3. l'envoie par mail au propriétaire, avec « Répondre » réglé sur
       l'adresse de l'élève : on lui répond directement depuis sa boîte.
+      Seul le compte du propriétaire reçoit le mail, jamais les autres
+      administrateurs (demande du propriétaire, 25 décembre 2026).
 
    Variables (Edge Functions → Secrets) :
-     CONTACT_DESTINATAIRE   adresse(s) qui reçoivent les messages,
-                            séparées par des virgules ; à défaut, les
-                            administrateurs actifs de la table profils
      MAIL_EXPEDITEUR, MAIL_NOM, BREVO_API_KEY ou RESEND_API_KEY
                             déjà en place (fonctions envoyer-mail, bienvenue)
    ══════════════════════════════════════════════════════════════════ */
@@ -25,8 +24,9 @@ const EXPEDITEUR     = Deno.env.get('MAIL_EXPEDITEUR') ?? 'contact@ecg-prepa.fr'
 const NOM_EXPEDITEUR = Deno.env.get('MAIL_NOM') ?? 'ECG Prépa';
 const RESEND         = Deno.env.get('RESEND_API_KEY');
 const BREVO          = Deno.env.get('BREVO_API_KEY');
-const DESTINATAIRES  = (Deno.env.get('CONTACT_DESTINATAIRE') ?? '')
-  .split(',').map((s) => s.trim()).filter(Boolean);
+/* Compte du propriétaire (le même que dans cp_est_admin, cours-particuliers.sql) :
+   son adresse est lue dans la table profils. */
+const PROPRIETAIRE   = '25e428c1-ca4f-4899-bd09-d9e6c803bf82';
 
 const MAX_PAR_ADRESSE = 3;    // messages par adresse en 15 minutes
 const MAX_PAR_HEURE   = 40;   // messages au total en une heure
@@ -136,26 +136,24 @@ Deno.serve(async (req) => {
   if (errIns) return reponse({ erreur: 'Enregistrement impossible.' }, 500);
 
   /* 2. Mail au propriétaire. */
-  let a = DESTINATAIRES;
-  if (!a.length) {
-    const { data } = await service.from('profils').select('email').eq('role', 'admin').eq('statut', 'actif');
-    a = (data ?? []).map((p: { email: string }) => p.email).filter(Boolean);
-  }
-  if (!a.length) a = [EXPEDITEUR];
+  const { data: proprio } = await service.from('profils').select('email').eq('id', PROPRIETAIRE).maybeSingle();
+  const a: string[] = proprio?.email ? [proprio.email] : [];
 
   const quand = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'long', timeStyle: 'short' });
   const objet = `[Contact] ${motif} · ${email}`;
   const texte = `Motif : ${motif}\nDe : ${email}\nReçu le : ${quand}${page ? ' · depuis ' + page : ''}\n\n${message}\n\n(« Répondre » écrit directement à ${email}.)`;
 
   let mail = false, erreur = '';
-  if (expedier) {
+  if (!a.length) {
+    erreur = 'Adresse du propriétaire introuvable.';
+  } else if (expedier) {
     try { await expedier(a, email, objet, habiller(motif, email, message, page, quand), texte); mail = true; }
     catch (e) { erreur = String((e as Error).message ?? e).slice(0, 500); }
   } else {
     erreur = 'Aucun service d\'envoi configuré.';
   }
 
-  await service.from('mails_envoyes').insert(a.map((d) => ({
+  await service.from('mails_envoyes').insert((a.length ? a : ['propriétaire']).map((d) => ({
     destinataire: d, modele: 'contact', objet, statut: mail ? 'envoye' : 'echec',
     erreur: mail ? null : erreur, par: email
   }))).then(() => {}, () => {});
