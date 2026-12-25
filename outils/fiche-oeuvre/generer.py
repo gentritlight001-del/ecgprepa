@@ -11,10 +11,10 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI))
-RUB = {  # rubrique : nom, couleur, fond, titre des quatre éléments à citer
-    "art": ("Art", "#b0360e", "#fbeee7", "Les détails à citer"),
-    "cinema": ("Cinéma", "#1f4d8f", "#e9eff8", "Les scènes à citer"),
-    "litterature": ("Littérature", "#1c6547", "#e7f2ec", "Les passages à citer"),
+RUB = {  # rubrique : nom, titre des quatre éléments à citer
+    "art": ("Art", "Les détails à citer"),
+    "cinema": ("Cinéma", "Les scènes à citer"),
+    "litterature": ("Littérature", "Les passages à citer"),
 }
 CSS = """
 @page{size:794px 1123px;margin:0} *{box-sizing:border-box} body{margin:0}
@@ -22,6 +22,7 @@ CSS = """
  -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .g{position:absolute;left:0;top:0;width:270px;height:1123px;background:var(--t);display:flex;flex-direction:column}
 .g>img{display:block;width:270px;height:392px;object-fit:cover;flex:none}
+.g .duo{flex:none;height:392px;display:flex;flex-direction:column;justify-content:space-between} .duo img{display:block;width:270px} .duo .det-img{flex:1;min-height:0;object-fit:cover;margin-bottom:4px}
 .gt{flex:1;padding:20px 24px 30px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:21px}
 .lab{font-weight:700;line-height:20px;color:var(--c);margin-bottom:3px} .rap{margin-bottom:5px}
 .cit{font-family:'Young Serif',serif;font-size:22px;line-height:29px;color:var(--c)} .src{font-size:12.5px;line-height:17px;margin-top:5px}
@@ -39,14 +40,25 @@ def nb(s):
     f = lambda t: re.sub(r" ([:;!?»%])", "\u00a0\\1", t).replace("« ", "«\u00a0")
     return "".join(p if p.startswith("<") else f(p) for p in re.split(r"(<[^>]+>)", s))
 
+def couleurs(o):
+    """La fiche a les couleurs de sa page sur le site : --c et --c-soft."""
+    html = open(os.path.join(RACINE, "humanite", o["rubrique"], slug + ".html"), encoding="utf-8").read()
+    return [re.search(rf"{v}:\s*(#[0-9a-fA-F]{{3,6}})", html).group(1) for v in ("--c", "--c-soft")]
+
 def page(o):
-    nom, c, t, cite = RUB[o["rubrique"]]
+    nom, cite = RUB[o["rubrique"]]
+    c, t = couleurs(o)
     img = "file://" + os.path.normpath(os.path.join(ICI, o["image"]))
+    if o.get("detail"):  # œuvre en largeur : un détail en grand, l'œuvre entière dessous
+        visuel = f'<div class="duo"><img class="det-img" src="file://{os.path.normpath(os.path.join(ICI, o["detail"]))}" alt=""><img src="{img}" alt=""></div>'
+    else:
+        visuel = f"""<img src="{img}" style="object-position:{o.get('cadrage', '50% 50%')}" alt="">"""
+    legende = f'<div class="src">{o["legende"]}</div>' if o.get("legende") else ""
     rap = "".join(f'<div class="rap"><b>{a}</b> : {b}</div>' for a, b in o["rapprocher"])
     det = "".join(f"<div><b>{a}</b>{b}</div>" for a, b in o["details"])
     ide = "".join(f'<div><span class="n">{i}</span><div><b>{a}.</b> {b}</div></div>' for i, (a, b) in enumerate(o["idees"], 1))
-    corps = nb(f"""<div class="p" style="--c:{c};--t:{t}"><div class="g"><img src="{img}" style="object-position:{o.get('cadrage', '50% 50%')}" alt=""><div class="gt">
-<div><b style="font-size:16px">{o['auteur']}, {o['date']}</b><br>{o['genre']}</div>
+    corps = nb(f"""<div class="p" style="--c:{c};--t:{t}"><div class="g">{visuel}<div class="gt">
+<div><b style="font-size:16px">{o['auteur']}, {o['date']}</b><br>{o['genre']}{legende}</div>
 <div><div class="lab">Le contexte</div>{o['contexte']}</div>
 <div><div class="cit">« {o['citation']} »</div><div class="src">{o['source']}</div></div>
 <div><div class="lab">À rapprocher</div>{rap}</div></div></div>
