@@ -280,7 +280,11 @@
           '<div class="st-b"><h3>D’où ils arrivent</h3><div class="st-barres" id="st-src"></div><p id="st-src-p"></p></div>' +
         '</div></section>' +
 
-      '<section class="st-sec" aria-labelledby="st-t5">' + h('st-t5', 5, 'À surveiller') +
+      '<section class="st-sec" aria-labelledby="st-t7">' + h('st-t7', 5, 'Qui sont les élèves : le questionnaire') +
+        '<div class="st-k" id="st-qz-k"></div><div class="st-trio" id="st-qz"></div>' +
+        '<p class="st-note">Depuis le 25 décembre 2026, quelle que soit la période choisie en haut. Seulement des totaux, sans les comptes administrateurs.</p></section>' +
+
+      '<section class="st-sec" aria-labelledby="st-t5">' + h('st-t5', 6, 'À surveiller') +
         '<div class="st-trio">' +
           '<div class="st-b" id="st-prem"></div>' +
           '<div class="st-b" id="st-404"></div>' +
@@ -307,9 +311,42 @@
     });
   }
 
+  /* ─── Questionnaire de bienvenue (questionnaire.js, supabase/questionnaire.sql) ─── */
+  var QZ = [
+    ['source', 'Comment ils ont connu le site', { ami: 'Un ami de prépa', prof: 'Un prof', tiktok: 'TikTok', instagram: 'Instagram', google: 'Google', ia: 'ChatGPT ou une autre IA', autre: 'Autrement' }],
+    ['annee', 'Leur année', { 1: '1re année', 2: '2e année', cube: 'Cube', lycee: 'Au lycée', autre: 'Prof ou parent' }],
+    ['envies', 'Ce qu’ils viennent chercher', { cours: 'Des cours clairs', actu: 'L’actualité expliquée', langues: 'Progresser en langues', flashcards: 'Des flashcards', cg: 'La culture générale', concours: 'Préparer les concours' }],
+    ['langues', 'Leurs langues', { anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand', autre: 'Une autre langue' }],
+    ['maths', 'Leurs maths', { appro: 'Maths approfondies', appli: 'Maths appliquées' }],
+    ['eco', 'HGG ou ESH', { hgg: 'HGG', esh: 'ESH' }]
+  ];
+  function chargerQuestionnaire() {
+    if (!Ad.statsQuestionnaire) return;
+    Ad.statsQuestionnaire().then(function (d) {
+      var rep = d.reponses || {}, T = d.termines || 0;
+      $('#st-qz-k').innerHTML = [['Ont terminé', nb(T), 'sur ' + nb(d.membres) + ' ' + pl(d.membres, 'membre') + ' (' + pc(T, d.membres) + NB + '%)'],
+        ['Ont commencé sans finir', nb(d.commences), 'leurs réponses comptent quand même'],
+        ['Pas encore répondu', nb(Math.max(0, d.membres - T - d.commences)), 'il leur sera proposé à leur prochaine visite']]
+        .map(function (x) { return '<div class="st-c"><span class="l">' + x[0] + '</span><b class="v">' + x[1] + '</b><span class="st-note">' + x[2] + '</span></div>'; }).join('');
+      $('#st-qz').innerHTML = QZ.map(function (q) {
+        var r = rep[q[0]] || {}, ids = Object.keys(q[2]), multi = q[0] === 'envies' || q[0] === 'langues';
+        var tot = ids.reduce(function (t, k) { return t + (r[k] || 0); }, 0);
+        if (q[0] !== 'annee') ids.sort(function (a, b) { return (r[b] || 0) - (r[a] || 0); });
+        return '<div class="st-b"><h3>' + q[1] + '</h3>' + (tot ? '<div class="st-barres">' + ids.map(function (k) {
+          return barre(q[2][k] + (multi ? '' : ' · ' + pc(r[k] || 0, tot) + NB + '%') +
+            (q[0] === 'langues' && k !== 'autre' ? ' · ' + nb((rep.lva || {})[k] || 0) + ' en LVA' : ''), r[k] || 0, multi ? T + (d.commences || 0) : tot, 'var(--accent)');
+        }).join('') + '</div>' + (multi ? '<p>' + (q[0] === 'envies' ? 'Trois' : 'Deux') + ' réponses possibles par élève.</p>' : '')
+          : '<div class="st-vide">Pas encore de réponse.</div>') + '</div>';
+      }).join('');
+    }).catch(function (e) {
+      $('#st-qz').innerHTML = '<div class="st-vide">Réponses indisponibles : ' + esc((e && e.message) || e) + '</div>';
+    });
+  }
+
   /* ─── Chargement ─── */
   function charger() {
     etat.charge = true;
+    chargerQuestionnaire();
     return chargerIndex().then(function () {
       if (!Ad.statsSite) throw new Error('auth.js trop ancien : recharge la page.');
       return Ad.statsSite(etat.jours, etat.public);
@@ -515,7 +552,7 @@
 
   function rendreEntonnoir(d) {
     var e = d.entonnoir || {}, o = e.ouvertes || 0;
-    $('#st-t6').textContent = '6 · Comment on passe de ' + nb(o) + ' à ' + nb(e.lectures);
+    $('#st-t6').textContent = '7 · Comment on passe de ' + nb(o) + ' à ' + nb(e.lectures);
     var passage = (e.passage || []).map(function (x) { return (PASSAGE[x.quoi] || x.quoi) + ' (' + nb(x.n) + ')'; });
     function ligne(n, txt, detail, coul) {
       return '<div><div><span>' + txt + '</span><span>' + detail + '</span></div><i style="width:' + (o ? Math.max(.6, 100 * n / o) : 0) + '%;background:' + coul + '"></i></div>';
