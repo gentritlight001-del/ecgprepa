@@ -110,7 +110,7 @@ IMAGES = {
            16: ACT + 'ouverture-oktoberfest-munich.webp', 17: ACT + 'previsions-economiques-relevees.webp',
            18: ACT + 'allemagne-mercedes-arret-investissements-2026.webp', 19: ACT + 'allemagne-dechets-nucleaires-bge-stockage-2026.webp',
            20: ACT + 'allemagne-bundestag-generaldebatte-haushalt-2027-2026.webp', 21: ACT + 'allemagne-france-merz-macron-moteurs-thermiques-2026.webp',
-           22: ACT + 'allemagne-sommet-ue-budget-merz-costa-2026.webp', 23: ACT + 'pistorius-defense.webp',
+           22: '../../../premiere_annee/hgg/chapitre-12/images/parlement-europeen.webp', 23: ACT + 'allemagne-bundeswehr-fin-drones-chinois-entrainement-2026.webp',
            24: ACT + 'allemagne-merz-asie-singapour-tokyo-seoul-2026.webp'},
     'at': {},
     'ch': {4: ACT + 'suisse-initiative-neutralite.webp', 7: ACT + 'suisse-glaciers-annee-catastrophique-2026.webp',
