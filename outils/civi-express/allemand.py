@@ -12,8 +12,8 @@ from espagnol import st5  # noqa: E402
 ACT = '../../../actualites/de/images/'
 DOSSIER = {'de': 'allemagne', 'at': 'autriche', 'ch': 'suisse'}
 DE = {'de': "l'Allemagne", 'at': "l'Autriche", 'ch': 'la Suisse'}
-SPANS = {'de': 7, 'at': 5, 'ch': 12}
-K = {'de': 6, 'at': 4, 'ch': 6}
+SPANS = {'de': 12, 'at': 6, 'ch': 6}
+K = {'de': 6, 'at': 4, 'ch': 4}
 COULEURS = {'de': ['#d6a21a', '#7a5a08'], 'at': ['#b8283a', '#6e1220'], 'ch': ['#2f6f9f', '#173d5e']}
 
 
