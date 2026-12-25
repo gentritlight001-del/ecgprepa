@@ -113,6 +113,8 @@ def humanite():
     for chemin in sorted(glob.glob(RACINE + 'humanite/cours-humanite/Cours/cours[0-9]*.html')):
         chemin = chemin[len(RACINE):]
         contenu = lire(chemin)
+        if 'content="noindex"' in contenu:  # ancienne adresse, page de renvoi
+            continue
         num = re.search(r'cours(\d+)\.html$', chemin).group(1)
         titre = re.sub(r'^Cours Humanité\s*·\s*', '', titre_page(contenu))
         yield {'t': 'humanite', 'rubrique': 'Humanité', 'meta': 'Cours ' + num, 'titre': titre,

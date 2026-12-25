@@ -39,9 +39,9 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "humanite",
 "rubrique": "Humanité",
-"meta": "Cours 5",
+"meta": "Cours 3",
 "titre": "Le privilège de l'humanité",
-"url": "humanite/cours-humanite/Cours/cours5.html",
+"url": "humanite/cours-humanite/Cours/cours3.html",
 "image": "humanite/cours-humanite/Cours/images/paradis-brueghel-rubens.webp",
 "date": "2026-12-24T21:05:32+00:00"
 },
@@ -84,9 +84,9 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "humanite",
 "rubrique": "Humanité",
-"meta": "Cours 3",
+"meta": "Cours 2",
 "titre": "Le devoir d'humanité",
-"url": "humanite/cours-humanite/Cours/cours3.html",
+"url": "humanite/cours-humanite/Cours/cours2.html",
 "image": "humanite/cours-humanite/Cours/images/samaritain-van-gogh.webp",
 "date": "2026-12-24T17:26:38+00:00"
 },
