@@ -2110,7 +2110,14 @@ propriétaire (règle « maquette d'abord », section 1).
     `neutralite_at`, images `autriche/images/`, `une={'de': 24, 'at': 4}`. À actualiser : passage de Babler à Marterbauer
     (janvier 2027), sondages sur le FPÖ, budget et prévisions, asile, présidentielle de 2028. Wikimedia a refusé la suite des
     téléchargements (« robot policy ») : ne pas insister ; Kickl, Haider, Vranitzky, Kreisky et le traité d'État restent sans photo.
-    La fiche 03 reprend des images de l'Allemagne et de l'HGG. Suisse : fiches pas encore écrites.
+    La fiche 03 reprend des images de l'Allemagne et de l'HGG. 
+    **Suisse, les 5 fiches « cours complet » en ligne** (25 décembre 2026, FR / DE) : modules `demdirecte_ch`, `neutralite_ch`,
+    `europe_ch`, `immigration_ch`, `economie_ch`, pages `suisse/la-democratie-directe-et-le-federalisme` (gratuite), `la-neutralite`,
+    `la-suisse-et-l-union-europeenne`, `l-immigration-et-les-frontaliers`, `l-economie-et-la-place-financiere` ; `une={…, 'ch': 5}`.
+    Aucune photo neuve : images d'articles du site et de chapitres (rien dans `suisse/images/`). À actualiser : Bilatérales III
+    (Conseil des États au printemps 2027, vote vers 2028), fonds propres d'UBS (Conseil national au printemps 2027), financement de
+    l'armée, élections du 24 octobre 2027, droits de douane américains, frontaliers (trimestriel OFS). Les pages de parlament.ch,
+    admin.ch, Blick et Republik répondent 403 à `curl` : les lire avec l'agent de lecture web.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Première fiche en ligne : « 25 ans après le 11-Septembre »** (6 décembre 2026, maquette validée par le propriétaire sur la toile, planches `Fiche911` EN et `Fiche911fr` FR) :
     `deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html` (images dans `sujets/images/`), page unique avec interrupteur EN / FR,

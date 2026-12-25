@@ -99,7 +99,9 @@ IMAGES = {
            24: ACT + 'allemagne-merz-asie-singapour-tokyo-seoul-2026.webp'},
     'at': {1: 'autriche/images/at-parlement2.webp', 2: 'autriche/images/at-demo-2025.webp',
            3: 'autriche/images/at-anschluss.webp', 4: 'autriche/images/at-hofburg.webp'},
-    'ch': {2: ACT + 'suisse-initiative-neutralite.webp', 3: ACT + 'suisse-bilaterales.webp'},
+    'ch': {1: ACT + 'suisse-parmelin-emir-qatar-visite-etat-2026.webp', 2: ACT + 'suisse-initiative-neutralite.webp',
+           3: ACT + 'suisse-bilaterales.webp', 4: '../../../actualites/monde/images/suisse-10-millions-non.webp',
+           5: '../../../Culture-Generale/images/nestle.webp'},
 }
 A = '../../../actualites/de/articles/'
 SUJETS = [
