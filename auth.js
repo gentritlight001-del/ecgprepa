@@ -923,6 +923,15 @@
        Utilisé par mails.js pour appeler la fonction d'envoi. */
     client: function () { return sb(); },
 
+    /* Questionnaire de bienvenue (questionnaire.js) : 'proposer' (une fois par membre) ou 'ouvrir' (menu du compte). */
+    questionnaire: function (action) {
+      if (window.ECGQuestionnaire) return window.ECGQuestionnaire[action]();
+      var s = document.createElement('script');
+      s.src = BASE + 'questionnaire.js';
+      s.onload = function () { if (window.ECGQuestionnaire) window.ECGQuestionnaire[action](); };
+      document.head.appendChild(s);
+    },
+
     isValidEmail: function (email) {
       return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(email || '').trim());
     },
@@ -1542,6 +1551,11 @@
     /* Statistiques par contenu et par compte, sans nom (supabase/statistiques-comptes.sql). */
     statsContenus: function (jours, public_) {
       return sb().then(function (c) { return T(c.rpc('stats_contenus', { p_jours: jours || 30, p_public: public_ || 'tous' })); });
+    },
+
+    /* Questionnaire de bienvenue : seulement des totaux (supabase/questionnaire.sql). */
+    statsQuestionnaire: function () {
+      return sb().then(function (c) { return T(c.rpc('stats_questionnaire')); });
     },
 
     codesAcces: function () {
@@ -2883,6 +2897,7 @@
     maths: '<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/>',
     nl: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     ab: '<path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18"/>',
+    pr: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     ct: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
     adm: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
     idee: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
@@ -2980,6 +2995,7 @@
         item('ecg-mes-nl', 'nl', 'Mes newsletters') +
         item('ecg-mes-themes', 'nl', 'Mes thèmes') : '') +
       '<div class="titre">Mon compte</div>' +
+      item('ecg-profil-eleve', 'pr', 'Mon profil d’élève', 'Année, parcours, langues') +
       item('ecg-newsletter', 'nl', 'Ma newsletter') +
       item('ecg-abonnement', 'ab', 'Mon abonnement', admin ? '' : 'Gratuit · Premium bientôt') +
       item('ecg-contact', 'ct', 'Contact') +
@@ -3021,6 +3037,7 @@
     wrap.querySelector('#ecg-langues').addEventListener('click', function () { location.href = BASE + 'premiere_annee/langues/index.html'; });
     wrap.querySelector('#ecg-favoris').addEventListener('click', function () { location.href = BASE + 'favoris.html'; });
     wrap.querySelector('#ecg-flashcards').addEventListener('click', function () { location.href = BASE + 'flashcards/index.html'; });
+    wrap.querySelector('#ecg-profil-eleve').addEventListener('click', function () { basculer(false); Auth.questionnaire('ouvrir'); });
     wrap.querySelector('#ecg-newsletter').addEventListener('click', function () { location.href = BASE + 'newsletter.html'; });
     wrap.querySelector('#ecg-abonnement').addEventListener('click', function () { location.href = BASE + 'abonnement.html'; });
 
@@ -3155,4 +3172,19 @@
     if (s && !/\/contact\.html$/.test(location.pathname)) s.href = '/contact.html?motif=erreur&page=' + encodeURIComponent(location.pathname);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pied); else pied();
+})();
+
+/* Questionnaire de bienvenue (questionnaire.js, table Supabase « questionnaire ») : proposé une fois à chaque membre, sur les
+   grandes pages d'accueil seulement (jamais pendant la lecture d'un cours ou d'un article). ecg-annee : l'année de l'élève,
+   qui passe en premier dans cours-ecg.html. */
+(function () {
+  'use strict';
+  var p = decodeURIComponent(location.pathname).toLowerCase().replace(/\.html$/, '').replace(/\/index$/, '/');
+  if (!/^\/(|cours-ecg|concours|humanite|culture-generale|actualites\/actualites|favoris|nouveautes)$/.test(p)) return;
+  document.addEventListener('ecg:pret', function () { if (window.ECGAuth && ECGAuth.questionnaire) ECGAuth.questionnaire('proposer'); });
+  if (p !== '/cours-ecg') return;
+  var trier = function () {
+    try { var d = document.getElementById('deuxieme'); if (d && /^(2|cube)$/.test(localStorage.getItem('ecg-annee') || '') && ECGAuth.current()) d.style.order = '-1'; } catch (e) { /* stockage indisponible */ }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trier); else trier();
 })();
