@@ -2065,6 +2065,14 @@ propriétaire (règle « maquette d'abord », section 1).
     d'apprentissage (BIBB, décembre), cotisation maladie. Wikimedia a refusé tous les téléchargements (429) : aucune photo neuve,
     seulement des images déjà sur le site et des cartes de texte ; des photos propres à ces fiches restent à ajouter si le
     propriétaire le demande.
+    **Allemagne, fiches 16 à 20 « cours complet » en ligne** (25 décembre 2026, Premium, FR / DE) : modules `medias_de`,
+    `modeleeco_de`, `auto_de`, `energie_de`, `dette_de` (pages `les-medias-et-la-culture`, `le-modele-economique-allemand`,
+    `l-industrie-automobile`, `la-transition-energetique`, `la-dette-et-le-frein-a-l-endettement`) ; `une={'de': 20}`. Base : anciens
+    chapitres `civi-de-7, 8, 9 et 20`, articles du site et recherches. Périmètres : les médias (16) du Spiegel à la redevance et à la
+    Saxe-Anhalt ; le modèle économique (17) structure, Mittelstand et chocs, sans la crise industrielle de 2026 en détail ; l'automobile
+    (18) ; la transition énergétique (19) ; la dette (20). À actualiser : jugement de Karlsruhe sur la redevance (début 2027),
+    résiliation des traités de radiodiffusion en Saxe-Anhalt, échéance de 2035 au Conseil de l'Union, réforme du frein à l'endettement,
+    budget 2028. Aucune photo neuve (Wikimedia refuse les téléchargements) : images du site et cartes de texte.
   - Planche d'ensemble : « Les sujets de civilisation · 5 pays, 114 fiches » (`project/Listes.dc.html`, ancien classement par priorité).
   - **Première fiche en ligne : « 25 ans après le 11-Septembre »** (6 décembre 2026, maquette validée par le propriétaire sur la toile, planches `Fiche911` EN et `Fiche911fr` FR) :
     `deuxieme_annee/langues/anglais/sujets/25-ans-apres-le-11-septembre.html` (images dans `sujets/images/`), page unique avec interrupteur EN / FR,
