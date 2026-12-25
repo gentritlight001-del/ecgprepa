@@ -1,0 +1,212 @@
+"""Cours complet « L'industrie automobile » (fiche 18 de l'Allemagne), contenu bilingue (fr, de).
+
+Construit par `python3 outils/civi-express/cours/bati.py auto_de`. Base : ancien chapitre civi-de-8 (historique git),
+articles du site (Mercedes, Ford, IG Metall, Merz-Macron, crise automobile) et recherches de décembre 2026 (Destatis : emplois du
+secteur fin juin 2026 ; KBA : immatriculations de novembre 2026 ; vote du Parlement européen du 15 décembre 2026).
+"""
+IM = 'images/'
+A = '../../../../actualites/de/images/'
+
+META = dict(fichier='l-industrie-automobile', langue='allemand', dossier='allemagne', fil=('Allemagne', "L'automobile"),
+  titre=("L'industrie automobile · Civilisation germanophone", "Die Autoindustrie · Landeskunde"),
+  og="L'industrie automobile", photo=A + 'allemagne-mercedes-arret-investissements-2026.webp', pays='Allemagne', accent='#3f4a57', gauche=3,
+  desc=("Cours complet sur l'automobile allemande : de Benz à Volkswagen, la mondialisation, le Dieselgate, l'électrique, la Chine et la "
+        "crise de 2026, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=50,
+  kick=('Civilisation germanophone · Allemagne · Fiche 18', 'Landeskunde · Deutschland · Blatt 18'),
+  h1=("L'industrie<br>automobile", 'Die<br>Autoindustrie'),
+  chapo=("Née en Allemagne, l'automobile y est bien plus qu'une industrie : un <strong>symbole national</strong>. Volkswagen, Mercedes et BMW ont conquis le monde. Mais le <strong>Dieselgate</strong>, la voiture électrique, la <strong>concurrence chinoise</strong> et les droits de douane ébranlent ce modèle, et avec lui des centaines de milliers d'emplois.",
+         "Das Auto wurde in Deutschland erfunden und ist dort mehr als eine Branche: ein <strong>nationales Symbol</strong>. VW, Mercedes und BMW haben die Welt erobert. Doch <strong>Dieselskandal</strong>, Elektroauto, <strong>Konkurrenz aus China</strong> und Zölle erschüttern das Modell und damit Hunderttausende Arbeitsplätze."),
+  quote=("« L'avance par la <span style=\"white-space: nowrap\">technique. »</span>",
+         "„Vorsprung durch <span style=\"white-space: nowrap\">Technik.“</span>"),
+  qsrc=("Slogan du constructeur Audi, depuis 1971", "Werbeslogan von Audi seit 1971"),
+  img=A + 'allemagne-mercedes-arret-investissements-2026.webp',
+  alt=("L'étoile de Mercedes-Benz dans un hall d'exposition", "Der Mercedes-Stern in einer Messehalle"),
+  cap=("L'étoile de Mercedes, l'un des emblèmes de l'industrie allemande.", "Der Mercedes-Stern, ein Wahrzeichen der deutschen Industrie."),
+  ess=(("L'essentiel en 3 idées", 'Das Wichtigste in 3 Punkten'), [
+    (("Un pays de l'auto", "Autoland"), ("Invention, mythe national et grand employeur.", "Erfindung, nationaler Mythos und großer Arbeitgeber.")),
+    (("Des chocs en série", "Schock um Schock"), ("Diesel truqué, électrique, Chine, droits de douane.", "Betrugsdiesel, Elektroauto, China und Zölle.")),
+    (("Une bataille sociale", "Ein sozialer Kampf"), ("Plans de suppression d'emplois et accords avec l'IG Metall.", "Stellenabbau und Abkommen mit der IG Metall.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("Une invention devenue mythe", "Eine Erfindung wird zum Mythos"),
+  subs=[
+    (("1886, la première automobile", "1886: das erste Automobil"),
+     ["En 1886, <strong>Carl Benz</strong> dépose à Mannheim le brevet d'un véhicule à trois roues et à moteur à essence, souvent considéré comme la première automobile. À la même époque, <strong>Gottlieb Daimler</strong> et Wilhelm Maybach construisent leur voiture près de Stuttgart. Cette rencontre entre ateliers, ingénieurs et capitaux fait du sud-ouest de l'Allemagne l'un des berceaux de l'industrie mondiale.",
+      "1886 meldet <strong>Carl Benz</strong> in Mannheim das Patent für ein dreirädriges Fahrzeug mit Benzinmotor an, oft als erstes Automobil bezeichnet. Zur selben Zeit bauen <strong>Gottlieb Daimler</strong> und Wilhelm Maybach bei Stuttgart ihren Wagen. Werkstätten, Ingenieure und Kapital machen den deutschen Südwesten zu einer Wiege der Weltindustrie."]),
+    (("Bertha Benz et Rudolf Diesel", "Bertha Benz und Rudolf Diesel"),
+     ["En 1888, <strong>Bertha Benz</strong> parcourt sans prévenir une centaine de kilomètres de Mannheim à Pforzheim avec ses fils : elle prouve que la voiture fonctionne et lui fait une publicité inattendue. Quelques années plus tard, Rudolf Diesel met au point le moteur qui porte son nom, sobre et puissant. Ces deux noms rappellent que l'invention a aussi été une affaire d'audace.",
+      "1888 fährt <strong>Bertha Benz</strong> mit ihren Söhnen ohne Ankündigung rund hundert Kilometer von Mannheim nach Pforzheim: Sie beweist, dass der Wagen taugt, und macht beste Werbung. Wenige Jahre später entwickelt Rudolf Diesel den nach ihm benannten, sparsamen und starken Motor. Beide Namen erinnern daran, dass Erfinden auch Mut braucht."]),
+    (("Une culture de l'automobile", "Eine Autokultur"),
+     ["La voiture fait partie de l'identité du pays : on parle d'<strong>Autoland</strong>. Les autoroutes, où de longs tronçons n'ont pas de limitation de vitesse, et le label « Made in Germany » nourrissent cette fierté. Cela explique la sensibilité politique du sujet : interdire le moteur à combustion, limiter la vitesse ou restreindre le diesel déclenche des débats vifs, bien au-delà de l'écologie.",
+      "Das Auto gehört zur Identität: Man spricht vom <strong>Autoland</strong>. Autobahnen, auf denen lange Strecken kein Tempolimit haben, und das Siegel „Made in Germany“ nähren den Stolz. Deshalb ist das Thema so heikel: Ein Verbrennerverbot, ein Tempolimit oder Fahrverbote für Diesel lösen heftige Debatten aus, weit über die Umwelt hinaus."]),
+  ],
+  side=[
+    ('texte', ("Les grandes marques", "Die großen Marken"),
+       [("Mercedes-Benz : fusion de Daimler et Benz en 1926.", "Mercedes-Benz: Fusion von Daimler und Benz 1926."),
+        ("BMW : fondée à Munich en 1916.", "BMW: 1916 in München gegründet."),
+        ("Audi : héritière de l'Auto Union de 1932.", "Audi: Erbin der Auto Union von 1932."),
+        ("Porsche : première voiture de sport en 1948.", "Porsche: erster Sportwagen 1948.")],
+       ('Toujours là', 'Bis heute')),
+    ('texte', ('Les régions de l\'auto', 'Die Autoregionen'),
+       [("Stuttgart : Mercedes, Porsche, Bosch.", "Stuttgart: Mercedes, Porsche, Bosch."),
+        ("Munich et Ingolstadt : BMW et Audi.", "München und Ingolstadt: BMW und Audi."),
+        ("Wolfsburg : Volkswagen.", "Wolfsburg: Volkswagen.")],
+       ('', '')),
+  ],
+  ret=("Inventée en Allemagne, la voiture y est devenue un symbole national de compétence et de liberté.",
+       "In Deutschland erfunden, wurde das Auto zum nationalen Symbol für Können und Freiheit."),
+),
+dict(
+  t=("Volkswagen, du nazisme au miracle", "VW: von der NS-Zeit zum Wirtschaftswunder"),
+  subs=[
+    (("La « voiture du peuple » nazie", "Der Volkswagen der Nazis"),
+     ["Le régime nazi lance les autoroutes et le projet d'une <strong>voiture du peuple</strong>, conçue par Ferdinand Porsche. Des ménages épargnent pour l'acheter, mais aucune voiture ne leur est livrée : l'usine de Wolfsburg, commencée en 1938, sert à la production militaire avec des <strong>travailleurs forcés</strong>. Plusieurs constructeurs ont fait de même ; leur passé n'a été étudié que bien plus tard.",
+      "Das NS-Regime baut Autobahnen und plant einen <strong>Volkswagen</strong>, den Ferdinand Porsche konstruiert. Viele sparen darauf, geliefert wird keiner: Das 1938 begonnene Werk in Wolfsburg produziert Rüstungsgüter mit <strong>Zwangsarbeitern</strong>. Auch andere Hersteller taten das; erst viel später wurde ihre Vergangenheit erforscht."]),
+    (("La Coccinelle, symbole du miracle", "Der Käfer als Symbol"),
+     ["Après 1945, les Britanniques relancent l'usine, puis Heinrich Nordhoff la dirige. La <strong>Coccinelle</strong> devient le symbole de la prospérité retrouvée : une voiture simple, solide, abordable, exportée jusqu'aux États-Unis. Elle est produite à plus de 21 millions d'exemplaires jusqu'en 2003. Des générations de familles allemandes ont découvert avec elle les vacances en voiture.",
+      "Nach 1945 bringen die Briten das Werk wieder in Gang, dann leitet es Heinrich Nordhoff. Der <strong>Käfer</strong> wird zum Symbol des neuen Wohlstands: einfach, robust, bezahlbar, sogar in die USA exportiert. Bis 2003 werden mehr als 21 Millionen Stück gebaut. Viele Familien fuhren mit ihm zum ersten Mal in den Urlaub."]),
+    (("Une entreprise à part", "Ein besonderes Unternehmen"),
+     ["Depuis la loi VW de 1960, le Land de <strong>Basse-Saxe</strong>, actionnaire, dispose d'une minorité de blocage. Avec la cogestion, les salariés pèsent lourd au conseil de surveillance. Ce mélange de capital privé, de pouvoir public et de syndicats favorise le compromis, mais il complique les réformes : fermer une usine ou supprimer des postes devient un sujet politique.",
+      "Seit dem VW-Gesetz von 1960 hat das Land <strong>Niedersachsen</strong> als Aktionär eine Sperrminorität. Mit der Mitbestimmung haben die Beschäftigten im Aufsichtsrat viel Gewicht. Diese Mischung aus Privatkapital, Staat und Gewerkschaften fördert Kompromisse, macht aber Reformen schwer: Jede Werksschließung wird zur Staatsaffäre."]),
+  ],
+  side=[
+    ('fig', IM + 'rda-trabant.webp', ("Des voitures Trabant sur une route", "Trabant-Autos auf einer Straße"),
+       ("À l'Est, la Trabant : l'autre voiture populaire de l'Allemagne divisée.", "Im Osten der Trabant: der andere Volkswagen des geteilten Landes.")),
+    ('texte', ('La Coccinelle après 1945', 'Der Käfer nach 1945'),
+       [('1949 : premières exportations vers les États-Unis.', '1949: erste Exporte in die USA.'),
+        ('1972 : le record de la Ford T est battu.', '1972: Rekord des Ford Modell T gebrochen.'),
+        ('1974 : la Golf prend le relais.', '1974: Der Golf löst den Käfer ab.'),
+        ('2003 : la dernière sort de l\'usine de Puebla, au Mexique.', '2003: Der letzte Käfer läuft in Puebla (Mexiko) vom Band.')],
+       ('Repères', 'Eckdaten')),
+  ],
+  ret=("Volkswagen porte à la fois la mémoire du nazisme, le mythe du miracle et un partage du pouvoir unique.",
+       "Volkswagen trägt die NS-Vergangenheit, den Wunder-Mythos und eine einzigartige Machtverteilung."),
+),
+dict(
+  t=("Un pilier mondialisé", "Eine globale Schlüsselbranche"),
+  subs=[
+    (("Le pari du haut de gamme", "Das Premium-Modell"),
+     ["Les constructeurs allemands vendent surtout des voitures de <strong>qualité</strong> et de prestige : ce positionnement permet des prix élevés qui compensent des salaires et une énergie chers. Volkswagen mise aussi sur le volume avec la Golf ou la Passat, tout en possédant des marques comme Audi ou Porsche. Des milliers de fournisseurs, comme Bosch ou ZF, complètent cette chaîne.",
+      "Deutsche Hersteller verkaufen vor allem <strong>Qualität</strong> und Prestige: Das erlaubt hohe Preise, die teure Löhne und Energie ausgleichen. Volkswagen setzt mit Golf und Passat auch auf Masse und besitzt Marken wie Audi oder Porsche. Dahinter steht eine lange Lieferkette mit Tausenden Zulieferern wie Bosch oder ZF, die Teile und Technik liefern."]),
+    (("Produire dans le monde", "Weltweit produzieren"),
+     ["Volkswagen arrive en <strong>Chine</strong> dès 1984 avec une coentreprise à Shanghai ; BMW et Mercedes ouvrent des usines aux États-Unis dans les années 1990. La Chine devient pendant trente ans une source majeure de ventes et de profits. Les marques allemandes fabriquent désormais plus de voitures hors du pays qu'en Allemagne : la croissance se joue ailleurs.",
+      "Schon 1984 geht Volkswagen mit einem Joint Venture in Shanghai nach <strong>China</strong>; BMW und Mercedes bauen in den 1990ern Werke in den USA. China wird dreißig Jahre lang eine Hauptquelle von Absatz und Gewinn. Die deutschen Marken bauen heute mehr Autos im Ausland als daheim: Das Wachstum findet also immer häufiger weit weg von den deutschen Werken statt."]),
+    (("Un poids considérable", "Ein großes Gewicht"),
+     ["L'automobile est le premier produit d'<strong>exportation</strong> du pays et l'une de ses plus grandes industries. Des régions entières en dépendent : quand une usine ou un fournisseur ferme, commerces, artisans et communes souffrent aussi. C'est pourquoi chaque difficulté du secteur devient une affaire nationale, suivie de près par le chancelier et les ministres-présidents des Länder concernés.",
+      "Das Auto ist das wichtigste <strong>Exportgut</strong> und eine der größten Industrien des Landes. Ganze Regionen hängen davon ab: Schließt ein Werk oder Zulieferer, leiden auch Läden, Handwerk und Kommunen. Deshalb wird jede Krise der Branche zur nationalen Frage, die der Kanzler und die Ministerpräsidenten der betroffenen Länder sehr genau verfolgen."]),
+  ],
+  side=[
+    ('fig', A + 'crise-automobile.webp', ("Une usine Volkswagen et son parking rempli de voitures", "Ein VW-Werk mit vollem Parkplatz"),
+       ("Une usine Volkswagen : des villes entières vivent de l'automobile.", "Ein VW-Werk: Ganze Städte leben vom Auto.")),
+    ('lignes', ("Emplois dans l'automobile", "Beschäftigte in der Autoindustrie"),
+       [(("Fin juin 2025", "Ende Juni 2025"), "733 800", 100, '#1f4e96'), (("Fin juin 2026", "Ende Juni 2026"), "691 500", 94, '#b3282d')],
+       ("Destatis, plus bas depuis 2005", "Destatis, Tiefstand seit 2005")),
+    ('texte', ("La production", "Die Produktion"),
+       [("Environ 4,15 millions de voitures fabriquées en Allemagne en 2025.", "Rund 4,15 Millionen Pkw wurden 2025 in Deutschland gebaut.")],
+       ('VDA', 'VDA')),
+  ],
+  ret=("Puissante et mondialisée, l'automobile reste vitale pour l'emploi mais dépend de marchés lointains.",
+       "Global und mächtig, bleibt die Branche für Jobs zentral, hängt aber an fernen Märkten."),
+),
+dict(
+  t=("Le Dieselgate, la confiance brisée", "Der Dieselskandal"),
+  subs=[
+    (("Une fraude à grande échelle", "Ein Betrug im großen Stil"),
+     ["En septembre 2015, les autorités américaines révèlent que Volkswagen a équipé des millions de diesels d'un <strong>logiciel truqueur</strong> : il reconnaît les tests en laboratoire et réduit alors les émissions, bien plus élevées sur la route. Le groupe avoue, environ onze millions de véhicules sont concernés et son patron démissionne quelques jours plus tard.",
+      "Im September 2015 enthüllen US-Behörden, dass Volkswagen Millionen Dieselautos mit einer <strong>Betrugssoftware</strong> ausgestattet hat: Sie erkennt Labortests und senkt dann die Abgase, die auf der Straße viel höher sind. Der Konzern gesteht, rund elf Millionen Fahrzeuge sind betroffen, und der Konzernchef muss wenige Tage später unter dem öffentlichen Druck zurücktreten."]),
+    (("Une facture très lourde", "Eine sehr hohe Rechnung"),
+     ["Amendes, rappels et indemnisations coûtent au groupe des <strong>dizaines de milliards d'euros</strong>. D'autres constructeurs sont mis en cause, des actions en justice se multiplient, et des villes comme Hambourg ou Stuttgart interdisent l'accès à certains vieux diesels. Des dirigeants sont poursuivis. L'affaire montre que la technologie vantée comme propre ne tenait pas ses promesses.",
+      "Bußgelder, Rückrufe und Entschädigungen kosten den Konzern <strong>zweistellige Milliardensummen</strong>. Auch andere Hersteller geraten ins Visier, Klagen häufen sich, und Städte wie Hamburg oder Stuttgart sperren ältere Diesel aus. Manager werden angeklagt. Die als sauber beworbene Technik hielt also nicht, was die Werbung den Käufern jahrelang versprochen hatte."]),
+    (("Une confiance abîmée", "Vertrauen beschädigt"),
+     ["Le « Made in Germany » reposait sur la fiabilité technique : le scandale l'entame. Il montre aussi la <strong>proximité</strong> entre l'industrie, les responsables politiques et les organismes de contrôle, et l'attachement au diesel a sans doute retardé la voiture électrique. Volkswagen change alors de stratégie et lance une gamme de véhicules électriques.",
+      "„Made in Germany“ beruhte auf technischer Verlässlichkeit: Der Skandal hat das Siegel angekratzt. Er zeigt auch die <strong>Nähe</strong> zwischen Industrie, Politik und Prüfstellen, und die Treue zum Diesel hat das Elektroauto wohl verzögert. Volkswagen wechselt daraufhin die Strategie und kündigt eine ganze Familie von Elektroautos an."]),
+  ],
+  side=[
+    ('texte', ('Les suites judiciaires', 'Die juristischen Folgen'),
+       [('2017 : aux États-Unis, VW plaide coupable et paie 4,3 milliards de dollars d\'amende pénale et civile.', '2017: VW bekennt sich in den USA schuldig und zahlt 4,3 Milliarden Dollar.'),
+        ('2018 : le patron d\'Audi, Rupert Stadler, est arrêté.', '2018: Audi-Chef Rupert Stadler wird verhaftet.'),
+        ('2025 : à Brunswick, des anciens cadres de VW sont condamnés.', '2025: Das Landgericht Braunschweig verurteilt frühere VW-Manager.')],
+       ('Des années de procès', 'Jahre vor Gericht')),
+    ('fig', A + 'allemagne-spritpreisdeckel-plafond-prix-carburants-2026.webp', ("Des voitures à une station-service au crépuscule", "Autos an einer Tankstelle in der Dämmerung"),
+       ("Une station-service allemande : le diesel et l'essence restent présents.", "Eine deutsche Tankstelle: Diesel und Benzin prägen weiter den Alltag.")),
+  ],
+  ret=("Le Dieselgate a coûté très cher et abîmé l'image allemande, tout en accélérant le virage électrique.",
+       "Der Dieselskandal war teuer und schadete dem Ruf, beschleunigte aber die Elektrowende."),
+),
+dict(
+  t=("La bascule vers l'électrique", "Die Elektrowende"),
+  subs=[
+    (("Un marché qui décolle par à-coups", "Ein sprunghafter Markt"),
+     ["La voiture électrique a d'abord été soutenue par des primes, supprimées brutalement fin 2023 : les ventes ont chuté. Elles repartent nettement en 2026, avec de nouvelles aides. Ces à-coups montrent que la demande dépend beaucoup des <strong>prix</strong>, des bornes de recharge et des décisions publiques. Pour les constructeurs, investir sans visibilité est très risqué.",
+      "Elektroautos wurden zunächst mit Prämien gefördert, die Ende 2023 abrupt endeten: Die Verkäufe brachen ein. 2026 ziehen sie deutlich an, auch dank neuer Förderung. Dieses Auf und Ab zeigt, wie stark die Nachfrage vom <strong>Preis</strong>, von Ladesäulen und von der Politik abhängt. Für die Hersteller ist Investieren ohne Planungssicherheit riskant."]),
+    (("La Chine, concurrent redoutable", "China als Rivale"),
+     ["Les constructeurs chinois, comme <strong>BYD</strong>, proposent des voitures électriques bien moins chères, soutenues par leur État. En Chine, les marques allemandes reculent face à ces rivaux locaux ; en Europe, l'Union a imposé des droits supplémentaires en 2024. Berlin, qui craint des représailles contre ses exportations, hésite souvent devant un protectionnisme trop fort.",
+      "Chinesische Hersteller wie <strong>BYD</strong> bieten, staatlich gestützt, viel billigere Elektroautos an. In China verlieren die deutschen Marken an diese Rivalen; in Europa hat die EU 2024 Zusatzzölle verhängt. Berlin fürchtet Gegenmaßnahmen gegen die eigenen Exporte und zögert oft bei allzu viel Protektionismus."]),
+    (("Logiciels et batteries", "Software und Batterien"),
+     ["Une voiture électrique contient moins de pièces mécaniques mais plus d'<strong>électronique</strong>, de logiciels et de batteries, des domaines où l'Allemagne est moins avancée. Les retards chez Volkswagen l'ont montré. De nombreux fournisseurs spécialisés dans le moteur thermique doivent se reconvertir ou disparaître : la valeur se déplace hors de leurs ateliers.",
+      "Ein Elektroauto hat weniger Mechanik, aber mehr <strong>Elektronik</strong>, Software und Batterien, wo Deutschland weniger stark ist. Die Verzögerungen bei VW haben es gezeigt. Viele Zulieferer, die auf den Verbrenner spezialisiert sind, müssen umsteuern oder aufgeben: Die Wertschöpfung wandert aus ihren Werkstätten ab."]),
+  ],
+  side=[
+    ('lignes', ("Part des voitures 100 % électriques", "Anteil reiner Elektroautos"),
+       [(("Novembre 2025", "November 2025"), "22,2 %", 58, '#9db4de'), (("Janv.-nov. 2026", "Jan.–Nov. 2026"), "29,1 %", 77, '#1f4e96'), (("Novembre 2026", "November 2026"), "38,0 %", 100, '#1f6b4a')],
+       ("KBA, voitures neuves en Allemagne", "KBA, Neuzulassungen")),
+    ('fig', A + 'allemagne-mercedes-igmetall-accord-sites-7-milliards-2026.webp', ("Le capot d'une Mercedes électrique EQS", "Die Front eines elektrischen Mercedes EQS"),
+       ("La Mercedes EQS, grande berline entièrement électrique et vitrine technologique du constructeur de Stuttgart, face aux nouveaux rivaux venus de Chine.", "Der Mercedes EQS, die große Elektrolimousine und das technische Aushängeschild des Herstellers.")),
+  ],
+  ret=("L'électrique progresse, mais la Chine, les logiciels et les batteries déplacent le centre de gravité.",
+       "Die E-Mobilität wächst, doch China, Software und Batterien verschieben das Gewicht."),
+),
+dict(
+  t=("La crise sociale et politique", "Die soziale und politische Krise"),
+  subs=[
+    (("Des suppressions de postes massives", "Massiver Stellenabbau"),
+     ["Fin 2024, un accord chez Volkswagen prévoit 35 000 suppressions de postes en Allemagne d'ici 2030, sans licenciements secs. En 2026, d'autres annonces suivent chez les constructeurs et leurs fournisseurs. Aux causes internes (retards, coûts) s'ajoutent la concurrence chinoise et les <strong>droits de douane</strong> américains. L'IG Metall mobilise massivement dans tout le pays.",
+      "Ende 2024 sieht ein Abkommen bei VW den Abbau von 35 000 Stellen in Deutschland bis 2030 vor, ohne betriebsbedingte Kündigungen. 2026 folgen weitere Ankündigungen bei Herstellern und Zulieferern. Zu internen Ursachen (Rückstände, Kosten) kommen Chinas Konkurrenz und US-<strong>Zölle</strong>. Die IG Metall mobilisiert bundesweit."]),
+    (("Des accords arrachés", "Erkämpfte Abkommen"),
+     ["Chez Mercedes, un accord signé en décembre 2026 écarte toute fermeture d'usine et promet 7 milliards d'euros d'investissements. Ford, lui, arrêtera la production de voitures à Cologne à la mi-2028. Le <strong>dialogue social</strong> allemand limite les casses, mais ne garantit plus le maintien de tous les sites : les salariés obtiennent des délais plus que des garanties.",
+      "Bei Mercedes schließt ein Abkommen im Dezember 2026 jede Werksschließung aus und sagt 7 Milliarden Euro Investitionen zu. Ford dagegen beendet Mitte 2028 die Autoproduktion in Köln. Die <strong>Sozialpartnerschaft</strong> mildert die Härten, sichert aber nicht mehr alle Standorte: Die Belegschaften gewinnen eher Zeit als Garantien."]),
+    (("Bruxelles assouplit le cap", "Brüssel lockert den Kurs"),
+     ["L'Union avait décidé qu'à partir de 2035 les voitures neuves n'émettraient plus de CO₂. Merz et Macron se sont accordés pour l'assouplir et, le 15 décembre 2026, le Parlement européen a voté une <strong>baisse de 95 %</strong> au lieu de 100. Les États membres doivent encore trancher. L'écologie, l'emploi et la compétitivité s'opposent ici de front.",
+      "Die EU wollte, dass Neuwagen ab 2035 kein CO₂ mehr ausstoßen. Merz und Macron einigten sich auf eine Lockerung, und am 15. Dezember 2026 stimmte das EU-Parlament für <strong>95 statt 100 Prozent</strong> Minderung. Die Mitgliedstaaten müssen noch entscheiden. Klima, Jobs und Wettbewerbsfähigkeit prallen hier aufeinander."]),
+  ],
+  side=[
+    ('fig', A + 'allemagne-ford-cologne-fin-production-2028.webp', ("Le logo Ford sur la façade d'un bâtiment", "Das Ford-Logo an einer Fassade"),
+       ("Ford quittera la production de voitures à Cologne en 2028, avec 2 300 emplois supprimés.", "Ford beendet 2028 die Autoproduktion in Köln, 2 300 Stellen fallen weg.")),
+    ('fig', A + 'allemagne-france-merz-macron-moteurs-thermiques-2026.webp', ("Emmanuel Macron et Friedrich Merz à la tribune", "Emmanuel Macron und Friedrich Merz am Rednerpult"),
+       ("Octobre 2026 : Paris et Berlin s'entendent pour assouplir la règle de 2035.", "Oktober 2026: Paris und Berlin einigen sich auf eine Lockerung der Regel für 2035.")),
+  ],
+  ret=("La crise pose une question politique : jusqu'où protéger les emplois sans freiner la transition ?",
+       "Die Krise stellt eine politische Frage: Wie weit Jobs schützen, ohne den Wandel zu bremsen?"),
+),
+]
+
+MOTS = [('die Autoindustrie', "l'industrie automobile"), ('der Zulieferer', 'le fournisseur'),
+        ('der Verbrenner', 'le moteur thermique'), ('das Elektroauto', 'la voiture électrique'),
+        ('der Abgasskandal', 'le scandale des émissions'), ('der Standort', 'le site de production'),
+        ('der Stellenabbau', 'les suppressions de postes'), ('die Ladesäule', 'la borne de recharge'),
+        ('die Belegschaft', 'les salariés (d\'une entreprise)'), ('das Tempolimit', 'la limitation de vitesse')]
+
+ARTICLE = dict(href='../../../../actualites/de/articles/allemagne-mercedes-igmetall-accord-sites-7-milliards-2026.html',
+  img=A + 'allemagne-mercedes-igmetall-accord-sites-7-milliards-2026.webp',
+  alt=("Image de l'article sur l'accord Mercedes", "Bild zum Artikel über das Mercedes-Abkommen"),
+  meta=("Allemagne · Décembre 2026", "Deutschland · Dezember 2026"),
+  titre=("Mercedes et IG Metall : aucune usine fermée", "Mercedes und IG Metall: kein Werk geschlossen"),
+  resume=("Un accord exclut les fermetures et annonce <strong>7 milliards d'euros</strong> d'investissements.",
+          "Ein Abkommen schließt Werksschließungen aus und nennt <strong>7 Milliarden Euro</strong> Investitionen."))
+
+SOURCES = [
+  (("14 août 2026", "14. August 2026"), 'Destatis', '#e3eefb', '#1d4fa0',
+   ("Les emplois du secteur au plus bas depuis 2005 (en allemand).", "Die Beschäftigung der Branche auf dem Tiefstand seit 2005."),
+   'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/08/PD26_N057_42.html', ("Destatis : ouvrir la source", "Destatis: Quelle öffnen")),
+  (("15 décembre 2026", "15. Dezember 2026"), 'euronews', '#fbe9ea', '#a3232a',
+   ("Le vote du Parlement européen sur l'échéance de 2035 (en allemand).", "Die Abstimmung des EU-Parlaments zu 2035."),
+   'https://de.euronews.com/2026/12/15/eu-parlament-kippt-faktisches-verbrenner-aus-2035', ("euronews : ouvrir la source", "euronews: Quelle öffnen")),
+  (("3 décembre 2026", "3. Dezember 2026"), 'GoingElectric', '#dff1ee', '#0b6158',
+   ("Les immatriculations de novembre 2026 en Allemagne (en allemand).", "Die Neuzulassungen im November 2026."),
+   'https://www.goingelectric.de/2026/12/03/news/neuzulassungen-november-2026/', ("GoingElectric : ouvrir la source", "GoingElectric: Quelle öffnen")),
+]
