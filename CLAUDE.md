@@ -1391,7 +1391,7 @@ Contenu dans `outils/fiche-oeuvre/<slug>.json` (copier `le-cri.json`, garder les
 regarder). À gauche : image pleine largeur, auteur, date, genre, contexte, citation, 2 œuvres à rapprocher ; à droite : phrase clé, « En bref »,
 4 détails / scènes / passages à citer, 3 idées, « Dans une copie » (« Pour commencer », « Pour argumenter »). But : être réutilisable
 directement dans une copie. **Refusés** : liste de sujets, « piège » ou « à éviter », « Pour conclure », ligne « Repère », page trop vide ou trop
-remplie. **Couleur : celle de la page de l'œuvre sur le site** (demande du propriétaire, 25 décembre 2026 ; `--c` et `--c-soft`, lues par le script), jamais une couleur par rubrique. Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
+remplie. **Couleur : celle de la page de l'œuvre sur le site** (demande du propriétaire, 25 décembre 2026 ; `--c` et `--c-soft`, lues par le script), jamais une couleur par rubrique. **Pied de page sur toutes les fiches, œuvres et auteurs** (validé le 25 décembre 2026) : « Thème : L’Humanité » à gauche, « ecg-prepa.fr » à droite (`.pied` de `generer.py`). Contenu tiré de la fiche du site. Image : portrait (cadre 270 × 392) ;
 une œuvre en largeur
 (*Guernica*) : champ `detail`, un détail recadré en grand et l'œuvre entière dessous, et `legende` si l'image est une copie. Puis
 `python3 outils/fiche-oeuvre/poser.py <slug>` pose l'aperçu et le bouton « Imprimer » à droite dans « L'essentiel » de la page de l'œuvre
@@ -1455,7 +1455,7 @@ d'un philosophe ou d'un écrivain qui l'éclaire (Pascal et le « roseau pensant
   maquette 1, toile https://claude.ai/artifact/BKg5QFeRP8cA2JUVrRiaMj, page « Fiches auteurs ») : le même que les fiches à imprimer des œuvres, mêmes
   refus (ni sujets, ni piège, ni conclusion). Contenu dans `outils/fiche-oeuvre/<slug>.json` (`"rubrique": "auteur"`, copier `rousseau.json` ; portrait converti en JPEG dans `images/`, garder les
   longueurs), puis `python3 outils/fiche-oeuvre/generer.py <slug>` remplace `fiche-<slug>.pdf` ; couleur `--accent` de la page ; citations reprises de
-  la fiche du site. Ajouter `?v=2` au lien du PDF dans la page (cache de 4 h). Les 20 fiches sont faites (25 décembre 2026) ; l’infographie décrite juste après (`outils/fiche-auteur/`) est abandonnée. Citations trop longues coupées par […] ; après une modification d’un PDF, augmenter `?v=2` dans la page.
+  la fiche du site. Ajouter `?v=2` au lien du PDF dans la page (cache de 4 h). Les 20 fiches sont faites (25 décembre 2026) ; l’infographie décrite juste après (`outils/fiche-auteur/`) est abandonnée. Citations trop longues coupées par […] ; après une modification d’un PDF, augmenter le numéro du lien dans la page (`?v=3` depuis le pied de page).
 - **Fiche PDF d'une page** (« infographie », choisie par le propriétaire parmi 4 propositions, novembre 2026) : source
   `outils/fiche-auteur/<slug>.html` (copier `rousseau.html` : en-tête noir avec portrait rond, 1 « Ce qui fait l'homme »
   (tuiles et fourche), 2 schéma à 4 étapes avec pictogrammes et étiquettes de résultat **alignées en bas**, 3 remèdes,

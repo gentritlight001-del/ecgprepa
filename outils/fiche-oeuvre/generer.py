@@ -35,7 +35,8 @@ CSS = """
 .gt{flex:1;padding:20px 24px 30px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:21px}
 .lab{font-weight:700;line-height:20px;color:var(--c);margin-bottom:3px} .rap{margin-bottom:5px}
 .cit{font-family:'Young Serif',serif;font-size:22px;line-height:29px;color:var(--c)} .src{font-size:12.5px;line-height:17px;margin-top:5px}
-.d{position:absolute;left:270px;top:0;width:524px;height:1123px;padding:26px 34px 30px 28px;display:flex;flex-direction:column;justify-content:space-between;font-size:16px;line-height:22.5px}
+.pied{position:absolute;left:298px;right:34px;bottom:18px;display:flex;justify-content:space-between;font-size:13px;line-height:18px;border-top:1px solid #d9dcdd;padding-top:7px;color:#566066} .pied b{color:var(--c)}
+.d{position:absolute;left:270px;top:0;width:524px;height:1077px;padding:26px 34px 30px 28px;display:flex;flex-direction:column;justify-content:space-between;font-size:16px;line-height:22.5px}
 .rub{font-weight:700;font-size:14px;line-height:18px;color:var(--c)}
 h1{margin:0;font:400 60px/64px 'Young Serif',serif} h1.long{font-size:42px;line-height:47px} h1.acc{padding-top:7px}
 h2{margin:0 0 6px;font:400 21px/26px 'Young Serif',serif;color:var(--c)} p{margin:0}
@@ -83,7 +84,8 @@ def page(o):
 <div><h2>En bref</h2><p>{o['bref']}</p></div>
 <div><h2>{cite}</h2><div class="det">{det}</div></div>
 <div><h2>{apprend}</h2><div class="ide">{ide}</div></div>
-<div><h2>Dans une copie</h2><div class="cop"><div><b>Pour commencer.</b> {o['commencer']}</div><div><b>Pour argumenter.</b> {o['argumenter']}</div></div></div></div></div>""")
+<div><h2>Dans une copie</h2><div class="cop"><div><b>Pour commencer.</b> {o['commencer']}</div><div><b>Pour argumenter.</b> {o['argumenter']}</div></div></div></div>
+<div class="pied"><span>Thème : <b>L’Humanité</b></span><b>ecg-prepa.fr</b></div></div>""")
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>{o['titre']} · Fiche à imprimer · ECG Prépa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap"><style>{CSS}</style></head><body>{corps}</body></html>"""
 
