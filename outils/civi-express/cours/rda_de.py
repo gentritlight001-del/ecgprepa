@@ -1,0 +1,213 @@
+"""Cours complet « La division et la RDA » (fiche 02 de l'Allemagne), contenu bilingue (fr, de).
+
+Construit par `python3 outils/civi-express/cours/bati.py rda_de`. Base : ancien chapitre civi-de-4 (historique git).
+La chute du Mur est à la fiche 03, la mémoire de la dictature à la fiche 04.
+"""
+IM = 'images/'
+A = '../../../../actualites/monde/images/'
+
+META = dict(fichier='la-division-et-la-rda', langue='allemand', dossier='allemagne', fil=('Allemagne', 'La division et la RDA'),
+  titre=("La division et la RDA · Civilisation germanophone", "Teilung und DDR · Landeskunde"),
+  og="La division et la RDA", photo=IM + 'rda-mur-1985.webp', pays='Allemagne', accent='#1f4e96', gauche=3,
+  desc=("Cours complet sur l'Allemagne divisée de 1945 à 1989 : occupation, deux États, mur de Berlin, Stasi, vie quotidienne en RDA "
+        "et Ostpolitik, avec 10 mots pour ta copie."))
+
+HERO = dict(h1size=54,
+  kick=('Civilisation germanophone · Allemagne · Fiche 02', 'Landeskunde · Deutschland · Blatt 02'),
+  h1=("La division<br>et la RDA", 'Teilung<br>und DDR'),
+  chapo=("De 1949 à 1990, deux États allemands coexistent : à l'Ouest, une <strong>démocratie</strong> arrimée à l'Occident ; à l'Est, une <strong>dictature socialiste</strong> alignée sur Moscou. Le mur de Berlin devient le symbole de la guerre froide. Quarante ans de séparation laissent des <strong>traces</strong> que l'on retrouve encore aujourd'hui.",
+         "Von 1949 bis 1990 bestehen zwei deutsche Staaten: im Westen eine <strong>Demokratie</strong> im westlichen Bündnis, im Osten eine <strong>sozialistische Diktatur</strong> an der Seite Moskaus. Die Berliner Mauer wird zum Symbol des Kalten Krieges. Vierzig Jahre Trennung hinterlassen <strong>Spuren</strong>, die man bis heute sieht."),
+  quote=("« Personne n'a l'intention de <span style=\"white-space: nowrap\">construire un mur. »</span>",
+         "„Niemand hat die Absicht, eine Mauer <span style=\"white-space: nowrap\">zu errichten.“</span>"),
+  qsrc=("Walter Ulbricht, chef du parti est-allemand, conférence de presse du 15 juin 1961",
+        "Walter Ulbricht, SED-Chef, Pressekonferenz am 15. Juni 1961"),
+  img=IM + 'rda-mur-1985.webp',
+  alt=("Le mur de Berlin couvert de graffitis", "Die mit Graffiti bedeckte Berliner Mauer"),
+  cap=("Le mur de Berlin côté Ouest, en août 1985.", "Die Berliner Mauer von Westen aus, August 1985."),
+  ess=(("L'essentiel en 3 idées", 'Das Wichtigste in 3 Punkten'), [
+    (("La guerre froide coupe l'Allemagne", "Der Kalte Krieg teilt Deutschland"), ("Les zones d'occupation deviennent deux États rivaux, chacun rattaché à un bloc.", "Aus den Besatzungszonen werden zwei rivalisierende Staaten, jeder in einem Block.")),
+    (("La RDA tient par le contrôle", "Die DDR hält sich durch Kontrolle"), ("Un parti unique, la surveillance de la Stasi et le Mur empêchent toute alternative.", "Eine Staatspartei, die Überwachung durch die Stasi und die Mauer verhindern jede Alternative.")),
+    (("La détente rapproche sans réunir", "Die Entspannung nähert an, ohne zu vereinen"), ("À partir de 1969, les deux Allemagnes dialoguent, mais la frontière reste fermée.", "Ab 1969 reden beide deutschen Staaten miteinander, doch die Grenze bleibt zu.")),
+  ]),
+)
+
+CHAPS = [
+dict(
+  t=("L'Allemagne occupée, 1945-1949", "Besetztes Deutschland 1945–1949"),
+  subs=[
+    (("Quatre zones et des millions de réfugiés", "Vier Zonen und Millionen Flüchtlinge"),
+     ["Après la capitulation, les Alliés prennent tout le pouvoir et découpent le pays, comme Berlin, en quatre <strong>zones d'occupation</strong> : américaine, britannique, française et soviétique. Les villes sont en ruines, la faim et le froid règnent. Des millions d'Allemands <strong>expulsés</strong> des territoires de l'Est, cédés à la Pologne et à l'URSS, arrivent sur les routes avec presque rien. Ces arrivées transforment durablement la société allemande.",
+      "Nach der Kapitulation übernehmen die Alliierten die gesamte Macht und teilen das Land, ebenso wie Berlin, in vier <strong>Besatzungszonen</strong>: amerikanisch, britisch, französisch und sowjetisch. Die Städte liegen in Trümmern, Hunger und Kälte herrschen. Millionen <strong>Vertriebene</strong> aus den Ostgebieten, die an Polen und die Sowjetunion fallen, kommen mit fast nichts an. Diese Ankünfte verändern die deutsche Gesellschaft auf Dauer."]),
+    (("La guerre froide coupe le pays en deux", "Der Kalte Krieg spaltet das Land"),
+     ["Très vite, les vainqueurs ne veulent plus la même Allemagne. À l'Est, Moscou fait fusionner communistes et sociaux-démocrates dans le <strong>SED</strong> et nationalise terres et usines. À l'Ouest, Américains et Britanniques réunissent leurs zones et proposent le <strong>plan Marshall</strong>. En juin 1948, une nouvelle monnaie à l'Ouest consacre la rupture économique entre les deux moitiés. Deux Allemagnes économiques existent désormais, avant même les deux États.",
+      "Bald wollen die Sieger nicht mehr dasselbe Deutschland. Im Osten zwingt Moskau Kommunisten und Sozialdemokraten in die <strong>SED</strong> und verstaatlicht Land und Fabriken. Im Westen legen Amerikaner und Briten ihre Zonen zusammen und bieten den <strong>Marshallplan</strong> an. Im Juni 1948 besiegelt eine neue Währung im Westen den wirtschaftlichen Bruch. Wirtschaftlich gibt es nun zwei Deutschlands, noch vor den zwei Staaten."]),
+    (("Le blocus fait de Berlin un symbole de l'Occident", "Die Blockade macht Berlin zum Symbol des Westens"),
+     ["Pour riposter, l'URSS coupe en juin 1948 tous les accès terrestres à Berlin-Ouest. Plutôt que d'abandonner la ville, les Américains et les Britanniques la ravitaillent par un <strong>pont aérien</strong> pendant près d'un an, jusqu'à la levée du blocus en mai 1949. Les occupants deviennent des <strong>protecteurs</strong> aux yeux des Berlinois de l'Ouest. Pour beaucoup, l'Amérique passe du statut d'ennemie à celui d'alliée.",
+      "Als Antwort sperrt die Sowjetunion im Juni 1948 alle Landwege nach West-Berlin. Statt die Stadt aufzugeben, versorgen Amerikaner und Briten sie fast ein Jahr lang über eine <strong>Luftbrücke</strong>, bis die Blockade im Mai 1949 endet. Für die West-Berliner werden aus Besatzern <strong>Schutzmächte</strong>. Amerika wird für viele vom Feind zum Verbündeten."]),
+  ],
+  side=[
+    ('lignes', ("Allemands venus de l'Est après 1945", "Deutsche aus dem Osten nach 1945"),
+       [(("Réfugiés et expulsés, environ", "Flüchtlinge und Vertriebene, rund"), "12 millions", 100, '#b3282d')],
+       ("Estimation courante", "Gängige Schätzung")),
+    ('fig', IM + 'rda-pont-aerien.webp', ("Un avion de transport atterrit devant des Berlinois à Tempelhof", "Ein Transportflugzeug landet in Tempelhof vor Berlinern"),
+       ("Berlin, 1948 : un avion américain du pont aérien approche de l'aéroport de Tempelhof.", "Berlin 1948: Ein amerikanisches Flugzeug der Luftbrücke im Anflug auf Tempelhof.")),
+    ('lignes', ("Le pont aérien en chiffres", "Die Luftbrücke in Zahlen"),
+       [(("Vols", "Flüge"), "≈ 278 000", 100, '#1f4e96'), (("Marchandises, en tonnes", "Fracht in Tonnen"), "≈ 2,3 millions", 80, '#14213d')],
+       ("Chiffres généralement retenus", "Übliche Angaben")),
+  ],
+  ret=("En quatre ans, les zones d'occupation deviennent les deux camps de la guerre froide.",
+       "In vier Jahren werden aus den Besatzungszonen die beiden Lager des Kalten Krieges."),
+),
+dict(
+  t=("Deux États, deux modèles", "Zwei Staaten, zwei Modelle"),
+  subs=[
+    (("En 1949, deux républiques naissent", "1949 entstehen zwei Republiken"),
+     ["En mai 1949 est promulguée la Loi fondamentale : la <strong>République fédérale d'Allemagne</strong> a sa capitale à Bonn et Konrad Adenauer pour chancelier. En octobre, la zone soviétique devient la <strong>République démocratique allemande</strong>. Chacune prétend représenter toute l'Allemagne : la RFA refuse même d'entretenir des relations avec les États qui reconnaissent sa rivale. La division, d'abord provisoire, s'installe pour quarante ans. Cette rivalité s'étend bientôt au sport, à la science et à la culture.",
+      "Im Mai 1949 wird das Grundgesetz verkündet: Die <strong>Bundesrepublik Deutschland</strong> hat ihre Hauptstadt in Bonn, ihr Kanzler wird Konrad Adenauer. Im Oktober wird aus der sowjetischen Zone die <strong>Deutsche Demokratische Republik</strong>. Beide wollen ganz Deutschland vertreten: Die Bundesrepublik meidet sogar Staaten, die die DDR anerkennen. Die Teilung, zunächst als vorläufig gedacht, dauert vierzig Jahre. Der Wettstreit reicht bald bis in Sport, Wissenschaft und Kultur."]),
+    (("À l'Ouest, le « miracle économique » et l'ancrage", "Im Westen Wirtschaftswunder und Westbindung"),
+     ["La RFA choisit l'économie <strong>sociale de marché</strong> : la concurrence, mais avec une protection sociale forte. La croissance rapide, portée par Ludwig Erhard et l'arrivée de travailleurs étrangers, fait naître le « miracle économique ». Adenauer arrime le pays à l'<strong>Occident</strong> : entrée dans l'OTAN, puis dans le Marché commun. Ce succès rend la démocratie attirante pour des Allemands encore marqués par la guerre.",
+      "Die Bundesrepublik setzt auf die <strong>soziale Marktwirtschaft</strong>: Wettbewerb mit starker sozialer Absicherung. Schnelles Wachstum unter Ludwig Erhard und die Anwerbung ausländischer Arbeitskräfte bringen das „Wirtschaftswunder“. Adenauer verankert das Land im <strong>Westen</strong>: Beitritt zur NATO, dann zum Gemeinsamen Markt. Dieser Erfolg macht die Demokratie für die kriegsgeprägten Deutschen attraktiv."]),
+    (("À l'Est, un socialisme imposé d'en haut", "Im Osten Sozialismus von oben"),
+     ["La RDA copie le modèle soviétique : économie <strong>planifiée</strong>, entreprises publiques et collectivisation de l'agriculture, achevée en 1960 malgré la résistance des paysans. Le pays paie de lourdes <strong>réparations</strong> à l'URSS, qui démonte aussi des usines. L'écart de niveau de vie avec l'Ouest, visible à la télévision, mine la légitimité du régime. Le régime promet en échange l'égalité et un avenir socialiste. Beaucoup de paysans et d'artisans préfèrent alors partir.",
+      "Die DDR folgt dem sowjetischen Vorbild: <strong>Planwirtschaft</strong>, volkseigene Betriebe und Kollektivierung der Landwirtschaft, die 1960 gegen den Widerstand vieler Bauern abgeschlossen wird. Sie zahlt hohe <strong>Reparationen</strong> an die Sowjetunion, die auch Fabriken abbaut. Der Wohlstandsunterschied zum Westen, im Fernsehen sichtbar, untergräbt das Regime. Das Regime verspricht dafür Gleichheit und eine sozialistische Zukunft. Viele Bauern und Handwerker ziehen lieber fort."]),
+  ],
+  side=[
+    ('fig', IM + 'rda-fondation-1949.webp', ("Wilhelm Pieck et Otto Grotewohl entourés lors de la création de la RDA", "Wilhelm Pieck und Otto Grotewohl bei der Gründung der DDR"),
+       ("Berlin-Est, octobre 1949 : les premiers dirigeants de la RDA, Wilhelm Pieck et Otto Grotewohl.", "Ost-Berlin, Oktober 1949: Wilhelm Pieck und Otto Grotewohl, die erste Führung der DDR.")),
+    ('lignes', ("Deux dates, deux alliances", "Zwei Daten, zwei Bündnisse"),
+       [(("La RFA entre dans l'OTAN", "Bundesrepublik tritt der NATO bei"), "1955", 100, '#1f4e96'), (("La RDA rejoint le pacte de Varsovie", "DDR im Warschauer Pakt"), "1955", 100, '#b3282d')],
+       ("Traités de 1955", "Verträge von 1955")),
+    ('texte', ("La note de Staline de 1952", "Die Stalin-Note von 1952"),
+       [("Moscou propose une Allemagne unie et neutre. Adenauer et les Occidentaux refusent : offre sincère ou manœuvre ? Les historiens en débattent encore.", "Moskau bietet ein geeintes, neutrales Deutschland an. Adenauer und der Westen lehnen ab: ehrliches Angebot oder Manöver? Historiker streiten bis heute.")],
+       ("Note du 10 mars 1952", "Note vom 10. März 1952")),
+  ],
+  ret=("L'Ouest mise sur le marché et l'Occident, l'Est sur le plan et Moscou : deux sociétés se construisent dos à dos.",
+       "Der Westen setzt auf Markt und Westen, der Osten auf Plan und Moskau: Zwei Gesellschaften entstehen Rücken an Rücken."),
+),
+dict(
+  t=("La fuite et le Mur", "Flucht und Mauer"),
+  subs=[
+    (("Le 17 juin 1953, la rue ébranle le régime", "Am 17. Juni 1953 erschüttert die Straße das Regime"),
+     ["La hausse des <strong>normes de travail</strong> provoque une grève à Berlin-Est, qui devient un soulèvement dans des centaines de villes : on réclame aussi des élections libres. Le régime ne tient que grâce aux <strong>chars soviétiques</strong>. Il y a des dizaines de morts et des milliers d'arrestations. La leçon est claire : sans Moscou, le pouvoir du SED ne tient pas. Le 17 juin devient à l'Ouest un jour férié, en mémoire des insurgés. Le régime renforce ensuite sa surveillance et la Stasi.",
+      "Höhere <strong>Arbeitsnormen</strong> lösen in Ost-Berlin einen Streik aus, der zum Aufstand in Hunderten Orten wird: Man verlangt auch freie Wahlen. Das Regime hält sich nur dank <strong>sowjetischer Panzer</strong>. Es gibt Dutzende Tote und Tausende Festnahmen. Die Lehre: Ohne Moskau hat die SED keine Macht. Im Westen wird der 17. Juni zum Feiertag zur Erinnerung an die Aufständischen. Danach baut das Regime die Stasi weiter aus."]),
+    (("La RDA se vide de sa jeunesse qualifiée", "Der DDR läuft die qualifizierte Jugend davon"),
+     ["Tant que Berlin-Ouest reste accessible, des Est-Allemands fuient par la ville, souvent des jeunes, des médecins, des ingénieurs, des ouvriers qualifiés. Cet <strong>exode</strong> est à la fois un vote contre le régime et une catastrophe économique. En 1961, la fuite s'accélère et le régime craint de perdre toute sa <strong>main-d'œuvre</strong>. Chaque départ prive l'économie d'un savoir-faire formé aux frais de l'État. La RDA manque bientôt de personnel soignant.",
+      "Solange West-Berlin erreichbar ist, fliehen DDR-Bürger über die Stadt, oft Junge, Ärzte, Ingenieure und Facharbeiter. Dieser <strong>Exodus</strong> ist zugleich eine Abstimmung gegen das Regime und eine wirtschaftliche Katastrophe. 1961 beschleunigt sich die Flucht, und das Regime fürchtet, seine <strong>Arbeitskräfte</strong> zu verlieren. Jede Flucht nimmt der Wirtschaft Fachwissen, das der Staat bezahlt hat. Vor allem den Krankenhäusern fehlen bald Ärzte und Pflegekräfte."]),
+    (("Le Mur sauve le régime en enfermant sa population", "Die Mauer rettet das Regime, indem sie die Menschen einsperrt"),
+     ["Dans la nuit du 12 au 13 août 1961, les forces est-allemandes ferment la frontière et commencent le <strong>Mur</strong>. Le SED le présente comme un « rempart antifasciste ». Les familles sont séparées, et les gardes-frontières ont ordre de <strong>tirer</strong> sur les fugitifs. L'Ouest proteste sans intervenir : Kennedy vient pourtant affirmer à Berlin, en 1963, « Ich bin ein Berliner ». Le Mur fait ainsi de la RDA un pays dont on ne sort plus sans autorisation.",
+      "In der Nacht zum 13. August 1961 riegeln die DDR-Kräfte die Grenze ab und beginnen die <strong>Mauer</strong>. Die SED nennt sie „antifaschistischen Schutzwall“. Familien werden getrennt, Grenzsoldaten haben Befehl, auf Flüchtlinge zu <strong>schießen</strong>. Der Westen protestiert, ohne einzugreifen. Doch 1963 sagt Kennedy in Berlin: „Ich bin ein Berliner“. Die Mauer macht die DDR zu einem Land, das man ohne Erlaubnis nicht mehr verlässt."]),
+  ],
+  side=[
+    ('fig', IM + 'rda-checkpoint-charlie.webp', ("Des chars américains à Checkpoint Charlie, face au secteur soviétique", "Amerikanische Panzer am Checkpoint Charlie"),
+       ("Berlin, octobre 1961 : des chars américains à Checkpoint Charlie, deux mois après la construction du Mur.", "Berlin, Oktober 1961: amerikanische Panzer am Checkpoint Charlie, zwei Monate nach dem Mauerbau.")),
+    ('lignes', ("Fuir la RDA puis franchir le Mur", "Flucht aus der DDR und über die Mauer"),
+       [(("Départs vers l'Ouest, 1949-1961", "Übersiedler in den Westen 1949–1961"), "≈ 2,7 millions", 100, '#1f4e96'), (("Morts au mur de Berlin, au moins", "Tote an der Berliner Mauer, mindestens"), "140", 14, '#b3282d')],
+       ("Mémorial du mur de Berlin", "Gedenkstätte Berliner Mauer")),
+    ('lignes', ("Le Mur autour de Berlin-Ouest", "Die Mauer um West-Berlin"),
+       [(("Longueur", "Länge"), "≈ 155 km", 100, '#14213d')],
+       ("Chronique du Mur", "Chronik der Mauer")),
+  ],
+  ret=("Faute de pouvoir retenir ses citoyens par l'adhésion, la RDA les retient par le béton et les armes.",
+       "Weil die DDR ihre Bürger nicht überzeugen kann, hält sie sie mit Beton und Waffen fest."),
+),
+dict(
+  t=("Un État sous surveillance", "Ein Überwachungsstaat"),
+  subs=[
+    (("Le parti décide de tout", "Die Partei entscheidet alles"),
+     ["La RDA a un Parlement et plusieurs partis, mais c'est une façade : le pouvoir appartient au <strong>SED</strong>, dirigé par Walter Ulbricht puis, à partir de 1971, par Erich Honecker. Les élections se font sur <strong>liste unique</strong>. Jeunesse, syndicats et culture sont encadrés par des organisations du parti, dont il est difficile de rester à l'écart.",
+      "Die DDR hat ein Parlament und mehrere Parteien, doch das ist Fassade: Die Macht liegt bei der <strong>SED</strong> unter Walter Ulbricht und ab 1971 unter Erich Honecker. Gewählt wird nach <strong>Einheitsliste</strong>. Jugend, Gewerkschaften und Kultur werden von Organisationen der Partei erfasst, denen man sich kaum entziehen kann."]),
+    (("La Stasi, un État dans l'État", "Die Stasi, ein Staat im Staat"),
+     ["Le ministère de la Sécurité d'État, la <strong>Stasi</strong>, se veut « bouclier et épée du Parti ». Il s'appuie sur des employés et un vaste réseau d'<strong>informateurs</strong> infiltrés au travail, à l'église et jusque dans les familles. Ses méthodes vont des écoutes à la prison, en passant par la « décomposition », qui brise une réputation ou un couple sans laisser de traces visibles.",
+      "Das Ministerium für Staatssicherheit, die <strong>Stasi</strong>, sieht sich als „Schild und Schwert der Partei“. Es stützt sich auf Angestellte und ein großes Netz <strong>inoffizieller Mitarbeiter</strong> in Betrieben, Kirchen und sogar in Familien. Die Methoden reichen vom Abhören bis zur Haft und zur „Zersetzung“, die Ruf oder Ehe zerstört, ohne sichtbare Spuren."]),
+    (("Une contestation réelle mais fragile", "Protest gibt es, aber er bleibt schwach"),
+     ["Des écrivains, des chanteurs et des croyants contestent. En 1976, le chanteur critique <strong>Wolf Biermann</strong> est privé de sa nationalité pendant une tournée à l'Ouest, ce qui provoque une rare protestation d'intellectuels. Dans les années 1980, les <strong>Églises protestantes</strong> abritent des groupes pour la paix, l'environnement et les droits civiques, d'où partira la révolution de 1989.",
+      "Schriftsteller, Liedermacher und Christen widersprechen. 1976 wird der kritische Sänger <strong>Wolf Biermann</strong> während einer Westtournee ausgebürgert, was einen seltenen Protest von Intellektuellen auslöst. In den 1980er Jahren bieten <strong>evangelische Kirchen</strong> Friedens-, Umwelt- und Bürgerrechtsgruppen Raum: Von dort geht 1989 die Revolution aus."]),
+  ],
+  side=[
+    ('pers', IM + 'rda-portrait-mielke.webp', ("Portrait d'Erich Mielke en uniforme", "Porträt von Erich Mielke in Uniform"),
+       ("<b>Erich Mielke</b>, chef de la Stasi de 1957 à 1989", "<b>Erich Mielke</b>, Minister für Staatssicherheit 1957 bis 1989")),
+    ('lignes', ("La Stasi en 1989", "Die Stasi 1989"),
+       [(("Employés", "Hauptamtliche"), "≈ 91 000", 48, '#14213d'), (("Informateurs", "Inoffizielle Mitarbeiter"), "≈ 189 000", 100, '#b3282d')],
+       ("Archives des dossiers de la Stasi", "Stasi-Unterlagen-Archiv")),
+    ('fig', IM + 'rda-cellule-stasi.webp', ("Une cellule de prison nue avec un banc et une porte métallique", "Eine kahle Gefängniszelle mit Pritsche und Stahltür"),
+       ("Berlin-Hohenschönhausen : une cellule de l'ancienne prison de la Stasi, devenue mémorial.", "Berlin-Hohenschönhausen: Zelle im früheren Stasi-Gefängnis, heute Gedenkstätte.")),
+  ],
+  ret=("La dictature repose sur le parti unique et la surveillance, mais elle n'éteint jamais toute opposition.",
+       "Die Diktatur ruht auf der Einheitspartei und der Überwachung, doch sie erstickt nie jeden Widerspruch."),
+),
+dict(
+  t=("Vivre en RDA", "Leben in der DDR"),
+  subs=[
+    (("Un emploi pour tous, y compris les femmes", "Arbeit für alle, auch für Frauen"),
+     ["La RDA garantit un <strong>travail</strong> et des loyers très bas. La plupart des femmes exercent un emploi, grâce à un réseau dense de <strong>crèches</strong> et de jardins d'enfants. Ces acquis expliquent une partie de la nostalgie actuelle, l'« Ostalgie ». Mais l'emploi garanti cache aussi des postes peu productifs et l'impossibilité de choisir librement ses études.",
+      "Die DDR garantiert <strong>Arbeit</strong> und sehr niedrige Mieten. Die meisten Frauen sind berufstätig, dank eines dichten Netzes von <strong>Krippen</strong> und Kindergärten. Diese Errungenschaften erklären einen Teil der heutigen „Ostalgie“. Doch die Vollbeschäftigung verdeckt unproduktive Stellen, und Ausbildung und Studium sind nicht frei wählbar."]),
+    (("Les pénuries rythment le quotidien", "Mangel prägt den Alltag"),
+     ["La planification produit mal ce que les gens veulent. On fait la <strong>queue</strong>, on échange des services, on attend des années une voiture, la <strong>Trabant</strong>. Des magasins spéciaux vendent des produits de l'Ouest contre des devises, que seuls certains possèdent. Sous Honecker, l'État subventionne les prix pour acheter la paix sociale, au prix d'un endettement croissant.",
+      "Die Planwirtschaft liefert schlecht, was die Menschen wollen. Man steht <strong>Schlange</strong>, tauscht Gefälligkeiten und wartet Jahre auf ein Auto, den <strong>Trabant</strong>. In besonderen Läden gibt es Westwaren gegen Devisen, die nur manche besitzen. Unter Honecker subventioniert der Staat die Preise, um Ruhe zu erkaufen, und verschuldet sich immer mehr."]),
+    (("Entre conformité et « niches » privées", "Zwischen Anpassung und privaten „Nischen“"),
+     ["Beaucoup de citoyens affichent leur loyauté en public et se réfugient dans la vie privée : la famille, le jardin, les amis. On parle d'une <strong>société de niches</strong>. La télévision ouest-allemande, captée presque partout, offre une autre information. La RDA n'est donc ni un camp de concentration ni une vie normale, mais une <strong>dictature</strong> dans laquelle on apprend à se taire. Ce double jeu permet de tenir, mais il use la confiance.",
+      "Viele zeigen sich öffentlich linientreu und ziehen sich ins Private zurück: Familie, Garten, Freunde. Man spricht von der <strong>Nischengesellschaft</strong>. Das Westfernsehen ist fast überall zu empfangen und bietet andere Nachrichten. Die DDR ist weder ein Lager noch ein normaler Staat, sondern eine <strong>Diktatur</strong>, in der man schweigen lernt. Dieses Doppelleben macht den Alltag erträglich, untergräbt aber das Vertrauen."]),
+  ],
+  side=[
+    ('fig', IM + 'rda-trabant.webp', ("Une petite voiture Trabant de série", "Ein Kleinwagen vom Typ Trabant"),
+       ("La Trabant 601, voiture emblématique de la RDA, en 1975.", "Der Trabant 601, das Auto der DDR, 1975.")),
+    ('texte', ("Attendre sa voiture", "Warten auf das Auto"),
+       [("Le délai de livraison d'une Trabant neuve dépassait souvent dix ans à la fin de la RDA.", "Auf einen neuen Trabant wartete man am Ende der DDR oft mehr als zehn Jahre.")],
+       ("Musée de la RDA", "DDR Museum")),
+    ('texte', ("Un mot à connaître", "Ein Wort zum Merken"),
+       [("<b>Ostalgie</b> : nostalgie de la RDA, de ses produits et de sa sécurité, qui n'efface pas la dictature.", "<b>Ostalgie</b>: Sehnsucht nach der DDR, ihren Produkten und ihrer Sicherheit, ohne die Diktatur zu vergessen.")],
+       ("Mot-valise d'« Ost » et de « Nostalgie »", "Aus „Ost“ und „Nostalgie“")),
+  ],
+  ret=("La sécurité matérielle existait, mais au prix de la liberté, et avec des pénuries de plus en plus visibles.",
+       "Materielle Sicherheit gab es, aber um den Preis der Freiheit und mit immer sichtbareren Engpässen."),
+),
+dict(
+  t=("Se parler sans se réunir", "Reden, ohne sich zu vereinen"),
+  subs=[
+    (("La rivalité interdit d'abord tout dialogue", "Die Rivalität verbietet zunächst jedes Gespräch"),
+     ["Dans les années 1950, Bonn refuse de reconnaître la RDA et applique la <strong>doctrine Hallstein</strong> : elle rompt avec tout État qui noue des relations avec Berlin-Est, sauf l'URSS. La frontière entre les deux Allemagnes devient l'une des plus surveillées du monde. Cette politique de <strong>fermeté</strong> ne fait pas tomber le régime, surtout après la construction du Mur.",
+      "In den 1950er Jahren erkennt Bonn die DDR nicht an und folgt der <strong>Hallstein-Doktrin</strong>: Man bricht mit jedem Staat, der Beziehungen zu Ost-Berlin aufnimmt, außer der Sowjetunion. Die innerdeutsche Grenze wird zu einer der am stärksten bewachten der Welt. Diese <strong>Härte</strong> stürzt das Regime nicht, erst recht nach dem Mauerbau."]),
+    (("L'Ostpolitik de Brandt ouvre la détente", "Brandts Ostpolitik bringt die Entspannung"),
+     ["Chancelier à partir de 1969, Willy Brandt mise sur le « <strong>changement par le rapprochement</strong> » : mieux vaut parler pour aider les gens. Des traités sont signés avec Moscou et Varsovie, puis le <strong>traité fondamental</strong> avec la RDA en 1972. Les deux États entrent à l'ONU, et les visites de familles deviennent possibles. Brandt reçoit le prix Nobel de la paix.",
+      "Willy Brandt, Kanzler ab 1969, setzt auf „<strong>Wandel durch Annäherung</strong>“: Wer redet, kann den Menschen helfen. Es folgen Verträge mit Moskau und Warschau und 1972 der <strong>Grundlagenvertrag</strong> mit der DDR. Beide Staaten treten der UNO bei, Besuche bei Verwandten werden möglich. Brandt erhält den Friedensnobelpreis."]),
+    (("Des liens plus étroits, mais un Mur toujours là", "Engere Kontakte, doch die Mauer bleibt"),
+     ["Bonn finance la RDA par des crédits et paie même pour libérer des prisonniers politiques. En 1987, Erich Honecker est reçu à <strong>Bonn</strong>, une reconnaissance inimaginable vingt ans plus tôt. Beaucoup pensent alors que la division durera des décennies : la chute du Mur, deux ans plus tard, surprend presque tout le monde.",
+      "Bonn stützt die DDR mit Krediten und kauft sogar politische Häftlinge frei. 1987 wird Erich Honecker in <strong>Bonn</strong> empfangen, eine Anerkennung, die zwanzig Jahre zuvor undenkbar war. Viele glauben damals, die Teilung werde Jahrzehnte dauern: Der Mauerfall zwei Jahre später überrascht fast alle."]),
+  ],
+  side=[
+    ('fig', IM + 'rda-helsinki-1975.webp', ("Helmut Schmidt et Erich Honecker signent à la même table à Helsinki", "Helmut Schmidt und Erich Honecker unterzeichnen in Helsinki nebeneinander"),
+       ("Helsinki, 1er août 1975 : Helmut Schmidt (RFA) et Erich Honecker (RDA), côte à côte, signent l'acte final, avec Gerald Ford et Bruno Kreisky.", "Helsinki, 1. August 1975: Helmut Schmidt (BRD) und Erich Honecker (DDR) unterzeichnen nebeneinander die Schlussakte, neben Gerald Ford und Bruno Kreisky.")),
+    ('lignes', ("Prisonniers rachetés à la RDA", "Freigekaufte Häftlinge aus der DDR"),
+       [(("Environ, de 1963 à 1989", "Rund, 1963 bis 1989"), "33 000", 100, '#1f4e96')],
+       ("Gouvernement fédéral, estimations", "Bundesregierung, Schätzungen")),
+    ('pers', IM + 'rda-portrait-honecker.webp', ("Portrait d'Erich Honecker", "Porträt von Erich Honecker"),
+       ("<b>Erich Honecker</b>, chef du parti de 1971 à 1989", "<b>Erich Honecker</b>, SED-Chef von 1971 bis 1989")),
+  ],
+  ret=("La détente améliore la vie des gens sans changer la nature du régime ni ouvrir la frontière.",
+       "Die Entspannung erleichtert das Leben, ohne das Regime zu ändern oder die Grenze zu öffnen."),
+),
+]
+
+MOTS = [('die Besatzungszone', "la zone d'occupation"), ('die Teilung', 'la division'), ('die Luftbrücke', 'le pont aérien'),
+        ('die Planwirtschaft', "l'économie planifiée"), ('die Berliner Mauer', 'le mur de Berlin'), ('die Staatssicherheit', "la sécurité d'État (Stasi)"),
+        ('die Überwachung', 'la surveillance'), ('der Flüchtling', 'le réfugié'), ('die Ostpolitik', "la politique à l'Est"), ('die Entspannung', 'la détente')]
+
+ARTICLE = dict(href='../../../../actualites/monde/articles/hongrie-archives-police-secrete-communiste-2026.html',
+  img=A + 'hongrie-archives-police-secrete-communiste-2026.webp',
+  alt=("Image de l'article sur les archives de la police secrète hongroise", "Bild zum Artikel über die Geheimpolizei-Akten in Ungarn"),
+  meta=("Hongrie · Novembre 2026", "Ungarn · November 2026"),
+  titre=("Hongrie : les archives secrètes ouvertes", "Ungarn: Die Geheimakten werden geöffnet"),
+  resume=("La Hongrie publie des noms liés à sa police politique communiste, plus de trente ans après l'ouverture des dossiers de la <strong>Stasi</strong>.",
+          "Ungarn veröffentlicht Namen aus den Akten der kommunistischen Geheimpolizei, lange nach der Öffnung der <strong>Stasi</strong>-Akten in Deutschland."))
+
+SOURCES = [
+  (("En ligne", "Online"), 'HdG', '#e3eefb', '#1d4fa0',
+   ("L'Allemagne divisée, dossier du musée Haus der Geschichte (en allemand).", "Das geteilte Deutschland, Dossier des Hauses der Geschichte."),
+   'https://www.hdg.de/lemo/kapitel/geteiltes-deutschland-gruenderjahre.html', ("LeMO : ouvrir la source", "LeMO: Quelle öffnen")),
+  (("En ligne", "Online"), 'Chronik der Mauer', '#fbe9ea', '#a3232a',
+   ("La chronique du mur de Berlin, documents et victimes (en allemand).", "Die Chronik der Mauer mit Dokumenten und Todesopfern."),
+   'https://www.chronik-der-mauer.de/', ("Chronik der Mauer : ouvrir la source", "Chronik der Mauer: Quelle öffnen")),
+  (("En ligne", "Online"), 'Stasi-Archiv', '#dff1ee', '#0b6158',
+   ("Les archives de la Stasi et leur histoire (en allemand).", "Das Stasi-Unterlagen-Archiv und seine Geschichte."),
+   'https://www.stasi-unterlagen-archiv.de/', ("Stasi-Unterlagen-Archiv : ouvrir la source", "Stasi-Unterlagen-Archiv: Quelle öffnen")),
+]

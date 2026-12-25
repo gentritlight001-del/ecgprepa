@@ -1,6 +1,6 @@
 """Construit la page d'un cours complet de civilisation (fiche de pays) à partir d'un module de contenu.
 
-Anglophone par défaut ; META['langue']='espagnol' pour l'hispanophone (les couples sont alors (fr, es)).
+Anglophone par défaut ; META['langue']='espagnol' ou 'allemand' (les couples sont alors (fr, es) ou (fr, de)).
 
 Usage : python3 outils/civi-express/cours/bati.py <module>      (ex. independance)
 Le module (même dossier) définit META, HERO, CHAPS, MOTS, ARTICLE, SOURCES ; tous les textes sont des couples (fr, en).
@@ -16,9 +16,10 @@ sys.path.insert(0, ICI)
 C = importlib.import_module(sys.argv[1])
 HERO, CHAPS, MOTS, ARTICLE, SOURCES, META = C.HERO, C.CHAPS, C.MOTS, C.ARTICLE, C.SOURCES, C.META
 LANGUE = META.get('langue', 'anglais')
-L2 = {'anglais': 'en', 'espagnol': 'es'}[LANGUE]
+L2 = {'anglais': 'en', 'espagnol': 'es', 'allemand': 'de'}[LANGUE]
 # Page modèle : style, interrupteur de langue et script.
-MODELE = {'anglais': 'sujets/25-ans-apres-le-11-septembre.html', 'espagnol': 'sujets/la-crise-migratoire.html'}[LANGUE]
+MODELE = {'anglais': 'sujets/25-ans-apres-le-11-septembre.html', 'espagnol': 'sujets/la-crise-migratoire.html',
+          'allemand': 'sujets/la-percee-de-l-afd.html'}[LANGUE]
 R = os.path.join(RACINE, 'deuxieme_annee', 'langues', LANGUE, META.get('dossier', 'etats-unis')) + '/'
 MOD = open(os.path.join(RACINE, 'deuxieme_annee', 'langues', LANGUE, MODELE)).read()
 OLD = open(R + META['fichier'] + '.html').read() if os.path.exists(R + META['fichier'] + '.html') else ''
@@ -32,6 +33,9 @@ LIB = {
   'espagnol': dict(chap='Capítulo', ret='Para recordar', fk='Para tu redacción en español', mots='10 palabras para tu redacción',
                    ajout='＋ añade una palabra a tus tarjetas', aria='Añadir «%s» a mis tarjetas', ajouter='Añadir a mis tarjetas', dans='En mis tarjetas',
                    actu='El tema hoy', plus='Para saber más', site='En ECG Prépa', lire='Leer el artículo →', sources='Fuentes'),
+  'allemand': dict(chap='Kapitel', ret='Zum Merken', fk='Für deinen Aufsatz auf Deutsch', mots='10 Wörter für deinen Aufsatz',
+                   ajout='＋ ein Wort zu deinen Lernkarten hinzufügen', aria='„%s“ zu meinen Lernkarten hinzufügen', ajouter='Zu meinen Lernkarten hinzufügen', dans='In meinen Lernkarten',
+                   actu='Das Thema heute', plus='Mehr dazu', site='Auf ECG Prépa', lire='Artikel lesen →', sources='Quellen'),
 }[LANGUE]
 def lib(cle, fr):
     return LIB[cle] if X else fr
@@ -69,7 +73,7 @@ def side_item(it, lazy=True):
         return '<div %s><div class="kick">%s</div><ul style="margin: 0; padding: 0; list-style: none">%s</ul>%s</div>' % (BOX, t(it[1]), rows, SRC % t(it[3]))
     if k == 'record':
         mx = max(r[1] for r in it[2])
-        fmt = lambda v: ('{:,}'.format(v).replace(',', '\u00a0') if X == 0 else '{:,}'.format(v).replace(',', '.' if L2 == 'es' else ','))
+        fmt = lambda v: ('{:,}'.format(v).replace(',', '\u00a0') if X == 0 else '{:,}'.format(v).replace(',', '.' if L2 in ('es', 'de') else ','))
         rows = ''.join('<div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font: 600 14px/1.3 Inter, sans-serif; color: #26304a">%s</span><b style="font: 700 20px Fraunces, serif; color: %s; white-space: nowrap">%s</b></div><div style="height: 12px; background: #ece7db; border-radius: 4px; margin-top: 6px"><div style="width: %d%%; height: 12px; background: %s; border-radius: 4px"></div></div></div>' % (t(l), c, fmt(v), round(v / mx * 100), c) for l, v, c in it[2])
         return '<div %s><div class="kick">%s</div>%s%s</div>' % (BOX, t(it[1]), rows, SRC % t(it[3]))
     if k == 'gerry':
@@ -177,7 +181,7 @@ if OLD:
     nav = nav.replace('<div class="nav-right"></div>', tog)
 else:  # nouvelle page : barre construite à partir de META['fil'] = (nom du pays, titre court)
     pays_nom, court = META['fil']
-    nom_civ = {'anglais': 'Civilisation anglophone', 'espagnol': 'Civilisation hispanophone'}[LANGUE]
+    nom_civ = {'anglais': 'Civilisation anglophone', 'espagnol': 'Civilisation hispanophone', 'allemand': 'Civilisation germanophone'}[LANGUE]
     nav = '''<nav class="sn sn-cours sn-%s">
   <a class="sn-logo" href="../../../../index.html">ECG Prépa</a>
   <div class="sn-fil" aria-label="Fil d'Ariane">
