@@ -691,6 +691,9 @@ la formule ci-dessus (chiffre clé, arguments numérotés) ; fait pour le chapit
 commune `focus-hgg.css` à la racine (ne modifier ni la section `#focus` dans la page, ni son style). Ordre : la question du chapitre ; par partie un bandeau de couleur
 (I orange, II bleu, III vert, IV violet, **les mêmes pour tous les chapitres**), puis par sous-partie une marge (numéro, auteur avec portrait s'il y en a un, notion définie,
 « Dates à savoir », la plus récente en haut) et le cours (idée en une phrase, photo du chapitre, 3 ou 4 points courts) ; à la fin, une conclusion (le bilan est masqué).
+**Version « Atlas »** (demandée par le propriétaire le même jour, en plus du manuel ; chapitre 8 de 1re année) : même cours, une carte par sous-partie, dans
+`outils/focus-hgg/atlas/<nom>.html` ; dès que ce fichier existe, le script ajoute le choix « Manuel / Atlas » en haut du mode focus (`focus-hgg.js`, manuel par défaut, choix
+gardé dans `ecg-cours:focus-vue`). **Retirés à sa demande** : le sommaire de l'atlas et la barre « notion à définir / auteur à citer / cacher ces mots ». Le PDF reste celui du manuel.
 Environ 1 500 mots, tout vient du cours, une photo différente par sous-partie et différente de celle du héros. But : **apprendre le cours**. Refusés : style trop proche de
 L'Humanité, mise en scène trop graphique (atlas, duels, grands chiffres). Ensuite `outils/cours-focus-pdf.py` pour refaire `resume-chapitreN.pdf` (5 pages).
 
