@@ -6,7 +6,6 @@
   'use strict';
   var A = window.ECGAuth, app = document.getElementById('app'), NB = '\u00a0', ENCRE = '#17130a';
   var COULEURS = { 'L’Humanité': '#8fc47a', 'HGG': '#d9a441', 'ESH': '#58b7a8', 'Maths': '#6f9fe0', 'Philosophie': '#b99ae0', 'Anglais': '#e8877a', 'Espagnol': '#ef9a5a', 'Allemand': '#e6c84f', 'Culture générale': '#e79ab8', 'Actualité': '#c3c8d0' };
-  var CARRES = { 'L’Humanité': '🟩', 'HGG': '🟨', 'ESH': '🟧', 'Maths': '🟦', 'Philosophie': '🟪', 'Anglais': '🟥', 'Espagnol': '🟥', 'Allemand': '🟥', 'Culture générale': '🟪', 'Actualité': '🟫' };
   var E = null;   // état du jour (defi_etat)
 
   /* ─── Outils ─── */
@@ -25,6 +24,7 @@
   function $(s, r) { return (r || app).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || app).querySelectorAll(s)); }
   function coul(m) { return COULEURS[m] || '#d9a441'; }
+  function pts(n) { return nf(n) + NB + 'point' + (n > 1 ? 's' : ''); }
   function eme(n) { return n + (n === 1 ? 'er' : 'e'); }
   function dateFr(j) { return new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(' 1 ', ' 1er '); }
   function img(o, cls) {
@@ -276,19 +276,32 @@
   /* ─── Partie ─── */
   function haut(q, i) {
     var b = ''; for (var k = 1; k <= 5; k++) b += '<i class="' + (k < i ? 'on' : k === i ? 'ici' : '') + '"></i>';
-    return '<div class="avance"><div class="barres" aria-hidden="true">' + b + '</div><button class="quitter" aria-label="Quitter le défi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="ou"><span>' + t(q.matiere) + '</span><span>' + i + ' sur 5</span></div>';
+    return '<div class="avance"><div class="barres" aria-hidden="true">' + b + '</div><button class="quitter" aria-label="Quitter le défi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="ou"><span>' + t(q.matiere) + '</span><b id="pts" aria-hidden="true"></b><span>' + i + ' sur 5</span></div>';
+  }
+  /* Les points encore à gagner, qui baissent avec le temps. Même calcul que defi_note (supabase/defi.sql), seul le serveur compte. */
+  var horloge;
+  function compter(q) {
+    clearInterval(horloge);
+    if (!q.temps) return;
+    var debut = performance.now() - (q.passe || 0) * 1000;
+    function voir() {
+      var e = $('#pts'); if (!e) return clearInterval(horloge);
+      var x = Math.min(1, Math.max(0, ((performance.now() - debut) / 1000 / q.temps - 1 / 6) * 6 / 5));
+      e.textContent = Math.round(100 - 50 * x) + NB + 'pts'; if (x === 1) clearInterval(horloge);
+    }
+    voir(); horloge = setInterval(voir, 200);
   }
   function sortir() { if (document.referrer && new URL(document.referrer).origin === location.origin && !/\/defi/.test(document.referrer)) history.back(); else location.href = 'index.html'; }
   function question(i, revoir) {
-    rpc('defi_question', { p_rang: i }).then(function (q) { return besoins(q).then(function () { return q; }); }).then(function (q) {
+    rpc('defi_question', { p_rang: i }).then(function (q) { var recu = performance.now(); return besoins(q).then(function () { q.passe = (q.passe || 0) + (performance.now() - recu) / 1000; }).then(function () { return q; }); }).then(function (q) {
       if (q.jouee) return corrige(q, q.jouee, revoir);
       poser('<div class="ecran entre">' + haut(q, i) + '<div id="z" style="display:contents"></div></div>', true, coul(q.matiere));
       $('.quitter').onclick = sortir;
-      var envoye = false;
+      var envoye = false; compter(q);
       FORMES[q.type].jouer(q, $('#z'), function (v) {
-        if (envoye) return; envoye = true; $('#z').inert = true;
+        if (envoye) return; envoye = true; clearInterval(horloge); $('#z').inert = true;
         envoyer(i, v, 0).then(function (r) {
-          E.reponses = E.reponses.filter(function (x) { return x.rang !== i; }).concat([{ rang: i, juste: r.juste }]);
+          E.reponses = E.reponses.filter(function (x) { return x.rang !== i; }).concat([{ rang: i, juste: r.juste, points: r.points }]);
           if (!r.juste && r.explication.carte) retenir(q, r);
           corrige(q, r);
         }).catch(panne);
@@ -313,6 +326,7 @@
       (r.trouve != null ? '<p class="trouve">' + r.trouve + NB + '% des élèves ont trouvé.</p>' : '') +
       '<div class="fin-bas">' + (x.lien ? '<a class="lien" href="' + t(x.lien.url) + '" target="_blank" rel="noopener">' + f(x.lien.t) + '</a>' : '') + '<button class="bt" id="su">' + suite + '</button></div></div>', true, coul(q.matiere));
     if (k.apres) k.apres(app);
+    if (r.juste && r.points) { $('#pts').textContent = '+' + r.points + NB + 'pts'; $('#pts').className = 'gagne'; $('#pts').removeAttribute('aria-hidden'); }
     $('.quitter').onclick = sortir;
     $('#su').onclick = function () { if (revoir || i === 5) fin(); else question(i + 1); };
   }
@@ -337,22 +351,17 @@
     Promise.all([rpc('defi_etat'), rpc('defi_classement', { p_filtre: 'tous' })]).then(function (l) {
       E = l[0]; var C = l[1];
       if (!E.fini) return question(E.reponses.length + 1);
-      var n = E.reponses.filter(function (r) { return r.juste; }).length, a = C.aujourdhui, m = C.moi, rate = 5 - n;
+      var n = E.reponses.filter(function (r) { return r.juste; }).length, a = C.aujourdhui, m = C.moi, rate = 5 - n, P = E.reponses.reduce(function (s, r) { return s + (r.points || 0); }, 0), avec = E.reponses[0].points != null;
       try { document.dispatchEvent(new CustomEvent('ecg:defi', { detail: E })); } catch (e) { /* rien */ }
       var cent = m && m.place > 100 && C.premiers[99] ? C.premiers[99].points - m.points + 1 : 0;
-      poser('<div class="ecran entre">' + tete() + '<p class="gris">Défi du ' + dateFr(E.jour) + '</p><h1 class="score"><b>' + n + '</b><span>sur 5</span></h1><div class="carres">' + E.reponses.map(function (r, i) {
-        return '<a href="#" data-r="' + r.rang + '" class="' + (r.juste ? '' : 'non') + '" style="--c:' + coul(E.matieres[i]) + '" aria-label="' + t(E.matieres[i]) + (r.juste ? ', juste' : ', raté') + '. Revoir la correction">' + (r.juste ? '✓' : '') + '</a>'; }).join('') + '</div>' +
-        '<p class="texte">' + (E.serie > 1 ? 'Ton ' + eme(E.serie) + ' jour d’affilée. ' : 'Reviens demain, le prochain défi arrive à minuit. ') + (rate ? 'Ce que tu as raté revient demain dans tes flashcards.' : 'Un sans-faute.') + '</p>' +
-        '<div class="trait">' + (a ? '<h2 style="font-size:30px;line-height:1.1">' + eme(a.place) + ' sur ' + nf(a.total) + ' aujourd’hui</h2><p class="gris" style="margin-top:8px">' + (m ? 'Cette semaine, tu es ' + eme(m.place) + '. ' + (cent > 0 && cent < 6 ? 'Encore ' + cent + ' point' + (cent > 1 ? 's' : '') + ' pour entrer dans les 100 premiers.' : '') : '') + '</p>'
+      poser('<div class="ecran entre">' + tete() + '<p class="gris">Défi du ' + dateFr(E.jour) + '</p><h1 class="score"><b>' + (avec ? P : n) + '</b><span>' + (avec ? P > 1 ? 'points' : 'point' : 'sur 5') + '</span></h1><div class="carres">' + E.reponses.map(function (r, i) {
+        return '<a href="#" data-r="' + r.rang + '" class="' + (r.juste ? '' : 'non') + '" style="--c:' + coul(E.matieres[i]) + '" aria-label="' + t(E.matieres[i]) + (r.juste ? ', juste' + (r.points ? ', ' + pts(r.points) : '') : ', raté') + '. Revoir la correction">' + (r.juste ? r.points || '✓' : '0') + '</a>'; }).join('') + '</div>' +
+        '<p class="texte">' + (rate && n ? n + (n > 1 ? ' bonnes réponses' : ' bonne réponse') + ' sur 5. ' : '') + (E.serie > 1 ? 'Ton ' + eme(E.serie) + ' jour d’affilée. ' : 'Reviens demain, le prochain défi arrive à minuit. ') + (rate ? 'Ce que tu as raté revient demain dans tes flashcards.' : 'Un sans-faute.') + '</p>' +
+        '<div class="trait">' + (a ? '<h2 style="font-size:30px;line-height:1.1">' + eme(a.place) + ' sur ' + nf(a.total) + ' aujourd’hui</h2><p class="gris" style="margin-top:8px">' + (m ? 'Cette semaine, tu es ' + eme(m.place) + '. ' + (cent > 0 && cent <= 100 ? 'Encore ' + cent + ' point' + (cent > 1 ? 's' : '') + ' pour entrer dans les 100 premiers.' : '') : '') + '</p>'
           : '<h2 style="font-size:26px;line-height:1.15">Tu joues sans être classé</h2><p class="gris" style="margin-top:8px"><a href="#" id="reg">Choisir un pseudo pour entrer dans le classement</a></p>') + '</div>' +
-        '<div class="fin-bas"><button class="bt" id="env">Envoyer à mes amis</button><a class="bt vide" href="defi-classement.html">Voir le classement</a>' + (a ? '<a href="#" id="reg" class="gris" style="text-align:center;padding:8px;font-size:15.5px">Changer mon pseudo ou ma matière</a>' : '') + '</div></div>');
+        '<div class="fin-bas"><a class="bt" href="defi-classement.html">Voir le classement</a>' + (a ? '<a href="#" id="reg" class="gris" style="text-align:center;padding:8px;font-size:15.5px">Changer mon pseudo ou ma matière</a>' : '') + '</div></div>');
       $$('.carres a').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); question(+x.dataset.r, true); }; });
       $('#reg').onclick = function (e) { e.preventDefault(); inscription(fin); };
-      $('#env').onclick = function () {
-        var txt = 'Défi ECG Prépa du ' + new Date(E.jour + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ', ' + n + ' sur 5\n' + E.reponses.map(function (r, i) { return r.juste ? CARRES[E.matieres[i]] || '🟩' : '⬜'; }).join('') + '\necg-prepa.fr/defi', b = this;
-        function copier() { return navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Copié, colle-le dans ton groupe'; }).catch(function () { window.prompt('Copie ce message :', txt); }); }
-        if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: txt }).catch(function (e) { if (e.name !== 'AbortError') copier(); }); else copier();
-      };
     }).catch(panne);
   }
 
@@ -389,15 +398,15 @@
   /* ─── Classement ─── */
   function classement(filtre) {
     rpc('defi_classement', { p_filtre: filtre || 'tous' }).then(function (C) {
-      var p = C.premiers, m = C.moi, max = Math.max.apply(null, C.notes.concat([1])), jj = C.aujourdhui;
-      function li(x) { return '<li class="' + (x.moi ? 'moi' : '') + '"><span class="fr">' + x.place + '</span><span>' + (x.moi ? 'Toi' : t(x.pseudo)) + '</span><span class="fr">' + x.points + '</span></li>'; }
-      function marche(x, h, c) { return x ? '<li><b>' + (x.moi ? 'Toi' : t(x.pseudo)) + '</b><div style="height:' + h + 'px;background:' + c + '"><span class="fr">' + x.place + '</span><span>' + x.points + ' pts</span></div></li>' : ''; }
+      var p = C.premiers, m = C.moi, max = Math.max.apply(null, C.notes.concat([1])), jj = C.aujourdhui, just = jj ? jj.justes == null ? jj.points : jj.justes : -1;
+      function li(x) { return '<li class="' + (x.moi ? 'moi' : '') + '"><span class="fr">' + x.place + '</span><span>' + (x.moi ? 'Toi' : t(x.pseudo)) + '</span><span class="fr">' + nf(x.points) + '</span></li>'; }
+      function marche(x, h, c) { return x ? '<li><b>' + (x.moi ? 'Toi' : t(x.pseudo)) + '</b><div style="height:' + h + 'px;background:' + c + '"><span class="fr">' + x.place + '</span><span>' + nf(x.points) + NB + 'pts</span></div></li>' : ''; }
       var suite = p.slice(3, 10), loin = m && !p.slice(0, 10).some(function (x) { return x.moi; });
-      app.innerHTML = '<div class="cl">' + tete() + '<div class="cl-haut"><div><h1 class="titre">Le classement</h1><p class="gris" style="margin-top:8px;max-width:520px">Semaine du ' + new Date(C.lundi + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '. À égalité, le plus rapide passe devant. On repart de zéro lundi.</p></div><div class="filtres">' +
+      app.innerHTML = '<div class="cl">' + tete() + '<div class="cl-haut"><div><h1 class="titre">Le classement</h1><p class="gris" style="margin-top:8px;max-width:520px">Semaine du ' + new Date(C.lundi + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '. Jusqu’à 100 points par bonne réponse : plus tu réponds vite, plus tu en gagnes, et jamais moins de 50. On repart de zéro lundi.</p></div><div class="filtres">' +
         [['tous', 'Tout le site'], ['1', 'ECG1'], ['2', 'ECG2']].map(function (x) { return '<button data-f="' + x[0] + '" aria-pressed="' + (x[0] === (filtre || 'tous')) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
         (p.length ? '<div class="cl-deux"><div><ol class="podium">' + marche(p[1], 136, '#8fc47a') + marche(p[0], 176, '#e2b866') + marche(p[2], 110, '#b99ae0') + '</ol><ol class="rangs" id="rg">' + suite.map(li).join('') + (loin ? '<li class="saut" aria-hidden="true"><span>…</span></li>' + C.voisins.filter(function (x) { return x.place > 10; }).map(li).join('') : '') + '</ol>' + (p.length > 10 ? '<button class="bt vide" id="cent" style="width:100%;margin-top:18px">Voir les ' + (p.length === 100 ? '100 premiers' : p.length + ' joueurs') + '</button>' : '') + '</div><div style="display:flex;flex-direction:column;gap:30px">' +
-          (m ? '<section class="toi"><p style="font-weight:600">Toi, cette semaine</p><p class="fr">' + eme(m.place) + '</p><p>Sur ' + nf(C.total) + ' élève' + (C.total > 1 ? 's' : '') + ', ' + m.points + ' point' + (m.points > 1 ? 's' : '') + '.' + (m.gagne > 0 ? ' Tu as gagné ' + m.gagne + ' place' + (m.gagne > 1 ? 's' : '') + ' depuis hier.' : '') + '</p></section>' : '<section class="toi"><h2 style="font-size:28px;line-height:1.15">Tu n’es pas encore classé</h2><p style="margin:8px 0 16px">Joue le défi du jour pour entrer dans le classement.</p><a class="bt" style="background:' + ENCRE + ';color:#fff" href="defi.html">Jouer</a></section>') +
-          '<section><h2 style="font-size:25px">Les notes d’aujourd’hui</h2><p class="gris">' + (jj ? 'Tu as eu ' + jj.points + ' sur 5.' : nf(C.notes.reduce(function (a, b) { return a + b; }, 0)) + ' élèves ont terminé le défi.') + '</p><ol class="notes">' + C.notes.map(function (v, i) { return '<li class="' + (jj && jj.points === i ? 'moi' : '') + '">' + v + '<i style="height:' + v / max * 66 + '%"></i><span class="fr">' + i + '</span></li>'; }).join('') + '</ol></section></div></div>'
+          (m ? '<section class="toi"><p style="font-weight:600">Toi, cette semaine</p><p class="fr">' + eme(m.place) + '</p><p>Sur ' + nf(C.total) + ' élève' + (C.total > 1 ? 's' : '') + ', ' + pts(m.points) + '.' + (m.gagne > 0 ? ' Tu as gagné ' + m.gagne + ' place' + (m.gagne > 1 ? 's' : '') + ' depuis hier.' : '') + '</p></section>' : '<section class="toi"><h2 style="font-size:28px;line-height:1.15">Tu n’es pas encore classé</h2><p style="margin:8px 0 16px">Joue le défi du jour pour entrer dans le classement.</p><a class="bt" style="background:' + ENCRE + ';color:#fff" href="defi.html">Jouer</a></section>') +
+          '<section><h2 style="font-size:25px">Les notes d’aujourd’hui</h2><p class="gris">' + (jj ? 'Tu as eu ' + just + ' sur 5' + (jj.justes == null ? '.' : ', soit ' + pts(jj.points) + '.') : nf(C.notes.reduce(function (a, b) { return a + b; }, 0)) + ' élèves ont terminé le défi.') + '</p><ol class="notes">' + C.notes.map(function (v, i) { return '<li class="' + (just === i ? 'moi' : '') + '">' + v + '<i style="height:' + v / max * 66 + '%"></i><span class="fr">' + i + '</span></li>'; }).join('') + '</ol></section></div></div>'
           : '<div style="padding:60px 0;max-width:460px"><h2 style="font-size:32px;line-height:1.15">Personne n’a encore joué cette semaine.</h2><p class="gris" style="margin:10px 0 24px">La première place est libre.</p><a class="bt" href="defi.html">Jouer</a></div>') + '</div>';
       $$('[data-f]').forEach(function (b) { b.onclick = function () { classement(b.dataset.f); }; });
       var c = $('#cent'); if (c) c.onclick = function () { $('#rg').innerHTML = p.slice(3).map(li).join('') + (m && m.place > 100 ? '<li class="saut"><span>…</span></li>' + C.voisins.map(li).join('') : ''); c.remove(); };
