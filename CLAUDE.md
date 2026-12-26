@@ -124,6 +124,16 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   dossier de CG** : ajouter ses notions dans `outils/mon-sujet-notions.json` (5 à 8 mots sans accent, les 3 premiers comptent le plus ; le script liste ce qui manque).
   Page ouverte sans compte ; entrée : « Mon sujet » dans le menu du compte et carte en bas de `cours-ecg.html` (emplacement B choisi par le propriétaire sur maquette ; un nouvel emplacement se montre d'abord sur maquette). Pas encore dedans : ESH et langues. Refusé par nature : dire si une piste va « plutôt oui »
   ou « plutôt non » (le site ne peut pas le savoir).
+- **« Mon exemplier »** (`mon-exemplier.html`, 26 décembre 2026, toile https://claude.ai/artifact/Gsigq6TMqPTRCeG5iN3av4 et version à essayer
+  https://claude.ai/artifact/JkEECjXZk2X3vTUcTgGYxF validées par le propriétaire) : le carnet d'exemples de l'élève, en culture générale, HGG et anglais. Des
+  thèmes en onglets ; chaque exemple dit **ce qu'il prouve**, donne la phrase pour la copie et garde la note de l'élève ; le site propose ce qui manque, « Me tester » donne
+  l'idée et demande l'exemple, « Imprimer » sort le thème. Dossier `exemplier/` : `exemplier.js` et `.css` (la page), `carnet.js` (thèmes de départ, sauvegarde),
+  `garder.js` (pendant la lecture, membres seulement, chargé par la fin de `auth.js` : bouton « Dans mon exemplier » sur les œuvres et les auteurs, et partout
+  ailleurs une phrase sélectionnée). Gardé avec le compte comme les flashcards (`D.prefs.exemplier`, une clé par thème et par exemple) ; sans compte, sur l'appareil,
+  puis repris à la création du compte. Contenus : `sujet/donnees.json` et `sujet/moteur.js` (les mêmes que « Mon sujet »), et pour l'anglais `exemplier/donnees.json`,
+  écrit par `python3 outils/mon-exemplier.py` (exemples des fiches express, grands sujets rangés par idées avec Royaume-Uni et États-Unis face à face dans
+  `outils/mon-exemplier-themes.py`) : à relancer si l'un des deux change. Une photo n'y sert de vignette que si elle montre vraiment l'exemple (`OK`). Identifiants d'exemples
+  (`oeuvre|<page>`…) : ne pas en changer la forme, les carnets des élèves s'en servent. Pas encore dedans : ESH, espagnol, allemand.
 - **Espace de cours particuliers de maths (tous niveaux : seconde, première…)** (novembre 2026, maquette validée par le propriétaire, qui donne des
   cours particuliers) : `cours-particuliers.html` (l'espace de l'élève : prochaine séance, devoirs à cocher, dernière séance,
   PDF, fiches de cours, historique) et tout le dossier `cours-particuliers/` (`espace.css`, `commun.js`, `fiche.js`, `fiches.js`,
