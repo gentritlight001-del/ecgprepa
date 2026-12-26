@@ -1092,6 +1092,49 @@ window.ECG_FC_CATALOGUE = [
   "v": "0826a8e6a7"
  },
  {
+  "id": "humanite-cours4",
+  "matiere": "humanite",
+  "annee": 0,
+  "num": 4,
+  "type": "cours",
+  "titre": "Cultiver l'humanité",
+  "court": "Cours 4",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "humanite/cours-humanite/Cours/cours4.html",
+  "img": "",
+  "photo": "humanite/cours-humanite/Cours/images/semeur-van-gogh.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Comprendre le sujet : peut-on cultiver ce que l'on est déjà ?",
+    "n": 7,
+    "img": "humanite/cours-humanite/Cours/images/semeur-van-gogh.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · Une humanité déjà donnée : ce qui pousse sans jardinier",
+    "n": 8,
+    "img": "humanite/cours-humanite/Cours/images/vertumne-arcimboldo.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Une humanité à construire : ce que les cultures font des hommes",
+    "n": 10,
+    "img": "humanite/cours-humanite/Cours/images/encyclopedie-frontispice.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Une humanité dont on prend soin : reconnaître, protéger, réparer",
+    "n": 7,
+    "img": "humanite/cours-humanite/Cours/images/demnig-stolpersteine.webp"
+   }
+  ],
+  "n": 32,
+  "v": "8e4c77fde6"
+ },
+ {
   "id": "philo1-ch4",
   "matiere": "philo",
   "annee": 1,
