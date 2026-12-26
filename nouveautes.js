@@ -1,6 +1,16 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "humanite",
+"rubrique": "Humanité",
+"meta": "Littérature",
+"titre": "La Fin de l'histoire et le dernier homme",
+"url": "humanite/litterature/fin-de-l-histoire.html",
+"image": "humanite/litterature/images/fin-de-l-histoire-couverture.webp",
+"portrait": true,
+"date": "2026-12-26T10:33:40+00:00"
+},
+{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1971,16 +1981,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/l-homme-qui-marche-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T10:09:13+00:00"
-},
-{
-"t": "humanite",
-"rubrique": "Humanité",
-"meta": "Art",
-"titre": "Law of the Journey",
-"url": "humanite/art/law-of-the-journey.html",
-"image": "humanite/art/images/law-of-the-journey-oeuvre.webp",
-"portrait": false,
-"date": "2026-10-20T09:59:20+00:00"
 },
 {
 "t": "fr",
