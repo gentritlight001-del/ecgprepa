@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="../../auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Littérature — Notre humanité</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+  :root {
+    --c: #3d3833;          /* couleur de la fiche */
+    --c-soft: #efece8;
+    --fond: #f5f4f0;
+    --carte: #ffffff;
+    --encre: #18181b;
+    --texte: #3f3f46;
+    --discret: #52525b;
+    --ligne: #e4e2dc;
+    --titre: 'Bricolage Grotesque', system-ui, sans-serif;
+    --corps: 'Newsreader', Georgia, serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fond); color: var(--encre); font-family: var(--corps); font-size: 1.125rem; line-height: 1.65; min-height: 100vh; }
+  strong { font-weight: 600; color: var(--encre); }
+  a { color: inherit; }
+
+  /* ─── Barre du haut ─── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 48px; background: var(--carte); border-bottom: 1px solid var(--ligne);
+    position: sticky; top: 0; z-index: 100; font-family: var(--titre);
+  }
+  .nav-logo { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+  .nav-logo a { color: var(--encre); text-decoration: none; }
+  .breadcrumb { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: calc(100% - 420px); display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; overflow: hidden; font-size: 0.85rem; color: var(--discret); }
+  .breadcrumb .current { overflow: hidden; text-overflow: ellipsis; }
+  .breadcrumb a { text-decoration: none; }
+  .breadcrumb a:hover { color: var(--c); }
+  .breadcrumb .sep { color: #a1a1aa; }
+  .breadcrumb .current { color: var(--encre); }
+
+  /* ─── Bandeau ─── */
+  .ch-hero { position: relative; background: var(--c); color: #fff; padding: 56px 48px 84px; overflow: hidden; }
+  .ch-hero-fond { display: none; }
+  .ch-hero-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; }
+  .ch-hero-texte { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .chap-label { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--titre); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .chap-label span { background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 999px; }
+  .ch-hero h1 { font-family: var(--titre); font-weight: 800; font-size: calc(var(--t, 1) * clamp(3rem, 8vw, 6rem)); line-height: 0.95; letter-spacing: -0.02em; }
+  .ch-hero .meta { font-family: var(--titre); font-size: 1.2rem; font-weight: 500; opacity: 0.92; }
+  .ch-hero .pitch { max-width: 620px; font-size: 1.3rem; line-height: 1.5; }
+  .ch-hero-visuel { flex: 0 0 240px; max-width: 100%; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .ch-hero-visuel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ─── L'essentiel ─── */
+  .essentiel {
+    position: relative; max-width: 1040px; margin: -44px auto 0; background: var(--carte); border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(24,24,27,0.10); padding: 28px 32px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px;
+  }
+  .essentiel-wrap { padding: 0 48px; }
+  .essentiel-these { flex: 999 1 420px; min-width: 0; }
+  .etiquette { font-family: var(--titre); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
+  .essentiel-these p { margin-top: 6px; font-size: 1.35rem; line-height: 1.4; font-weight: 600; }
+  .notions { flex: 1 1 300px; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .notions li { font-family: var(--titre); font-size: 0.92rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; background: var(--c-soft); color: var(--c); }
+
+  /* ─── Corps ─── */
+  .page { max-width: 820px; margin: 0 auto; padding: 64px 48px 72px; }
+
+  .content { display: flex; flex-direction: column; gap: 64px; }
+  .hgg-part { scroll-margin-top: 90px; }
+  .hgg-part-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .hgg-part-num { font-family: var(--titre); font-weight: 800; font-size: 2.1rem; line-height: 1.1; color: var(--c); }
+  .hgg-part-title { font-family: var(--titre); font-weight: 800; font-size: 2.1rem; line-height: 1.1; letter-spacing: -0.01em; }
+  .hgg-section { margin-top: 32px; scroll-margin-top: 90px; }
+  .hgg-section-title { font-family: var(--titre); font-weight: 700; font-size: 1.35rem; line-height: 1.25; margin-bottom: 12px; }
+  .hgg-section-title .num { color: var(--c); margin-right: 6px; }
+  .content p { color: var(--texte); margin-bottom: 16px; }
+  .content p:last-child { margin-bottom: 0; }
+
+  .hgg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 8px 0 24px; }
+  .hgg-stat-cell { background: var(--carte); border-radius: 12px; padding: 18px 20px; }
+  .hgg-stat-num { display: block; font-family: var(--titre); font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--c); }
+  .hgg-stat-label { margin-top: 6px; font-family: var(--titre); font-size: 0.88rem; color: var(--discret); }
+
+  .carte { background: var(--carte); border-radius: 14px; padding: 22px 26px; margin: 20px 0; }
+  .carte h3 { font-family: var(--titre); font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .carte p { font-size: 1.05rem; }
+  .carte .etiquette { margin-bottom: 8px; }
+  .surligne { background: var(--c-soft); border-radius: 14px; padding: 20px 24px; margin: 20px 0; color: #1b1815; font-size: 1.08rem; }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 20px 0; }
+  .duo .carte { margin: 0; }
+  .duo .carte.pleine { background: var(--c); }
+  .duo .carte.pleine h3, .duo .carte.pleine p { color: #fff; }
+  .sujets { background: var(--carte); border-radius: 16px; margin-top: 16px; overflow: hidden; }
+  .sujet + .sujet { border-top: 1px solid var(--ligne); }
+  .sujet summary { list-style: none; display: flex; gap: 14px; align-items: baseline; padding: 16px 22px; cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.08rem; line-height: 1.35; }
+  .sujet summary::-webkit-details-marker { display: none; }
+  .sujet summary .n { flex: 0 0 auto; font-weight: 800; color: var(--c); }
+  .sujet summary .q { flex: 1; }
+  .sujet summary::after { content: '+'; flex: 0 0 auto; font-size: 1.3rem; line-height: 1; color: var(--c); transition: transform 0.2s; }
+  .sujet[open] summary::after { transform: rotate(45deg); }
+  .sujet summary:hover .q { color: var(--c); }
+  .sujet-corps { padding: 0 22px 18px 58px; }
+  .sujet-corps p { font-size: 1.02rem; margin-bottom: 10px; }
+  .sujet-corps .reperes { font-family: var(--titre); font-size: 0.88rem; line-height: 1.5; color: var(--discret); display: flex; flex-direction: column; gap: 4px; }
+  .sujet-corps .reperes b { color: var(--c); font-weight: 700; }
+  .sujet a { color: var(--c); text-decoration: underline; text-underline-offset: 2px; }
+
+  .copie { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+  .copie .carte { margin: 0; }
+  .retenir { flex: 1 1 100%; min-width: 0; }
+  .retenir ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 1.05rem; color: var(--texte); }
+  .rapprocher { flex: 1 1 100%; min-width: 0; background: var(--c) !important; }
+  .rapprocher .etiquette, .rapprocher p, .rapprocher em { color: #fff; }
+  .rapprocher .etiquette { opacity: 0.85; }
+  .rapprocher strong, .rapprocher a, .duo .carte.pleine strong { color: #fff; }
+
+  /* ─── Fin de page ─── */
+  .fin { border-top: 1px solid var(--ligne); background: var(--carte); padding: 24px 48px; }
+  .fin-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--titre); font-size: 0.95rem; }
+  .fin a { text-decoration: none; padding: 12px 0; }
+  .fin a:hover { color: var(--c); }
+  .bouton-lu { font: 700 0.95rem var(--titre); color: #fff; background: var(--c); border: 1.5px solid var(--c); border-radius: 999px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+  .bouton-lu.fait { background: transparent; color: var(--c); }
+
+  .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--encre); color: #fff; border: none; border-radius: 50%; font-size: 1.1rem; cursor: pointer; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; z-index: 99; }
+  .back-to-top.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+  }
+  @media (max-width: 760px) {
+    .breadcrumb { display: none; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 12px 16px; }
+    .breadcrumb { display: none; }
+    .ch-hero { padding: 36px 16px 72px; }
+    .ch-hero-visuel { flex-basis: 160px; }
+    .essentiel-wrap { padding: 0 16px; }
+    .essentiel { padding: 22px 20px; }
+    .page { padding: 40px 16px 56px; }
+    .fin { padding: 20px 16px; }
+    .sujet summary { padding: 14px 16px; }
+    .sujet-corps { padding: 0 16px 16px; }
+    .hgg-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .hgg-stat-cell { padding: 14px 12px; }
+    .hgg-stat-num { font-size: 1.6rem; }
+  }
+
+  @media print {
+    .sujet-corps { display: block !important; }
+    @page { size: A4; margin: 16mm 14mm; }
+    nav, .back-to-top, .fin, .ch-hero-visuel { display: none !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 10pt; }
+    .ch-hero { padding: 1rem 1.2rem; }
+    .ch-hero h1 { font-size: 22pt; }
+    .essentiel { margin: 0.6rem 0; box-shadow: none; border: 1pt solid var(--ligne); }
+    .page { display: block; padding: 0.6rem 0; }
+    .content { gap: 1.2rem; }
+    .carte, .hgg-stat-cell { border: 1pt solid var(--ligne); break-inside: avoid; }
+    .surligne, .duo, .sujet { break-inside: avoid; }
+  }
+
+
+
+  /* ─── Fiche à imprimer (outils/fiche-oeuvre/poser.py) ─── */
+  .essentiel-these .notions { margin-top: 16px; }
+  .fiche-pdf { flex: 0 1 auto; display: flex; align-items: center; gap: 18px; border-left: 1px solid var(--ligne); padding-left: 32px; font-family: var(--titre); }
+  .fiche-pdf img { display: block; width: 104px; height: auto; box-shadow: 0 4px 14px rgba(24,24,27,0.22); }
+  .fiche-pdf-titre { font-weight: 700; font-size: 1.06rem; line-height: 1.3; margin-bottom: 10px; }
+  .fiche-pdf-bouton { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 11px 20px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 700; font-size: 1rem; line-height: 1.4; text-decoration: none; }
+  .fiche-pdf-bouton:hover { background: var(--encre); }
+  .fiche-pdf a:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+  @media (max-width: 900px) { .fiche-pdf { flex: 1 1 100%; border-left: 0; padding-left: 0; border-top: 1px solid var(--ligne); padding-top: 20px; } .fiche-pdf img { width: 92px; } }
+  @media print { .fiche-pdf { display: none; } }
+</style>
+<link rel="stylesheet" href="../../barre-section.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Notre humanité">
+<meta property="og:image" content="https://ecg-prepa.fr/partage/humanite/humanite-litterature-notre-humanite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Notre humanité">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecg-prepa.fr/partage/humanite/humanite-litterature-notre-humanite.jpg">
+<meta name="description" content="Animal rationnel, esprit dans un corps, produit de sa société, cerveau parmi d&#x27;autres : dites comment vous définissez l&#x27;homme, et l&#x27;on saura comment vous…">
+<link rel="canonical" href="https://ecg-prepa.fr/humanite/litterature/notre-humanite.html">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="sn sn-hum">
+  <div class="nav-logo sn-logo"><a href="../../index.html">ECG Prépa</a></div>
+  <div class="breadcrumb sn-fil">
+    <a href="../../index.html"><span>Accueil</span></a>
+    <span class="sep">›</span>
+    <a href="../../humanite.html"><span>L'Humanité</span></a>
+    <span class="sep">›</span>
+    <a href="litterature.html"><span>Littérature</span></a>
+    <span class="sep">›</span>
+    <span class="current">Notre humanité</span>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<!-- HERO -->
+<div class="ch-hero">
+  <div class="ch-hero-fond" style="background-image:url('images/notre-humanite-couverture.webp')" aria-hidden="true"></div>
+    <div class="ch-hero-inner">
+    <figure class="ch-hero-visuel"><img src="images/notre-humanite-couverture.webp" alt="Couverture : Notre humanité" loading="eager"></figure>
+        <div class="ch-hero-texte">
+      <div class="chap-label"><span>Littérature</span><span>L'Humanité</span></div>
+      <h1>Notre humanité</h1>
+      <p class="meta">Francis Wolff · 2010 · Essai de philosophie</p>
+      <p class="pitch">Animal rationnel, esprit dans un corps, produit de sa société, cerveau parmi d'autres&nbsp;: dites comment vous définissez l'homme, et l'on saura comment vous le traiterez.</p>
+    </div>
+  </div>
+</div>
+
+<!-- L'ESSENTIEL -->
+<div class="essentiel-wrap">
+  <section class="essentiel" aria-label="L'essentiel">
+    <div class="essentiel-these">
+      <div class="etiquette">L'essentiel en une phrase</div>
+      <p>Chaque époque définit l'homme à sa façon, et cette définition décide de ce qu'elle lui permet et de ce qu'elle lui fait subir.</p>
+      <ul class="notions" aria-label="Notions du thème">
+      <li>Définir l'homme, puis le traiter</li>
+      <li>Un animal comme les autres&nbsp;?</li>
+      <li>L'humanisme universel</li>
+    </ul>
+    </div>
+    <div class="fiche-pdf">
+      <a href="fiche-notre-humanite.pdf?v=a1aaa8d4" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/fiche-notre-humanite-apercu.webp?v=bcc5219f" alt="" width="104" height="147"></a>
+      <div>
+        <div class="fiche-pdf-titre">La fiche en une page</div>
+        <a class="fiche-pdf-bouton" href="fiche-notre-humanite.pdf?v=a1aaa8d4" target="_blank" rel="noopener" aria-label="Imprimer la fiche en une page (PDF)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 18H4v-8h16v8h-3M7 14h10v7H7z"/></svg>Imprimer</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page">
+
+<div class="content">
+
+<section class="hgg-part" id="intro">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">1.</span><span class="hgg-part-title">Présentation de l'œuvre</span></h2>
+
+    <p>Professeur à l'École normale supérieure et spécialiste de la pensée antique, <strong>Francis Wolff</strong> publie en 2010 <strong>Notre humanité</strong>, sous-titré «&nbsp;D'Aristote aux neurosciences&nbsp;». Le livre part d'un constat&nbsp;: à la fin du XXe siècle, l'homme a changé de définition. On le disait façonné par sa langue, sa famille et sa société&nbsp;; on le dit désormais gouverné par ses gènes et son cerveau.</p>
+  <div class="hgg-stats">
+<div class="hgg-stat-cell"><span class="hgg-stat-num">2010</span><div class="hgg-stat-label">Parution chez Fayard</div></div>
+<div class="hgg-stat-cell"><span class="hgg-stat-num">4</span><div class="hgg-stat-label">Définitions de l'homme étudiées</div></div>
+<div class="hgg-stat-cell"><span class="hgg-stat-num">3</span><div class="hgg-stat-label">Parties&nbsp;: savoir, système, morale</div></div>
+</div>
+    <p>Ce n'est pas une querelle de savants. Wolff prend l'exemple de l'<strong>autisme</strong>&nbsp;: quand l'homme était d'abord une affaire de famille et de langage, on y voyait une maladie psychique, et l'on soupçonnait la mère d'avoir été trop froide&nbsp;; quand il devient d'abord un cerveau, on parle d'un trouble du développement, et l'on soigne autrement. Changer de définition de l'homme, c'est changer la vie de personnes réelles.</p>
+
+</section>
+
+<section class="hgg-part" id="p1">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">2.</span><span class="hgg-part-title">Résumé</span></h2>
+
+  <div class="hgg-section" id="s1-1">
+    <h3 class="hgg-section-title"><span class="num">2.1</span>Quatre portraits de l'homme</h3>
+
+    <p>Des innombrables définitions de l'homme, Wolff en retient quatre, qu'il appelle des <strong>figures</strong>. Chacune fait le lien entre deux choses&nbsp;: une science qu'elle rend possible, et une morale qu'on en tire.</p>
+    <div class="duo">
+      <div class="carte">
+        <div class="etiquette">Aristote</div>
+        <h3>L'animal rationnel</h3>
+        <p>Un vivant parmi les autres, qui seul possède le <strong><em>logos</em></strong>, à la fois parole et raison. Cette idée accompagne la naissance des <strong>sciences de la nature</strong>.</p>
+      </div>
+      <div class="carte">
+        <div class="etiquette">Descartes</div>
+        <h3>L'âme unie à un corps</h3>
+        <p>Une pensée étroitement liée à une matière. L'esprit connaît, la nature se mesure&nbsp;: la <strong>physique mathématique</strong> devient possible.</p>
+      </div>
+    </div>
+    <div class="duo">
+      <div class="carte">
+        <div class="etiquette">Lévi-Strauss, Lacan, Bourdieu</div>
+        <h3>Le sujet assujetti</h3>
+        <p>Un homme qui se croit libre, mais que sa culture, son inconscient et sa classe déterminent. C'est celui des <strong>sciences humaines</strong>.</p>
+      </div>
+      <div class="carte">
+        <div class="etiquette">Les neurosciences</div>
+        <h3>L'animal comme les autres</h3>
+        <p>Un être vivant produit par l'évolution, expliqué par ses gènes et son cerveau. Entre lui et l'animal, il n'y a plus que des <strong>degrés</strong>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hgg-section" id="s1-2">
+    <h3 class="hgg-section-title"><span class="num">2.2</span>Deux questions suffisent à les ranger</h3>
+
+    <p>Ces quatre figures ne se suivent pas au hasard&nbsp;: elles se répondent. Première question&nbsp;: l'homme a-t-il une <strong>essence</strong>, la même partout et toujours&nbsp;? Oui, disent Aristote et Descartes&nbsp;; non, disent les sciences humaines et les neurosciences. Seconde question&nbsp;: l'homme s'explique-t-il <strong>entièrement par la nature</strong>&nbsp;? Oui pour Aristote et les neurosciences&nbsp;; non pour Descartes et les sciences humaines, qui lui réservent la pensée ou la culture.</p>
+    <div class="surligne">Wolff ne cherche pas laquelle est vraie. Chacune a fait avancer une science. Le danger commence quand on sort une définition de son laboratoire pour en faire une <strong>règle de vie</strong>&nbsp;: «&nbsp;puisque l'homme est ceci, il faut faire cela&nbsp;».</div>
+
+  </div>
+
+</section>
+
+<section class="hgg-part" id="p2">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">3.</span><span class="hgg-part-title">Ce que le livre dit de l'humanité</span></h2>
+
+  <div class="hgg-section" id="s2-1">
+    <h3 class="hgg-section-title"><span class="num">3.1</span>Une définition n'est jamais innocente</h3>
+
+    <p>«&nbsp;Les idées ne mènent pas le monde. Pourtant, elles le font souvent tourner dans un sens ou dans l'autre.&nbsp;» Chacune des quatre figures peut fonder l'<strong>égalité</strong> de tous les hommes&nbsp;: tous raisonnent, tous pensent, tous ont une culture, tous partagent un même patrimoine génétique. Mais chacune a aussi son revers.</p>
+    <div class="carte">
+      <div class="etiquette">Le revers de chaque portrait</div>
+      <p>L'animal rationnel a servi à justifier l'<strong>esclavage</strong> et la domination des femmes, jugés conformes à l'ordre de la nature. L'esprit uni à un corps a permis de traiter tout le reste du vivant comme une <strong>matière brute</strong>. Le sujet assujetti, qui ne sait jamais ce qu'il veut, peut être livré à ceux qui prétendent le savoir à sa place&nbsp;: c'est la tentation <strong>totalitaire</strong>. L'animal comme les autres, enfin, ouvre la porte à l'idée que certains hommes seraient <strong>dangereux de naissance</strong>, par leurs gènes ou leur cerveau.</p>
+    </div>
+    <div class="carte">
+      <div class="etiquette">Les Espagnols et les Indiens</div>
+      <p>Wolff rappelle une histoire rapportée par Lévi-Strauss. Après la conquête de l'Amérique, les Espagnols enquêtent pour savoir si les Indiens ont une <strong>âme</strong>. Au même moment, des Indiens plongent des prisonniers blancs dans l'eau pour voir si leur cadavre pourrit, comme celui d'un homme, ou non, comme celui d'un <strong>dieu</strong>. Chacun cherche où s'arrête l'humanité, et la réponse décide de la vie ou de la mort.</p>
+    </div>
+
+  </div>
+
+  <div class="hgg-section" id="s2-2">
+    <h3 class="hgg-section-title"><span class="num">3.2</span>«&nbsp;Un animal comme les autres&nbsp;»&nbsp;?</h3>
+
+    <p>C'est la figure de notre époque, celle que Wolff discute le plus longuement. Il ne nie pas que l'homme soit un animal. Il répond à ceux qui en concluent que toutes les espèces se valent, et que l'homme doit traiter les bêtes comme ses égales.</p>
+    <p>Son argument tient en une remarque&nbsp;: on demande à <strong>une seule</strong> espèce de ne pas se préférer aux autres. Personne n'exige du loup qu'il respecte l'agneau. Si l'homme peut limiter ses propres droits au nom d'autres vivants, c'est qu'il n'est pas un animal comme les autres. Il ajoute qu'on ne peut pas donner les mêmes droits à tous, car les droits du loup supprimeraient ceux de l'agneau.</p>
+    <div class="surligne">L'homme «&nbsp;n'est pas un animal comme les autres, il est un <strong>animal moral</strong>&nbsp;». Cela ne l'autorise pas à tout&nbsp;: c'est au contraire parce qu'il est moral qu'il a des <strong>devoirs</strong> envers les bêtes.</div>
+
+  </div>
+
+  <div class="hgg-section" id="s2-3">
+    <h3 class="hgg-section-title"><span class="num">3.3</span>Ce qui nous reste en commun&nbsp;: parler</h3>
+
+    <p>La conclusion revient à la plus vieille des quatre définitions. L'homme est un vivant qui parle, donc qui peut dire «&nbsp;c'est vrai&nbsp;», «&nbsp;c'est faux&nbsp;», «&nbsp;c'est injuste&nbsp;». Il ne se contente pas de croire et de désirer&nbsp;: il peut <strong>juger</strong> ses croyances et ses désirs, puis donner ses raisons à un autre. De là viennent la science et la morale.</p>
+    <div class="carte">
+      <div class="etiquette">L'alcoolique qui voudrait ne plus boire</div>
+      <p>Dans un article de 2014 qui prolonge le livre, Wolff prend cet exemple. L'alcoolique désire boire, mais il lui arrive de vouloir <strong>ne plus avoir ce désir</strong>. L'animal suit ses envies&nbsp;; l'homme peut les regarder, les approuver ou les refuser. C'est dans cet écart entre désirer et vouloir que se loge sa liberté.</p>
+    </div>
+    <div class="surligne">«&nbsp;L'humanité, c'est la communauté de tous ceux qui peuvent se parler et qui sont <strong>égaux en tant que parlants</strong>&nbsp;» (même article). Voir en quelqu'un un être humain, c'est voir en lui quelqu'un à qui l'on pourrait parler.</div>
+    <div class="carte">
+      <div class="etiquette">Ce qu'on peut lui objecter</div>
+      <p>Réduire toute l'histoire à quatre définitions est un choix que Wolff juge lui-même «&nbsp;exorbitant&nbsp;» en apparence. Et fonder l'humanité sur la parole laisse une question ouverte&nbsp;: que dire du <strong>nouveau-né</strong> ou de celui que la maladie a privé de langage&nbsp;? Les défenseurs des animaux ajoutent qu'on n'a pas besoin d'avoir des devoirs pour avoir des droits.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="hgg-part" id="p3">
+  <h2 class="hgg-part-header"><span class="hgg-part-num">4.</span><span class="hgg-part-title">Pistes pour la dissertation</span></h2>
+
+  <div class="hgg-section" id="s3-1">
+    <h3 class="hgg-section-title">Notre humanité face à cinq sujets sur l'Humanité</h3>
+    <p>Cliquez sur un sujet pour l'argument à développer, le passage à citer et sa place dans le plan.</p>
+
+    <div class="sujets">
+      <details class="sujet">
+        <summary><span class="n">01</span><span class="q">Qu'est-ce qui distingue l'homme de l'animal&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>Wolff permet d'éviter la liste usée des «&nbsp;propres de l'homme&nbsp;» (l'outil, le rire, la culture), que l'étude des animaux grignote un à un. La différence n'est pas dans une aptitude de plus, mais dans un retour sur soi&nbsp;: l'homme peut juger ce qu'il croit et ce qu'il désire, et se donner des règles valables pour tous. Même celui qui affirme que l'homme est un animal comme les autres le prouve malgré lui, puisqu'il s'appuie sur la science et sur la morale, que nul autre animal ne pratique.</p>
+          <div class="reperes"><span><b>Passage à citer&nbsp;:</b> L'alcoolique qui désire boire et voudrait ne plus le désirer (article de 2014).</span><span><b>Dans le plan&nbsp;:</b> En deuxième partie&nbsp;: après avoir reconnu que l'homme est un animal, montrer ce qui l'en distingue sans l'en séparer.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">02</span><span class="q">La science peut-elle nous dire ce qu'est l'homme&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>Chaque science étudie l'homme sous un seul angle&nbsp;: le corps vivant, le cerveau, la vie en société. Elle réussit parce qu'elle laisse le reste de côté. Le biologiste doit traiter l'homme comme un vivant parmi d'autres&nbsp;; il ne l'a pas découvert, il l'a supposé pour travailler. Wolff en tire une leçon simple&nbsp;: la science dit beaucoup de choses vraies sur l'homme, mais elle ne peut pas dire à elle seule ce qu'il est, encore moins ce qu'on lui doit.</p>
+          <div class="reperes"><span><b>Passage à citer&nbsp;:</b> L'autisme, expliqué par la relation à la mère, puis par le développement du cerveau.</span><span><b>Dans le plan&nbsp;:</b> En première ou deuxième partie&nbsp;: les sciences multiplient les portraits de l'homme sans en donner le dernier mot.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">03</span><span class="q">Faut-il définir l'homme pour le respecter&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>Définir l'homme semble protéger&nbsp;: on sait à qui l'on doit le respect. Mais toute définition trace une frontière, et il se trouve toujours quelqu'un pour placer un autre peuple du mauvais côté. L'animal rationnel d'Aristote embrasse tous les hommes, et a pourtant servi à justifier l'esclavage. Wolff ne renonce pas pour autant à l'humanisme&nbsp;: il demande qu'on ne le fonde pas sur une «&nbsp;nature&nbsp;» à laquelle on mesurerait les hommes.</p>
+          <div class="reperes"><span><b>Passage à citer&nbsp;:</b> Les Espagnols qui enquêtent sur l'âme des Indiens, et les Indiens sur le corps des Espagnols.</span><span><b>Dans le plan&nbsp;:</b> En partie critique&nbsp;: la définition qui rassemble est aussi celle qui peut exclure.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">04</span><span class="q">L'humanité est-elle un privilège&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>Wolff retourne la question. Si l'homme a une place à part, ce n'est pas un titre de propriété sur le reste du vivant&nbsp;: c'est qu'il est le seul à pouvoir se demander ce qu'il a le droit de faire. Cette place lui coûte donc plus qu'elle ne lui rapporte. Celui qui lui reproche de maltraiter les bêtes le reconnaît sans le dire, puisqu'il attend de lui une conduite qu'il n'attend d'aucune autre espèce.</p>
+          <div class="reperes"><span><b>Passage à citer&nbsp;:</b> Le loup et l'agneau&nbsp;: on ne peut pas leur donner les mêmes droits à tous les deux.</span><span><b>Dans le plan&nbsp;:</b> En troisième partie&nbsp;: passer du privilège, qui donne des droits, à la responsabilité, qui donne des devoirs.</span></div>
+        </div>
+      </details>
+      <details class="sujet">
+        <summary><span class="n">05</span><span class="q">Suffit-il d'être un homme pour être humain&nbsp;?</span></summary>
+        <div class="sujet-corps">
+          <p>Le mot «&nbsp;humanité&nbsp;» a deux sens, et Wolff s'en étonne&nbsp;: il désigne l'ensemble des hommes et une qualité, la bonté. Or le simple fait d'être un homme ne rend personne généreux. Wolff ne tranche pas entre une humanité bonne et une humanité mauvaise. Il remarque que toutes nos conduites, même les pires, suivent des normes et des valeurs&nbsp;: l'homme est la seule espèce «&nbsp;morale&nbsp;», ce qui veut dire capable du bien comme du mal, et comptable des deux.</p>
+          <div class="reperes"><span><b>Passage à citer&nbsp;:</b> La différence entre «&nbsp;être un humain&nbsp;» et «&nbsp;être humain&nbsp;».</span><span><b>Dans le plan&nbsp;:</b> En introduction, pour définir les termes, ou en première partie, pour séparer le fait et la valeur.</span></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="hgg-section" id="s3-2">
+    <div class="copie">
+      <div class="carte retenir">
+        <div class="etiquette">Idées à retenir</div>
+        <ol>
+          <li>Quatre définitions&nbsp;: <strong>animal rationnel</strong>, <strong>âme unie à un corps</strong>, <strong>sujet assujetti</strong>, <strong>animal comme les autres</strong>.</li>
+          <li>Chacune sert une science et une morale&nbsp;: elle peut fonder l'<strong>égalité</strong> ou justifier une <strong>domination</strong>.</li>
+          <li>L'homme est un animal, mais un <strong>animal moral</strong>&nbsp;: le seul à qui l'on puisse demander de limiter ses droits.</li>
+          <li>L'humanité est une <strong>communauté de parole</strong>&nbsp;: tous ceux avec qui l'on pourrait discuter, à égalité.</li>
+        </ol>
+      </div>
+      <div class="carte rapprocher">
+        <div class="etiquette">À rapprocher</div>
+        <p>Michel Foucault, <em>Les Mots et les Choses</em> (1966)&nbsp;: lui aussi montre que l'idée d'homme change avec les savoirs d'une époque, et il annonce qu'elle pourrait s'effacer «&nbsp;comme à la limite de la mer un <strong>visage de sable</strong>&nbsp;». La différence éclaire Wolff&nbsp;: pour Foucault, cette disparition libère la pensée&nbsp;; pour Wolff, il reste quelque chose à <strong>défendre</strong>, et l'humanisme «&nbsp;n'a pas dit son dernier mot&nbsp;».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /content -->
+</div><!-- /page -->
+
+<footer class="fin">
+  <div class="fin-inner">
+    <a href="litterature.html">← Toutes les fiches de littérature</a>
+    <button type="button" class="bouton-lu" id="boutonLu">J'ai lu cette fiche</button>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+
+<script>
+  // « J'ai lu cette fiche », gardé dans le navigateur
+  const CLE = 'ecg-humanite-fiches-lues';
+  const ID = 'litterature/notre-humanite';
+  const lu = document.getElementById('boutonLu');
+  function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } }
+  function majLu() {
+    const fait = lire().includes(ID);
+    lu.classList.toggle('fait', fait);
+    lu.textContent = fait ? '✓ Fiche lue' : "J'ai lu cette fiche";
+  }
+  lu.addEventListener('click', () => {
+    let l = lire();
+    l = l.includes(ID) ? l.filter(x => x !== ID) : l.concat(ID);
+    try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
+    majLu();
+  });
+  majLu();
+
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>

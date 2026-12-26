@@ -4,6 +4,16 @@ window.ECG_NOUVEAUTES = [
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Littérature",
+"titre": "Notre humanité",
+"url": "humanite/litterature/notre-humanite.html",
+"image": "humanite/litterature/images/notre-humanite-couverture.webp",
+"portrait": true,
+"date": "2026-12-26T15:34:23+00:00"
+},
+{
+"t": "humanite",
+"rubrique": "Humanité",
+"meta": "Littérature",
 "titre": "La Fin de l'histoire et le dernier homme",
 "url": "humanite/litterature/fin-de-l-histoire.html",
 "image": "humanite/litterature/images/fin-de-l-histoire-couverture.webp",
@@ -1971,16 +1981,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/olympia-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T10:12:44+00:00"
-},
-{
-"t": "humanite",
-"rubrique": "Humanité",
-"meta": "Art",
-"titre": "L'Homme qui marche",
-"url": "humanite/art/l-homme-qui-marche.html",
-"image": "humanite/art/images/l-homme-qui-marche-oeuvre.webp",
-"portrait": false,
-"date": "2026-10-20T10:09:13+00:00"
 },
 {
 "t": "fr",
