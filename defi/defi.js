@@ -6,7 +6,7 @@
   'use strict';
   var A = window.ECGAuth, app = document.getElementById('app'), NB = '\u00a0', ENCRE = '#17130a';
   var COULEURS = { 'L’Humanité': '#8fc47a', 'HGG': '#d9a441', 'ESH': '#58b7a8', 'Maths': '#6f9fe0', 'Philosophie': '#b99ae0', 'Anglais': '#e8877a', 'Espagnol': '#ef9a5a', 'Allemand': '#e6c84f', 'Culture générale': '#e79ab8', 'Actualité': '#c3c8d0' };
-  var CARRES = { 'L’Humanité': '🟩', 'HGG': '🟨', 'ESH': '🟧', 'Maths': '🟦', 'Philosophie': '🟪', 'Anglais': '🟥', 'Espagnol': '🟧', 'Allemand': '🟨', 'Culture générale': '🟪', 'Actualité': '🟫' };
+  var CARRES = { 'L’Humanité': '🟩', 'HGG': '🟨', 'ESH': '🟧', 'Maths': '🟦', 'Philosophie': '🟪', 'Anglais': '🟥', 'Espagnol': '🟥', 'Allemand': '🟥', 'Culture générale': '🟪', 'Actualité': '🟫' };
   var E = null;   // état du jour (defi_etat)
 
   /* ─── Outils ─── */
@@ -358,11 +358,13 @@
 
   /* ─── Avant le premier défi, ou pour changer ─── */
   function inscription(suite) {
-    var j = E.joueur || {}, k = E.connu || {}, op = j.option || k.option, an = j.annee || k.annee, change = !!E.joueur;
+    var j = E.joueur || {}, k = E.connu || {}, lg = j.langues || k.langues || [], op = j.option || k.option, an = j.annee || k.annee, change = !!E.joueur;
     function radio(nom, v, lib, coche, c) { return '<label style="--c:' + c + '"><input type="radio" name="' + nom + '" value="' + v + '"' + (coche ? ' checked' : '') + '>' + lib + '</label>'; }
     poser('<div class="ecran entre">' + tete() + '<h1 class="titre">' + (change ? 'Mes réglages' : 'Avant ton premier défi') + '</h1>' +
       '<label class="lab" for="ps" style="margin-top:28px">Ton nom dans le classement</label><input class="champ" id="ps" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Un pseudo" value="' + t(j.pseudo || '') + '"><p class="aide">Un pseudo, pas ton vrai nom. Personne ne voit ton adresse.</p><p class="erreur" role="alert" hidden></p>' +
-      '<span class="lab">Ta matière</span><fieldset class="deux" aria-label="Ta matière">' + radio('op', 'hgg', 'HGG', op === 'hgg', coul('HGG')) + radio('op', 'esh', 'ESH', op === 'esh', coul('ESH')) + '</fieldset><p class="aide">La question 2 change selon ta matière. Les quatre autres sont les mêmes pour tous.</p>' +
+      '<span class="lab">Ta matière</span><fieldset class="deux" aria-label="Ta matière">' + radio('op', 'hgg', 'HGG', op === 'hgg', coul('HGG')) + radio('op', 'esh', 'ESH', op === 'esh', coul('ESH')) + '</fieldset><p class="aide">La question 2 change selon ta matière.</p>' +
+      '<span class="lab">Tes langues</span><fieldset class="deux trois" aria-label="Tes langues, deux au plus">' + [['anglais', 'Anglais'], ['espagnol', 'Espagnol'], ['allemand', 'Allemand']].map(function (x) {
+        return '<label style="--c:' + coul(x[1]) + '"><input type="checkbox" name="lg" value="' + x[0] + '"' + (lg.indexOf(x[0]) !== -1 ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</fieldset><p class="aide">Si tu en as deux, elles alternent un jour sur deux à la question 5.</p>' +
       '<span class="lab">Ton année</span><fieldset class="deux" aria-label="Ton année">' + radio('an', '1', 'ECG1', an === '1', '#e2b866') + radio('an', '2', 'ECG2', an === '2', '#e2b866') + '</fieldset>' +
       '<div class="fin-bas"><button class="bt" id="jo">' + (change ? 'Enregistrer' : 'Jouer') + '</button><button class="bt vide" id="sans">' + (change ? 'Ne plus être classé' : 'Jouer sans être classé') + '</button></div></div>');
     function dire(m) { var e = $('.erreur'); e.textContent = m; e.hidden = false; e.scrollIntoView({ block: 'center' }); }
@@ -370,7 +372,14 @@
       var o = $('[name=op]:checked'), a = $('[name=an]:checked'), p = $('#ps').value.trim();
       if (classe && p.length < 3) return dire('Choisis un pseudo d’au moins 3 lettres.');
       if (!o) return dire('Choisis ta matière, HGG ou ESH.');
-      rpc('defi_inscrire', { p_pseudo: classe ? p : null, p_option: o.value, p_annee: a ? a.value : 'autre', p_classe: classe }).then(function () { return rpc('defi_etat'); }).then(function (e) { E = e; suite(); })
+      var L = $$('[name=lg]:checked').map(function (x) { return x.value; });
+      if (!L.length || L.length > 2) return dire('Choisis une ou deux langues.');
+      if (lg.length === L.length && L.every(function (x) { return lg.indexOf(x) !== -1; })) L = lg;   // garde l'ordre LVA, LVB
+      var I = { p_pseudo: classe ? p : null, p_option: o.value, p_annee: a ? a.value : 'autre', p_classe: classe, p_langues: L };
+      rpc('defi_inscrire', I).catch(function (e) {
+        if (e.code !== 'PGRST202') throw e;   // base pas encore à jour : inscription sans les langues
+        delete I.p_langues; return rpc('defi_inscrire', I);
+      }).then(function () { return rpc('defi_etat'); }).then(function (e) { E = e; suite(); })
         .catch(function (e) { var m = { pseudo_pris: 'Ce pseudo est déjà pris.', pseudo_refuse: 'Ce pseudo n’est pas possible. Lettres, chiffres, point, tiret et espace seulement, 20 au plus.', pseudo_vide: 'Choisis un pseudo.' }[e.code]; if (m) dire(m); else panne(e); });
     }
     $('#jo').onclick = function () { aller(true); };

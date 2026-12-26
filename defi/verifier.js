@@ -8,7 +8,7 @@
     function si(k, m) { if (k) p.push(m); }
     function bon(l) { si(!(Number.isInteger(r.bon) && r.bon >= 0 && r.bon < (l || []).length), 'La bonne réponse n’existe pas dans la liste.'); }
     si(!(q.rang >= 1 && q.rang <= 5), 'Numéro de question incorrect.');
-    si(['', 'hgg', 'esh'].indexOf(q.option || '') === -1 || (q.option && q.rang !== 2), 'Seule la question 2 change selon HGG ou ESH.');
+    si(q.option && !(q.rang === 2 && /^(hgg|esh)$/.test(q.option)) && !(q.rang === 5 && /^(espagnol|allemand)$/.test(q.option)), 'Version inconnue : hgg ou esh à la question 2, espagnol ou allemand à la question 5.');
     si(!txt(q.matiere), 'Matière manquante.');
     si(!txt(c.question), 'Question vide.');
     si(!txt(Array.isArray(x.texte) ? x.texte.join('') : x.texte), 'Explication vide.');

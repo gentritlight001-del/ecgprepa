@@ -2,7 +2,8 @@
 --  ECG Prépa : le défi du jour (décembre 2026)
 --
 --  Cinq questions par jour, les mêmes pour tous ; la question 2 change
---  selon la matière de l'élève (HGG ou ESH). Classement de tout le site,
+--  selon la matière de l'élève (HGG ou ESH), la question 5 selon ses
+--  langues (une ou deux, en alternance un jour sur deux). Classement de tout le site,
 --  sous pseudo, remis à zéro chaque lundi (heure de Paris).
 --
 --  • Les questions et leurs réponses ne sont JAMAIS lisibles d'avance :
@@ -20,16 +21,21 @@
 create table if not exists public.defi_questions (
   jour        date not null,
   rang        smallint not null check (rang between 1 and 5),
-  option      text not null default '' check (option in ('', 'hgg', 'esh')),
+  option      text not null default '',
   matiere     text not null check (length(matiere) between 2 and 30),
   type        text not null check (type in ('choix', 'carte', 'erreur', 'ordre', 'nombre', 'mot', 'trou', 'courbe')),
   contenu     jsonb not null,
   reponse     jsonb not null,
   explication jsonb not null default '{}'::jsonb,
   maj         timestamptz not null default now(),
-  primary key (jour, rang, option),
-  check (option = '' or rang = 2)
+  primary key (jour, rang, option)
 );
+-- option vide : la version par défaut (au rang 5, l'anglais). hgg / esh au rang 2, espagnol / allemand au rang 5.
+alter table public.defi_questions drop constraint if exists defi_questions_option_check;
+alter table public.defi_questions drop constraint if exists defi_questions_check;
+alter table public.defi_questions drop constraint if exists defi_questions_variante;
+alter table public.defi_questions add constraint defi_questions_variante
+  check (option = '' or (rang = 2 and option in ('hgg', 'esh')) or (rang = 5 and option in ('espagnol', 'allemand')));
 
 create table if not exists public.defi_joueurs (
   utilisateur uuid primary key references public.profils(id) on delete cascade,
@@ -39,6 +45,10 @@ create table if not exists public.defi_joueurs (
   classe      boolean not null default true,
   cree        timestamptz not null default now()
 );
+alter table public.defi_joueurs add column if not exists langues text[];
+alter table public.defi_joueurs drop constraint if exists defi_joueurs_langues;
+alter table public.defi_joueurs add constraint defi_joueurs_langues
+  check (langues <@ array['anglais', 'espagnol', 'allemand'] and cardinality(langues) between 1 and 2);
 create unique index if not exists defi_pseudo_unique on public.defi_joueurs (lower(pseudo));
 
 create table if not exists public.defi_reponses (
@@ -77,6 +87,16 @@ as $$
     translate(replace(replace(lower(coalesce(t, '')), 'œ', 'oe'), 'ß', 'ss'),
       'àâäáãåçéèêëíìîïñóòôöõúùûüýÿ', 'aaaaaaceeeeiiiinooooouuuuyy'),
     '[^a-z0-9]+', ' ', 'g'))
+$$;
+
+-- Version d'une question pour un élève : sa matière au rang 2, la langue du jour au rang 5 (deux langues : un jour sur deux).
+create or replace function public.defi_variante(r int, d date, p_option text, l text[]) returns text
+language sql immutable set search_path = public
+as $$
+  select case when r = 2 then coalesce(p_option, 'hgg')
+              when r = 5 and cardinality(l) > 0 then
+                replace(l[1 + (((d - date '2026-12-28') % cardinality(l)) + cardinality(l)) % cardinality(l)], 'anglais', '')
+              else '' end
 $$;
 
 -- Distance en kilomètres entre deux points { lon, lat }.
@@ -162,7 +182,7 @@ as $$
   select s.*, rank() over (order by s.points desc, s.temps) from s
 $$;
 
-revoke all on function public.defi_aujourdhui(), public.defi_lundi(date), public.defi_normal(text),
+revoke all on function public.defi_aujourdhui(), public.defi_lundi(date), public.defi_normal(text), public.defi_variante(int, date, text, text[]),
   public.defi_km(jsonb, jsonb), public.defi_juger(text, jsonb, jsonb), public.defi_pret(date), public.defi_actif(uuid),
   public.defi_pseudo_ok(text), public.defi_serie(uuid), public.defi_points(date, date, text, boolean)
   from public, anon, authenticated;
@@ -179,23 +199,27 @@ begin
   if not public.defi_actif(u) then return json_build_object('erreur', 'compte'); end if;
   if not public.defi_pret(d) then return json_build_object('jour', d, 'pret', false); end if;
   select * into j from public.defi_joueurs where utilisateur = u;
-  select annee, eco into q from public.questionnaire where utilisateur = u;
+  select annee, eco, array_remove(langues, 'autre') langues into q from public.questionnaire where utilisateur = u;
   select coalesce(json_agg(json_build_object('rang', r.rang, 'juste', r.juste, 'option', r.option) order by r.rang), '[]'::json),
          count(*) into v_rep, n
     from public.defi_reponses r where r.utilisateur = u and r.jour = d and r.repondu_le is not null;
   return json_build_object(
     'jour', d, 'pret', true,
     'joueur', case when j.utilisateur is null then null else
-      json_build_object('pseudo', j.pseudo, 'option', j.option, 'annee', j.annee, 'classe', j.classe) end,
-    'connu', json_build_object('annee', case when q.annee = 'cube' then '2' when q.annee in ('1', '2') then q.annee end, 'option', q.eco),
-    'matieres', (select json_agg(m.matiere order by m.rang) from public.defi_questions m
-                  where m.jour = d and m.option in ('', coalesce(j.option, q.eco, 'hgg'))),
+      json_build_object('pseudo', j.pseudo, 'option', j.option, 'annee', j.annee, 'classe', j.classe, 'langues', j.langues) end,
+    'connu', json_build_object('annee', case when q.annee = 'cube' then '2' when q.annee in ('1', '2') then q.annee end, 'option', q.eco, 'langues', q.langues),
+    'matieres', (select json_agg(x.matiere order by x.rang) from (
+        select distinct on (m.rang) m.rang, m.matiere from public.defi_questions m
+          left join public.defi_reponses r on r.utilisateur = u and r.jour = d and r.rang = m.rang
+         where m.jour = d and m.option in ('', coalesce(r.option, public.defi_variante(m.rang, d, coalesce(j.option, q.eco), coalesce(j.langues, q.langues))))
+         order by m.rang, m.option desc) x),
     'reponses', v_rep, 'fini', n = 5,
     'serie', public.defi_serie(u));
 end $$;
 
 -- ─── S'inscrire, ou changer de pseudo et de matière ────────────────
-create or replace function public.defi_inscrire(p_pseudo text, p_option text, p_annee text, p_classe boolean) returns json
+drop function if exists public.defi_inscrire(text, text, text, boolean);
+create or replace function public.defi_inscrire(p_pseudo text, p_option text, p_annee text, p_classe boolean, p_langues text[] default null) returns json
 language plpgsql volatile security definer set search_path = public
 as $$
 declare u uuid := auth.uid(); v text := nullif(btrim(regexp_replace(coalesce(p_pseudo, ''), '\s+', ' ', 'g')), '');
@@ -204,11 +228,15 @@ begin
   if p_option not in ('hgg', 'esh') or p_option is null then return json_build_object('erreur', 'option'); end if;
   if coalesce(p_classe, true) and v is null then return json_build_object('erreur', 'pseudo_vide'); end if;
   if v is not null and not public.defi_pseudo_ok(v) then return json_build_object('erreur', 'pseudo_refuse'); end if;
-  insert into public.defi_joueurs (utilisateur, pseudo, option, annee, classe)
-    values (u, v, p_option, case when p_annee in ('1', '2') then p_annee else 'autre' end, coalesce(p_classe, true))
+  if p_langues is not null and not (p_langues <@ array['anglais', 'espagnol', 'allemand'] and cardinality(p_langues) between 1 and 2) then
+    return json_build_object('erreur', 'langues');
+  end if;
+  insert into public.defi_joueurs (utilisateur, pseudo, option, annee, classe, langues)
+    values (u, v, p_option, case when p_annee in ('1', '2') then p_annee else 'autre' end, coalesce(p_classe, true), p_langues)
   on conflict (utilisateur) do update
     set pseudo = coalesce(excluded.pseudo, defi_joueurs.pseudo), option = excluded.option,
-        annee = excluded.annee, classe = excluded.classe;
+        annee = excluded.annee, classe = excluded.classe,
+        langues = coalesce(excluded.langues, defi_joueurs.langues);
   return json_build_object('ok', true);
 exception when unique_violation then return json_build_object('erreur', 'pseudo_pris');
 end $$;
@@ -229,7 +257,7 @@ begin
   if p_rang is null or p_rang < 1 or p_rang > least(5, n + 1) then return json_build_object('erreur', 'ordre'); end if;
   select * into r from public.defi_reponses where utilisateur = u and jour = d and rang = p_rang;
   select * into q from public.defi_questions
-   where jour = d and rang = p_rang and option in ('', coalesce(r.option, j.option)) order by option desc limit 1;
+   where jour = d and rang = p_rang and option in ('', coalesce(r.option, public.defi_variante(p_rang, d, j.option, j.langues))) order by option desc limit 1;
   if r.utilisateur is null then
     insert into public.defi_reponses (utilisateur, jour, rang, option) values (u, d, p_rang, q.option)
     on conflict do nothing;
@@ -373,7 +401,7 @@ end $$;
 do $$
 declare f text;
 begin
-  foreach f in array array['defi_etat()', 'defi_inscrire(text, text, text, boolean)', 'defi_question(int)',
+  foreach f in array array['defi_etat()', 'defi_inscrire(text, text, text, boolean, text[])', 'defi_question(int)',
     'defi_repondre(int, jsonb)', 'defi_classement(text)', 'defi_admin_semaine(date)', 'defi_admin_avance()',
     'defi_admin_enregistrer(jsonb)', 'defi_admin_pseudos(text)', 'defi_admin_retirer_pseudo(uuid)'] loop
     execute format('revoke all on function public.%s from public, anon', f);

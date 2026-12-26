@@ -6,8 +6,8 @@
   'use strict';
   if (window.ECGDefiBouton) return; window.ECGDefiBouton = true;
   var A = window.ECGAuth, BASE = (document.currentScript && document.currentScript.src || '/defi/bouton.js').replace(/defi\/bouton\.js.*$/, '');
-  var FONCE = { 'L’Humanité': '#8fc47a', 'HGG': '#d9a441', 'ESH': '#58b7a8', 'Maths': '#6f9fe0', 'Philosophie': '#b99ae0', 'Anglais': '#e8877a' };
-  var CLAIR = { 'L’Humanité': '#3f7d2c', 'HGG': '#a87412', 'ESH': '#1c7a6c', 'Maths': '#2f62ab', 'Philosophie': '#7a53b0', 'Anglais': '#c04a3b' };
+  var FONCE = { 'L’Humanité': '#8fc47a', 'HGG': '#d9a441', 'ESH': '#58b7a8', 'Maths': '#6f9fe0', 'Philosophie': '#b99ae0', 'Anglais': '#e8877a', 'Espagnol': '#ef9a5a', 'Allemand': '#e6c84f' };
+  var CLAIR = { 'L’Humanité': '#3f7d2c', 'HGG': '#a87412', 'ESH': '#1c7a6c', 'Maths': '#2f62ab', 'Philosophie': '#7a53b0', 'Anglais': '#c04a3b', 'Espagnol': '#b0561a', 'Allemand': '#8a6d00' };
   var u = A && A.current && A.current(); if (!u) return;
   var CLE = 'ecg-defi:' + (u.email || ''), DELAI = 10 * 60000;
 
