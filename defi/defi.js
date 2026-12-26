@@ -286,7 +286,7 @@
     var debut = performance.now() - (q.passe || 0) * 1000;
     function voir() {
       var e = $('#pts'); if (!e) return clearInterval(horloge);
-      var x = Math.min(1, Math.max(0, ((performance.now() - debut) / 1000 / q.temps - 1 / 6) * 6 / 5));
+      var x = Math.min(1, Math.max(0, (performance.now() - debut) / 1000 / q.temps));
       e.textContent = Math.round(100 - 50 * x) + NB + 'pts'; if (x === 1) clearInterval(horloge);
     }
     voir(); horloge = setInterval(voir, 200);
