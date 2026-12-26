@@ -514,7 +514,7 @@
       var g;
       if (!un) {
         g = { img: image(LIB['humanite-cours1'] || CATALOGUE[0], true), k: 'Tes flashcards', h: 'Choisis tes premiers paquets', n: 20,
-          p: 'Un chapitre à apprendre, ou les mots de tes textes du jour. Ce que tu sais revient de plus en plus rarement, ce que tu oublies revient vite.',
+          p: 'Un chapitre à apprendre, ou les mots de tes textes de langue. Ce que tu sais revient de plus en plus rarement, ce que tu oublies revient vite.',
           b: '<a class="btn plein gros" href="#ajouter">' + t('Voir les ' + CATALOGUE.length + ' paquets') + '</a>' };
       } else {
         var p = un.p, lien = 'href="#paquet/' + esc(un.id) + '"';
@@ -561,7 +561,7 @@
     (parMat[matiere] || []).forEach(function (p) { (groupes[p.annee] = groupes[p.annee] || []).push(p); });
     Object.keys(groupes).sort(function (a, b) { return (+a || 9) - (+b || 9); }).forEach(function (a) {
       var ps = groupes[a], manque = ps.filter(function (p) { return !estMien(p.id); });
-      var nom = matiere === 'langues' ? 'Le vocabulaire des textes du jour' : (ANNEE[a] || MAT[matiere].nom) + ' · ' + pl(ps.length, ps[0].court.indexOf('Cours') === 0 ? 'cours' : 'chapitre', ps[0].court.indexOf('Cours') === 0 ? 'cours' : 'chapitres');
+      var nom = matiere === 'langues' ? 'Le vocabulaire des textes d’actualité' : (ANNEE[a] || MAT[matiere].nom) + ' · ' + pl(ps.length, ps[0].court.indexOf('Cours') === 0 ? 'cours' : 'chapitre', ps[0].court.indexOf('Cours') === 0 ? 'cours' : 'chapitres');
       html += '<div class="groupe"><div class="groupe-tete"><h3>' + t(nom) + '</h3>' +
         (ps.length > 1 && manque.length ? '<button type="button" class="lien" data-a="tout-ajouter" data-ids="' + esc(manque.map(function (p) { return p.id; }).join(',')) + '">Tout ajouter</button>' : '') + '</div>' +
         ps.map(function (p) {
@@ -623,7 +623,7 @@
       act = '<button type="button" class="btn plein gros" data-a="avance" data-id="' + esc(id) + '">Prendre un peu d’avance</button><small>' + t(pl(Math.min(SERIE, s.nouv), 'nouvelle carte', 'nouvelles cartes')) + '</small>';
       dit = 'C’est tout pour aujourd’hui';
     } else dit = 'À jour : rien à réviser aujourd’hui';
-    var lien = p.lien ? ' <a href="../' + esc(p.lien) + '">' + (p.type === 'cours' ? 'Ouvrir le cours' : 'Ouvrir les textes du jour') + '</a>' : '';
+    var lien = p.lien ? ' <a href="../' + esc(p.lien) + '">' + (p.type === 'cours' ? 'Ouvrir le cours' : 'Ouvrir les textes') + '</a>' : '';
     var haut = '<a class="retour pa-retour" href="#">← Mes paquets</a><section class="pa-tete"><span class="pq-gros"' + tranches(tot / 4) + '>' + visuel(image(p, true), (p.court || p.titre).slice(0, 2)) + '</span>' +
       '<div class="ac-txt"><span class="ac-k">' + t(etiquette(p).replace('Chapitre', 'chapitre').replace('· Cours', '· cours')) + '</span><h1' + (p.titre.length > 60 && !vocab ? ' class="long"' : '') + '>' + t(vocab ? p.court : p.titre) + '</h1><p>' + t(dit) + lien + '</p></div>' +
       (act ? '<div class="pa-act">' + act + '</div>' : '') + '</section>';
@@ -631,10 +631,10 @@
     var bloc = '', limite = partiesOuvertes ? 1000 : 6, ouvertes = partiesChoisies(id), jour = duJour(id), brutes = cartesDe(id);
     if (p.parties.length) {
       var avecImg = p.parties.some(function (g) { return g.img; });
-      bloc = '<section class="bloc"><div class="bloc-tete"><h2>Les petits paquets</h2><p>' + t(vocab ? 'Un par texte du jour. Ouvre ceux que tu as travaillés.' : 'Ouvre une partie quand tu l’as vue en cours.') + '</p></div><div class="pt-grille">' +
+      bloc = '<section class="bloc"><div class="bloc-tete"><h2>Les petits paquets</h2><p>' + t(vocab ? 'Un par texte. Ouvre ceux que tu as travaillés.' : 'Ouvre une partie quand tu l’as vue en cours.') + '</p></div><div class="pt-grille">' +
         p.parties.slice(0, limite).map(function (g) {
           var m = /^(I{1,3}|IV|VI{0,3}|IX|X)\s*[·.—-]\s*(.*)$/.exec(g.nom);
-          var titre = vocab ? g.nom.replace(/^Jour \d+ · /, '') : m ? m[1] + '. ' + m[2] : g.nom;
+          var titre = vocab ? g.nom.replace(/^(Jour|Texte) \d+ · /, '') : m ? m[1] + '. ' + m[2] : g.nom;
           var img = g.img ? '../' + g.img : avecImg && g.id !== 'mes' ? image(p, true) : '';
           return petit(id, { id: g.id, titre: titre }, ouvertes.indexOf(g.id) !== -1, brutes.filter(function (c) { return c.g === g.id; }), jour[g.id] || 0, img, mot);
         }).join('') + '</div>' +
@@ -688,7 +688,7 @@
     var filtres = [['toutes', 'Toutes', toutes]];
     var oubli = toutes.filter(function (x) { return x.st && x.st.l; }).sort(function (a, b) { return b.st.l - a.st.l; });
     if (vocab) {
-      filtres.push(['textes', 'Textes du jour', toutes.filter(function (x) { return x.p === id; })]);
+      filtres.push(['textes', 'Textes d’actualité', toutes.filter(function (x) { return x.p === id; })]);
       filtres.push(['themes', 'Mes thèmes', toutes.filter(function (x) { return langueDuTheme(x.p); })]);
     }
     [['revoir', 'À revoir'], ['cours', 'En cours'], ['acquise', 'Acquises'], ['pas', 'Pas vues']].forEach(function (f) {

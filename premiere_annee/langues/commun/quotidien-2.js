@@ -2,6 +2,8 @@
    toile « Anglais au quotidien · refonte », planches Espace et Jour A4).
    - Page du jour : window.JOUR (bloc <script id="donnees">, champ modele: 2) → texte annoté, un point de grammaire
      à la fois (onglets, schéma propre à chaque point), vocabulaire, traduction expliquée passage par passage, bilan.
+   - Texte de colle (champ modele: 3, maquette A validée en décembre 2026, toile « Le texte du jour en mode colle ») :
+     construireColle → trois onglets, Décortiquer (grammaire), Résumer, Commenter. CSS : quotidien-3.css.
    - Index de l'espace : window.QUOTIDIEN_JOURS (bloc <script id="jours"> de index.html) → reprise du jour,
      régularité, points de grammaire, thème du jour, flashcards, derniers jours, liste de tous les jours, calendrier.
    La langue se lit dans l'adresse : premiere_annee/langues/<langue>/quotidien/… */
@@ -57,6 +59,7 @@
 
   /* Durée de chaque étape (minutes) ; le total affiché en tête en est la somme */
   var ETAPES = [['texte', 'Lire le texte', 5], ['grammaire', 'Comprendre la grammaire', 10], ['vocabulaire', 'Le vocabulaire à retenir', 6], ['traduction', 'Traduire', 7], ['bilan', 'Ce que je retiens', 2]];
+  var ETAPES_COLLE = [['decortiquer', 'Décortiquer', 10], ['resumer', 'Résumer', 8], ['commenter', 'Commenter', 7]];
   var TOTAL = ETAPES.reduce(function (t, e) { return t + e[2]; }, 0);
   var CLE_FAITS = 'ecg-' + LANGUE + '-quotidien-faits';
   var CLE_ETAPES = 'ecg-' + LANGUE + '-quotidien-etapes';   /* { date: dernière étape atteinte (1 à 5) } */
@@ -174,7 +177,7 @@
     var hero = document.getElementById('hero');
     hero.className = 'q2-hero' + (J.image ? '' : ' sans-image');
     hero.innerHTML = (J.image ? '<img src="' + J.image + '" alt="' + esc(J.alt || '') + '"><div class="q2-voile"></div>' : '') +
-      '<div class="q2-hero-txt"><div class="q2-sur">Jour ' + J.numero + ' · ' + date + ' · ' + TOTAL + ' min</div>' +
+      '<div class="q2-hero-txt"><div class="q2-sur">Texte ' + J.numero + ' · ' + date + ' · ' + TOTAL + ' min</div>' +
       '<h1 lang="' + CODE + '">' + apos(J.titre) + '</h1><p>' + fr(J.chapo) + '</p></div>';
 
     var main = document.getElementById('jour');
@@ -344,7 +347,7 @@
     function majBouton() {
       var f = lireFaits().indexOf(J.date) !== -1;
       bT.classList.toggle('fait', f);
-      bT.textContent = f ? 'Jour terminé ✓' : 'J’ai terminé ce jour';
+      bT.textContent = f ? 'Texte terminé ✓' : 'J’ai terminé ce texte';
     }
     bT.addEventListener('click', function () {
       var l = lireFaits(), i = l.indexOf(J.date);
@@ -353,7 +356,7 @@
     });
     majBouton();
     fin.appendChild(bT);
-    fin.appendChild(el('a', 'retour', '← Tous les jours')).href = 'index.html';
+    fin.appendChild(el('a', 'retour', '← Tous les textes')).href = 'index.html';
     s5.appendChild(fin);
     main.appendChild(s5);
 
@@ -368,6 +371,171 @@
       }, { rootMargin: '0px 0px -60% 0px' });
       main.querySelectorAll('.q2-bloc').forEach(function (s) { io.observe(s); });
     }
+  }
+
+  /* ═══════════ Texte de colle : décortiquer, résumer, commenter (modele: 3) ═══════════ */
+  function construireColle(J) {
+    document.body.classList.add('q2', 'q3', 'l-' + LANGUE);
+    var G = J.grammaire, K = ETAPES_COLLE, CLE = 'ecg-' + LANGUE + '-colle:' + J.date;
+    var sauve = lire(CLE, {}) || {}, point = 0, mode = 0, etroit = window.matchMedia('(max-width: 900px)');
+    function garder(k, v) { sauve[k] = v; ecrire(CLE, sauve); }
+    function min() { return K.reduce(function (t, e) { return t + e[2]; }, 0); }
+    function brut(p) { return apos(p.replace(/\[\d+\|([^\]]+)\]/g, '$1').replace(/\{([^|}]+)\|[^}]+\}/g, '$1')); }
+    function par(n) { return '<b class="q3-par p' + n + '">§' + n + '</b>'; }
+    function bascule(voir, cacher) { return '<span class="q3-bas"><i>' + voir + '</i><i>' + cacher + '</i></span>'; }
+
+    var hero = document.getElementById('hero');
+    hero.className = 'q3-tete';
+    hero.innerHTML = '<div class="q3-photo">' + (J.image ? '<img src="' + J.image + '" alt="' + esc(J.alt || '') + '">' : '') + '</div><div class="q3-titre"><span class="q3-sur">Texte ' + J.numero + ' · ' + dateLongue(J.date) + '</span><h1 lang="' + CODE + '">' + apos(J.titre) + '</h1>' +
+      '<p>' + fr('Un texte de colle, travaillé comme en colle : on le décortique, on le résume, puis on le commente. Compte ' + min() + ' minutes.') + '</p></div>';
+
+    var main = document.getElementById('jour');
+    main.className = 'q3-page'; main.innerHTML = '';
+    var sous = ['La grammaire', 'Le compte rendu', 'La problématique'];
+    var onglets = el('div', 'q3-onglets'); onglets.setAttribute('role', 'tablist');
+    K.forEach(function (k, i) {
+      var b = el('button', null, '<b>' + k[1] + '</b><span>' + fr(sous[i]) + '</span>');
+      b.type = 'button'; b.id = 'onglet-' + k[0]; b.setAttribute('role', 'tab');
+      b.addEventListener('click', function () { choisir(i); });
+      onglets.appendChild(b);
+    });
+    var corps = el('div', 'q3-corps'), feuille = el('section', 'q3-feuille'), panneau = el('section', 'q3-panneau'), dessous = el('div', 'q3-dessous');
+    feuille.setAttribute('aria-label', 'Le texte'); panneau.setAttribute('role', 'tabpanel');
+    main.appendChild(onglets); main.appendChild(corps); main.appendChild(dessous);
+
+    var consignes = ['Six tournures à savoir refaire. Touche un passage pour l\'ouvrir.'.replace('Six', ['', '', '', '', 'Quatre', 'Cinq', 'Six', 'Sept'][G.length] || G.length),
+      'Ce qui compte reste en noir, une phrase par paragraphe. Le reste est du détail.',
+      J.commentaire.pistes.length > 1 ? 'Deux phrases font débat : chacune peut ouvrir un commentaire.' : 'Une phrase fait débat : c\'est elle qui ouvre le commentaire.'];
+
+    function texte() {
+      var h = '<p class="q3-consigne">' + fr(consignes[mode]) + '</p>';
+      J.texte.paragraphes.forEach(function (p, i) {
+        var n = i + 1, t;
+        if (mode === 0) {
+          t = apos(p).replace(/\[(\d+)\|([^\]]+)\]/g, function (m, k, x) { return '<button type="button" class="q3-m c' + k + (k - 1 === point ? ' on' : '') + '" data-p="' + k + '" aria-pressed="' + (k - 1 === point) + '">' + x + '</button>'; })
+            .replace(/\{([^|}]+)\|([^}]+)\}/g, function (m, w, tr) { return '<span class="q2-glose" tabindex="0" data-tr="' + esc(typo(tr)) + '">' + w + '</span>'; });
+        } else {
+          t = brut(p);
+          (mode === 1 ? J.resume.idees : J.commentaire.pistes).forEach(function (x) {
+            if (x.par === n) t = t.replace(apos(x.phrase), function (f) { return '<mark class="p' + n + '">' + f + '</mark>'; });
+          });
+        }
+        h += '<div class="q3-p" data-n="' + n + '"><span class="q3-n' + (mode ? ' p' + n : '') + '">§' + n + '</span><p lang="' + CODE + '">' + t + '</p></div>';
+      });
+      var mots = [];
+      J.texte.paragraphes.forEach(function (p) { p.replace(/\{([^|}]+)\|([^}]+)\}/g, function (m, w, tr) { mots.push('<span><b lang="' + CODE + '">' + apos(w) + '</b> ' + fr(tr) + '</span>'); }); });
+      h += '<div class="q3-mots"><h2>Les mots du texte</h2><div>' + mots.join('') + '</div></div>';
+      if (J.texte.article) h += '<p class="q3-source">Texte adapté de notre article <a href="' + J.texte.url + '">« ' + fr(J.texte.article) + ' »</a></p>';
+      feuille.className = 'q3-feuille mode' + mode;
+      feuille.innerHTML = h;
+    }
+
+    function vueGrammaire() {
+      var g = G[point], pg = g.pieges[0], l = (g.liens || [{ lecon: g.lecon, ancre: g.ancre, libelle: g.libelle }]);
+      panneau.className = 'q3-panneau c' + (point + 1);
+      panneau.innerHTML = '<div class="q3-nums">' + G.map(function (x, i) { return '<button type="button" class="c' + (i + 1) + (i === point ? ' on' : '') + '" data-p="' + (i + 1) + '" aria-label="' + esc(fr('Tournure ' + (i + 1) + ' : ' + x.titre)) + '" aria-pressed="' + (i === point) + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
+        '<h2>' + fr(g.titre) + '</h2><p class="q3-regle">' + fr(g.regle) + '</p>' +
+        '<div class="q3-phrase">' + g.blocs.map(function (b) { return '<div><b lang="' + CODE + '">' + apos(b[0]) + '</b><span>' + fr(b[1]) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="q3-faute"><h3>La faute à éviter</h3><p lang="' + CODE + '"><s>' + apos(pg[0]) + '</s><b>' + apos(pg[1]) + '</b></p><p>' + fr(pg[2]) + '</p></div>' +
+        '<div class="q3-suite"><span>' + l.map(function (x) { return lecon(x.lecon, x.ancre, x.libelle); }).join('') + '</span><button type="button" class="q3-btn" data-a="suite">' + (point < G.length - 1 ? 'Point suivant' : 'Passer au résumé') + ' →</button></div>';
+      return '<section class="q3-aussi"><h2>Et aussi dans le texte</h2><div>' + J.aussi.map(function (x) {
+        return '<div><b lang="' + CODE + '">' + apos(x.ext).replace(/<(\/?)mark>/g, '<$1em>') + '</b><span>' + fr(x.regle) + ' <a href="../lecon' + x.lecon + '.html' + (x.ancre ? '#' + x.ancre : '') + '">Leçon ' + x.lecon + ' →</a></span></div>';
+      }).join('') + '</div></section>';
+    }
+
+    function vueResume() {
+      var V = J.resume;
+      panneau.className = 'q3-panneau';
+      panneau.innerHTML = '<h2>Dis l’essentiel avec tes mots</h2><p class="q3-regle">' + fr('En colle, le résumé montre que tu as compris. Parle 2 minutes : regroupe les idées qui vont ensemble, sans forcément suivre l\'ordre du texte. Affirme-les directement, sans « l\'auteur explique que ».') + '</p>' +
+        V.idees.map(function (x, i) { return '<details class="q3-idee"' + (i ? '' : ' open') + '><summary>' + par(x.par) + '<span>' + fr(x.role) + '</span>' + bascule('Voir', 'Cacher') + '</summary><p lang="' + CODE + '">' + apos(x.garde) + '</p></details>'; }).join('') +
+        '<label class="q3-lab" for="q3-r">Ton résumé</label><textarea id="q3-r" rows="13" lang="' + CODE + '" placeholder="' + esc(apos(V.debut)) + '"></textarea>' +
+        '<div class="q3-suite"><span id="q3-nb"></span><button type="button" class="q3-btn" data-a="modele" aria-expanded="false">Voir le résumé possible</button></div>';
+      var ta = panneau.querySelector('textarea'), nb = panneau.querySelector('#q3-nb');
+      function compter() { var n = (ta.value.match(/\S+/g) || []).length; nb.textContent = fr(n + (n > 1 ? ' mots' : ' mot') + ' · vise 220 à 250, soit 2 minutes à l\'oral'); }
+      ta.value = sauve.r || ''; compter();
+      ta.addEventListener('input', function () { garder('r', ta.value); compter(); });
+      return '<section class="q3-modele" hidden><h2>Un résumé possible</h2>' + V.modele.map(function (bloc) {
+        var vus = []; bloc.forEach(function (x) { if (vus.indexOf(x[2]) === -1) vus.push(x[2]); });
+        return '<div class="q3-bloc"><div>' + vus.map(par).join('') + '</div><p lang="' + CODE + '">' + bloc.map(function (x) { return (x[0] ? '<b>' + apos(x[0]) + '</b> ' : '') + '<span class="p' + x[2] + '">' + apos(x[1]) + '</span>'; }).join(' ') + '</p></div>';
+      }).join('') + '<p class="q3-leg">' + fr('Chaque couleur renvoie à un paragraphe du texte. En blanc, les mots de liaison à garder pour toutes tes colles.') + '</p></section>';
+    }
+
+    function vueCommentaire() {
+      var C = J.commentaire, P = C.pistes, deux = P.length > 1;
+      function etape(n, titre, corps) { return '<li><b class="q3-et">' + n + '</b><div><h3>' + fr(titre) + '</h3>' + corps + '</div></li>'; }
+      panneau.className = 'q3-panneau';
+      panneau.innerHTML = '<h2>Arrive à la bonne question</h2><p class="q3-regle">' + fr('Une problématique ne se devine pas : on part du texte et on resserre.') + '</p><ol class="q3-etapes">' +
+        etape(1, 'Le sujet', '<p class="en" lang="' + CODE + '">' + apos(C.sujet[0]) + '</p><p>' + fr(C.sujet[1]) + '</p>') +
+        etape(2, deux ? 'Ce qui coince : deux pistes' : 'Ce qui coince', P.map(function (x, i) { return '<div class="q3-piste p' + x.par + '"><span>' + (deux ? 'Piste ' + (i + 1) + ' · ' : '') + '§' + x.par + '</span><p class="en" lang="' + CODE + '">' + fr('« ' + x.phrase + ' »') + '</p><p>' + fr(x.note) + '</p></div>'; }).join('')) +
+        etape(3, deux ? 'Choisis une piste et écris ta question' : 'Écris ta question', '<textarea id="q3-q" rows="3" lang="' + CODE + '" aria-label="Ta question" placeholder="' + esc(fr('En ' + LANGUE + ', en opposant deux idées si tu peux')) + '"></textarea>') +
+        etape(4, 'Les trois pièges : la tienne y tombe-t-elle ?', C.pieges.map(function (x, i) { return '<details class="q3-piege"' + (i ? '' : ' open') + '><summary><span>' + fr(x[0]) + '</span>' + bascule('Exemple', 'Replier') + '</summary><p class="en" lang="' + CODE + '">' + apos(x[1]) + '</p><p>' + fr(x[2]) + '</p></details>'; }).join('')) +
+        '</ol><div class="q3-suite"><span></span><button type="button" class="q3-btn" data-a="modele" aria-expanded="false">Comparer avec la mienne</button></div>';
+      var ta = panneau.querySelector('textarea');
+      ta.value = sauve.q || '';
+      ta.addEventListener('input', function () { garder('q', ta.value); });
+      return '<section class="q3-modele" hidden><h2>' + (deux ? 'Deux questions qui tiennent' : 'Une question qui tient') + '</h2><div class="q3-questions">' + P.map(function (x, i) {
+        return '<div class="p' + x.par + '"><span>' + (deux ? 'Piste ' + (i + 1) + ' · ' : '') + '§' + x.par + '</span><p class="en" lang="' + CODE + '">' + apos(x.question) + '</p><p>' + fr(x.pourquoi) + '</p></div>';
+      }).join('') + '</div></section>';
+    }
+
+    /* Ordinateur : texte à gauche, travail à droite. Téléphone : l'explication s'ouvre sous le paragraphe touché ;
+       pour résumer et commenter, le travail d'abord et le texte derrière un bouton. */
+    function placer() {
+      corps.innerHTML = '';
+      if (!etroit.matches) { feuille.hidden = false; corps.appendChild(feuille); corps.appendChild(panneau); if (mode === 0) panneau.appendChild(dessous); return; }
+      if (mode === 0) {
+        feuille.hidden = false; corps.appendChild(feuille);
+        var m = feuille.querySelector('.q3-m.on'); (m ? m.closest('.q3-p') : feuille.lastChild).insertAdjacentElement('afterend', panneau);
+        return;
+      }
+      var b = el('button', 'q3-relire', 'Relire le texte'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function () { feuille.hidden = !feuille.hidden; b.textContent = feuille.hidden ? 'Relire le texte' : 'Replier le texte'; b.setAttribute('aria-expanded', String(!feuille.hidden)); });
+      corps.appendChild(panneau); corps.appendChild(dessous); corps.appendChild(b); feuille.hidden = true; corps.appendChild(feuille);
+    }
+    function dessiner() {
+      if (panneau.parentNode) panneau.parentNode.removeChild(panneau);
+      texte();
+      dessous.innerHTML = [vueGrammaire, vueResume, vueCommentaire][mode]();
+      main.insertBefore(dessous, fin);
+      placer();
+    }
+    function choisir(i, sansBouger) {
+      mode = i;
+      onglets.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-selected', String(k === i)); });
+      noterEtape(J.date, i + 1);
+      dessiner();
+      if (!sansBouger) { try { history.replaceState(null, '', '#' + K[i][0]); } catch (e) { /* page ouverte en local */ } onglets.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+    main.addEventListener('click', function (ev) {
+      var p = ev.target.closest('button[data-p]'), a = ev.target.closest('[data-a]');
+      if (p) { point = +p.getAttribute('data-p') - 1; dessiner(); }
+      else if (a && a.getAttribute('data-a') === 'suite') {
+        if (point < G.length - 1) { point++; dessiner(); if (etroit.matches) panneau.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        else choisir(1);
+      } else if (a) {
+        var m = dessous.querySelector('.q3-modele'); m.hidden = !m.hidden; a.setAttribute('aria-expanded', String(!m.hidden));
+        a.textContent = mode === 1 ? (m.hidden ? 'Voir le résumé possible' : 'Cacher le résumé possible') : (m.hidden ? 'Comparer avec la mienne' : 'Cacher les questions');
+        if (!m.hidden) m.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    /* Bas de page : tout le vocabulaire, l'ajout aux flashcards, « J'ai terminé » */
+    var fin = el('section', 'q3-fin'), V = J.vocabulaire, tt = V.theme.titre;
+    var voc = el('details', 'q3-voc', '<summary><span>' + (V.essentiels.length + V.theme.mots.length) + ' mots à retenir de ce texte</span>' + bascule('Voir', 'Cacher') + '</summary>');
+    var listes = el('div', 'listes-vocab');
+    listes.appendChild(listeVocab('Les essentiels', V.essentiels));
+    listes.appendChild(listeVocab(tt.charAt(0).toUpperCase() + tt.slice(1), V.theme.mots));
+    voc.appendChild(listes); fin.appendChild(voc); fin.appendChild(ajoutFlashcards(J));
+    var pied = el('div', 'q2-fin'), bT = el('button', 'termine'); bT.type = 'button';
+    function majBouton() { var f = lireFaits().indexOf(J.date) !== -1; bT.classList.toggle('fait', f); bT.textContent = f ? 'Texte terminé ✓' : 'J’ai terminé ce texte'; }
+    bT.addEventListener('click', function () { var l = lireFaits(), i = l.indexOf(J.date); if (i === -1) l.push(J.date); else l.splice(i, 1); ecrire(CLE_FAITS, l); majBouton(); });
+    majBouton();
+    pied.appendChild(bT); pied.appendChild(el('a', 'retour', '← Tous les textes')).href = 'index.html';
+    fin.appendChild(pied); main.appendChild(fin);
+
+    var i0 = K.map(function (k) { return '#' + k[0]; }).indexOf(location.hash);
+    choisir(i0 > 0 ? i0 : 0, true);
+    if (etroit.addEventListener) etroit.addEventListener('change', dessiner);
   }
 
   /* Surligne dans un texte brut les passages (groupes de morceaux), avec un numéro après le dernier morceau */
@@ -426,12 +594,12 @@
     function afficher(ajoute, juste) {
       box.classList.toggle('fait', ajoute);
       box.innerHTML = ajoute
-        ? '<div class="fc-ajout-texte"><b>' + typo(juste ? 'Jour ' + J.numero + ' ajouté à vos flashcards' : 'Le jour ' + J.numero + ' est dans vos flashcards') + '</b>' +
+        ? '<div class="fc-ajout-texte"><b>' + typo(juste ? 'Mots ajoutés à vos flashcards' : 'Les mots de ce texte sont dans vos flashcards') + '</b>' +
           '<span>' + typo('Ses mots reviendront au bon moment dans votre révision d’' + LANGUE + ', sur tous vos appareils.') + '</span></div>' +
           '<a class="fc-ajout-btn" href="' + lien + '">' + typo('Réviser mes flashcards →') + '</a>'
         : '<div class="fc-ajout-texte"><b>' + typo('Garder ces mots en mémoire') + '</b>' +
-          '<span>' + typo('Ajoutez les mots du jour ' + J.numero + ' à vos flashcards : ils reviendront au bon moment dans votre révision d’' + LANGUE + '.') + '</span></div>' +
-          '<button type="button" class="fc-ajout-btn">' + typo('Ajouter ce jour à mes flashcards') + '</button>';
+          '<span>' + typo('Ajoutez les mots de ce texte à vos flashcards : ils reviendront au bon moment dans votre révision d’' + LANGUE + '.') + '</span></div>' +
+          '<button type="button" class="fc-ajout-btn">' + typo('Ajouter à mes flashcards') + '</button>';
       var b = box.querySelector('button');
       if (b) b.addEventListener('click', function () {
         b.disabled = true;
@@ -472,51 +640,48 @@
     /* Le jour en cours : où l'élève s'est arrêté */
     var une = document.querySelector('.q2-une');
     if (une) {
-      var d = une.getAttribute('data-date'), e = faits.indexOf(d) !== -1 ? 5 : (etapes[d] || 0);
+      var d = une.getAttribute('data-date'), fini = statut(d) === 'fait', e = etapes[d] || 0;
+      var jd = JOURS.filter(function (j) { return j.date === d; })[0] || {}, ET = jd.colle ? ETAPES_COLLE : ETAPES, NE = ET.length;
       var prog = une.querySelector('.q2-une-prog'), btn = une.querySelector('.q2-une-btn');
-      if (e >= 5) {
-        prog.innerHTML = '<div class="q2-up-l"><span>Jour terminé</span><b>5 étapes sur 5</b></div><div class="q2-up-b"><i style="width:100%"></i></div>';
-        btn.textContent = 'Relire le jour';
+      if (fini) {
+        prog.innerHTML = '<div class="q2-up-l"><span>Texte terminé</span><b>' + NE + ' étapes sur ' + NE + '</b></div><div class="q2-up-b"><i style="width:100%"></i></div>';
+        btn.textContent = 'Relire le texte';
       } else if (e > 0) {
-        var reste = ETAPES.slice(e - 1).reduce(function (t, x) { return t + x[2]; }, 0);
-        prog.innerHTML = '<div class="q2-up-l"><span>' + fr('Tu t\'es arrêté à : ' + ETAPES[e - 1][1].toLowerCase()) + '</span><b>' + e + ' étape' + (e > 1 ? 's' : '') + ' sur 5</b></div><div class="q2-up-b"><i style="width:' + (e * 20) + '%"></i></div>';
+        var reste = ET.slice(e - 1).reduce(function (t, x) { return t + x[2]; }, 0);
+        prog.innerHTML = '<div class="q2-up-l"><span>' + fr('Tu t\'es arrêté à : ' + ET[e - 1][1].toLowerCase()) + '</span><b>' + e + ' étape' + (e > 1 ? 's' : '') + ' sur ' + NE + '</b></div><div class="q2-up-b"><i style="width:' + Math.round(e / NE * 100) + '%"></i></div>';
         btn.textContent = 'Reprendre · ' + reste + ' min restantes';
       } else {
-        prog.innerHTML = '<div class="q2-up-l"><span>Pas encore commencé</span><b>0 étape sur 5</b></div><div class="q2-up-b"><i style="width:0"></i></div>';
-        btn.textContent = 'Commencer · ' + TOTAL + ' min';
+        prog.innerHTML = '<div class="q2-up-l"><span>Pas encore commencé</span><b>0 étape sur ' + NE + '</b></div><div class="q2-up-b"><i style="width:0"></i></div>';
+        btn.textContent = 'Commencer · ' + ET.reduce(function (t, x) { return t + x[2]; }, 0) + ' min';
       }
     }
 
     /* Ma régularité : anneau des jours faits, série et record */
     var reg = document.getElementById('regularite');
     if (reg) {
-      var suite = faits.slice().sort(), record = 0, run = 0, prec = null, serie = 0;
-      suite.forEach(function (iso) {
-        var t = Date.parse(iso + 'T12:00:00Z');
-        run = (prec !== null && Math.round((t - prec) / 86400000) === 1) ? run + 1 : 1;
+      /* deux textes par semaine : on compte les semaines où au moins un texte a été fait */
+      var lundi = function (iso) { var t = Date.parse(iso + 'T12:00:00Z'); return Math.floor((t / 86400000 + 3) / 7); };
+      var record = 0, run = 0, prec = null, serie = 0;
+      faits.map(lundi).sort(function (a, b) { return a - b; }).forEach(function (w) {
+        if (w === prec) return;
+        run = prec !== null && w - prec === 1 ? run + 1 : 1;
         if (run > record) record = run;
-        prec = t; serie = run;
+        prec = w; serie = run;
       });
-      if (suite.length && JOURS.length && Math.round((Date.parse(JOURS[0].date + 'T12:00:00Z') - prec) / 86400000) > 1) serie = 0;
+      if (prec !== null && JOURS.length && lundi(JOURS[0].date) - prec > 1) serie = 0;
       var tot = JOURS.length || 1, r = 64, per = 2 * Math.PI * r, part = Math.min(1, nFaits / tot);
       reg.innerHTML = '<div class="q2-lab">Ma régularité</div><div class="q2-anneau"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#24252c" stroke-width="12"></circle>' +
         (part > 0 ? '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (per * part).toFixed(1) + ' ' + per.toFixed(1) + '" transform="rotate(-90 80 80)"></circle>' : '') + '</svg>' +
-        '<div><b>' + nFaits + '</b><span>jour' + (nFaits > 1 ? 's' : '') + ' sur ' + JOURS.length + '</span></div></div>' +
-        '<div class="q2-reg-chiffres"><div><b>' + serie + '</b><span>' + (serie > 1 ? 'jours de suite' : 'jour de suite') + '</span></div><div><b>' + record + '</b><span>record</span></div></div>' + semaine();
+        '<div><b>' + nFaits + '</b><span>texte' + (nFaits > 1 ? 's' : '') + ' sur ' + JOURS.length + '</span></div></div>' +
+        '<div class="q2-reg-chiffres"><div><b>' + serie + '</b><span>' + (serie > 1 ? 'semaines de suite' : 'semaine de suite') + '</span></div><div><b>' + record + '</b><span>record</span></div></div>' + semaine();
     }
 
-    /* Les 7 derniers jours : fait, à faire (texte en ligne) ou pas de texte */
+    /* Les 7 derniers textes : fait, commencé ou à faire */
     function semaine() {
-      var dispo = {}, h = '', auj = new Date();
-      JOURS.forEach(function (j) { dispo[j.date] = 1; });
-      for (var k = 6; k >= 0; k--) {
-        var d = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - k);
-        var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-        var st = dispo[iso] ? statut(iso) : 'vide';
-        var lettre = 'DLMMJVS'.charAt(d.getDay());
-        h += (dispo[iso] ? '<a href="jour-' + iso + '.html"' : '<span') + ' class="q2-rs ' + st + (k === 0 ? ' auj' : '') + '" title="' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '"><i></i><span>' + lettre + '</span>' + (dispo[iso] ? '</a>' : '</span>');
-      }
-      return '<div class="q2-reg-sem"><div class="q2-lab">Les 7 derniers jours</div><div class="q2-rs-l">' + h + '</div></div>';
+      var h = JOURS.slice(0, 7).reverse().map(function (j) {
+        return '<a href="jour-' + j.date + '.html" class="q2-rs ' + statut(j.date) + '" title="' + esc('Texte ' + j.numero + ' · ' + dateLongue(j.date, false)) + '"><i></i><span>' + j.numero + '</span></a>';
+      }).join('');
+      return '<div class="q2-reg-sem"><div class="q2-lab">Les derniers textes</div><div class="q2-rs-l">' + h + '</div></div>';
     }
 
     /* Les points de grammaire des textes : les leçons qui reviennent le plus */
@@ -525,7 +690,7 @@
       var cpt = {};
       JOURS.forEach(function (j) { (j.lecons || []).forEach(function (n) { cpt[n] = (cpt[n] || 0) + 1; }); });
       var top = Object.keys(cpt).sort(function (a, b) { return cpt[b] - cpt[a] || a - b; }).slice(0, 5), max = top.length ? cpt[top[0]] : 1;
-      pv.innerHTML = '<div class="q2-pv-tete"><div class="q2-lab">La grammaire des textes</div><span>sur ' + JOURS.length + ' jour' + (JOURS.length > 1 ? 's' : '') + '</span></div>' +
+      pv.innerHTML = '<div class="q2-pv-tete"><div class="q2-lab">La grammaire des textes</div><span>sur ' + JOURS.length + ' texte' + (JOURS.length > 1 ? 's' : '') + '</span></div>' +
         top.map(function (n) {
           return '<a class="q2-pv" href="../lecon' + n + '.html"><span>' + fr(LECONS[n] || 'Leçon ' + n) + '</span><i><u style="width:' + Math.round(cpt[n] / max * 100) + '%"></u></i><b>' + cpt[n] + '</b></a>';
         }).join('') + '<p class="q2-pv-bas">Chaque point renvoie à sa leçon de 1re année.</p>';
@@ -571,9 +736,9 @@
     /* Les derniers jours (7 au plus), quand il y en a plusieurs */
     var sem = document.getElementById('semaine');
     if (sem && JOURS.length > 1) {
-      sem.innerHTML = '<div class="q2-ix-h"><h2>Les derniers jours</h2></div><div class="q2-sem">' + JOURS.slice(0, 7).map(function (j) {
+      sem.innerHTML = '<div class="q2-ix-h"><h2>Les derniers textes</h2></div><div class="q2-sem">' + JOURS.slice(0, 7).map(function (j) {
         var st = statut(j.date);
-        return '<a class="q2-sem-c" href="jour-' + j.date + '.html"><span class="q2-sem-img" style="background-image:url(\'' + j.image + '\')"><span>J' + j.numero + ' · ' + dateLongue(j.date, false).split(' ')[0].slice(0, 3) + '.</span>' +
+        return '<a class="q2-sem-c" href="jour-' + j.date + '.html"><span class="q2-sem-img" style="background-image:url(\'' + j.image + '\')"><span>Texte ' + j.numero + '</span>' +
           (st === 'fait' ? '<i class="ok">✓</i>' : st === 'encours' ? '<i class="ec">À finir</i>' : '') + '</span><b>' + apos(j.titre) + '</b></a>';
       }).join('') + '</div>';
     } else if (sem) sem.hidden = true;
@@ -582,24 +747,24 @@
     var liste = document.getElementById('tous-liste'), rech = document.getElementById('tous-recherche'), plus = 8, voirTout = false;
     function rendreListe() {
       var q = (rech && rech.value || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-      var l = JOURS.filter(function (j) { return !q || (j.titre + ' ' + j.date + ' jour ' + j.numero).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q) !== -1; });
+      var l = JOURS.filter(function (j) { return !q || (j.titre + ' ' + j.date + ' texte ' + j.numero).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q) !== -1; });
       var vus = voirTout || q ? l : l.slice(0, plus), h = '', mois = '';
       vus.forEach(function (j) {
         var m = new Date(j.date + 'T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
         if (m !== mois) { h += '<div class="q2-tl-mois">' + m + '</div>'; mois = m; }
         var st = statut(j.date);
         h += '<a class="q2-tl" href="jour-' + j.date + '.html"><span class="q2-tl-j">' + (+j.date.slice(8)) + '</span><span class="q2-tl-img" style="background-image:url(\'' + j.image + '\')"></span>' +
-          '<span class="q2-tl-t"><span>Jour ' + j.numero + '</span><b>' + apos(j.titre) + '</b></span><span class="q2-tl-st ' + st + '">' + (st === 'fait' ? 'Terminé' : st === 'encours' ? 'En cours' : 'À faire') + '</span></a>';
+          '<span class="q2-tl-t"><span>Texte ' + j.numero + '</span><b>' + apos(j.titre) + '</b></span><span class="q2-tl-st ' + st + '">' + (st === 'fait' ? 'Terminé' : st === 'encours' ? 'En cours' : 'À faire') + '</span></a>';
       });
-      if (!l.length) h = '<p class="q2-tl-vide">Aucun jour ne correspond à cette recherche.</p>';
-      if (!voirTout && !q && l.length > plus) h += '<button type="button" class="q2-tl-plus">Voir les ' + (l.length - plus) + ' jours précédents →</button>';
+      if (!l.length) h = '<p class="q2-tl-vide">Aucun texte ne correspond à cette recherche.</p>';
+      if (!voirTout && !q && l.length > plus) h += '<button type="button" class="q2-tl-plus">Voir les ' + (l.length - plus) + ' textes précédents →</button>';
       liste.innerHTML = h;
       var bp = liste.querySelector('.q2-tl-plus');
       if (bp) bp.addEventListener('click', function () { voirTout = true; rendreListe(); });
     }
     if (liste) { rendreListe(); if (rech) rech.addEventListener('input', rendreListe); }
     var tete = document.getElementById('tous-nb');
-    if (tete) tete.textContent = JOURS.length + ' jour' + (JOURS.length > 1 ? 's' : '');
+    if (tete) tete.textContent = JOURS.length + ' texte' + (JOURS.length > 1 ? 's' : '');
     calendrier(JOURS, statut);
   }
 
@@ -616,14 +781,14 @@
     for (var d = 1; d <= nbJ; d++) {
       var iso = an + '-' + ('0' + mois).slice(-2) + '-' + ('0' + d).slice(-2), st = dispo[iso] ? statut(iso) : '';
       if (st === 'fait') nf++;
-      h += dispo[iso] ? '<a class="q2-cal-j ' + st + (iso === dernier ? ' dernier' : '') + '" href="' + dispo[iso] + '" aria-label="Jour du ' + d + '">' + d + '</a>' : '<span class="q2-cal-j">' + d + '</span>';
+      h += dispo[iso] ? '<a class="q2-cal-j ' + st + (iso === dernier ? ' dernier' : '') + '" href="' + dispo[iso] + '" aria-label="Texte du ' + d + '">' + d + '</a>' : '<span class="q2-cal-j">' + d + '</span>';
     }
-    cote.innerHTML = '<div class="q2-cal-tete"><b>' + nom.charAt(0).toUpperCase() + nom.slice(1) + '</b><span>' + nf + ' jour' + (nf > 1 ? 's' : '') + ' fait' + (nf > 1 ? 's' : '') + '</span></div>' +
+    cote.innerHTML = '<div class="q2-cal-tete"><b>' + nom.charAt(0).toUpperCase() + nom.slice(1) + '</b><span>' + nf + ' texte' + (nf > 1 ? 's' : '') + ' fait' + (nf > 1 ? 's' : '') + '</span></div>' +
       '<div class="q2-cal">' + h + '</div><div class="q2-cal-leg"><span><i class="fait"></i>fait</span><span><i class="afaire"></i>à faire</span></div>';
   }
 
   function demarrer() {
-    if (window.JOUR && document.getElementById('jour')) construireJour(window.JOUR);
+    if (window.JOUR && document.getElementById('jour')) (window.JOUR.modele === 3 ? construireColle : construireJour)(window.JOUR);
     else if (document.getElementById('q2-index')) construireIndex();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);

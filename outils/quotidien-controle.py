@@ -67,13 +67,25 @@ def main():
             if largeur == 1280:
                 J = pg.evaluate('window.JOUR')
                 regle(not erreurs, 'Aucune erreur JavaScript', '; '.join(erreurs[:3]))
-                sel = "'.q2-lire .q2-m'" if J.get('modele') == 2 else "'.texte .g'"
-                cle = 'p' if J.get('modele') == 2 else 'g'
+                sel = {2: "'.q2-lire .q2-m'", 3: "'.q3-feuille .q3-m'"}.get(J.get('modele'), "'.texte .g'")
+                cle = 'p' if J.get('modele') in (2, 3) else 'g'
                 reperes = pg.evaluate("[...new Set([...document.querySelectorAll(%s)].map(g => +g.dataset.%s))]" % (sel, cle))
                 attendus = list(range(1, len(J['grammaire']) + 1))
                 regle(sorted(reperes) == attendus, 'Un repère [n|…] dans le texte pour chaque carte de grammaire',
                       'repères %s, cartes %s' % (sorted(reperes), attendus))
             largeur_page = pg.evaluate('document.documentElement.scrollWidth')
+            if J.get('modele') == 3:
+                # Texte de colle : chaque onglet, réponse dévoilée
+                for o in ('resumer', 'commenter'):
+                    pg.click('#onglet-' + o)
+                    pg.click('.q3-btn[data-a=modele]')
+                    largeur_page = max(largeur_page, pg.evaluate('document.documentElement.scrollWidth'))
+                    regle(pg.is_visible('.q3-modele'), 'Onglet « %s » : la réponse s\'affiche à %d px' % (o, largeur))
+                    if largeur == 1280:
+                        attendu = len(J['resume']['idees'] if o == 'resumer' else J['commentaire']['pistes'])
+                        n = pg.evaluate("document.querySelectorAll('.q3-feuille mark').length")
+                        regle(n == attendu, 'Onglet « %s » : chaque phrase clé est retrouvée dans son paragraphe' % o, '%d sur %d' % (n, attendu))
+                regle(not erreurs, 'Aucune erreur JavaScript dans les onglets à %d px' % largeur, '; '.join(erreurs[:3]))
             regle(largeur_page <= largeur, 'Pas de défilement horizontal à %d px' % largeur, '%d px' % largeur_page)
             pg.close()
         nav.close()
@@ -82,7 +94,23 @@ def main():
     # Contenu
     g = J['grammaire']
     regle(5 <= len(g) <= 6, '5 ou 6 cartes de grammaire', str(len(g)))
-    if (langue == 'anglais' and date >= '2026-11-23') or J.get('modele') == 2:
+    if J.get('modele') == 3:
+        incomplets = [c.get('titre', '?') for c in g if not (c.get('regle') and 2 <= len(c.get('blocs') or []) <= 5
+                      and c.get('pieges') and all(len(x) == 3 for x in c['pieges']))]
+        regle(not incomplets, 'Chaque tournure a sa règle, sa phrase découpée (2 à 5 morceaux) et sa faute à éviter', ', '.join(incomplets))
+        nbp, V, C = len(J['texte']['paragraphes']), J['resume'], J['commentaire']
+        regle([x['par'] for x in V['idees']] == list(range(1, nbp + 1)) and all(x.get('role') and x.get('garde') for x in V['idees']),
+              'Résumé : une idée par paragraphe, dans l\'ordre')
+        seg = [x for b in V['modele'] for x in b]
+        nm = len(' '.join(x[0] + ' ' + x[1] for x in seg).split())
+        regle(215 <= nm <= 255, 'Résumé possible de 220 à 250 mots (2 minutes à l\'oral)', '%d mots' % nm)
+        regle({x[2] for x in seg} == set(range(1, nbp + 1)), 'Résumé possible : chaque paragraphe du texte est repris')
+        rapporte = re.search(r'\b(the (journalist|author|article|text)|el (autor|artículo|periodista|texto)|der (Autor|Artikel|Text|Journalist))\b', ' '.join(x[1] for x in seg), re.I)
+        regle(not rapporte, 'Résumé possible : on affirme directement, sans « the journalist explains »', rapporte.group(0) if rapporte else '')
+        regle(1 <= len(C['pistes']) <= 2 and all(x.get('note') and x.get('question', '').endswith('?') and x.get('pourquoi') for x in C['pistes']),
+              'Commentaire : une ou deux pistes, chacune avec sa question')
+        regle(len(C['pieges']) == 3 and all(len(x) == 3 for x in C['pieges']), 'Commentaire : les trois pièges')
+    elif (langue == 'anglais' and date >= '2026-11-23') or J.get('modele') == 2:
         # Format complet de la grammaire (refonte du 23 novembre 2026 ; jour 30 = modèle)
         def complet(c):
             d = c.get('declic') or {}
@@ -123,16 +151,21 @@ def main():
     regle(12 <= len(ess) <= 14 and len(ess) % 2 == 0, '12 à 14 essentiels, nombre pair', str(len(ess)))
     regle(12 <= len(th) <= 18 and len(th) % 2 == 0, '12 à 18 mots du thème, nombre pair', str(len(th)))
     regle(all(m.get('ex') for m in ess + th), 'Chaque mot a un exemple')
-    regle(len(J['version']) == 3 and len(J['theme']) == 3, 'Version et thème : 3 phrases chacun',
-          '%d / %d' % (len(J['version']), len(J['theme'])))
-    regle(4 <= len(J['bilan']) <= 5, 'Bilan de 4 ou 5 phrases', str(len(J['bilan'])))
+    if J.get('modele') != 3:
+        regle(len(J['version']) == 3 and len(J['theme']) == 3, 'Version et thème : 3 phrases chacun',
+              '%d / %d' % (len(J['version']), len(J['theme'])))
+        regle(4 <= len(J['bilan']) <= 5, 'Bilan de 4 ou 5 phrases', str(len(J['bilan'])))
     regle('comprehension' not in J, 'Pas de questions de compréhension')
     regle(('/' + rel + '"') in html and ('-' + date + '.jpg') in html,
           'Balises canonical et og:image propres à cette page (retirer celles copiées de la veille)')
     regle(J.get('date') == date, 'La date des données correspond au nom du fichier', '%s / %s' % (J.get('date'), date))
     mots = len(re.sub(r'\[\d+\||\{([^|{}]*)\|[^{}]*\}|[\[\]]', lambda m: m.group(1) or ' ',
                       ' '.join(J['texte']['paragraphes'])).split())
-    regle(230 <= mots <= 370, 'Texte de 250 à 350 mots environ', '%d mots' % mots)
+    if J.get('modele') == 3:
+        # Texte de colle : 450 à 600 mots (le premier, du 25 décembre 2026, en a gardé 314)
+        regle((450 if date > '2026-12-25' else 300) <= mots <= 620, 'Texte de 450 à 600 mots', '%d mots' % mots)
+    else:
+        regle(230 <= mots <= 370, 'Texte de 250 à 350 mots environ', '%d mots' % mots)
 
     # Pas de tiret cadratin dans la rédaction (titres exceptés)
     def textes(o, cle=''):
@@ -153,7 +186,7 @@ def main():
             absents += [(l['lecon'], l.get('ancre'))]
     for a in J.get('aussi', []):
         absents += [(a.get('lecon'), a.get('ancre'))]
-    for x in J['version'] + J['theme']:
+    for x in J.get('version', []) + J.get('theme', []):
         for pa in x.get('passages') or []:
             l = pa.get('lien') or {}
             if l.get('lecon'):
@@ -176,6 +209,8 @@ def main():
         premiere = re.search(r"QUOTIDIEN_JOURS = \[\s*\{ date: '([^']+)', numero: (\d+)", index)
         regle(bool(premiere) and premiere.group(1) == date and int(premiere.group(2)) == J.get('numero'),
               'Ce jour en tête de QUOTIDIEN_JOURS (index), avec le bon numéro', premiere.group(0) if premiere else 'liste vide')
+        if J.get('modele') == 3:
+            regle(bool(re.search(r"date: '%s'[^\n]*colle: true" % date, index)), 'QUOTIDIEN_JOURS : « colle: true » sur ce texte')
         regle(('data-date="%s"' % date) in index, 'La carte « Le texte du jour » porte data-date="%s"' % date)
     else:
         premiere = re.search(r'<a class="jour-card[^"]*" href="([^"]+)" data-date="([^"]+)"', index)

@@ -180,12 +180,12 @@ def paquets_langues():
                     continue
                 dans.add(k)
                 cartes.append(dict(mots_[k], g=gid, s=rub))
-            parties.append({'id': gid, 'nom': 'Jour %d · %s' % (j['numero'], j['titre']), 'n': len(dans),
+            parties.append({'id': gid, 'nom': 'Texte %d · %s' % (j['numero'], j['titre']), 'n': len(dans),
                             'date': j['date'], 'img': j['img']})
         paquets.append({
             'id': langue, 'matiere': 'langues', 'annee': 1, 'type': 'vocabulaire',
             'titre': '%s au quotidien' % nom, 'court': nom,
-            'sous': 'Le vocabulaire de tous les textes du jour',
+            'sous': 'Le vocabulaire de tous les textes d’actualité',
             'recto': 'Français', 'verso': nom,
             'lien': 'premiere_annee/langues/%s/quotidien/index.html' % langue,
             'revoir': 'ecg-%s-quotidien-a-revoir' % langue,

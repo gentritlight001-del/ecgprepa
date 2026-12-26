@@ -108,7 +108,7 @@
     var I = LANGUES[LANGUE];
     return '<header class="t2-tete"><div><a class="t2-retour" href="themes.html">' + t('← Mes thèmes de langues') + '</a><h1>' + t('Mes thèmes ' + I.de) + '</h1>' +
       '<p>' + t('Chaque jour, des phrases de presse à traduire en ' + LANGUE + ', corrigées et notées sur 20. Tes fautes deviennent des cartes à revoir.') + '</p></div>' +
-      '<nav class="t2-onglets" aria-label="' + t(I.Nom + ' au quotidien') + '"><a href="../premiere_annee/langues/' + LANGUE + '/quotidien/index.html">Le texte du jour</a>' +
+      '<nav class="t2-onglets" aria-label="' + t(I.Nom + ' au quotidien') + '"><a href="../premiere_annee/langues/' + LANGUE + '/quotidien/index.html">Les textes</a>' +
       '<a href="themes.html#' + LANGUE + '" aria-current="page">' + t('Mes thèmes') + '</a><a href="index.html#paquet/' + LANGUE + '">Mes flashcards</a></nav></header>';
   }
   function nbChoisi(D, x) { return Math.max(1, Math.min(x.phrases || 5, +D.prefs.themeNb || x.phrases || 5)); }
