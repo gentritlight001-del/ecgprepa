@@ -367,7 +367,7 @@
      Un visiteur non connecté n'est pas renvoyé vers la connexion ; en
      revanche, une page verrouillée ou Premium reste fermée pour lui.
      Un membre connecté suit le parcours normal (badge, verrous). */
-  var DOSSIERS_OUVERTS = ['index.html', 'humanite.html', 'humanite/', 'cours-ecg.html', 'concours.html', 'concours/', 'defi.html', 'defi-classement.html', 'mon-sujet.html', 'culture-generale.html', 'premiere_annee/', 'deuxieme_annee/', 'actualites/', 'culture-generale/'];
+  var DOSSIERS_OUVERTS = ['index.html', 'humanite.html', 'humanite/', 'cours-ecg.html', 'concours.html', 'concours/', 'defi.html', 'defi-classement.html', 'mon-sujet.html', 'mon-exemplier.html', 'culture-generale.html', 'premiere_annee/', 'deuxieme_annee/', 'actualites/', 'culture-generale/'];
   var pageOuverte = (function () {
     var c = cheminActuelBrut();
     if (c === null) return false;
@@ -2891,6 +2891,7 @@
 
   /* Menu du compte (maquette validée, décembre 2026) : icône, libellé, ligne d'aide, pastille. */
   var ICONES_MENU = {
+    exe: '<path d="M12 6c-2-1.6-4.6-2-8-2v14c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V4c-3.4 0-6 .4-8 2z"/><path d="M12 6v14"/>',
     suj: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     fc: '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
     fav: '<path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.5l-5.2 2.8 1-5.9L3.5 9.3l5.9-.9z"/>',
@@ -2989,6 +2990,7 @@
       '<div class="titre">Mes révisions</div>' +
       item('ecg-flashcards', 'fc', 'Mes flashcards', '', '<span id="ecg-fc-count" title="Cartes à réviser aujourd\'hui"></span>') +
       item('ecg-mon-sujet', 'suj', 'Mon sujet', 'De quoi remplir ta dissertation') +
+      item('ecg-mon-exemplier', 'exe', 'Mon exemplier', 'Tes exemples, rangés par thème') +
       item('ecg-favoris', 'fav', 'Mes favoris', '', '<span id="ecg-fav-count"></span>') +
       item('ecg-langues', 'lan', 'Mes langues', mesLangues()) +
       (admin ? '<div class="titre admin">Administration</div>' +
@@ -3039,6 +3041,7 @@
     });
     wrap.querySelector('#ecg-langues').addEventListener('click', function () { location.href = BASE + 'premiere_annee/langues/index.html'; });
     wrap.querySelector('#ecg-mon-sujet').addEventListener('click', function () { location.href = BASE + 'mon-sujet.html'; });
+    wrap.querySelector('#ecg-mon-exemplier').addEventListener('click', function () { location.href = BASE + 'mon-exemplier.html'; });
     wrap.querySelector('#ecg-favoris').addEventListener('click', function () { location.href = BASE + 'favoris.html'; });
     wrap.querySelector('#ecg-flashcards').addEventListener('click', function () { location.href = BASE + 'flashcards/index.html'; });
     wrap.querySelector('#ecg-profil-eleve').addEventListener('click', function () { basculer(false); Auth.questionnaire('ouvrir'); });
@@ -3206,4 +3209,19 @@
   document.addEventListener('ecg:pret', function () {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', charger); else charger();
   });
+})();
+
+/* « Dans mon exemplier » (exemplier/garder.js) : pour un membre, sur les pages de contenu, garder une œuvre ou une phrase
+   dans son carnet d'exemples (mon-exemplier.html). */
+(function () {
+  'use strict';
+  var base = (document.currentScript && document.currentScript.src || '/auth.js').replace(/auth\.js.*$/, ''), p = decodeURIComponent(location.pathname).toLowerCase().replace(/\.html$/, '');
+  if (!/^\/(humanite\/(art|cinema|litterature|musique)\/|humanite\/cours-humanite\/(cours|fiches auteurs)\/|actualites\/\w+\/articles\/|culture-generale\/|(premiere|deuxieme)_annee\/(hgg|esh|philosophie)\/|deuxieme_annee\/langues\/anglais\/[^\/]+\/)/.test(p) ||
+    /\/(index|cours|fiches-auteurs|art|cinema|litterature|musique)$/.test(p)) return;
+  function charger() {
+    if (document.getElementById('ecg-garder-js')) return;
+    try { if (!ECGAuth.current()) return; } catch (e) { return; }
+    var s = document.createElement('script'); s.id = 'ecg-garder-js'; s.src = base + 'exemplier/garder.js'; document.head.appendChild(s);
+  }
+  document.addEventListener('ecg:pret', function () { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', charger); else charger(); });
 })();
