@@ -927,7 +927,7 @@ Playwright (1440 et 390 px, `auth.js` et `editeur.js` remplacés par un script v
     sur la toile (répondre dans le fil, une retouche à la fois, ne rien changer d'autre). Mise en ligne : même script en mode « page »
     (chemins relatifs, scripts « Renvois numérotés » et « Documents sous leur texte » avant `editeur.js`), `EVENTS` de « Mes révisions » à
     revérifier (chaque extrait doit exister dans le texte), `resume-chapitreN.pdf` régénéré, puis section 2. **Fait** : chapitre 1 de
-    1re année (1er décembre 2026, Tangui Pennec, palette sépia et cobalt). **Chapitre 2** : toile commencée
+    1re année (1er décembre 2026, Tangui Pennec, palette sépia et cobalt). **Chapitre 4 de 1re année** (Tangui Pennec) : fait sur la toile https://claude.ai/artifact/H43FF5BBiqF2Z7tEReV6GP puis mis en ligne (26 décembre 2026) ; six fiches de penseurs réécrites autour de leur thèse (Sloterdijk, Freud, Luce, Laurens, Wieviorka, et Kennan à la place du document du Long Télégramme). **Chapitre 2** : toile commencée
     (https://claude.ai/artifact/77DqNZFhRPnrU4dxoq9E4U) puis **arrêtée par le propriétaire** : rien n'est en ligne, repartir de ces règles
     (surtout le point 4) et lui demander quelles images il fournit.
     **Chapitre 4 de 2e année** (Proche et Moyen-Orient, Tangui Pennec) : fait sur la toile
