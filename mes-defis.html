@@ -153,7 +153,9 @@
       (jours[q.j] = jours[q.j] || []).push(q.rang + (q.option || ''));
       window.ECGDefiVerifier(q).forEach(function (m) { pb.push('Jour ' + q.j + ', question ' + q.rang + (q.option ? ' ' + q.option.toUpperCase() : '') + ' : ' + m); });
     });
-    Object.keys(jours).forEach(function (j) { var k = jours[j].sort().join(); if (k !== '1,2esh,2hgg,3,4,5' && k !== '1,2,3,4,5') pb.push('Jour ' + j + ' : il manque une question, ou une est en double.'); });
+    Object.keys(jours).forEach(function (j) { var l = jours[j], base = l.filter(function (x) { return !/^5./.test(x); }).sort().join(), double = l.some(function (x, i) { return l.indexOf(x) !== i; });
+      var complement = !base && AV.prets.indexOf(plus(d, j - 1)) !== -1;   // seulement l'espagnol et l'allemand d'un jour déjà prêt
+      if (double || !(complement || base === '1,2esh,2hgg,3,4,5' || base === '1,2,3,4,5')) pb.push('Jour ' + j + ' : il manque une question, ou une est en double.'); });
     if (pb.length) return dire(e, pb.slice(0, 12).join('\n'));
     var n = Object.keys(jours).length, max = Math.max.apply(null, Object.keys(jours));
     dire(e, n + ' jour' + (n > 1 ? 's' : '') + ', ' + FICHIER.length + ' questions, du ' + fr(d) + ' au ' + fr(plus(d, max - 1)) + '. Tout est bon.', true); $('importer').disabled = false;
@@ -166,7 +168,7 @@
   $('importer').onclick = function () {
     var d = $('debut').value, l = FICHIER.map(function (q) { var c = Object.assign({}, q, { jour: plus(d, q.j - 1) }); delete c.j; return c; });
     if (d < AV.jour) return dire($('ie'), 'Le premier jour est déjà passé.');
-    var pris = l.map(function (q) { return q.jour; }).filter(function (j, i, a) { return AV.prets.indexOf(j) !== -1 && a.indexOf(j) === i; });
+    var pris = l.filter(function (q) { return q.rang !== 5 || !q.option; }).map(function (q) { return q.jour; }).filter(function (j, i, a) { return AV.prets.indexOf(j) !== -1 && a.indexOf(j) === i; });
     if (pris.length && !confirm('Ces jours ont déjà un défi, il sera remplacé : ' + pris.map(function (j) { return fr(j, { day: 'numeric', month: 'long' }); }).join(', ') + '. Continuer ?')) return;
     $('importer').disabled = true;
     rpc('defi_admin_enregistrer', { p_questions: l }).then(function (r) { dire($('ie'), r.n + ' questions ajoutées.', true); FICHIER = null; $('fichier').value = ''; lundi = lundiDe(d); choisi = d; $('debut').value = ''; return avance().then(semaine); }).catch(function (e) { dire($('ie'), 'Pas enregistré : ' + (e.message || e)); $('importer').disabled = false; });

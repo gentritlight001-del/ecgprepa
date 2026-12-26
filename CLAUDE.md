@@ -98,7 +98,8 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   (`newsletter.js` : 3 étapes, aperçu du courriel, PDF choisi dans « Mes newsletters », « Réutiliser » un envoi),
   **Réglages** (inscriptions, administrateurs, données, zone sensible).
 - **Défi du jour** (26 décembre 2026, maquettes validées par le propriétaire, toile https://claude.ai/artifact/LApjFxnNbejyutNUr4rc9F ;
-  code en ligne le 26 décembre 2026 ; le bouton apparaît quand la base est prête et qu’elle a un défi). Cinq questions par jour, les mêmes pour tous ; la question 2 change selon HGG ou ESH.
+  code en ligne le 26 décembre 2026 ; le bouton apparaît quand la base est prête et qu’elle a un défi). Cinq questions par jour, les mêmes pour tous ; la question 2 change selon HGG ou ESH,
+  la question 5 selon les langues de l'élève (une ou deux, en alternance un jour sur deux).
   `defi.html` (jeu et résultat), `defi-classement.html`, `mes-defis.html` (admin : relire, corriger, ajouter un fichier de questions, retirer un pseudo),
   dossier `defi/` : `defi.js` (une forme de question = une entrée de `FORMES`), `defi.css`, `bouton.js` (petit bouton à gauche de la loupe sur toutes les
   pages, chargé par `auth.js` ; rien ne s'affiche sans défi dans la base), `verifier.js` (contrôle d'une question), `monde.js` (cartes). Entrée sur
@@ -107,7 +108,7 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   les administrateurs n'y figurent pas ; on peut jouer sans être classé. Une erreur va dans les flashcards (paquet perso `defi-erreurs`).
   **Le dépôt est public : ne jamais y mettre les questions à venir ni leurs réponses.** Demande type : « Fais une semaine de défis » : écrire dans le
   scratchpad un fichier `{ "questions": [{ j, rang, option, matiere, type, contenu, reponse, explication }] }` (`j` = numéro du jour ; `rang` 1 à 5 ;
-  `option` `hgg` / `esh` seulement au rang 2, sinon vide), le contrôler avec `defi/verifier.js`, puis l'envoyer au propriétaire (SendUserFile), qui
+  `option` `hgg` / `esh` au rang 2 ; au rang 5, l'anglais sans `option`, plus `espagnol` et `allemand` ; sinon vide : 8 questions par jour), le contrôler avec `defi/verifier.js`, puis l'envoyer au propriétaire (SendUserFile), qui
   l'ajoute dans `mes-defis.html`. Ordre habituel : L'Humanité, HGG ou ESH, Maths, Philosophie, Anglais. Formes (`type`) : `choix` (`contenu.choix`, textes ou
   `{t, img}` ; `reponse.bon` = rang dès 0 ; `contenu.image` avec `cadre` = un détail), `carte` (`centre`, `echelle` ; `lon`, `lat`, `rayon` en km, `nom`, `lieux`
   voisins), `erreur` (`depart`, `lignes` en KaTeX ; `bon`, `correction`), `ordre` (`elements` mélangés ; `ordre`, `dates`), `nombre` (`min`, `max`, `pas`,
