@@ -367,7 +367,7 @@
      Un visiteur non connecté n'est pas renvoyé vers la connexion ; en
      revanche, une page verrouillée ou Premium reste fermée pour lui.
      Un membre connecté suit le parcours normal (badge, verrous). */
-  var DOSSIERS_OUVERTS = ['index.html', 'humanite.html', 'humanite/', 'cours-ecg.html', 'concours.html', 'concours/', 'defi.html', 'defi-classement.html', 'culture-generale.html', 'premiere_annee/', 'deuxieme_annee/', 'actualites/', 'culture-generale/'];
+  var DOSSIERS_OUVERTS = ['index.html', 'humanite.html', 'humanite/', 'cours-ecg.html', 'concours.html', 'concours/', 'defi.html', 'defi-classement.html', 'mon-sujet.html', 'culture-generale.html', 'premiere_annee/', 'deuxieme_annee/', 'actualites/', 'culture-generale/'];
   var pageOuverte = (function () {
     var c = cheminActuelBrut();
     if (c === null) return false;
@@ -2891,6 +2891,7 @@
 
   /* Menu du compte (maquette validée, décembre 2026) : icône, libellé, ligne d'aide, pastille. */
   var ICONES_MENU = {
+    suj: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     fc: '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
     fav: '<path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.5l-5.2 2.8 1-5.9L3.5 9.3l5.9-.9z"/>',
     lan: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
@@ -2987,6 +2988,7 @@
       (admin ? '' : '<button type="button" class="ecg-deb" id="ecg-deb" role="menuitem"><b></b><span><b></b><i></i></span></button>') +
       '<div class="titre">Mes révisions</div>' +
       item('ecg-flashcards', 'fc', 'Mes flashcards', '', '<span id="ecg-fc-count" title="Cartes à réviser aujourd\'hui"></span>') +
+      item('ecg-mon-sujet', 'suj', 'Mon sujet', 'De quoi remplir ta dissertation') +
       item('ecg-favoris', 'fav', 'Mes favoris', '', '<span id="ecg-fav-count"></span>') +
       item('ecg-langues', 'lan', 'Mes langues', mesLangues()) +
       (admin ? '<div class="titre admin">Administration</div>' +
@@ -3036,6 +3038,7 @@
       if (window.ECGRecherche) window.ECGRecherche.ouvrir();
     });
     wrap.querySelector('#ecg-langues').addEventListener('click', function () { location.href = BASE + 'premiere_annee/langues/index.html'; });
+    wrap.querySelector('#ecg-mon-sujet').addEventListener('click', function () { location.href = BASE + 'mon-sujet.html'; });
     wrap.querySelector('#ecg-favoris').addEventListener('click', function () { location.href = BASE + 'favoris.html'; });
     wrap.querySelector('#ecg-flashcards').addEventListener('click', function () { location.href = BASE + 'flashcards/index.html'; });
     wrap.querySelector('#ecg-profil-eleve').addEventListener('click', function () { basculer(false); Auth.questionnaire('ouvrir'); });

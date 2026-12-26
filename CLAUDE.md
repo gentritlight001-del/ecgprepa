@@ -116,6 +116,14 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   `depart`, `unite` ; `valeur`, `tolerance`), `mot` (`question`, `phrase`, `longueurs` ; `accepte`, `affiche`), `trou` (`phrase` avec `___`, `mots` ; `bon`),
   `courbe` (offre et demande ; `courbe`, `sens`). `explication` : `texte` (une chaîne ou une liste ; `**gras**`, `_italique_`, `\( formule \)`), `oui` / `non` (titres),
   `lien` vers une page du site, `carte` `{r, v}` (la flashcard). Varier les formes, jamais que des choix ; faits vérifiés.
+- **« Mon sujet »** (`mon-sujet.html`, 26 décembre 2026, version à essayer validée par le propriétaire, https://claude.ai/artifact/GFakfre4MxDDS9Php64ekP) :
+  l'élève écrit son sujet de dissertation, la page lui sort ce que le site a déjà : le cours le plus proche, trois accroches à copier, des auteurs, des œuvres,
+  des arguments d'HGG, des exemples récents ; une fiche s'ouvre à droite avec quoi écrire dans la copie. **Aucune IA**, aucun contenu écrit pour elle. Dossier
+  `sujet/` : `moteur.js` (classement par notions : familles de mots `FAM`, mots faibles, lieux), `page.js`, `sujet.css`, `donnees.json` écrit par
+  `python3 outils/mon-sujet.py` (ne jamais le modifier à la main). Le sujet est dans l'adresse (`?q=…`, `&m=cg` ou `hgg`). **À chaque nouvelle œuvre, fiche auteur ou
+  dossier de CG** : ajouter ses notions dans `outils/mon-sujet-notions.json` (5 à 8 mots sans accent, les 3 premiers comptent le plus ; le script liste ce qui manque).
+  Page ouverte sans compte ; entrée : « Mon sujet » dans le menu du compte. Pas encore dedans : ESH et langues. Refusé par nature : dire si une piste va « plutôt oui »
+  ou « plutôt non » (le site ne peut pas le savoir).
 - **Espace de cours particuliers de maths (tous niveaux : seconde, première…)** (novembre 2026, maquette validée par le propriétaire, qui donne des
   cours particuliers) : `cours-particuliers.html` (l'espace de l'élève : prochaine séance, devoirs à cocher, dernière séance,
   PDF, fiches de cours, historique) et tout le dossier `cours-particuliers/` (`espace.css`, `commun.js`, `fiche.js`, `fiches.js`,
@@ -287,6 +295,7 @@ directement après chaque modification, sans attendre un nouveau « mets en lign
    dans tout le site (`recherche.js`, chargé par `auth.js` : loupe à côté du badge, Ctrl+K ou « / » ;
    les mots cherchés sont surlignés à l'arrivée sur la page).
    Ne jamais modifier ce fichier à la main.
+   Puis `python3 outils/mon-sujet.py` : il régénère `sujet/donnees.json`, ce que « Mon sujet » peut proposer.
    Puis `python3 outils/nouveautes.py` : il régénère `nouveautes.js`, la liste des derniers
    contenus (articles des cinq éditions, fiches Humanité, chapitres, dossiers thématiques de langues `DS/` ;
    **plus de dossiers de CG** depuis le 28 novembre 2026, à la demande du propriétaire : leur place revient à l'actu francophone, rubrique « Actu Français » ; **jamais les chapitres de maths**, à la demande du propriétaire, 13 décembre 2026) affichée sous les 4 cartes de
