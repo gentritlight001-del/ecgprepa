@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "Puces d'IA : Trump signera la loi qui vise la Chine, Pékin menace de représailles",
+"url": "actualites/en/articles/us-trump-loi-puces-ia-chine-signature-2026.html",
+"image": "actualites/en/images/us-trump-loi-puces-ia-chine-signature-2026.webp",
+"date": "2026-12-26T16:17:45+00:00"
+},
+{
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Littérature",
@@ -1398,15 +1407,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/canada-carney-xi-shenzhen-droits-douane-porc-2026.html",
 "image": "actualites/en/images/canada-carney-xi-shenzhen-droits-douane-porc-2026.webp",
 "date": "2026-11-17T19:00:40+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "États-Unis",
-"titre": "États-Unis : Trump arrive à Manille pour l'ASEAN et réunit le Quad, une première depuis son retour",
-"url": "actualites/en/articles/us-trump-manille-asean-quad-2026.html",
-"image": "actualites/en/images/us-trump-manille-asean-quad-2026.webp",
-"date": "2026-11-17T18:52:13+00:00"
 },
 {
 "t": "monde",
