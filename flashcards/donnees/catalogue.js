@@ -12,10 +12,17 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-12-25",
-  "img": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
-  "photo": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
+  "maj": "2026-12-26",
+  "img": "actualites/en/images/us-chine-treve-commerciale-juillet-2027-terres-rares.webp",
+  "photo": "actualites/en/images/us-chine-treve-commerciale-juillet-2027-terres-rares.webp",
   "parties": [
+   {
+    "id": "2026-12-26",
+    "nom": "Jour 7 · US and China Extend Their Trade Truce Until July 10, 2027",
+    "n": 30,
+    "date": "2026-12-26",
+    "img": "actualites/en/images/us-chine-treve-commerciale-juillet-2027-terres-rares.webp"
+   },
    {
     "id": "2026-12-25",
     "nom": "Jour 6 · Pacific Drought: Australia Sends Water to Tonga and Widens Its Aid",
@@ -59,8 +66,8 @@ window.ECG_FC_CATALOGUE = [
     "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
    }
   ],
-  "n": 172,
-  "v": "01262bb8b3"
+  "n": 199,
+  "v": "598b83c9d3"
  },
  {
   "id": "espagnol",
