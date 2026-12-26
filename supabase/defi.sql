@@ -163,15 +163,34 @@ as $$
    where g = (select g from n where jour >= public.defi_aujourdhui() - 1 order by jour desc limit 1)
 $$;
 
+-- Temps prévu pour une question, en secondes : les maths demandent plus de temps qu'un choix rapide.
+create or replace function public.defi_temps(p_rang int, p_type text) returns int
+language sql immutable set search_path = public
+as $$
+  select case when p_rang = 3 then 90 when p_type = 'ordre' then 60 when p_type = 'mot' then 45
+              when p_type in ('nombre', 'courbe') then 40 else 30 end
+$$;
+
+-- Points d'une réponse : 0 si elle est fausse ; juste, 100 pendant le premier sixième du temps prévu, puis de moins en moins, jamais sous 50.
+create or replace function public.defi_note(p_juste boolean, p_ms int, p_rang int, p_type text) returns int
+language sql immutable set search_path = public
+as $$
+  select case when p_juste then round(100 - 50 * least(1, greatest(0,
+           (coalesce(p_ms, 0) / 1000.0 / public.defi_temps(p_rang, p_type) - 1 / 6.0) * 6 / 5.0)))::int else 0 end
+$$;
+
 -- Points et temps des joueurs classés entre deux jours (usage interne).
+drop function if exists public.defi_points(date, date, text, boolean);
 create or replace function public.defi_points(p_de date, p_a date, p_annee text default null, p_finis boolean default false)
-returns table (utilisateur uuid, pseudo text, points int, temps bigint, place bigint)
+returns table (utilisateur uuid, pseudo text, points int, justes int, temps bigint, place bigint)
 language sql stable security definer set search_path = public
 as $$
   with s as (
     select r.utilisateur, j.pseudo,
-           (count(*) filter (where r.juste))::int points, sum(r.duree_ms)::bigint temps
+           sum(public.defi_note(r.juste, r.duree_ms, r.rang, m.type))::int points,
+           (count(*) filter (where r.juste))::int justes, sum(r.duree_ms)::bigint temps
       from public.defi_reponses r
+      join public.defi_questions m on m.jour = r.jour and m.rang = r.rang and m.option = r.option
       join public.defi_joueurs j on j.utilisateur = r.utilisateur and j.classe and j.pseudo is not null
       join public.profils p on p.id = r.utilisateur and p.role <> 'admin' and p.statut = 'actif'
      where r.jour between p_de and p_a and r.repondu_le is not null
@@ -184,7 +203,7 @@ $$;
 
 revoke all on function public.defi_aujourdhui(), public.defi_lundi(date), public.defi_normal(text), public.defi_variante(int, date, text, text[]),
   public.defi_km(jsonb, jsonb), public.defi_juger(text, jsonb, jsonb), public.defi_pret(date), public.defi_actif(uuid),
-  public.defi_pseudo_ok(text), public.defi_serie(uuid), public.defi_points(date, date, text, boolean)
+  public.defi_pseudo_ok(text), public.defi_temps(int, text), public.defi_note(boolean, int, int, text), public.defi_serie(uuid), public.defi_points(date, date, text, boolean)
   from public, anon, authenticated;
 
 -- ─── Où en est l'élève aujourd'hui ─────────────────────────────────
@@ -200,9 +219,11 @@ begin
   if not public.defi_pret(d) then return json_build_object('jour', d, 'pret', false); end if;
   select * into j from public.defi_joueurs where utilisateur = u;
   select annee, eco, array_remove(langues, 'autre') langues into q from public.questionnaire where utilisateur = u;
-  select coalesce(json_agg(json_build_object('rang', r.rang, 'juste', r.juste, 'option', r.option) order by r.rang), '[]'::json),
+  select coalesce(json_agg(json_build_object('rang', r.rang, 'juste', r.juste, 'option', r.option,
+           'points', public.defi_note(r.juste, r.duree_ms, r.rang, m.type)) order by r.rang), '[]'::json),
          count(*) into v_rep, n
-    from public.defi_reponses r where r.utilisateur = u and r.jour = d and r.repondu_le is not null;
+    from public.defi_reponses r join public.defi_questions m on m.jour = r.jour and m.rang = r.rang and m.option = r.option
+   where r.utilisateur = u and r.jour = d and r.repondu_le is not null;
   return json_build_object(
     'jour', d, 'pret', true,
     'joueur', case when j.utilisateur is null then null else
@@ -263,8 +284,11 @@ begin
     on conflict do nothing;
   end if;
   return json_build_object('jour', d, 'rang', q.rang, 'matiere', q.matiere, 'type', q.type, 'contenu', q.contenu,
+    'temps', public.defi_temps(q.rang, q.type),
+    'passe', case when r.utilisateur is null then 0 else greatest(0, extract(epoch from clock_timestamp() - r.vue_le)) end,
     'jouee', case when r.repondu_le is null then null else json_build_object(
-      'juste', r.juste, 'valeur', r.valeur, 'reponse', q.reponse, 'explication', q.explication) end);
+      'juste', r.juste, 'points', public.defi_note(r.juste, r.duree_ms, r.rang, q.type),
+      'valeur', r.valeur, 'reponse', q.reponse, 'explication', q.explication) end);
 end $$;
 
 -- ─── Répondre (une seule fois) ─────────────────────────────────────
@@ -289,7 +313,7 @@ begin
   select count(*), count(*) filter (where x.juste) into v_n, v_t
     from public.defi_reponses x join public.profils p on p.id = x.utilisateur and p.role <> 'admin'
    where x.jour = d and x.rang = p_rang and x.option = r.option and x.repondu_le is not null;
-  return json_build_object('juste', r.juste, 'valeur', r.valeur, 'reponse', q.reponse, 'explication', q.explication,
+  return json_build_object('juste', r.juste, 'points', public.defi_note(r.juste, r.duree_ms, r.rang, q.type), 'valeur', r.valeur, 'reponse', q.reponse, 'explication', q.explication,
     'trouve', case when v_n >= 10 then round(100.0 * v_t / v_n) end,
     'km', case when q.type = 'carte' then public.defi_km(r.valeur, q.reponse) end);
 exception when invalid_text_representation or numeric_value_out_of_range then
@@ -313,7 +337,7 @@ begin
   j as (select * from public.defi_points(d, d, a, true)),
   hier as (select place from public.defi_points(l, d - 1, a) where utilisateur = u),
   notes as (
-    select n, count(x.utilisateur) c from generate_series(0, 5) n left join j x on x.points = n group by n
+    select n, count(x.utilisateur) c from generate_series(0, 5) n left join j x on x.justes = n group by n
   )
   select json_build_object(
     'lundi', l, 'jour', d, 'total', (select count(*) from s),
@@ -323,7 +347,7 @@ begin
                   'gagne', (select place from hier) - place) from moi),
     'voisins', coalesce((select json_agg(json_build_object('place', s.place, 'pseudo', s.pseudo, 'points', s.points, 'moi', s.utilisateur = u) order by s.o)
                   from s, moi where s.o between moi.o - 2 and moi.o + 2), '[]'::json),
-    'aujourdhui', (select json_build_object('place', place, 'points', points, 'total', (select count(*) from j)) from j where utilisateur = u),
+    'aujourdhui', (select json_build_object('place', place, 'points', points, 'justes', justes, 'total', (select count(*) from j)) from j where utilisateur = u),
     'notes', (select json_agg(c order by n) from notes)
   ) into res;
   return res;

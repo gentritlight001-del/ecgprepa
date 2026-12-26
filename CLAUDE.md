@@ -103,8 +103,9 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   `defi.html` (jeu et résultat), `defi-classement.html`, `mes-defis.html` (admin : relire, corriger, ajouter un fichier de questions, retirer un pseudo),
   dossier `defi/` : `defi.js` (une forme de question = une entrée de `FORMES`), `defi.css`, `bouton.js` (petit bouton à gauche de la loupe sur toutes les
   pages, chargé par `auth.js` ; rien ne s'affiche sans défi dans la base), `verifier.js` (contrôle d'une question), `monde.js` (cartes). Entrée sur
-  l'accueil : refusée (« ça fait tache »), le bouton suffit. **Base : `supabase/defi.sql`** (à appliquer par le propriétaire dans Supabase → SQL Editor) : corrections, chronomètre et
-  classement côté serveur, tables fermées au navigateur. Classement de **tout le site**, sous pseudo, points puis rapidité, remis à zéro le lundi ;
+  l'accueil : refusée (« ça fait tache »), le bouton suffit. **Base : `supabase/defi.sql`** (relançable ; à relancer par le propriétaire dans Supabase → SQL Editor après chaque modification) : corrections, chronomètre et
+  classement côté serveur, tables fermées au navigateur. Classement de **tout le site**, sous pseudo, remis à zéro le lundi ; **points selon la rapidité** (choix du propriétaire, 26 décembre 2026) : une bonne réponse vaut 100 points
+  pendant le premier sixième du temps prévu (`defi_temps` : 30 à 60 s, 90 s en maths), puis de moins en moins, jamais sous 50 ; fausse, 0 (`defi_note`). Pas de bouton « Envoyer à mes amis » (refusé) ;
   les administrateurs n'y figurent pas ; on peut jouer sans être classé. Une erreur va dans les flashcards (paquet perso `defi-erreurs`).
   **Le dépôt est public : ne jamais y mettre les questions à venir ni leurs réponses.** Demande type : « Fais une semaine de défis » : écrire dans le
   scratchpad un fichier `{ "questions": [{ j, rang, option, matiere, type, contenu, reponse, explication }] }` (`j` = numéro du jour ; `rang` 1 à 5 ;
