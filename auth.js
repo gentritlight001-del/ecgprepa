@@ -2359,7 +2359,7 @@
       c = String(c || '').toLowerCase();
       if (/^actualites\//.test(c)) return 'Article en accès libre';
       if (/^culture-generale\//.test(c)) return 'Dossier en accès libre';
-      if (/\/quotidien\/jour-/.test(c)) return 'Texte du jour en accès libre';
+      if (/\/quotidien\/jour-/.test(c)) return 'Dernier texte en accès libre';
       if (/^humanite\//.test(c)) return 'Fiche en accès libre';
       return 'Chapitre en accès libre';
     }
@@ -2537,7 +2537,7 @@
           '<button type="button" class="x" data-fermer aria-label="Fermer">✕</button>' +
           '<span class="k">' + genre(cheminActuel) + '</span>' +
           '<h2 id="ecg-invite-t">Crée ton compte gratuit et débloque 3 contenus Premium chaque mois</h2>' +
-          '<p>Les anciens articles, dossiers et textes du jour sont réservés aux abonnés. Avec un compte, tu en choisis 3 par mois, gratuitement : ils restent ouverts pour toi.</p>' +
+          '<p>Les anciens articles, dossiers et textes de langue sont réservés aux abonnés. Avec un compte, tu en choisis 3 par mois, gratuitement : ils restent ouverts pour toi.</p>' +
           '<div class="tuiles">' +
             '<div class="tuile">' + svg(IC.cle) + '<b>3 contenus Premium</b><span>Au choix, chaque mois</span></div>' +
             '<div class="tuile">' + svg(IC.cartes) + '<b>Flashcards et favoris</b><span>Sur tous tes appareils</span></div>' +
@@ -2721,14 +2721,14 @@
       : quot ? 'Ce texte est réservé aux abonnés'
       : (actu ? 'Cet article est réservé aux abonnés' : 'Ce contenu est réservé aux abonnés');
     var texte = quot
-      ? 'Seul le texte du jour est gratuit. Avec Premium, tu retrouves tous les jours précédents, à partir de ' + prix + ' par mois.'
+      ? 'Seul le dernier texte est gratuit. Avec Premium, tu retrouves tous les textes précédents, à partir de ' + prix + ' par mois.'
       : actu
       ? 'Seul l\u2019article le plus récent est gratuit. Avec Premium, tu lis tous les autres, à partir de ' + prix + ' par mois.'
       : 'Avec Premium, tu accèdes à tous les contenus réservés, à partir de ' + prix + ' par mois.';
     ecranRefus(titre, texte,
       'Déjà abonné·e ? Recharge la page dans un instant.',
       TARIFS_URL + '?depuis=' + encodeURIComponent(location.pathname), 'Débloquer avec Premium',
-      { libelle: quot ? 'Retour aux textes du jour' : actu ? 'Retour aux articles' : 'Retour',
+      { libelle: quot ? 'Retour aux textes' : actu ? 'Retour aux articles' : 'Retour',
         url: BASE + rub.retour }, true);
   }
 

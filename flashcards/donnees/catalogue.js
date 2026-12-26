@@ -7,7 +7,7 @@ window.ECG_FC_CATALOGUE = [
   "type": "vocabulaire",
   "titre": "Anglais au quotidien",
   "court": "Anglais",
-  "sous": "Le vocabulaire de tous les textes du jour",
+  "sous": "Le vocabulaire de tous les textes d’actualité",
   "recto": "Français",
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
@@ -18,42 +18,42 @@ window.ECG_FC_CATALOGUE = [
   "parties": [
    {
     "id": "2026-12-25",
-    "nom": "Jour 6 · Pacific Drought: Australia Sends Water to Tonga and Widens Its Aid",
+    "nom": "Texte 6 · Pacific Drought: Australia Sends Water to Tonga and Widens Its Aid",
     "n": 30,
     "date": "2026-12-25",
     "img": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp"
    },
    {
     "id": "2026-12-24",
-    "nom": "Jour 5 · Senate Confirms Over 100 Trump Nominees Before Handing Power to Democrats",
+    "nom": "Texte 5 · Senate Confirms Over 100 Trump Nominees Before Handing Power to Democrats",
     "n": 30,
     "date": "2026-12-24",
     "img": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp"
    },
    {
     "id": "2026-12-23",
-    "nom": "Jour 4 · Cuba Is a “Failed State,” Says Rubio as Washington Tightens the Screws",
+    "nom": "Texte 4 · Cuba Is a “Failed State,” Says Rubio as Washington Tightens the Screws",
     "n": 30,
     "date": "2026-12-23",
     "img": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp"
    },
    {
     "id": "2026-12-22",
-    "nom": "Jour 3 · Canada Tells Households to Keep Cash and 72 Hours of Supplies Against Cyberattacks",
+    "nom": "Texte 3 · Canada Tells Households to Keep Cash and 72 Hours of Supplies Against Cyberattacks",
     "n": 30,
     "date": "2026-12-22",
     "img": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp"
    },
    {
     "id": "2026-12-19",
-    "nom": "Jour 2 · Burnham Proposes a “Manchester Compact” to Rein in AI at the G20",
+    "nom": "Texte 2 · Burnham Proposes a “Manchester Compact” to Rein in AI at the G20",
     "n": 28,
     "date": "2026-12-19",
     "img": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp"
    },
    {
     "id": "2026-11-29",
-    "nom": "Jour 1 · Huawei Found Guilty by a US Jury on 10 of 12 Counts",
+    "nom": "Texte 1 · Huawei Found Guilty by a US Jury on 10 of 12 Counts",
     "n": 30,
     "date": "2026-11-29",
     "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
@@ -69,7 +69,7 @@ window.ECG_FC_CATALOGUE = [
   "type": "vocabulaire",
   "titre": "Espagnol au quotidien",
   "court": "Espagnol",
-  "sous": "Le vocabulaire de tous les textes du jour",
+  "sous": "Le vocabulaire de tous les textes d’actualité",
   "recto": "Français",
   "verso": "Espagnol",
   "lien": "premiere_annee/langues/espagnol/quotidien/index.html",
@@ -80,21 +80,21 @@ window.ECG_FC_CATALOGUE = [
   "parties": [
    {
     "id": "2026-12-24",
-    "nom": "Jour 3 · Perú: emergencia sanitaria nacional de 90 días ante el dengue y El Niño",
+    "nom": "Texte 3 · Perú: emergencia sanitaria nacional de 90 días ante el dengue y El Niño",
     "n": 30,
     "date": "2026-12-24",
     "img": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp"
    },
    {
     "id": "2026-12-23",
-    "nom": "Jour 2 · Colombia: «cero arancel recíproco» con Estados Unidos para flores, confecciones y aceite de palma",
+    "nom": "Texte 2 · Colombia: «cero arancel recíproco» con Estados Unidos para flores, confecciones y aceite de palma",
     "n": 30,
     "date": "2026-12-23",
     "img": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp"
    },
    {
     "id": "2026-10-27",
-    "nom": "Jour 1 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
+    "nom": "Texte 1 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
     "n": 32,
     "date": "2026-10-27",
     "img": "actualites/es/images/argentine-marche-universitaire-2026.webp"
@@ -110,7 +110,7 @@ window.ECG_FC_CATALOGUE = [
   "type": "vocabulaire",
   "titre": "Allemand au quotidien",
   "court": "Allemand",
-  "sous": "Le vocabulaire de tous les textes du jour",
+  "sous": "Le vocabulaire de tous les textes d’actualité",
   "recto": "Français",
   "verso": "Allemand",
   "lien": "premiere_annee/langues/allemand/quotidien/index.html",
@@ -121,21 +121,21 @@ window.ECG_FC_CATALOGUE = [
   "parties": [
    {
     "id": "2026-12-24",
-    "nom": "Jour 3 · 130.000 Menschen gegen die AfD-Regierung",
+    "nom": "Texte 3 · 130.000 Menschen gegen die AfD-Regierung",
     "n": 30,
     "date": "2026-12-24",
     "img": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp"
    },
    {
     "id": "2026-12-23",
-    "nom": "Jour 2 · Der Bundesrat will ein AfD-Verbot prüfen lassen",
+    "nom": "Texte 2 · Der Bundesrat will ein AfD-Verbot prüfen lassen",
     "n": 30,
     "date": "2026-12-23",
     "img": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp"
    },
    {
     "id": "2026-10-27",
-    "nom": "Jour 1 · Zwei Schläge zum Auftakt der Wiesn",
+    "nom": "Texte 1 · Zwei Schläge zum Auftakt der Wiesn",
     "n": 30,
     "date": "2026-10-27",
     "img": "actualites/de/images/ouverture-oktoberfest-munich.webp"

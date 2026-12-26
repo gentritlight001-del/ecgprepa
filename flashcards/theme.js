@@ -487,7 +487,7 @@
     var R = D.prefs.themes[courant.cle], c = candidats(res), lien = 'index.html#paquet/' + courant.langue;
     if (R.aj) {
       return '<section class="t2-carte t2-apres" aria-label="Et maintenant"><h2>Et maintenant&nbsp;?</h2><p>' +
-        t(R.aj > 0 ? pl(R.aj, 'carte ajoutée', 'cartes ajoutées') + ' à ton paquet « ' + L.Nom + ' » de flashcards, avec le vocabulaire de tes textes du jour. Les cartes de tes fautes reviennent dès demain.' : 'Aucune carte ajoutée cette fois.') +
+        t(R.aj > 0 ? pl(R.aj, 'carte ajoutée', 'cartes ajoutées') + ' à ton paquet « ' + L.Nom + ' » de flashcards, avec le vocabulaire de tes textes. Les cartes de tes fautes reviennent dès demain.' : 'Aucune carte ajoutée cette fois.') +
         '</p><div class="t2-boutons"><a class="t2-btn" href="' + lien + '">' + t('Réviser mes flashcards →') + '</a></div></section>';
     }
     var tous = c.mots.concat(c.fautes);

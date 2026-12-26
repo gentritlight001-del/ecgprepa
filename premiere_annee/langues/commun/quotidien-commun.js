@@ -1,6 +1,6 @@
 /* Page commune « Les langues au quotidien » (premiere_annee/langues/quotidien/index.html), maquette « Hub A · Les trois
    langues côte à côte » validée par le propriétaire (décembre 2026). Une colonne par langue de l'élève (mes-langues.js) :
-   le texte du jour, le thème du jour, les flashcards à revoir ; puis la régularité des 7 derniers jours, les moyennes
+   le texte du jour, le thème du jour, les flashcards à revoir ; puis la régularité sur les derniers textes, les moyennes
    des thèmes et les derniers jours de toutes les langues. Rien à mettre à jour à la main : la page lit le bloc
    <script id="jours"> (window.QUOTIDIEN_JOURS) de l'index de chaque langue, flashcards/themes/liste.js et les
    données de l'élève (localStorage du texte du jour, flashcards et thèmes : synchro.js). CSS : quotidien-commun.css. */
@@ -33,12 +33,15 @@
     if ((Array.isArray(faits) && faits.indexOf(date) !== -1) || etapes[date] >= 5) return { st: 'fait', e: 5 };
     return etapes[date] ? { st: 'encours', e: etapes[date] } : { st: 'afaire', e: 0 };
   }
+  /* semaines de suite avec au moins un texte fait (deux textes par semaine et par langue) */
+  function lundi(d) { return Math.floor((Date.parse(d + 'T12:00:00Z') / 864e5 + 3) / 7); }
   function serie(l) {
-    var faits = (lire('ecg-' + l + '-quotidien-faits', []) || []).slice().sort(), n = 0, prec = null;
-    faits.forEach(function (d) { var x = Date.parse(d + 'T12:00:00Z'); n = prec !== null && Math.round((x - prec) / 864e5) === 1 ? n + 1 : 1; prec = x; });
-    var jours = (DONNEES[l] || {}).jours || [];
-    if (!faits.length || (jours[0] && Math.round((Date.parse(jours[0].date + 'T12:00:00Z') - prec) / 864e5) > 1)) return 0;
-    return n;
+    var n = 0, prec = null, jours = (DONNEES[l] || {}).jours || [];
+    (lire('ecg-' + l + '-quotidien-faits', []) || []).map(lundi).sort(function (a, b) { return a - b; }).forEach(function (w) {
+      if (w === prec) return;
+      n = prec !== null && w - prec === 1 ? n + 1 : 1; prec = w;
+    });
+    return prec === null || (jours[0] && lundi(jours[0].date) - prec > 1) ? 0 : n;
   }
   function themeDuJour(l) {
     var liste = ((window.ECG_THEMES || {})[l] || []).filter(function (x) { return x.date <= aujourdhui(); });
@@ -55,16 +58,16 @@
     var I = INFO[l], jours = (DONNEES[l] || {}).jours || [], j = jours[0], h = '';
     var s = serie(l);
     h += '<section class="lq-col" style="--c:' + I.c + ';--cl:' + I.cl + '"><div class="lq-col-tete"><div><h2>' + I.Nom + '</h2><span>' + I.natif + '</span></div>' +
-      '<small>' + (s ? t(s + (s > 1 ? ' jours de suite' : ' jour de suite')) : jours.length ? t('Pas de série en cours') : '') + '</small></div>';
+      '<small>' + (s ? t(s + (s > 1 ? ' semaines de suite' : ' semaine de suite')) : jours.length ? t('Pas de série en cours') : '') + '</small></div>';
     if (j) {
       var st = statutJour(l, j.date), href = lien(l, 'jour-' + j.date + '.html');
       h += '<a class="lq-photo" href="' + href + '"><span class="lq-photo-img" style="background-image:url(\'' + esc(R0 + j.image.replace(/^(\.\.\/)+/, '')) + '\')"></span>' +
-        '<span class="lq-photo-txt"><span class="lq-lab">' + t('Le texte du jour · Jour ' + j.numero) + '</span><b>' + esc(j.titre) + '</b></span></a>' +
+        '<span class="lq-photo-txt"><span class="lq-lab">' + t('Le dernier texte · n° ' + j.numero) + '</span><b>' + esc(j.titre) + '</b></span></a>' +
         '<div class="lq-ligne lq-etat">' + (st.st === 'fait' ? '<span class="ok">✓ Fait</span><a class="lq-btn creux" href="' + href + '">Relire</a>'
-          : st.st === 'encours' ? '<span class="ec">' + t(st.e + ' étape' + (st.e > 1 ? 's' : '') + ' sur 5') + '</span><a class="lq-btn" href="' + href + '">Reprendre</a>'
-          : '<span class="af">' + t('À faire · 30 min') + '</span><a class="lq-btn" href="' + href + '">Commencer</a>') + '</div>';
+          : st.st === 'encours' ? '<span class="ec">' + t(st.e + ' étape' + (st.e > 1 ? 's' : '') + ' sur ' + (j.colle ? 3 : 5)) + '</span><a class="lq-btn" href="' + href + '">Reprendre</a>'
+          : '<span class="af">' + t('À faire · ' + (j.colle ? 25 : 30) + ' min') + '</span><a class="lq-btn" href="' + href + '">Commencer</a>') + '</div>';
     } else {
-      h += '<div class="lq-vide">' + t('Le premier texte du jour ' + I.de + ' arrive bientôt.') + '</div>';
+      h += '<div class="lq-vide">' + t('Le premier texte ' + I.de + ' arrive bientôt.') + '</div>';
     }
     var x = themeDuJour(l), th = '<div class="lq-bloc"><div class="lq-lab">' + t('Le thème du jour') + '</div>';
     if (x) {
@@ -94,23 +97,23 @@
     return '<div class="lq-journee"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="#26262c" stroke-width="7"></circle>' +
       (part ? '<circle cx="32" cy="32" r="' + r + '" fill="none" stroke="#ececee" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (p * part).toFixed(1) + ' ' + p.toFixed(1) + '" transform="rotate(-90 32 32)"></circle>' : '') +
       '<text x="32" y="31" text-anchor="middle" fill="#ececee" font-size="17" font-weight="700" font-family="DM Sans">' + fait + '</text><text x="32" y="44" text-anchor="middle" fill="#8d8d96" font-size="9" font-family="DM Sans">sur ' + tot + '</text></svg>' +
-      '<span><b>Ma journée</b><span>' + t(fait === tot ? 'Tout est fait, bravo.' : 'Textes et thèmes du jour, dans tes langues') + '</span></span></div>';
+      '<span><b>Où j’en suis</b><span>' + t(fait === tot ? 'Tout est fait, bravo.' : 'Derniers textes et thèmes, dans tes langues') + '</span></span></div>';
   }
 
   function regularite(L) {
-    var h = '<span></span>', auj = new Date(), jours7 = [];
-    for (var k = 6; k >= 0; k--) { var d = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() - k); jours7.push(iso(d)); h += '<span class="lq-rg-j">' + 'DLMMJVS'.charAt(d.getDay()) + '</span>'; }
+    var h = '<span></span>', nb = 7;
+    for (var k = nb; k >= 1; k--) h += '<span class="lq-rg-j">' + (k === 1 ? 'Dernier' : '') + '</span>';
     L.forEach(function (l) {
-      var faits = lire('ecg-' + l + '-quotidien-faits', []) || [], dispo = {};
-      ((DONNEES[l] || {}).jours || []).forEach(function (j) { dispo[j.date] = 1; });
+      var js = ((DONNEES[l] || {}).jours || []).slice(0, nb).reverse();
       h += '<span class="lq-rg-l"><i style="background:' + INFO[l].c + '"></i>' + INFO[l].Nom + '</span>';
-      jours7.forEach(function (d) {
-        var cl = faits.indexOf(d) !== -1 ? 'fait' : dispo[d] ? (d === jours7[6] ? 'auj' : 'manque') : '';
-        h += dispo[d] ? '<a class="lq-rg ' + cl + '" style="--c:' + INFO[l].c + '" href="' + lien(l, 'jour-' + d + '.html') + '" title="' + t(INFO[l].Nom + ' · ' + d) + '"></a>' : '<span class="lq-rg"></span>';
+      for (var v = js.length; v < nb; v++) h += '<span class="lq-rg"></span>';
+      js.forEach(function (j, i) {
+        var cl = statutJour(l, j.date).st === 'fait' ? 'fait' : i === js.length - 1 ? 'auj' : 'manque';
+        h += '<a class="lq-rg ' + cl + '" style="--c:' + INFO[l].c + '" href="' + lien(l, 'jour-' + j.date + '.html') + '" title="' + t(INFO[l].Nom + ' · texte ' + j.numero) + '"></a>';
       });
     });
-    return '<section class="lq-carte"><div class="lq-carte-tete"><h2>Ma régularité</h2><span>les 7 derniers jours</span></div>' +
-      '<div class="lq-rg-grille">' + h + '</div><div class="lq-leg"><span><i class="fait"></i>texte du jour fait</span><span><i class="manque"></i>' + t('texte en ligne, pas fait') + '</span><span><i class="auj"></i>' + t('aujourd\'hui, à faire') + '</span></div></section>';
+    return '<section class="lq-carte"><div class="lq-carte-tete"><h2>Ma régularité</h2><span>sur les derniers textes</span></div>' +
+      '<div class="lq-rg-grille">' + h + '</div><div class="lq-leg"><span><i class="fait"></i>texte fait</span><span><i class="manque"></i>' + t('pas fait') + '</span><span><i class="auj"></i>' + t('dernier texte, à faire') + '</span></div></section>';
   }
 
   function themes(L, D) {
@@ -145,16 +148,16 @@
     var lignes = montres.map(function (x) {
       var st = statutJour(x.l, x.j.date).st;
       return '<a class="lq-jour" href="' + lien(x.l, 'jour-' + x.j.date + '.html') + '"><span class="lq-jl"><i style="background:' + INFO[x.l].c + '"></i>' + INFO[x.l].Nom + '</span>' +
-        '<span class="lq-jn">Jour ' + x.j.numero + '</span><b>' + esc(x.j.titre) + '</b><span class="lq-js ' + st + '">' + (st === 'fait' ? '✓ Fait' : st === 'encours' ? 'En cours' : 'À faire') + '</span></a>';
+        '<span class="lq-jn">Texte ' + x.j.numero + '</span><b>' + esc(x.j.titre) + '</b><span class="lq-js ' + st + '">' + (st === 'fait' ? '✓ Fait' : st === 'encours' ? 'En cours' : 'À faire') + '</span></a>';
     }).join('');
     var reste = vus.length - montres.length;
-    return '<section class="lq-derniers"><div class="lq-der-tete"><h2>Les derniers jours</h2>' + pills + '</div><div class="lq-carte lq-liste">' + lignes + '</div>' +
-      (reste > 0 ? '<button type="button" class="lq-voir" data-a="tout">' + t('Voir ' + (reste > 1 ? 'les ' + reste + ' jours précédents' : 'le jour précédent') + ' →') + '</button>' : '') + '</section>';
+    return '<section class="lq-derniers"><div class="lq-der-tete"><h2>Les derniers textes</h2>' + pills + '</div><div class="lq-carte lq-liste">' + lignes + '</div>' +
+      (reste > 0 ? '<button type="button" class="lq-voir" data-a="tout">' + t('Voir ' + (reste > 1 ? 'les ' + reste + ' textes précédents' : 'le texte précédent') + ' →') + '</button>' : '') + '</section>';
   }
 
   function rendre() {
     var L = ML.visibles(), D = flash();
-    app.innerHTML = '<header class="lq-tete"><div><h1>Les langues au quotidien</h1><p>' + t('Chaque jour, un texte d\'actualité et un thème, dans chacune de tes langues.') + '</p></div>' + journee(L, D) + '</header>' +
+    app.innerHTML = '<header class="lq-tete"><div><h1>Les langues au quotidien</h1><p>' + t('Deux textes d\'actualité par semaine et des thèmes, dans chacune de tes langues.') + '</p></div>' + journee(L, D) + '</header>' +
       '<div class="lq-ml">' + ML.panneau() + '</div>' +
       '<div class="lq-cols n' + L.length + '">' + L.map(function (l) { return colonne(l, D); }).join('') + '</div>' +
       '<div class="lq-deux">' + regularite(L) + themes(L, D) + '</div>' + derniers(L);

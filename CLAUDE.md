@@ -1528,6 +1528,26 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
 | Espagnol | `premiere_annee/langues/espagnol/quotidien/` | `actualites/es/` (`tous-es.html`) | `ap-es-section` | `premiere_annee/langues/espagnol/lecon<N>.html` |
 | Allemand | `premiere_annee/langues/allemand/quotidien/` | `actualites/de/` (`tous-de.html`) | `ap-de-section` | `premiere_annee/langues/allemand/lecon<N>.html` (ancres génériques `s1`…`s7`, `formation`, `structures`… : se fier au titre de la section, pas au nom de l'ancre) |
 
+- **Deux textes par semaine et par langue, plus un par jour (choix du propriétaire, 26 décembre 2026)** : anglais lundi et jeudi, espagnol mardi et
+  vendredi, allemand mercredi et samedi (routines à minuit, une par langue ; mises en pause le 26 décembre 2026, à relancer quand le propriétaire le demande). Le site dit
+  « texte » (« Texte 7 », « Le dernier texte · n° 7 », « Tous les textes ») et plus « jour » ; la régularité se compte en semaines où au moins un texte
+  a été fait. Les adresses `jour-AAAA-MM-JJ.html`, `QUOTIDIEN_JOURS` et les clés `localStorage` ne changent pas. Le thème du jour n'est pas concerné.
+- **Format « texte de colle » (maquette A validée en décembre 2026, toile https://claude.ai/artifact/U9cVezP4HS5svxrazLs7Za ; anglais seulement
+  pour l'instant, l'espagnol et l'allemand gardent `modele: 2` tant que le propriétaire n'a pas dit de les passer)**. Modèle :
+  `anglais/quotidien/jour-2026-12-25.html` (`modele: 3`, `construireColle` de `quotidien-2.js`, feuille `quotidien-3.css` en plus des deux autres ;
+  `colle: true` dans `QUOTIDIEN_JOURS`). Tout nouveau texte d'anglais prend ce format ; les anciens textes restent tels quels. Trois onglets, 25 min :
+  1. **Décortiquer** : les 5 ou 6 `grammaire` (seuls servent `titre`, `regle`, `blocs`, le premier `pieges`, la leçon ; ne plus écrire `declic`, `etapes`,
+     `cas`, `schema`, `court`, `memo`, `retenir`) et `aussi`.
+  2. **Résumer** (`resume`) : `idees`, une par paragraphe (`par`, `role`, `phrase` = la phrase clé reprise **mot pour mot** du paragraphe, `garde` = l'idée en
+     anglais simple) ; `debut` ; `modele`, le résumé possible : **220 à 250 mots (2 minutes à l'oral)**, qui **affirme directement** (jamais « the journalist explains
+     that… »), **pas linéaire** (les idées qui vont ensemble sont regroupées, chaque bloc peut mêler plusieurs paragraphes), en morceaux `[mot de liaison, phrase, paragraphe]`
+     (la couleur du morceau est celle du paragraphe), mots de liaison réutilisables. Pas de « à laisser » (refusé).
+  3. **Commenter** (`commentaire`) : amener l'élève à la bonne problématique. `sujet` (le fait, rien à discuter) ; `pistes`, **deux quand le texte s'y prête, une
+     sinon, jamais une deuxième forcée** (`phrase` du texte mot pour mot qui fait débat, `note`, `question`, `pourquoi`) ; `pieges`, trois questions ratées sur ce texte :
+     le texte y répond déjà, trop large (sujet bateau), hors sujet. La question se discute dans les deux sens et vise un pays ou un cas du texte. **Ni plan, ni « l'annoncer à l'oral »** (refusés).
+  Plus de version, de thème, de schémas ni de bilan. `vocabulaire` reste obligatoire (replié en bas de page, il nourrit les flashcards). **Longueur : 450 à 600 mots**, 5 à 6 paragraphes
+  (le résumé de 2 minutes était presque aussi long que l'ancien texte de 314 mots) ; choisir un article qui a une vraie question, pas forcément le dernier paru.
+  Réponses de l'élève gardées dans `localStorage` (`ecg-<langue>-colle:<date>`). Fil d'Ariane et `<title>` : « Texte N », « Daily English, texte N : … ».
 - Code commun : `premiere_annee/langues/commun/quotidien.js` et `quotidien.css` (la langue se lit
   dans l'adresse ; titres des leçons et sens des cartes dans `LANGUES`). Nouvelle langue : l'ajouter à
   `LANGUES` de `quotidien.js` et à `LANGUES` de `outils/flashcards.py`, copier l'index d'une
@@ -1596,8 +1616,8 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   (`flashcards/index.html#<langue>`, voir « Espace flashcards » plus bas) : toutes les cartes de tous
   les jours. `python3 outils/flashcards.py` est à lancer à chaque nouveau jour (voir « Mise en ligne »).
 
-**Procédure d'un nouveau jour**, pour une langue (demande ci-dessus, ou routine automatique tous
-les jours à 0 h, heure de Paris, qui fait l'anglais, puis l'espagnol, puis l'allemand), sans poser de question
+**Procédure d'un nouveau texte**, pour une langue (demande ci-dessus, ou routine automatique, deux fois par semaine
+et par langue, à 0 h, heure de Paris), sans poser de question
 jusqu'à la mise en ligne :
 1. Date = date du jour à Paris : `TZ=Europe/Paris date +%F`. Si `jour-<date>.html` existe déjà
    pour cette langue, passer : rien à faire.
@@ -1613,10 +1633,10 @@ jusqu'à la mise en ligne :
    l'article `../../../../actualites/<code>/images/<image>` et un `aria-label` qui décrit ce que la
    photo montre vraiment, « Jour N · <Jour> <date> », titre) ; nouvelle carte en tête de
    `jours-grid`. Carte « Le texte du jour » de `premiere_annee/langues/<langue>/index.html` mise à jour (`a.ci-jour` de la section « Au quotidien » : lien,
-   image `../../../actualites/<code>/images/<image>`, « Le texte du jour · Jour N », titre, « <Jour> <date> · lire, comprendre, traduire »).
-   **Nouvelle formule (anglais, espagnol, allemand)** : la carte `.une q2-une` (lien, `data-date`, image, `aria-label`, « Le texte du jour · Jour N ·
+   image `../../../actualites/<code>/images/<image>`, « Le dernier texte · n° N », titre, « <Jour> <date> · lire, comprendre, traduire », ou « décortiquer, résumer, commenter » pour un texte de colle).
+   **Nouvelle formule (anglais, espagnol, allemand)** : la carte `.une q2-une` (lien, `data-date`, image, `aria-label`, « Le dernier texte · n° N ·
    <Jour> <date> », titre, chapeau) et une entrée **en tête** de `QUOTIDIEN_JOURS` (`date`, `numero`, `titre`, `image`,
-   `lecons` = numéros des leçons des points du jour, dans l'ordre, `mots` = nombre de mots des deux listes) ; pas de `jours-grid`.
+   `lecons` = numéros des leçons des points du jour, dans l'ordre, `mots` = nombre de mots des deux listes, `colle: true` pour un texte de colle) ; pas de `jours-grid`.
 5. Scripts de la mise en ligne (étape 0, dont `outils/flashcards.py`), puis
    `python3 outils/quotidien-controle.py premiere_annee/langues/<langue>/quotidien/jour-<date>.html` :
    corriger jusqu'à ce que tout soit ✅.
@@ -1624,7 +1644,7 @@ jusqu'à la mise en ligne :
 7. **Pas de thème du jour dans la routine** (choix du propriétaire, 28 novembre 2026) : le thème d'anglais se fait seulement
    quand le propriétaire envoie ses phrases (voir « Thème du jour » dans « Espace flashcards »).
 
-Contenu d'un jour (modèle : le jour 1 d'anglais, `premiere_annee/langues/anglais/quotidien/jour-2026-11-29.html` (Huawei), à relire
+Contenu d'un texte au format `modele: 2` (espagnol, allemand ; pour l'anglais, le format « texte de colle » ci-dessus l'emporte, avec les mêmes exigences de vérification ; modèle : le jour 1 d'anglais, `premiere_annee/langues/anglais/quotidien/jour-2026-11-29.html` (Huawei), à relire
 en entier avant d'écrire la grammaire ; pour l'espagnol et l'allemand, le dernier jour de la langue) :
 - **Texte** : l'article choisi à l'étape 2, dans la langue étudiée (section du tableau). Extrait
   de 250 à 350 mots en 4 à 6 paragraphes, légèrement adapté pour qu'il se lise seul. Balises :

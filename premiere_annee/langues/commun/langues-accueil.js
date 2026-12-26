@@ -94,7 +94,7 @@
       var ls = o.lecons || [], j = o.jour || {}, r = rep && rep.n ? rep : null, cur = null;
       if (r) cur = ls.filter(function (x) { return x.n === r.n; })[0] || { n: r.n, t: r.t, u: abs(r.u, location.href) };
       var deb = cur || ls[0], suite = ls.filter(function (x) { return deb && x.n > deb.n; }).slice(0, 3);
-      haut = { u: j.u || o.url, img: j.img, tag: j.tag ? j.tag.replace(/\s*·\s*Jour\s*\d+/, '') + (j.sous ? ' · ' + j.sous.split(' · ')[0] : '') : 'Le texte du jour',
+      haut = { u: j.u || o.url, img: j.img, tag: j.tag ? j.tag.replace(/\s*·\s*(Jour|n°)\s*\d+/, '') + (j.sous ? ' · ' + j.sous.split(' · ')[0] : '') : 'Le dernier texte',
         titre: j.titre || '', badge: ls.length ? ls.length + ' leçons' : '', lang: I.lang };
       rp = deb ? { u: deb.u, n: nn(deb.n), k: cur ? 'Reprendre ma leçon' : 'Pour commencer', t: deb.t, b: cur ? 'Reprendre' : 'Commencer' } : null;
       liste = '<div class="la-tete"><span>Ensuite</span><a href="' + esc(o.url) + '">Les ' + ls.length + ' leçons →</a></div>' +
