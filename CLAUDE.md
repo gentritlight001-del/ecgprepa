@@ -116,24 +116,9 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   `depart`, `unite` ; `valeur`, `tolerance`), `mot` (`question`, `phrase`, `longueurs` ; `accepte`, `affiche`), `trou` (`phrase` avec `___`, `mots` ; `bon`),
   `courbe` (offre et demande ; `courbe`, `sens`). `explication` : `texte` (une chaîne ou une liste ; `**gras**`, `_italique_`, `\( formule \)`), `oui` / `non` (titres),
   `lien` vers une page du site, `carte` `{r, v}` (la flashcard). Varier les formes, jamais que des choix ; faits vérifiés.
-- **« Mon sujet »** (`mon-sujet.html`, 26 décembre 2026, version à essayer validée par le propriétaire, https://claude.ai/artifact/GFakfre4MxDDS9Php64ekP) :
-  l'élève écrit son sujet de dissertation, la page lui sort ce que le site a déjà : le cours le plus proche, trois accroches à copier, des auteurs, des œuvres,
-  des arguments d'HGG, des exemples récents ; une fiche s'ouvre à droite avec quoi écrire dans la copie. **Aucune IA**, aucun contenu écrit pour elle. Dossier
-  `sujet/` : `moteur.js` (classement par notions : familles de mots `FAM`, mots faibles, lieux), `page.js`, `sujet.css`, `donnees.json` écrit par
-  `python3 outils/mon-sujet.py` (ne jamais le modifier à la main). Le sujet est dans l'adresse (`?q=…`, `&m=cg` ou `hgg`). **À chaque nouvelle œuvre, fiche auteur ou
-  dossier de CG** : ajouter ses notions dans `outils/mon-sujet-notions.json` (5 à 8 mots sans accent, les 3 premiers comptent le plus ; le script liste ce qui manque).
-  Page ouverte sans compte ; entrée : « Mon sujet » dans le menu du compte et carte en bas de `cours-ecg.html` (emplacement B choisi par le propriétaire sur maquette ; un nouvel emplacement se montre d'abord sur maquette). Pas encore dedans : ESH et langues. Refusé par nature : dire si une piste va « plutôt oui »
-  ou « plutôt non » (le site ne peut pas le savoir).
-- **« Mon exemplier »** (`mon-exemplier.html`, 26 décembre 2026, toile https://claude.ai/artifact/Gsigq6TMqPTRCeG5iN3av4 et version à essayer
-  https://claude.ai/artifact/JkEECjXZk2X3vTUcTgGYxF validées par le propriétaire) : le carnet d'exemples de l'élève, en culture générale, HGG et anglais. Des
-  thèmes en onglets ; chaque exemple dit **ce qu'il prouve**, donne la phrase pour la copie et garde la note de l'élève ; le site propose ce qui manque, « Me tester » donne
-  l'idée et demande l'exemple, « Imprimer » sort le thème. Dossier `exemplier/` : `exemplier.js` et `.css` (la page), `carnet.js` (thèmes de départ, sauvegarde),
-  `garder.js` (pendant la lecture, membres seulement, chargé par la fin de `auth.js` : bouton « Dans mon exemplier » sur les œuvres et les auteurs, et partout
-  ailleurs une phrase sélectionnée). Gardé avec le compte comme les flashcards (`D.prefs.exemplier`, une clé par thème et par exemple) ; sans compte, sur l'appareil,
-  puis repris à la création du compte. Contenus : `sujet/donnees.json` et `sujet/moteur.js` (les mêmes que « Mon sujet »), et pour l'anglais `exemplier/donnees.json`,
-  écrit par `python3 outils/mon-exemplier.py` (exemples des fiches express, grands sujets rangés par idées avec Royaume-Uni et États-Unis face à face dans
-  `outils/mon-exemplier-themes.py`) : à relancer si l'un des deux change. Une photo n'y sert de vignette que si elle montre vraiment l'exemple (`OK`). Identifiants d'exemples
-  (`oeuvre|<page>`…) : ne pas en changer la forme, les carnets des élèves s'en servent. Entrées : menu du compte et 4e carte en bas de `cours-ecg.html` (validée sur maquette). Pas encore dedans : ESH, espagnol, allemand.
+- **« Mon sujet » et « Mon exemplier » supprimés le 26 décembre 2026 à la demande du propriétaire** (« sans intérêt », « on va mieux faire »), quelques heures
+  après leur mise en ligne : pages, dossiers `sujet/` et `exemplier/`, scripts, lignes du menu, cartes de `cours-ecg.html`. Code dans l'historique git (commit `199427d`).
+  Ne pas les remettre tels quels. Rester sur la règle : un nouvel emplacement se montre d'abord sur maquette.
 - **Espace de cours particuliers de maths (tous niveaux : seconde, première…)** (novembre 2026, maquette validée par le propriétaire, qui donne des
   cours particuliers) : `cours-particuliers.html` (l'espace de l'élève : prochaine séance, devoirs à cocher, dernière séance,
   PDF, fiches de cours, historique) et tout le dossier `cours-particuliers/` (`espace.css`, `commun.js`, `fiche.js`, `fiches.js`,
@@ -305,7 +290,6 @@ directement après chaque modification, sans attendre un nouveau « mets en lign
    dans tout le site (`recherche.js`, chargé par `auth.js` : loupe à côté du badge, Ctrl+K ou « / » ;
    les mots cherchés sont surlignés à l'arrivée sur la page).
    Ne jamais modifier ce fichier à la main.
-   Puis `python3 outils/mon-sujet.py` : il régénère `sujet/donnees.json`, ce que « Mon sujet » peut proposer.
    Puis `python3 outils/nouveautes.py` : il régénère `nouveautes.js`, la liste des derniers
    contenus (articles des cinq éditions, fiches Humanité, chapitres, dossiers thématiques de langues `DS/` ;
    **plus de dossiers de CG** depuis le 28 novembre 2026, à la demande du propriétaire : leur place revient à l'actu francophone, rubrique « Actu Français » ; **jamais les chapitres de maths**, à la demande du propriétaire, 13 décembre 2026) affichée sous les 4 cartes de
@@ -1231,8 +1215,8 @@ minutes**. Un schéma, pas une carte.
   les fiches de civilisation comptent aussi** (carte de la fiche `a.cx-carte` lue dans la page du pays : « Anglais · USA · fiche 4 », noms de pays raccourcis par `COURT` pour que
   l'étiquette tienne sur une ligne), ainsi que les grands sujets de l'année (`sujets/`, carte `a.cx-sujet` de l'index : « Anglais · sujet de l'année ») ;
   dernières cartes gardées dans `ecg-cours-reprise-vue` pour s'afficher sans attendre), et sans historique **« Par où commencer ? »** (chapitre 1 d'HGG, d'ESH et de philo
-  de 1re année, écrits dans la page) ; en bas, quatre cartes identiques, deux par deux : **L'Humanité** (`humanite.html`),
-  **Mes flashcards** (« N à revoir » au-dessus du titre, même calcul que la pastille du menu), **Mon sujet** et **Mon exemplier**. **Plus de « Derniers
+  de 1re année, écrits dans la page) ; en bas, deux cartes identiques côte à côte : **L'Humanité** (`humanite.html`) et
+  **Mes flashcards** (« N à revoir » au-dessus du titre, même calcul que la pastille du menu). **Plus de « Derniers
   chapitres »** (jugé inutile une fois tout le programme en ligne) ni de section « Aujourd'hui ».
 - **Langues** : une seule ligne par année, sans pastilles de langue ; elle mène à la page « Mes langues »,
   `premiere_annee/langues/index.html` (grammaire) ou `deuxieme_annee/langues/index.html` (civilisation). **Refaites le
