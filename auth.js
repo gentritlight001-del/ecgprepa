@@ -367,7 +367,7 @@
      Un visiteur non connecté n'est pas renvoyé vers la connexion ; en
      revanche, une page verrouillée ou Premium reste fermée pour lui.
      Un membre connecté suit le parcours normal (badge, verrous). */
-  var DOSSIERS_OUVERTS = ['index.html', 'humanite.html', 'humanite/', 'cours-ecg.html', 'concours.html', 'concours/', 'culture-generale.html', 'premiere_annee/', 'deuxieme_annee/', 'actualites/', 'culture-generale/'];
+  var DOSSIERS_OUVERTS = ['index.html', 'humanite.html', 'humanite/', 'cours-ecg.html', 'concours.html', 'concours/', 'defi.html', 'defi-classement.html', 'culture-generale.html', 'premiere_annee/', 'deuxieme_annee/', 'actualites/', 'culture-generale/'];
   var pageOuverte = (function () {
     var c = cheminActuelBrut();
     if (c === null) return false;
@@ -384,7 +384,7 @@
 
   /* Pages réservées aux administrateurs : un membre connecté qui
      connaît l'adresse est arrêté et renvoyé vers l'accueil. */
-  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html', 'mes-themes.html'];
+  var PAGES_ADMIN = ['admin.html', 'idees-articles.html', 'mes-newsletters.html', 'mes-themes.html', 'mes-defis.html'];
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (file.indexOf('.') === -1) file = file + '.html';
@@ -2993,7 +2993,8 @@
         item('ecg-admin', 'adm', 'Espace administrateur') +
         item('ecg-idees', 'idee', 'Idées pour le site') +
         item('ecg-mes-nl', 'nl', 'Mes newsletters') +
-        item('ecg-mes-themes', 'nl', 'Mes thèmes') : '') +
+        item('ecg-mes-themes', 'nl', 'Mes thèmes') +
+        item('ecg-mes-defis', 'idee', 'Mes défis') : '') +
       '<div class="titre">Mon compte</div>' +
       item('ecg-profil-eleve', 'pr', 'Mon profil d’élève', 'Année, parcours, langues') +
       item('ecg-newsletter', 'nl', 'Ma newsletter') +
@@ -3072,6 +3073,7 @@
     if (admin) wrap.querySelector('#ecg-idees').addEventListener('click', function () { location.href = BASE + 'idees-articles.html'; });
     if (admin) wrap.querySelector('#ecg-mes-nl').addEventListener('click', function () { location.href = BASE + 'mes-newsletters.html'; });
     if (admin) wrap.querySelector('#ecg-mes-themes').addEventListener('click', function () { location.href = BASE + 'mes-themes.html'; });
+    if (admin) wrap.querySelector('#ecg-mes-defis').addEventListener('click', function () { location.href = BASE + 'mes-defis.html'; });
     menuParticuliers(wrap, s, admin);
     wrap.querySelector('#ecg-logout').addEventListener('click', function () { Auth.logout(); });
 
@@ -3187,4 +3189,18 @@
     try { var d = document.getElementById('deuxieme'); if (d && /^(2|cube)$/.test(localStorage.getItem('ecg-annee') || '') && ECGAuth.current()) d.style.order = '-1'; } catch (e) { /* stockage indisponible */ }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trier); else trier();
+})();
+
+/* Défi du jour (defi.html, supabase/defi.sql) : petit bouton à gauche de la loupe, sur toutes les pages, pour les membres
+   (defi/bouton.js). Rien ne s'affiche tant qu'il n'y a pas de défi dans la base. */
+(function () {
+  'use strict';
+  var base = (document.currentScript && document.currentScript.src || '/auth.js').replace(/auth\.js.*$/, '');
+  function charger() {
+    if (document.getElementById('ecg-defi-js')) return;
+    var s = document.createElement('script'); s.id = 'ecg-defi-js'; s.src = base + 'defi/bouton.js'; document.head.appendChild(s);
+  }
+  document.addEventListener('ecg:pret', function () {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', charger); else charger();
+  });
 })();

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="auth.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ECG Prépa — Mes défis</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="defi/defi.css">
+<style>
+  /* Page de l'administrateur : relire, corriger et ajouter les questions du défi du jour ; retirer un pseudo. */
+  nav { height: 60px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2a2a2e; }
+  nav a { font: 700 20px 'Playfair Display', serif; text-decoration: none; }
+  .nav-right { display: flex; align-items: center; }
+  .md { max-width: 1240px; margin: 0 auto; padding: 30px 24px 80px; }
+  .md h1 { font-size: 40px; }
+  .md .bt { min-height: 44px; font-size: 15.5px; padding: 0 18px; }
+  .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 20px 0 28px; }
+  .jours button { min-height: 74px; padding: 10px 4px; border: 0; border-radius: 12px; background: #1b1b1f; line-height: 1.3; font-size: 15px; }
+  .jours b { display: block; font: 600 21px 'Fraunces', serif; }
+  .jours small { font-size: 13px; color: #a9a8a1; }
+  .jours button.pret small { color: #8fc47a; }
+  .jours button[aria-pressed=true] { background: var(--clair); color: var(--encre); }
+  .jours button[aria-pressed=true] small { color: #3f5a2f; }
+  .q { display: grid; grid-template-columns: 390px 390px minmax(0, 1fr); gap: 20px; padding: 26px 0; border-top: 1px solid #333137; align-items: start; }
+  .tel { border-radius: 18px; overflow: hidden; color: var(--encre); min-height: 560px; position: relative; }
+  .tel .ecran { min-height: 560px; }
+  .tel h1 { font-size: 30px; margin-top: 18px; }
+  .tel h1.gros { font-size: 40px; }
+  .tel .bt { background: var(--encre); color: #fff; min-height: 54px; }
+  .tel .quitter { visibility: hidden; }
+  .champs label { display: block; font-size: 14px; color: #c9c5bb; margin-top: 12px; }
+  .champs textarea, .champs input, .outil { width: 100%; margin-top: 4px; padding: 9px 12px; border: 1px solid #44424a; border-radius: 10px; background: #1b1b1f; color: var(--clair); font: 400 15px/1.4 'DM Sans', sans-serif; resize: vertical; }
+  .outil { width: auto; min-height: 44px; margin: 0; }
+  .maj::first-letter { text-transform: uppercase; }
+  .etat { min-height: 26px; margin-top: 12px; font-weight: 600; }
+  .etat.non { color: #ffb3a6; white-space: pre-line; }
+  .etat.oui { color: #8fc47a; }
+  .bloc { margin-top: 44px; border-top: 1px solid #333137; padding-top: 26px; }
+  .pseudos li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #26262b; max-width: 620px; }
+  .pseudos button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: none; box-shadow: inset 0 0 0 1px #7d4a42; color: #ffb3a6; }
+  @media (max-width: 1180px) { .q { grid-template-columns: 1fr; max-width: 390px; margin: 0 auto; } .jours { gap: 4px; } .jours small { display: none; } }
+</style>
+</head>
+<body>
+<nav><a href="index.html">ECG Prépa</a><div class="nav-right"></div></nav>
+<main class="md">
+  <h1>Mes défis</h1>
+  <p class="gris" id="avance" style="margin-top:8px"></p>
+  <div class="ligne" style="margin-top:22px">
+    <button class="bt vide" id="avant" aria-label="Semaine précédente">←</button>
+    <b id="sem" style="min-width:230px;text-align:center"></b>
+    <button class="bt vide" id="apres" aria-label="Semaine suivante">→</button>
+  </div>
+  <div class="jours" id="jours"></div>
+  <div id="questions"></div>
+
+  <section class="bloc">
+    <h2 style="font-size:28px">Ajouter des questions</h2>
+    <p class="gris" style="margin:6px 0 16px;max-width:640px">Choisis le fichier préparé par Claude et le premier jour. Rien n’est enregistré tant que tu n’as pas confirmé, et aucun élève ne voit une question avant son jour.</p>
+    <div class="ligne"><input class="outil" type="file" id="fichier" accept=".json,application/json" aria-label="Fichier de questions"><label>à partir du <input class="outil" type="date" id="debut"></label><button class="bt" id="importer" disabled>Ajouter</button></div>
+    <p class="etat" id="ie" role="status"></p>
+  </section>
+
+  <section class="bloc">
+    <h2 style="font-size:28px">Les pseudos</h2>
+    <p class="gris" style="margin:6px 0 16px;max-width:640px">Un pseudo retiré disparaît du classement. L’élève garde ses points et doit en choisir un autre pour revenir.</p>
+    <input class="outil" id="cherche" type="search" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" style="width:300px;max-width:100%">
+    <ul class="pseudos" id="pseudos" style="margin-top:14px"></ul>
+  </section>
+</main>
+<script src="defi/verifier.js"></script>
+<script src="defi/defi.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.ECGAuth, $ = function (i) { return document.getElementById(i); }, L = [], lundi = null, choisi = null, AV = null, FICHIER = null;
+  function t(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rpc(n, a) { return A.client().then(function (c) { return c.rpc(n, a || {}); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+  function plus(j, n) { var d = new Date(j + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function lundiDe(j) { var d = new Date(j + 'T12:00:00Z').getUTCDay(); return plus(j, -((d + 6) % 7)); }
+  function fr(j, o) { return new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', o || { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function dire(e, m, ok) { e.textContent = m; e.className = 'etat ' + (ok ? 'oui' : 'non'); }
+  function panne(e) { dire($('ie'), 'Impossible de joindre la base : ' + (e.message || e)); $('avance').textContent = 'La base ne répond pas. Le script supabase/defi.sql est-il appliqué ?'; }
+
+  function avance() {
+    return rpc('defi_admin_avance').then(function (d) {
+      AV = d; var n = 0, j = d.jour; while (d.prets.indexOf(j) !== -1) { n++; j = plus(j, 1); }
+      $('avance').textContent = (n ? n + ' jour' + (n > 1 ? 's' : '') + ' d’avance, jusqu’au ' + fr(plus(d.jour, n - 1)) + '.' : 'Aucun défi prêt pour aujourd’hui.') + ' ' + d.joueurs + ' élève' + (d.joueurs > 1 ? 's' : '') + ' inscrit' + (d.joueurs > 1 ? 's' : '') + '.';
+      if (!$('debut').value) $('debut').value = j;
+      if (!lundi) { choisi = d.jour; lundi = lundiDe(d.jour); }
+    });
+  }
+  function semaine() {
+    return rpc('defi_admin_semaine', { p_debut: lundi }).then(function (l) {
+      L = l; $('sem').textContent = 'Semaine du ' + fr(lundi, { day: 'numeric', month: 'long' });
+      $('jours').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+        var j = plus(lundi, i), n = L.filter(function (q) { return q.jour === j; }).length;
+        return '<button data-j="' + j + '" class="' + (n >= 5 ? 'pret' : '') + '" aria-pressed="' + (j === choisi) + '">' + fr(j, { weekday: 'short' }) + '<b>' + fr(j, { day: 'numeric' }) + '</b><small>' + (n ? n + ' questions' : 'vide') + '</small></button>';
+      }).join('');
+      montrer();
+    });
+  }
+  /* Champs à corriger : tous les textes et nombres de la question, avec un nom clair. */
+  var NOMS = { question: 'Question', aide: 'Aide', consigne: 'Consigne', phrase: 'Phrase', choix: 'Choix', t: '', bon: 'Bonne réponse (0 = la première)', texte: 'Explication', oui: 'Titre si c’est juste', non: 'Titre si c’est faux', url: 'Adresse du lien', lien: 'Lien', carte: 'Carte de révision', r: 'question', v: 'réponse', elements: 'Élément', ordre: 'Bon ordre', dates: 'Date', mots: 'Mot', depart: 'Départ', lignes: 'Ligne', correction: 'Correction', valeur: 'Bonne valeur', tolerance: 'Tolérance (0,1 = 10 %)', accepte: 'Réponse acceptée', affiche: 'Réponse affichée', longueurs: 'Lettres du mot', image: 'Image', src: 'fichier', alt: 'description', nom: 'Nom', rayon: 'Rayon accepté, en km', unite: 'Unité', min: 'Minimum', max: 'Maximum', pas: 'Pas', lieux: 'Lieu voisin', courbe: 'Bonne courbe', sens: 'Bon sens' };
+  function feuilles(o, ch, out) {
+    Object.keys(o).forEach(function (k) {
+      var v = o[k], c = ch.concat(k); if (['cadre', 'centre', 'echelle', 'ratio', 'lang', 'annee', 'img'].indexOf(k) !== -1) return;
+      if (v && typeof v === 'object') feuilles(v, c, out); else if (typeof v === 'string' || typeof v === 'number') out.push({ c: c, v: v });
+    }); return out;
+  }
+  function libelle(c) { return c.slice(1).map(function (k) { return /^\d+$/.test(k) ? +k + 1 : k in NOMS ? NOMS[k] : k; }).filter(function (x) { return x !== ''; }).join(' '); }
+  function montrer() {
+    var z = $('questions'), l = L.filter(function (q) { return q.jour === choisi; });
+    z.innerHTML = '<h2 style="font-size:28px;margin-bottom:16px;display:inline-block" class="maj">' + fr(choisi) + '</h2>' + (l.length ? '' : '<p class="gris">Aucune question ce jour-là.</p>');
+    l.forEach(function (q) {
+      var s = document.createElement('section'); s.className = 'q';
+      s.innerHTML = '<div class="tel"></div><div class="tel"></div><div class="champs"><b>Question ' + q.rang + ', ' + t(q.matiere) + '</b>' + (q.joueurs ? '<p class="gris">' + q.justes + ' juste' + (q.justes > 1 ? 's' : '') + ' sur ' + q.joueurs + '</p>' : '') +
+        feuilles({ contenu: Object.assign({ question: '' }, q.contenu), reponse: q.reponse, explication: q.explication }, [], []).map(function (x, i) { var n = String(x.v).length; return '<label>' + t(libelle(x.c)) + '<textarea rows="' + Math.min(6, Math.ceil(n / 44) || 1) + '" data-c="' + t(JSON.stringify(x.c)) + '" data-n="' + (typeof x.v === 'number' ? 1 : '') + '">' + t(x.v) + '</textarea></label>'; }).join('') +
+        '<p class="etat" role="status"></p><button class="bt">Enregistrer</button></div>';
+      z.appendChild(s);
+      function voir() { return window.ECGDefi.apercu(q, s.children[0]).then(function () { return window.ECGDefi.apercu(q, s.children[1], true); }).then(function () { document.body.classList.remove('jeu'); }); }
+      suiteApercu = suiteApercu.then(voir, voir);
+      var e = s.querySelector('.etat');
+      s.querySelector('.champs').oninput = function () { dire(e, 'Modifié, pas encore enregistré.'); };
+      s.querySelector('.champs .bt').onclick = function () {
+        var c = JSON.parse(JSON.stringify(q)), rate = false;
+        s.querySelectorAll('textarea').forEach(function (a) {
+          var ch = JSON.parse(a.dataset.c), o = c; ch.slice(0, -1).forEach(function (k) { o = o[k]; });
+          var v = a.dataset.n ? Number(a.value.replace(',', '.').replace(/\s/g, '')) : a.value; if (a.dataset.n && !isFinite(v)) rate = true; o[ch[ch.length - 1]] = v;
+        });
+        var p = rate ? ['Un nombre est mal écrit.'] : window.ECGDefiVerifier(c); if (p.length) return dire(e, p.join('\n'));
+        if (q.joueurs && JSON.stringify(c.reponse) !== JSON.stringify(q.reponse) && !confirm(q.joueurs + ' élèves ont déjà répondu. Leurs réponses seront recorrigées. Continuer ?')) return;
+        rpc('defi_admin_enregistrer', { p_questions: [c] }).then(function () { Object.assign(q, c); suiteApercu = suiteApercu.then(voir, voir); dire(e, 'Enregistré.', true); }).catch(function (x) { dire(e, 'Pas enregistré : ' + (x.message || x)); });
+      };
+    });
+  }
+  var suiteApercu = Promise.resolve();
+
+  $('jours').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; choisi = b.dataset.j; $('jours').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); montrer(); };
+  $('avant').onclick = function () { lundi = plus(lundi, -7); choisi = lundi; semaine().catch(panne); };
+  $('apres').onclick = function () { lundi = plus(lundi, 7); choisi = lundi; semaine().catch(panne); };
+
+  /* Ajout d'un fichier : { questions: [{ j: 1, rang, option, matiere, type, contenu, reponse, explication }] }, j = numéro du jour. */
+  function verifier() {
+    var e = $('ie'), d = $('debut').value; $('importer').disabled = true; if (!FICHIER) return;
+    if (!d) return dire(e, 'Choisis le premier jour.');
+    var pb = [], jours = {};
+    FICHIER.forEach(function (q) {
+      if (!(q.j >= 1)) pb.push('Une question n’a pas de numéro de jour.');
+      (jours[q.j] = jours[q.j] || []).push(q.rang + (q.option || ''));
+      window.ECGDefiVerifier(q).forEach(function (m) { pb.push('Jour ' + q.j + ', question ' + q.rang + (q.option ? ' ' + q.option.toUpperCase() : '') + ' : ' + m); });
+    });
+    Object.keys(jours).forEach(function (j) { var k = jours[j].sort().join(); if (k !== '1,2esh,2hgg,3,4,5' && k !== '1,2,3,4,5') pb.push('Jour ' + j + ' : il manque une question, ou une est en double.'); });
+    if (pb.length) return dire(e, pb.slice(0, 12).join('\n'));
+    var n = Object.keys(jours).length, max = Math.max.apply(null, Object.keys(jours));
+    dire(e, n + ' jour' + (n > 1 ? 's' : '') + ', ' + FICHIER.length + ' questions, du ' + fr(d) + ' au ' + fr(plus(d, max - 1)) + '. Tout est bon.', true); $('importer').disabled = false;
+  }
+  $('fichier').onchange = function () {
+    var f = this.files[0]; FICHIER = null; if (!f) return;
+    f.text().then(function (x) { FICHIER = JSON.parse(x).questions; if (!Array.isArray(FICHIER)) throw 0; verifier(); }).catch(function () { FICHIER = null; dire($('ie'), 'Ce fichier n’est pas un fichier de questions.'); });
+  };
+  $('debut').onchange = verifier;
+  $('importer').onclick = function () {
+    var d = $('debut').value, l = FICHIER.map(function (q) { var c = Object.assign({}, q, { jour: plus(d, q.j - 1) }); delete c.j; return c; });
+    if (d < AV.jour) return dire($('ie'), 'Le premier jour est déjà passé.');
+    var pris = l.map(function (q) { return q.jour; }).filter(function (j, i, a) { return AV.prets.indexOf(j) !== -1 && a.indexOf(j) === i; });
+    if (pris.length && !confirm('Ces jours ont déjà un défi, il sera remplacé : ' + pris.map(function (j) { return fr(j, { day: 'numeric', month: 'long' }); }).join(', ') + '. Continuer ?')) return;
+    $('importer').disabled = true;
+    rpc('defi_admin_enregistrer', { p_questions: l }).then(function (r) { dire($('ie'), r.n + ' questions ajoutées.', true); FICHIER = null; $('fichier').value = ''; lundi = lundiDe(d); choisi = d; $('debut').value = ''; return avance().then(semaine); }).catch(function (e) { dire($('ie'), 'Pas enregistré : ' + (e.message || e)); $('importer').disabled = false; });
+  };
+
+  function pseudos() {
+    return rpc('defi_admin_pseudos', { p_recherche: $('cherche').value.trim() }).then(function (l) {
+      $('pseudos').innerHTML = l.length ? l.map(function (x) { return '<li><span><b>' + t(x.pseudo) + '</b> <span class="gris">' + (x.annee === 'autre' ? '' : 'ECG' + x.annee + ', ') + x.option.toUpperCase() + (x.classe ? '' : ', non classé') + '</span></span><button data-id="' + t(x.id) + '" data-p="' + t(x.pseudo) + '">Retirer</button></li>'; }).join('') : '<li class="gris">Aucun pseudo.</li>';
+    });
+  }
+  var m; $('cherche').oninput = function () { clearTimeout(m); m = setTimeout(function () { pseudos().catch(panne); }, 250); };
+  $('pseudos').onclick = function (e) { var b = e.target.closest('button'); if (b && confirm('Retirer le pseudo « ' + b.dataset.p + ' » ?')) rpc('defi_admin_retirer_pseudo', { p_id: b.dataset.id }).then(pseudos).catch(panne); };
+
+  var parti = false;
+  function lancer() { if (parti) return; parti = true; avance().then(semaine).then(pseudos).catch(panne); }
+  document.addEventListener('ecg:pret', lancer);
+})();
+</script>
+</body>
+</html>
