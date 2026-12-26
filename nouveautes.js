@@ -1,6 +1,42 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Cuba",
+"titre": "Cuba : Trump dit décider sous quelques semaines d'une éventuelle action militaire",
+"url": "actualites/monde/articles/cuba-trump-decision-action-militaire-semaines-2026.html",
+"image": "actualites/monde/images/cuba-trump-decision-action-militaire-semaines-2026.webp",
+"date": "2026-12-26T16:29:26+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Vatican",
+"titre": "Vatican : à Noël, Léon XIV pleure les enfants d'Ukraine, de Gaza et du Soudan en guerre",
+"url": "actualites/monde/articles/vatican-leon-xiv-noel-2026-enfants-ukraine-gaza-soudan.html",
+"image": "actualites/monde/images/vatican-leon-xiv-noel-2026-enfants-ukraine-gaza-soudan.webp",
+"date": "2026-12-26T16:29:26+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Tchad",
+"titre": "Tchad : une patrouille attaquée par Boko Haram au lac Tchad, 56 soldats tués selon l'armée",
+"url": "actualites/monde/articles/tchad-boko-haram-attaque-patrouille-lac-tchad-2026.html",
+"image": "actualites/monde/images/tchad-boko-haram-attaque-patrouille-lac-tchad-2026.webp",
+"date": "2026-12-26T16:29:26+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "États-Unis",
+"titre": "États-Unis : la croissance accélère à 4,3 %, son rythme le plus fort depuis trois ans",
+"url": "actualites/en/articles/us-pib-4-3-troisieme-trimestre-2026.html",
+"image": "actualites/en/images/us-pib-4-3-troisieme-trimestre-2026.webp",
+"date": "2026-12-26T16:29:26+00:00"
+},
+{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1283,24 +1319,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-20T18:46:25+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Espace : Voyager 1 atteint un jour-lumière de la Terre, une première pour un objet humain",
-"url": "actualites/monde/articles/etats-unis-voyager-1-un-jour-lumiere-de-la-terre-2026.html",
-"image": "actualites/monde/images/etats-unis-voyager-1-un-jour-lumiere-de-la-terre-2026.webp",
-"date": "2026-11-19T19:54:15+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Sotheby's : un Van Gogh vendu 190,4 millions de dollars à New York, nouveau record pour l'artiste",
-"url": "actualites/monde/articles/etats-unis-van-gogh-chataigniers-en-fleurs-record-sothebys-2026.html",
-"image": "actualites/monde/images/etats-unis-van-gogh-chataigniers-en-fleurs-record-sothebys-2026.webp",
-"date": "2026-11-19T19:48:35+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Venezuela",
@@ -1398,24 +1416,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/uk-burnham-brexit-neet-plan-jeunes-2026.html",
 "image": "actualites/en/images/uk-burnham-brexit-neet-plan-jeunes-2026.webp",
 "date": "2026-11-17T19:10:16+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Canada",
-"titre": "Canada : Carney rencontre Xi à Shenzhen, la Chine baisse ses droits sur le porc et le poisson",
-"url": "actualites/en/articles/canada-carney-xi-shenzhen-droits-douane-porc-2026.html",
-"image": "actualites/en/images/canada-carney-xi-shenzhen-droits-douane-porc-2026.webp",
-"date": "2026-11-17T19:00:40+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Estonie",
-"titre": "Estonie : Tallinn annonce la fermeture de ses postes-frontières avec la Russie dès le 1er décembre",
-"url": "actualites/monde/articles/estonie-fermeture-postes-frontieres-russie-sabotage-2026.html",
-"image": "actualites/monde/images/estonie-fermeture-postes-frontieres-russie-sabotage-2026.webp",
-"date": "2026-11-17T18:43:38+00:00"
 },
 {
 "t": "de",
