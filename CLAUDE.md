@@ -133,7 +133,7 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   puis repris à la création du compte. Contenus : `sujet/donnees.json` et `sujet/moteur.js` (les mêmes que « Mon sujet »), et pour l'anglais `exemplier/donnees.json`,
   écrit par `python3 outils/mon-exemplier.py` (exemples des fiches express, grands sujets rangés par idées avec Royaume-Uni et États-Unis face à face dans
   `outils/mon-exemplier-themes.py`) : à relancer si l'un des deux change. Une photo n'y sert de vignette que si elle montre vraiment l'exemple (`OK`). Identifiants d'exemples
-  (`oeuvre|<page>`…) : ne pas en changer la forme, les carnets des élèves s'en servent. Pas encore dedans : ESH, espagnol, allemand.
+  (`oeuvre|<page>`…) : ne pas en changer la forme, les carnets des élèves s'en servent. Entrées : menu du compte et 4e carte en bas de `cours-ecg.html` (validée sur maquette). Pas encore dedans : ESH, espagnol, allemand.
 - **Espace de cours particuliers de maths (tous niveaux : seconde, première…)** (novembre 2026, maquette validée par le propriétaire, qui donne des
   cours particuliers) : `cours-particuliers.html` (l'espace de l'élève : prochaine séance, devoirs à cocher, dernière séance,
   PDF, fiches de cours, historique) et tout le dossier `cours-particuliers/` (`espace.css`, `commun.js`, `fiche.js`, `fiches.js`,
@@ -1231,8 +1231,8 @@ minutes**. Un schéma, pas une carte.
   les fiches de civilisation comptent aussi** (carte de la fiche `a.cx-carte` lue dans la page du pays : « Anglais · USA · fiche 4 », noms de pays raccourcis par `COURT` pour que
   l'étiquette tienne sur une ligne), ainsi que les grands sujets de l'année (`sujets/`, carte `a.cx-sujet` de l'index : « Anglais · sujet de l'année ») ;
   dernières cartes gardées dans `ecg-cours-reprise-vue` pour s'afficher sans attendre), et sans historique **« Par où commencer ? »** (chapitre 1 d'HGG, d'ESH et de philo
-  de 1re année, écrits dans la page) ; en bas, trois cartes identiques côte à côte : **L'Humanité** (`humanite.html`),
-  **Mes flashcards** (« N à revoir » au-dessus du titre, même calcul que la pastille du menu) et **Mon sujet**. **Plus de « Derniers
+  de 1re année, écrits dans la page) ; en bas, quatre cartes identiques, deux par deux : **L'Humanité** (`humanite.html`),
+  **Mes flashcards** (« N à revoir » au-dessus du titre, même calcul que la pastille du menu), **Mon sujet** et **Mon exemplier**. **Plus de « Derniers
   chapitres »** (jugé inutile une fois tout le programme en ligne) ni de section « Aujourd'hui ».
 - **Langues** : une seule ligne par année, sans pastilles de langue ; elle mène à la page « Mes langues »,
   `premiere_annee/langues/index.html` (grammaire) ou `deuxieme_annee/langues/index.html` (civilisation). **Refaites le
