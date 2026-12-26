@@ -98,11 +98,11 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   (`newsletter.js` : 3 étapes, aperçu du courriel, PDF choisi dans « Mes newsletters », « Réutiliser » un envoi),
   **Réglages** (inscriptions, administrateurs, données, zone sensible).
 - **Défi du jour** (26 décembre 2026, maquettes validées par le propriétaire, toile https://claude.ai/artifact/LApjFxnNbejyutNUr4rc9F ;
-  construit, **mis en ligne seulement quand il le dira**). Cinq questions par jour, les mêmes pour tous ; la question 2 change selon HGG ou ESH.
+  code en ligne le 26 décembre 2026 ; le bouton apparaît quand la base est prête et qu’elle a un défi). Cinq questions par jour, les mêmes pour tous ; la question 2 change selon HGG ou ESH.
   `defi.html` (jeu et résultat), `defi-classement.html`, `mes-defis.html` (admin : relire, corriger, ajouter un fichier de questions, retirer un pseudo),
   dossier `defi/` : `defi.js` (une forme de question = une entrée de `FORMES`), `defi.css`, `bouton.js` (petit bouton à gauche de la loupe sur toutes les
   pages, chargé par `auth.js` ; rien ne s'affiche sans défi dans la base), `verifier.js` (contrôle d'une question), `monde.js` (cartes). Entrée sur
-  l'accueil : refusée (« ça fait tache »), le bouton suffit. **Base : `supabase/defi.sql`** (pas encore appliqué) : corrections, chronomètre et
+  l'accueil : refusée (« ça fait tache »), le bouton suffit. **Base : `supabase/defi.sql`** (à appliquer par le propriétaire dans Supabase → SQL Editor) : corrections, chronomètre et
   classement côté serveur, tables fermées au navigateur. Classement de **tout le site**, sous pseudo, points puis rapidité, remis à zéro le lundi ;
   les administrateurs n'y figurent pas ; on peut jouer sans être classé. Une erreur va dans les flashcards (paquet perso `defi-erreurs`).
   **Le dépôt est public : ne jamais y mettre les questions à venir ni leurs réponses.** Demande type : « Fais une semaine de défis » : écrire dans le
