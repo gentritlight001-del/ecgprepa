@@ -105,7 +105,7 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   pages, chargé par `auth.js` ; rien ne s'affiche sans défi dans la base), `verifier.js` (contrôle d'une question), `monde.js` (cartes). Entrée sur
   l'accueil : refusée (« ça fait tache »), le bouton suffit. **Base : `supabase/defi.sql`** (relançable ; à relancer par le propriétaire dans Supabase → SQL Editor après chaque modification) : corrections, chronomètre et
   classement côté serveur, tables fermées au navigateur. Classement de **tout le site**, sous pseudo, remis à zéro le lundi ; **points selon la rapidité** (choix du propriétaire, 26 décembre 2026) : une bonne réponse vaut 100 points
-  au départ, et ça baisse tout de suite jusqu'à 50 à la fin du temps prévu (`defi_temps` : 15 à 30 s, 45 s en maths), jamais moins ; fausse, 0 (`defi_note`). Pas de bouton « Envoyer à mes amis » (refusé) ;
+  au départ, et ça baisse tout de suite jusqu'à 50 à la fin du temps prévu (`defi_temps` : 15 à 30 s, 45 s en maths), jamais moins ; fausse, 0 (`defi_note`). Pas de bouton « Envoyer à mes amis » (refusé) ; page du classement : **une seule liste**, où la ligne de l'élève part du bas et dépasse les autres jusqu'à sa place (`monter` de `defi.js`, validé le 26 décembre 2026 ; podium, encadré et graphique des notes retirés) ;
   les administrateurs n'y figurent pas ; on peut jouer sans être classé. Une erreur va dans les flashcards (paquet perso `defi-erreurs`).
   **Le dépôt est public : ne jamais y mettre les questions à venir ni leurs réponses.** Demande type : « Fais une semaine de défis » : écrire dans le
   scratchpad un fichier `{ "questions": [{ j, rang, option, matiere, type, contenu, reponse, explication }] }` (`j` = numéro du jour ; `rang` 1 à 5 ;
