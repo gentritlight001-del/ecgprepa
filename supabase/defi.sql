@@ -3,7 +3,7 @@
 --
 --  Cinq questions par jour, les mêmes pour tous ; la question 2 change
 --  selon la matière de l'élève (HGG ou ESH), la question 5 selon ses
---  langues (une ou deux, en alternance un jour sur deux). Classement de tout le site,
+--  langues (LVA le premier jour, puis LVB, et ainsi de suite). Classement de tout le site,
 --  sous pseudo, remis à zéro chaque lundi (heure de Paris).
 --
 --  • Les questions et leurs réponses ne sont JAMAIS lisibles d'avance :
@@ -45,7 +45,8 @@ create table if not exists public.defi_joueurs (
   classe      boolean not null default true,
   cree        timestamptz not null default now()
 );
-alter table public.defi_joueurs add column if not exists langues text[];
+alter table public.defi_joueurs add column if not exists langues text[];          -- LVA, puis LVB
+alter table public.defi_joueurs add column if not exists langues_depuis date;     -- dernier changement de langues
 alter table public.defi_joueurs drop constraint if exists defi_joueurs_langues;
 alter table public.defi_joueurs add constraint defi_joueurs_langues
   check (langues <@ array['anglais', 'espagnol', 'allemand'] and cardinality(langues) between 1 and 2);
@@ -89,13 +90,18 @@ as $$
     '[^a-z0-9]+', ' ', 'g'))
 $$;
 
--- Version d'une question pour un élève : sa matière au rang 2, la langue du jour au rang 5 (deux langues : un jour sur deux).
-create or replace function public.defi_variante(r int, d date, p_option text, l text[]) returns text
-language sql immutable set search_path = public
+-- Version d'une question pour un élève : sa matière au rang 2, sa langue au rang 5.
+-- Langues dans l'ordre LVA, LVB : la LVA le premier jour, puis une fois sur deux (un jour non joué ne compte pas).
+drop function if exists public.defi_variante(int, date, text, text[]);
+create or replace function public.defi_variante(r int, u uuid, d date, p_option text, l text[]) returns text
+language sql stable security definer set search_path = public
 as $$
   select case when r = 2 then coalesce(p_option, 'hgg')
               when r = 5 and cardinality(l) > 0 then
-                replace(l[1 + (((d - date '2026-12-28') % cardinality(l)) + cardinality(l)) % cardinality(l)], 'anglais', '')
+                replace(l[1 + (select count(*) from public.defi_reponses x
+                                where x.utilisateur = u and x.rang = 5 and x.repondu_le is not null and x.jour < d
+                                  and x.jour >= coalesce((select j.langues_depuis from public.defi_joueurs j where j.utilisateur = u), '-infinity'))::int
+                              % cardinality(l)], 'anglais', '')
               else '' end
 $$;
 
@@ -201,7 +207,7 @@ as $$
   select s.*, rank() over (order by s.points desc, s.temps) from s
 $$;
 
-revoke all on function public.defi_aujourdhui(), public.defi_lundi(date), public.defi_normal(text), public.defi_variante(int, date, text, text[]),
+revoke all on function public.defi_aujourdhui(), public.defi_lundi(date), public.defi_normal(text), public.defi_variante(int, uuid, date, text, text[]),
   public.defi_km(jsonb, jsonb), public.defi_juger(text, jsonb, jsonb), public.defi_pret(date), public.defi_actif(uuid),
   public.defi_pseudo_ok(text), public.defi_temps(int, text), public.defi_note(boolean, int, int, text), public.defi_serie(uuid), public.defi_points(date, date, text, boolean)
   from public, anon, authenticated;
@@ -232,7 +238,7 @@ begin
     'matieres', (select json_agg(x.matiere order by x.rang) from (
         select distinct on (m.rang) m.rang, m.matiere from public.defi_questions m
           left join public.defi_reponses r on r.utilisateur = u and r.jour = d and r.rang = m.rang
-         where m.jour = d and m.option in ('', coalesce(r.option, public.defi_variante(m.rang, d, coalesce(j.option, q.eco), coalesce(j.langues, q.langues))))
+         where m.jour = d and m.option in ('', coalesce(r.option, public.defi_variante(m.rang, u, d, coalesce(j.option, q.eco), coalesce(j.langues, q.langues))))
          order by m.rang, m.option desc) x),
     'reponses', v_rep, 'fini', n = 5,
     'serie', public.defi_serie(u));
@@ -252,11 +258,16 @@ begin
   if p_langues is not null and not (p_langues <@ array['anglais', 'espagnol', 'allemand'] and cardinality(p_langues) between 1 and 2) then
     return json_build_object('erreur', 'langues');
   end if;
-  insert into public.defi_joueurs (utilisateur, pseudo, option, annee, classe, langues)
-    values (u, v, p_option, case when p_annee in ('1', '2') then p_annee else 'autre' end, coalesce(p_classe, true), p_langues)
+  if cardinality(p_langues) = 2 and p_langues[1] = p_langues[2] then return json_build_object('erreur', 'langues'); end if;
+  insert into public.defi_joueurs (utilisateur, pseudo, option, annee, classe, langues, langues_depuis)
+    values (u, v, p_option, case when p_annee in ('1', '2') then p_annee else 'autre' end, coalesce(p_classe, true), p_langues,
+      -- question de langue déjà jouée aujourd'hui : la nouvelle LVA commence demain
+      public.defi_aujourdhui() + (select count(*) from public.defi_reponses where utilisateur = u and jour = public.defi_aujourdhui() and rang = 5 and repondu_le is not null)::int)
   on conflict (utilisateur) do update
     set pseudo = coalesce(excluded.pseudo, defi_joueurs.pseudo), option = excluded.option,
         annee = excluded.annee, classe = excluded.classe,
+        langues_depuis = case when excluded.langues is null or excluded.langues = defi_joueurs.langues
+                              then defi_joueurs.langues_depuis else excluded.langues_depuis end,
         langues = coalesce(excluded.langues, defi_joueurs.langues);
   return json_build_object('ok', true);
 exception when unique_violation then return json_build_object('erreur', 'pseudo_pris');
@@ -278,7 +289,7 @@ begin
   if p_rang is null or p_rang < 1 or p_rang > least(5, n + 1) then return json_build_object('erreur', 'ordre'); end if;
   select * into r from public.defi_reponses where utilisateur = u and jour = d and rang = p_rang;
   select * into q from public.defi_questions
-   where jour = d and rang = p_rang and option in ('', coalesce(r.option, public.defi_variante(p_rang, d, j.option, j.langues))) order by option desc limit 1;
+   where jour = d and rang = p_rang and option in ('', coalesce(r.option, public.defi_variante(p_rang, u, d, j.option, j.langues))) order by option desc limit 1;
   if r.utilisateur is null then
     insert into public.defi_reponses (utilisateur, jour, rang, option) values (u, d, p_rang, q.option)
     on conflict do nothing;
