@@ -173,16 +173,16 @@ $$;
 create or replace function public.defi_temps(p_rang int, p_type text) returns int
 language sql immutable set search_path = public
 as $$
-  select case when p_rang = 3 then 90 when p_type = 'ordre' then 60 when p_type = 'mot' then 45
-              when p_type in ('nombre', 'courbe') then 40 else 30 end
+  select case when p_rang = 3 then 45 when p_type = 'ordre' then 30 when p_type = 'mot' then 25
+              when p_type in ('nombre', 'courbe') then 20 else 15 end
 $$;
 
--- Points d'une réponse : 0 si elle est fausse ; juste, 100 pendant le premier sixième du temps prévu, puis de moins en moins, jamais sous 50.
+-- Points d'une réponse : 0 si elle est fausse ; juste, 100 au départ, de moins en moins dès la première seconde, 50 à la fin du temps prévu et après.
 create or replace function public.defi_note(p_juste boolean, p_ms int, p_rang int, p_type text) returns int
 language sql immutable set search_path = public
 as $$
   select case when p_juste then round(100 - 50 * least(1, greatest(0,
-           (coalesce(p_ms, 0) / 1000.0 / public.defi_temps(p_rang, p_type) - 1 / 6.0) * 6 / 5.0)))::int else 0 end
+           coalesce(p_ms, 0) / 1000.0 / public.defi_temps(p_rang, p_type))))::int else 0 end
 $$;
 
 -- Points et temps des joueurs classés entre deux jours (usage interne).
