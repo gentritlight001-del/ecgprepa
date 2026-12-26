@@ -402,21 +402,51 @@
   }
 
   /* ─── Classement ─── */
-  function classement(filtre) {
+  function classement(filtre, sansAnim) {
     rpc('defi_classement', { p_filtre: filtre || 'tous' }).then(function (C) {
-      var p = C.premiers, m = C.moi, max = Math.max.apply(null, C.notes.concat([1])), jj = C.aujourdhui, just = jj ? jj.justes == null ? jj.points : jj.justes : -1;
-      function li(x) { return '<li class="' + (x.moi ? 'moi' : '') + '"><span class="fr">' + x.place + '</span><span>' + (x.moi ? 'Toi' : t(x.pseudo)) + '</span><span class="fr">' + nf(x.points) + '</span></li>'; }
-      function marche(x, h, c) { return x ? '<li><b>' + (x.moi ? 'Toi' : t(x.pseudo)) + '</b><div style="height:' + h + 'px;background:' + c + '"><span class="fr">' + x.place + '</span><span>' + nf(x.points) + NB + 'pts</span></div></li>' : ''; }
-      var suite = p.slice(3, 10), loin = m && !p.slice(0, 10).some(function (x) { return x.moi; });
-      app.innerHTML = '<div class="cl">' + tete() + '<div class="cl-haut"><div><h1 class="titre">Le classement</h1><p class="gris" style="margin-top:8px;max-width:520px">Semaine du ' + new Date(C.lundi + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '. Jusqu’à 100 points par bonne réponse : plus tu réponds vite, plus tu en gagnes, et jamais moins de 50. On repart de zéro lundi.</p></div><div class="filtres">' +
-        [['tous', 'Tout le site'], ['1', 'ECG1'], ['2', 'ECG2']].map(function (x) { return '<button data-f="' + x[0] + '" aria-pressed="' + (x[0] === (filtre || 'tous')) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
-        (p.length ? '<div class="cl-deux"><div><ol class="podium">' + marche(p[1], 136, '#8fc47a') + marche(p[0], 176, '#e2b866') + marche(p[2], 110, '#b99ae0') + '</ol><ol class="rangs" id="rg">' + suite.map(li).join('') + (loin ? '<li class="saut" aria-hidden="true"><span>…</span></li>' + C.voisins.filter(function (x) { return x.place > 10; }).map(li).join('') : '') + '</ol>' + (p.length > 10 ? '<button class="bt vide" id="cent" style="width:100%;margin-top:18px">Voir les ' + (p.length === 100 ? '100 premiers' : p.length + ' joueurs') + '</button>' : '') + '</div><div style="display:flex;flex-direction:column;gap:30px">' +
-          (m ? '<section class="toi"><p style="font-weight:600">Toi, cette semaine</p><p class="fr">' + eme(m.place) + '</p><p>Sur ' + nf(C.total) + ' élève' + (C.total > 1 ? 's' : '') + ', ' + pts(m.points) + '.' + (m.gagne > 0 ? ' Tu as gagné ' + m.gagne + ' place' + (m.gagne > 1 ? 's' : '') + ' depuis hier.' : '') + '</p></section>' : '<section class="toi"><h2 style="font-size:28px;line-height:1.15">Tu n’es pas encore classé</h2><p style="margin:8px 0 16px">Joue le défi du jour pour entrer dans le classement.</p><a class="bt" style="background:' + ENCRE + ';color:#fff" href="defi.html">Jouer</a></section>') +
-          '<section><h2 style="font-size:25px">Les notes d’aujourd’hui</h2><p class="gris">' + (jj ? 'Tu as eu ' + just + ' sur 5' + (jj.justes == null ? '.' : ', soit ' + pts(jj.points) + '.') : nf(C.notes.reduce(function (a, b) { return a + b; }, 0)) + ' élèves ont terminé le défi.') + '</p><ol class="notes">' + C.notes.map(function (v, i) { return '<li class="' + (just === i ? 'moi' : '') + '">' + v + '<i style="height:' + v / max * 66 + '%"></i><span class="fr">' + i + '</span></li>'; }).join('') + '</ol></section></div></div>'
-          : '<div style="padding:60px 0;max-width:460px"><h2 style="font-size:32px;line-height:1.15">Personne n’a encore joué cette semaine.</h2><p class="gris" style="margin:10px 0 24px">La première place est libre.</p><a class="bt" href="defi.html">Jouer</a></div>') + '</div>';
-      $$('[data-f]').forEach(function (b) { b.onclick = function () { classement(b.dataset.f); }; });
-      var c = $('#cent'); if (c) c.onclick = function () { $('#rg').innerHTML = p.slice(3).map(li).join('') + (m && m.place > 100 ? '<li class="saut"><span>…</span></li>' + C.voisins.map(li).join('') : ''); c.remove(); };
+      var m = C.moi, l = C.premiers.slice(), coupe = m && m.place > 100;
+      if (coupe) l = l.slice(0, 5).concat([null], C.voisins);
+      var k = -1; l.forEach(function (x, n) { if (x && x.moi) k = n; });
+      function li(x) { return x ? '<li class="' + (x.moi ? 'moi' : '') + (x.place < 4 ? ' p' + x.place : '') + '"><span class="fr">' + nf(x.place) + '</span><span>' + (x.moi ? 'Toi' : t(x.pseudo)) + '</span><b>' + nf(x.points) + '</b></li>' : '<li class="saut" aria-hidden="true">…</li>'; }
+      app.innerHTML = '<div class="cl">' + tete() + '<h1 class="titre">Le classement</h1><p class="gris" id="bilan">' +
+        (m ? 'Tu es ' + eme(m.place) + ' sur ' + nf(C.total) + ', avec ' + pts(m.points) + ' cette semaine.' : 'Semaine du ' + new Date(C.lundi + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ') + '.') + '</p><div class="filtres">' +
+        [['tous', 'Tout le site'], ['1', 'ECG1'], ['2', 'ECG2']].map(function (x) { return '<button data-f="' + x[0] + '" aria-pressed="' + (x[0] === (filtre || 'tous')) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+        (l.length ? (m ? '' : '<a class="bt" style="margin-top:20px" href="defi.html">Jouer pour entrer dans le classement</a>') + '<ol class="rangs">' + l.map(li).join('') + '</ol>'
+          : '<div style="padding:50px 0"><h2 style="font-size:32px;line-height:1.15">Personne n’a encore joué cette semaine.</h2><p class="gris" style="margin:10px 0 24px">La première place est libre.</p><a class="bt" href="defi.html">Jouer</a></div>') +
+        '<p class="gris regle">Une bonne réponse rapporte jusqu’à 100 points, et plus tu réponds vite, plus tu en gagnes. On repart de zéro chaque lundi.</p></div>';
+      $$('[data-f]').forEach(function (b) { b.onclick = function () { classement(b.dataset.f, true); }; });
+      if (k !== -1 && !sansAnim) monter(l, k);
     }).catch(function (e) { panne(e); $('#re').onclick = function () { location.reload(); }; });
+  }
+  /* L'élève part du bas de la liste et dépasse les autres un par un. La liste est déjà dans le bon ordre : on ne déplace que l'affichage.
+     Un geste de défilement rend la main à l'élève. */
+  function monter(l, k) {
+    var L = $$('.rangs li'), moi = L[k], fin = L.length - 1, debut = coupeA(), depart = null, main = false, dernier = fin;
+    if (fin <= k || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function coupeA() { var c = 0; l.forEach(function (x, n) { if (!x) c = n + 1; }); return c; }   // après « … », on ne dépasse que ses voisins
+    var H = L[debut + 1].offsetTop - L[debut].offsetTop, duree = Math.min(4200, 1300 + 260 * (fin - k)), place = $('.fr', moi), total = $('b', moi);
+    var gestes = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    function rendre() { main = true; gestes.forEach(function (g) { removeEventListener(g, rendre); }); }
+    gestes.forEach(function (g) { addEventListener(g, rendre, { passive: true }); });
+    // tant qu'il n'est pas dépassé, un joueur est une ligne plus haut et a une place de mieux
+    for (var j = k + 1; j <= fin; j++) { L[j].style.transform = 'translateY(' + -H + 'px)'; if (l[j].place > l[k].place) $('.fr', L[j]).textContent = nf(l[j].place - 1); }
+    moi.classList.add('monte');
+    function pas(x) {   // x : rang affiché, du bas (fin) vers k, avec des décimales
+      moi.style.transform = 'translateY(' + (x - k) * H + 'px) scale(1.035)';
+      var r = Math.round(x), b = Math.min(fin, Math.ceil(x)), a = Math.floor(x);
+      while (dernier > r) { L[dernier].style.transform = ''; L[dernier].classList.add('passe'); $('.fr', L[dernier]).textContent = nf(l[dernier].place); dernier--; }
+      place.textContent = nf(l[r].place);
+      total.textContent = nf(x >= fin ? 0 : Math.round(l[b].points + (l[a].points - l[b].points) * (b - x)));
+      if (!main) window.scrollTo(0, Math.max(0, moi.offsetTop + (x - k) * H - innerHeight * .5));
+    }
+    pas(fin);
+    requestAnimationFrame(function image(h) {
+      if (depart === null) depart = h + 450;
+      var q = Math.min(1, Math.max(0, (h - depart) / duree)), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+      pas(fin - (fin - k) * e);
+      if (q < 1 && moi.isConnected) return requestAnimationFrame(image);
+      moi.style.transform = ''; total.textContent = nf(l[k].points); moi.classList.remove('monte'); moi.classList.add('arrive'); rendre();
+    });
   }
 
   /* ─── Démarrage ─── */
