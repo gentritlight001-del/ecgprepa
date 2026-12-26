@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "humanite",
+"rubrique": "Humanité",
+"meta": "Cours 4",
+"titre": "Cultiver l'humanité",
+"url": "humanite/cours-humanite/Cours/cours4.html",
+"image": "humanite/cours-humanite/Cours/images/semeur-van-gogh.webp",
+"date": "2026-12-26T18:25:04+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Cuba",
@@ -1971,16 +1980,6 @@ window.ECG_NOUVEAUTES = [
 "image": "humanite/art/images/rhythm-0-oeuvre.webp",
 "portrait": false,
 "date": "2026-10-20T10:18:09+00:00"
-},
-{
-"t": "humanite",
-"rubrique": "Humanité",
-"meta": "Art",
-"titre": "Olympia",
-"url": "humanite/art/olympia.html",
-"image": "humanite/art/images/olympia-oeuvre.webp",
-"portrait": false,
-"date": "2026-10-20T10:12:44+00:00"
 },
 {
 "t": "fr",
