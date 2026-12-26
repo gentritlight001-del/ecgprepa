@@ -25,7 +25,7 @@ QUESTIONS = [
     dict(q="Être différent donne-t-il des droits ?", rep="Non. La différence ne permet pas de dominer : elle oblige.", auteurs=[
         dict(nom="Peter Singer", ref="La Libération animale, 1975", img="images/singer-2017.webp", pos="50% 30%", these="Tout être qui souffre compte.",
              texte="Préférer les siens parce que ce sont les siens, c'est du *spécisme*. Il demande une *égale considération des intérêts*, et d'abord de l'intérêt à ne pas souffrir.", cle="Bentham le disait déjà : « peuvent-ils souffrir ? »"),
-        dict(nom="Francis Wolff", ref="Philosophe, en réponse à Singer", img="images/wolff-2009.webp", pos="50% 25%", these="Seul l'homme se donne des devoirs.",
+        dict(nom="Francis Wolff", ref="Philosophe, en réponse à Singer", img="images/wolff-2009.webp", pos="50% 25%", fiche="litterature/notre-humanite.html", these="Seul l'homme se donne des devoirs.",
              texte="Demande-t-on au renard de respecter les poules ? L'homme, lui, règle sa conduite sur des *normes*, sans attendre de réciprocité.", cle="Son point de vue est « le seul, justement, à pouvoir être décentré »."),
     ]),
     dict(q="Quel est alors le vrai privilège ?", rep="Pouvoir se retenir, reconnaître celui qui ne nous ressemble pas, et douter de sa propre place.", auteurs=[
