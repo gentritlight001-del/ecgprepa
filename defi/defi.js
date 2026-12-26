@@ -359,7 +359,7 @@
         '<p class="texte">' + (rate && n ? n + (n > 1 ? ' bonnes réponses' : ' bonne réponse') + ' sur 5. ' : '') + (E.serie > 1 ? 'Ton ' + eme(E.serie) + ' jour d’affilée. ' : 'Reviens demain, le prochain défi arrive à minuit. ') + (rate ? 'Ce que tu as raté revient demain dans tes flashcards.' : 'Un sans-faute.') + '</p>' +
         '<div class="trait">' + (a ? '<h2 style="font-size:30px;line-height:1.1">' + eme(a.place) + ' sur ' + nf(a.total) + ' aujourd’hui</h2><p class="gris" style="margin-top:8px">' + (m ? 'Cette semaine, tu es ' + eme(m.place) + '. ' + (cent > 0 && cent <= 100 ? 'Encore ' + cent + ' point' + (cent > 1 ? 's' : '') + ' pour entrer dans les 100 premiers.' : '') : '') + '</p>'
           : '<h2 style="font-size:26px;line-height:1.15">Tu joues sans être classé</h2><p class="gris" style="margin-top:8px"><a href="#" id="reg">Choisir un pseudo pour entrer dans le classement</a></p>') + '</div>' +
-        '<div class="fin-bas"><a class="bt" href="defi-classement.html">Voir le classement</a>' + (a ? '<a href="#" id="reg" class="gris" style="text-align:center;padding:8px;font-size:15.5px">Changer mon pseudo ou ma matière</a>' : '') + '</div></div>');
+        '<div class="fin-bas"><a class="bt" href="defi-classement.html">Voir le classement</a>' + (a ? '<a href="#" id="reg" class="gris" style="text-align:center;padding:8px;font-size:15.5px">Changer mon pseudo ou mes matières</a>' : '') + '</div></div>');
       $$('.carres a').forEach(function (x) { x.onclick = function (e) { e.preventDefault(); question(+x.dataset.r, true); }; });
       $('#reg').onclick = function (e) { e.preventDefault(); inscription(fin); };
     }).catch(panne);
@@ -373,18 +373,24 @@
       '<label class="lab" for="ps" style="margin-top:28px">Ton nom dans le classement</label><input class="champ" id="ps" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Un pseudo" value="' + t(j.pseudo || '') + '"><p class="aide">Un pseudo, pas ton vrai nom. Personne ne voit ton adresse.</p><p class="erreur" role="alert" hidden></p>' +
       '<span class="lab">Ta matière</span><fieldset class="deux" aria-label="Ta matière">' + radio('op', 'hgg', 'HGG', op === 'hgg', coul('HGG')) + radio('op', 'esh', 'ESH', op === 'esh', coul('ESH')) + '</fieldset><p class="aide">La question 2 change selon ta matière.</p>' +
       '<span class="lab">Tes langues</span><fieldset class="deux trois" aria-label="Tes langues, deux au plus">' + [['anglais', 'Anglais'], ['espagnol', 'Espagnol'], ['allemand', 'Allemand']].map(function (x) {
-        return '<label style="--c:' + coul(x[1]) + '"><input type="checkbox" name="lg" value="' + x[0] + '"' + (lg.indexOf(x[0]) !== -1 ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</fieldset><p class="aide">Si tu en as deux, elles alternent un jour sur deux à la question 5.</p>' +
+        return '<label style="--c:' + coul(x[1]) + '"><input type="checkbox" name="lg" value="' + x[0] + '"' + (lg.indexOf(x[0]) !== -1 ? ' checked' : '') + '>' + x[1] + '<small></small></label>'; }).join('') + '</fieldset><p class="aide" id="lgt" aria-live="polite"></p>' +
       '<span class="lab">Ton année</span><fieldset class="deux" aria-label="Ton année">' + radio('an', '1', 'ECG1', an === '1', '#e2b866') + radio('an', '2', 'ECG2', an === '2', '#e2b866') + '</fieldset>' +
       '<div class="fin-bas"><button class="bt" id="jo">' + (change ? 'Enregistrer' : 'Jouer') + '</button><button class="bt vide" id="sans">' + (change ? 'Ne plus être classé' : 'Jouer sans être classé') + '</button></div></div>');
     function dire(m) { var e = $('.erreur'); e.textContent = m; e.hidden = false; e.scrollIntoView({ block: 'center' }); }
+    // La première langue choisie est la LVA, la seconde la LVB ; une troisième remplace la LVB.
+    var noms = { anglais: 'l’anglais', espagnol: 'l’espagnol', allemand: 'l’allemand' }; lg = lg.filter(function (x) { return noms[x]; }).slice(0, 2);
+    function langues() {
+      $$('[name=lg]').forEach(function (x) { var n = lg.indexOf(x.value); x.checked = n !== -1; $('small', x.parentNode).textContent = ['', 'LVA', 'LVB'][n + 1]; });
+      $('#lgt').textContent = lg.length === 2 ? 'Question 5 : ' + noms[lg[0]] + ' le premier jour, ' + noms[lg[1]] + ' le deuxième, et ainsi de suite.' : lg.length ? 'Touche ta LVB si tu en as une.' : 'Touche d’abord ta LVA, puis ta LVB.';
+    }
+    $$('[name=lg]').forEach(function (x) { x.onchange = function () { lg = x.checked ? lg.slice(0, 1).concat(x.value) : lg.filter(function (y) { return y !== x.value; }); langues(); }; });
+    langues();
     function aller(classe) {
       var o = $('[name=op]:checked'), a = $('[name=an]:checked'), p = $('#ps').value.trim();
       if (classe && p.length < 3) return dire('Choisis un pseudo d’au moins 3 lettres.');
       if (!o) return dire('Choisis ta matière, HGG ou ESH.');
-      var L = $$('[name=lg]:checked').map(function (x) { return x.value; });
-      if (!L.length || L.length > 2) return dire('Choisis une ou deux langues.');
-      if (lg.length === L.length && L.every(function (x) { return lg.indexOf(x) !== -1; })) L = lg;   // garde l'ordre LVA, LVB
-      var I = { p_pseudo: classe ? p : null, p_option: o.value, p_annee: a ? a.value : 'autre', p_classe: classe, p_langues: L };
+      if (!lg.length) return dire('Choisis ta LVA, puis ta LVB.');
+      var I = { p_pseudo: classe ? p : null, p_option: o.value, p_annee: a ? a.value : 'autre', p_classe: classe, p_langues: lg };
       rpc('defi_inscrire', I).catch(function (e) {
         if (e.code !== 'PGRST202') throw e;   // base pas encore à jour : inscription sans les langues
         delete I.p_langues; return rpc('defi_inscrire', I);
