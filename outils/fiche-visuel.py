@@ -39,7 +39,7 @@ im.thumbnail((1600, 1600))
 im.save(dossier / nom, "WEBP", quality=86)
 
 alt = prefixe_alt + \
-    re.search(r"<h1>(.*?)</h1>", html, re.S).group(1).strip()
+    re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S).group(1).strip()
 fond = f'<div class="ch-hero-fond" style="background-image:url(\'images/{nom}\')" aria-hidden="true"></div>\n  '
 fig = (f'<figure class="ch-hero-visuel"><img src="images/{nom}" alt="{alt}" loading="eager">'
        + (f"<figcaption>{legende}</figcaption>" if legende else "") + "</figure>\n    ")
