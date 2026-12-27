@@ -1265,6 +1265,9 @@ minutes**. Un schéma, pas une carte.
   **un auteur (Montaigne) et une référence culturelle (*Blade Runner*)**, bien développés (quatre références, puis deux œuvres : refusés). Langues : **une page pour l'anglais, l'espagnol et l'allemand**, avec **une méthode
   séparée pour chacun des trois exercices de la BCE (RAC, essai, thème)** sur le sujet d'anglais LVA 2026, puis Ecricome, les fautes et les sujets de 2024 à 2026 par langue. Rapports du jury : major-prepa.com
   (BCE) et la page « Langues vivantes » d'ecricome.org ; la liste des sujets de Major Prépa contient des erreurs, vérifier sur l'énoncé. À faire relire par des profs. À compléter chaque année.
+- **« La synthèse et le résumé » en ligne le 27 décembre 2026** (`concours/synthese-et-resume.html`, gratuite, même code ; maquette sur la même toile) : la synthèse (ESCP et HEC 2026,
+  Benjamin, Yannic, Larsonneur) en sept étapes, le résumé (Ecricome 2026, Jean-Christophe Bailly) en six. **Pas d'ICN ni d'ISC Paris** (retirés à la demande du propriétaire). Exemples
+  rédigés par Claude, à faire relire par un prof. Sujets de 2023 à 2026, à compléter chaque année (résumé d'Ecricome 2023 introuvable).
 
 ### Index de l'Humanité (`humanite.html`)
 
