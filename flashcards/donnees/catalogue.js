@@ -310,7 +310,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "I",
     "nom": "I · Un monde bipolaire",
     "n": 23,
-    "img": "premiere_annee/hgg/chapitre-5/images/pont-aerien-berlin-1948.webp"
+    "img": "premiere_annee/hgg/chapitre-5/images/otan-truman-1949.webp"
    },
    {
     "id": "II",
@@ -347,7 +347,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "I",
     "nom": "I · Aux sources des décolonisations",
     "n": 8,
-    "img": "premiere_annee/hgg/chapitre-6/images/marche-du-sel-1930.webp"
+    "img": "premiere_annee/hgg/chapitre-6/images/amritsar-impacts.webp"
    },
    {
     "id": "II",
@@ -358,7 +358,8 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "III",
     "nom": "III · Le Tiers Monde",
-    "n": 13
+    "n": 13,
+    "img": "premiere_annee/hgg/chapitre-6/images/penurie-essence-1973.webp"
    }
   ],
   "n": 37,
@@ -574,7 +575,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "III",
     "nom": "III · Les stratégies des populations",
     "n": 9,
-    "img": "premiere_annee/hgg/chapitre-12/images/rainbow-warrior.webp"
+    "img": "premiere_annee/hgg/chapitre-12/images/dharavi-bombay.webp"
    }
   ],
   "n": 38,
@@ -599,13 +600,13 @@ window.ECG_FC_CATALOGUE = [
     "id": "I",
     "nom": "I · Centres et périphéries",
     "n": 23,
-    "img": "premiere_annee/hgg/chapitre-13/images/shanghai-pudong.webp"
+    "img": "premiere_annee/hgg/chapitre-13/images/onu-conseil-securite.webp"
    },
    {
     "id": "II",
     "nom": "II · Des frontières en mutation",
     "n": 16,
-    "img": "premiere_annee/hgg/chapitre-13/images/panmunjom.webp"
+    "img": "premiere_annee/hgg/chapitre-13/images/conference-berlin-1884.webp"
    },
    {
     "id": "III",
@@ -642,7 +643,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "II",
     "nom": "II · Un monde inégalitaire et en croissance démographique",
     "n": 10,
-    "img": "premiere_annee/hgg/chapitre-14/images/dharavi-bombay.webp"
+    "img": "premiere_annee/hgg/chapitre-14/images/kofi-annan-2018.webp"
    },
    {
     "id": "III",
@@ -710,7 +711,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "I",
     "nom": "I · Un modèle singulier en mutation",
     "n": 25,
-    "img": "premiere_annee/hgg/chapitre-16/images/pantheon-coupole.webp"
+    "img": "premiere_annee/hgg/chapitre-16/images/villers-cotterets.webp"
    },
    {
     "id": "II",
