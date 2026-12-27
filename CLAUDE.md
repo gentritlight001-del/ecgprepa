@@ -1271,6 +1271,9 @@ minutes**. Un schéma, pas une carte.
 - **« La dissertation d'ESH » en ligne le 27 décembre 2026** (`concours/dissertation-esh.html`, gratuite, même code ; maquette sur la même toile) : sujet suivi, « Innovation et croissance
   (depuis le 19e siècle) » (Ecricome 2026), plan tiré d'une bonne copie citée par le jury (titres reformulés) ; partie propre à l'ESH, « Que faire des graphiques et des auteurs ? » : un graphique (OG-DG, raté
   et réussi) et un auteur (Aghion et Howitt). Exemples rédigés par Claude, à faire relire par un prof ; le chiffre de Jaravel (marché + 10 %, prix - 3 %) vient du rapport du jury. Sujets de 2023 à 2026, à compléter chaque année.
+- **« L'épreuve de maths » en ligne le 27 décembre 2026** (`concours/epreuve-de-maths.html`, gratuite, mêmes boutons `data-choix` / `data-volet`, formules KaTeX 0.16.9 ; maquette sur la même toile) : part des
+  points qu'il faut pour chaque note, épreuves par voie (approfondies, appliquées), un exercice suivi (Ecricome 2026, appliquées, exercice 1) en cinq étapes, « Ce qu'il faut écrire avec chaque théorème », six
+  erreurs. Pas de liste de sujets tombés. Réponse rédigée, code Python et phrases des théorèmes écrits par Claude, **mis en ligne avant la relecture d'un prof de maths** : à faire relire. Les six épreuves écrites ont leur page ; reste l'oral.
 
 ### Index de l'Humanité (`humanite.html`)
 
