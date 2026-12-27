@@ -1268,6 +1268,9 @@ minutes**. Un schéma, pas une carte.
 - **« La synthèse et le résumé » en ligne le 27 décembre 2026** (`concours/synthese-et-resume.html`, gratuite, même code ; maquette sur la même toile) : la synthèse (ESCP et HEC 2026,
   Benjamin, Yannic, Larsonneur) en sept étapes, le résumé (Ecricome 2026, Jean-Christophe Bailly) en six. **Pas d'ICN ni d'ISC Paris** (retirés à la demande du propriétaire). Exemples
   rédigés par Claude, à faire relire par un prof. Sujets de 2023 à 2026, à compléter chaque année (résumé d'Ecricome 2023 introuvable).
+- **« La dissertation d'ESH » en ligne le 27 décembre 2026** (`concours/dissertation-esh.html`, gratuite, même code ; maquette sur la même toile) : sujet suivi, « Innovation et croissance
+  (depuis le 19e siècle) » (Ecricome 2026), plan tiré d'une bonne copie citée par le jury (titres reformulés) ; partie propre à l'ESH, « Que faire des graphiques et des auteurs ? » : un graphique (OG-DG, raté
+  et réussi) et un auteur (Aghion et Howitt). Exemples rédigés par Claude, à faire relire par un prof ; le chiffre de Jaravel (marché + 10 %, prix - 3 %) vient du rapport du jury. Sujets de 2023 à 2026, à compléter chaque année.
 
 ### Index de l'Humanité (`humanite.html`)
 
