@@ -1260,6 +1260,11 @@ minutes**. Un schéma, pas une carte.
   « Ce que ça te permet de dire », « À compléter avec ton cours »), les erreurs relevées par les jurys, les sujets tombés de 2023 à 2026 (à compléter chaque année).
   Énoncés et corrigés protégés : on cite, on redessine avec la source, on met le lien, on ne recopie pas. Refusés : annale corrigée (copie modèle), liste à cocher avant de
   rendre, longueur d'introduction, « À croiser », étape 2 trop grande. Mis en ligne avant la relecture par un prof d'HGG : exemples et conseils à faire relire.
+- **« La dissertation de culture générale » et « Les langues » en ligne le 27 décembre 2026** (`concours/dissertation-culture-generale.html`, `concours/langues.html`, gratuites, même code que
+  l'HGG : `data-choix` / `data-volet`, classes `.dh-*` ; maquettes sur la même toile). Culture générale : sujet « L'inhumain » (Ecricome 2025, hors thème), thème 2027 = l'humanité ; « Que faire des références ? » =
+  **un auteur (Montaigne) et une référence culturelle (*Blade Runner*)**, bien développés (quatre références, puis deux œuvres : refusés). Langues : **une page pour l'anglais, l'espagnol et l'allemand**, avec **une méthode
+  séparée pour chacun des trois exercices de la BCE (RAC, essai, thème)** sur le sujet d'anglais LVA 2026, puis Ecricome, les fautes et les sujets de 2024 à 2026 par langue. Rapports du jury : major-prepa.com
+  (BCE) et la page « Langues vivantes » d'ecricome.org ; la liste des sujets de Major Prépa contient des erreurs, vérifier sur l'énoncé. À faire relire par des profs. À compléter chaque année.
 
 ### Index de l'Humanité (`humanite.html`)
 
