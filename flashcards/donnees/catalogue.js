@@ -791,7 +791,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "II",
     "nom": "II · Le « pouvoir sur »",
     "n": 35,
-    "img": "deuxieme_annee/hgg/images/pentagone-arlington.webp"
+    "img": "deuxieme_annee/hgg/images/porte-avions-gerald-ford.webp"
    },
    {
     "id": "III",
@@ -828,7 +828,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "II",
     "nom": "II · Des problèmes structurels",
     "n": 25,
-    "img": "deuxieme_annee/hgg/images/lac-maracaibo-satellite.webp"
+    "img": "deuxieme_annee/hgg/images/refinerie-puerto-la-cruz-venezuela.webp"
    },
    {
     "id": "III",
