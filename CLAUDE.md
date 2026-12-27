@@ -1254,6 +1254,12 @@ minutes**. Un schéma, pas une carte.
 - Une méthode ou une annale mise en ligne : sur sa carte, remplacer la pastille `.bientot` « Bientôt en ligne » par un
   lien vers sa page. Ne jamais annoncer un contenu qui n'existe pas.
 - Page ouverte sans compte (`DOSSIERS_OUVERTS` de `auth.js`), rubrique `concours` dans `RUBRIQUES_SITE`.
+- **« La dissertation d'HGG » en ligne le 27 décembre 2026** (`concours/dissertation-hgg.html`, gratuite, modèle des autres épreuves ; maquettes validées, toile
+  https://claude.ai/artifact/11hPPyPTw8cbLe3chMpfwc) : un vrai sujet (Ecricome 2026) suivi en cinq étapes, puis « Que faire des documents ? » (Ecricome : tout le dossier en
+  grand puis trois réponses rédigées, bleu = documents, jaune = cours, **jamais un document par question** ; ESCP et ESSEC ensemble : chaque document avec « Ce qu'on voit »,
+  « Ce que ça te permet de dire », « À compléter avec ton cours »), les erreurs relevées par les jurys, les sujets tombés de 2023 à 2026 (à compléter chaque année).
+  Énoncés et corrigés protégés : on cite, on redessine avec la source, on met le lien, on ne recopie pas. Refusés : annale corrigée (copie modèle), liste à cocher avant de
+  rendre, longueur d'introduction, « À croiser », étape 2 trop grande. Mis en ligne avant la relecture par un prof d'HGG : exemples et conseils à faire relire.
 
 ### Index de l'Humanité (`humanite.html`)
 
