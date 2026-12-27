@@ -1240,13 +1240,13 @@ minutes**. Un schéma, pas une carte.
 ### Espace Concours (`concours.html`)
 
 - Carte « 02 Concours » de l'accueil. **But de l'espace** (choix du propriétaire, novembre 2026) : la **méthodologie** des
-  épreuves, à l'écrit et à l'oral, et les **annales corrigées guidées** (un vrai sujet repris pas à pas : lire le sujet,
-  problématique, plan, copie modèle annotée). Seul l'index existe pour l'instant ; les pages viendront dans `concours/`.
+  épreuves, à l'écrit et à l'oral, et l'outil « Mes épreuves ». Pages dans `concours/`. Les annales corrigées guidées ont été
+  retirées de la page le 27 décembre 2026 (jugées peu utiles par le propriétaire : chaque méthode suit déjà un vrai sujet).
 - Habillage : **maquette C « Avril 2027 »** validée par le propriétaire (fond `#f7f6f2`, Inter Tight et DM Sans, bleu
   `#2a5596`, bleu nuit `#0e1524`, bleu ciel `#7c9ec9` de la carte de l'accueil), barre `sn sn-concours`. Ordre : héros
-  (compte à rebours et calendrier du mois des écrits), « D'ici là » (inscriptions, écrits Ecricome, écrits BCE, oraux),
+  (compte à rebours et calendrier du mois des écrits), « D'ici là » (inscriptions, écrits Ecricome, écrits BCE, oraux), bandeau bleu « Mes épreuves »,
   « La méthode, épreuve par épreuve » (6 cartes : maths, HGG, ESH, culture générale, synthèse et résumé, langues ; chacune
-  avec un lien vers les cours du site), « Annales corrigées guidées », « Après les écrits, l'oral » (entretien, langues,
+  avec un lien vers les cours du site), « Après les écrits, l'oral » (entretien, langues,
   épreuves des écoles), « En attendant, réviser les cours ».
 - Compte à rebours, calendrier et frise sont calculés par le script de la page : **changer `DATES` à chaque session**
   (dates 2027 annoncées par la presse prépa, à confirmer sur concours-bce.com et ecricome.org). Pas de durée ni de
@@ -1274,6 +1274,10 @@ minutes**. Un schéma, pas une carte.
 - **« L'épreuve de maths » en ligne le 27 décembre 2026** (`concours/epreuve-de-maths.html`, gratuite, mêmes boutons `data-choix` / `data-volet`, formules KaTeX 0.16.9 ; maquette sur la même toile) : part des
   points qu'il faut pour chaque note, épreuves par voie (approfondies, appliquées), un exercice suivi (Ecricome 2026, appliquées, exercice 1) en cinq étapes, « Ce qu'il faut écrire avec chaque théorème », six
   erreurs. Pas de liste de sujets tombés. Réponse rédigée, code Python et phrases des théorèmes écrits par Claude, **mis en ligne avant la relecture d'un prof de maths** : à faire relire. Les six épreuves écrites ont leur page ; reste l'oral.
+- **« Mes épreuves » et l'oral en ligne le 27 décembre 2026** (gratuits, maquettes sur la même toile). `concours/mes-epreuves.html` : l'élève coche ses écoles (5 Ecricome, 17 BCE), son parcours, et voit
+  épreuves, calendrier, coefficients et liens vers les méthodes ; choix gardés dans `localStorage` `ecg-mes-epreuves` ; données dans `E` (coefficients dans l'ordre synthèse, LVA, LVB, culture générale, maths, maths 2,
+  HGG ou ESH, total 30) et dates dans `calcul()` : **à refaire à chaque session** avec la brochure BCE et le site d'Ecricome. `entretien.html`, `oral-de-langue.html`, `oraux-ecole-par-ecole.html` (22 écoles) :
+  formats BCE 2027 ; pour Ecricome, déroulé de l'entretien de 2026, à revérifier au printemps ; durées du triptyque d'HEC de 2025. Conseils et exemples écrits par Claude, à faire relire.
 
 ### Index de l'Humanité (`humanite.html`)
 
