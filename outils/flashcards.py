@@ -340,6 +340,7 @@ def images_parties(chemin, texte, nb):
     for k, d in enumerate(debuts):
         zone = texte[d:debuts[k + 1] if k + 1 < nb else len(texte)]
         zone = re.split(r'<section class="(?:bilan|plus2)', zone)[0]
+        zone = re.sub(r'<!-- actu-fil:debut -->.*?<!-- actu-fil:fin -->', '', zone, flags=re.S)  # pas les photos d'actualité
         choix = ''
         for m in re.finditer(r'<img[^>]*>', zone):
             src = re.search(r'src="([^"]+)"', m.group(0))
