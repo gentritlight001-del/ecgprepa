@@ -310,7 +310,7 @@ window.ECG_FC_CATALOGUE = [
     "id": "I",
     "nom": "I · Un monde bipolaire",
     "n": 23,
-    "img": "premiere_annee/hgg/chapitre-5/images/otan-truman-1949.webp"
+    "img": "premiere_annee/hgg/chapitre-4/images/yalta-1945.webp"
    },
    {
     "id": "II",
