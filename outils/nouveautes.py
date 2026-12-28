@@ -14,7 +14,7 @@ La date de mise en ligne d'une page est retenue une fois pour toutes dans
 `outils/nouveautes-dates.json` : date du commit qui a ajouté le fichier, ou maintenant pour
 une page pas encore commitée. Relançable sans risque : à lancer avant chaque mise en ligne.
 """
-import datetime, glob, html, json, os, re, subprocess
+import datetime, glob, html, json, os, re, subprocess, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 DATES = RACINE + 'outils/nouveautes-dates.json'
@@ -224,6 +224,8 @@ def main():
         json.dump(gardes, f, ensure_ascii=False, indent=0)
         f.write(';\n')
     print('nouveautes.js : %d contenus (%d nouvelles dates)' % (len(gardes), len(manquantes)))
+    # Le globe de la page Actualité (« La semaine autour du monde ») reprend tous les articles des 7 derniers jours.
+    subprocess.run([sys.executable, RACINE + 'outils/semaine-globe.py'])
 
 
 if __name__ == '__main__':
