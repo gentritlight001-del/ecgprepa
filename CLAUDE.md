@@ -553,8 +553,21 @@ d'abord** (globe 3D qui tourne, un événement à la fois pendant 9 s, puis la f
 flèches, globe à tourner à la main), puis « Mois par mois » (les trois événements du mois, **photos de même taille**, « Voir le film »).
 La pellicule des douze mois sert aux deux vues. Données dans la page : `ANNEE` (événements), `P` (lieux : longitude, latitude), `LIEU` (lieu de
 chaque événement, même ordre qu'`ANNEE`) ; photos dans `actualites/annee-2026/` (`<img>.webp`, et `<img>-mini.webp` pour la photo du mois sur la
-pellicule) ; `annee-2026/globe.js` = d3-geo et les contours des terres. Page gratuite. **Entrée du site** : grande bannière `.an26` (titre jaune, phrase, bouton, globe `annee-2026/globe.webp`, **sans pellicule** : refusée) en haut de `actualites/actualites.html`, entre le titre et les journaux  ; et bandeau fin `.fin26` au-dessus des quatre cartes de `index.html` (**pas sur `accueil.html`**, la page des visiteurs : refusé). À remplacer ou retirer vers février. Refusés : la carte du monde à plat avec des flèches, une vue qui
+pellicule) ; `annee-2026/globe.js` = d3-geo et les contours des terres. Page gratuite. **Entrée du site** (la grande bannière de `actualites/actualites.html` a été remplacée le 28 décembre 2026 par « La semaine autour du monde ») : bandeau fin `.fin26` au-dessus des quatre cartes de `index.html` (**pas sur `accueil.html`**, la page des visiteurs : refusé). À remplacer ou retirer vers février. Refusés : la carte du monde à plat avec des flèches, une vue qui
 redit « mois par mois », une photo plus grande que les autres.
+
+### « La semaine autour du monde » (bannière de `actualites/actualites.html`)
+
+Demandée par le propriétaire le 28 décembre 2026 (toile https://claude.ai/artifact/Nqpiy4UATDULXhgerSs5Yu) : **à la place et à la taille de l'ancienne
+bannière « Toute l'année 2026 »**, seulement sur la page Actualité (un globe qui prend tout le haut de la page : « beaucoup trop énorme », refusé ; pas sur
+l'accueil). « Partir » ouvre le voyage en plein écran : on vole vers cinq pays, le pays s'allume, une fiche s'ouvre (9 s par arrêt), puis « Tu es à jour ».
+**Demande type, une fois par semaine : « Fais la semaine »** : choisir cinq articles du site **datés de la même semaine** (7 jours au plus), de pays et d'éditions
+variés, puis réécrire `actualites/semaine/semaine.json` dans l'ordre du trajet (d'ouest en est, pour des vols courts). Champs : `date`, `pays` (noms Natural Earth
+en anglais, « Germany »), `lieu` et `point` (longitude, latitude), `depart` (premier arrêt seulement, facultatif), `etiquette`, `court`, `titre` (dit la nouvelle), `chiffre`,
+`legende`, `retenir` (l'idée à garder pour une copie, tirée de « Dans une copie »), `article`, `image`, `cadrage`, `credit`, `grave: true` pour un nombre de morts
+(pas de compteur animé). Rien que des faits de l'article. Puis `python3 outils/semaine-globe.py` (contrôle les champs, écrit `pays.json`), regarder les cinq
+fiches à 1440 et 390 px, mettre en ligne. **Sans mise à jour pendant trois semaines, la bannière se cache toute seule.** Moteur `globe.js` (WebGL sans
+bibliothèque, finesse réduite si l'appareil est lent, bouton Retour = fermer), images de la Terre NASA.
 
 ### Carte dans les listes
 
