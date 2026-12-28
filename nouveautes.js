@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "Cuba",
+"titre": "Cuba : les États-Unis frappent le port de La Havane et menacent en cas de riposte",
+"url": "actualites/monde/articles/cuba-frappe-americaine-port-la-havane-2026.html",
+"image": "actualites/monde/images/cuba-frappe-americaine-port-la-havane-2026.webp",
+"date": "2026-12-28T11:13:51+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Serbie",
 "titre": "Serbie : le candidat des étudiants, Radomir Saičić, élu président avec près de 85 % des voix",
 "url": "actualites/monde/articles/serbie-presidentielle-saicic-elu-2026.html",
@@ -1326,15 +1335,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/mexique-google-conagua-ia-extremos-climaticos-2026.html",
 "image": "actualites/es/images/mexique-google-conagua-ia-extremos-climaticos-2026.webp",
 "date": "2026-11-20T21:16:50+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Myanmar",
-"titre": "CIJ : le Myanmar jugé responsable d'un génocide contre les Rohingya, une première pour la Cour",
-"url": "actualites/monde/articles/cij-myanmar-genocide-rohingya-arret-2026.html",
-"image": "actualites/monde/images/cij-myanmar-genocide-rohingya-arret-2026.webp",
-"date": "2026-11-20T21:16:26+00:00"
 },
 {
 "t": "es",
