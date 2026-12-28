@@ -21,7 +21,7 @@ SP = [
    ("Pas une seule histoire", "Luttes, négociations, violences : chaque territoire a son chemin.")],
   'mot': ("Métropole", "L'État qui colonise, vu depuis ses colonies."),
   'dates': [('1974', "les colonies portugaises"), ('1960', "l'année de l'Afrique"), ('1945', "l'Asie d'abord")],
-  'auteur': ('images/portrait-blanc.webp', 'Guillaume Blanc', "Il n'y a pas une décolonisation, mais des décolonisations, longues et inachevées."),
+  'auteur': ('images/portrait-blanc-2.webp', 'Guillaume Blanc', "Il n'y a pas une décolonisation, mais des décolonisations, longues et inachevées."),
   'carte': {'vue': 'monde', 'pays': {OR: RU60, BL: FR60, JA: ['Angola', 'Mozambique', 'Guinea-Bissau', 'Indonesia', 'Dem. Rep. Congo']},
             'lieux': [(79, 22, "Inde, 1947", 'middle', 0, 6, 0), (2, 28, "Algérie, 1962", 'middle', 0, 6, 0), (17.5, -12, "Angola, 1975", 'end', -20, 6, 0), (118, -3, "Indonésie, 1949", 'middle', 0, 34, 0)],
             'cle': [(OR, "Empire britannique"), (BL, "Empire français"), (JA, "Portugal, Pays-Bas, Belgique")],
