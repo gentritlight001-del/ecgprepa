@@ -1,6 +1,51 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Serbie",
+"titre": "Serbie : le candidat des étudiants, Radomir Saičić, élu président avec près de 85 % des voix",
+"url": "actualites/monde/articles/serbie-presidentielle-saicic-elu-2026.html",
+"image": "actualites/monde/images/serbie-presidentielle-saicic-elu-2026.webp",
+"date": "2026-12-28T10:44:37+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Bangladesh",
+"titre": "Bangladesh : refoulée à la frontière indienne, Sheikh Hasina échoue à rentrer au pays",
+"url": "actualites/monde/articles/bangladesh-sheikh-hasina-retour-bloque-frontiere-2026.html",
+"image": "actualites/monde/images/bangladesh-sheikh-hasina-retour-bloque-frontiere-2026.webp",
+"date": "2026-12-28T10:44:37+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Équateur",
+"titre": "El Niño : plus de 100 morts en Équateur, crue record à Asunción, l'Amérique du Sud inondée",
+"url": "actualites/es/articles/equateur-paraguay-el-nino-inondations-2026.html",
+"image": "actualites/es/images/equateur-paraguay-el-nino-inondations-2026.webp",
+"date": "2026-12-28T10:44:37+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : Felipe VI ouvre les consultations, Feijóo en route vers la Moncloa",
+"url": "actualites/es/articles/espagne-felipe-vi-consultations-investiture-feijoo-2026.html",
+"image": "actualites/es/images/espagne-felipe-vi-consultations-investiture-feijoo-2026.webp",
+"date": "2026-12-28T10:44:37+00:00"
+},
+{
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Colombie",
+"titre": "Colombie : De la Espriella ordonne de réduire de 40 % le coût de la bureaucratie d'État",
+"url": "actualites/es/articles/co-de-la-espriella-reforme-etat-40-pourcent-2026.html",
+"image": "actualites/es/images/co-de-la-espriella-reforme-etat-40-pourcent-2026.webp",
+"date": "2026-12-28T10:44:37+00:00"
+},
+{
 "t": "fr",
 "rubrique": "Actu Français",
 "meta": "France",
@@ -1319,24 +1364,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-20T19:05:27+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Bourse : Anthropic entre au Nasdaq, introduction record à 1 500 milliards de dollars",
-"url": "actualites/monde/articles/anthropic-entree-bourse-valorisation-record-2026.html",
-"image": "actualites/monde/images/anthropic-entree-bourse-valorisation-record-2026.webp",
-"date": "2026-11-20T18:53:24+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Chine",
-"titre": "Shenzhen : Trump, Xi et Poutine signent une « déclaration de paix » à l'issue d'un sommet inédit",
-"url": "actualites/monde/articles/shenzhen-sommet-trilateral-etats-unis-russie-chine-2026.html",
-"image": "actualites/monde/images/shenzhen-sommet-trilateral-etats-unis-russie-chine-2026.webp",
-"date": "2026-11-20T18:46:25+00:00"
-},
-{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Venezuela",
@@ -1573,15 +1600,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-10T19:19:02+00:00"
 },
 {
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Espagne",
-"titre": "Espagne : El Hierro déclare l'urgence sociale face à l'afflux de migrants en cayucos aux Canaries",
-"url": "actualites/es/articles/espagne-el-hierro-urgence-sociale-cayucos-2026.html",
-"image": "actualites/es/images/espagne-el-hierro-urgence-sociale-cayucos-2026.webp",
-"date": "2026-11-09T20:25:46+00:00"
-},
-{
 "t": "cours",
 "rubrique": "Cours",
 "meta": "HGG 2e année · chapitre 4",
@@ -1607,24 +1625,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/allemagne-aigner-candidate-presidence-federale-2026.html",
 "image": "actualites/de/images/allemagne-aigner-candidate-presidence-federale-2026.webp",
 "date": "2026-11-08T07:29:43+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Uruguay",
-"titre": "Uruguay : León XIV lance sa tournée",
-"url": "actualites/es/articles/uruguay-leon-xiv-tournee-amerique-sud-2026.html",
-"image": "actualites/es/images/uruguay-leon-xiv-tournee-amerique-sud-2026.webp",
-"date": "2026-11-08T07:21:04+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Chili",
-"titre": "Chili : des lycéens contre le ministre Rabat",
-"url": "actualites/es/articles/chili-lyceens-rabat-reductions-peines-2026.html",
-"image": "actualites/es/images/chili-lyceens-rabat-reductions-peines-2026.webp",
-"date": "2026-11-07T22:09:22+00:00"
 },
 {
 "t": "de",
