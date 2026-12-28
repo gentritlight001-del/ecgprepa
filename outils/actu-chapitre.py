@@ -4,8 +4,7 @@
 Maquette N3 validée par le propriétaire (25 décembre 2026). Les emplacements sont dans outils/actu-chapitres.json :
   "<page>": [ {"apres": "<id de la section.sp>", "suite": 0 ou 1, "articles": [{"lien", "titre", "date", "cadre" (facultatif)}, …]} ]
 « {"fin": true, "articles": [6]} » remplit « Pour aller plus loin » : que de l'actualité, sans phrase, photos toutes de même taille.
-« suite » saute le nombre de sections sans id qui prolongent la sous-partie (feuille trombone), « blocs » le nombre d'encadrés
-pleine largeur (div.large) qui la prolongent. L'article le plus récent passe en premier.
+« suite » saute le nombre de sections sans id qui prolongent la sous-partie (feuille trombone). L'article le plus récent passe en premier.
 Un article n'est retenu que s'il prolonge directement le paragraphe juste au-dessus ; sinon, pas de bloc.
 « phrase » obligatoire (vérifiée dans l'article) ; « cadre » = object-position de la photo si le sujet est mal cadré.
 Balises a, span, img et div seulement : l'éditeur (editeur.js) s'appuie sur le rang des p, li et h*.
@@ -88,19 +87,6 @@ def fin_section(t, i):
     raise ValueError('section non fermée')
 
 
-def fin_bloc(t, p):
-    """Position juste après le <div class="large …"> qui suit directement p (encadré pleine largeur rattaché à la sous-partie)."""
-    m = re.compile(r'\s*<div class="large\b').match(t, p)
-    if not m:
-        sys.exit('❌ « blocs » : pas d\'encadré pleine largeur juste après la section')
-    n = 0
-    for d in re.finditer(r'<div\b|</div>', t[p:]):
-        n += 1 if d[0] != '</div>' else -1
-        if n == 0:
-            return p + d.end()
-    raise ValueError('encadré non fermé')
-
-
 def main():
     config = json.load(open(os.path.join(RACINE, 'outils/actu-chapitres.json'), encoding='utf-8'))
     for page, lieux in config.items():
@@ -124,8 +110,6 @@ def main():
             p = fin_section(t, m.start())
             for _ in range(l.get('suite', 0)):
                 p = fin_section(t, t.index('<section', p))
-            for _ in range(l.get('blocs', 0)):
-                p = fin_bloc(t, p)
             t = t[:p] + '\n' + bloc(page, l['articles']).rstrip('\n') + t[p:]
         k = t.index('</style>')
         t = t[:k] + CSS_D + CSS + CSS_F + '\n' + t[k:]
