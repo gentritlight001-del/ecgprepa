@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """« La semaine autour du monde » : le globe de actualites/actualites.html.
 
-Tous les articles d'actualité des sept derniers jours y entrent tout seuls, un arrêt par pays.
-À lancer à chaque nouvel article, APRÈS outils/nouveautes.py (qui date les articles) :
-    python3 outils/semaine-globe.py
-Lit ACTU_DATA des cinq éditions, outils/nouveautes-dates.json, l'article et ses textes courts
-(actualites/semaine/textes.json, à écrire à la main pour chaque nouvel article). Écrit
-actualites/semaine/semaine.json et pays.json : ne jamais modifier ces deux fichiers à la main.
+Les cinq actus les plus importantes des sept derniers jours, choisies et résumées à la main dans
+actualites/semaine/cinq.json (clé = nom de fichier de l'article, sans .html). Lancé par
+outils/nouveautes.py à chaque mise en ligne ; seul : python3 outils/semaine-globe.py
+Écrit actualites/semaine/semaine.json et pays.json : ne jamais modifier ces deux fichiers à la main.
 """
 import datetime, difflib, html, json, re, sys
 from pathlib import Path
@@ -20,7 +18,7 @@ DOSSIER = ACTU / 'semaine'
 JOURS = 7
 # countries-50m.json du paquet npm world-atlas 2.0.2 (Natural Earth, domaine public)
 SOURCE = Path(__file__).resolve().with_name('semaine-globe-pays.json')
-MAX = {'titre': 58, 'chiffre': 7, 'legende': 58, 'retenir': 105}
+MAX = {'court': 26, 'titre': 58, 'chiffre': 7, 'legende': 58, 'retenir': 105}
 CHAMPS = set(MAX) | {'grave', 'cadrage', 'credit', 'lieu', 'point', 'pays'}
 
 # Étiquette du site | lieu écrit sur le globe | longitude | latitude | nom Natural Earth (contour)
@@ -226,27 +224,15 @@ def contours(noms):
     return res
 
 
-def texte(x):
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
-
-
-def lire_article(contenu):
-    """Repli quand textes.json n'a rien : titre, premier chiffre court, premier point de l'essentiel."""
-    corps = contenu[contenu.find('</style>'):]
-    def un(motif):
-        m = re.search(motif, corps, re.S)
-        return texte(m[1]) if m else ''
-    n = [texte(x) for x in re.findall(r'class="a-chiffre(?: rouge)?"[^>]*>(.*?)</div>', corps, re.S)]
-    l = [texte(x) for x in re.findall(r'class="a-chiffre-txt"[^>]*>(.*?)</div>', corps, re.S)]
-    court = next(((a, b) for a, b in zip(n, l) if len(a) <= MAX['chiffre']), ('', ''))
-    return {'titre': un(r'class="[^"]*a-titre[^"]*"[^>]*>(.*?)</h1>'), 'chiffre': court[0], 'legende': court[1],
-            'retenir': un(r'class="a-rond">1</span>\s*<p>(.*?)</p>'),
-            'credit': re.sub(r'^Photo\s*:\s*', '', un(r'class="a-hero-credit">(.*?)</'))}
+def credit(contenu):
+    m = re.search(r'class="a-hero-credit">(.*?)</', contenu, re.S)
+    t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m[1]))).strip() if m else ''
+    return re.sub(r'^Photo\s*:\s*', '', t)
 
 
 def main():
     dates = json.loads((RACINE / 'outils/nouveautes-dates.json').read_text())
-    textes = json.loads((DOSSIER / 'textes.json').read_text())
+    cinq = json.loads((DOSSIER / 'cinq.json').read_text())
     tous = []
     for code in EDITIONS:
         for o in objets_js((ACTU / code / f'tous-{code}.html').read_text(), 'ACTU_DATA'):
@@ -256,28 +242,30 @@ def main():
                 tous.append((date, url, code, o))
     dernier = datetime.date.fromisoformat(max(tous, key=lambda t: t[0])[0][:10])
     debut = (dernier - datetime.timedelta(days=JOURS - 1)).isoformat()
+    ou = {Path(t[1]).stem: t for t in tous}
     semaine, fautes, avis = [], [], []
-    for date, url, code, o in sorted(tous, key=lambda t: t[0], reverse=True):
-        if date[:10] < debut:
+    if len(cinq) != 5:
+        fautes.append(f'{len(cinq)} actus dans cinq.json au lieu de 5')
+    for slug, a in cinq.items():
+        if slug not in ou:
+            fautes.append(f'{slug} : article introuvable dans ACTU_DATA')
             continue
-        slug = Path(url).stem
-        ecrit = textes.get(slug, {})
-        if not ecrit:
-            avis.append(f'{slug} : pas de textes courts dans textes.json (repris de l\'article, trop longs)')
-        for c in set(ecrit) - CHAMPS:
+        date, url, code, o = ou[slug]
+        if date[:10] < debut:
+            avis.append(f'{slug} : plus de {JOURS} jours, à remplacer par une actu importante de la semaine')
+        for c in set(a) - CHAMPS:
             fautes.append(f'{slug} : champ inconnu « {c} »')
-        a = {**lire_article((ACTU / url).read_text()), **ecrit}
         for c, n in MAX.items():
             if not a.get(c):
-                fautes.append(f'{slug} : « {c} » vide, à écrire dans textes.json')
-            elif ecrit and len(a[c]) > n:
+                fautes.append(f'{slug} : « {c} » vide, à écrire dans cinq.json')
+            elif len(a[c]) > n:
                 fautes.append(f'{slug} : « {c} » trop long ({len(a[c])} caractères, {n} au plus)')
-        if '—' in json.dumps(ecrit, ensure_ascii=False):
+        if '—' in json.dumps(a, ensure_ascii=False):
             fautes.append(f'{slug} : tiret cadratin')
         parts = [p.strip() for p in re.split(r'\s*(?:/|–|—)\s*', o.get('pays', ''))]
         chez = PAYS.get(parts[0])
         if not chez and not (a.get('lieu') and a.get('point')):
-            fautes.append(f"{slug} : pays « {o.get('pays')} » inconnu, ajouter « lieu » et « point » [longitude, latitude] dans textes.json")
+            fautes.append(f"{slug} : pays « {o.get('pays')} » inconnu, ajouter « lieu » et « point » [longitude, latitude] dans cinq.json")
             continue
         image = f"{code}/{o.get('image', '')}"
         if not (ACTU / image).is_file():
@@ -285,18 +273,25 @@ def main():
         contour = a.get('pays') or [PAYS[p][3] for p in parts if p in PAYS and PAYS[p][3]]
         semaine.append({'date': date[:10], 'etiquette': o['pays'], 'pays': contour,
                         'lieu': a.get('lieu') or chez[0], 'point': a.get('point') or [float(chez[1]), float(chez[2])],
-                        **{c: a[c] for c in MAX}, 'article': url, 'image': image,
-                        'cadrage': a.get('cadrage', '50% 35%'), 'credit': a.get('credit') or 'crédit inconnu',
-                        **({'grave': True} if a.get('grave') or re.search(r'tué|mort|victime|bless', a['legende']) else {})})
+                        **{c: a.get(c, '') for c in MAX}, 'article': url, 'image': image,
+                        'cadrage': a.get('cadrage', '50% 35%'), 'credit': a.get('credit') or credit((ACTU / url).read_text()) or 'crédit inconnu',
+                        **({'grave': True} if a.get('grave') or re.search(r'tué|mort|victime|bless', a.get('legende', '')) else {})})
+    if len({a['etiquette'] for a in semaine}) < len(semaine):
+        fautes.append('deux actus du même pays : une seule par pays')
+    recents = [t for t in sorted(tous, key=lambda t: t[0], reverse=True) if t[0][:10] >= debut and Path(t[1]).stem not in cinq]
+    if recents:
+        print(f'Autres articles depuis le {debut} (plus importants que les cinq ?) :')
+        for t in recents:
+            print('  ', t[0][:10], t[3].get('pays', ''), '|', t[3].get('cardTitle', ''))
     res = contours(dict.fromkeys(p for a in semaine for p in a['pays']))
-    # une ligne par article : deux articles ajoutés en même temps se fusionnent mieux
+    # une ligne par actu : deux modifications en même temps se fusionnent mieux
     (DOSSIER / 'semaine.json').write_text('[\n' + ',\n'.join(json.dumps(a, ensure_ascii=False) for a in semaine) + '\n]\n')
     (DOSSIER / 'pays.json').write_text(json.dumps(res, ensure_ascii=False, separators=(',', ':')) + '\n')
     for t in avis:
         print('⚠️ ', t)
     for t in fautes:
         print('❌', t)
-    print(f"{'❌' if fautes else '✅'} {len(semaine)} articles depuis le {debut}, {len({a['etiquette'] for a in semaine})} pays, "
+    print(f"{'❌' if fautes else '✅'} {len(semaine)} actus : {', '.join(a['etiquette'] for a in semaine)}, "
           f"pays.json : {(DOSSIER / 'pays.json').stat().st_size // 1000} ko")
     sys.exit(1 if fautes else 0)
 
