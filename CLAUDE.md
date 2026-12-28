@@ -1462,15 +1462,11 @@ Procédure de A à Z, sans poser de question jusqu'à la mise en ligne :
   Turner pour *Le Radeau de la Méduse*) : ressemblances, puis la différence qui éclaire l'œuvre de la fiche.
   Le texte sous le nom de l'auteur dans le bandeau (`.pitch`) fait **3 lignes** à 1280, 1440 et 1920 px, jamais 4.
 
-### « Entrer dans le tableau » (fiches d'art)
+### « Entrer dans le tableau » : supprimé
 
-Seule idée gardée parmi les seize maquettes animées de décembre 2026 (demande du propriétaire, 27 décembre 2026 ; les autres, globe du temps, salle de crise, procès…, ne
-sont pas à construire sans demande). Visite en plein écran d'un tableau, détail par détail, la caméra se déplace dans l'image. Faits : *Le Radeau de la Méduse* (« Il y a un
-bateau dans ce tableau »), *Guernica* (« Il y a une fleur dans ce tableau »). Code : `humanite/art/tableau.js` (textes et positions dans `TABLEAUX`) et `tableau.css`. Entrée : bouton jaune
-sur l'image en haut de la fiche (`figure.entrable[data-tableau]`), adresse directe `<fiche>.html#tableau` ; **pas de rangée ni de carte sur `art.html`** (retirée le 28 décembre 2026, jugée inutile par le propriétaire). Un nouveau
-tableau : une entrée dans `TABLEAUX`, trois images `images/tableau-<slug>-grand|moyen|petit.webp` (3 840, 2 400 et 900 px), la figure, le lien CSS et le script de la fiche.
-Écriture : un petit détail caché annoncé au début et trouvé à la fin (`rond`), une phrase courte en titre, deux lignes au plus de texte par vue, tirées de la fiche, et une phrase « Pour ta copie » à la dernière vue.
-*Guernica* est protégé jusqu'en 2043 : on montre la copie en céramique de Gernika (photo CC BY-SA 4.0, crédit obligatoire à la dernière vue).
+Visite en plein écran d'un tableau (*Le Radeau de la Méduse*, *Guernica*), en ligne le 27 décembre 2026 puis **supprimée le 28 décembre 2026 à la demande du
+propriétaire** (boutons, visites, images). Code dans l'historique git (commit `0a68ba1`). Ne pas la refaire sans demande, ni les autres maquettes animées de décembre
+2026 (globe du temps, salle de crise, procès…).
 
 ### Fiches à imprimer des œuvres (PDF d'une page)
 
