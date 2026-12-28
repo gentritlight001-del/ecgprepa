@@ -1467,8 +1467,8 @@ Procédure de A à Z, sans poser de question jusqu'à la mise en ligne :
 Seule idée gardée parmi les seize maquettes animées de décembre 2026 (demande du propriétaire, 27 décembre 2026 ; les autres, globe du temps, salle de crise, procès…, ne
 sont pas à construire sans demande). Visite en plein écran d'un tableau, détail par détail, la caméra se déplace dans l'image. Faits : *Le Radeau de la Méduse* (« Il y a un
 bateau dans ce tableau »), *Guernica* (« Il y a une fleur dans ce tableau »). Code : `humanite/art/tableau.js` (textes et positions dans `TABLEAUX`) et `tableau.css`. Entrée : bouton jaune
-sur l'image en haut de la fiche (`figure.entrable[data-tableau]`), adresse directe `<fiche>.html#tableau`, et une carte dans « Entrer dans un tableau » de `art.html`. Un nouveau
-tableau : une entrée dans `TABLEAUX`, quatre images `images/tableau-<slug>-grand|moyen|petit|entree.webp` (3 840, 2 400, 900 et 1 100 px), la figure, le lien CSS et le script de la fiche, la carte.
+sur l'image en haut de la fiche (`figure.entrable[data-tableau]`), adresse directe `<fiche>.html#tableau` ; **pas de rangée ni de carte sur `art.html`** (retirée le 28 décembre 2026, jugée inutile par le propriétaire). Un nouveau
+tableau : une entrée dans `TABLEAUX`, trois images `images/tableau-<slug>-grand|moyen|petit.webp` (3 840, 2 400 et 900 px), la figure, le lien CSS et le script de la fiche.
 Écriture : un petit détail caché annoncé au début et trouvé à la fin (`rond`), une phrase courte en titre, deux lignes au plus de texte par vue, tirées de la fiche, et une phrase « Pour ta copie » à la dernière vue.
 *Guernica* est protégé jusqu'en 2043 : on montre la copie en céramique de Gernika (photo CC BY-SA 4.0, crédit obligatoire à la dernière vue).
 
