@@ -295,6 +295,8 @@ directement après chaque modification, sans attendre un nouveau « mets en lign
    **plus de dossiers de CG** depuis le 28 novembre 2026, à la demande du propriétaire : leur place revient à l'actu francophone, rubrique « Actu Français » ; **jamais les chapitres de maths**, à la demande du propriétaire, 13 décembre 2026) affichée sous les 4 cartes de
    l'accueil et dans la page `nouveautes.html`. Les dates de mise en ligne sont gardées dans
    `outils/nouveautes-dates.json` (ne jamais modifier ces deux fichiers à la main).
+   Ce script met aussi à jour **le globe de la semaine** (`actualites/semaine/`) : pour un nouvel article d'actualité, écrire d'abord ses textes courts dans
+   `actualites/semaine/textes.json` (voir « La semaine autour du monde », section 3).
    Puis `python3 outils/flashcards.py` : il régénère la bibliothèque de l'espace flashcards
    (`flashcards/donnees/*.js`) à partir des pages du jour de langues et des cartes des chapitres.
    Puis `python3 outils/statiques.py` (en dernier) : il ouvre `cours-ecg.html`, `humanite.html` et les deux pages « Mes
@@ -495,6 +497,7 @@ travail** dans le scratchpad (un dossier partagé se fait écraser) ; les fichie
   le même contenu. Compter avant de mettre en ligne. Une recherche web poussée (plusieurs sources par
   article) est nécessaire pour atteindre cette longueur sans rien inventer.
 - Dans la liste du mois, l'article passe **en premier**.
+- **L'article entre aussi dans le globe de la semaine** (`actualites/semaine/textes.json`), dans la même mise en ligne : voir « La semaine autour du monde » plus bas.
 - **Renvois vers d'autres articles** : pas de « Lire notre article », ni de « comme nous l'avons raconté
   dans notre article de juin », ni de « notre article précédent ». Le lien se met directement sur les mots
   qui portent l'information renvoyée (`<a href="slug.html" class="a-lien">l'attentat de Leipzig</a>`,
@@ -556,18 +559,23 @@ chaque événement, même ordre qu'`ANNEE`) ; photos dans `actualites/annee-2026
 pellicule) ; `annee-2026/globe.js` = d3-geo et les contours des terres. Page gratuite. **Entrée du site** (la grande bannière de `actualites/actualites.html` a été remplacée le 28 décembre 2026 par « La semaine autour du monde ») : bandeau fin `.fin26` au-dessus des quatre cartes de `index.html` (**pas sur `accueil.html`**, la page des visiteurs : refusé). À remplacer ou retirer vers février. Refusés : la carte du monde à plat avec des flèches, une vue qui
 redit « mois par mois », une photo plus grande que les autres.
 
-### « La semaine autour du monde » (bannière de `actualites/actualites.html`)
+### « La semaine autour du monde » : le globe, à mettre à jour À CHAQUE NOUVEL ARTICLE
 
-Demandée par le propriétaire le 28 décembre 2026 (toile https://claude.ai/artifact/Nqpiy4UATDULXhgerSs5Yu) : **à la place et à la taille de l'ancienne
-bannière « Toute l'année 2026 »**, seulement sur la page Actualité (un globe qui prend tout le haut de la page : « beaucoup trop énorme », refusé ; pas sur
-l'accueil). « Partir » ouvre le voyage en plein écran : on vole vers cinq pays, le pays s'allume, une fiche s'ouvre (9 s par arrêt), puis « Tu es à jour ».
-**Demande type, une fois par semaine : « Fais la semaine »** : choisir cinq articles du site **datés de la même semaine** (7 jours au plus), de pays et d'éditions
-variés, puis réécrire `actualites/semaine/semaine.json` dans l'ordre du trajet (d'ouest en est, pour des vols courts). Champs : `date`, `pays` (noms Natural Earth
-en anglais, « Germany »), `lieu` et `point` (longitude, latitude), `depart` (premier arrêt seulement, facultatif), `etiquette`, `court`, `titre` (dit la nouvelle), `chiffre`,
-`legende`, `retenir` (l'idée à garder pour une copie, tirée de « Dans une copie »), `article`, `image`, `cadrage`, `credit`, `grave: true` pour un nombre de morts
-(pas de compteur animé). Rien que des faits de l'article. Puis `python3 outils/semaine-globe.py` (contrôle les champs, écrit `pays.json`), regarder les cinq
-fiches à 1440 et 390 px, mettre en ligne. **Sans mise à jour pendant trois semaines, la bannière se cache toute seule.** Moteur `globe.js` (WebGL sans
-bibliothèque, finesse réduite si l'appareil est lent, bouton Retour = fermer), images de la Terre NASA.
+**Règle du propriétaire (28 décembre 2026) : le globe de `actualites/actualites.html` contient TOUS les articles de la semaine (les 7 derniers jours). Tout nouvel
+article d'actualité, quelle que soit l'édition, y entre dans la même mise en ligne que l'article, jamais plus tard.** Deux gestes :
+1. Ajouter une ligne dans `actualites/semaine/textes.json`, sous le nom de fichier de l'article sans `.html` : `titre` (58 caractères au plus, dit la nouvelle),
+   `chiffre` (7 au plus : « 186 », « 4,3 % », « 10 Md€ »), `legende` (58 au plus, ce que compte le chiffre), `retenir` (105 au plus, l'idée-force de l'article en une
+   phrase, réutilisable dans une copie). Rien que des faits de l'article, pas de tiret cadratin. Facultatif : `grave: true` (morts, maladie : pas de compteur
+   animé), `cadrage` (« 50% 30% », si un visage est coupé), `credit`, `lieu` et `point` [longitude, latitude] (un autre lieu que la capitale), `pays` (contours
+   allumés, noms Natural Earth en anglais, ex. `["United States of America", "China"]`).
+2. `python3 outils/nouveautes.py` date l'article puis lance `outils/semaine-globe.py`, qui écrit `semaine.json` et `pays.json` (ne jamais les modifier à la main ;
+   en cas de conflit de fusion, garder toutes les lignes de `textes.json` et relancer). **Corriger jusqu'à n'avoir ni ❌ ni ⚠️** : ⚠️ = textes courts oubliés (repris de
+   l'article, trop longs). Pays inconnu : l'ajouter à la table `PAYS` du script, ou mettre `lieu` et `point`. Committer aussi `actualites/semaine/`.
+
+Les articles de plus de 7 jours sortent tout seuls ; un arrêt par pays (l'étiquette `pays` de la carte), d'ouest en est, 7 s par article. Bannière **à la place et à la taille de
+l'ancienne « Toute l'année 2026 »** (toile https://claude.ai/artifact/Nqpiy4UATDULXhgerSs5Yu ; un globe qui prend tout le haut de la page : « beaucoup trop énorme », refusé ; pas
+sur l'accueil). « Partir » ouvre le voyage en plein écran, « Tu es à jour » donne la liste de tous les articles. Sans nouvel article pendant trois semaines, la
+bannière se cache. Moteur `globe.js` (WebGL sans bibliothèque, finesse réduite si l'appareil est lent, bouton Retour = fermer), images de la Terre NASA.
 
 ### Carte dans les listes
 

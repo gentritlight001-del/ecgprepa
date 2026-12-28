@@ -1,16 +1,20 @@
-/* « La semaine autour du monde » : bannière de actualites.html. Les cinq arrêts sont dans semaine.json, les contours
-   des pays dans pays.json (écrit par outils/semaine-globe.py). Images de la Terre : NASA ; contours : Natural Earth. */
+/* « La semaine autour du monde » : bannière de actualites.html. Tous les articles des sept derniers jours, un arrêt par pays : semaine.json, et les
+   contours dans pays.json, tous deux écrits par outils/semaine-globe.py. Images de la Terre : NASA ; contours : Natural Earth. */
 (async () => {
 const $=i=>document.getElementById(i),RACINE='semaine/',CHEZ=$('semaine');if(!CHEZ)return;
 let S,PAYS;try{[S,PAYS]=await Promise.all(['semaine.json','pays.json'].map(f=>fetch(RACINE+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()})))}catch(e){return}
 /* Plus de trois semaines sans mise à jour : la bannière reste cachée plutôt que de montrer une vieille semaine. */
 if(!S.length||Date.now()-Math.max(...S.map(s=>+new Date(s.date)))>21*864e5)return;
 const nb=x=>x.replace(/ (?=[%:;?!»]|Md)/g,'\u00a0').replace(/« /g,'«\u00a0').replace(/(\d) (?=[a-zéû]{3})/g,'$1\u00a0'),esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-S=S.map(s=>({ll:s.point,de:s.depart,pays:s.pays,v:s.lieu,img:esc(s.image),o:esc(s.cadrage||'50% 50%'),u:esc(s.article),c:esc(s.credit),k:esc(s.etiquette),fixe:s.grave,d:nb(new Date(s.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})),h:nb(esc(s.court)),t:nb(esc(s.titre)),n:nb(esc(s.chiffre)),nl:nb(esc(s.legende)),r:nb(esc(s.retenir))}));
+S=S.map(s=>({ll:s.point,pays:s.pays,v:s.lieu,img:esc(s.image),o:esc(s.cadrage||'50% 50%'),u:esc(s.article),c:esc(s.credit),k:esc(s.etiquette),fixe:s.grave,d:nb(new Date(s.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})),h:nb(esc(s.court)),t:nb(esc(s.titre)),n:nb(esc(s.chiffre)),nl:nb(esc(s.legende)),r:nb(esc(s.retenir))}));
+/* Un arrêt par pays, d'ouest en est ; ses articles, du plus récent au plus ancien. */
+const NB=S.length,G={};for(const a of S)(G[a.k]=G[a.k]||[]).push(a);
+S=Object.values(G).map(l=>({k:l[0].k,v:l[0].v,ll:l[0].ll,img:l[0].img,o:l[0].o,arts:l})).sort((a,b)=>a.ll[0]-b.ll[0]);
+$('sg-nb').textContent=`${NB} article${NB>1?'s':''}, ${S.length} pays.`;
 const CALME=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const E=CHEZ,C=$('sg-terre'),T=$('sg-traces'),x=T.getContext('2d'),P=$('sg-pins'),K=$('sg-carte'),F=$('sg-fin'),M=$('sg-cmd'),B=$('sg-film');
-const VOL=2300,ARRET=9000,rad=Math.PI/180;
-let W=1,H=1,dpr=1,q0=1,mode='accueil',n=-1,ec=0,pa=false,pose=false,t0=performance.now(),cam={lon:-20,lat:28,R:200,cx:0,cy:0},vol=null,tire=null,vu=true,lent=0,nu=1,al=0;
+const ARRET=7000,rad=Math.PI/180;
+let W=1,H=1,dpr=1,q0=1,mode='accueil',n=-1,m=0,dv=1,ec=0,pa=false,pose=false,t0=performance.now(),cam={lon:-20,lat:28,R:200,cx:0,cy:0},vol=null,tire=null,vu=true,lent=0,nu=1,al=0;
 /* ---- La Terre : une sphère calculée pixel par pixel (jour, nuit, nuages, reflet du soleil sur la mer) ---- */
 const gl=C.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;CHEZ.hidden=false;let U={},prets=0,fine=false,texture;
 if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
@@ -49,47 +53,50 @@ const cadre=()=>mode==='accueil'?(petit()?{R:W*.5,cx:W*.58,cy:H*.98}:{R:H*.72,cx
 const taille=()=>{const r=E.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,W<760?2:1.5)*q0;for(const c of[C,T]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}if(mode!=='voyage'||pose)Object.assign(cam,cadre())};
 const ro=new ResizeObserver(()=>taille());ro.observe(E);const io=new IntersectionObserver(l=>vu=l[l.length-1].isIntersecting);io.observe(E);
 /* ---- Éléments ---- */
-P.innerHTML=S.map((s,i)=>`<button data-i="${i}" tabindex="-1" aria-hidden="true"><img src="${s.img}" alt="" style="object-position:${s.o}"></button>`).join('');
-B.innerHTML=S.map((s,i)=>`<button data-i="${i}"><img src="${s.img}" alt="" style="object-position:${s.o}"><span><small>${s.k}</small>${s.h}</span><i></i></button>`).join('');
+P.innerHTML=S.map((s,i)=>`<button data-i="${i}" tabindex="-1" aria-hidden="true"><img src="${s.img}" alt="" style="object-position:${s.o}"><b>${s.arts.length>1?s.arts.length:''}</b></button>`).join('');
+B.innerHTML=S.map((s,i)=>`<button data-i="${i}"><img src="${s.img}" alt="" style="object-position:${s.o}"><span>${s.k}<small>${s.arts.length>1?s.arts.length+' articles':'1 article'}</small></span><i></i></button>`).join('');
 for(const z of[P,B])z.onclick=e=>{const b=e.target.closest('button');if(b)va(+b.dataset.i)};
 for(const b of E.querySelectorAll('[data-partir]'))b.onclick=()=>va(0);
 /* ---- Voyage ---- */
 let depuis=null;
 const autour=v=>{for(let e=E;e!==document.body;e=e.parentElement)for(const f of e.parentElement.children)if(f!==e&&f.tagName!=='SCRIPT')f.inert=v;document.documentElement.style.overflow=v?'hidden':''};
-const va=i=>{const neuf=mode==='accueil';if(neuf){depuis=document.activeElement;E.classList.add('plein');autour(true);history.pushState({semaine:1},'');texture();mode='voyage';pose=false;const a=cam.R/H;taille();cam.R=neuf?H*.16:a*H}
-mode='voyage';F.hidden=true;E.classList.remove('termine');K.hidden=true;pose=false;ec=0;pa=false;n=Math.max(0,i);if(n>=S.length)return finir();
-const dep=neuf&&i===0?S[0].de:[cam.lon,cam.lat];vol={a:dep,b:S[n].ll,g:angle(dep,S[n].ll),R:cam.R,cx:neuf?W/2:cam.cx,cy:neuf?H/2:cam.cy,k:neuf?1.35:1};al=0;barre()};
-const barre=()=>{M.innerHTML=(mode==='voyage'?'<button id="sg-g" aria-label="Pays précédent">←</button><button id="sg-p" aria-label="Pause">❚❚</button><button id="sg-d" aria-label="Pays suivant">→</button>':'')+'<button id="sg-x" aria-label="Fermer">✕</button>';$('sg-x').onclick=()=>fermer();if(mode==='voyage'){$('sg-p').onclick=()=>pause(!pa);$('sg-g').onclick=()=>va(n-1);$('sg-d').onclick=()=>va(n+1)}[...B.children].forEach((b,k)=>{b.classList.toggle('ici',k===n&&mode==='voyage');b.style.setProperty('--p',(k<n?100:0)+'%')});if(mode==='voyage')B.scrollTo({left:B.children[n].offsetLeft-20,behavior:'smooth'})};
+/* Article suivant ou précédent : même pays, sinon on repart en vol. */
+const pas=d=>{if(mode!=='voyage')return;const j=m+d;if(pose&&j>=0&&j<S[n].arts.length){m=j;ec=dv;fiche(true)}else if(d<0&&n===0)va(0);else va(n+d,d<0)};
+const va=(i,fin)=>{const neuf=mode==='accueil';if(neuf){depuis=document.activeElement;E.classList.add('plein');autour(true);history.pushState({semaine:1},'');texture();mode='voyage';pose=false;const a=cam.R/H;taille();cam.R=neuf?H*.16:a*H}
+mode='voyage';F.hidden=true;E.classList.remove('termine');K.hidden=true;pose=false;ec=0;pa=false;n=Math.max(0,i);if(n>=S.length)return finir();m=fin?S[n].arts.length-1:0;
+const dep=neuf&&i===0?[S[0].ll[0]+75,30]:[cam.lon,cam.lat];vol={a:dep,b:S[n].ll,g:angle(dep,S[n].ll),R:cam.R,cx:neuf?W/2:cam.cx,cy:neuf?H/2:cam.cy,neuf};dv=CALME?1:neuf?2700:1100+Math.min(1.4,vol.g)*900;al=0;barre()};
+const barre=()=>{M.innerHTML=(mode==='voyage'?'<button id="sg-g" aria-label="Article précédent">←</button><button id="sg-p" aria-label="Pause">❚❚</button><button id="sg-d" aria-label="Article suivant">→</button>':'')+'<button id="sg-x" aria-label="Fermer">✕</button>';$('sg-x').onclick=()=>fermer();if(mode==='voyage'){$('sg-p').onclick=()=>pause(!pa);$('sg-g').onclick=()=>pas(-1);$('sg-d').onclick=()=>pas(1)}[...B.children].forEach((b,k)=>{b.classList.toggle('ici',k===n&&mode==='voyage');b.style.setProperty('--p',(k<n?100:0)+'%')});if(mode==='voyage')B.scrollTo({left:B.children[n].offsetLeft-B.clientWidth/2+70,behavior:'smooth'})};
 const pause=v=>{pa=v;const b=$('sg-p');if(b){b.textContent=v?'▶':'❚❚';b.setAttribute('aria-label',v?'Reprendre':'Pause')}};
-const compte=(el,txt)=>{const m=txt.match(/^\d+/);if(!m||CALME)return;const v=+m[0],r=txt.slice(m[0].length),d=performance.now()+480,f=()=>{const q=Math.min(1,Math.max(0,(performance.now()-d)/750));el.textContent=Math.round(v*(1-(1-q)**3))+r;if(q<1&&el.isConnected)requestAnimationFrame(f)};f()};
-const atterrir=()=>{pose=true;const s=S[n];K.innerHTML=`<div class="ph"><img src="${s.img}" alt="" style="object-position:${s.o}"><div class="ti"><p><b>${s.k}</b> ${s.d}</p><h2>${s.t}</h2></div></div><div class="tx"><p class="gros"><b>${s.n}</b><span>${s.nl}</span></p><p class="ret"><b>À retenir</b>${s.r}</p><div class="bas"><a class="lien" href="${s.u}">Lire l’article</a><small>Photo : ${s.c}</small></div></div>`;K.hidden=false;if(!s.fixe)compte(K.querySelector('.gros b'),s.n);
-if(!CALME){angles();const r=K.getBoundingClientRect(),e=E.getBoundingClientRect(),p=proj(v3(s.ll));K.animate([{transform:`translate(${p.x+e.left-r.left-r.width/2}px,${p.y+e.top-r.top-r.height/2}px) scale(.03)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.85,.25,1)'})}};
-const finir=()=>{mode='fin';n=S.length;K.hidden=true;E.classList.add('termine');F.innerHTML=`<h2>Tu es à jour.</h2>${S.map(s=>`<a href="${s.u}"><img src="${s.img}" alt="" style="object-position:${s.o}"><span>${s.t}</span></a>`).join('')}<button class="sg-re">Refaire le tour</button><small>Images de la Terre : NASA</small>`;F.hidden=false;F.querySelector('.sg-re').onclick=()=>{cam.lon=S[0].de[0];cam.lat=S[0].de[1];va(0)};barre()};
+const compte=(el,txt)=>{const m=txt.match(/^\d[\d\s]*\d|^\d/);if(!m||CALME)return;const v=+m[0].replace(/\s/g,''),r=txt.slice(m[0].length),d=performance.now()+480,f=()=>{const q=Math.min(1,Math.max(0,(performance.now()-d)/750));el.textContent=Math.round(v*(1-(1-q)**3)).toLocaleString('fr-FR')+r;if(q<1&&el.isConnected)requestAnimationFrame(f)};f()};
+const fiche=suite=>{const s=S[n].arts[m],nb=S[n].arts.length;K.innerHTML=`<div class="ph"><img src="${s.img}" alt="" style="object-position:${s.o}"><div class="ti"><p><b>${s.k}</b> ${s.d}${nb>1?`<em>${m+1} sur ${nb}</em>`:''}</p><h2>${s.t}</h2></div></div><div class="tx"><p class="gros"><b>${s.n}</b><span>${s.nl}</span></p><p class="ret"><b>À retenir</b>${s.r}</p><div class="bas"><a class="lien" href="${s.u}">Lire l’article</a><small>Photo : ${s.c}</small></div></div>`;K.hidden=false;if(!s.fixe)compte(K.querySelector('.gros b'),s.n);
+if(CALME)return;if(suite)K.animate([{transform:'translateX(40px)',opacity:.2},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'});else{angles();const r=K.getBoundingClientRect(),e=E.getBoundingClientRect(),p=proj(v3(S[n].ll));K.animate([{transform:`translate(${p.x+e.left-r.left-r.width/2}px,${p.y+e.top-r.top-r.height/2}px) scale(.03)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.85,.25,1)'})}};
+const atterrir=()=>{pose=true;fiche()};
+const finir=()=>{mode='fin';n=S.length;K.hidden=true;E.classList.add('termine');F.innerHTML=`<h2>Tu es à jour.</h2><div class="liste">${S.flatMap(p=>p.arts).map(s=>`<a href="${s.u}"><img src="${s.img}" alt="" style="object-position:${s.o}"><span><small>${s.k}</small>${s.t}</span></a>`).join('')}</div><button class="sg-re">Refaire le tour</button><small>Images de la Terre : NASA</small>`;F.hidden=false;F.querySelector('.sg-re').onclick=()=>va(0);barre()};
 const fermer=()=>{if(mode==='accueil')return;if(history.state&&history.state.semaine)return history.back();replier()};
 addEventListener('popstate',()=>{if(mode!=='accueil')replier()});
 const replier=()=>{mode='accueil';n=-1;K.hidden=F.hidden=true;M.innerHTML='';E.classList.remove('plein','termine');autour(false);for(const b of B.children){b.classList.remove('ici');b.style.setProperty('--p','0%')}B.scrollLeft=0;cam.lon=-20;cam.lat=28;taille();depuis&&depuis.focus({preventScroll:true})};
-addEventListener('keydown',e=>{if(mode==='accueil')return;if(e.key==='Escape')fermer();else if(mode==='voyage'){if(e.key==='ArrowRight')va(n+1);if(e.key==='ArrowLeft')va(n-1);if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();pause(!pa)}}});
+addEventListener('keydown',e=>{if(mode==='accueil')return;if(e.key==='Escape')fermer();else if(mode==='voyage'){if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1);if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();pause(!pa)}}});
 T.addEventListener('pointerdown',e=>{if(mode==='accueil'&&petit())return;tire={x:e.clientX,y:e.clientY};T.setPointerCapture(e.pointerId);if(mode==='voyage'&&pose)pause(true)});
 T.addEventListener('pointermove',e=>{if(!tire||mode==='voyage'&&!pose)return;cam.lon-=(e.clientX-tire.x)/cam.R/rad;cam.lat=Math.max(-75,Math.min(75,cam.lat+(e.clientY-tire.y)/cam.R/rad));tire={x:e.clientX,y:e.clientY}});
 for(const k of['pointerup','pointercancel'])T.addEventListener(k,()=>tire=null);
 /* ---- Dessin par-dessus la Terre ---- */
-const arc=(a,b,q,coul,ep)=>{const g=angle(a,b),N=70;x.strokeStyle=coul;x.lineWidth=ep;x.lineCap='round';x.beginPath();let lie=false,p;for(let i=0;i<=N*q;i++){const t=i/N;p=proj(entre(a,b,t),1+Math.sin(t*Math.PI)*g*.16);if(p.ok){lie?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y);lie=true}else lie=false}x.stroke();if(q<1&&p&&p.ok){x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,ep*1.5,0,7);x.fill()}};
+const arc=(a,b,q,coul,ep)=>{const g=angle(a,b),N=70;x.strokeStyle=coul;x.lineWidth=ep;x.lineCap='round';x.beginPath();let lie=false,p;for(let i=0;i<=N*q;i++){const t=i/N;p=proj(entre(a,b,t),1+Math.sin(t*Math.PI)*Math.min(.12,g*.16));if(p.ok){lie?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y);lie=true}else lie=false}x.stroke();if(q<1&&p&&p.ok){x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,ep*1.5,0,7);x.fill()}};
 const pays=(k,a)=>{for(const r of CONT[k]||[]){let nb=0;const pts=r.map(v=>{const p=proj(v);if(p.d>0)nb++;else{const m=Math.hypot(p.x-cam.cx,p.y-cam.cy)||1;p.x=cam.cx+(p.x-cam.cx)*cam.R/m;p.y=cam.cy+(p.y-cam.cy)*cam.R/m}return p});if(!nb)continue;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.closePath();x.fillStyle=`rgba(255,210,63,${.17*a})`;x.fill();x.lineJoin='round';x.strokeStyle=`rgba(255,210,63,${.2*a})`;x.lineWidth=8;x.stroke();x.strokeStyle=`rgba(255,224,120,${a})`;x.lineWidth=1.8;x.stroke()}};
 const lisse=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;let vis=0,osc=0,tps=0;
 const dessine=t=>{requestAnimationFrame(dessine);const br=t-t0,dt=Math.max(0,Math.min(80,br));t0=t;if(E.hidden||document.hidden||!vu&&mode==='accueil')return;
 /* appareil lent : on baisse la finesse du dessin plutôt que la fluidité */
 if(vis>=1&&br<400){lent=lent*.95+br*.05;if(lent>30&&q0>.5){q0=Math.max(.5,q0*.8);lent=16;const c={...cam};taille();Object.assign(cam,c)}}
 const q=cadre(),f=1-Math.exp(-dt/260);let prog=0;tps+=dt*2.2e-7;
-if(mode==='voyage'){if(!pa)ec+=dt;const dv=CALME?1:VOL*vol.k,s=S[n];prog=lisse(Math.min(1,ec/dv));
-if(!pose){[cam.lon,cam.lat]=ll(entre(vol.a,vol.b,prog));cam.R=(vol.R+(q.R-vol.R)*prog)*(1-Math.sin(prog*Math.PI)*Math.min(.5,vol.g*.4)*(vol.k>1?.25:1));cam.cx=vol.cx+(q.cx-vol.cx)*prog;cam.cy=vol.cy+(q.cy-vol.cy)*prog;if(ec>=dv)atterrir()}
+if(mode==='voyage'){if(!pa)ec+=dt;const s=S[n];prog=lisse(Math.min(1,ec/dv));
+if(!pose){[cam.lon,cam.lat]=ll(entre(vol.a,vol.b,prog));cam.R=(vol.R+(q.R-vol.R)*prog)*(1-Math.sin(prog*Math.PI)*Math.min(.5,vol.g*.4)*(vol.neuf?.25:1));cam.cx=vol.cx+(q.cx-vol.cx)*prog;cam.cy=vol.cy+(q.cy-vol.cy)*prog;if(ec>=dv)atterrir()}
 else if(!pa&&!tire){[cam.lon,cam.lat]=ll(entre([cam.lon,cam.lat],s.ll,f*.7));cam.R+=(q.R*(1+Math.min(1,(ec-dv)/ARRET)*.1)-cam.R)*f}
-if(prog>.75)al=Math.min(1,al+dt/650);B.children[n].style.setProperty('--p',Math.min(100,ec/(dv+ARRET)*100)+'%');M.style.setProperty('--p',Math.min(100,ec/(dv+ARRET)*100)+'%');if(ec>=dv+ARRET)return va(n+1)}
+if(prog>.75)al=Math.min(1,al+dt/650);B.children[n].style.setProperty('--p',(m+Math.max(0,Math.min(1,(ec-dv)/ARRET)))/s.arts.length*100+'%');if(ec>=dv+ARRET)return pas(1)}
 else{cam.R+=(q.R-cam.R)*f;cam.cx+=(q.cx-cam.cx)*f;cam.cy+=(q.cy-cam.cy)*f;if(!tire&&!CALME){osc+=dt/9000;const c=mode==='fin'?-8:bande()?cam.lon+20:-22+Math.sin(osc)*32;cam.lon+=(c-cam.lon)*f*(bande()?.012:.25);cam.lat+=(26-cam.lat)*f*.25}}
 nu+=((mode==='voyage'&&prog>.5?.28:1)-nu)*f*.6;if(prets>2)vis=Math.min(1,vis+dt/800);angles();
 if(gl){gl.viewport(0,0,C.width,C.height);gl.uniform2f(U.c,cam.cx*dpr,cam.cy*dpr);for(const[k,v]of[['R',cam.R*dpr],['lon',cam.lon*rad],['lat',cam.lat*rad],['vis',vis],['h',C.height],['tps',tps%1],['nua',nu],['pas',4*dpr]])gl.uniform1f(U[k],v);gl.drawArrays(gl.TRIANGLES,0,3)}
 x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
 if(!bande()){const k=mode==='voyage'?n:S.length;for(let i=1;i<k&&i<S.length;i++)arc(S[i-1].ll,S[i].ll,1,'#ffd23f80',2);
-if(mode==='voyage'){const s=S[n];if(al)for(const c of s.pays)pays(c,al);if(n>0)arc(S[n-1].ll,s.ll,prog,'#ffd23f',3.5);else if(vol.k>1||s.de)arc(s.de,s.ll,prog,'#ffd23f',3.5);
+if(mode==='voyage'){const s=S[n];if(al)for(const c of s.arts[m].pays)pays(c,al);if(n>0)arc(S[n-1].ll,s.ll,prog,'#ffd23f',3.5);
 const p=proj(v3(s.ll)),z=(t%1800)/1800;if(p.ok&&al){x.globalAlpha=al;x.strokeStyle=`rgba(255,255,255,${1-z})`;x.lineWidth=3;x.beginPath();x.arc(p.x,p.y,8+z*44,0,7);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,8,0,7);x.fill();x.fillStyle='#101012';x.beginPath();x.arc(p.x,p.y,3.4,0,7);x.fill();
 x.font=`700 ${petit()?18:24}px "Inter Tight",sans-serif`;x.lineWidth=5;x.lineJoin='round';x.strokeStyle='#000b';x.strokeText(s.v,p.x+18,p.y-12);x.fillStyle='#fff';x.fillText(s.v,p.x+18,p.y-12);x.globalAlpha=1}}}
 [...P.children].forEach((b,i)=>{const p=proj(v3(S[i].ll)),v=!bande()&&p.d>.12&&(mode!=='voyage'||i<n);b.style.transform=`translate(${p.x}px,${p.y}px)`;b.classList.toggle('la',v)})};
