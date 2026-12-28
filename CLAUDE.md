@@ -576,7 +576,7 @@ cinq ; si oui, il la remplace dans la même mise en ligne.** Importance = porté
    `actualites/semaine/`.
 
 Trajet d'ouest en est, 9 s par actu. Bannière **à la place et à la taille de l'ancienne « Toute l'année 2026 »** (toile
-https://claude.ai/artifact/Nqpiy4UATDULXhgerSs5Yu ; un globe qui prend tout le haut de la page : « beaucoup trop énorme », refusé ; pas sur l'accueil). « Partir » ouvre le
+https://claude.ai/artifact/Nqpiy4UATDULXhgerSs5Yu ; un globe qui prend tout le haut de la page : « beaucoup trop énorme », refusé ; pas sur l'accueil). « Faire le tour » (« Partir » : refusé) ouvre le
 voyage en plein écran, « Tu es à jour » redonne les cinq articles. Sans mise à jour pendant trois semaines, la bannière se cache. Moteur `globe.js` (WebGL sans
 bibliothèque, finesse réduite si l'appareil est lent, bouton Retour = fermer), images de la Terre NASA.
 
