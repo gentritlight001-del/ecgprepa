@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "BHV : après 170 ans, le grand magasin du Marais et celui de Parly 2 ferment définitivement",
+"url": "actualites/fr/articles/france-bhv-marais-fermeture-definitive-2026.html",
+"image": "actualites/fr/images/france-bhv-marais-fermeture-definitive-2026.webp",
+"date": "2026-12-28T10:23:46+00:00"
+},
+{
 "t": "humanite",
 "rubrique": "Humanité",
 "meta": "Cours 4",
