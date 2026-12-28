@@ -1,4 +1,4 @@
-/* « La semaine autour du monde » : bannière de actualites.html. Tous les articles des sept derniers jours, un arrêt par pays : semaine.json, et les
+/* « La semaine autour du monde » : bannière de actualites.html. Les cinq actus les plus importantes de la semaine, un arrêt par pays : semaine.json, et les
    contours dans pays.json, tous deux écrits par outils/semaine-globe.py. Images de la Terre : NASA ; contours : Natural Earth. */
 (async () => {
 const $=i=>document.getElementById(i),RACINE='semaine/',CHEZ=$('semaine');if(!CHEZ)return;
@@ -8,12 +8,11 @@ if(!S.length||Date.now()-Math.max(...S.map(s=>+new Date(s.date)))>21*864e5)retur
 const nb=x=>x.replace(/ (?=[%:;?!»]|Md)/g,'\u00a0').replace(/« /g,'«\u00a0').replace(/(\d) (?=[a-zéû]{3})/g,'$1\u00a0'),esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 S=S.map(s=>({ll:s.point,pays:s.pays,v:s.lieu,img:esc(s.image),o:esc(s.cadrage||'50% 50%'),u:esc(s.article),c:esc(s.credit),k:esc(s.etiquette),fixe:s.grave,d:nb(new Date(s.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})),h:nb(esc(s.court)),t:nb(esc(s.titre)),n:nb(esc(s.chiffre)),nl:nb(esc(s.legende)),r:nb(esc(s.retenir))}));
 /* Un arrêt par pays, d'ouest en est ; ses articles, du plus récent au plus ancien. */
-const NB=S.length,G={};for(const a of S)(G[a.k]=G[a.k]||[]).push(a);
+const G={};for(const a of S)(G[a.k]=G[a.k]||[]).push(a);
 S=Object.values(G).map(l=>({k:l[0].k,v:l[0].v,ll:l[0].ll,img:l[0].img,o:l[0].o,arts:l})).sort((a,b)=>a.ll[0]-b.ll[0]);
-$('sg-nb').textContent=`${NB} article${NB>1?'s':''}, ${S.length} pays.`;
 const CALME=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const E=CHEZ,C=$('sg-terre'),T=$('sg-traces'),x=T.getContext('2d'),P=$('sg-pins'),K=$('sg-carte'),F=$('sg-fin'),M=$('sg-cmd'),B=$('sg-film');
-const ARRET=7000,rad=Math.PI/180;
+const ARRET=9000,rad=Math.PI/180;
 let W=1,H=1,dpr=1,q0=1,mode='accueil',n=-1,m=0,dv=1,ec=0,pa=false,pose=false,t0=performance.now(),cam={lon:-20,lat:28,R:200,cx:0,cy:0},vol=null,tire=null,vu=true,lent=0,nu=1,al=0;
 /* ---- La Terre : une sphère calculée pixel par pixel (jour, nuit, nuages, reflet du soleil sur la mer) ---- */
 const gl=C.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;CHEZ.hidden=false;let U={},prets=0,fine=false,texture;
@@ -54,7 +53,7 @@ const taille=()=>{const r=E.getBoundingClientRect();if(!r.width)return;W=r.width
 const ro=new ResizeObserver(()=>taille());ro.observe(E);const io=new IntersectionObserver(l=>vu=l[l.length-1].isIntersecting);io.observe(E);
 /* ---- Éléments ---- */
 P.innerHTML=S.map((s,i)=>`<button data-i="${i}" tabindex="-1" aria-hidden="true"><img src="${s.img}" alt="" style="object-position:${s.o}"><b>${s.arts.length>1?s.arts.length:''}</b></button>`).join('');
-B.innerHTML=S.map((s,i)=>`<button data-i="${i}"><img src="${s.img}" alt="" style="object-position:${s.o}"><span>${s.k}<small>${s.arts.length>1?s.arts.length+' articles':'1 article'}</small></span><i></i></button>`).join('');
+B.innerHTML=S.map((s,i)=>`<button data-i="${i}"><img src="${s.img}" alt="" style="object-position:${s.o}"><span><small>${s.k}</small>${s.arts[0].h}</span><i></i></button>`).join('');
 for(const z of[P,B])z.onclick=e=>{const b=e.target.closest('button');if(b)va(+b.dataset.i)};
 for(const b of E.querySelectorAll('[data-partir]'))b.onclick=()=>va(0);
 /* ---- Voyage ---- */

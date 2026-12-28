@@ -224,7 +224,7 @@ def main():
         json.dump(gardes, f, ensure_ascii=False, indent=0)
         f.write(';\n')
     print('nouveautes.js : %d contenus (%d nouvelles dates)' % (len(gardes), len(manquantes)))
-    # Le globe de la page Actualité (« La semaine autour du monde ») reprend tous les articles des 7 derniers jours.
+    # Le globe de la page Actualité (« La semaine autour du monde ») montre les cinq actus importantes de la semaine.
     subprocess.run([sys.executable, RACINE + 'outils/semaine-globe.py'])
 
 
