@@ -106,7 +106,7 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   l'accueil : refusée (« ça fait tache »), le bouton suffit. **Base : `supabase/defi.sql`** (relançable ; à relancer par le propriétaire dans Supabase → SQL Editor après chaque modification) : corrections, chronomètre et
   classement côté serveur, tables fermées au navigateur. Classement de **tout le site**, sous pseudo, remis à zéro le lundi ; **points selon la rapidité** (choix du propriétaire, 26 décembre 2026) : une bonne réponse vaut 100 points
   au départ, et ça baisse tout de suite jusqu'à 50 à la fin du temps prévu (`defi_temps` : 15 à 30 s, 45 s en maths), jamais moins ; fausse, 0 (`defi_note`). Pas de bouton « Envoyer à mes amis » (refusé) ; page du classement : **une seule liste**, où la ligne de l'élève part du bas et dépasse les autres jusqu'à sa place (`monter` de `defi.js`, validé le 26 décembre 2026 ; podium, encadré et graphique des notes retirés) ;
-  les administrateurs n'y figurent pas ; on peut jouer sans être classé. Une erreur va dans les flashcards (paquet perso `defi-erreurs`).
+  les administrateurs n'y figurent pas ; on peut jouer sans être classé. **Aucun lien avec les flashcards** (retiré le 29 décembre 2026 à la demande du propriétaire, qui ne l'avait jamais demandé).
   **Le dépôt est public : ne jamais y mettre les questions à venir ni leurs réponses.** Demande type : « Fais une semaine de défis » : écrire dans le
   scratchpad un fichier `{ "questions": [{ j, rang, option, matiere, type, contenu, reponse, explication }] }` (`j` = numéro du jour ; `rang` 1 à 5 ;
   `option` `hgg` / `esh` au rang 2 ; au rang 5, l'anglais sans `option`, plus `espagnol` et `allemand` ; sinon vide : 8 questions par jour), le contrôler avec `defi/verifier.js`, puis l'envoyer au propriétaire (SendUserFile), qui
@@ -115,7 +115,7 @@ Sommaire : 1. Règles générales · 2. Mise en ligne · 3. Articles d'actualit�
   voisins), `erreur` (`depart`, `lignes` en KaTeX ; `bon`, `correction`), `ordre` (`elements` mélangés ; `ordre`, `dates`), `nombre` (`min`, `max`, `pas`,
   `depart`, `unite` ; `valeur`, `tolerance`), `mot` (`question`, `phrase`, `longueurs` ; `accepte`, `affiche`), `trou` (`phrase` avec `___`, `mots` ; `bon`),
   `courbe` (offre et demande ; `courbe`, `sens`). `explication` : `texte` (une chaîne ou une liste ; `**gras**`, `_italique_`, `\( formule \)`), `oui` / `non` (titres),
-  `lien` vers une page du site, `carte` `{r, v}` (la flashcard). Varier les formes, jamais que des choix ; faits vérifiés.
+  `lien` vers une page du site (plus de `carte` : elle ne sert plus). Varier les formes, jamais que des choix ; faits vérifiés.
 - **« Mon sujet » et « Mon exemplier » supprimés le 26 décembre 2026 à la demande du propriétaire** (« sans intérêt », « on va mieux faire »), quelques heures
   après leur mise en ligne : pages, dossiers `sujet/` et `exemplier/`, scripts, lignes du menu, cartes de `cours-ecg.html`. Code dans l'historique git (commit `199427d`).
   Ne pas les remettre tels quels. Rester sur la règle : un nouvel emplacement se montre d'abord sur maquette.

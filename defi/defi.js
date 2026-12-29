@@ -302,7 +302,6 @@
         if (envoye) return; envoye = true; clearInterval(horloge); $('#z').inert = true;
         envoyer(i, v, 0).then(function (r) {
           E.reponses = E.reponses.filter(function (x) { return x.rang !== i; }).concat([{ rang: i, juste: r.juste, points: r.points }]);
-          if (!r.juste && r.explication.carte) retenir(q, r);
           corrige(q, r);
         }).catch(panne);
       });
@@ -331,21 +330,6 @@
     $('#su').onclick = function () { if (revoir || i === 5) fin(); else question(i + 1); };
   }
 
-  /* L'erreur revient dès demain dans « Mes flashcards », paquet « Mes erreurs du défi ». */
-  function retenir(q, r) {
-    var pret = window.ECGFlashSync ? Promise.resolve() : script('flashcards/synchro.js');
-    pret.then(function () {
-      var S = window.ECGFlashSync, D = S.charger() || S.neuf(), id = 'defi-erreurs', i = q.jour + '-' + q.rang, p = D.perso.filter(function (x) { return x.id === id; })[0];
-      if (!p) { p = { id: id, titre: 'Mes erreurs du défi', cree: Date.now(), cartes: [] }; D.perso.push(p); }
-      if (p.cartes.some(function (c) { return c.i === i; })) return;
-      if (D.mes.indexOf(id) === -1) D.mes.push(id);
-      p.cartes.push({ i: i, r: r.explication.carte.r, v: r.explication.carte.v });
-      var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1);
-      D.srs[id + '/' + i] = { s: 2, p: 0, i: 1, e: 230, n: 1, l: 0, d: d.getTime() };
-      S.enregistrer(D);
-    }).catch(function () { /* flashcards indisponibles : le défi continue */ });
-  }
-
   /* ─── Résultat ─── */
   function fin() {
     Promise.all([rpc('defi_etat'), rpc('defi_classement', { p_filtre: 'tous' })]).then(function (l) {
@@ -356,7 +340,7 @@
       var cent = m && m.place > 100 && C.premiers[99] ? C.premiers[99].points - m.points + 1 : 0;
       poser('<div class="ecran entre">' + tete() + '<p class="gris">Défi du ' + dateFr(E.jour) + '</p><h1 class="score"><b>' + (avec ? P : n) + '</b><span>' + (avec ? P > 1 ? 'points' : 'point' : 'sur 5') + '</span></h1><div class="carres">' + E.reponses.map(function (r, i) {
         return '<a href="#" data-r="' + r.rang + '" class="' + (r.juste ? '' : 'non') + '" style="--c:' + coul(E.matieres[i]) + '" aria-label="' + t(E.matieres[i]) + (r.juste ? ', juste' + (r.points ? ', ' + pts(r.points) : '') : ', raté') + '. Revoir la correction">' + (r.juste ? r.points || '✓' : '0') + '</a>'; }).join('') + '</div>' +
-        '<p class="texte">' + (rate && n ? n + (n > 1 ? ' bonnes réponses' : ' bonne réponse') + ' sur 5. ' : '') + (E.serie > 1 ? 'Ton ' + eme(E.serie) + ' jour d’affilée. ' : 'Reviens demain, le prochain défi arrive à minuit. ') + (rate ? 'Ce que tu as raté revient demain dans tes flashcards.' : 'Un sans-faute.') + '</p>' +
+        '<p class="texte">' + (rate && n ? n + (n > 1 ? ' bonnes réponses' : ' bonne réponse') + ' sur 5. ' : '') + (E.serie > 1 ? 'Ton ' + eme(E.serie) + ' jour d’affilée. ' : 'Reviens demain, le prochain défi arrive à minuit. ') + (rate ? '' : 'Un sans-faute.') + '</p>' +
         '<div class="trait">' + (a ? '<h2 style="font-size:30px;line-height:1.1">' + eme(a.place) + ' sur ' + nf(a.total) + ' aujourd’hui</h2><p class="gris" style="margin-top:8px">' + (m ? 'Cette semaine, tu es ' + eme(m.place) + '. ' + (cent > 0 && cent <= 100 ? 'Encore ' + cent + ' point' + (cent > 1 ? 's' : '') + ' pour entrer dans les 100 premiers.' : '') : '') + '</p>'
           : '<h2 style="font-size:26px;line-height:1.15">Tu joues sans être classé</h2><p class="gris" style="margin-top:8px"><a href="#" id="reg">Choisir un pseudo pour entrer dans le classement</a></p>') + '</div>' +
         '<div class="fin-bas"><a class="bt" href="defi-classement.html">Voir le classement</a>' + (a ? '<a href="#" id="reg" class="gris" style="text-align:center;padding:8px;font-size:15.5px">Changer mon pseudo ou mes matières</a>' : '') + '</div></div>');
