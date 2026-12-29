@@ -64,7 +64,7 @@
       h += '<a class="lq-photo" href="' + href + '"><span class="lq-photo-img" style="background-image:url(\'' + esc(R0 + j.image.replace(/^(\.\.\/)+/, '')) + '\')"></span>' +
         '<span class="lq-photo-txt"><span class="lq-lab">' + t('Le dernier texte · n° ' + j.numero) + '</span><b>' + esc(j.titre) + '</b></span></a>' +
         '<div class="lq-ligne lq-etat">' + (st.st === 'fait' ? '<span class="ok">✓ Fait</span><a class="lq-btn creux" href="' + href + '">Relire</a>'
-          : st.st === 'encours' ? '<span class="ec">' + t(st.e + ' étape' + (st.e > 1 ? 's' : '') + ' sur ' + (j.colle ? 3 : 5)) + '</span><a class="lq-btn" href="' + href + '">Reprendre</a>'
+          : st.st === 'encours' ? '<span class="ec">' + t((j.colle ? Math.min(st.e, 2) : st.e) + ' étape' + ((j.colle ? Math.min(st.e, 2) : st.e) > 1 ? 's' : '') + ' sur ' + (j.colle ? 2 : 5)) + '</span><a class="lq-btn" href="' + href + '">Reprendre</a>'
           : '<span class="af">' + t('À faire · ' + (j.colle ? 25 : 30) + ' min') + '</span><a class="lq-btn" href="' + href + '">Commencer</a>') + '</div>';
     } else {
       h += '<div class="lq-vide">' + t('Le premier texte ' + I.de + ' arrive bientôt.') + '</div>';
