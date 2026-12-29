@@ -84,9 +84,9 @@ def main():
                 try:
                     for i, qs in enumerate(J['decortiquer']):
                         for q in qs:
-                            if pg.locator('.br-texte mark').count() != 1:
+                            if pg.locator('.br-cro button').count() != len(q['choix']):
                                 soucis.append('passage « %s » introuvable au §%d' % (q['passage'], i + 1))
-                            clic('.br-choix button[data-k="%d"]' % q['bon'])
+                            clic('.br-cro button[data-k="%d"]' % q['bon'])
                             largeur_page = max(largeur_page, large())
                             clic('[data-a=suite]')
                         clic('.br-choix button:has-text("%s")' % J['resume']['idees'][i]['role'])
@@ -118,6 +118,8 @@ def main():
                         if pg.locator('.br-encre .non').count():
                             soucis.append('problématique refusée : ' + x['question'])
                     clic('[data-a=question]')
+                    if not pg.is_visible('.br-fiche.corrigee') or pg.locator('.br-fiche .br-encre .non').count():
+                        soucis.append('la fiche corrigée manque, ou les exemples y sont annotés en rouge')
                     if not pg.is_visible('[data-a=imprimer]'):
                         soucis.append('la fiche terminée ne s\'affiche pas')
                     largeur_page = max(largeur_page, large())
@@ -138,9 +140,10 @@ def main():
         nbp, V, C = len(J['texte']['paragraphes']), J['resume'], J['commentaire']
         roles = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse']
         regle(len(J['decortiquer']) == nbp and all(1 <= len(x) <= 2 for x in J['decortiquer']), 'Décortiquer : une ou deux questions par paragraphe')
-        incomplets = [q.get('passage', '?') for q in g if not (q.get('question') and 2 <= len(q.get('choix') or []) <= 4
-                      and all(len(x) == 2 and x[1] for x in q['choix']) and 0 <= q.get('bon', -1) < len(q['choix']) and q.get('lecon'))]
-        regle(not incomplets, 'Chaque question a 2 à 4 choix, tous expliqués, et sa leçon', ', '.join(incomplets))
+        incomplets = [q.get('passage', '?') for q in g if not (2 <= len(q.get('choix') or []) <= 4
+                      and all(len(x) in (3, 4) and all(x[:3]) for x in q['choix'])
+                      and q['choix'][q.get('bon', 0)][0] == q.get('passage') and len({x[0] for x in q['choix']}) == len(q['choix']) and 0 <= q.get('bon', -1) < len(q['choix']) and q.get('lecon'))]
+        regle(not incomplets, 'Chaque question a 2 à 4 formes au choix [forme, nom, pourquoi], la bonne étant celle du texte, et sa leçon', ', '.join(incomplets))
         regle([x['par'] for x in V['idees']] == list(range(1, nbp + 1))
               and all(x.get('role') in roles and x.get('pourquoi') and x.get('garde') and len(x.get('cles') or []) == 2 for x in V['idees'])
               and all(k in roles and k != x['role'] for x in V['idees'] for k in x.get('presque') or {}),
@@ -194,7 +197,8 @@ def main():
                 if commun > 0.4 or ngrammes(th['en']) & ngrammes(v['en']):
                     proches.append('thème %d ≈ version %d' % (i + 1, j + 1))
         regle(not proches, 'Le thème ne ressemble pas à la version (ni mêmes mots, ni mêmes tournures)', ', '.join(proches))
-    regle(4 <= len(J.get('aussi', [])) <= 8, '4 à 8 points dans « Et aussi »', str(len(J.get('aussi', []))))
+    if J.get('modele') != 3:
+        regle(4 <= len(J.get('aussi', [])) <= 8, '4 à 8 points dans « Et aussi »', str(len(J.get('aussi', []))))
     ess, th = J['vocabulaire']['essentiels'], J['vocabulaire']['theme']['mots']
     regle(12 <= len(ess) <= 14 and len(ess) % 2 == 0, '12 à 14 essentiels, nombre pair', str(len(ess)))
     regle(12 <= len(th) <= 18 and len(th) % 2 == 0, '12 à 18 mots du thème, nombre pair', str(len(th)))
