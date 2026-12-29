@@ -1619,7 +1619,7 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   3. `commentaire` : `tri` (3 à 5 phrases `[phrase, fait|debat, pourquoi]`), `pistes` (1 ou 2, jamais une deuxième forcée : `phrase` mot pour mot, `note`, `cotes` = 2
      réponses opposées `[libellé, exemple]`, `question`, `pourquoi`), `pieges` (3 mauvaises questions `[nom, question, pourquoi]`), `mots` (motif : mots clés du
      sujet), `ouverte` (motif d'une question ouverte), `debut`. `lieu` = légende manuscrite de la photo.
-  Réponses gardées dans `localStorage` (`ecg-<langue>-bristol:<date>`), À la fin : les remarques en rouge sur la fiche de l'élève, puis **« La fiche corrigée »** (faite avec `garde`, `cotes` et `question`) ; « Imprimer mes deux fiches ». Les vérifications repèrent des mots, elles ne
+  Réponses gardées dans `localStorage` (`ecg-<langue>-bristol:<date>`), À la fin : les remarques en rouge sur la fiche de l'élève, puis **« La fiche corrigée »** (faite avec `garde`, `cotes` et `question`). Pas d'impression (bouton retiré le 29 décembre 2026 à la demande du propriétaire, « inutile »). Les vérifications repèrent des mots, elles ne
   comprennent pas la phrase : l'élève peut toujours « Garder quand même ». **Refusés** : version claire, deux colonnes texte / travail, trois onglets Décortiquer /
   Résumer / Commenter, trop de texte, plan du commentaire, « D'autres tournures du texte » (pas de `aussi`). `vocabulaire` reste obligatoire (replié en bas). **Longueur : 450 à 600 mots**, 5 à 6
   paragraphes ; choisir un article qui a une vraie question. Fil d'Ariane et `<title>` : « Texte N », « Daily English, texte N : … ».
