@@ -2338,6 +2338,10 @@ propriétaire (règle « maquette d'abord », section 1).
     `sujets/l-amerique-latine-face-au-climat.html`, construit par `bati.py climat_al` (`outils/civi-express/cours/climat_al.py`, `dossier='sujets'` :
     ne pas modifier la page à la main), en tête de `SUJETS`. À actualiser : bilans et niveau du fleuve Paraguay, pic d'El Niño (janvier 2027),
     rationnement en Colombie, canal de Panama. De mémoire, à revérifier : COP30 à Belém en 2025, vote du Yasuní en 2023.
+    **Dixième grand sujet, « L'Amérique latine face au crime organisé »** (29 décembre 2026) : `sujets/l-amerique-latine-face-au-crime-organise.html`,
+    `bati.py crime_al`, en tête de `SUJETS` ; il ne refait pas « La tentation Bukele ». À actualiser : homicides (bilan InSight Crime de 2026 vers mars 2027),
+    frappes américaines en mer, menace de Trump sur le Mexique. De mémoire : moyenne mondiale d'environ 6 homicides pour 100 000, Villavicencio (2023),
+    Miguel Uribe (2025), plus de 100 000 disparus au Mexique, armes des cartels venues des États-Unis.
     `outils/civi-express/espagnol.py`, puis `pages.py espagnol`. Faits écrits de mémoire (histoire du chavisme, de Cuba, du Salvador, de la
     doctrine Monroe, chiffres de Milei, de l'immigration en Espagne, du logement) et licences de quelques photos à revérifier : liste dans la
     réponse de la session du 19 décembre 2026. Les articles `kast-politique` et `asfura-politique` ont été corrigés le 24 décembre 2026.
