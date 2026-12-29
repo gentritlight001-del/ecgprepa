@@ -300,6 +300,7 @@ IMAGES = {
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
 SUJETS = [
+    ('l-amerique-latine-face-au-climat', 'CLIMAT', 'L’Amérique latine et le climat', 'El Niño, inondations, sécheresses : un continent à l’épreuve.', ACT + 'equateur-paraguay-el-nino-inondations-2026.webp', '#4fb59a'),
     ('les-legislatives-du-29-n', 'ÉLECTION', 'Les législatives du 29-N', 'La droite gagne, Feijóo a besoin de Vox pour gouverner.', ACT + 'espagne-elections-legislatives-29n-droite-majorite-2026.webp', '#e0525f'),
     ('la-droitisation-de-l-amerique-latine', 'POLITIQUE', 'La droitisation de l’Amérique latine', 'Milei, Kast, De la Espriella : pourquoi la droite gagne partout.', ACT + 'chili-escudo-americas.webp', '#6c9be0'),
     ('la-crise-migratoire', 'SOCIÉTÉ', 'La crise migratoire en Espagne', 'Régularisation, Canaries, Ceuta et législatives du 29-N.', ACT + 'espagne-el-hierro-urgence-sociale-cayucos-2026.webp', '#0e7490'),
@@ -309,7 +310,7 @@ SUJETS = [
     ('cuba-a-bout-de-souffle', 'CRISE', 'Cuba à bout de souffle', 'Coupures, pénuries, exode : un régime en panne.', ACT + 'cuba-sanctions-petrole-materiel-militaire-2026.webp', '#e68a4a'),
     ('l-amerique-latine-face-a-trump', 'DIPLOMATIE', 'L’Amérique latine face à Trump', 'Force, droits de douane, alliés : le retour de la doctrine Monroe.', ACT + 'perou-escudo-americas.webp', '#b58ae0'),
 ]
-SUJ_PAYS = {('es', 'Institutions'): [0], ('es', 'Société'): [5, 2], ('ve', 'Pouvoir et opposition'): [3], ('sv', 'Violence et pouvoir'): [4], ('cu', 'Régime et société'): [6]}
+SUJ_PAYS = {('es', 'Institutions'): [1], ('es', 'Société'): [6, 3], ('ve', 'Pouvoir et opposition'): [4], ('sv', 'Violence et pouvoir'): [5], ('cu', 'Régime et société'): [7]}
 
 
 def donnees():
