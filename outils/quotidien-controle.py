@@ -120,7 +120,7 @@ def main():
                     clic('[data-a=question]')
                     if not pg.is_visible('.br-fiche.corrigee') or pg.locator('.br-fiche .br-encre .non').count():
                         soucis.append('la fiche corrigée manque, ou les exemples y sont annotés en rouge')
-                    if not pg.is_visible('[data-a=imprimer]'):
+                    if not pg.is_visible('[data-a=recommencer]'):
                         soucis.append('la fiche terminée ne s\'affiche pas')
                     largeur_page = max(largeur_page, large())
                 except Exception as e:

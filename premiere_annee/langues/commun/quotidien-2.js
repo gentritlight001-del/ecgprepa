@@ -486,7 +486,7 @@
 
     function carteFin() {
       return '<h2 tabindex="-1">Ta fiche est prête</h2><p class="br-court">' + fr('Compare-la avec la fiche corrigée, puis lis-la à voix haute, avec les mots en vert pour enchaîner.') + '</p>' +
-        '<div class="br-act"><button type="button" class="br-btn" data-a="imprimer">Imprimer mes deux fiches</button><button type="button" class="br-pl" data-a="recommencer">Recommencer</button></div>' +
+        '<div class="br-act"><button type="button" class="br-pl" data-a="recommencer">Recommencer</button></div>' +
         '<details class="br-det"><summary>Voir un compte rendu possible</summary>' + J.resume.modele.map(function (b) { return '<p lang="' + CODE + '">' + b.map(function (x) { return (x[0] ? '<b>' + apos(x[0]) + '</b> ' : '') + apos(x[1]); }).join(' ') + '</p>'; }).join('') + '</details>';
     }
 
@@ -554,7 +554,7 @@
         '<button type="button" data-k-par="' + NP + '"' + (S.k === NP ? ' aria-current="step"' : '') + '>Commenter</button>';
       carte.innerHTML = fin() ? carteFin() : S.k < NP ? carteParagraphe(S.k) : carteCommenter();
       if (fin()) carte.querySelector('.br-act').insertAdjacentElement('afterend', ajoutFlashcards(J));
-      fiche.innerHTML = '<header><h2>Ma fiche de colle</h2><span>' + dateLongue(J.date).replace(/^\S+ /, '') + '</span><p lang="' + CODE + '">' + apos(J.titre) + '</p></header><ul>' + P.map(function (p, i) { return rangParagraphe(i); }).join('') + rangsCommentaire() + '</ul>';
+      fiche.innerHTML = '<header><h2>Ma fiche de colle</h2><span>' + dateLongue(J.date).replace(/^\S+ /, '') + '</span></header><ul>' + P.map(function (p, i) { return rangParagraphe(i); }).join('') + rangsCommentaire() + '</ul>';
       corr.hidden = !fin(); corr.innerHTML = fin() ? ficheCorrigee() : '';
     }
     function aller(k, e) {
@@ -592,7 +592,6 @@
       else if (a === 'verifier') { if (!plein(S.t[S.k])) return fiche.querySelector('textarea').focus(); if (S.z[S.k]) return suite(); S.z[S.k] = true; garder(); relire(); }
       else if (a === 'cotes') { S.cok = true; suite(); }
       else if (a === 'question') { if (!plein(S.q)) return fiche.querySelector('textarea').focus(); if (S.zq) return suite(); S.zq = true; garder(); relire(); }
-      else if (a === 'imprimer') window.print();
       else if (a === 'recommencer' && window.confirm('Effacer ta fiche et recommencer ce texte ?')) { S = neuf(); aide = {}; aller(0); }
     });
     /* La correction suit la frappe, sans redessiner la zone de texte */
