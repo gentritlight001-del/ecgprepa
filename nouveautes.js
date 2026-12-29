@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "Espagne",
+"titre": "Espagne : le roi propose Feijóo à la tête du gouvernement, vote attendu le 13 janvier",
+"url": "actualites/monde/articles/espagne-felipe-vi-feijoo-candidat-investiture-2026.html",
+"image": "actualites/monde/images/espagne-felipe-vi-feijoo-candidat-investiture-2026.webp",
+"date": "2026-12-29T20:21:49+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Cuba",
 "titre": "Cuba : les États-Unis frappent le port de La Havane et menacent en cas de riposte",
 "url": "actualites/monde/articles/cuba-frappe-americaine-port-la-havane-2026.html",
@@ -1308,15 +1317,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-senat-pouvoirs-de-guerre-iran-2026.html",
 "image": "actualites/en/images/us-senat-pouvoirs-de-guerre-iran-2026.webp",
 "date": "2026-11-22T08:16:58+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "GTA VI : record historique, 3,79 milliards de dollars de ventes en un jour selon Take-Two",
-"url": "actualites/monde/articles/gta-vi-lancement-record-2026.html",
-"image": "actualites/monde/images/gta-vi-lancement-record-2026.webp",
-"date": "2026-11-20T21:18:31+00:00"
 },
 {
 "t": "es",
