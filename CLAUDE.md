@@ -1619,7 +1619,7 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
      jamais deux fois le même ; `garde` commence alors par une minuscule) et `lien` (à partir du 2e). **Étape « Relier »** (maquette validée le 29 décembre 2026,
      https://claude.ai/artifact/9AY2M2kMSCq8aQELnTVrX4) : `lien: ['oppose', 'pourquoi', { ajoute: 'pourquoi ça marche aussi' }]`, clés `ajoute`, `consequence`, `oppose`, `cause`,
      `exemple`, `insiste` ; l'élève dit ce que le paragraphe fait par rapport au précédent, puis choisit un connecteur avec sa construction (un mot déjà sur la fiche est barré, pour varier),
-     il s'écrit au début de sa ligne et la virgule ou la construction est vérifiée. Connecteurs, exemples et fautes repérées : `LIENS` de `quotidien-2.js` (anglais ; à écrire pour une autre langue). `resume.modele` : le compte rendu possible, 220 à 250 mots, qui affirme directement.
+     il s'écrit au début de sa ligne et la virgule ou la construction est vérifiée. Connecteurs, exemples et fautes repérées : `LIENS` de `quotidien-2.js` (anglais ; à écrire pour une autre langue). Pas de « boîte à connecteurs » en bas de page (retirée à la demande du propriétaire). `resume.modele` : le compte rendu possible, 220 à 250 mots, qui affirme directement.
   3. `commentaire` : `tri` (3 à 5 phrases `[phrase, fait|debat, pourquoi]`), `pistes` (1 ou 2, jamais une deuxième forcée : `phrase` mot pour mot, `note`, `cotes` = 2
      réponses opposées `[libellé, exemple]`, `question`, `pourquoi`), `pieges` (3 mauvaises questions `[nom, question, pourquoi]`), `mots` (motif : mots clés du
      sujet), `ouverte` (motif d'une question ouverte), `debut`. `lieu` = légende manuscrite de la photo.

@@ -673,9 +673,6 @@
     var V = J.vocabulaire, tt = V.theme.titre, dm = el('details', 'br-det', '<summary>Les ' + (V.essentiels.length + V.theme.mots.length) + ' mots à retenir de ce texte</summary>'), lv = el('div', 'listes-vocab');
     lv.appendChild(listeVocab('Les essentiels', V.essentiels)); lv.appendChild(listeVocab(tt.charAt(0).toUpperCase() + tt.slice(1), V.theme.mots));
     dm.appendChild(lv); dm.appendChild(ajoutFlashcards(J)); bas.appendChild(dm);
-    if (I.some(function (x) { return x.lien; })) bas.appendChild(el('details', 'br-det', '<summary>La boîte à connecteurs</summary><div class="br-boite">' + CLES_LIENS.map(function (c) {
-      return '<div><h3>' + fr(LIENS[c][0]) + '</h3>' + LIENS[c][1].map(function (x) { return '<p><b lang="' + CODE + '">' + x[0] + '</b> <span>' + fr(x[1]) + '</span></p>'; }).join('') + '</div>';
-    }).join('') + '</div><p><a class="br-lien" href="../lecon30.html">' + fr('Leçon 30 : ' + LECONS[30]) + '</a></p>'));
     bas.appendChild(el('p', 'br-pied', (J.texte.article ? '<span>Texte adapté de notre article <a href="' + J.texte.url + '">« ' + fr(J.texte.article) + ' »</a></span>' : '') + '<a href="index.html">← Tous les textes</a>'));
 
     noterEtape(J.date, 1);
