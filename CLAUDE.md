@@ -1605,17 +1605,19 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   `QUOTIDIEN_JOURS`). Tout nouveau texte d'anglais prend ce format ; les anciens restent tels quels. Une seule page, une seule colonne, sombre, peu de texte.
   L'élève avance **paragraphe par paragraphe** (décortiquer, dire ce que fait le paragraphe, le résumer aussitôt) et tout s'écrit sur sa fiche bristol ; puis
   il commente. Champs à écrire (tous contrôlés par `outils/quotidien-controle.py`, qui joue le parcours entier) :
-  1. `decortiquer` : par paragraphe, 2 questions `{ passage, question, choix: [[réponse, pourquoi], …], bon, lecon, ancre }`. `passage` est repris **mot pour mot**
-     du paragraphe, sans balise `{…|…}` dedans ; chaque choix, juste ou faux, est expliqué (temps surtout : present perfect ou prétérit…). Pas de `[n|…]` ni de `grammaire`.
+  1. `decortiquer` : par paragraphe, 2 questions `{ passage, choix: [[forme, nom, pourquoi], …], bon, lecon, ancre }`. **La réponse n'est jamais écrite d'avance dans le
+     texte** (demande du propriétaire, 29 décembre 2026) : les formes au choix s'affichent entre crochets à leur place, « Australia [has sent / sent / had sent] a ship », et
+     l'élève clique. `passage` (= la bonne forme) est repris **mot pour mot** du paragraphe (première occurrence), sans balise `{…|…}` dedans. Chaque forme doit tenir
+     à cette place ; une forme acceptable mais moins bonne reçoit un 4e champ `1` (« Presque »). Pas de question de sens ni de fonction. Pas de `[n|…]` ni de `grammaire`.
   2. `resume.idees` : par paragraphe, `role` (Un fait, Une cause, Des conséquences, Des mesures, Un exemple, Un enjeu, Une thèse), `pourquoi`, `presque`
      (`{ rôle voisin: ce qui le distingue }`), `garde` (l'exemple, 1 ou 2 phrases, jamais 5 mots de suite du texte), `cles` (2 idées `[libellé, motif]`,
      motif large : tous les synonymes), `liaison` (à partir du 2e). `resume.modele` : le compte rendu possible, 220 à 250 mots, qui affirme directement.
   3. `commentaire` : `tri` (3 à 5 phrases `[phrase, fait|debat, pourquoi]`), `pistes` (1 ou 2, jamais une deuxième forcée : `phrase` mot pour mot, `note`, `cotes` = 2
      réponses opposées `[libellé, exemple]`, `question`, `pourquoi`), `pieges` (3 mauvaises questions `[nom, question, pourquoi]`), `mots` (motif : mots clés du
      sujet), `ouverte` (motif d'une question ouverte), `debut`. `lieu` = légende manuscrite de la photo.
-  Réponses gardées dans `localStorage` (`ecg-<langue>-bristol:<date>`), « Imprimer ma fiche » = la fiche seule sur une page. Les vérifications repèrent des mots, elles ne
+  Réponses gardées dans `localStorage` (`ecg-<langue>-bristol:<date>`), À la fin : les remarques en rouge sur la fiche de l'élève, puis **« La fiche corrigée »** (faite avec `garde`, `cotes` et `question`) ; « Imprimer mes deux fiches ». Les vérifications repèrent des mots, elles ne
   comprennent pas la phrase : l'élève peut toujours « Garder quand même ». **Refusés** : version claire, deux colonnes texte / travail, trois onglets Décortiquer /
-  Résumer / Commenter, trop de texte, plan du commentaire. `vocabulaire` et `aussi` restent obligatoires (repliés en bas). **Longueur : 450 à 600 mots**, 5 à 6
+  Résumer / Commenter, trop de texte, plan du commentaire, « D'autres tournures du texte » (pas de `aussi`). `vocabulaire` reste obligatoire (replié en bas). **Longueur : 450 à 600 mots**, 5 à 6
   paragraphes ; choisir un article qui a une vraie question. Fil d'Ariane et `<title>` : « Texte N », « Daily English, texte N : … ».
 - Code commun : `premiere_annee/langues/commun/quotidien.js` et `quotidien.css` (la langue se lit
   dans l'adresse ; titres des leçons et sens des cartes dans `LANGUES`). Nouvelle langue : l'ajouter à
