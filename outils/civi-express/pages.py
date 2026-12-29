@@ -66,7 +66,8 @@ IMAGES_EN = IMAGES = {
            25: 'royaume-uni/images/logement-tentes-camden-2024.webp', 26: 'royaume-uni/images/nhs-affiche-1948.webp',
            27: 'royaume-uni/images/city-gherkin-eglise.webp', 28: 'royaume-uni/images/levelling-ange-du-nord.webp', 29: 'royaume-uni/images/medias-broadcasting-house.webp',
            30: ACT + 'uk-social-media-ban-under16-2026.webp', 31: ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp',
-           32: 'royaume-uni/images/pop-beatles-new-york.webp', 33: 'royaume-uni/images/climat-eolien-barrow.webp'},
+           32: 'royaume-uni/images/pop-beatles-new-york.webp', 33: 'royaume-uni/images/climat-eolien-barrow.webp',
+           34: 'royaume-uni/images/prison-wandsworth-2012.webp', 35: ACT + 'uk-mi6-metreweli-guerre-cognitive-ia-russie-2026.webp'},
     'ca': {1: 'canada/images/federalisme-chambre-des-communes.webp', 2: 'canada/images/quebec-chateau-frontenac.webp',
            3: 'canada/images/autochtones-chandails-orange.webp', 4: 'canada/images/immigration-pier-21.webp',
            5: 'canada/images/etats-unis-pont-ambassador.webp', 6: ACT + 'canada-lng-phase-2-pipeline-2026.webp'},
@@ -77,7 +78,7 @@ IMAGES_EN = IMAGES = {
            4: 'irlande/images/neutralite-soldats.webp', 5: 'irlande/images/celtic-spire.webp', 6: 'irlande/images/eglise-heros.webp'},
 }
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
-CADRAGE_EN = CADRAGE = {('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
+CADRAGE_EN = CADRAGE = {('uk', 35): '50% 15%', ('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
 
 # Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
 # L'intelligence artificielle et les questions de genre avaient été retirées le 6 décembre 2026 ; « L'IA sous pression » (19 décembre 2026)
@@ -231,11 +232,6 @@ def page_pays(c):
                 href = href  # sujet vers un article : déjà relatif à la langue
             cartes += carte(href, im, cadre, pst, libre, t, ds, c['couleurs'], pst if pst != 'ACTU' else None)
         rows += rangee(nom, len(lignes), cartes)
-    first = CFG['une'].get(code, 1)
-    t1 = c['titres'][str(first)]
-    img1 = IMAGES[code].get(first)
-    lab = 'NOUVELLE FICHE · LA PLUS RÉCENTE' if code in CFG['une'] else 'COMMENCER ICI · FICHE GRATUITE'
-    bg = f'<img src="../{img1}" alt="" style="object-position:{CADRAGE.get((code, first), "50% 40%")}">' if img1 else ''
     nom_recherche = CFG['de'].get(code, c['nom'])
     fiches = [{'t': t, 'u': slug(t) + '.html', 'p': c['nom']} for t in c['titres'].values()]
     fil = [('Civilisation', '../index.html'), (c['nom'], '')]
@@ -246,7 +242,6 @@ def page_pays(c):
 <div class="h"><span class="m">{c['label']}</span></div>
 <div class="b"><span class="nb">{total}</span><div><h1>{c['nom']}</h1><p>{total} fiches de 5 minutes, rangées par grand thème.</p></div></div></div>
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher une fiche sur {nom_recherche}…" aria-label="Chercher une fiche" autocomplete="off"></div>
-<a class="cx-une" href="{slug(t1)}.html"><div class="ph">{bg}</div><div class="vo"></div><div class="tt"><span class="m">{lab}</span><h2>{nbsp(t1)}</h2><span class="btn">Lire la fiche →</span></div></a>
 {rows}
 </main>
 <script type="application/json" id="cx-fiches">{json.dumps(fiches, ensure_ascii=False)}</script>
@@ -268,14 +263,6 @@ def page_index():
         fait = slg.startswith('..') or os.path.exists(os.path.join(BASE, sujet_href(slg)))
         sj += (f'<a class="cx-sujet" href="{sujet_href(slg)}"{"" if fait else " data-avenir"} style="--ac:{ac}" data-t="{attr(t.lower())}"><div class="im{"" if img else " sans"}" style="--g1:#2a2f3d;--g2:#12151c">{im}'
                f'</div><div class="tx"><h3>{nbsp(t)}</h3><p>{nbsp(ds)}</p><span class="v">Voir la fiche <b>→</b></span></div></a>')
-    # à la une
-    une = ''
-    if CFG.get('une_index'):
-        cu = CFG.get('une_code', 'us')  # pays de la dernière fiche faite
-        n1 = CFG['une'][cu]
-        t1 = next(c for c in cs if c['code'] == cu)['titres'][str(n1)]
-        une = (f'<a class="cx-une cx-une-i" href="{DOSSIER[cu]}/{slug(t1)}.html"><div class="ph"><img src="{IMAGES[cu][n1]}" alt="" style="object-position:{CADRAGE.get((cu, n1), "50% 40%")}"></div><div class="vo"></div>'
-               f'<div class="tt"><span class="m">À LA UNE · NOUVELLE FICHE</span><h2>{nbsp(t1)}</h2><p>{CFG["une_texte"]}</p><span class="btn">Lire la fiche →</span></div></a>')
     spans = CFG['spans']
     tiles = ''
     allf = []
@@ -284,7 +271,7 @@ def page_index():
         total = sum(len(g['fiches']) for g in c['groupes'])
         ordre = [n for g in c['groupes'] for n in g['fiches']]
         k = CFG['k'].get(code, 5)
-        pv = ''.join(f'<div class="pv"><span>{n:02d}</span>{nbsp(c["titres"][str(n)])}</div>' for n in ordre[:k])
+        pv = ''.join(f'<div class="pv"><span>{n:02d}</span>{nbsp(c["titres"][str(n)])}</div>' for n in sorted(ordre[:k]))
         for n in ordre:
             allf.append({'t': c['titres'][str(n)], 'u': f'{DOSSIER[code]}/{slug(c["titres"][str(n)])}.html', 'p': c['nom']})
         tiles += (f'<a class="cx-tuile s{spans.get(code, 4)}" href="{DOSSIER[code]}/index.html" style="--g1:{c["couleurs"][0]};--g2:{c["couleurs"][1]}"><div class="drap">{c["flag"]}</div>'
@@ -300,7 +287,6 @@ def page_index():
 <div class="cx-recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cx-q" type="search" placeholder="Chercher un sujet…" aria-label="Chercher un sujet" autocomplete="off"></div>
 <div id="cx-res" class="cx-res"></div>
 <section class="cx-rangee cx-sujets" id="sujets"><div class="cx-rt"><div><span class="m or">L'ACTUALITÉ QUI PEUT TOMBER AU CONCOURS</span><h2>Les grands sujets de l’année</h2></div><span class="fl"><button type="button" class="pr" aria-label="Précédent">←</button><button type="button" class="sv" aria-label="Suivant">→</button></span></div><div class="cx-cartes long">{sj}</div></section>
-{une}
 <section class="cx-pays"><span class="m or">LES FICHES PAR PAYS</span><div class="cx-bento">{tiles}</div></section>
 </main>
 <script type="application/json" id="cx-fiches">{json.dumps(allf, ensure_ascii=False)}</script>
@@ -319,11 +305,8 @@ def configurer(nom):
         DONNEES = DONNEES_EN
         DOSSIER, IMAGES, SUJETS, CADRAGE = DOSSIER_EN, IMAGES_EN, SUJETS_EN, CADRAGE_EN
         CFG = dict(langue='anglais', sn='anglais', matiere='Anglais', sur='ANGLAIS · 2E ANNÉE', titre='Civilisation anglophone',
-                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES}, une={'us': 47, 'uk': 28, 'ca': 6, 'au': 4, 'ie': 3}, une_index=True,
-                   # une_code : pays de la dernière fiche faite, « À la une » de l'index (une_texte décrit cette fiche).
-                   une_code='ie',
-                   une_texte='Six chapitres et dix mots pour comprendre le Brexit vu de Dublin : la frontière, le cadre de Windsor, le rapprochement de 2026 et le débat sur la réunification de l\u2019île.',
-                   de={'us': 'les États-Unis'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
+                   suj_pays={**{('us', k): v for k, v in SUJ_US.items()}, **SUJ_AUTRES},
+                   de={'us': 'les États-Unis', 'uk': 'le Royaume-Uni', 'ca': 'le Canada', 'au': 'l\'Australie', 'ie': 'l\'Irlande'}, spans={'us': 7, 'uk': 5, 'ca': 4, 'au': 4, 'ie': 4}, k={'us': 6, 'uk': 4},
                    desc_index='Civilisation anglophone : des fiches de 5 minutes sur les États-Unis, le Royaume-Uni, le Canada, l\u2019Australie et l\u2019Irlande, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019anglais.')
     elif nom == 'allemand':
         import allemand as E
@@ -331,7 +314,7 @@ def configurer(nom):
         DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees-allemand.json'), encoding='utf-8'))
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, {}
         CFG = dict(langue='allemand', sn='allemand', matiere='Allemand', sur='ALLEMAND · 2E ANNÉE', titre='Civilisation germanophone',
-                   suj_pays=E.SUJ_PAYS, une={'de': 24, 'at': 4, 'ch': 5}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
+                   suj_pays=E.SUJ_PAYS, de=E.DE, spans=E.SPANS, k=E.K,
                    desc_index='Civilisation germanophone : des fiches de 5 minutes sur l\u2019Allemagne, l\u2019Autriche et la Suisse, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019allemand.')
     else:
         import espagnol as E
@@ -339,7 +322,7 @@ def configurer(nom):
         DONNEES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees-espagnol.json'), encoding='utf-8'))
         DOSSIER, IMAGES, SUJETS, CADRAGE = E.DOSSIER, E.IMAGES, E.SUJETS, getattr(E, 'CADRAGE', {})
         CFG = dict(langue='espagnol', sn='espagnol', matiere='Espagnol', sur='ESPAGNOL · 2E ANNÉE', titre='Civilisation hispanophone',
-                   suj_pays=E.SUJ_PAYS, une={'es': 26, 'mx': 2, 'cu': 2, 'ar': 3, 'cl': 2, 've': 2, 'co': 5, 'pe': 5, 'bo': 3, 'ec': 3, 'gt': 3, 'sv': 3, 'do': 3, 'ni': 2, 'hn': 2, 'pa': 2, 'cr': 2, 'uy': 2, 'py': 2}, une_index=False, de=E.DE, spans=E.SPANS, k=E.K,
+                   suj_pays=E.SUJ_PAYS, de=E.DE, spans=E.SPANS, k=E.K,
                    desc_index='Civilisation hispanophone : des fiches de 5 minutes sur l\u2019Espagne, le Mexique, Cuba, l\u2019Argentine et le Chili, et les grands sujets de l\u2019année pour l\u2019épreuve d\u2019espagnol.')
 
 

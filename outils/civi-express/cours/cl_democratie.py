@@ -14,7 +14,7 @@ META = dict(T.META, fichier='la-democratie-de-la-transition-a-kast', fil=('Chili
 
 HERO = dict(B.HERO, h1size=50,
   kick=('Civilisation hispanophone · Chili · Fiche 03', 'Civilización hispánica · Chile · Ficha 03'),
-  h1=('La démocratie,<br>de la transition<br>à Kast', 'La democracia,<br>de la transición<br>a Kast'),
+  h1=('La démocratie,<br>de la transition à Kast', 'La democracia,<br>de la transición a Kast'),
   chapo=("Revenue en <strong>1990</strong>, la démocratie chilienne garde longtemps des verrous hérités de Pinochet. Elle connaît ensuite l'alternance, deux projets de <strong>Constitution</strong> rejetés, puis l'élection de <strong>José Antonio Kast</strong> en décembre 2025, avec la sécurité au centre.", 'Recuperada en <strong>1990</strong>, la democracia chilena conserva mucho tiempo cerrojos heredados de Pinochet. Después conoce la alternancia, dos proyectos de <strong>Constitución</strong> rechazados y la elección de <strong>José Antonio Kast</strong> en diciembre de 2025, con la seguridad en el centro.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(('Une transition prudente', 'Una transición prudente'), ("La vérité d'abord, la justice lentement.", 'Primero la verdad, la justicia despacio.')), (('Deux rejets', 'Dos rechazos'), ("Aucune nouvelle Constitution n'est adoptée.", 'No se aprueba ninguna Constitución nueva.')), (("L'alternance", 'La alternancia'), ('De la gauche de Boric à la droite de Kast.', 'De la izquierda de Boric a la derecha de Kast.'))]),
 )

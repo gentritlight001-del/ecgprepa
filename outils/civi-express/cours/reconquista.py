@@ -11,9 +11,9 @@ META = dict(fichier='la-reconquista-l-empire-et-le-siecle-d-or', langue='espagno
   desc=("Cours complet sur l'Espagne de 711 à 1700 : al-Andalus et la Reconquista, l'année 1492, la conquête de l'Amérique, l'Empire de Charles Quint et de Philippe II, "
         "le Siècle d'or et la mémoire disputée de cette grandeur, avec 10 mots pour ta copie. En français et en espagnol."))
 
-HERO = dict(h1size=58,
+HERO = dict(h1size=52,
   kick=('Civilisation hispanophone · Espagne · Fiche 01', 'Civilización hispánica · España · Ficha 01'),
-  h1=("La Reconquista,<br>l'Empire et<br>le Siècle d'or", 'La Reconquista,<br>el Imperio y<br>el Siglo de Oro'),
+  h1=("La Reconquista,<br>l'Empire et le Siècle d'or", 'La Reconquista,<br>el Imperio y el Siglo de Oro'),
   chapo=("De <strong>711 à 1700</strong>, la péninsule passe d'une mosaïque de royaumes chrétiens et musulmans à la <strong>première puissance</strong> d'Europe, maîtresse d'une grande partie de l'Amérique. Cette ascension s'accompagne d'une exigence d'<strong>unité religieuse</strong> qui expulse, convertit et surveille. Elle reste une référence dans les débats d'aujourd'hui, en Espagne comme en Amérique latine, où l'on ne la raconte pas de la même façon.",
          "Entre <strong>711 y 1700</strong>, la península pasa de ser un mosaico de reinos cristianos y musulmanes a convertirse en la <strong>primera potencia</strong> de Europa, dueña de buena parte de América. Este ascenso va acompañado de una exigencia de <strong>unidad religiosa</strong> que expulsa, convierte y vigila. Sigue siendo una referencia en los debates de hoy, en España como en América Latina, donde no se cuenta de la misma manera."),
   quote=("« La langue fut toujours la compagne <span style=\"white-space: nowrap\">de l'Empire. »</span>",

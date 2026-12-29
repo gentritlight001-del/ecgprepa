@@ -14,7 +14,7 @@ META = dict(fichier='les-communautes-autonomes', langue='espagnol', dossier='Esp
 
 HERO = dict(h1size=60,
   kick=('Civilisation hispanophone · Espagne · Fiche 08', 'Civilización hispánica · España · Ficha 08'),
-  h1=("Les<br>communautés<br>autonomes", 'Las<br>comunidades<br>autónomas'),
+  h1=("Les communautés<br>autonomes", 'Las comunidades<br>autónomas'),
   chapo=("L'Espagne n'est ni un État centralisé ni une fédération : c'est l'<strong>État des autonomies</strong>, avec dix-sept régions dotées d'un parlement et d'un gouvernement. Elles gèrent l'<strong>école</strong> et la <strong>santé</strong>, tandis que leur <strong>financement</strong> reste un conflit permanent. Ce modèle né en 1978 répond à la diversité du pays, mais la crise catalane en a montré les limites.",
          "España no es un Estado centralizado ni una federación: es el <strong>Estado de las autonomías</strong>, con diecisiete comunidades con parlamento y gobierno propios. Gestionan la <strong>escuela</strong> y la <strong>sanidad</strong>, mientras su <strong>financiación</strong> sigue siendo un conflicto permanente. Este modelo nacido en 1978 responde a la diversidad del país, pero la crisis catalana ha mostrado sus límites."),
   quote=("« La Constitution reconnaît et garantit le droit à l'autonomie des <span style=\"white-space: nowrap\">nationalités et des régions. »</span>",

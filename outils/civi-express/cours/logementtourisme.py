@@ -14,7 +14,7 @@ META = dict(fichier='le-logement-et-le-tourisme-de-masse', langue='espagnol', do
 
 HERO = dict(h1size=60,
   kick=('Civilisation hispanophone · Espagne · Fiche 20', 'Civilización hispánica · España · Ficha 20'),
-  h1=("Tourisme<br>de masse et<br>logement", 'Turismo<br>de masas y<br>vivienda'),
+  h1=("Tourisme de masse<br>et logement", 'Turismo de masas<br>y vivienda'),
   chapo=("Le tourisme a enrichi l'Espagne depuis les années 1960, au point d'accueillir aujourd'hui deux fois plus de visiteurs que d'habitants. Mais les <strong>locations touristiques</strong> et la pénurie de logements font grimper les <strong>loyers</strong>. De Barcelone à Palma, des manifestants réclament un autre modèle, et le <strong>logement</strong> est devenu la première bataille politique.",
          "El turismo ha enriquecido a España desde los años sesenta, hasta el punto de recibir hoy el doble de visitantes que de habitantes. Pero los <strong>pisos turísticos</strong> y la falta de vivienda disparan los <strong>alquileres</strong>. De Barcelona a Palma, los manifestantes piden otro modelo, y la <strong>vivienda</strong> se ha convertido en la gran batalla política."),
   quote=("« Plus jamais une <span style=\"white-space: nowrap\">autre Maricarmen. »</span>",

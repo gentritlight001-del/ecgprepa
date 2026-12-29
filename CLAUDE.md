@@ -1997,6 +1997,11 @@ propriétaire (règle « maquette d'abord », section 1).
   « Élection »…) sur la photo des cartes de sujets ; « Voir la fiche » en bas à gauche de chaque carte, à la même hauteur. Tout est dans
   `civilisation-express.css` et `outils/civi-express/pages.py` : ne pas remettre ce qui a été retiré. Les fiches elles-mêmes ne disent plus
   « Sujet du moment » (ligne du héros : « États-Unis · à lire en 5 minutes ») : ne pas l'écrire dans une nouvelle fiche.
+- **Retouches du 29 décembre 2026, pour les trois langues** (demande du propriétaire, toile https://claude.ai/artifact/86QoDK5XTiohRvLbQoSYzN) : plus de
+  bandeau « Nouvelle fiche » / « Commencer ici » sur les pages des pays ni « À la une » sur l'index (jugé inutile ; les réglages `une`, `une_index`, `une_code`
+  et `une_texte` cités ailleurs dans ce fichier n'existent plus dans `pages.py`) ; **chaque carte a sa photo**, jamais un aplat avec le numéro ; **la grille des
+  pays n'a pas de trou** (chaque ligne de tuiles fait 12 colonnes, `SPANS`) ; **le titre d'une fiche tient sur 2 lignes au plus** sur ordinateur (colonne de
+  684 px : choisir la coupure `<br>` et baisser `h1size` ; sur téléphone les `<br>` du titre sont masqués, d'où l'espace avant chacun).
 - **Sujets du moment**, devenus « Les grands sujets de l'année » (maquettes S1 grande scène et S2 défilé centré essayées, le carrousel de F retenu) : fiches d'**actualité**, qui traitent
   **l'événement** (commémorations, mémoire, bilan, enjeux), **jamais le fond historique** qui a déjà sa fiche de pays (la fiche « 25 ans du
   11 septembre » porte sur les 25 ans, pas sur le 11 septembre). Dix sujets, **le plus récent en premier** (liste `SUJETS_EN` de `pages.py`) : les midterms 2026, **« L'IA sous pression »**,

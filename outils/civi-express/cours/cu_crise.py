@@ -13,7 +13,7 @@ META = dict(E.META, fichier='la-crise-economique-et-les-reformes', fil=('Cuba', 
 
 HERO = dict(E.HERO, h1size=54,
   kick=('Civilisation hispanophone · Cuba · Fiche 04', 'Civilización hispánica · Cuba · Ficha 04'),
-  h1=('La crise<br>économique et<br>les réformes', 'La crisis<br>económica y<br>las reformas'),
+  h1=('La crise économique<br>et les réformes', 'La crisis económica<br>y las reformas'),
   chapo=("La chute de l'URSS plonge Cuba dans la <strong>période spéciale</strong>. Le tourisme et le pétrole du Venezuela la soutiennent ensuite, puis Raúl Castro et Díaz-Canel ouvrent prudemment l'économie. Depuis 2020, les <strong>coupures</strong> et les pénuries imposent de nouvelles <strong>réformes</strong>.", 'La caída de la URSS hunde a Cuba en el <strong>periodo especial</strong>. El turismo y el petróleo de Venezuela la sostienen después, y luego Raúl Castro y Díaz-Canel abren con prudencia la economía. Desde 2020, los <strong>apagones</strong> y la escasez imponen nuevas <strong>reformas</strong>.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(('Une dépendance', 'Una dependencia'), ("L'île a vécu de l'aide de l'URSS, puis du Venezuela.", 'La isla ha vivido de la ayuda de la URSS y luego de Venezuela.')), (('Des ouvertures', 'Aperturas'), ('Le privé est autorisé, mais sous contrôle.', 'Se autoriza lo privado, pero bajo control.')), (('Une crise profonde', 'Una crisis profunda'), ('Électricité, nourriture et devises manquent.', 'Faltan electricidad, alimentos y divisas.'))]),
 )

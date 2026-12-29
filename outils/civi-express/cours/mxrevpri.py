@@ -14,7 +14,7 @@ META = dict(R.META, fichier='la-revolution-mexicaine-et-le-pri', fil=('Mexique',
 
 HERO = dict(R.HERO, h1size=54,
   kick=('Civilisation hispanophone · Mexique · Fiche 01', 'Civilización hispánica · México · Ficha 01'),
-  h1=("La révolution<br>mexicaine<br>et le PRI", "La revolución<br>mexicana<br>y el PRI"),
+  h1=("La révolution mexicaine<br>et le PRI", "La revolución mexicana<br>y el PRI"),
   chapo=("En 1910, des Mexicains se soulèvent contre le long pouvoir de <strong>Porfirio Díaz</strong>. La guerre qui suit donne en 1917 une <strong>Constitution</strong> sociale, puis un parti des vainqueurs : le <strong>PRI</strong> gouverne sans interruption jusqu'en <strong>2000</strong>, entre réformes, croissance, répression et fraude.",
          "En 1910, los mexicanos se levantan contra el largo poder de <strong>Porfirio Díaz</strong>. La guerra que sigue da en 1917 una <strong>Constitución</strong> social y después un partido de los vencedores: el <strong>PRI</strong> gobierna sin interrupción hasta <strong>2000</strong>, entre reformas, crecimiento, represión y fraude."),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [

@@ -14,7 +14,7 @@ META = dict(fichier='la-monarchie', langue='espagnol', dossier='Espagne', fil=('
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 07', 'Civilización hispánica · España · Ficha 07'),
-  h1=("La<br>monarchie<br>espagnole", 'La<br>monarquía<br>española'),
+  h1=("La monarchie<br>espagnole", 'La monarquía<br>española'),
   chapo=("Rétablie par la volonté de <strong>Franco</strong>, puis acceptée par la démocratie, la couronne espagnole ne gouverne pas : elle représente l'État et doit sans cesse prouver son <strong>utilité</strong>. Après les scandales qui ont conduit <strong>Juan Carlos Ier</strong> à abdiquer en 2014, son fils <strong>Felipe VI</strong> mise sur l'exemplarité, tandis que le débat entre monarchie et république reste ouvert.",
          "Restaurada por voluntad de <strong>Franco</strong> y aceptada después por la democracia, la corona española no gobierna: representa al Estado y debe demostrar sin cesar su <strong>utilidad</strong>. Tras los escándalos que llevaron a <strong>Juan Carlos I</strong> a abdicar en 2014, su hijo <strong>Felipe VI</strong> apuesta por la ejemplaridad, mientras el debate entre monarquía y república sigue abierto."),
   quote=("« Une monarchie rénovée pour <span style=\"white-space: nowrap\">un temps nouveau. »</span>",

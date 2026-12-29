@@ -14,9 +14,9 @@ META = dict(fichier='le-droit-de-vote-et-le-decoupage-des-circonscriptions',
   desc=("Cours complet sur le droit de vote aux États-Unis : des règles fixées par chaque État, l'arrêt Shelby County et la pièce d'identité, le gerrymandering de Gerry à la guerre des cartes de 2025, "
         "le vote des anciens condamnés, faciliter ou durcir l'accès au scrutin, avec 10 mots pour ta copie. En français et en anglais."))
 
-HERO = dict(h1size=60,
+HERO = dict(h1size=44,
   kick=('Civilisation anglophone · États-Unis · Fiche 14', 'Civilisation · United States · Fiche 14'),
-  h1=("Le droit de vote et le découpage des circonscriptions", 'Voting rights and redistricting'),
+  h1=("Le droit de vote et le découpage<br>des circonscriptions", 'Voting rights and redistricting'),
   chapo=("Aux États-Unis, voter n'obéit pas aux mêmes règles partout. Chaque État fixe les siennes : <strong>inscription</strong> sur les listes, pièce d'identité, vote anticipé ou par correspondance. Et tous les dix ans, ce sont souvent les élus eux-mêmes qui redessinent les <strong>circonscriptions</strong>. Qui peut voter, et dans quelle carte : deux sujets au cœur des <strong>batailles politiques</strong> américaines.",
          "In the United States, voting does not follow the same rules everywhere. Each state sets its own: <strong>registration</strong>, ID, early or mail-in voting. And every ten years it is often the elected officials themselves who redraw the <strong>districts</strong>. Who can vote, and within which map: two subjects at the heart of American <strong>political battles</strong>."),
   quote=("« Les législateurs représentent des personnes, pas des arbres ni des <span style=\"white-space: nowrap\">hectares. »</span>",

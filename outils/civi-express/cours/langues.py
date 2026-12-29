@@ -14,7 +14,7 @@ META = dict(fichier='les-langues-de-l-espagne', langue='espagnol', dossier='Espa
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 13', 'Civilización hispánica · España · Ficha 13'),
-  h1=("Les langues<br>de<br>l'Espagne", 'Las lenguas<br>de<br>España'),
+  h1=("Les langues<br>de l'Espagne", 'Las lenguas<br>de España'),
   chapo=("Le <strong>castillan</strong> est parlé par tous, mais il n'est pas seul : le catalan, le basque et le <strong>galicien</strong> sont officiels dans leurs régions. Longtemps réprimées, ces langues ont retrouvé une place à l'école et dans les institutions. Leur statut reste un sujet <strong>politique</strong> brûlant, à l'école comme à Bruxelles.",
          "El <strong>castellano</strong> lo hablan todos, pero no está solo: el catalán, el euskera y el <strong>gallego</strong> son oficiales en sus regiones. Reprimidas durante mucho tiempo, estas lenguas han recuperado un lugar en la escuela y en las instituciones. Su estatus sigue siendo un tema <strong>político</strong> candente, en las aulas y en Bruselas."),
   quote=("« La langue a toujours été <span style=\"white-space: nowrap\">la compagne de l'empire. »</span>",

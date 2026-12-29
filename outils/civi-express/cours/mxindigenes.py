@@ -14,7 +14,7 @@ META = dict(Z.META, fichier='les-peuples-indigenes-et-le-zapatisme', fil=('Mexiq
 
 HERO = dict(Z.HERO, h1size=50,
   kick=('Civilisation hispanophone · Mexique · Fiche 05', 'Civilización hispánica · México · Ficha 05'),
-  h1=("Les peuples<br>indigènes et<br>le zapatisme", "Los pueblos<br>indígenas y<br>el zapatismo"),
+  h1=("Les peuples indigènes<br>et le zapatisme", "Los pueblos indígenas<br>y el zapatismo"),
   chapo=("Le Mexique célèbre le <strong>métissage</strong> et son passé indien, mais ses peuples indigènes restent parmi les plus pauvres. En <strong>1994</strong>, le soulèvement <strong>zapatiste</strong> au Chiapas impose leurs droits dans le débat. Trente ans plus tard, l'autonomie qu'ils construisent est menacée par les cartels.",
          "México celebra el <strong>mestizaje</strong> y su pasado indio, pero sus pueblos indígenas siguen entre los más pobres. En <strong>1994</strong>, el levantamiento <strong>zapatista</strong> en Chiapas impone sus derechos en el debate. Treinta años después, la autonomía que construyen está amenazada por los cárteles."),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [
