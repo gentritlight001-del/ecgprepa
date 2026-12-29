@@ -16,6 +16,10 @@ RACINE = Path(__file__).resolve().parent.parent
 resultats = []
 
 
+# Les liens de l'étape « Relier » du bristol, dans l'ordre de LIENS (quotidien-2.js)
+LIENS = ['ajoute', 'consequence', 'oppose', 'cause', 'exemple', 'insiste']
+
+
 def regle(ok, texte, detail=''):
     resultats.append(ok)
     print(('✅ ' if ok else '❌ ') + texte + ('' if ok or not detail else ' → ' + detail))
@@ -93,7 +97,13 @@ def main():
                         if pg.locator('.br-corrige .non, .br-corrige .presque').count():
                             soucis.append('rôle du §%d' % (i + 1))
                         clic('[data-a=suite]')
-                        pg.fill('#br-t', J['resume']['idees'][i]['garde'])
+                        idee = J['resume']['idees'][i]
+                        if idee.get('lien'):
+                            # Relier : le lien attendu, puis le connecteur de la fiche corrigée
+                            clic('[data-c="l-%d"][data-k="%d"]' % (i, LIENS.index(idee['lien'][0])))
+                            largeur_page = max(largeur_page, large())
+                            clic('.br-con button:not(:disabled):has(b:text-is("%s"))' % idee['liaison'])
+                        pg.fill('#br-t', (idee['liaison'] + ', ' if idee['liaison'] else '') + idee['garde'])
                         clic('[data-a=verifier]')
                         rates = pg.locator('.br-encre .non').all_inner_texts()
                         if rates:
@@ -156,7 +166,11 @@ def main():
               and all(x.get('role') in roles and x.get('pourquoi') and x.get('garde') and len(x.get('cles') or []) == 2 for x in V['idees'])
               and all(k in roles and k != x['role'] for x in V['idees'] for k in x.get('presque') or {}),
               'Résumé : une idée par paragraphe (rôle de la liste, pourquoi, deux idées clés, exemple)')
-        regle(all(x.get('liaison') for x in V['idees'][1:]), 'Résumé : un mot de liaison à partir du 2e paragraphe')
+        ls = [x.get('liaison') for x in V['idees'][1:]]
+        regle(all(ls) and len(set(ls)) == len(ls), 'Résumé : un connecteur à partir du 2e paragraphe, jamais deux fois le même', str(ls))
+        if langue == 'anglais':
+            regle(all((x.get('lien') or [''])[0] in LIENS and len(x['lien']) > 1 and x['lien'][1] for x in V['idees'][1:]),
+                  'Relier : `lien` (' + ', '.join(LIENS) + ') et son explication à partir du 2e paragraphe')
         seg = [x for b in V['modele'] for x in b]
         nm = len(' '.join(x[0] + ' ' + x[1] for x in seg).split())
         regle(215 <= nm <= 255, 'Résumé possible de 220 à 250 mots (2 minutes à l\'oral)', '%d mots' % nm)

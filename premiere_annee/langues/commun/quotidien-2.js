@@ -3,7 +3,7 @@
    - Page du jour : window.JOUR (bloc <script id="donnees">, champ modele: 2) → texte annoté, un point de grammaire
      à la fois (onglets, schéma propre à chaque point), vocabulaire, traduction expliquée passage par passage, bilan.
    - Texte de colle (champ modele: 3, « le bristol », validé le 29 décembre 2026) : construireColle → chaque paragraphe se
-     décortique et se résume tout de suite sur la fiche, puis on commente. CSS : quotidien-3.css.
+     décortique, se relie au précédent (connecteurs, LIENS) et se résume tout de suite sur la fiche, puis on commente. CSS : quotidien-3.css.
    - Index de l'espace : window.QUOTIDIEN_JOURS (bloc <script id="jours"> de index.html) → reprise du jour,
      régularité, points de grammaire, thème du jour, flashcards, derniers jours, liste de tous les jours, calendrier.
    La langue se lit dans l'adresse : premiere_annee/langues/<langue>/quotidien/… */
@@ -377,25 +377,59 @@
      Paragraphe par paragraphe : décortiquer (questions à choix), dire ce qu'il fait, le résumer directement sur la fiche ;
      puis commenter, jusqu'à la problématique. Réponses gardées dans localStorage (ecg-<langue>-bristol:<date>). */
   var ROLES = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse'];
+  /* Connecteurs : [mot, ce qui suit, exemple, nuance, virgule après le mot, motif d'une faute, ce qu'il faut écrire] */
+  var LIENS = {
+    ajoute: ['Il ajoute une idée', [
+      ['On top of that', '+ virgule + phrase', 'On top of that, food is short.', 'un problème de plus', 1],
+      ['Moreover', '+ virgule + phrase', 'Moreover, exports are falling.', 'plus soutenu', 1],
+      ['Besides', '+ nom ou verbe en -ing', 'Besides hurting people, the drought hurts trade.', 'en plus de', 0, '^besides,|^besides [^,]+$|^besides [^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Besides + nom ou verbe en -ing : « Besides hurting people, … »']]],
+    consequence: ['Il donne la conséquence', [
+      ['As a result', '+ virgule + phrase', 'As a result, schools are closing.', 'le plus simple', 1],
+      ['Therefore', '+ virgule + phrase', 'Therefore, choices must be made.', 'pour conclure un raisonnement', 1],
+      ['That is why', '+ phrase, sans virgule', 'That is why hospitals come first.', 'c\'est pourquoi', 0, '^that is why,', 'Pas de virgule après « that is why ».']]],
+    oppose: ['Il s\'oppose ou il nuance', [
+      ['However', '+ virgule + phrase', 'However, this help is not free.', 'cependant', 1],
+      ['Although', '+ phrase, + phrase', 'Although help is coming, it has a price.', 'bien que', 0, '^although,|^although [^,]+$', '« Although » relie deux phrases, avec une virgule au milieu.'],
+      ['Despite', '+ nom ou verbe en -ing', 'Despite this help, islands remain weak.', 'malgré', 0, '^despite (of|that)\\b|^despite (?!the fact)[^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Despite + nom, jamais « despite of » ni une phrase.']]],
+    cause: ['Il donne la cause', [
+      ['This is because', '+ phrase', 'This is because winds are weaker.', 'cela vient de ce que', 0, '^this is because of', 'Avec « of », il faut un nom. Ici, une phrase entière.'],
+      ['Due to', '+ nom', 'Due to weaker winds, rain moves east.', 'à cause de', 0, '^due to (?!the fact)[^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Due to + nom, jamais une phrase.'],
+      ['Since', '+ phrase, + phrase', 'Since winds are weaker, rain moves east.', 'puisque', 0, '^since [^,]+$', '« Since » relie deux phrases, avec une virgule au milieu.']]],
+    exemple: ['Il illustre', [
+      ['For instance', '+ virgule + phrase', 'For instance, Samoa has no water.', 'par exemple', 1],
+      ['Take', '+ nom', 'Take Samoa: it has no water.', 'pour raconter un cas', 0]]],
+    insiste: ['Il va à l\'essentiel', [
+      ['Above all', '+ virgule + phrase', 'Above all, islands must get ready.', 'surtout', 1],
+      ['More importantly', '+ virgule + phrase', 'More importantly, this will last.', 'plus important encore', 1],
+      ['In the end', '+ virgule + phrase', 'In the end, aid is not enough.', 'pour finir', 1]]]
+  };
+  var CLES_LIENS = Object.keys(LIENS);
   function construireColle(J) {
     document.body.classList.add('q2', 'q3', 'l-' + LANGUE);
     if (J.teinte != null) document.body.style.setProperty('--teinte', J.teinte);
     var P = J.texte.paragraphes, NP = P.length, D = J.decortiquer, I = J.resume.idees, C = J.commentaire, CLE = 'ecg-' + LANGUE + '-bristol:' + J.date;
     var DE_LANGUE = { anglais: 'en anglais', espagnol: 'en espagnol', allemand: 'en allemand' }[LANGUE];
     var S = lire(CLE, null);
-    function neuf() { return { k: 0, e: 'g0', r: {}, t: {}, z: {}, c: {}, pi: C.pistes.length > 1 ? -1 : 0, q: '', zq: false, fin: false }; }
+    function neuf() { return { k: 0, e: 'g0', r: {}, t: {}, co: {}, z: {}, c: {}, pi: C.pistes.length > 1 ? -1 : 0, q: '', zq: false, fin: false }; }
     if (!S || typeof S !== 'object' || !S.r) S = neuf();
+    if (!S.co) S.co = {};
     var aide = {};   /* exemples dévoilés (non gardés) */
     function garder() { ecrire(CLE, S); }
     function plein(s) { return String(s || '').trim(); }
+    /* Le connecteur choisi pour le paragraphe i, et ce que l'élève a écrit après lui */
+    function con(i) { var c = S.co[i]; return c ? LIENS[c[0]][1][c[1]] : null; }
+    function debut(i) { var c = con(i); return c ? c[0] + (c[4] ? ', ' : ' ') : ''; }
+    function commence(i) { var c = con(i); return !!c && plein(S.t[i]).toLowerCase().indexOf(c[0].toLowerCase()) === 0; }
+    function reste(i) { var v = plein(S.t[i]); return commence(i) ? v.slice(con(i)[0].length).replace(/^[\s,]+/, '') : v; }
+    function possible(i) { return (I[i].liaison ? I[i].liaison + ', ' : '') + I[i].garde; }
     function brut(p) { return p.replace(/\{([^|}]+)\|[^}]+\}/g, '$1'); }
     function txt(s) { return esc(String(s == null ? '' : s)); }
 
     /* ── Étapes ── */
-    function etapesPar(i) { return D[i].map(function (x, n) { return 'g' + n; }).concat(['o', 's']); }
+    function etapesPar(i) { return D[i].map(function (x, n) { return 'g' + n; }).concat(I[i].lien ? ['o', 'l', 's'] : ['o', 's']); }
     var COMMENTER = ['tri'].concat(C.pistes.length > 1 ? ['piste'] : [], ['cotes', 'choix', 'question']);
     function faite(k, e) {
-      if (k < NP) return e === 's' ? !!plein(S.t[k]) : S.r[e + '-' + k] !== undefined;
+      if (k < NP) return e === 'l' ? !!S.co[k] : e === 's' ? !!reste(k) : S.r[e + '-' + k] !== undefined;
       return e === 'tri' ? C.tri.every(function (x, n) { return S.r['d' + n] !== undefined; }) : e === 'piste' ? S.pi >= 0 : e === 'cotes' ? !!S.cok : e === 'choix' ? S.r.b !== undefined : !!plein(S.q);
     }
     function etapes(k) { return k < NP ? etapesPar(k) : COMMENTER; }
@@ -447,9 +481,10 @@
       if (x) D[i].forEach(function (y, k) { if (k >= n) t = t.replace(apos(y.passage), '\u0001' + k + '\u0002'); });
       t = t.replace(/\{([^|}]+)\|([^}]+)\}/g, '<span class="br-w">$1</span>').replace(/\u0001(\d)\u0002/g, function (m, k) { return crochets(D[i][k], 'g' + k + '-' + i, +k === n); });
       var mots = []; P[i].replace(/\{([^|}]+)\|([^}]+)\}/g, function (m, w, tr) { mots.push('<span><b lang="' + CODE + '">' + apos(w) + '</b> ' + fr(tr) + '</span>'); });
-      var ou = n >= 0 ? 0 : e === 'o' ? 1 : 2;
-      h = '<ol class="br-ou">' + ['Décortiquer', 'Dire ce qu\'il fait', 'Résumer'].map(function (y, k) { return '<li class="' + (k === ou ? 'ici' : k < ou ? 'fait' : '') + '"' + (k === ou ? ' aria-current="step"' : '') + '>' + (k < ou ? '✓ ' : '') + fr(y) + '</li>'; }).join('') + '</ol>' +
-        (x ? '<h2 class="haut" tabindex="-1">' + fr(x.question || 'Choisis la bonne forme entre les crochets') + '</h2>' : '') + '<p class="br-texte" lang="' + CODE + '">' + t + '</p>' + (mots.length ? '<p class="br-gloses">' + mots.join('') + '</p>' : '');
+      var noms = ['Décortiquer', 'Dire ce qu\'il fait'].concat(I[i].lien ? ['Relier'] : [], ['Résumer']), ou = n >= 0 ? 0 : e === 'o' ? 1 : e === 'l' ? 2 : noms.length - 1;
+      h = '<ol class="br-ou">' + noms.map(function (y, k) { return '<li class="' + (k === ou ? 'ici' : k < ou ? 'fait' : '') + '"' + (k === ou ? ' aria-current="step"' : '') + '>' + (k < ou ? '✓ ' : '') + fr(y) + '</li>'; }).join('') + '</ol>';
+      if (e === 'l') return h + carteLien(i);
+      h += (x ? '<h2 class="haut" tabindex="-1">' + fr(x.question || 'Choisis la bonne forme entre les crochets') + '</h2>' : '') + '<p class="br-texte" lang="' + CODE + '">' + t + '</p>' + (mots.length ? '<p class="br-gloses">' + mots.join('') + '</p>' : '');
       var faits = D[i].map(function (y, k) { return (n >= 0 ? k < n : true) ? '<li><b aria-hidden="true">✓</b> <span lang="' + CODE + '">' + apos(y.passage) + '</span> <small>' + fr(y.choix[y.bon][1]) + '</small></li>' : ''; }).join('') +
         (e === 's' && S.r['o-' + i] !== undefined ? '<li><b aria-hidden="true">✓</b> Ce paragraphe donne <small>' + fr(I[i].role.toLowerCase()) + '</small></li>' : '');
       if (faits) h += '<ul class="br-faits">' + faits + '</ul>';
@@ -461,9 +496,24 @@
         var b = ROLES.indexOf(I[i].role), pr = r !== undefined && r !== b && (I[i].presque || {})[ROLES[r]];
         h += '<h2 tabindex="-1">' + fr('Que fait ce paragraphe ? Il donne…') + '</h2>' + choix(id, ROLES, b);
         if (r !== undefined) h += corrige(r !== b && ROLES[r], pr || 'Ce n\'est pas ce qu\'il fait surtout.', ROLES[b], I[i].pourquoi, !!pr) + '<div class="br-act">' + SUITE + '</div>';
-      } else h += '<h2 tabindex="-1">Résume-le en une ou deux phrases, avec tes mots</h2>' + fleche('Écris directement sur ta fiche');
+      } else h += '<h2 tabindex="-1">Résume-le en une ou deux phrases, avec tes mots</h2>' + (con(i) ? '<p class="br-rap"><b lang="' + CODE + '">' + con(i)[0] + '</b> <span>' + fr(con(i)[1]) + '</span><button type="button" class="br-pl" data-a="changer">Changer</button></p>' : '') + fleche('Écris directement sur ta fiche');
       return h;
     }
+
+    /* Relier : quel lien avec le paragraphe d'avant, puis quel mot (un mot déjà sur la fiche ne se reprend pas) */
+    function carteLien(i) {
+      var id = 'l-' + i, r = S.r[id], bon = CLES_LIENS.indexOf(I[i].lien[0]), autres = I[i].lien[2] || {}, pr = r !== undefined && r !== bon && autres[CLES_LIENS[r]];
+      var h = '<div class="br-avant"><p><small>' + fr('Paragraphe ' + i + ' : ' + I[i - 1].role.toLowerCase()) + '</small><span class="br-main" lang="' + CODE + '">' + txt(apos(plein(S.t[i - 1]) || possible(i - 1))) + '</span></p><p><small>' + fr('Paragraphe ' + (i + 1) + ' : ' + I[i].role.toLowerCase()) + '</small><span class="br-main trou" lang="' + CODE + '">' + (con(i) ? con(i)[0] + '…' : '[ … ]') + '</span></p></div>' +
+        '<h2 tabindex="-1">' + fr('Que fait-il par rapport au précédent ?') + '</h2>' + choix(id, CLES_LIENS.map(function (c) { return LIENS[c][0]; }), pr ? r : bon);
+      if (r === undefined) return h + relireP(i);
+      h += pr ? '<p class="br-court" role="status"><b class="oui">Ça marche aussi.</b> ' + fr(pr) + '</p>' : court(r === bon, I[i].lien[1]);
+      var fam = CLES_LIENS[pr ? r : bon];
+      return h + '<h2 tabindex="-1">Choisis ton connecteur</h2><div class="br-con">' + LIENS[fam][1].map(function (c, k) {
+        var pris = Object.keys(S.co).filter(function (j) { return +j !== i && con(j)[0] === c[0]; })[0], ici = S.co[i] && S.co[i][0] === fam && S.co[i][1] === k;
+        return '<button type="button" data-con="' + fam + '-' + k + '"' + (pris !== undefined ? ' disabled' : '') + ' aria-pressed="' + !!ici + '"><b lang="' + CODE + '">' + c[0] + '</b><span class="c">' + fr(c[1]) + '</span><i lang="' + CODE + '">' + apos(c[2]) + '</i><small>' + fr(pris !== undefined ? 'Déjà au paragraphe ' + (+pris + 1) + ' : varie' : c[3]) + '</small></button>';
+      }).join('') + '</div>' + relireP(i);
+    }
+    function relireP(i) { return '<details class="br-det"><summary>Relire le paragraphe ' + (i + 1) + '</summary><p lang="' + CODE + '">' + apos(brut(P[i])) + '</p></details>'; }
 
     function carteCommenter() {
       var e = S.e, pi = C.pistes[Math.max(0, S.pi)];
@@ -496,10 +546,17 @@
       var t = plein(S.t[i]), n = t.split(/[.!?]+(?:\s|$)/).filter(plein).length, w = motsDe(t), p = ' ' + motsDe(brut(P[i])).join(' ') + ' ', c = '';
       for (var a = 0; a < w.length; a++) for (var b = a + 5; b <= w.length; b++) { var m = w.slice(a, b).join(' '); if (p.indexOf(' ' + m + ' ') !== -1) { if (m.length > c.length) c = m; } else break; }
       return [[n <= 2, n > 2 ? n + ' phrases : coupe, deux au maximum.' : n > 1 ? 'Deux phrases, c\'est bon.' : 'Une phrase, c\'est bon.'],
-        [!c, c ? 'Tu recopies le texte : « ' + c + ' ». Reformule.' : 'Ce sont tes mots, pas ceux du texte.']].concat(I[i].cles.map(function (k) {
+        [!c, c ? 'Tu recopies le texte : « ' + c + ' ». Reformule.' : 'Ce sont tes mots, pas ceux du texte.']].concat(verifierLien(i), I[i].cles.map(function (k) {
         var ok = new RegExp(k[1], 'i').test(t.replace(/’/g, '\''));
         return [ok, (ok ? 'Bien vu : ' : 'Il manque peut-être : ') + k[0] + '.'];
       }));
+    }
+    function verifierLien(i) {
+      var c = con(i), t = plein(S.t[i]); if (!c) return [];
+      if (!commence(i)) return [[false, 'Commence par ton connecteur : « ' + c[0] + ' ».']];
+      if (c[4] && t.charAt(c[0].length) !== ',') return [[false, 'Il manque la virgule : « ' + c[0] + ', … »']];
+      if (c[5] && new RegExp(c[5], 'i').test(t.split(/[.!?]/)[0])) return [[false, c[6]]];
+      return [[true, 'Bien relié avec « ' + c[0] + ' ».']];
     }
     function verifierQuestion() {
       var q = plein(S.q), a = /\?$/.test(q), b = new RegExp(C.mots, 'i').test(q), c = new RegExp(C.ouverte, 'i').test(q);
@@ -512,11 +569,11 @@
     function zone(id, lab, ph, val, n) { return '<textarea id="' + id + '" rows="' + n + '" lang="' + CODE + '" aria-label="' + esc(fr(lab)) + '" placeholder="' + esc(fr(ph)) + '">' + txt(val) + '</textarea>'; }
     function exemple(t) { return '<p class="br-crayon">' + fr('Par exemple : ') + '<span lang="' + CODE + '">' + apos(t) + '</span></p>'; }
     function rangParagraphe(i) {
-      var ecrit = S.k === i && S.e === 's' && !fin(), v = plein(S.t[i]), h = '';
+      var ecrit = S.k === i && S.e === 's' && !fin(), v = ecrit ? reste(i) : reste(i) && plein(S.t[i]), h = '';
       if (ecrit) {
         h = zone('br-t', 'Ton résumé du paragraphe ' + (i + 1), DE_LANGUE.charAt(0).toUpperCase() + DE_LANGUE.slice(1) + ', sans recopier', S.t[i], 3) + '<ul class="br-encre" aria-live="polite">' + (S.z[i] && v ? encre(verifier(i)) : '') + '</ul>' +
-          (aide['s' + i] ? exemple(I[i].garde) : '') + '<div class="br-act"><button type="button" class="br-btn encre" data-a="verifier">' + (S.z[i] && v ? bouton(verifier(i)) : 'Vérifier') + '</button>' + (aide['s' + i] ? '' : '<button type="button" class="br-pl" data-a="aide">Voir un exemple</button>') + '</div>';
-      } else if (v) h = '<p class="br-main" lang="' + CODE + '">' + (fin() && I[i].liaison ? '<em>' + apos(I[i].liaison) + '…</em> ' : '') + txt(apos(v)) + '</p>' + (fin() ? stylo(verifier(i), 'L\'idée y est.') : '');
+          (aide['s' + i] ? exemple(possible(i)) : '') + '<div class="br-act"><button type="button" class="br-btn encre" data-a="verifier">' + (S.z[i] && v ? bouton(verifier(i)) : 'Vérifier') + '</button>' + (aide['s' + i] ? '' : '<button type="button" class="br-pl" data-a="aide">Voir un exemple</button>') + '</div>';
+      } else if (v) h = '<p class="br-main" lang="' + CODE + '">' + (commence(i) ? '<em>' + txt(apos(plein(S.t[i]).slice(0, con(i)[0].length))) + '</em>' + txt(apos(plein(S.t[i]).slice(con(i)[0].length))) : (fin() && I[i].liaison && !con(i) ? '<em>' + apos(I[i].liaison) + '…</em> ' : '') + txt(apos(v))) + '</p>' + (fin() ? stylo(verifier(i), 'L\'idée y est.') : '');
       else if (S.k === i) h = '<p class="br-vide">Tu écriras ici ton résumé</p>';
       else if (i < S.k) h = '<button type="button" class="br-pl petit" data-k-par="' + i + '">Résumer ce paragraphe</button>';
       return '<li' + (ecrit ? ' class="actif"' : '') + '><div><b><span class="br-cache">Paragraphe </span>' + (i + 1) + '</b>' + (S.r['o-' + i] !== undefined ? '<small>' + fr(I[i].role) + '</small>' : '') + '</div><div>' + h + '</div></li>';
@@ -541,7 +598,7 @@
     }
     function ficheCorrigee() {
       var pi = C.pistes[Math.max(0, S.pi)];
-      function rang(g, t, l, c) { return '<li' + (c ? ' class="' + c + '"' : '') + '><div>' + g + '</div><div><p class="br-main" lang="' + CODE + '">' + (l ? '<em>' + apos(l) + '…</em> ' : '') + apos(t) + '</p></div></li>'; }
+      function rang(g, t, l, c) { return '<li' + (c ? ' class="' + c + '"' : '') + '><div>' + g + '</div><div><p class="br-main" lang="' + CODE + '">' + (l ? '<em>' + apos(l) + '</em>, ' : '') + apos(t) + '</p></div></li>'; }
       return '<header><h2>La fiche corrigée</h2><span>' + fr('Une réponse possible') + '</span></header><ul>' + I.map(function (x, i) {
         return rang('<b><span class="br-cache">Paragraphe </span>' + (i + 1) + '</b><small>' + fr(x.role) + '</small>', x.garde, x.liaison);
       }).join('') + pi.cotes.map(function (x) { return rang('<small class="enc">' + fr(x[0]) + '</small>', x[1]); }).join('') + rang('<small class="enc">La question</small>', pi.question, '', 'maq') + '</ul>';
@@ -550,7 +607,7 @@
 
     function dessiner() {
       main.classList.toggle('prete', fin());
-      onglets.innerHTML = P.map(function (p, i) { var ok = !!plein(S.t[i]); return '<button type="button" data-k-par="' + i + '"' + (S.k === i ? ' aria-current="step"' : '') + ' aria-label="Paragraphe ' + (i + 1) + (ok ? ', fait' : '') + '">' + (ok && S.k !== i ? '✓ ' : '') + (i + 1) + '</button>'; }).join('') +
+      onglets.innerHTML = P.map(function (p, i) { var ok = !!reste(i); return '<button type="button" data-k-par="' + i + '"' + (S.k === i ? ' aria-current="step"' : '') + ' aria-label="Paragraphe ' + (i + 1) + (ok ? ', fait' : '') + '">' + (ok && S.k !== i ? '✓ ' : '') + (i + 1) + '</button>'; }).join('') +
         '<button type="button" data-k-par="' + NP + '"' + (S.k === NP ? ' aria-current="step"' : '') + '>Commenter</button>';
       carte.innerHTML = fin() ? carteFin() : S.k < NP ? carteParagraphe(S.k) : carteCommenter();
       if (fin()) carte.querySelector('.br-act').insertAdjacentElement('afterend', ajoutFlashcards(J));
@@ -587,16 +644,21 @@
       else if (p !== null) {
         if (S.pi !== +p) { S.pi = +p; S.c = {}; S.cok = false; delete S.r.b; }
         garder(); dessiner(); carte.querySelector('[data-piste="' + p + '"]').focus({ preventScroll: true });
-      } else if (a === 'suite') suite();
+      } else if (b.getAttribute('data-con')) {
+        var q = b.getAttribute('data-con').split('-'), i = S.k, texte = reste(i);
+        S.co[i] = [q[0], +q[1]]; S.t[i] = debut(i) + texte; suite();
+        var z = fiche.querySelector('textarea'); if (z) { z.focus({ preventScroll: true }); z.setSelectionRange(z.value.length, z.value.length); }
+      } else if (a === 'changer') aller(S.k, 'l');
+      else if (a === 'suite') suite();
       else if (a === 'aide') { aide[S.k < NP ? 's' + S.k : 'cotes'] = true; dessiner(); fiche.querySelector('textarea').focus({ preventScroll: true }); }
-      else if (a === 'verifier') { if (!plein(S.t[S.k])) return fiche.querySelector('textarea').focus(); if (S.z[S.k]) return suite(); S.z[S.k] = true; garder(); relire(); }
+      else if (a === 'verifier') { if (!reste(S.k)) return fiche.querySelector('textarea').focus(); if (S.z[S.k]) return suite(); S.z[S.k] = true; garder(); relire(); }
       else if (a === 'cotes') { S.cok = true; suite(); }
       else if (a === 'question') { if (!plein(S.q)) return fiche.querySelector('textarea').focus(); if (S.zq) return suite(); S.zq = true; garder(); relire(); }
       else if (a === 'recommencer' && window.confirm('Effacer ta fiche et recommencer ce texte ?')) { S = neuf(); aide = {}; aller(0); }
     });
     /* La correction suit la frappe, sans redessiner la zone de texte */
     function relire() {
-      var par = S.k < NP, v = plein(par ? S.t[S.k] : S.q), on = (par ? S.z[S.k] : S.zq) && v, l = on ? (par ? verifier(S.k) : verifierQuestion()) : [];
+      var par = S.k < NP, v = par ? reste(S.k) : plein(S.q), on = (par ? S.z[S.k] : S.zq) && v, l = on ? (par ? verifier(S.k) : verifierQuestion()) : [];
       var u = fiche.querySelector('.br-encre'), b = fiche.querySelector('.actif .br-btn');
       if (u) u.innerHTML = encre(l);
       if (b) b.textContent = on ? (par ? bouton(l) : bouton(l).replace('continue', 'termine')) : 'Vérifier';
@@ -611,6 +673,9 @@
     var V = J.vocabulaire, tt = V.theme.titre, dm = el('details', 'br-det', '<summary>Les ' + (V.essentiels.length + V.theme.mots.length) + ' mots à retenir de ce texte</summary>'), lv = el('div', 'listes-vocab');
     lv.appendChild(listeVocab('Les essentiels', V.essentiels)); lv.appendChild(listeVocab(tt.charAt(0).toUpperCase() + tt.slice(1), V.theme.mots));
     dm.appendChild(lv); dm.appendChild(ajoutFlashcards(J)); bas.appendChild(dm);
+    if (I.some(function (x) { return x.lien; })) bas.appendChild(el('details', 'br-det', '<summary>La boîte à connecteurs</summary><div class="br-boite">' + CLES_LIENS.map(function (c) {
+      return '<div><h3>' + fr(LIENS[c][0]) + '</h3>' + LIENS[c][1].map(function (x) { return '<p><b lang="' + CODE + '">' + x[0] + '</b> <span>' + fr(x[1]) + '</span></p>'; }).join('') + '</div>';
+    }).join('') + '</div><p><a class="br-lien" href="../lecon30.html">' + fr('Leçon 30 : ' + LECONS[30]) + '</a></p>'));
     bas.appendChild(el('p', 'br-pied', (J.texte.article ? '<span>Texte adapté de notre article <a href="' + J.texte.url + '">« ' + fr(J.texte.article) + ' »</a></span>' : '') + '<a href="index.html">← Tous les textes</a>'));
 
     noterEtape(J.date, 1);

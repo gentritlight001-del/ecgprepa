@@ -1615,7 +1615,11 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
      à cette place ; une forme acceptable mais moins bonne reçoit un 4e champ `1` (« Presque »). Pas de question de sens ni de fonction. Pas de `[n|…]` ni de `grammaire`.
   2. `resume.idees` : par paragraphe, `role` (Un fait, Une cause, Des conséquences, Des mesures, Un exemple, Un enjeu, Une thèse), `pourquoi`, `presque`
      (`{ rôle voisin: ce qui le distingue }`), `garde` (l'exemple, 1 ou 2 phrases, jamais 5 mots de suite du texte), `cles` (2 idées `[libellé, motif]`,
-     motif large : tous les synonymes), `liaison` (à partir du 2e). `resume.modele` : le compte rendu possible, 220 à 250 mots, qui affirme directement.
+     motif large : tous les synonymes), `liaison` (à partir du 2e : le connecteur de la fiche corrigée, un des mots de `LIENS` suivi d'une virgule,
+     jamais deux fois le même ; `garde` commence alors par une minuscule) et `lien` (à partir du 2e). **Étape « Relier »** (maquette validée le 29 décembre 2026,
+     https://claude.ai/artifact/9AY2M2kMSCq8aQELnTVrX4) : `lien: ['oppose', 'pourquoi', { ajoute: 'pourquoi ça marche aussi' }]`, clés `ajoute`, `consequence`, `oppose`, `cause`,
+     `exemple`, `insiste` ; l'élève dit ce que le paragraphe fait par rapport au précédent, puis choisit un connecteur avec sa construction (un mot déjà sur la fiche est barré, pour varier),
+     il s'écrit au début de sa ligne et la virgule ou la construction est vérifiée. Connecteurs, exemples et fautes repérées : `LIENS` de `quotidien-2.js` (anglais ; à écrire pour une autre langue). `resume.modele` : le compte rendu possible, 220 à 250 mots, qui affirme directement.
   3. `commentaire` : `tri` (3 à 5 phrases `[phrase, fait|debat, pourquoi]`), `pistes` (1 ou 2, jamais une deuxième forcée : `phrase` mot pour mot, `note`, `cotes` = 2
      réponses opposées `[libellé, exemple]`, `question`, `pourquoi`), `pieges` (3 mauvaises questions `[nom, question, pourquoi]`), `mots` (motif : mots clés du
      sujet), `ouverte` (motif d'une question ouverte), `debut`. `lieu` = légende manuscrite de la photo.
