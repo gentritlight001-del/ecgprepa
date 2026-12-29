@@ -2329,6 +2329,11 @@ propriétaire (règle « maquette d'abord », section 1).
     9,1 % en juin 2022, shutdown de 43 jours à l'automne 2025, bourse Pell, arrêt de 2023 sur l'effacement de la dette étudiante, victoire
     de la candidature commune en 2018 face au Maroc, stade Azteca (1970, 1986), MLS créée en 1996, quatre titres mondiaux de l'équipe
     féminine américaine, finale au MetLife Stadium.
+    **Grand sujet anglophone « Le Royaume-Désuni »** (29 décembre 2026, à la demande du propriétaire) : `sujets/le-royaume-desuni.html`,
+    `bati.py desuni_uk` (`outils/civi-express/cours/desuni_uk.py` : ne pas modifier la page à la main), en tête de `SUJETS_EN`, rangé dans
+    « Les quatre nations » du Royaume-Uni ; l'histoire longue reste aux fiches 09 à 12. À actualiser : référendum écossais, sondages,
+    frontière irlandaise, élection nord-irlandaise de mai 2027, budget de Stormont, « Hope for Britain ». De mémoire, à revérifier : les
+    27 sièges du Sinn Féin sur 90 (2022), la part de l'Angleterre (environ 84 %), la dotation Barnett comme ressource principale.
     **Grands sujets hispanophones, refaits le 19 décembre 2026** (demande du propriétaire : les anciens étaient « trop précis ») : huit cours
     complets au même format que l'anglais, en français et en espagnol (bouton FR / ES dans la barre, identifiants préfixés `es-`, flashcards dans le
     paquet `civi-espagnol`), écrits à la main dans `deuxieme_annee/langues/espagnol/sujets/` (images `sujets/images/<préfixe>-*.webp`) : les

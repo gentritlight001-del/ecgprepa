@@ -83,8 +83,9 @@ CADRAGE_EN = CADRAGE = {('uk', 35): '50% 15%', ('us', 7): '50% 0%', ('us', 18): 
 # Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
 # L'intelligence artificielle et les questions de genre avaient été retirées le 6 décembre 2026 ; « L'IA sous pression » (19 décembre 2026)
 # revient sous l'angle des événements de 2026 (cyberattaques, data centers, mineurs), pas de la régulation ni de la course (fiches de pays).
-# Le plus récent en premier (les midterms, novembre 2026). Les 4 sujets ajoutés le 19 décembre 2026 sont à écrire (cartes data-avenir).
+# Le plus récent en premier (« Le Royaume-Désuni », 29 décembre 2026). Les 4 sujets ajoutés le 19 décembre 2026 sont à écrire (cartes data-avenir).
 SUJETS_EN = SUJETS = [
+    ('le-royaume-desuni', 'ENJEU', 'Le Royaume-Désuni', 'Écosse, Galles, Irlande du Nord : l’Union peut-elle tenir ?', ACT + 'uk-first-ministers-independence-cardiff-2026.webp', '#e77fb0'),
     ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
     ('l-ia-sous-pression', 'ENJEU', 'L’IA sous pression', 'Cyberattaques, data centers, mineurs : quand l’IA inquiète.', ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp', '#8fd16a'),
     ('le-canada-de-carney-face-a-trump', 'ENJEU', 'Le Canada de Carney face à Trump', 'Libre-échange, nouvelle diplomatie, Alberta : comment le Canada se redéfinit.', ACT + 'canada-carney-trump-apec-shenzhen-accord-commercial-2026.webp', '#5fb0e8'),
@@ -96,9 +97,9 @@ SUJETS_EN = SUJETS = [
     ('la-coupe-du-monde', 'ÉVÉNEMENT', 'La Coupe du monde 2026', 'Billets, villes hôtes, politique : ce que le tournoi dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
-SUJ_US = {'Histoire': [4, 5], 'Institutions': [0], 'Société': [7], 'Le monde': [6], 'Économie, numérique, climat': [1]}
+SUJ_US = {'Histoire': [5, 6], 'Institutions': [1], 'Société': [8], 'Le monde': [7], 'Économie, numérique, climat': [2]}
 # Autres pays : sujets du moment rangés au début de la rangée de leur thème.
-SUJ_AUTRES = {('uk', 'Brexit et le monde'): [3], ('uk', 'Économie, médias, numérique'): [1], ('ca', 'Économie, climat, monde'): [2]}
+SUJ_AUTRES = {('uk', 'Les quatre nations'): [0], ('uk', 'Brexit et le monde'): [4], ('uk', 'Économie, médias, numérique'): [2], ('ca', 'Économie, climat, monde'): [3]}
 FAITES = {'le-soft-power', 'les-relations-avec-la-chine', 'la-politique-etrangere', 'l-energie', 'le-welfare-state-et-l-austerite', 'le-climat-et-la-politique', 'l-intelligence-artificielle', 'les-medias-et-la-polarisation', 'les-fausses-informations', 'les-reseaux-sociaux', 'les-geants-du-numerique-gafam', 'la-dette-publique', 'les-droits-de-douane', 'le-capitalisme-et-wall-street', 'la-liberte-d-expression', 'la-guerre-culturelle', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-avortement', 'l-ecosse-et-l-independance', 'l-education-et-les-universites', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-identite-anglaise', 'l-immigration', 'l-immigration-et-l-asile', 'l-independance-et-les-peres-fondateurs', 'l-irlande-du-nord-et-la-frontiere', 'la-chambre-des-lords', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-global-britain', 'la-guerre-froide', 'la-justice-penale', 'la-memoire-de-l-empire', 'la-monarchie', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-city-et-l-economie', 'le-levelling-up', 'le-nhs', 'le-logement', 'la-pauvrete-et-le-cout-de-la-vie', 'l-education-et-le-systeme-de-classes', 'les-droits-trans-et-la-guerre-culturelle', 'le-racisme-et-le-multiculturalisme', 'la-segregation-jim-crow', 'la-special-relationship', 'le-11-septembre', 'le-brexit', 'le-commonwealth', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-logement-et-les-sans-abri', 'le-new-deal', 'le-pays-de-galles', 'le-reve-americain', 'le-systeme-de-sante', 'le-systeme-politique', 'les-armes-a-feu', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-opioides', 'les-partis-et-les-elections', 'les-pouvoirs-du-president', 'new-labour-et-tony-blair'}
 
 
