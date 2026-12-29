@@ -126,7 +126,30 @@
         if (RAZ_LANGUES[p] === 1) effacer(D.nouv[j], p, 'nouv/' + j + '/' + p);
       });
     });
+    if (sansDefi(D, t)) fait = true;
     if (fait) D.tps = t;
+    return fait;
+  }
+  /* Paquet « Mes erreurs du défi », créé tout seul du 26 au 29 décembre 2026 puis supprimé à la demande du propriétaire :
+     ses cartes (« <jour>-<rang> ») sont effacées partout ; une carte écrite dedans par l'élève resterait, avec le paquet. */
+  function sansDefi(D, t) {
+    var ID = 'defi-erreurs', auto = /^\d{4}-\d\d-\d\d-\d$/, fait = false, reste = false;
+    function oter(o, k, cleTps) { delete o[k]; t[cleTps] = (t[cleTps] || 0) + 1; fait = true; }
+    function dater(k) { t[k] = (t[k] || 0) + 1; fait = true; }
+    if (Array.isArray(D.perso)) D.perso = D.perso.filter(function (p) {
+      if (!p || p.id !== ID) return true;
+      var c = Array.isArray(p.cartes) ? p.cartes : [], g = c.filter(function (x) { return x && !auto.test(x.i); });
+      if (g.length !== c.length || !g.length) dater('perso/' + ID);
+      p.cartes = g; reste = g.length > 0;
+      return reste;
+    });
+    ['srs', 'ign'].forEach(function (n) {
+      if (objet(D[n])) Object.keys(D[n]).forEach(function (k) {
+        if (k.indexOf(ID + '/') === 0 && auto.test(k.slice(ID.length + 1))) oter(D[n], k, n + '/' + k);
+      });
+    });
+    if (reste) return fait;
+    if (Array.isArray(D.mes) && D.mes.indexOf(ID) !== -1) { D.mes = D.mes.filter(function (x) { return x !== ID; }); dater('mes/' + ID); }
     return fait;
   }
 
