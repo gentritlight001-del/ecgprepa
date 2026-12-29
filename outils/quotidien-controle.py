@@ -139,6 +139,14 @@ def main():
     if J.get('modele') == 3:
         nbp, V, C = len(J['texte']['paragraphes']), J['resume'], J['commentaire']
         roles = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse']
+        prises = {}
+        for autre in page.parent.glob('jour-*.html'):
+            m = re.search(r'^\s*teinte: (\d+)', autre.read_text(encoding='utf-8'), re.M)
+            if m and autre.name != page.name:
+                prises[autre.name] = int(m.group(1))
+        t = J.get('teinte')
+        proches = [k for k, v in prises.items() if t is not None and min(abs(v - t) % 360, 360 - abs(v - t) % 360) < 12]
+        regle(t is not None and 0 <= t < 360 and not proches, 'Une couleur propre au texte (`teinte`, à 12 degrés au moins des autres)', ', '.join(proches) or str(t))
         regle(len(J['decortiquer']) == nbp and all(1 <= len(x) <= 2 for x in J['decortiquer']), 'Décortiquer : une ou deux questions par paragraphe')
         incomplets = [q.get('passage', '?') for q in g if not (2 <= len(q.get('choix') or []) <= 4
                       and all(len(x) in (3, 4) and all(x[:3]) for x in q['choix'])

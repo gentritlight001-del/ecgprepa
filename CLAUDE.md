@@ -1605,6 +1605,9 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   `QUOTIDIEN_JOURS`). Tout nouveau texte d'anglais prend ce format ; les anciens restent tels quels. Une seule page, une seule colonne, sombre, peu de texte.
   L'élève avance **paragraphe par paragraphe** (décortiquer, dire ce que fait le paragraphe, le résumer aussitôt) et tout s'écrit sur sa fiche bristol ; puis
   il commente. Champs à écrire (tous contrôlés par `outils/quotidien-controle.py`, qui joue le parcours entier) :
+  0. `teinte` : **la couleur du texte, une par texte** (demande du propriétaire, 29 décembre 2026 ; le marron d'origine est abandonné), un nombre de 0 à 360 (teinte
+     `oklch` : 20 rouge, 60 orange, 145 vert, 195 turquoise, 255 bleu, 300 violet, 350 rose), à 12 au moins de celles déjà prises (`grep -h 'teinte:' …/quotidien/jour-*.html`) et bien
+     différente du texte d'avant ; choisie selon le sujet. Seul le fond change (`--teinte`, `quotidien-3.css`) : la fiche crème et le jaune des boutons restent. Texte 6 : 255.
   1. `decortiquer` : par paragraphe, 2 questions `{ passage, choix: [[forme, nom, pourquoi], …], bon, lecon, ancre }`. **La réponse n'est jamais écrite d'avance dans le
      texte** (demande du propriétaire, 29 décembre 2026) : les formes au choix s'affichent entre crochets à leur place, « Australia [has sent / sent / had sent] a ship », et
      l'élève clique. `passage` (= la bonne forme) est repris **mot pour mot** du paragraphe (première occurrence), sans balise `{…|…}` dedans. Chaque forme doit tenir

@@ -379,6 +379,7 @@
   var ROLES = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse'];
   function construireColle(J) {
     document.body.classList.add('q2', 'q3', 'l-' + LANGUE);
+    if (J.teinte != null) document.body.style.setProperty('--teinte', J.teinte);
     var P = J.texte.paragraphes, NP = P.length, D = J.decortiquer, I = J.resume.idees, C = J.commentaire, CLE = 'ecg-' + LANGUE + '-bristol:' + J.date;
     var DE_LANGUE = { anglais: 'en anglais', espagnol: 'en espagnol', allemand: 'en allemand' }[LANGUE];
     var S = lire(CLE, null);
