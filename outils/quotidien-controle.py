@@ -67,46 +67,94 @@ def main():
             if largeur == 1280:
                 J = pg.evaluate('window.JOUR')
                 regle(not erreurs, 'Aucune erreur JavaScript', '; '.join(erreurs[:3]))
-                sel = {2: "'.q2-lire .q2-m'", 3: "'.q3-feuille .q3-m'"}.get(J.get('modele'), "'.texte .g'")
-                cle = 'p' if J.get('modele') in (2, 3) else 'g'
-                reperes = pg.evaluate("[...new Set([...document.querySelectorAll(%s)].map(g => +g.dataset.%s))]" % (sel, cle))
-                attendus = list(range(1, len(J['grammaire']) + 1))
-                regle(sorted(reperes) == attendus, 'Un repère [n|…] dans le texte pour chaque carte de grammaire',
-                      'repères %s, cartes %s' % (sorted(reperes), attendus))
+                if J.get('modele') != 3:
+                    sel = "'.q2-lire .q2-m'" if J.get('modele') == 2 else "'.texte .g'"
+                    cle = 'p' if J.get('modele') == 2 else 'g'
+                    reperes = pg.evaluate("[...new Set([...document.querySelectorAll(%s)].map(g => +g.dataset.%s))]" % (sel, cle))
+                    attendus = list(range(1, len(J['grammaire']) + 1))
+                    regle(sorted(reperes) == attendus, 'Un repère [n|…] dans le texte pour chaque carte de grammaire',
+                          'repères %s, cartes %s' % (sorted(reperes), attendus))
             largeur_page = pg.evaluate('document.documentElement.scrollWidth')
             if J.get('modele') == 3:
-                # Texte de colle : chaque onglet, réponse dévoilée
-                for o in ('resumer', 'commenter'):
-                    pg.click('#onglet-' + o)
-                    pg.click('.q3-btn[data-a=modele]')
-                    largeur_page = max(largeur_page, pg.evaluate('document.documentElement.scrollWidth'))
-                    regle(pg.is_visible('.q3-modele'), 'Onglet « %s » : la réponse s\'affiche à %d px' % (o, largeur))
-                    if largeur == 1280:
-                        attendu = len(J['resume']['idees'] if o == 'resumer' else J['commentaire']['pistes'])
-                        n = pg.evaluate("document.querySelectorAll('.q3-feuille mark').length")
-                        regle(n == attendu, 'Onglet « %s » : chaque phrase clé est retrouvée dans son paragraphe' % o, '%d sur %d' % (n, attendu))
-                regle(not erreurs, 'Aucune erreur JavaScript dans les onglets à %d px' % largeur, '; '.join(erreurs[:3]))
+                # Le bristol : tout le parcours, comme un élève
+                soucis = []
+                clic = lambda sel: pg.click(sel, timeout=3000)
+                def large():
+                    return pg.evaluate('document.documentElement.scrollWidth')
+                try:
+                    for i, qs in enumerate(J['decortiquer']):
+                        for q in qs:
+                            if pg.locator('.br-texte mark').count() != 1:
+                                soucis.append('passage « %s » introuvable au §%d' % (q['passage'], i + 1))
+                            clic('.br-choix button[data-k="%d"]' % q['bon'])
+                            largeur_page = max(largeur_page, large())
+                            clic('[data-a=suite]')
+                        clic('.br-choix button:has-text("%s")' % J['resume']['idees'][i]['role'])
+                        if pg.locator('.br-corrige .non, .br-corrige .presque').count():
+                            soucis.append('rôle du §%d' % (i + 1))
+                        clic('[data-a=suite]')
+                        pg.fill('#br-t', J['resume']['idees'][i]['garde'])
+                        clic('[data-a=verifier]')
+                        rates = pg.locator('.br-encre .non').all_inner_texts()
+                        if rates:
+                            soucis.append('exemple du §%d refusé : %s' % (i + 1, ' '.join(rates)))
+                        largeur_page = max(largeur_page, large())
+                        clic('[data-a=verifier]')
+                    for n, x in enumerate(J['commentaire']['tri']):
+                        clic('[data-c=d%d][data-k="%d"]' % (n, 1 if x[1] == 'debat' else 0))
+                    clic('[data-a=suite]')
+                    if len(J['commentaire']['pistes']) > 1:
+                        clic('[data-piste="0"]')
+                        clic('[data-a=suite]')
+                    for n, x in enumerate(J['commentaire']['pistes'][0]['cotes']):
+                        pg.fill('#br-c%d' % n, x[1])
+                    clic('[data-a=cotes]')
+                    clic('[data-c=b][data-k="1"]')
+                    clic('[data-a=suite]')
+                    for x in J['commentaire']['pistes']:
+                        pg.fill('#br-q', x['question'])
+                        if not pg.locator('.br-encre li').count():
+                            clic('[data-a=question]')
+                        if pg.locator('.br-encre .non').count():
+                            soucis.append('problématique refusée : ' + x['question'])
+                    clic('[data-a=question]')
+                    if not pg.is_visible('[data-a=imprimer]'):
+                        soucis.append('la fiche terminée ne s\'affiche pas')
+                    largeur_page = max(largeur_page, large())
+                except Exception as e:
+                    soucis.append(str(e).split('\n')[0])
+                regle(not soucis, 'Le parcours se fait du début à la fiche terminée, à %d px' % largeur, ' ; '.join(soucis))
+                regle(not erreurs, 'Aucune erreur JavaScript pendant le parcours à %d px' % largeur, '; '.join(erreurs[:3]))
             regle(largeur_page <= largeur, 'Pas de défilement horizontal à %d px' % largeur, '%d px' % largeur_page)
             pg.close()
         nav.close()
     s.shutdown()
 
     # Contenu
-    g = J['grammaire']
-    regle(5 <= len(g) <= 6, '5 ou 6 cartes de grammaire', str(len(g)))
+    g = J.get('grammaire') or [q for p_ in J['decortiquer'] for q in p_]
+    if J.get('modele') != 3:
+        regle(5 <= len(g) <= 6, '5 ou 6 cartes de grammaire', str(len(g)))
     if J.get('modele') == 3:
-        incomplets = [c.get('titre', '?') for c in g if not (c.get('regle') and 2 <= len(c.get('blocs') or []) <= 5
-                      and c.get('pieges') and all(len(x) == 3 for x in c['pieges']))]
-        regle(not incomplets, 'Chaque tournure a sa règle, sa phrase découpée (2 à 5 morceaux) et sa faute à éviter', ', '.join(incomplets))
         nbp, V, C = len(J['texte']['paragraphes']), J['resume'], J['commentaire']
-        regle([x['par'] for x in V['idees']] == list(range(1, nbp + 1)) and all(x.get('role') and x.get('garde') for x in V['idees']),
-              'Résumé : une idée par paragraphe, dans l\'ordre')
+        roles = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse']
+        regle(len(J['decortiquer']) == nbp and all(1 <= len(x) <= 2 for x in J['decortiquer']), 'Décortiquer : une ou deux questions par paragraphe')
+        incomplets = [q.get('passage', '?') for q in g if not (q.get('question') and 2 <= len(q.get('choix') or []) <= 4
+                      and all(len(x) == 2 and x[1] for x in q['choix']) and 0 <= q.get('bon', -1) < len(q['choix']) and q.get('lecon'))]
+        regle(not incomplets, 'Chaque question a 2 à 4 choix, tous expliqués, et sa leçon', ', '.join(incomplets))
+        regle([x['par'] for x in V['idees']] == list(range(1, nbp + 1))
+              and all(x.get('role') in roles and x.get('pourquoi') and x.get('garde') and len(x.get('cles') or []) == 2 for x in V['idees'])
+              and all(k in roles and k != x['role'] for x in V['idees'] for k in x.get('presque') or {}),
+              'Résumé : une idée par paragraphe (rôle de la liste, pourquoi, deux idées clés, exemple)')
+        regle(all(x.get('liaison') for x in V['idees'][1:]), 'Résumé : un mot de liaison à partir du 2e paragraphe')
         seg = [x for b in V['modele'] for x in b]
         nm = len(' '.join(x[0] + ' ' + x[1] for x in seg).split())
         regle(215 <= nm <= 255, 'Résumé possible de 220 à 250 mots (2 minutes à l\'oral)', '%d mots' % nm)
         regle({x[2] for x in seg} == set(range(1, nbp + 1)), 'Résumé possible : chaque paragraphe du texte est repris')
         rapporte = re.search(r'\b(the (journalist|author|article|text)|el (autor|artículo|periodista|texto)|der (Autor|Artikel|Text|Journalist))\b', ' '.join(x[1] for x in seg), re.I)
         regle(not rapporte, 'Résumé possible : on affirme directement, sans « the journalist explains »', rapporte.group(0) if rapporte else '')
+        regle(3 <= len(C['tri']) <= 5 and {x[1] for x in C['tri']} == {'fait', 'debat'} and all(len(x) == 3 for x in C['tri']),
+              'Commentaire : 3 à 5 phrases à trier, des faits et des phrases qui se discutent')
+        regle(all(len(x.get('cotes') or []) == 2 for x in C['pistes']), 'Commentaire : deux réponses opposées par piste')
         regle(1 <= len(C['pistes']) <= 2 and all(x.get('note') and x.get('question', '').endswith('?') and x.get('pourquoi') for x in C['pistes']),
               'Commentaire : une ou deux pistes, chacune avec sa question')
         regle(len(C['pieges']) == 3 and all(len(x) == 3 for x in C['pieges']), 'Commentaire : les trois pièges')
