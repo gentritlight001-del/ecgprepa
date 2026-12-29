@@ -12,9 +12,9 @@ META = dict(fichier='la-transition-democratique', langue='espagnol', dossier='Es
   desc=("Cours complet sur la Transition espagnole : de la mort de Franco à la réforme politique, les élections de 1977, la Constitution de 1978, "
         "le 23-F, l'alternance de 1982 et un modèle aujourd'hui débattu, avec 10 mots pour ta copie. En français et en espagnol."))
 
-HERO = dict(h1size=60,
+HERO = dict(h1size=54,
   kick=('Civilisation hispanophone · Espagne · Fiche 04', 'Civilización hispánica · España · Ficha 04'),
-  h1=("La Transition<br>démocratique,<br>1975-1982", 'La Transición<br>democrática,<br>1975-1982'),
+  h1=("La Transition<br>démocratique, 1975-1982", 'La Transición<br>democrática, 1975-1982'),
   chapo=("Entre la mort de <strong>Franco</strong> et la victoire des socialistes, l'Espagne passe d'une dictature à une <strong>monarchie parlementaire</strong> sans révolution ni guerre. Le roi <strong>Juan Carlos</strong> et <strong>Adolfo Suárez</strong> réforment le régime avec ses propres lois, et les anciens ennemis choisissent de <strong>négocier</strong>. Longtemps présentée comme un modèle, cette Transition est aujourd'hui relue pour sa violence et pour les silences qu'elle a acceptés.",
          "Entre la muerte de <strong>Franco</strong> y la victoria socialista, España pasa de una dictadura a una <strong>monarquía parlamentaria</strong> sin revolución ni guerra. El rey <strong>Juan Carlos</strong> y <strong>Adolfo Suárez</strong> reforman el régimen con sus propias leyes, y antiguos enemigos optan por <strong>negociar</strong>. Presentada durante mucho tiempo como un modelo, la Transición se relee hoy por su violencia y por los silencios que aceptó."),
   quote=("« Élever à la catégorie politique de normal ce qui, dans la rue, <span style=\"white-space: nowrap\">est simplement normal. »</span>",

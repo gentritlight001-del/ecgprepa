@@ -10,8 +10,8 @@ DOSSIER = {'es': 'Espagne', 'mx': 'Mexique', 'cu': 'Cuba', 'ar': 'Argentine', 'c
            've': 'Venezuela', 'co': 'Colombie', 'pe': 'Perou', 'bo': 'Bolivie', 'gt': 'Guatemala', 'ni': 'Nicaragua',
            'do': 'Republique-dominicaine', 'ec': 'Equateur', 'uy': 'Uruguay', 'py': 'Paraguay', 'cr': 'Costa-Rica',
            'pa': 'Panama', 'hn': 'Honduras', 'sv': 'Salvador'}
-DE = {'es': "l'Espagne", 'mx': 'le Mexique', 'cu': 'Cuba', 'ar': "l'Argentine", 'cl': 'le Chili'}
-SPANS = {'es': 7, 'mx': 5, 'cu': 4, 'ar': 4, 'cl': 4, 'hn': 6, 'sv': 6}
+DE = {'es': "l'Espagne", 'mx': 'le Mexique', 'cu': 'Cuba', 'ar': "l'Argentine", 'cl': 'le Chili', 'co': 'la Colombie', 'pe': 'le Pérou', 'bo': 'la Bolivie', 'ec': "l'Équateur", 'gt': 'le Guatemala', 'sv': 'le Salvador', 'do': 'la République dominicaine', 'ni': 'le Nicaragua', 'hn': 'le Honduras', 'pa': 'le Panama', 'cr': 'le Costa Rica', 'uy': "l'Uruguay", 'py': 'le Paraguay', 've': 'le Venezuela'}
+SPANS = {'es': 7, 'mx': 5, 'cu': 4, 'ar': 4, 'cl': 4, 'sv': 6, 'do': 6}
 K = {'es': 6, 'mx': 4}
 COULEURS = {'es': ['#b3202e', '#6a0f19'], 'mx': ['#1f7a4d', '#0d4a2e'], 'cu': ['#2b4ea0', '#14286a'],
             'ar': ['#3d8fcf', '#1d5f9a'], 'cl': ['#d9822b', '#8a4a0f'],
@@ -273,12 +273,13 @@ IMAGES = {
            7: 'Espagne/images/monarchie-proclamation-2014.webp', 8: 'Espagne/images/autonomies-carte.webp',
            9: 'Espagne/images/fragmentation-podemos-2015.webp', 10: 'Espagne/images/corruption-audiencia-nacional.webp',
            11: 'Espagne/images/catalanisme-referendum-1o.webp', 12: 'Espagne/images/eta-hommage-miguel-angel-blanco.webp',
-           14: 'Espagne/images/despoblacion-teruel-torico.webp', 15: 'Espagne/images/immigration-arguineguin-2021.webp',
+           13: 'Espagne/images/langues-panneau-adrall.webp', 14: 'Espagne/images/despoblacion-teruel-torico.webp', 15: 'Espagne/images/immigration-arguineguin-2021.webp',
            16: 'Espagne/images/ceuta-melilla-valla.webp', 17: 'Espagne/images/feminisme-8m-2018-madrid.webp',
            18: 'Espagne/images/vox-vistalegre-2018.webp', 19: 'Espagne/images/chomage-15m-democracia-real.webp',
            20: 'Espagne/images/tourisme-benidorm-2026.webp', 21: 'Espagne/images/crise-bankia-pintada.webp',
            22: 'Espagne/images/immigration-almeria-serres.webp', 23: 'Espagne/images/climat-sau-embalse.webp',
-           24: 'Espagne/images/gibraltar-roca-levante.webp', 25: 'Espagne/images/america-cumbre-iberoamericana.webp'},
+           24: 'Espagne/images/gibraltar-roca-levante.webp', 25: 'Espagne/images/america-cumbre-iberoamericana.webp',
+           26: 'Espagne/images/europe-parlement-strasbourg.webp'},
     'mx': {1: 'Mexique/images/rev-heros.webp', 2: 'Mexique/images/narco-heros.webp', 3: 'Mexique/images/4t-heros.webp', 4: 'Mexique/images/frontiere-heros.webp', 5: 'Mexique/images/zap-heros.webp'},
     'cu': {1: 'Cuba/images/revolution-heros.webp', 2: 'sujets/images/cuba-11j-la-havane-2021.webp', 3: ACT + 'cuba-onu-vote-blocus-34e-2026.webp', 4: ACT + 'cuba-sanctions-petrole-materiel-militaire-2026.webp'},
     'ar': {1: 'Argentine/images/peronisme-heros.webp', 2: 'Argentine/images/dictature-heros.webp', 3: 'Argentine/images/crises-heros.webp', 4: 'Argentine/images/milei-heros.webp'},

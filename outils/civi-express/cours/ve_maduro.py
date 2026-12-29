@@ -14,7 +14,7 @@ META = dict(M.META, fichier='maduro-la-repression-et-l-apres', fil=('Venezuela',
 
 HERO = dict(M.HERO, h1size=50,
   kick=('Civilisation hispanophone · Venezuela · Fiche 02', 'Civilización hispánica · Venezuela · Ficha 02'),
-  h1=("Maduro,<br>la répression<br>et l'après", 'Maduro,<br>la represión<br>y el después'),
+  h1=("Maduro, la répression<br>et l'après", 'Maduro, la represión<br>y el después'),
   chapo=("Successeur de Chávez en 2013, <strong>Nicolás Maduro</strong> gouverne par la répression et conserve le pouvoir après l'élection contestée de 2024. Capturé par les États-Unis le <strong>3 janvier 2026</strong>, il laisse un chavisme toujours en place, sous forte <strong>tutelle américaine</strong>.", 'Sucesor de Chávez en 2013, <strong>Nicolás Maduro</strong> gobierna mediante la represión y conserva el poder tras las disputadas elecciones de 2024. Capturado por Estados Unidos el <strong>3 de enero de 2026</strong>, deja un chavismo aún en el poder, bajo fuerte <strong>tutela estadounidense</strong>.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(('Un pouvoir fermé', 'Un poder cerrado'), ('Parlement contourné, armée choyée, opposants emprisonnés.', 'Parlamento anulado, ejército mimado, opositores presos.')), (('Une chute', 'Una caída'), ('Les États-Unis capturent Maduro en janvier 2026.', 'Estados Unidos captura a Maduro en enero de 2026.')), (('Une transition incertaine', 'Una transición incierta'), ('Le pouvoir chaviste reste, sans calendrier électoral clair.', 'El poder chavista permanece, sin calendario electoral claro.'))]),
 )

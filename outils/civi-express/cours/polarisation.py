@@ -14,9 +14,9 @@ META = dict(fichier='la-polarisation-democrates-republicains',
   desc=("Cours complet sur la polarisation politique aux États-Unis : des partis qui se sont triés depuis 1948, un Congrès en deux blocs, le mépris de l'autre camp, "
         "une fracture entre villes et campagnes, la violence politique de 2025 et un système qui récompense le combat, avec 10 mots pour ta copie. En français et en anglais."))
 
-HERO = dict(h1size=64,
+HERO = dict(h1size=50,
   kick=('Civilisation anglophone · États-Unis · Fiche 15', 'Civilisation · United States · Fiche 15'),
-  h1=("La polarisation démocrates / républicains", 'The Democrat / Republican polarisation'),
+  h1=("La polarisation<br>démocrates / républicains", 'The Democrat / Republican<br>polarisation'),
   chapo=("Aux États-Unis, démocrates et républicains ne s'opposent plus seulement sur des programmes : ils vivent dans des <strong>mondes séparés</strong>, avec leurs territoires, leurs valeurs et leurs modes de vie. Au Congrès, le <strong>compromis</strong> est devenu rare ; dans le pays, beaucoup voient l'autre camp comme une <strong>menace</strong>. Cette fracture pèse sur toute la vie démocratique.",
          "In the United States, Democrats and Republicans no longer disagree only over programmes: they live in <strong>separate worlds</strong>, with their own territories, values and ways of life. In Congress, <strong>compromise</strong> has become rare; in the country, many see the other camp as a <strong>threat</strong>. This divide weighs on the whole of democratic life."),
   quote=("« Il n'y a pas une Amérique libérale et une Amérique conservatrice ; il y a les <span style=\"white-space: nowrap\">États-Unis d'Amérique. »</span>",

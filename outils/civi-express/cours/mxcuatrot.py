@@ -12,9 +12,9 @@ META = dict(fichier='amlo-sheinbaum-et-la-quatrieme-transformation', langue='esp
   desc=("Cours complet sur la Quatrième Transformation : la victoire d'AMLO en 2018, les programmes sociaux, les grands "
         "travaux, la réforme de la justice et le mandat de Claudia Sheinbaum, avec 10 mots pour ta copie."))
 
-HERO = dict(h1size=54,
+HERO = dict(h1size=50,
   kick=('Civilisation hispanophone · Mexique · Fiche 03', 'Civilización hispánica · México · Ficha 03'),
-  h1=("AMLO, Sheinbaum<br>et la Quatrième<br>Transformation", 'AMLO, Sheinbaum<br>y la Cuarta<br>Transformación'),
+  h1=("AMLO, Sheinbaum et la<br>Quatrième Transformation", 'AMLO, Sheinbaum y la<br>Cuarta Transformación'),
   chapo=("En <strong>2018</strong>, Andrés Manuel López Obrador arrive au pouvoir en promettant une « <strong>Quatrième Transformation</strong> », après l'indépendance, la Réforme et la Révolution. Aides sociales, hausse du salaire minimum, grands chantiers et réforme des juges : le projet, poursuivi par <strong>Claudia Sheinbaum</strong> depuis 2024, divise entre défense du peuple et inquiétude pour les contre-pouvoirs.",
          "En <strong>2018</strong>, Andrés Manuel López Obrador llega al poder prometiendo una «<strong>Cuarta Transformación</strong>», tras la Independencia, la Reforma y la Revolución. Ayudas sociales, subida del salario mínimo, grandes obras y reforma judicial: el proyecto, continuado desde 2024 por <strong>Claudia Sheinbaum</strong>, divide entre la defensa del pueblo y la preocupación por los contrapesos."),
   quote=("« Pour le bien de tous, les pauvres <span style=\"white-space: nowrap\">d'abord. »</span>",

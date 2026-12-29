@@ -14,7 +14,7 @@ META = dict(fichier='les-liens-avec-l-amerique-latine', langue='espagnol', dossi
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 25', 'Civilización hispánica · España · Ficha 25'),
-  h1=("L'Espagne et<br>l'Amérique<br>latine", 'España y<br>América<br>Latina'),
+  h1=("L'Espagne<br>et l'Amérique latine", 'España<br>y América Latina'),
   chapo=("Une langue, une histoire coloniale, des millions de <strong>migrants</strong> et des capitaux : l'Espagne et l'Amérique latine sont liées comme peu d'espaces le sont. Les sommets <strong>ibéro-américains</strong> organisent ce dialogue depuis 1991. Mais les divergences idéologiques, la mémoire de la <strong>conquête</strong> et la montée de nouvelles puissances mettent la relation à l'épreuve.",
          "Una lengua, una historia colonial, millones de <strong>migrantes</strong> y capitales: España y América Latina están unidas como pocos espacios del mundo. Las cumbres <strong>iberoamericanas</strong> organizan este diálogo desde 1991. Pero las divergencias ideológicas, la memoria de la <strong>conquista</strong> y el peso de nuevas potencias ponen la relación a prueba."),
   quote=("« L'Espagne ne se comprendrait pas sans <span style=\"white-space: nowrap\">l'Ibéro-Amérique. »</span>",

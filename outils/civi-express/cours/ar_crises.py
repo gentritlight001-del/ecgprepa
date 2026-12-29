@@ -13,7 +13,7 @@ META = dict(C.META, fichier='les-crises-la-dette-et-la-pauvrete', fil=('Argentin
 
 HERO = dict(C.HERO, h1size=50,
   kick=('Civilisation hispanophone · Argentine · Fiche 03', 'Civilización hispánica · Argentina · Ficha 03'),
-  h1=('Les crises,<br>la dette<br>et la pauvreté', 'Las crisis,<br>la deuda<br>y la pobreza'),
+  h1=('Les crises, la dette<br>et la pauvreté', 'Las crisis, la deuda<br>y la pobreza'),
   chapo=("Riche en terres et en ressources, l'Argentine retombe sans cesse dans la crise : <strong>inflation</strong>, défauts de paiement, recours au <strong>FMI</strong>. En <strong>2001</strong>, le système s'effondre. La <strong>pauvreté</strong> monte à chaque choc et les quartiers populaires s'organisent.", 'Rica en tierras y recursos, Argentina vuelve una y otra vez a la crisis: <strong>inflación</strong>, impagos, recurso al <strong>FMI</strong>. En <strong>2001</strong>, el sistema se derrumba. La <strong>pobreza</strong> sube con cada golpe y los barrios populares se organizan.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(('Un cycle', 'Un ciclo'), ('Manque de dollars, inflation et dette reviennent.', 'La falta de dólares, la inflación y la deuda regresan.')), (('2001', '2001'), ('Le gel des dépôts et cinq présidents marquent la mémoire.', 'El corralito y cinco presidentes marcan la memoria.')), (('La pauvreté', 'La pobreza'), ('Elle grimpe à chaque crise et frappe surtout les enfants.', 'Sube con cada crisis y golpea sobre todo a los niños.'))]),
 )

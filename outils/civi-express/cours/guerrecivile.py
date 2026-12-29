@@ -14,7 +14,7 @@ META = dict(fichier='la-guerre-civile', langue='espagnol', dossier='Espagne', fi
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 02', 'Civilización hispánica · España · Ficha 02'),
-  h1=("La guerre<br>civile,<br>1936-1939", 'La guerra<br>civil,<br>1936-1939'),
+  h1=("La guerre civile,<br>1936-1939", 'La guerra civil,<br>1936-1939'),
   chapo=("En <strong>juillet 1936</strong>, une partie de l'armée se soulève contre la <strong>République</strong>. Le coup d'État échoue dans la moitié du pays et devient une guerre de près de trois ans, où l'Europe fasciste, l'Union soviétique et des volontaires du monde entier s'affrontent. La victoire du général <strong>Franco</strong> installe une dictature de près de quarante ans, et le souvenir des <strong>deux Espagne</strong> pèse encore sur la vie politique.",
          "En <strong>julio de 1936</strong>, parte del ejército se subleva contra la <strong>República</strong>. El golpe fracasa en media España y se convierte en una guerra de casi tres años, en la que se enfrentan la Europa fascista, la Unión Soviética y voluntarios de todo el mundo. La victoria del general <strong>Franco</strong> instaura una dictadura de casi cuarenta años, y el recuerdo de las <strong>dos Españas</strong> pesa todavía en la vida política."),
   quote=("« Petit Espagnol qui viens au monde, que Dieu te garde. Une des deux Espagne <span style=\"white-space: nowrap\">doit te glacer le cœur. »</span>",

@@ -14,7 +14,7 @@ META = dict(P.META, fichier='le-petrole-la-crise-et-les-sanctions', fil=('Venezu
 
 HERO = dict(P.HERO, h1size=50,
   kick=('Civilisation hispanophone · Venezuela · Fiche 03', 'Civilización hispánica · Venezuela · Ficha 03'),
-  h1=('Le pétrole,<br>la crise<br>et les sanctions', 'El petróleo,<br>la crisis<br>y las sanciones'),
+  h1=('Le pétrole, la crise<br>et les sanctions', 'El petróleo, la crisis<br>y las sanciones'),
   chapo=("Le Venezuela possède d'immenses réserves de <strong>pétrole</strong>, qui ont financé l'État et freiné le reste de l'économie. Mauvaise gestion, chute des prix et <strong>sanctions</strong> mènent à l'effondrement et à l'<strong>hyperinflation</strong>. En 2026, le secteur rouvre sous contrôle américain.", 'Venezuela posee inmensas reservas de <strong>petróleo</strong>, que han financiado al Estado y frenado el resto de la economía. La mala gestión, la caída de los precios y las <strong>sanciones</strong> llevan al derrumbe y a la <strong>hiperinflación</strong>. En 2026, el sector se reabre bajo control estadounidense.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(('La rente', 'La renta'), ("Le pétrole nourrit l'État et étouffe l'industrie.", 'El petróleo alimenta al Estado y ahoga la industria.')), (("L'effondrement", 'El derrumbe'), ("Production, salaires et monnaie s'écroulent.", 'Se hunden la producción, los salarios y la moneda.')), (('Les sanctions', 'Las sanciones'), ("Elles pèsent sur le pétrole, puis s'assouplissent en 2026.", 'Pesan sobre el petróleo y se relajan en 2026.'))]),
 )

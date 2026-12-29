@@ -109,7 +109,7 @@ def bloc(lang):
 </div>
 <div class="kick" style="margin-top: 6px">%s</div>
 <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">%s</div>
-</header>''' % (t(h['kick']), h.get('h1size', 84), t(h['h1']), t(h['chapo']), t(h['quote']), t(h['qsrc']), h['img'], H.escape(t(h['alt'])), ('; object-position: %s' % h['pos']) if h.get('pos') else '', t(h['cap']), t(h['ess'][0]), ess))
+</header>''' % (t(h['kick']), h.get('h1size', 84), t(h['h1']).replace(' <br>', '<br>').replace('<br>', ' <br>'), t(h['chapo']), t(h['quote']), t(h['qsrc']), h['img'], H.escape(t(h['alt'])), ('; object-position: %s' % h['pos']) if h.get('pos') else '', t(h['cap']), t(h['ess'][0]), ess))
     for n, c in enumerate(CHAPS, 1):
         main = ''
         for k, (st, txt) in enumerate(c['subs'], 1):
@@ -166,7 +166,7 @@ assert '—' not in fr + en
 # --- assemblage à partir du modèle du 11-Septembre
 head_style = re.search(r'<style>.*?</style>', MOD, re.S).group(0)
 if '.cc .gy{' not in head_style:
-    head_style = head_style.replace('</style>', '''@media (max-width:760px){.cc h1.h1l{font-size:36px!important}}
+    head_style = head_style.replace('</style>', '''@media (max-width:760px){.cc h1.h1l{font-size:36px!important}.cc h1.h1l br{display:none}}
 .cc .gy{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cc .gc{background:#f6f3ec;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .cc .gn{font:700 12px Inter,sans-serif;color:#14213d;letter-spacing:.06em;text-transform:uppercase}

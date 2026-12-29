@@ -14,7 +14,7 @@ META = dict(fichier='le-systeme-politique', langue='espagnol', dossier='Espagne'
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 06', 'Civilización hispánica · España · Ficha 06'),
-  h1=("Le système<br>politique<br>espagnol", 'El sistema<br>político<br>español'),
+  h1=("Le système politique<br>espagnol", 'El sistema político<br>español'),
   chapo=("L'Espagne est une <strong>monarchie parlementaire</strong> : le roi représente l'État, mais le pouvoir politique se décide au <strong>Congrès des députés</strong>. C'est lui qui fait et défait les gouvernements. Depuis que la scène politique s'est fragmentée, chaque majorité se construit par la <strong>négociation</strong>. Après les élections du 29 novembre 2026, la question de l'investiture illustre ce mécanisme.",
          "España es una <strong>monarquía parlamentaria</strong>: el rey representa al Estado, pero el poder político se decide en el <strong>Congreso de los Diputados</strong>. Es él quien forma y derriba los gobiernos. Desde que la política se ha fragmentado, cada mayoría se construye mediante la <strong>negociación</strong>. Tras las elecciones del 29 de noviembre de 2026, la investidura ilustra este mecanismo."),
   quote=("« La forme politique de l'État espagnol est la <span style=\"white-space: nowrap\">monarchie parlementaire. »</span>",

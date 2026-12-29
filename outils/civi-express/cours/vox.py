@@ -14,7 +14,7 @@ META = dict(fichier='vox-et-l-extreme-droite', langue='espagnol', dossier='Espag
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 18', 'Civilización hispánica · España · Ficha 18'),
-  h1=("Vox et<br>l'extrême<br>droite", 'Vox y la<br>extrema<br>derecha'),
+  h1=("Vox et<br>l'extrême droite", 'Vox y<br>la extrema derecha'),
   chapo=("L'Espagne passait pour une exception : le souvenir du franquisme y tenait l'<strong>extrême droite</strong> à l'écart. Né en 2013 d'une scission du PP, <strong>Vox</strong> est devenu la troisième force du pays et le partenaire de gouvernement de la droite. Centralisme, rejet de l'<strong>immigration</strong> et du féminisme : ses idées pèsent désormais sur tout le débat.",
          "España pasaba por una excepción: el recuerdo del franquismo mantenía a la <strong>extrema derecha</strong> al margen. Nacido en 2013 de una escisión del PP, <strong>Vox</strong> se ha convertido en la tercera fuerza del país y en socio de gobierno de la derecha. Centralismo, rechazo de la <strong>inmigración</strong> y del feminismo: sus ideas pesan hoy en todo el debate."),
   quote=("« L'investiture <span style=\"white-space: nowrap\">est faite. »</span>",

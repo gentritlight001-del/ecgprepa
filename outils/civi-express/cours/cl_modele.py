@@ -14,7 +14,7 @@ META = dict(M.META, fichier='le-modele-neoliberal-et-l-estallido', fil=('Chili',
 
 HERO = dict(M.HERO, h1size=50,
   kick=('Civilisation hispanophone · Chili · Fiche 02', 'Civilización hispánica · Chile · Ficha 02'),
-  h1=("Le modèle<br>néolibéral<br>et l'estallido", 'El modelo<br>neoliberal<br>y el estallido'),
+  h1=("Le modèle néolibéral<br>et l'estallido", 'El modelo neoliberal<br>y el estallido'),
   chapo=("Sous Pinochet, les <strong>Chicago Boys</strong> font du Chili un laboratoire du marché. La croissance réduit la pauvreté, mais l'école, la santé et les retraites restent très inégales. En <strong>2019</strong>, une hausse du ticket de métro déclenche l'<strong>estallido social</strong>.", 'Con Pinochet, los <strong>Chicago Boys</strong> hacen de Chile un laboratorio del mercado. El crecimiento reduce la pobreza, pero la educación, la sanidad y las pensiones siguen siendo muy desiguales. En <strong>2019</strong>, una subida del billete de metro desata el <strong>estallido social</strong>.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(('Un laboratoire', 'Un laboratorio'), ('Privatisations et ouverture transforment le pays.', 'Las privatizaciones y la apertura transforman el país.')), (('Des écarts', 'Brechas'), ('École, santé et retraites suivent le revenu.', 'Escuela, sanidad y pensiones dependen de los ingresos.')), (('2019', '2019'), ('La rue exige un nouveau pacte social.', 'La calle exige un nuevo pacto social.'))]),
 )

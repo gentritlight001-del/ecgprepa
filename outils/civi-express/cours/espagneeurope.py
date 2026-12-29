@@ -15,7 +15,7 @@ META = dict(fichier='l-espagne-et-l-union-europeenne', langue='espagnol', dossie
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 26', 'Civilización hispánica · España · Ficha 26'),
-  h1=("L'Espagne<br>et l'Union<br>européenne", 'España y<br>la Unión<br>Europea'),
+  h1=("L'Espagne et<br>l'Union européenne", 'España y<br>la Unión Europea'),
   chapo=("Sortie de la dictature, l'Espagne a vu dans l'Europe une promesse de <strong>démocratie</strong> et de prospérité. Depuis 1986, les fonds européens et l'<strong>euro</strong> ont transformé le pays, devenu l'un des membres les plus influents de l'Union. Il reste très favorable à l'Europe, mais les désaccords sur les migrations, le budget ou Gibraltar et la montée de Vox changent la donne.",
          "Recién salida de la dictadura, España vio en Europa una promesa de <strong>democracia</strong> y prosperidad. Desde 1986, los fondos europeos y el <strong>euro</strong> han transformado el país, hoy uno de los miembros más influyentes de la Unión. Sigue siendo muy europeísta, pero los desacuerdos sobre migración, presupuesto o Gibraltar y el auge de Vox cambian el panorama."),
   quote=("« L'Espagne était le problème, l'Europe la <span style=\"white-space: nowrap\">solution. »</span>",

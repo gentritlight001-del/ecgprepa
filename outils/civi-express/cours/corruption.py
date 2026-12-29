@@ -14,7 +14,7 @@ META = dict(fichier='la-corruption-politique', langue='espagnol', dossier='Espag
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 10', 'Civilización hispánica · España · Ficha 10'),
-  h1=("La<br>corruption<br>politique", 'La<br>corrupción<br>política'),
+  h1=("La corruption<br>politique", 'La corrupción<br>política'),
   chapo=("Depuis les années 1990, les affaires de <strong>corruption</strong> ont touché presque tous les partis de gouvernement, des mairies jusqu'au sommet de l'État. Elles ont renversé un gouvernement, pesé sur les élections et abîmé la <strong>confiance</strong>. Mais elles montrent aussi une <strong>justice</strong> capable de condamner des puissants, au prix de vives polémiques sur son indépendance.",
          "Desde los años noventa, los casos de <strong>corrupción</strong> han salpicado a casi todos los partidos de gobierno, desde los ayuntamientos hasta la cúpula del Estado. Han derribado un gobierno, pesado en las elecciones y dañado la <strong>confianza</strong>. Pero muestran también una <strong>justicia</strong> capaz de condenar a poderosos, entre fuertes polémicas sobre su independencia."),
   quote=("« Le pouvoir tend à corrompre et le pouvoir absolu <span style=\"white-space: nowrap\">corrompt absolument. »</span>",

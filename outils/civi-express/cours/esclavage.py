@@ -13,7 +13,7 @@ META = dict(fichier='l-esclavage-et-la-guerre-de-secession',
 
 HERO = dict(h1size=64,
   kick=('Civilisation anglophone · États-Unis · Fiche 02', 'Civilisation · United States · Fiche 02'),
-  h1=("L'esclavage et la<br>guerre de<br>Sécession", 'Slavery and<br>the Civil War'),
+  h1=("L'esclavage et<br>la guerre de Sécession", 'Slavery and<br>the Civil War'),
   chapo=("De <strong>1619</strong>, quand les premiers Africains sont débarqués en Virginie, à <strong>1865</strong>, l'esclavage façonne les États-Unis : il enrichit le Sud comme le Nord, puis il coupe le pays en deux jusqu'à la <strong>guerre de Sécession</strong>, la plus meurtrière de son histoire. La victoire du Nord abolit l'esclavage sans régler la <strong>question raciale</strong>, et le souvenir de cette guerre divise encore les Américains.",
          "From <strong>1619</strong>, when the first Africans are landed in Virginia, to <strong>1865</strong>, slavery shapes the United States: it enriches the South and the North alike, then splits the country in two until the <strong>Civil War</strong>, the deadliest in its history. The North's victory abolishes slavery without settling the <strong>racial question</strong>, and the memory of that war still divides Americans."),
   quote=("« Une maison divisée contre elle-même ne peut pas <span style=\"white-space: nowrap\">tenir debout. »</span>",

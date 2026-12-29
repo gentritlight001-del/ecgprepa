@@ -13,7 +13,7 @@ META = dict(A.META, fichier='allende-et-la-dictature-de-pinochet', fil=('Chili',
 
 HERO = dict(A.HERO, h1size=50,
   kick=('Civilisation hispanophone · Chili · Fiche 01', 'Civilización hispánica · Chile · Ficha 01'),
-  h1=('Allende et<br>la dictature<br>de Pinochet', 'Allende y<br>la dictadura<br>de Pinochet'),
+  h1=('Allende et<br>la dictature de Pinochet', 'Allende y<br>la dictadura de Pinochet'),
   chapo=("En <strong>1970</strong>, Salvador Allende veut construire le socialisme par les urnes. Le <strong>11 septembre 1973</strong>, l'armée renverse son gouvernement et installe la dictature d'<strong>Augusto Pinochet</strong> : répression, réformes libérales et une sortie par le vote en 1988.", 'En <strong>1970</strong>, Salvador Allende quiere construir el socialismo en las urnas. El <strong>11 de septiembre de 1973</strong>, el ejército derroca su gobierno e instala la dictadura de <strong>Augusto Pinochet</strong>: represión, reformas liberales y una salida por el voto en 1988.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(('Une voie légale', 'Una vía legal'), ('Allende réforme dans le cadre de la Constitution.', 'Allende reforma dentro de la Constitución.')), (("Un coup d'État", 'Un golpe de Estado'), ('Crise, polarisation et appui américain préparent la rupture.', 'La crisis, la polarización y el apoyo estadounidense preparan la ruptura.')), (('Un héritage', 'Una herencia'), ("La dictature réprime et refonde l'économie.", 'La dictadura reprime y refunda la economía.'))]),
 )

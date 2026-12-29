@@ -14,9 +14,9 @@ META = dict(fichier='l-election-presidentielle-et-le-college-electoral',
   desc=("Cours complet sur l'élection présidentielle américaine : des grands électeurs plutôt qu'un vote direct, une campagne jouée dans quelques États, "
         "les primaires et le bipartisme, le candidat élu avec moins de voix, une certification devenue fragile et les projets de réforme, avec 10 mots pour ta copie. En français et en anglais."))
 
-HERO = dict(h1size=64,
+HERO = dict(h1size=56,
   kick=('Civilisation anglophone · États-Unis · Fiche 12', 'Civilisation · United States · Fiche 12'),
-  h1=("L'élection présidentielle et le collège électoral", 'The presidential election and the Electoral College'),
+  h1=("L'élection présidentielle<br>et le collège électoral", 'The presidential election<br>and the Electoral College'),
   chapo=("Tous les quatre ans, le premier mardi après le premier lundi de novembre, les Américains votent pour un président. Mais leur bulletin ne l'élit pas directement : il désigne des <strong>grands électeurs</strong>, État par État, et c'est le candidat qui en réunit la majorité qui devient président. Cette règle, fixée en 1787 et à peine retouchée depuis, façonne la campagne, les partis et la <strong>légitimité</strong> du vainqueur.",
          "Every four years, on the first Tuesday after the first Monday in November, Americans vote for a president. But their ballot does not elect him directly: it chooses <strong>electors</strong>, state by state, and the candidate who wins a majority of them becomes president. This rule, set in 1787 and barely changed since, shapes the campaign, the parties and the <strong>legitimacy</strong> of the winner."),
   quote=("« Si le mode d'élection n'est pas parfait, il est du moins <span style=\"white-space: nowrap\">excellent. »</span>",

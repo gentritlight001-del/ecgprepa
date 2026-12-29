@@ -14,7 +14,7 @@ META = dict(fichier='le-pays-basque-et-l-eta', langue='espagnol', dossier='Espag
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 12', 'Civilización hispánica · España · Ficha 12'),
-  h1=("Le Pays<br>basque<br>et l'ETA", 'El País<br>Vasco<br>y ETA'),
+  h1=("Le Pays basque<br>et l'ETA", 'El País Vasco<br>y ETA'),
   chapo=("Née sous Franco, l'organisation <strong>ETA</strong> réclame l'indépendance par les armes. Elle tue surtout <strong>après</strong> le retour de la démocratie, alors que le Pays basque obtient une large autonomie. Vaincue par la police, la justice et le rejet de la société, elle annonce la fin de la violence en 2011, puis se <strong>dissout</strong> en 2018. La mémoire, elle, divise encore.",
          "Nacida bajo Franco, la organización <strong>ETA</strong> exige la independencia por las armas. Mata sobre todo <strong>después</strong> del regreso de la democracia, cuando el País Vasco obtiene una amplia autonomía. Derrotada por la policía, la justicia y el rechazo social, anuncia el fin de la violencia en 2011 y se <strong>disuelve</strong> en 2018. La memoria sigue dividiendo."),
   quote=("« ETA a décidé la cessation définitive <span style=\"white-space: nowrap\">de son activité armée. »</span>",

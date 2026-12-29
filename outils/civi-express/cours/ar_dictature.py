@@ -13,7 +13,7 @@ META = dict(D.META, fichier='la-dictature-les-malouines-et-la-memoire', fil=('Ar
 
 HERO = dict(D.HERO, h1size=50,
   kick=('Civilisation hispanophone · Argentine · Fiche 02', 'Civilización hispánica · Argentina · Ficha 02'),
-  h1=('La dictature,<br>les Malouines<br>et la mémoire', 'La dictadura,<br>las Malvinas<br>y la memoria'),
+  h1=('La dictature, les Malouines<br>et la mémoire', 'La dictadura, las Malvinas<br>y la memoria'),
   chapo=('De <strong>1976</strong> à 1983, une junte militaire enlève et fait disparaître des milliers de personnes. Les <strong>Mères</strong> et Grands-Mères de la place de Mai réclament la vérité, la défaite des <strong>Malouines</strong> précipite la fin, puis viennent les procès. La mémoire reste un enjeu politique.', 'De <strong>1976</strong> a 1983, una junta militar secuestra y hace desaparecer a miles de personas. Las <strong>Madres</strong> y Abuelas de Plaza de Mayo exigen la verdad, la derrota de las <strong>Malvinas</strong> precipita el final y luego llegan los juicios. La memoria sigue siendo un tema político.'),
   ess=(("L'essentiel en 3 idées", 'Lo esencial en 3 ideas'), [(("La terreur d'État", 'El terrorismo de Estado'), ('Les disparitions visent les opposants réels ou supposés.', 'Las desapariciones apuntan a opositores reales o supuestos.')), (('La guerre perdue', 'La guerra perdida'), ('Les Malouines précipitent la chute de la junte.', 'Las Malvinas precipitan la caída de la junta.')), (('La mémoire', 'La memoria'), ('Procès et places gardent le passé présent.', 'Juicios y plazas mantienen vivo el pasado.'))]),
 )

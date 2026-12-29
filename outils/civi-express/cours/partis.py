@@ -14,7 +14,7 @@ META = dict(fichier='les-partis-et-la-fragmentation-politique', langue='espagnol
 
 HERO = dict(h1size=56,
   kick=('Civilisation hispanophone · Espagne · Fiche 09', 'Civilización hispánica · España · Ficha 09'),
-  h1=("Partis et<br>fragmentation<br>politique", 'Partidos y<br>fragmentación<br>política'),
+  h1=("Partis et<br>fragmentation politique", 'Partidos y<br>fragmentación política'),
   chapo=("Pendant trente ans, l'Espagne a alterné entre le <strong>PSOE</strong> et le <strong>PP</strong>. La crise de 2008 et les affaires ont fait éclater ce <strong>bipartisme</strong> : Podemos, Ciudadanos puis <strong>Vox</strong> sont entrés au Parlement. Les gouvernements de coalition et les alliances avec les partis territoriaux sont devenus la règle. En 2026, la droite l'emporte, et un nouveau cycle commence.",
          "Durante treinta años, España alternó entre el <strong>PSOE</strong> y el <strong>PP</strong>. La crisis de 2008 y la corrupción hicieron estallar ese <strong>bipartidismo</strong>: Podemos, Ciudadanos y después <strong>Vox</strong> entraron en el Parlamento. Los gobiernos de coalición y los pactos con partidos territoriales se volvieron la norma. En 2026 gana la derecha y empieza un nuevo ciclo."),
   quote=("« Ils ne nous <span style=\"white-space: nowrap\">représentent pas ! »</span>",

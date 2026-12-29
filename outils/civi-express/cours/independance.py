@@ -13,7 +13,7 @@ META = dict(fichier='l-independance-et-les-peres-fondateurs',
 
 HERO = dict(h1size=64,
   kick=('Civilisation anglophone · États-Unis · Fiche 01', 'Civilisation · United States · Fiche 01'),
-  h1=("L'indépendance<br>et les Pères<br>fondateurs", 'Independence<br>and the Founding<br>Fathers'),
+  h1=("L'indépendance et<br>les Pères fondateurs", 'Independence and<br>the Founding Fathers'),
   chapo=("Entre <strong>1763 et 1791</strong>, treize colonies britanniques rompent avec leur roi, gagnent une guerre de huit ans et inventent un régime sans équivalent : une <strong>république</strong> fondée sur des droits et sur le <strong>consentement</strong> des citoyens. Les hommes qui mènent cette rupture, les <strong>Pères fondateurs</strong>, sont à la fois des héros et des figures contestées : tous les camps politiques les invoquent encore.",
          "Between <strong>1763 and 1791</strong>, thirteen British colonies break with their king, win an eight-year war and invent an unprecedented regime: a <strong>republic</strong> founded on rights and on the <strong>consent</strong> of its citizens. The men who lead this break, the <strong>Founding Fathers</strong>, are both heroes and contested figures: every political camp still invokes them."),
   quote=("« Nous avons le pouvoir de recommencer <span style=\"white-space: nowrap\">le monde. »</span>",

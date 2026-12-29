@@ -14,7 +14,7 @@ META = dict(fichier='le-feminisme-et-les-violences-de-genre', langue='espagnol',
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 17', 'Civilización hispánica · España · Ficha 17'),
-  h1=("Féminisme<br>et violences<br>de genre", 'Feminismo<br>y violencia<br>de género'),
+  h1=("Féminisme<br>et violences de genre", 'Feminismo<br>y violencia de género'),
   chapo=("En un siècle, les Espagnoles sont passées de la <strong>tutelle</strong> du mari à l'un des cadres juridiques les plus complets d'Europe. La loi de 2004 contre la violence de genre et la grève féministe de 2018 ont fait de l'Espagne une <strong>référence</strong>. Mais le mouvement s'est divisé, et l'extrême droite conteste ces acquis. La <strong>violence</strong>, elle, continue de tuer.",
          "En un siglo, las españolas han pasado de la <strong>tutela</strong> del marido a uno de los marcos jurídicos más completos de Europa. La ley de 2004 contra la violencia de género y la huelga feminista de 2018 hicieron de España un <strong>referente</strong>. Pero el movimiento se ha dividido y la extrema derecha cuestiona estas conquistas. La <strong>violencia</strong>, por su parte, sigue matando."),
   quote=("« Si nous nous arrêtons, <span style=\"white-space: nowrap\">le monde s'arrête. »</span>",

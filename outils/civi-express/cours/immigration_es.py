@@ -15,7 +15,7 @@ META = dict(fichier='l-immigration', langue='espagnol', dossier='Espagne', fil=(
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 15', 'Civilización hispánica · España · Ficha 15'),
-  h1=("L'immigration<br>en<br>Espagne", 'La inmigración<br>en<br>España'),
+  h1=("L'immigration<br>en Espagne", 'La inmigración<br>en España'),
   chapo=("En quelques décennies, l'Espagne est passée d'un pays d'<strong>émigrants</strong> à l'une des premières terres d'accueil d'Europe. L'immigration fait tourner des secteurs entiers et freine le <strong>vieillissement</strong>. Elle est aussi devenue un sujet politique de premier plan, entre besoin de <strong>main-d'œuvre</strong>, intégration et demandes de fermeté.",
          "En pocas décadas, España ha pasado de ser un país de <strong>emigrantes</strong> a una de las principales tierras de acogida de Europa. La inmigración mueve sectores enteros y frena el <strong>envejecimiento</strong>. También se ha convertido en un tema político de primer orden, entre la necesidad de <strong>mano de obra</strong>, la integración y las demandas de firmeza."),
   quote=("« Nous voulions de la <span style=\"white-space: nowrap\">main-d'œuvre</span>, et ce sont des êtres <span style=\"white-space: nowrap\">humains qui sont venus. »</span>",

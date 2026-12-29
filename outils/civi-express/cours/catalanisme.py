@@ -14,7 +14,7 @@ META = dict(fichier='le-nationalisme-catalan', langue='espagnol', dossier='Espag
 
 HERO = dict(h1size=64,
   kick=('Civilisation hispanophone · Espagne · Fiche 11', 'Civilización hispánica · España · Ficha 11'),
-  h1=("Le<br>nationalisme<br>catalan", 'El<br>nacionalismo<br>catalán'),
+  h1=("Le nationalisme<br>catalan", 'El nacionalismo<br>catalán'),
   chapo=("Né d'une renaissance <strong>culturelle</strong> au XIXe siècle, le catalanisme a longtemps réclamé de l'<strong>autonomie</strong> plus que l'indépendance. Après 2010, il bascule : un référendum interdit, une déclaration d'indépendance, des dirigeants en prison ou en exil. L'<strong>amnistie</strong> de 2024 a refermé la crise judiciaire. La question politique, elle, reste <strong>ouverte</strong>.",
          "Nacido de un renacimiento <strong>cultural</strong> en el siglo XIX, el catalanismo pidió durante mucho tiempo <strong>autonomía</strong> más que independencia. A partir de 2010 da un vuelco: un referéndum prohibido, una declaración de independencia, dirigentes en la cárcel o en el exilio. La <strong>amnistía</strong> de 2024 cerró la crisis judicial. La cuestión política sigue <strong>abierta</strong>."),
   quote=("« Citoyens de Catalogne : <span style=\"white-space: nowrap\">je suis là ! »</span>",
