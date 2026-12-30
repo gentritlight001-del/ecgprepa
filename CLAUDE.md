@@ -1256,7 +1256,7 @@ minutes**. Un schéma, pas une carte.
   `flashcards/synchro.js`. Une grande carte par langue choisie par l'élève (`ECGMesLangues` ; sans choix, les trois et le panneau
   « Quelles langues étudies-tu ? »), les autres en lignes pointillées « voir quand même ». Carte : photo en haut (1re année : le
   texte du jour, `.ci-jour` de l'index de la langue ; 2e année : le **grand sujet de l'année le plus récent**, premier `.cx-sujet`
-  de l'index de civilisation, sauf `UNE` en tête du script, à changer quand un sujet plus récent arrive ; la carte en montre la photo et le titre mais **mène à la liste des grands sujets** `index.html#sujets`, pour les trois langues, choix du propriétaire du 19 décembre 2026), « Reprendre ma leçon / ma
+  de l'index de civilisation, sauf `UNE` en tête du script, les sujets **choisis par le propriétaire** (30 décembre 2026 : « Le Royaume-Désuni » en anglais, « L'Amérique latine et le climat » en espagnol), à ne changer que sur sa demande ; la carte en montre la photo et le titre mais **mène à la liste des grands sujets** `index.html#sujets`, pour les trois langues, choix du propriétaire du 19 décembre 2026), « Reprendre ma leçon / ma
   fiche » (sinon « Pour commencer » leçon 01, ou « Commencer ici » : 1re fiche du 1er pays, gratuite), puis 1re année : les 3 leçons
   suivantes ; 2e année : tuiles des pays au drapeau atténué (`.cx-tuile` de l'index) ; enfin deux accès (thème du jour et
   flashcards ; grands sujets `#sujets` et flashcards). En bas : « Au quotidien » (1re) ou « L'actualité de mes langues » (2e).
@@ -2344,7 +2344,7 @@ propriétaire (règle « maquette d'abord », section 1).
     ne pas modifier la page à la main), en tête de `SUJETS`. À actualiser : bilans et niveau du fleuve Paraguay, pic d'El Niño (janvier 2027),
     rationnement en Colombie, canal de Panama. De mémoire, à revérifier : COP30 à Belém en 2025, vote du Yasuní en 2023.
     **Dixième grand sujet, « L'Amérique latine face au crime organisé »** (29 décembre 2026) : `sujets/l-amerique-latine-face-au-crime-organise.html`,
-    `bati.py crime_al`, en tête de `SUJETS` ; il ne refait pas « La tentation Bukele ». À actualiser : homicides (bilan InSight Crime de 2026 vers mars 2027),
+    `bati.py crime_al`, rangé avant-dernier dans `SUJETS` (choix du propriétaire, 30 décembre 2026) ; il ne refait pas « La tentation Bukele ». À actualiser : homicides (bilan InSight Crime de 2026 vers mars 2027),
     frappes américaines en mer, menace de Trump sur le Mexique. De mémoire : moyenne mondiale d'environ 6 homicides pour 100 000, Villavicencio (2023),
     Miguel Uribe (2025), plus de 100 000 disparus au Mexique, armes des cartels venues des États-Unis.
     `outils/civi-express/espagnol.py`, puis `pages.py espagnol`. Faits écrits de mémoire (histoire du chavisme, de Cuba, du Salvador, de la
