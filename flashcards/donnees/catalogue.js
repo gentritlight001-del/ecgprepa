@@ -1234,6 +1234,55 @@ window.ECG_FC_CATALOGUE = [
   "v": "71fab04ff5"
  },
  {
+  "id": "philo1-ch3",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 3,
+  "type": "cours",
+  "titre": "Sciences exactes et sciences de l'homme",
+  "court": "Chapitre 3",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre3.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-3.webp",
+  "photo": "premiere_annee/philosophie/images/c3-planetaire.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · La science devient démonstration : des Grecs au Moyen Âge",
+    "n": 10,
+    "img": "premiere_annee/philosophie/images/c3-archimede.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · La révolution scientifique : la nature écrite en mathématiques",
+    "n": 10,
+    "img": "premiere_annee/philosophie/images/c3-galilee-inquisition.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Les sciences se constituent une à une",
+    "n": 7,
+    "img": "premiere_annee/philosophie/images/c3-lavoisier.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Les sciences de l'homme : un objet pas comme les autres",
+    "n": 9,
+    "img": "premiere_annee/philosophie/images/c3-salpetriere.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · Qu'est-ce qu'une science ? Les crises et les critères",
+    "n": 8,
+    "img": "premiere_annee/philosophie/images/c3-solvay.webp"
+   }
+  ],
+  "n": 44,
+  "v": "aebfc22d6d"
+ },
+ {
   "id": "philo1-ch4",
   "matiere": "philo",
   "annee": 1,
@@ -1281,6 +1330,55 @@ window.ECG_FC_CATALOGUE = [
   ],
   "n": 47,
   "v": "e782554f6c"
+ },
+ {
+  "id": "philo1-ch5",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 5,
+  "type": "cours",
+  "titre": "La société, le droit et l'État modernes",
+  "court": "Chapitre 5",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre5.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-5.webp",
+  "photo": "deuxieme_annee/philosophie/images/etat-serment.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Fonder le pouvoir : d'un ordre reçu à un ordre fait",
+    "n": 11,
+    "img": "deuxieme_annee/philosophie/images/etat-lorenzetti.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · Le contrat social : pourquoi consentir à obéir ?",
+    "n": 13,
+    "img": "deuxieme_annee/philosophie/images/etat-leviathan.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Limiter le pouvoir, même celui du peuple",
+    "n": 14,
+    "img": "premiere_annee/philosophie/images/c5-declaration.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · La société contre l'illusion du droit ?",
+    "n": 10,
+    "img": "deuxieme_annee/philosophie/images/justice-wagon.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · L'État au XXe siècle : détruire et protéger",
+    "n": 11,
+    "img": "premiere_annee/philosophie/images/c5-roosevelt.webp"
+   }
+  ],
+  "n": 59,
+  "v": "0020ea6466"
  },
  {
   "id": "philo2-ch6",
