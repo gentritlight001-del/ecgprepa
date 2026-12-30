@@ -1185,6 +1185,55 @@ window.ECG_FC_CATALOGUE = [
   "v": "c5999f97bf"
  },
  {
+  "id": "philo1-ch2",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 2,
+  "type": "cours",
+  "titre": "Judaïsme, christianisme et islam",
+  "court": "Chapitre 2",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre2.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-2.webp",
+  "photo": "premiere_annee/philosophie/images/c2-jerusalem.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Le judaïsme : un Dieu unique, une Loi, une histoire",
+    "n": 11,
+    "img": "premiere_annee/philosophie/images/c2-moise.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · Le christianisme : l'amour, la personne, l'intériorité",
+    "n": 9,
+    "img": "premiere_annee/philosophie/images/c2-fils-prodigue.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · L'islam : la Loi, la raison et la transmission du savoir",
+    "n": 9,
+    "img": "premiere_annee/philosophie/images/c2-bibliotheque.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · La foi et la raison : le grand débat",
+    "n": 7,
+    "img": "premiere_annee/philosophie/images/c2-triomphe-thomas.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · Critiquer et hériter : la sécularisation",
+    "n": 9,
+    "img": "premiere_annee/philosophie/images/c2-abbaye.webp"
+   }
+  ],
+  "n": 45,
+  "v": "71fab04ff5"
+ },
+ {
   "id": "philo1-ch4",
   "matiere": "philo",
   "annee": 1,
