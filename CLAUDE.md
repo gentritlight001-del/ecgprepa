@@ -677,6 +677,9 @@ page pays ou région :
   (demande du propriétaire) : chaque définition, auteur, liste ou schéma est amené par une phrase qui le relie à ce qui
   précède, et un schéma s'explique de lui-même (pas de cases posées côte à côte sans lien). Listes d'auteurs : couverture du
   livre quand il y en a une, sinon portrait.
+- Chapitre 2 (`chapitre2.html`, 30 décembre 2026, vert profond `#1f5e4b`), même gabarit, cinq parties (judaïsme, christianisme,
+  islam, foi et raison, sécularisation), deux schémas (`.temps` : cycle et ligne ; `.foi` : trois réponses), portraits d'Al-Kindi et
+  d'Al-Farabi et couvertures de Feuerbach, Marx, Nietzsche et Freud fournis par le propriétaire.
 - **Mode focus « Les mots, les auteurs, les œuvres »**, même format que les cours d'Humanité : contenu dans
   `outils/focus-philo/<chapitre>.py`, posé par `python3 outils/focus-philo/generer.py <chapitre>`, feuille
   `premiere_annee/philosophie/focus.css` (ne pas modifier la section `#focus` dans la page). Les « œuvres » sont des images du
