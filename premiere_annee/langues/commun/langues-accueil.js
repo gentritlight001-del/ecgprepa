@@ -12,8 +12,8 @@
   var ANNEE = document.body.getAttribute('data-annee') === '2' ? 2 : 1;
   var R = '../../';
   var CLE = 'ecg-langues-reprendre';
-  /* Grand sujet affiché en haut de la carte (2e année) : le plus récent. Par défaut, le premier du carrousel de l'index. */
-  var UNE = { anglais: 'sujets/les-midterms-2026.html' };
+  /* Grand sujet affiché en haut de la carte (2e année), choisi par le propriétaire. Sinon, le premier du carrousel de l'index. */
+  var UNE = { anglais: 'sujets/le-royaume-desuni.html', espagnol: 'sujets/l-amerique-latine-face-au-climat.html' };
   var INFO = {
     anglais: { nom: 'Anglais', natif: 'English', lang: 'en', c: '#6c8cff', cb: '#6c8cff', ci: '#0a0a0b' },
     espagnol: { nom: 'Espagnol', natif: 'Español', lang: 'es', c: '#ef5a5f', cb: '#c2333a', ci: '#ffffff' },

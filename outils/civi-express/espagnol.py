@@ -300,7 +300,6 @@ IMAGES = {
 }
 # (adresse relative à espagnol/, étiquette, titre, description, image, couleur)
 SUJETS = [
-    ('l-amerique-latine-face-au-crime-organise', 'CRIME', 'L’Amérique latine face au crime', 'Cartels, extorsion, or illégal : un pouvoir qui défie les États.', ACT + 'mx-chapo-isidro-arrestation-2026.webp', '#d9738c'),
     ('l-amerique-latine-face-au-climat', 'CLIMAT', 'L’Amérique latine et le climat', 'El Niño, inondations, sécheresses : un continent à l’épreuve.', ACT + 'equateur-paraguay-el-nino-inondations-2026.webp', '#4fb59a'),
     ('les-legislatives-du-29-n', 'ÉLECTION', 'Les législatives du 29-N', 'La droite gagne, Feijóo a besoin de Vox pour gouverner.', ACT + 'espagne-elections-legislatives-29n-droite-majorite-2026.webp', '#e0525f'),
     ('la-droitisation-de-l-amerique-latine', 'POLITIQUE', 'La droitisation de l’Amérique latine', 'Milei, Kast, De la Espriella : pourquoi la droite gagne partout.', ACT + 'chili-escudo-americas.webp', '#6c9be0'),
@@ -309,9 +308,10 @@ SUJETS = [
     ('la-tentation-bukele', 'SÉCURITÉ', 'La tentation Bukele', 'Le modèle sécuritaire du Salvador et ses imitateurs.', ACT + 'salvador-juicio-masivo-barrio-18-cecot-2026.webp', '#9aa6b8'),
     ('la-crise-du-logement-en-espagne', 'SOCIÉTÉ', 'La crise du logement en Espagne', 'Loyers, tourisme, fonds : pourquoi se loger est devenu si dur.', 'sujets/images/logement-pah-pancarte.webp', '#d77bb0'),
     ('cuba-a-bout-de-souffle', 'CRISE', 'Cuba à bout de souffle', 'Coupures, pénuries, exode : un régime en panne.', ACT + 'cuba-sanctions-petrole-materiel-militaire-2026.webp', '#e68a4a'),
+    ('l-amerique-latine-face-au-crime-organise', 'CRIME', 'L’Amérique latine face au crime', 'Cartels, extorsion, or illégal : un pouvoir qui défie les États.', ACT + 'mx-chapo-isidro-arrestation-2026.webp', '#d9738c'),
     ('l-amerique-latine-face-a-trump', 'DIPLOMATIE', 'L’Amérique latine face à Trump', 'Force, droits de douane, alliés : le retour de la doctrine Monroe.', ACT + 'perou-escudo-americas.webp', '#b58ae0'),
 ]
-SUJ_PAYS = {('es', 'Institutions'): [2], ('es', 'Société'): [7, 4], ('ve', 'Pouvoir et opposition'): [5], ('sv', 'Violence et pouvoir'): [6], ('cu', 'Régime et société'): [8]}
+SUJ_PAYS = {('es', 'Institutions'): [1], ('es', 'Société'): [6, 3], ('ve', 'Pouvoir et opposition'): [4], ('sv', 'Violence et pouvoir'): [5], ('cu', 'Régime et société'): [7]}
 
 
 def donnees():

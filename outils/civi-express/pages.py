@@ -85,7 +85,7 @@ CADRAGE_EN = CADRAGE = {('uk', 35): '50% 15%', ('us', 7): '50% 0%', ('us', 18): 
 # revient sous l'angle des événements de 2026 (cyberattaques, data centers, mineurs), pas de la régulation ni de la course (fiches de pays).
 # Le plus récent en premier (« Le Royaume-Désuni », 29 décembre 2026). Les 4 sujets ajoutés le 19 décembre 2026 sont à écrire (cartes data-avenir).
 SUJETS_EN = SUJETS = [
-    ('le-royaume-desuni', 'ENJEU', 'Le Royaume-Désuni', 'Écosse, Galles, Irlande du Nord : l’Union peut-elle tenir ?', ACT + 'uk-first-ministers-independence-cardiff-2026.webp', '#e77fb0'),
+    ('le-royaume-desuni', 'ENJEU', 'Le Royaume-Désuni', 'Écosse, Galles, Irlande du Nord : l’Union peut-elle tenir ?', 'royaume-uni/images/ecosse-rassemblement-glasgow-2019-2.webp', '#e77fb0'),
     ('les-midterms-2026', 'ÉLECTION', 'Les midterms 2026', 'Les enjeux du scrutin du 3 novembre pour le Congrès.', ACT + 'us-midterms-democrats-congress-2026.webp', '#b58ae0'),
     ('l-ia-sous-pression', 'ENJEU', 'L’IA sous pression', 'Cyberattaques, data centers, mineurs : quand l’IA inquiète.', ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp', '#8fd16a'),
     ('le-canada-de-carney-face-a-trump', 'ENJEU', 'Le Canada de Carney face à Trump', 'Libre-échange, nouvelle diplomatie, Alberta : comment le Canada se redéfinit.', ACT + 'canada-carney-trump-apec-shenzhen-accord-commercial-2026.webp', '#5fb0e8'),
