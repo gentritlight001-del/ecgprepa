@@ -673,6 +673,10 @@ page pays ou région :
   titre en entier ; dans les listes d'auteurs, **la couverture du livre à la place du pictogramme** (`img.ref-cover.ref-livre`) ;
   frise en colonnes compacte (`ol.chrono`, la frise verticale a été refusée : « ça prend trop de place ») ; un schéma se place
   sous l'auteur qu'il illustre, avec sa lecture en quelques étapes (`figure.schw-ecart`, dessin à part pour les écrans étroits).
+- Chapitre 1 (`chapitre1.html`, 30 décembre 2026, terre cuite `#97461d`), sur le même gabarit. **Enchaînements fluides**
+  (demande du propriétaire) : chaque définition, auteur, liste ou schéma est amené par une phrase qui le relie à ce qui
+  précède, et un schéma s'explique de lui-même (pas de cases posées côte à côte sans lien). Listes d'auteurs : couverture du
+  livre quand il y en a une, sinon portrait.
 - **Mode focus « Les mots, les auteurs, les œuvres »**, même format que les cours d'Humanité : contenu dans
   `outils/focus-philo/<chapitre>.py`, posé par `python3 outils/focus-philo/generer.py <chapitre>`, feuille
   `premiere_annee/philosophie/focus.css` (ne pas modifier la section `#focus` dans la page). Les « œuvres » sont des images du

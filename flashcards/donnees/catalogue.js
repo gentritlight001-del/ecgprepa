@@ -1136,6 +1136,55 @@ window.ECG_FC_CATALOGUE = [
   "v": "8e4c77fde6"
  },
  {
+  "id": "philo1-ch1",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 1,
+  "type": "cours",
+  "titre": "L'héritage de la pensée grecque et latine",
+  "court": "Chapitre 1",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre1.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-1.webp",
+  "photo": "premiere_annee/philosophie/images/c1-ecole-athenes.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Du mythe à la raison : la naissance de la pensée grecque",
+    "n": 10,
+    "img": "premiere_annee/philosophie/images/c1-ulysse.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · La cité : la politique, la parole et le théâtre",
+    "n": 8,
+    "img": "premiere_annee/philosophie/images/c1-oedipe.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Chercher le vrai et le bien : Socrate, Platon, Aristote",
+    "n": 9,
+    "img": "premiere_annee/philosophie/images/c1-caverne.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Vivre en sage : épicuriens, stoïciens, sceptiques",
+    "n": 7,
+    "img": "premiere_annee/philosophie/images/c1-hercule.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · Rome et la transmission : un héritage vivant",
+    "n": 10,
+    "img": "premiere_annee/philosophie/images/c1-ciceron-catilina.webp"
+   }
+  ],
+  "n": 44,
+  "v": "c5999f97bf"
+ },
+ {
   "id": "philo1-ch4",
   "matiere": "philo",
   "annee": 1,
