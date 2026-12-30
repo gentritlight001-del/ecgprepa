@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "Japon",
+"titre": "Japon : le yen tombe à son plus bas niveau face au dollar depuis juillet, Tokyo sur ses gardes",
+"url": "actualites/monde/articles/japon-yen-plus-bas-juillet-dollar-2026.html",
+"image": "actualites/monde/images/japon-yen-plus-bas-juillet-dollar-2026.webp",
+"date": "2026-12-30T09:40:15+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Gaza",
 "titre": "Gaza : 75 000 morts depuis octobre 2023, selon le ministère de la Santé du territoire",
 "url": "actualites/monde/articles/gaza-bilan-75000-morts-ministere-sante-2026.html",
@@ -1245,15 +1254,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/monde/articles/inde-nepal-shah-modi-iit-campus-2026.html",
 "image": "actualites/monde/images/inde-nepal-shah-modi-iit-campus-2026.webp",
 "date": "2026-11-23T21:15:25+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Monde",
-"titre": "COP31 : la conférence sur le climat s'achève sans accord, bloquée sur les énergies fossiles",
-"url": "actualites/monde/articles/cop31-antalya-echec-energies-fossiles-2026.html",
-"image": "actualites/monde/images/cop31-antalya-echec-energies-fossiles-2026.webp",
-"date": "2026-11-23T18:29:49+00:00"
 },
 {
 "t": "en",
