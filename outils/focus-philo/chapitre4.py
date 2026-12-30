@@ -12,7 +12,7 @@ IMAGES = {
     'heidegger': '../../deuxieme_annee/philosophie/images/focus-heidegger.webp',
     'jonas': '../../deuxieme_annee/philosophie/images/focus-jonas.webp',
     'bergson': '../../deuxieme_annee/philosophie/images/focus-bergson.webp',
-    'anders': 'images/livre-anders.webp',
+    'anders': 'images/focus-anders.webp',
     'frontispice': 'images/bacon-novum-organum.webp',
     'wright': 'images/wright-pompe-a-air.webp',
     'coalbrookdale': 'images/coalbrookdale.webp',
@@ -40,7 +40,7 @@ QUESTIONS=[
  ("La technique peut-elle se retourner contre l'homme ?","Oui, quand elle cesse d'être un outil et que les moyens commandent les fins.",[
   ('adorno','50% 25%',"Adorno et Horkheimer","Dialectique de la raison, 1944","La raison peut dominer au lieu de libérer.","Voulant libérer l'homme, les Lumières ont réduit la raison à un *instrument de domination*. La *raison instrumentale* calcule les moyens sans juger la fin : elle organise un transport de déportés comme un transport de marchandises.","« La terre entièrement éclairée resplendit sous le signe d'une triomphante calamité. »"),
   ('heidegger','50% 25%',"Martin Heidegger","La Question de la technique, 1953","La technique change notre regard.","Elle n'est pas un simple outil mais une manière de voir le monde, l'*arraisonnement* : tout devient un *stock disponible*, à exploiter. Le Rhin n'est plus un fleuve, mais un fournisseur d'énergie.","L'essence de la technique n'est « rien de technique »."),
-  ('anders','50% 10%',"Günther Anders","L'Obsolescence de l'homme, 1956","Nous fabriquons plus que nous n'imaginons.","Nos produits, la bombe ou les machines, dépassent notre capacité à les imaginer et à en répondre : c'est le *décalage prométhéen*. Devant la perfection de ses machines, l'homme éprouve une *honte prométhéenne*.","On peut tuer des dizaines de milliers de personnes sans pouvoir se représenter autant de morts."),
+  ('anders','50% 35%',"Günther Anders","L'Obsolescence de l'homme, 1956","Nous fabriquons plus que nous n'imaginons.","Nos produits, la bombe ou les machines, dépassent notre capacité à les imaginer et à en répondre : c'est le *décalage prométhéen*. Devant la perfection de ses machines, l'homme éprouve une *honte prométhéenne*.","On peut tuer des dizaines de milliers de personnes sans pouvoir se représenter autant de morts."),
  ]),
  ("Comment garder la maîtrise de notre puissance ?","En répondant de ses effets, et en lui donnant des fins.",[
   ('jonas','50% 25%',"Hans Jonas","Le Principe responsabilité, 1979","Répondre de l'avenir.","La technique peut détruire la vie sur Terre, et ses effets atteignent les *générations futures*. Quand ils sont incertains, il faut donner la priorité au pronostic de malheur : c'est l'*heuristique de la peur*.","« Agis de façon que les effets de ton action soient compatibles avec la permanence d'une vie authentiquement humaine sur Terre. »"),
