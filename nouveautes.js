@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "Gaza",
+"titre": "Gaza : 75 000 morts depuis octobre 2023, selon le ministère de la Santé du territoire",
+"url": "actualites/monde/articles/gaza-bilan-75000-morts-ministere-sante-2026.html",
+"image": "actualites/monde/images/gaza-bilan-75000-morts-ministere-sante-2026.webp",
+"date": "2026-12-30T09:30:55+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Espagne",
 "titre": "Espagne : le roi propose Feijóo à la tête du gouvernement, vote attendu le 13 janvier",
 "url": "actualites/monde/articles/espagne-felipe-vi-feijoo-candidat-investiture-2026.html",
@@ -1254,15 +1263,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/us-trump-taxe-data-centers-etranger-2026.html",
 "image": "actualites/en/images/us-trump-taxe-data-centers-etranger-2026.webp",
 "date": "2026-11-23T18:23:00+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Bangladesh",
-"titre": "Bangladesh : usines fermées et arrestations à Savar",
-"url": "actualites/monde/articles/bangladesh-usines-textiles-savar-ashulia-greves-2026.html",
-"image": "actualites/monde/images/bangladesh-usines-textiles-savar-ashulia-greves-2026.webp",
-"date": "2026-11-22T08:58:22+00:00"
 },
 {
 "t": "es",
