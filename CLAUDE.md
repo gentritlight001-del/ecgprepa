@@ -680,6 +680,11 @@ page pays ou région :
 - Chapitre 2 (`chapitre2.html`, 30 décembre 2026, vert profond `#1f5e4b`), même gabarit, cinq parties (judaïsme, christianisme,
   islam, foi et raison, sécularisation), deux schémas (`.temps` : cycle et ligne ; `.foi` : trois réponses), portraits d'Al-Kindi et
   d'Al-Farabi et couvertures de Feuerbach, Marx, Nietzsche et Freud fournis par le propriétaire.
+- Chapitres 3 (`chapitre3.html`, prune `#6a2c63`) et 5 (`chapitre5.html`, carmin `#8c2332`), 30 décembre 2026. Retours du
+  propriétaire à suivre : **des auteurs qui se suivent restent dans un seul bloc `.ref-list`, le lien passe dans le texte de
+  chacun** (fiche, phrase, fiche, phrase : refusé) ; un chapitre n'est pas une file de résumés d'auteurs (le premier jet du 5 a
+  été jugé mou) : une question qui tient le tout, des auteurs qui s'objectent, des arguments, des exemples à réutiliser en copie,
+  des face-à-face (`.compare-box`) et des tensions à la fin.
 - **Mode focus « Les mots, les auteurs, les œuvres »**, même format que les cours d'Humanité : contenu dans
   `outils/focus-philo/<chapitre>.py`, posé par `python3 outils/focus-philo/generer.py <chapitre>`, feuille
   `premiere_annee/philosophie/focus.css` (ne pas modifier la section `#focus` dans la page). Les « œuvres » sont des images du
