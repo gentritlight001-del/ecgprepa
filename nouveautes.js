@@ -1,6 +1,15 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "es",
+"rubrique": "Actu Espagnol",
+"meta": "Espagne",
+"titre": "Espagne : 52 femmes tuées en 2026, la violence machiste au cœur de l'alternance",
+"url": "actualites/es/articles/espagne-violence-machiste-bilan-2026.html",
+"image": "actualites/es/images/espagne-violence-machiste-bilan-2026.webp",
+"date": "2026-12-31T13:51:14+00:00"
+},
+{
 "t": "monde",
 "rubrique": "Actu Monde",
 "meta": "Japon",
@@ -1580,15 +1589,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/es/articles/venezuela-pdvsa-exxonmobil-memorandum-2026.html",
 "image": "actualites/es/images/venezuela-pdvsa-exxonmobil-memorandum-2026.webp",
 "date": "2026-11-10T19:43:02+00:00"
-},
-{
-"t": "es",
-"rubrique": "Actu Espagnol",
-"meta": "Cuba",
-"titre": "Cuba : la loi 186 réduit de 27 à 21 les organismes centraux et fusionne plusieurs ministères",
-"url": "actualites/es/articles/cuba-loi-186-reforme-administration-centrale-2026.html",
-"image": "actualites/es/images/cuba-loi-186-reforme-administration-centrale-2026.webp",
-"date": "2026-11-10T19:36:02+00:00"
 },
 {
 "t": "de",
