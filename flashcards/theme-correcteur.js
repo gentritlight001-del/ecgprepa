@@ -589,10 +589,168 @@
     return [];
   }
 
-  /* Les mots de la phrase de l'élève où devrait être le passage k (entre les passages voisins reconnus), pour le souligner */
-  function zonePassage(phrase, k, brut) { fixer(phrase); var z = zone(phrase, k, brut); return z.mots.slice(z.deb, z.fin).join(' '); }
 
-  var api = { affiche: affiche, langue: function () { return LANGUE; }, oublis: oublis, zonePassage: zonePassage, lexiqueMorceau: lexiqueMorceau, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
+  /* ─── La copie propre (31 décembre 2026) : quels mots de l'élève vont avec quel passage ───
+     Les passages reconnus prennent leurs mots ; les mots restants sont partagés entre les passages faux, chacun d'un seul
+     tenant, d'après le vocabulaire attendu, les virgules et l'ordre de la phrase française. Un passage sans aucun mot à lui
+     est « absent ». Renvoie { mots, spans: [[début, fin] ou null, par morceau], libres: [indices sans passage] }. */
+  var VIDES = {};
+  ('a an the of to in on at by for from with and or as is was be it its that this which who ' +
+    'el la los las un una de del al a en por para con y o que su sus se lo es ' +
+    'der die das den dem des ein eine einen einem einer eines und oder zu zum zur im in am an auf von vom mit bei fuer als ist sich').split(' ').forEach(function (m) { VIDES[m] = 1; });
+  function decouper(phrase, brut, r) {
+    fixer(phrase);
+    r = r || corrigerPhrase(phrase, brut);
+    var mots = String(brut || '').split(/\s+/).filter(Boolean), n = mots.length, M = phrase.morceaux;
+    var spans = M.map(function () { return null; }), proprio = mots.map(function () { return -1; });
+    function prendre(k, a, b) { for (var i = a; i <= b; i++) if (proprio[i] < 0) proprio[i] = k; }
+    r.morceaux.forEach(function (m, k) {
+      (m.passages || []).forEach(function (t) {
+        var z = situer(brut, t);
+        if (!z) return;
+        spans[k] = spans[k] ? [Math.min(spans[k][0], z[0]), Math.max(spans[k][1], z[1])] : z;
+        prendre(k, z[0], z[1]);
+      });
+    });
+    var inconnus = [];
+    r.morceaux.forEach(function (m, k) { if (m.etat === 'inconnu') inconnus.push(k); });
+    if (inconnus.length) {
+      var lex = M.map(function (m) {
+        var l = lexiqueMorceau(m);
+        function aj(t) { normaliser(t).split(' ').forEach(function (x) { if (x) l[x] = 1; }); }
+        aj(m.en);
+        (m.fautes || []).forEach(function (f) { if (!f.brut) aj(f.faux); });
+        return l;
+      });
+      var corr = {};
+      (r.ortho || []).forEach(function (o) { corr[o.faux] = o.juste; });
+      var indice = mots.map(function (m) {
+        var x = normaliser(m).split(' ').filter(Boolean).map(function (w) { return corr[w] || w; });
+        return inconnus.map(function (k) {
+          return x.reduce(function (s, w) {
+            var v = 0;
+            if (lex[k][w]) v = 1;
+            else if (w.length >= 5 && Object.keys(lex[k]).some(function (y) { return y.length >= 5 && (distance1(w, y) === 1 || y.slice(0, 5) === w.slice(0, 5)); })) v = 0.6;
+            if (!v) return s;
+            var partage = lex.filter(function (l) { return l[w]; }).length || 1;
+            return s + (VIDES[w] ? 0.15 : 1) * v / partage;
+          }, 0);
+        });
+      });
+      /* Programmation dynamique : état = dernier passage posé, passages déjà pris, passage en cours (−1 = aucun) */
+      var etats = { '-1|0|-1': { s: 0, c: null } };
+      for (var i = 0; i < n; i++) {
+        var suite = {}, coupe = i > 0 && /[,;:.!?)]["”»']?$/.test(mots[i - 1]);
+        Object.keys(etats).forEach(function (cle) {
+          var e = etats[cle], p = cle.split('|').map(Number), der = p[0], pris = p[1], cours = p[2];
+          function poser(d, m, c, s) {
+            var k2 = d + '|' + m + '|' + c;
+            if (!suite[k2] || suite[k2].s < s) suite[k2] = { s: s, c: { avant: e.c, l: c } };
+          }
+          if (proprio[i] >= 0) { poser(proprio[i], pris, -1, e.s); return; }
+          poser(der, pris, -1, e.s);
+          inconnus.forEach(function (k, j) {
+            var v = e.s + indice[i][j] + 0.05;
+            if (cours === j) poser(k, pris, j, v - (coupe ? 0.3 : 0));
+            else if (!(pris >> j & 1)) poser(k, pris | 1 << j, j, v - 0.1 - Math.min(0.3, 0.06 * Math.abs(k - der - 1)));
+          });
+        });
+        etats = suite;
+      }
+      var best = null;
+      Object.keys(etats).forEach(function (c) { if (!best || etats[c].s > best.s) best = etats[c]; });
+      var lab = [], reconnu = inconnus.length < M.length;
+      for (var q = best && best.c; q; q = q.avant) lab.unshift(q.l);
+      inconnus.forEach(function (k, j) {
+        var a = lab.indexOf(j), b = lab.lastIndexOf(j);
+        if (a < 0) return;
+        function vide(i) { return normaliser(mots[i]).split(' ').every(function (w) { return !w || VIDES[w]; }); }
+        /* les petits mots du bord que le passage n'attend pas restent au voisin */
+        while (b > a && vide(b) && !indice[b][j]) b--;
+        var plein = false;
+        for (var i = a; i <= b; i++) if (!vide(i)) plein = true;
+        if (!plein || (!reconnu && !lab.some(function (l, i) { return l === j && indice[i][j] >= 0.3; }))) return;
+        spans[k] = [a, b];
+        prendre(k, a, b);
+      });
+    }
+    var libres = [];
+    proprio.forEach(function (k, i) { if (k < 0) libres.push(i); });
+    return { mots: mots, spans: spans, libres: libres };
+  }
+
+  /* La phrase de l'élève où chaque passage faux est remplacé par le bon, si le résultat est vraiment juste ; sinon la
+     traduction du corrigé la plus proche de la sienne. Renvoie { texte, eleve (vrai si c'est sa phrase), verts: [indices] }. */
+  function phraseCorrigee(phrase, brut, r, d) {
+    fixer(phrase);
+    r = r || corrigerPhrase(phrase, brut); d = d || decouper(phrase, brut, r);
+    var c = remplacer(phrase, brut, r, d);
+    if (c) return c;
+    var mien = {};
+    normaliser(brut).split(' ').forEach(function (w) { if (!VIDES[w]) mien[w] = 1; });
+    r.morceaux.forEach(function (m) { m.fautes.forEach(function (f) { normaliser(f.juste).split(' ').forEach(function (w) { if (!VIDES[w]) mien[w] = 1; }); }); });
+    var modeles = justes(phrase), choisi = modeles[0], max = -1;
+    modeles.forEach(function (m, n) {
+      var w = normaliser(m).split(' ').filter(function (x) { return !VIDES[x]; });
+      var s = w.filter(function (x) { return mien[x]; }).length / (w.length || 1) + (n ? 0 : 0.05);   // à égalité, la proposition
+      if (s > max + 1e-9) { max = s; choisi = m; }
+    });
+    var verts = {}, t = normaliser(choisi);
+    phrase.morceaux.forEach(function (m, k) {
+      if (r.morceaux[k].etat === 'ok') return;
+      var p = trouve(m.ok || [], t), z = p !== null && situer(choisi, p);
+      if (z) for (var i = z[0]; i <= z[1]; i++) verts[i] = 1;
+    });
+    (r.ortho || []).forEach(function (o) { var z = situer(choisi, o.juste); if (z) verts[z[0]] = 1; });
+    return { texte: choisi, eleve: false, verts: Object.keys(verts).map(Number) };
+  }
+  function remplacer(phrase, brut, r, d) {
+    if ((r.ponct || []).length || d.libres.some(function (i) { return /[A-Za-z0-9À-ÿ]/.test(d.mots[i]); })) return null;
+    var pos = {}, dernier = -1, bon = true, rempl = [];
+    /* un passage refait en entier doit être à la même place que dans le corrigé */
+    var ordre = phrase.morceaux.map(function (m) { var p = trouve(m.ok || [], normaliser(phrase.proposition)), z = p !== null && situer(phrase.proposition, p); return z ? z[0] : null; });
+    r.morceaux.forEach(function (m, k) {
+      if (!d.spans[k]) { bon = false; return; }
+      if (m.etat === 'inconnu' && /[\/…]/.test(phrase.morceaux[k].en)) bon = false;
+      else if (m.etat === 'inconnu' && k === 0 && d.spans[k][0] > 0) bon = false;
+      else if (m.etat === 'inconnu') rempl.push({ a: d.spans[k][0], b: d.spans[k][1], t: phrase.morceaux[k].en });
+      else if (m.etat === 'faute') bon = false;   // une forme juste ne se recolle pas toujours à la place de la fautive
+    });
+    if (!bon) return null;
+    var parPlace = d.spans.map(function (z, k) { return k; }).sort(function (x, y) { return d.spans[x][0] - d.spans[y][0]; });
+    if (rempl.length && r.morceaux.some(function (m) { return m.etat === 'inconnu'; }))
+      for (var q = 0; q < parPlace.length; q++) { var o = ordre[parPlace[q]]; if (o === null || o < dernier) return null; dernier = o; }
+    (r.ortho || []).forEach(function (o) {
+      var z = situer(brut, o.passage || o.faux);
+      if (!z) { bon = false; return; }
+      if (!rempl.some(function (x) { return x.a <= z[0] && z[0] <= x.b; })) rempl.push({ a: z[0], b: z[0], t: o.affJuste || o.juste });
+    });
+    rempl.sort(function (x, y) { return x.a - y.a; });
+    for (q = 1; q < rempl.length; q++) if (rempl[q].a <= rempl[q - 1].b) return null;
+    if (!bon) return null;
+    var out = [], verts = [], i = 0;
+    function nu(w) { return String(w).toLowerCase().replace(/^[^a-z0-9à-ÿ]+|[^a-z0-9à-ÿ]+$/g, ''); }
+    rempl.forEach(function (x) {
+      while (i < x.a) out.push(d.mots[i++]);
+      var t = String(x.t).split(/\s+/).filter(Boolean), avant = d.mots[x.a].match(/^["“„«'(¿¡]*/)[0], apres = d.mots[x.b].match(/[,.;:!?)"”“»]*$/)[0];
+      while (t.length && out.length && nu(t[0]) === nu(out[out.length - 1]) && !/[.,;:]$/.test(out[out.length - 1])) t.shift();
+      while (t.length && d.mots[x.b + 1] && nu(t[t.length - 1]) === nu(d.mots[x.b + 1])) t.pop();
+      if (!t.length) return void (bon = false);
+      t[0] = avant + t[0].replace(/^["“„«'(¿¡]+/, '');
+      t[t.length - 1] = t[t.length - 1].replace(/[,.;:!?)"”“»]+$/, '') + apres;
+      if (/^[A-ZÄÖÜÀ-Þ]/.test(d.mots[x.a]) && (!out.length || /[.!?]["”»]?$/.test(out[out.length - 1]))) t[0] = t[0].replace(/^[^A-Za-zÀ-ÿ]*[a-zà-ÿ]/, function (c) { return c.toUpperCase(); });
+      t.forEach(function (w) { verts.push(out.length); out.push(w); });
+      i = x.b + 1;
+    });
+    while (i < d.mots.length) out.push(d.mots[i++]);
+    if (!bon) return null;
+    for (q = 1; q < out.length; q++) if (nu(out[q]) && nu(out[q]) === nu(out[q - 1])) return null;
+    var texte = out.join(' '), v = corrigerPhrase(phrase, texte);
+    if (v.pts !== v.total || v.ortho.length || v.ponct.length) return null;
+    return { texte: texte, eleve: true, verts: verts };
+  }
+
+  var api = { decouper: decouper, phraseCorrigee: phraseCorrigee, affiche: affiche, langue: function () { return LANGUE; }, oublis: oublis, motEnTrop: motEnTrop, manquantsPassage: manquantsPassage, normaliser: normaliser, ponctuation: ponctuation, situer: situer, normaliserMotif: normaliserMotif, corrigerPhrase: corrigerPhrase, arrondi: arrondi, FRAPPE: FRAPPE, EQUIV: EQUIV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.ECGThemeCorrecteur = api;
 })(typeof window !== 'undefined' ? window : this);

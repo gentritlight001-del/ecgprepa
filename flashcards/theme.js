@@ -1,8 +1,8 @@
 /* Thème du jour (flashcards/theme.html) : 5 phrases de presse en français à traduire, choisies par le propriétaire,
    puis corrigées et notées sur 20 dans le navigateur (theme-correcteur.js). Nouvelle formule (décembre 2026, maquette
    « Thème du jour · version retenue » validée par le propriétaire, CSS themes-2.css) : photo de l'article dans
-   l'en-tête (champ image du thème), feuille du texte, une carte par phrase ; corrigé en copie annotée, chaque faute
-   soulignée à la couleur de son type et expliquée dans la marge ; « Et maintenant ? » : les mots utiles du texte à
+   l'en-tête (champ image du thème), feuille du texte, une carte par phrase ; corrigé en « copie propre » (31 décembre 2026) :
+   un trait et un numéro par faute, expliquée dans la marge, puis la phrase corrigée ; « Et maintenant ? » : les mots utiles du texte à
    gauche, les seules fautes de vocabulaire à droite.
 
    Adresse : theme.html#anglais (le plus récent) ou #anglais/AAAA-MM-JJ.
@@ -272,70 +272,46 @@
     return C.arrondi(pts / sur * 20);
   }
 
-  /* La traduction de l'élève, chaque faute soulignée à la couleur de son type et numérotée comme dans la marge.
-     zones : { passage, c (type, ou « bien » pour une carte remployée), n (numéro, facultatif) } */
-  function surligner(brut, zones, p) {
-    var mots = String(brut || '').split(/(\s+)/), zoneDe = {};
-    zones.forEach(function (z, k) {
-      var r = C.situer(brut, z.passage);
-      if (!r) return;
-      for (var a = r[0]; a <= r[1]; a++) if (zoneDe[a] == null || zones[zoneDe[a]].c === 'bien') zoneDe[a] = k;
-    });
-    /* Passage faux : les mots qui n'ont rien à faire là sont entourés, le mot en trop est entouré et barré */
-    function marque(z, m) {
-      if (!z.lex) return esc(m);
-      var toks = C.normaliser(m).split(' ').filter(Boolean);
-      if (!toks.length) return esc(m);
-      if (z.trop && toks.join(' ') === z.trop) return '<span class="trop">' + esc(m) + '</span>';
-      var etranger = toks.some(function (x) { return !z.lex[x]; });
-      return etranger ? '<span class="entoure">' + esc(m) + '</span>' : esc(m);
+  /* La copie propre (maquette A validée le 31 décembre 2026) : une seule marque par faute, un trait droit à la couleur de
+     son type et son numéro ; jamais de mots entourés ni de mots ajoutés entre les lignes. d = C.decouper ;
+     marques : { a, b (indices de mots), c (type, ou « bien » pour une carte remployée), n }. Quand deux marques se
+     chevauchent, la plus courte l'emporte. absents : { i (mot après lequel il manque un passage, −1 = au début), n } */
+  function disque(c, n) { return '<b class="t2-num c-' + esc(c) + '">' + n + '</b>'; }
+  function surligner(d, marques, absents) {
+    var zone = d.mots.map(function () { return -1; }), nums = d.mots.map(function () { return ''; }), out = '', i, z;
+    marques.map(function (m, k) { return { m: m, k: k }; })
+      .sort(function (x, y) { return (x.m.c === 'bien') - (y.m.c === 'bien') || (x.m.b - x.m.a) - (y.m.b - y.m.a); })
+      .forEach(function (x) { for (var j = x.m.a; j <= x.m.b; j++) if (zone[j] < 0) zone[j] = x.k; });
+    marques.forEach(function (m) { if (m.n) nums[m.b] += disque(m.c, m.n); });
+    function trou(j) {
+      var l = absents.filter(function (x) { return x.i === j; });
+      return l.length ? '<span class="t2-trou c-faux">[…]' + l.map(function (x) { return disque('faux', x.n); }).join('') + '</span> ' : '';
     }
-    /* Mots oubliés : un signe d'insertion et le mot, à l'endroit où il manque (après le mot d'indice « apres » ; -1 = au début) */
-    var ajouts = {};
-    zones.forEach(function (z) {
-      (z.oublis || []).forEach(function (o) {
-        var i = -1;
-        if (o.apres) { var r = C.situer(brut, o.apres); if (!r) return; i = r[1]; }
-        (ajouts[i] = ajouts[i] || []).push('<span class="oubli c-' + esc(z.c) + '" title="Mot oublié">' + esc(p && C.affiche ? C.affiche(p, o.mots) : o.mots) + '</span>');
-      });
-    });
-    var out = (ajouts[-1] || []).join(' ') + ((ajouts[-1] || []).length ? ' ' : ''), ouvert = null, k = 0;
-    function fermer() {
-      if (ouvert == null) return;
-      var z = zones[ouvert], espace = /\u0001$/.test(out);
-      if (espace) out = out.slice(0, -1);
-      out += '</mark>' + (z.n ? '<sup>' + z.n + '</sup>' : '') + '</span>' + (espace ? ' ' : '');
-      ouvert = null;
-    }
-    mots.forEach(function (m) {
-      if (!m) return;
-      if (/^\s+$/.test(m)) { if (ouvert == null) out += ' '; else out += '\u0001'; return; }
-      var z = zoneDe[k++];
-      if (z !== ouvert) {
-        fermer();
-        if (z != null) { var c = zones[z].c; out += '<span class="c-' + esc(c) + '"><mark' + (c === 'bien' ? ' class="bien"' : '') + '>'; ouvert = z; }
+    out = trou(-1);
+    for (i = 0; i < d.mots.length; i = z) {
+      /* un morceau de même marque, coupé à chaque numéro ; le dernier mot reste collé à son numéro et à sa ponctuation */
+      z = i + 1;
+      while (z < d.mots.length && zone[z] === zone[i] && !nums[z - 1] && !absents.some(function (x) { return x.i === z - 1; })) z++;
+      var l = d.mots.slice(i, z), der = l.pop(), m = zone[i] >= 0 ? marques[zone[i]] : null;
+      var p = der.match(/^(.*?)([,.;:!?)"”“»]*)$/), nu = p[1] || der, ponct = p[1] ? p[2] : '';
+      if (!m) out += esc(l.concat(der).join(' ')) + nums[z - 1];
+      else {
+        var deb = '<mark class="c-' + esc(m.c) + '">';
+        out += (l.length ? deb + esc(l.join(' ')) + ' </mark>' : '') + '<span class="t2-colle">' + deb + esc(nu) + '</mark>' + nums[z - 1] + esc(ponct) + '</span>';
       }
-      out += z != null ? marque(zones[z], m) : esc(m);
-      if (ajouts[k - 1]) out += ' ' + ajouts[k - 1].join(' ');
-    });
-    fermer();
-    return out.replace(/\u0001/g, ' ');
+      out += ' ' + trou(z - 1);
+    }
+    return out;
   }
   function lienLecon(L, l) {
     if (!l) return '';
     return '<a href="' + esc(L.lecons + 'lecon' + l.n + '.html' + (l.ancre ? '#' + l.ancre : '')) + '">' + t('Leçon ' + l.n + ' · ' + l.titre) + ' →</a>';
   }
-  /* Les mots mêmes de l'élève qui ont déclenché la faute (sinon la forme fautive prévue) */
-  function motsEleve(brut, passage, f) {
-    var r = passage != null ? C.situer(brut, passage) : null;
-    if (!r) return f.faux;
-    var mots = String(brut || '').split(/\s+/).filter(Boolean).slice(r[0], r[1] + 1).join(' ');
-    return mots.replace(/^[«"“(]+|[,;:.!?»"”)]+$/g, '') || f.faux;
-  }
-  function noteMarge(L, n, type, nom, pts, corr, regle, pourquoi, lien) {
-    return '<div class="t2-note c-' + esc(type) + '"><div class="t2-note-t"><b>' + n + '</b><strong>' + t(nom) + '</strong><span>' + t('−' + note(pts)) + '</span></div>' +
-      '<div class="t2-note-c">' + corr + '</div>' + (regle ? '<p>' + regle + '</p>' : '') +
-      (pourquoi ? '<details><summary>Pourquoi ?</summary>' + pourquoi + '</details>' : '') + (lien || '') + '</div>';
+  /* Une note de la marge : le français du passage, la bonne version, le reste sous « Pourquoi ? » */
+  function noteMarge(L, x) {
+    return '<div class="t2-note c-' + esc(x.c) + '">' + disque(x.c, x.n) + '<div class="t2-note-c"><small><strong>' + t(nomType(x.c)) + '</strong>' + (x.fr ? t(' · ' + x.fr) : '') + '</small>' +
+      '<p class="t2-note-j" lang="' + L.lang + '">' + esc(x.juste) + '</p>' +
+      (x.pourquoi ? '<details><summary>Pourquoi&nbsp;?</summary>' + x.pourquoi + '</details>' : '') + '</div><span class="t2-note-p">' + t('−' + note(x.pts)) + '</span></div>';
   }
   /* Où sont passés les points : nombre de fautes et points perdus par type */
   function parTypes(res) {
@@ -380,77 +356,77 @@
       '<section class="t2-copie" aria-label="Ta copie corrigée"><div class="t2-copie-haut"><div><div class="t2-lab">' + t('Ta copie, corrigée') + '</div><p>' + t(phrase) + '</p>' +
       (legende ? '<div class="t2-types">' + legende + '</div>' : '') + '</div>' +
       '<div class="t2-tampon" role="img" aria-label="' + t('Note : ' + note(n) + ' sur 20') + '"><b>' + note(n) + '</b><span>/ 20</span></div></div>' +
-      '<div class="t2-cols"><span></span><div class="t2-lab">Ta traduction</div><div class="t2-lab">' + t('Dans la marge, le correcteur') + '</div></div>' + rangs + '</section>' +
+      rangs + '</section>' +
       apres(res, L) + precedents();
     app.innerHTML = html;
   }
-  /* Passage non reconnu : seul le mot en trop est nommé ; le reste se lit sur la copie (passage souligné, mots entourés) */
-  function manquants(p, k, brut, L) {
-    var trop = C.motEnTrop(p, k, brut), oub = C.oublis(p, k, brut);
-    if (!trop && oub.length) return t(oub.length > 1 || / /.test(oub[0].mots) ? 'Mots oubliés : ' : 'Mot oublié : ') +
-      oub.map(function (o) { return '<b lang="' + L.lang + '">' + esc(C.affiche ? C.affiche(p, o.mots) : o.mots) + '</b>'; }).join(', ') + t(', ajouté en rouge dans ta copie.');
-    return trop ? t('Mot en trop : ') + '<b lang="' + L.lang + '">' + esc(C.affiche ? C.affiche(p, trop, brut) : trop) + '</b>' + t(', barré dans ta copie. Sans lui, ton passage serait juste.') : '';
+  /* Un seul mot sépare parfois le passage du juste : on le dit (vérifié par le correcteur) */
+  function indice(p, k, brut, L) {
+    var trop = C.motEnTrop(p, k, brut), oub = trop ? [] : C.oublis(p, k, brut);
+    function b(m) { return '<b lang="' + L.lang + '">' + esc(C.affiche ? C.affiche(p, m, brut) : m) + '</b>'; }
+    if (trop) return '<p>' + t('Un mot en trop : ') + b(trop) + t('. Sans lui, ton passage serait juste.') + '</p>';
+    if (oub.length === 1 && !/ /.test(oub[0].mots)) return '<p>' + t('Il te manquait un seul mot : ') + b(oub[0].mots) + t('.') + '</p>';
+    return '';
   }
   function rang(p, r, i, R, L, num) {
-    var brut = R.r[i] || '', zones = [], notes = [];
-    r.morceaux.forEach(function (m, k) {
-      var mc = p.morceaux[k];
-      if (m.etat === 'faute') {
-        m.fautes.forEach(function (f, j) {
-        num++;
-        zones.push({ passage: m.passages[j], c: f.type, n: num });
-        notes.push(noteMarge(L, num, f.type, nomType(f.type), f.pts,
-          '<s lang="' + L.lang + '">' + esc(motsEleve(brut, m.passages[j], f)) + '</s> → <em lang="' + L.lang + '">' + esc(f.juste) + '</em>',
-          h(f.regle),
-          '<p>' + h(f.pourquoi) + '</p>' + (f.ex ? '<p><span class="ex" lang="' + L.lang + '">' + esc(f.ex) + '</span> (' + t(f.exfr) + ')</p>' : ''),
-          lienLecon(L, f.lecon)));
+    var brut = R.r[i] || '', d = C.decouper(p, brut, r), items = [], marques = [], absents = [], notes = [];
+    var seul = r.morceaux.filter(function (m) { return m.etat === 'inconnu'; }).length === 1;
+    function fr(m) { return m.fr.replace(/[.,;:]+$/, ''); }
+    /* Passage absent : signalé après le dernier passage de la phrase française qui le précède et que l'élève a traduit */
+    function trou(k) { for (var x = k - 1; x >= 0; x--) if (d.spans[x]) return d.spans[x][1]; return -1; }
+    if (!r.vide) {
+      r.morceaux.forEach(function (m, k) {
+        var mc = p.morceaux[k];
+        if (m.etat === 'faute') m.fautes.forEach(function (f, j) {
+          items.push({ z: C.situer(brut, m.passages[j]), c: f.type, fr: fr(mc), juste: f.juste, pts: f.pts,
+            pourquoi: '<p>' + h(f.regle) + '</p><p>' + h(f.pourquoi) + '</p>' + (f.ex ? '<p><span class="ex" lang="' + L.lang + '">' + esc(f.ex) + '</span> (' + t(f.exfr) + ')</p>' : '') + lienLecon(L, f.lecon) });
         });
-      } else if (m.etat === 'inconnu' && !r.vide) {
-        num++;
-        var zp = C.zonePassage(p, k, brut), lex = C.lexiqueMorceau(mc), trop = C.motEnTrop(p, k, brut), der = zones[zones.length - 1];
-        /* deux passages faux voisins sans passage reconnu entre eux partagent la même zone : un seul soulignement, deux numéros */
-        var oub = C.oublis(p, k, brut);
-        if (der && der.c === 'faux' && der.passage === zp) {
-          der.oublis = (der.oublis || []).concat(oub);
-          der.n += ', ' + num;
-          Object.keys(lex).forEach(function (x) { der.lex[x] = 1; });
-          der.trop = der.trop || trop;
-        } else if (zp) zones.push({ passage: zp, c: 'faux', n: String(num), lex: lex, trop: trop, oublis: oub });
-        notes.push(noteMarge(L, num, 'faux', nomType('faux'), mc.pts,
-          t('« ' + mc.fr + ' »') + ' → <em lang="' + L.lang + '">' + esc(mc.en) + '</em>', manquants(p, k, brut, L),
-          mc.pourquoi ? '<p>' + h(mc.pourquoi) + '</p>' : '', ''));
-      }
-    });
-    r.ortho.forEach(function (o) {
-      num++;
-      zones.push({ passage: o.passage || o.juste, c: 'orthographe', n: num });
-      notes.push(noteMarge(L, num, 'orthographe', nomType('orthographe'), C.FRAPPE,
-        '<s lang="' + L.lang + '">' + esc(o.affFaux || o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.affJuste || o.juste) + '</em>',
-        t(o.regle || (o.accent ? 'Accent oublié ou mal placé : en espagnol, il fait partie du mot et peut en changer le sens (provoco, « je provoque » ; provocó, « il a provoqué »).'
-          : 'Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.')), '', ''));
-    });
-    (r.ponct || []).forEach(function (o) {
-      num++;
-      if (o.passage) zones.push({ passage: o.passage, c: 'ponctuation', n: num });
-      notes.push(noteMarge(L, num, 'ponctuation', nomType('ponctuation'), C.FRAPPE,
-        '<s lang="' + L.lang + '">' + esc(o.faux) + '</s> → <em lang="' + L.lang + '">' + esc(o.juste) + '</em>', t(o.regle), '', ''));
-    });
-    (r.passagesCartes || []).forEach(function (x, k) {
-      if (!connue(courant.langue, r.cartes[k])) return;
-      zones.push({ passage: x, c: 'bien' });
-      var c = (p.cartes || []).filter(function (y) { return y.id === r.cartes[k]; })[0];
-      if (c) notes.push('<div class="t2-note bienvu"><span><strong>Bien vu</strong> · <b lang="' + L.lang + '">' + esc(c.en) + '</b>' + t(' : la carte de tes flashcards est bien remployée.') + '</span></div>');
-    });
+        else if (m.etat === 'inconnu') items.push({ z: d.spans[k], trou: d.spans[k] ? null : trou(k), c: 'faux', fr: fr(mc) + (d.spans[k] ? '' : ' (pas traduit)'), juste: mc.en, pts: mc.pts,
+          pourquoi: (seul && d.spans[k] ? indice(p, k, brut, L) : '') + (mc.pourquoi ? '<p>' + h(mc.pourquoi) + '</p>' : '') });
+      });
+      r.ortho.forEach(function (o) {
+        items.push({ z: C.situer(brut, o.passage || o.faux) || C.situer(brut, o.juste), c: 'orthographe', fr: 'tu as écrit « ' + (o.affFaux || o.faux) + ' »', juste: o.affJuste || o.juste, pts: C.FRAPPE,
+          pourquoi: '<p>' + t(o.regle || (o.accent ? 'Accent oublié ou mal placé : en espagnol, il fait partie du mot et peut en changer le sens (provoco, « je provoque » ; provocó, « il a provoqué »).'
+            : 'Une lettre de trop, de moins ou inversée : le correcteur d’un concours la compte comme une faute d’orthographe.')) + '</p>' });
+      });
+      (r.ponct || []).forEach(function (o) {
+        items.push({ z: o.passage ? C.situer(brut, o.passage) : null, c: 'ponctuation', fr: 'tu as écrit « ' + o.faux + ' »', juste: o.juste, pts: C.FRAPPE, pourquoi: '<p>' + t(o.regle) + '</p>' });
+      });
+      /* Numéros dans l'ordre de lecture de la copie */
+      function place(x) { return x.z ? x.z[1] : x.trou != null ? x.trou + 0.5 : 1e6; }
+      items.map(function (x, k) { return { x: x, k: k }; }).sort(function (a, b) { return place(a.x) - place(b.x) || a.k - b.k; }).forEach(function (o) {
+        var x = o.x;
+        x.n = ++num;
+        if (x.z) marques.push({ a: x.z[0], b: x.z[1], c: x.c, n: x.n });
+        else if (x.trou != null) absents.push({ i: x.trou, n: x.n });
+        notes.push(noteMarge(L, x));
+      });
+      (r.passagesCartes || []).forEach(function (x, k) {
+        if (!connue(courant.langue, r.cartes[k])) return;
+        var z = C.situer(brut, x), c = (p.cartes || []).filter(function (y) { return y.id === r.cartes[k]; })[0];
+        if (z) marques.push({ a: z[0], b: z[1], c: 'bien' });
+        if (c) notes.push('<div class="t2-note bienvu"><span><strong>Bien vu</strong> · <b lang="' + L.lang + '">' + esc(c.en) + '</b>' + t(' : la carte de tes flashcards est bien remployée.') + '</span></div>');
+      });
+    }
     var parfait = !r.vide && r.pts === r.total && !r.ortho.length && !(r.ponct || []).length;
-    if (r.vide) notes.unshift('<div class="t2-note c-faux"><div class="t2-note-t"><strong>' + t('Pas traduite') + '</strong><span>' + t('−' + note(r.total)) + '</span></div></div>');
+    if (r.vide) notes.unshift('<div class="t2-note pas c-faux"><strong>' + t('Pas traduite') + '</strong><span class="t2-note-p">' + t('−' + note(r.total)) + '</span></div>');
     else if (parfait) notes.unshift('<div class="t2-note ok">' + t('Parfait, rien à reprendre.') + '</div>');
+    /* La phrase corrigée : celle de l'élève quand elle se répare sans risque, sinon la bonne version la plus proche */
+    var c = parfait ? null : r.vide ? { texte: p.proposition, verts: [] } : C.phraseCorrigee(p, brut, r, d), verts = {}, corrigee = '';
+    if (c) {
+      c.verts.forEach(function (x) { verts[x] = 1; });
+      var mots = c.texte.split(/\s+/);
+      corrigee = '<div class="t2-juste"><h3>' + t(r.vide ? 'La proposition' : c.eleve ? 'Ta phrase, corrigée' : 'La bonne version la plus proche de la tienne') + '</h3><p lang="' + L.lang + '">' +
+        mots.map(function (m, k) { return (verts[k] && !verts[k - 1] ? '<b>' : '') + esc(m) + (verts[k] && !verts[k + 1] ? '</b>' : ''); }).join(' ') + '</p></div>';
+    }
+    var autres = [p.proposition].concat(p.autres || []).filter(function (x) { return !c || x !== c.texte; });
     return {
       num: num,
       html: '<div class="t2-rang"><div class="t2-score"><b' + (parfait ? ' class="plein"' : '') + '>' + note(r.pts) + '</b><span>' + t('/ ' + note(r.total)) + '</span></div>' +
         '<div class="t2-rang-txt"><small>' + (i + 1) + ' · ' + t(sansReperes(p.fr)) + '</small>' +
-        (r.vide ? '<p class="t2-eleve vide">' + t('Pas traduite.') + '</p>' : '<p class="t2-eleve" lang="' + L.lang + '">' + surligner(brut, zones, p) + '</p>') +
-        '<details class="t2-prop"' + (i === 0 ? ' open' : '') + '><summary>La proposition</summary><p lang="' + L.lang + '">' + esc(p.proposition) + '</p>' +
-        ((p.autres || []).length ? p.autres.map(function (a) { return '<p class="aussi">' + t('Aussi juste : ') + '<span lang="' + L.lang + '">' + esc(a) + '</span></p>'; }).join('') : '') + '</details></div>' +
+        (r.vide ? '<p class="t2-eleve vide">' + t('Pas traduite.') + '</p>' : '<div><h3>Ta copie</h3><p class="t2-eleve" lang="' + L.lang + '">' + surligner(d, marques, absents) + '</p></div>') +
+        corrigee +
+        (autres.length ? '<details class="t2-prop"><summary>' + (autres.length > 1 ? 'D’autres bonnes traductions' : 'Une autre bonne traduction') + '</summary>' + autres.map(function (a) { return '<p lang="' + L.lang + '">' + esc(a) + '</p>'; }).join('') + '</details>' : '') + '</div>' +
         '<div class="t2-marge">' + notes.join('') + '</div></div>'
     };
   }
