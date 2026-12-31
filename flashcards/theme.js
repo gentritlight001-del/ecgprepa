@@ -235,13 +235,16 @@
     });
   }
 
-  /* Lettres et signes qu'un clavier français n'a pas : une rangée de touches sous chaque case (allemand). Une lettre tapée
+  /* Lettres et signes qu'un clavier français n'a pas : une rangée de touches sous chaque case (allemand, espagnol). Une lettre tapée
      sans tréma est une faute d'orthographe (theme-correcteur.js, tremas). */
-  var TOUCHES = { allemand: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü', '„', '“'] };
+  var TOUCHES = {
+    allemand: ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü', '„', '“'],
+    espagnol: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡', '«', '»', 'Á', 'É', 'Í', 'Ó', 'Ú', 'Ñ']
+  };
   function touches(langue) {
     var l = TOUCHES[langue];
     if (!l) return '';
-    return '<span class="t2-touches" role="group" aria-label="' + t('Lettres allemandes') + '">' +
+    return '<span class="t2-touches" role="group" aria-label="' + t(langue === 'espagnol' ? 'Lettres espagnoles' : 'Lettres allemandes') + '">' +
       l.map(function (c) { return '<button type="button" data-car="' + esc(c) + '" aria-label="' + t('Écrire ' + c) + '">' + esc(c) + '</button>'; }).join('') + '</span>';
   }
 
