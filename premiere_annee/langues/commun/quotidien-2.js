@@ -377,32 +377,95 @@
      Paragraphe par paragraphe : décortiquer (questions à choix), dire ce qu'il fait, le résumer directement sur la fiche ;
      puis commenter, jusqu'à la problématique. Réponses gardées dans localStorage (ecg-<langue>-bristol:<date>). */
   var ROLES = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse'];
-  /* Connecteurs : [mot, ce qui suit, exemple, nuance, virgule après le mot, motif d'une faute, ce qu'il faut écrire] */
-  var LIENS = {
-    ajoute: ['Il ajoute une idée', [
-      ['On top of that', '+ virgule + phrase', 'On top of that, food is short.', 'un problème de plus', 1],
-      ['Moreover', '+ virgule + phrase', 'Moreover, exports are falling.', 'plus soutenu', 1],
-      ['Besides', '+ nom ou verbe en -ing', 'Besides hurting people, the drought hurts trade.', 'en plus de', 0, '^besides,|^besides [^,]+$|^besides [^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Besides + nom ou verbe en -ing : « Besides hurting people, … »']]],
-    consequence: ['Il donne la conséquence', [
-      ['As a result', '+ virgule + phrase', 'As a result, schools are closing.', 'le plus simple', 1],
-      ['Therefore', '+ virgule + phrase', 'Therefore, choices must be made.', 'pour conclure un raisonnement', 1],
-      ['That is why', '+ phrase, sans virgule', 'That is why hospitals come first.', 'c\'est pourquoi', 0, '^that is why,', 'Pas de virgule après « that is why ».']]],
-    oppose: ['Il s\'oppose ou il nuance', [
-      ['However', '+ virgule + phrase', 'However, this help is not free.', 'cependant', 1],
-      ['Although', '+ phrase, + phrase', 'Although help is coming, it has a price.', 'bien que', 0, '^although,|^although [^,]+$', '« Although » relie deux phrases, avec une virgule au milieu.'],
-      ['Despite', '+ nom ou verbe en -ing', 'Despite this help, islands remain weak.', 'malgré', 0, '^despite (of|that)\\b|^despite (?!the fact)[^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Despite + nom, jamais « despite of » ni une phrase.']]],
-    cause: ['Il donne la cause', [
-      ['This is because', '+ phrase', 'This is because winds are weaker.', 'cela vient de ce que', 0, '^this is because of', 'Avec « of », il faut un nom. Ici, une phrase entière.'],
-      ['Due to', '+ nom', 'Due to weaker winds, rain moves east.', 'à cause de', 0, '^due to (?!the fact)[^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Due to + nom, jamais une phrase.'],
-      ['Since', '+ phrase, + phrase', 'Since winds are weaker, rain moves east.', 'puisque', 0, '^since [^,]+$', '« Since » relie deux phrases, avec une virgule au milieu.']]],
-    exemple: ['Il illustre', [
-      ['For instance', '+ virgule + phrase', 'For instance, Samoa has no water.', 'par exemple', 1],
-      ['Take', '+ nom', 'Take Samoa: it has no water.', 'pour raconter un cas', 0]]],
-    insiste: ['Il va à l\'essentiel', [
-      ['Above all', '+ virgule + phrase', 'Above all, islands must get ready.', 'surtout', 1],
-      ['More importantly', '+ virgule + phrase', 'More importantly, this will last.', 'plus important encore', 1],
-      ['In the end', '+ virgule + phrase', 'In the end, aid is not enough.', 'pour finir', 1]]]
+  /* Connecteurs, par langue : [mot, ce qui suit, exemple, nuance, virgule après le mot, motif d'une faute, ce qu'il faut écrire].
+     Mêmes six liens dans le même ordre pour toutes les langues. En allemand, jamais de virgule après le mot : le verbe suit. */
+  var NOMS_LIENS = { ajoute: 'Il ajoute une idée', consequence: 'Il donne la conséquence', oppose: 'Il s\'oppose ou il nuance', cause: 'Il donne la cause', exemple: 'Il illustre', insiste: 'Il va à l\'essentiel' };
+  var V2 = ',?\\s+(der|die|das|ein|eine|er|sie|es|wir|man|ich|viele|alle)\\s|^[^ ,]+,';
+  var LIENS_LANGUE = {
+    anglais: {
+      ajoute: [
+        ['On top of that', '+ virgule + phrase', 'On top of that, food is short.', 'un problème de plus', 1],
+        ['Moreover', '+ virgule + phrase', 'Moreover, exports are falling.', 'plus soutenu', 1],
+        ['Besides', '+ nom ou verbe en -ing', 'Besides hurting people, the drought hurts trade.', 'en plus de', 0, '^besides,|^besides [^,]+$|^besides [^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Besides + nom ou verbe en -ing : « Besides hurting people, … »']],
+      consequence: [
+        ['As a result', '+ virgule + phrase', 'As a result, schools are closing.', 'le plus simple', 1],
+        ['Therefore', '+ virgule + phrase', 'Therefore, choices must be made.', 'pour conclure un raisonnement', 1],
+        ['That is why', '+ phrase, sans virgule', 'That is why hospitals come first.', 'c\'est pourquoi', 0, '^that is why,', 'Pas de virgule après « that is why ».']],
+      oppose: [
+        ['However', '+ virgule + phrase', 'However, this help is not free.', 'cependant', 1],
+        ['Although', '+ phrase, + phrase', 'Although help is coming, it has a price.', 'bien que', 0, '^although,|^although [^,]+$', '« Although » relie deux phrases, avec une virgule au milieu.'],
+        ['Despite', '+ nom ou verbe en -ing', 'Despite this help, islands remain weak.', 'malgré', 0, '^despite (of|that)\\b|^despite (?!the fact)[^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Despite + nom, jamais « despite of » ni une phrase.']],
+      cause: [
+        ['This is because', '+ phrase', 'This is because winds are weaker.', 'cela vient de ce que', 0, '^this is because of', 'Avec « of », il faut un nom. Ici, une phrase entière.'],
+        ['Due to', '+ nom', 'Due to weaker winds, rain moves east.', 'à cause de', 0, '^due to (?!the fact)[^,]*\\b(is|are|was|were|has|have|had|can|will|must)\\b', 'Due to + nom, jamais une phrase.'],
+        ['Since', '+ phrase, + phrase', 'Since winds are weaker, rain moves east.', 'puisque', 0, '^since [^,]+$', '« Since » relie deux phrases, avec une virgule au milieu.']],
+      exemple: [
+        ['For instance', '+ virgule + phrase', 'For instance, Samoa has no water.', 'par exemple', 1],
+        ['Take', '+ nom', 'Take Samoa: it has no water.', 'pour raconter un cas', 0]],
+      insiste: [
+        ['Above all', '+ virgule + phrase', 'Above all, islands must get ready.', 'surtout', 1],
+        ['More importantly', '+ virgule + phrase', 'More importantly, this will last.', 'plus important encore', 1],
+        ['In the end', '+ virgule + phrase', 'In the end, aid is not enough.', 'pour finir', 1]]
+    },
+    espagnol: {
+      ajoute: [
+        ['Además', '+ virgule + phrase', 'Además, faltan médicos.', 'de plus', 1],
+        ['Asimismo', '+ virgule + phrase', 'Asimismo, suben los precios.', 'plus soutenu', 1],
+        ['Además de', '+ nom ou infinitif', 'Además de los precios, suben los impuestos.', 'en plus de', 0, '^además de [^,]+$', '« Además de » + nom ou infinitif, puis une virgule et la phrase.']],
+      consequence: [
+        ['Por lo tanto', '+ virgule + phrase', 'Por lo tanto, hay que ahorrar.', 'par conséquent', 1],
+        ['Por eso', '+ phrase, sans virgule', 'Por eso protesta la gente.', 'c\'est pourquoi', 0, '^por eso,', 'Ici, pas de virgule après « por eso ».'],
+        ['De ahí que', '+ subjonctif', 'De ahí que la gente proteste.', 'd\'où le fait que', 0, '^de ahí que,', 'Pas de virgule après « de ahí que », et le verbe est au subjonctif.']],
+      oppose: [
+        ['Sin embargo', '+ virgule + phrase', 'Sin embargo, el plan tiene límites.', 'cependant', 1],
+        ['Aunque', '+ phrase, + phrase', 'Aunque el plan es claro, faltan detalles.', 'bien que', 0, '^aunque,|^aunque [^,]+$', '« Aunque » relie deux phrases, avec une virgule au milieu.'],
+        ['A pesar de', '+ nom ou infinitif', 'A pesar de las críticas, el plan sigue.', 'malgré', 0, '^a pesar de (el|que)\\b|^a pesar de,', 'A pesar de + nom ou infinitif. « De + el » devient « del ».']],
+      cause: [
+        ['Esto se debe a que', '+ phrase', 'Esto se debe a que falta dinero.', 'cela vient de ce que', 0, '^esto se debe a que,', 'Pas de virgule après « a que ».'],
+        ['Debido a', '+ nom', 'Debido a la crisis, falta dinero.', 'à cause de', 0, '^debido a (el|que)\\b', 'Debido a + nom. « A + el » devient « al ».'],
+        ['Como', '+ phrase, + phrase', 'Como falta dinero, el Estado recorta.', 'comme, puisque', 0, '^como [^,]+$', '« Como » relie deux phrases, avec une virgule au milieu.']],
+      exemple: [
+        ['Por ejemplo', '+ virgule + phrase', 'Por ejemplo, cierran dos hospitales.', 'par exemple', 1],
+        ['Es el caso de', '+ nom', 'Es el caso de Perú, que no tiene agua.', 'pour citer un cas', 0, '^es el caso de el\\b', '« De + el » devient « del ».']],
+      insiste: [
+        ['Sobre todo', '+ virgule + phrase', 'Sobre todo, falta tiempo.', 'surtout', 1],
+        ['En el fondo', '+ virgule + phrase', 'En el fondo, es una cuestión política.', 'au fond', 1],
+        ['Al fin y al cabo', '+ virgule + phrase', 'Al fin y al cabo, decide el pueblo.', 'en fin de compte', 1]]
+    },
+    allemand: {
+      ajoute: [
+        ['Außerdem', '+ verbe + sujet', 'Außerdem steigen die Preise.', 'de plus', 0, '^außerdem' + V2, 'Après « außerdem », pas de virgule : le verbe d\'abord, puis le sujet.'],
+        ['Zudem', '+ verbe + sujet', 'Zudem fehlen Ärzte.', 'plus soutenu', 0, '^zudem' + V2, 'Après « zudem », pas de virgule : le verbe d\'abord, puis le sujet.'],
+        ['Hinzu kommt, dass', '+ phrase, verbe à la fin', 'Hinzu kommt, dass Ärzte fehlen.', 'à cela s\'ajoute que', 0]],
+      consequence: [
+        ['Deshalb', '+ verbe + sujet', 'Deshalb protestieren viele Menschen.', 'c\'est pourquoi', 0, '^deshalb' + V2, 'Après « deshalb », pas de virgule : le verbe d\'abord, puis le sujet.'],
+        ['Daher', '+ verbe + sujet', 'Daher muss der Staat sparen.', 'de ce fait', 0, '^daher' + V2, 'Après « daher », pas de virgule : le verbe d\'abord, puis le sujet.'],
+        ['Die Folge ist, dass', '+ phrase, verbe à la fin', 'Die Folge ist, dass die Preise steigen.', 'la conséquence est que', 0]],
+      oppose: [
+        ['Allerdings', '+ verbe + sujet', 'Allerdings hat der Plan Grenzen.', 'cependant', 0, '^allerdings' + V2, 'Après « allerdings », pas de virgule : le verbe d\'abord, puis le sujet.'],
+        ['Trotzdem', '+ verbe + sujet', 'Trotzdem bleibt die Lage schwierig.', 'malgré tout', 0, '^trotzdem' + V2, 'Après « trotzdem », pas de virgule : le verbe d\'abord, puis le sujet.'],
+        ['Obwohl', '+ phrase, verbe à la fin, + verbe', 'Obwohl der Plan klar ist, fehlen Details.', 'bien que', 0, '^obwohl,|^obwohl [^,]+$', '« Obwohl » relie deux phrases : verbe à la fin de la première, puis une virgule.']],
+      cause: [
+        ['Der Grund dafür ist, dass', '+ phrase, verbe à la fin', 'Der Grund dafür ist, dass Geld fehlt.', 'la raison en est que', 0],
+        ['Wegen', '+ nom au génitif + verbe', 'Wegen des Krieges fehlt Öl.', 'à cause de', 0, '^wegen (dass|dem|den)\\b', 'À l\'écrit, « wegen » + génitif : wegen des Krieges, wegen der Krise.'],
+        ['Da', '+ phrase, verbe à la fin, + verbe', 'Da Geld fehlt, spart der Staat.', 'comme, puisque', 0, '^da [^,]+$', '« Da » relie deux phrases : verbe à la fin de la première, puis une virgule.']],
+      exemple: [
+        ['Zum Beispiel', '+ verbe + sujet', 'Zum Beispiel schließen zwei Fabriken.', 'par exemple', 0, '^zum beispiel,', 'Pas de virgule après « zum Beispiel » : le verbe suit.'],
+        ['So', '+ verbe + sujet', 'So verkauft Ford ein Werk.', 'c\'est ainsi que', 0, '^so,', 'Pas de virgule après « so » : le verbe suit.']],
+      insiste: [
+        ['Vor allem', '+ verbe + sujet', 'Vor allem fehlt die Zeit.', 'surtout', 0, '^vor allem,', 'Pas de virgule après « vor allem » : le verbe suit.'],
+        ['Entscheidend ist, dass', '+ phrase, verbe à la fin', 'Entscheidend ist, dass Geld fehlt.', 'le point décisif', 0],
+        ['Letztlich', '+ verbe + sujet', 'Letztlich entscheiden die Wähler.', 'au bout du compte', 0, '^letztlich' + V2, 'Après « letztlich », pas de virgule : le verbe d\'abord, puis le sujet.']]
+    }
   };
+  var LIENS = {};
+  Object.keys(NOMS_LIENS).forEach(function (k) { LIENS[k] = [NOMS_LIENS[k], (LIENS_LANGUE[LANGUE] || LIENS_LANGUE.anglais)[k]]; });
+  /* Un connecteur de la fiche corrigée suivi de sa virgule, s'il en prend une */
+  function avecVirgule(mot) {
+    var c = null;
+    Object.keys(LIENS).forEach(function (k) { LIENS[k][1].forEach(function (x) { if (x[0] === mot) c = x; }); });
+    return mot + (c && !c[4] ? '' : ',');
+  }
   var CLES_LIENS = Object.keys(LIENS);
   function construireColle(J) {
     document.body.classList.add('q2', 'q3', 'l-' + LANGUE);
@@ -421,7 +484,7 @@
     function debut(i) { var c = con(i); return c ? c[0] + (c[4] ? ', ' : ' ') : ''; }
     function commence(i) { var c = con(i); return !!c && plein(S.t[i]).toLowerCase().indexOf(c[0].toLowerCase()) === 0; }
     function reste(i) { var v = plein(S.t[i]); return commence(i) ? v.slice(con(i)[0].length).replace(/^[\s,]+/, '') : v; }
-    function possible(i) { return (I[i].liaison ? I[i].liaison + ', ' : '') + I[i].garde; }
+    function possible(i) { return (I[i].liaison ? avecVirgule(I[i].liaison) + ' ' : '') + I[i].garde; }
     function brut(p) { return p.replace(/\{([^|}]+)\|[^}]+\}/g, '$1'); }
     function txt(s) { return esc(String(s == null ? '' : s)); }
 
@@ -598,7 +661,7 @@
     }
     function ficheCorrigee() {
       var pi = C.pistes[Math.max(0, S.pi)];
-      function rang(g, t, l, c) { return '<li' + (c ? ' class="' + c + '"' : '') + '><div>' + g + '</div><div><p class="br-main" lang="' + CODE + '">' + (l ? '<em>' + apos(l) + '</em>, ' : '') + apos(t) + '</p></div></li>'; }
+      function rang(g, t, l, c) { return '<li' + (c ? ' class="' + c + '"' : '') + '><div>' + g + '</div><div><p class="br-main" lang="' + CODE + '">' + (l ? '<em>' + apos(l) + '</em>' + avecVirgule(l).slice(l.length) + ' ' : '') + apos(t) + '</p></div></li>'; }
       return '<header><h2>La fiche corrigée</h2><span>' + fr('Une réponse possible') + '</span></header><ul>' + I.map(function (x, i) {
         return rang('<b><span class="br-cache">Paragraphe </span>' + (i + 1) + '</b><small>' + fr(x.role) + '</small>', x.garde, x.liaison);
       }).join('') + pi.cotes.map(function (x) { return rang('<small class="enc">' + fr(x[0]) + '</small>', x[1]); }).join('') + rang('<small class="enc">La question</small>', pi.question, '', 'maq') + '</ul>';

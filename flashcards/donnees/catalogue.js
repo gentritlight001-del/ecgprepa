@@ -12,55 +12,20 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Anglais",
   "lien": "premiere_annee/langues/anglais/quotidien/index.html",
   "revoir": "ecg-anglais-quotidien-a-revoir",
-  "maj": "2026-12-25",
-  "img": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
-  "photo": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp",
+  "maj": "2026-12-31",
+  "img": "actualites/en/images/uk-manche-small-boats-plus-bas-six-ans-2026.webp",
+  "photo": "actualites/en/images/uk-manche-small-boats-plus-bas-six-ans-2026.webp",
   "parties": [
    {
-    "id": "2026-12-25",
-    "nom": "Texte 6 · Pacific Drought: Australia Sends Water to Tonga and Widens Its Aid",
-    "n": 30,
-    "date": "2026-12-25",
-    "img": "actualites/en/images/australia-pacific-drought-aid-el-nino-2026.webp"
-   },
-   {
-    "id": "2026-12-24",
-    "nom": "Texte 5 · Senate Confirms Over 100 Trump Nominees Before Handing Power to Democrats",
-    "n": 30,
-    "date": "2026-12-24",
-    "img": "actualites/en/images/us-senat-103-nominations-trump-lame-duck-2026.webp"
-   },
-   {
-    "id": "2026-12-23",
-    "nom": "Texte 4 · Cuba Is a “Failed State,” Says Rubio as Washington Tightens the Screws",
-    "n": 30,
-    "date": "2026-12-23",
-    "img": "actualites/en/images/us-rubio-cuba-etat-failli-pression-2026.webp"
-   },
-   {
-    "id": "2026-12-22",
-    "nom": "Texte 3 · Canada Tells Households to Keep Cash and 72 Hours of Supplies Against Cyberattacks",
-    "n": 30,
-    "date": "2026-12-22",
-    "img": "actualites/en/images/canada-cyberattaques-preparation-menages-72-heures-2026.webp"
-   },
-   {
-    "id": "2026-12-19",
-    "nom": "Texte 2 · Burnham Proposes a “Manchester Compact” to Rein in AI at the G20",
+    "id": "2026-12-31",
+    "nom": "Texte 0 · Channel Crossings at a Six-Year Low: Who Can Take the Credit?",
     "n": 28,
-    "date": "2026-12-19",
-    "img": "actualites/en/images/uk-burnham-g20-manchester-compact-ia-2026.webp"
-   },
-   {
-    "id": "2026-11-29",
-    "nom": "Texte 1 · Huawei Found Guilty by a US Jury on 10 of 12 Counts",
-    "n": 30,
-    "date": "2026-11-29",
-    "img": "actualites/en/images/us-huawei-coupable-proces-brooklyn-2026.webp"
+    "date": "2026-12-31",
+    "img": "actualites/en/images/uk-manche-small-boats-plus-bas-six-ans-2026.webp"
    }
   ],
-  "n": 172,
-  "v": "01262bb8b3"
+  "n": 28,
+  "v": "e4f6c58118"
  },
  {
   "id": "espagnol",
@@ -74,34 +39,20 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Espagnol",
   "lien": "premiere_annee/langues/espagnol/quotidien/index.html",
   "revoir": "ecg-espagnol-quotidien-a-revoir",
-  "maj": "2026-12-24",
-  "img": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp",
-  "photo": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp",
+  "maj": "2026-12-31",
+  "img": "actualites/es/images/co-de-la-espriella-reforme-etat-40-pourcent-2026.webp",
+  "photo": "actualites/es/images/co-de-la-espriella-reforme-etat-40-pourcent-2026.webp",
   "parties": [
    {
-    "id": "2026-12-24",
-    "nom": "Texte 3 · Perú: emergencia sanitaria nacional de 90 días ante el dengue y El Niño",
-    "n": 30,
-    "date": "2026-12-24",
-    "img": "actualites/es/images/perou-urgence-sanitaire-dengue-el-nino-2026.webp"
-   },
-   {
-    "id": "2026-12-23",
-    "nom": "Texte 2 · Colombia: «cero arancel recíproco» con Estados Unidos para flores, confecciones y aceite de palma",
-    "n": 30,
-    "date": "2026-12-23",
-    "img": "actualites/es/images/co-cero-arancel-reciproco-eeuu-acuerdo-2026.webp"
-   },
-   {
-    "id": "2026-10-27",
-    "nom": "Texte 1 · Argentina: la quinta Marcha Federal Universitaria exige que se cumpla la ley",
-    "n": 32,
-    "date": "2026-10-27",
-    "img": "actualites/es/images/argentine-marche-universitaire-2026.webp"
+    "id": "2026-12-31",
+    "nom": "Texte 0 · Colombia: el presidente quiere recortar un 40 % el costo de la burocracia",
+    "n": 28,
+    "date": "2026-12-31",
+    "img": "actualites/es/images/co-de-la-espriella-reforme-etat-40-pourcent-2026.webp"
    }
   ],
-  "n": 90,
-  "v": "6d65967a5f"
+  "n": 28,
+  "v": "fe6903d35d"
  },
  {
   "id": "allemand",
@@ -115,34 +66,20 @@ window.ECG_FC_CATALOGUE = [
   "verso": "Allemand",
   "lien": "premiere_annee/langues/allemand/quotidien/index.html",
   "revoir": "ecg-allemand-quotidien-a-revoir",
-  "maj": "2026-12-24",
-  "img": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp",
-  "photo": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp",
+  "maj": "2026-12-31",
+  "img": "actualites/de/images/allemagne-spritpreisdeckel-plafond-prix-carburants-2026.webp",
+  "photo": "actualites/de/images/allemagne-spritpreisdeckel-plafond-prix-carburants-2026.webp",
   "parties": [
    {
-    "id": "2026-12-24",
-    "nom": "Texte 3 · 130.000 Menschen gegen die AfD-Regierung",
-    "n": 30,
-    "date": "2026-12-24",
-    "img": "actualites/de/images/allemagne-manifestations-afd-saxe-anhalt-130000-2026.webp"
-   },
-   {
-    "id": "2026-12-23",
-    "nom": "Texte 2 · Der Bundesrat will ein AfD-Verbot prüfen lassen",
-    "n": 30,
-    "date": "2026-12-23",
-    "img": "actualites/de/images/allemagne-bundesrat-afd-groupe-travail-interdiction-2026.webp"
-   },
-   {
-    "id": "2026-10-27",
-    "nom": "Texte 1 · Zwei Schläge zum Auftakt der Wiesn",
-    "n": 30,
-    "date": "2026-10-27",
-    "img": "actualites/de/images/ouverture-oktoberfest-munich.webp"
+    "id": "2026-12-31",
+    "nom": "Texte 0 · Spritpreisdeckel: Ab Januar gelten an den Tankstellen Höchstpreise",
+    "n": 28,
+    "date": "2026-12-31",
+    "img": "actualites/de/images/allemagne-spritpreisdeckel-plafond-prix-carburants-2026.webp"
    }
   ],
-  "n": 89,
-  "v": "ef9e022268"
+  "n": 28,
+  "v": "a4dae3f040"
  },
  {
   "id": "hgg1-ch1",
@@ -704,8 +641,8 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/hgg/chapitre-16/chapitre-16-hgg.html",
-  "img": "premiere_annee/hgg/vignettes/chapitre-16.webp",
-  "photo": "premiere_annee/hgg/chapitre-16/images/paris-la-defense.webp",
+  "img": "premiere_annee/hgg/vignettes/chapitre-16-2.webp",
+  "photo": "premiere_annee/hgg/chapitre-16/images/paris-tour-eiffel-hero.webp",
   "parties": [
    {
     "id": "I",
