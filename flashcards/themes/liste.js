@@ -5,24 +5,16 @@
    Chargé avec ?v=<minute> (cache de Cloudflare, voir CLAUDE.md). */
 window.ECG_THEMES = {
   anglais: [
-    { date: "2026-12-24", titre: "Catherine Pollard nommée à la tête de l'ONU par intérim", phrases: 5, media: "franceinfo",
-      cartes: ["549e320c98", "81105a6063", "df55340f75"], aides: 8 },
-    { date: "2026-12-21", titre: "Thaïlande : plus de 120 migrants sur une île déserte", phrases: 5, media: "franceinfo",
-      cartes: ["e64bd1705c"], aides: 8 },
-    { date: "2026-12-20", titre: "Au Chili, une mine de cuivre arrêtée après une pollution", phrases: 5, media: "Le Figaro",
-      cartes: [], aides: 8 },
-    { date: "2026-12-19", titre: "Un militaire coupable d'avoir parié sur la chute de Maduro", phrases: 5, media: "franceinfo",
-      cartes: ["ddb9b687cc", "6ada058eb0"], aides: 8 },
-    { date: "2026-11-29", titre: "Refoulée par le Costa Rica, Francesca Albanese part pour le Mexique", phrases: 5, media: "Le Monde",
-      cartes: ["e64bd1705c"], aides: 7 }
+    { date: "2026-12-31", titre: "Trump impose des droits de douane de 15 % sur le cuivre", phrases: 5, media: "franceinfo",
+      cartes: ["38d67c95f5"], aides: 11 }
   ],
   espagnol: [
-    { date: "2026-12-24", titre: "Pérou : au moins 61 morts dans une coulée de boue", phrases: 5, media: "Le Monde",
-      cartes: [], aides: 8 }
+    { date: "2026-12-31", titre: "Espagne : Feijóo chargé de former un gouvernement", phrases: 5, media: "franceinfo",
+      cartes: ["9c309f21f6"], aides: 10 }
   ],
   allemand: [
-    { date: "2026-12-24", titre: "L'UE et Israël s'accordent sur une feuille de route", phrases: 5, media: "Le Monde",
-      cartes: [], aides: 8 }
+    { date: "2026-12-31", titre: "Allemagne : vers la fin des feux d'artifice du Nouvel An ?", phrases: 5, media: "franceinfo",
+      cartes: [], aides: 15 }
   ]
 };
 
