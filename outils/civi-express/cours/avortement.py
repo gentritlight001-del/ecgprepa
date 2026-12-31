@@ -1,4 +1,4 @@
-"""Cours complet « L'avortement » (fiche 29 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « L'avortement » (fiche 16 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py avortement`. Notes de vérification : voir CLAUDE.md.
 Périmètre : Roe et Casey (un droit né des juges), les deux camps, l'argent (amendement Hyde, Planned Parenthood), les référendums depuis le Kansas, la pilule abortive
@@ -15,7 +15,7 @@ META = dict(fichier='l-avortement',
         "un pays devenu patchwork de lois, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=76,
-  kick=('Civilisation anglophone · États-Unis · Fiche 29', 'Civilisation · United States · Fiche 29'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 16', 'Civilisation · United States · Fiche 16'),
   h1=("L'avortement", 'Abortion'),
   chapo=("L'avortement, ou interruption volontaire de grossesse, est l'une des questions qui divisent le plus les Américains. Depuis 2022, il n'existe plus de règle nationale : chaque État fixe la sienne, si bien qu'une femme peut avorter en <strong>Californie</strong> jusqu'à la viabilité du fœtus, mais presque jamais au <strong>Texas</strong>. Le sujet touche à la fois au <strong>droit</strong>, à la religion, à la santé et aux élections, et il revient à chaque campagne. Il pose une question de fond : <strong>qui doit décider</strong>, les juges, les élus, les électeurs ou chaque femme ?",
          "Abortion, the voluntary termination of a pregnancy, is one of the issues that divide Americans the most. Since 2022 there has been no national rule: each state sets its own, so a woman can have an abortion in <strong>California</strong> up to fetal viability, but almost never in <strong>Texas</strong>. The issue involves <strong>the law</strong>, religion, health and elections all at once, and it comes back in every campaign. It raises a basic question: <strong>who should decide</strong>, judges, lawmakers, voters or each woman?"),

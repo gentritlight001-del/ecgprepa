@@ -2072,28 +2072,20 @@ propriétaire (règle « maquette d'abord », section 1).
 - **Listes des fiches par pays (5 décembre 2026)** : rangées **par thème**, **sans priorités ni niveaux** ; l'ordre du thème est celui de la page
   pays, la numérotation « Fiche NN » suit l'ordre de réalisation. Pas de Nouvelle-Zélande ; **espagnol et allemand : plus tard**. Non comparées au
   programme officiel d'anglais des concours (à faire avant de figer). Un sujet = une fiche ; chaque liste remplace les anciens chapitres.
-  - **États-Unis (47)** : *Histoire* (6) : indépendance et Pères fondateurs ; esclavage et guerre de Sécession ; ségrégation (Jim Crow) ; New
-    Deal ; guerre froide ; 11 septembre. *Institutions* (10) : Constitution ; fédéralisme ; pouvoirs du président ; Congrès ; Cour suprême ;
-    élection présidentielle et collège électoral ; argent en politique et lobbying ; droit de vote et découpage des circonscriptions ;
-    polarisation démocrates / républicains ; religion et politique. *Société* (10) : rêve américain ; pauvreté et inégalités (**faite**) ;
-    immigration ; frontière avec le Mexique ; les minorités (Amérindiens, Latinos, Asio-Américains) ; droits civiques ; Black Lives Matter et
-    violences policières ; inégalités de genre ; droits LGBTQ+ ; logement et sans-abri. *Santé, justice, éducation* (8) : système de santé ;
-    opioïdes ; avortement ; armes à feu ; justice pénale (peine de mort, incarcération) ; éducation et universités (avec la dette étudiante) ;
-    guerre culturelle (« wokisme », livres censurés) ; liberté d'expression. *Économie, numérique, climat* (10) : capitalisme et Wall Street ;
-    droits de douane ; dette publique ; géants du numérique (GAFAM) ; réseaux sociaux ; fausses informations ; médias et polarisation ;
-    intelligence artificielle ; climat et politique ; énergie. *Le monde* (3) : politique étrangère (OTAN, Ukraine, Moyen-Orient en quelques lignes) ;
-    relations avec la Chine ; soft power. Écartés : travail, salaires et syndicats ; dette étudiante seule ; OTAN et Ukraine et Moyen-Orient
-    en fiches à part ; histoire fusionnée en une fiche ; liberté d'expression fusionnée dans la guerre culturelle.
-  - **Royaume-Uni (31, liste resserrée le 31 décembre 2026, validée par le propriétaire ; elle en comptait 35)** : *Histoire* (4) : Empire britannique ;
-    révolution industrielle ; ère Thatcher ; New Labour et Tony Blair. *Institutions* (4) : système politique (Westminster) ; monarchie ; Chambre des
-    lords ; partis et élections (Labour, conservateurs, Reform UK). *Les quatre nations* (4) : Écosse et indépendance ; pays de Galles ; Irlande du Nord et
-    frontière ; identité anglaise. *Brexit et le monde* (5) : Brexit (une seule fiche) ; « Global Britain » ; Special Relationship ; Commonwealth ; mémoire
-    de l'Empire. *Société* (9) : immigration et asile (« small boats ») ; racisme et multiculturalisme ; inégalités de genre ; droits trans et guerre
-    culturelle ; éducation et système de classes ; pauvreté, inégalités et coût de la vie ; Welfare State et austérité ; logement ; NHS. *Économie, médias,
-    numérique* (3) : City et économie ; « levelling up » ; médias et BBC (29). *Environnement et sécurité* (2) : climat et énergie (30) ; criminalité,
-    prisons et terrorisme (31, une seule fiche). Retirés le 31 décembre 2026 : la liberté d'expression en ligne (recoupe la 29 et la fiche 34 des
-    États-Unis), l'intelligence artificielle (grand sujet « L'IA sous pression » et fiche 42 des États-Unis), la pop culture (détail) ; le terrorisme est
-    fusionné avec la criminalité et les prisons. Écartés : les deux guerres mondiales ; défense, Ukraine et OTAN.
+  - **États-Unis (27, liste resserrée le 31 décembre 2026, validée par le propriétaire ; elle en comptait 47)** : *Histoire* : 01 Pères fondateurs et
+    Constitution (gratuite, garde l'adresse `l-independance-et-les-peres-fondateurs`) ; 02 esclavage, ségrégation, droits civiques ; 03 New Deal ;
+    04 11 septembre. *Institutions* : 05 fédéralisme ; 06 président et Congrès ; 07 Cour suprême ; 08 élections ; 09 polarisation et religion.
+    *Société* : 10 rêve américain et inégalités ; 11 immigration et frontière ; 12 minorités ; 13 justice pénale et violences policières ; 14 genre et
+    droits LGBTQ+ ; 15 santé et opioïdes ; 16 avortement ; 17 armes à feu ; 18 éducation ; 19 guerre culturelle et liberté d'expression.
+    *Économie, médias, climat* : 20 capitalisme, Wall Street et dette ; 21 droits de douane ; 22 géants du numérique et réseaux sociaux ; 23 médias et
+    fausses informations ; 24 intelligence artificielle (gardée seule à sa demande) ; 25 climat et énergie. *Le monde* : 26 politique étrangère et soft
+    power (résume la guerre froide) ; 27 Chine. Retiré : le logement.
+  - **Royaume-Uni (20, même date ; 35 puis 31 auparavant)** : *Histoire* : 01 l'Empire, sa mémoire et le Commonwealth (gratuite, garde l'adresse
+    `l-empire-britannique`) ; 02 révolution industrielle ; 03 Thatcher et New Labour. *Institutions* : 04 système politique et Lords ; 05 monarchie ;
+    06 partis et élections. *Les quatre nations* : 07 Écosse, pays de Galles, identité anglaise ; 08 Irlande du Nord. *Brexit et le monde* : 09 Brexit ;
+    10 « Global Britain » et Special Relationship. *Société* : 11 immigration et asile ; 12 racisme et multiculturalisme ; 13 genre et droits trans ;
+    14 éducation et classes ; 15 pauvreté et Welfare State ; 16 NHS. *Économie, médias, sécurité* : 17 City, économie et « levelling up » ; 18 médias et
+    BBC ; 19 climat et énergie ; 20 criminalité, prisons, terrorisme. Retirés : le logement, la pop culture, l'IA, la liberté d'expression en ligne.
   - **Listes resserrées du Canada, de l'Australie et de l'Irlande (24 décembre 2026, validées par le propriétaire : « que les choses vraiment
     importantes », pas de fiche sur des détails ni sur l'actualité, qui a ses grands sujets ; « l'histoire de… » est jugée inutile)**.
     **Canada (6)**, groupes *Institutions et société* puis *Économie, climat, monde* : le fédéralisme et les institutions (Ottawa, provinces,
@@ -2701,6 +2693,18 @@ propriétaire (règle « maquette d'abord », section 1).
     le régime de libération à 40 % et ses exclusions, loi sur la sécurité nationale de 2023, interdiction de Palestine Action « après une attaque contre des avions militaires », Martyn
     Hett. **Sources qui se contredisent** : le record de la population carcérale (87 300 ou 88 521 en 2024 selon les sources). L'article du site est celui de RAF Fairford (cinq arrêtés les
     26 et 27 septembre 2026).
+    **États-Unis et Royaume-Uni : 24 fiches nées d'une fusion** (31 décembre 2026, listes ci-dessus ; les blocs « fiche NN » de ces deux pays, plus haut et
+    plus bas, gardent les **anciens numéros** et restent la source des faits à revérifier). Modules dans `outils/civi-express/cours/`, construits par
+    `bati.py` : `peres_constitution`, `esclavage_droits`, `president_congres`, `elections_us`, `polarisation_religion`, `reve_inegalites`,
+    `immigration_frontiere`, `justice_police`, `genre_lgbt`, `sante_opioides`, `culture_parole`, `capitalisme_dette`, `numerique_reseaux`, `medias_faux`,
+    `climat_energie`, `monde_softpower` ; `empire_commonwealth_uk`, `thatcher_blair_uk`, `systeme_lords_uk`, `nations_uk`, `global_special_uk`,
+    `genre_trans_uk`, `pauvrete_welfare_uk`, `city_levelling_uk`. Chaque module reprend les meilleures sous-parties des anciens (`justice`, `blm`…), qui ne
+    sont plus que des **sources** : leur page est un renvoi `noindex` et `bati.py` refuse de la construire ; pour corriger un fait, modifier la source puis
+    reconstruire la fusion. Aides de `fusion.py` : `chap`, `sub`, `side`, `mots` (10 exactement), `plus`, `change(…, fr=, en=)`, `titre`. Les deux fiches
+    gratuites gardent leur ancienne adresse grâce à `SLUGS` de `pages.py` (`auth.js` inchangé). Phrases de liaison écrites de mémoire, à revérifier : Homer
+    Plessy expulsé d'un wagon réservé aux Blancs, Michael Brown (18 ans, août 2014), Thatcher annonce son départ le 22 novembre 1990, Barbara Castle reçoit
+    les grévistes de Dagenham, Blair chef du Labour en 1994, suffragettes de 1903, Tavistock seul service spécialisé pour mineurs en Angleterre, doctrine
+    Monroe (1823), refus gallois de 1979.
     **Fiche 04 « Le New Deal » en ligne** (6 décembre 2026, Premium, module `fiches/newdeal.py`, images `etats-unis/images/newdeal-*.webp`,
     affiche WPA de Vera Bock en héros) : faite et mise en ligne directement, comme la fiche 03 ; « À la une » (`une={'us': 4}`).
     **Fiche 05 « La guerre froide » en ligne** (6 décembre 2026, Premium, module `fiches/guerrefroide.py`, images

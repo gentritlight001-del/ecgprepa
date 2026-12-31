@@ -1,4 +1,4 @@
-"""Cours complet « Les minorités » (fiche 21 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « Les minorités » (fiche 12 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py minorites`. Notes de vérification : voir CLAUDE.md.
 Périmètre : la catégorie de « minorité » (1977), les Amérindiens (traités, déportations, allotissement, pensionnats, souveraineté aujourd'hui),
@@ -16,7 +16,7 @@ META = dict(fichier='les-minorites',
         "l'internement des Japonais-Américains, le mythe de la « minorité modèle » et le vote latino, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=76,
-  kick=('Civilisation anglophone · États-Unis · Fiche 21', 'Civilisation · United States · Fiche 21'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 12', 'Civilisation · United States · Fiche 12'),
   h1=("Les minorités", 'Minorities in America'),
   chapo=("Plus de <strong>quatre Américains sur dix</strong> appartiennent aujourd'hui à une minorité. Mais le mot range ensemble des histoires sans rapport : des <strong>nations conquises</strong> sur leur propre sol, des immigrés d'Amérique latine et d'Asie, des citoyens traités en <strong>étrangers</strong> à cause de leurs origines. Chaque groupe a ses blessures et ses propres combats pour l'égalité.",
          "More than <strong>four in ten Americans</strong> now belong to a minority. But the word lumps together unrelated histories: <strong>conquered nations</strong> on their own soil, immigrants from Latin America and Asia, citizens treated as <strong>foreigners</strong> because of their origins. Each group has its wounds and its own fight for equality."),

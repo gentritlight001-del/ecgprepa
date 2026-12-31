@@ -1,4 +1,4 @@
-"""Cours complet « La criminalité, les prisons et le terrorisme » (fiche 31 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « La criminalité, les prisons et le terrorisme » (fiche 20 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py securite_uk` (suffixe _uk). Notes de vérification : voir CLAUDE.md.
 Périmètre : la police (1829, 43 forces, livre blanc de janvier 2026), la criminalité (ONS, année jusqu'en juin 2026), les prisons (population, libération anticipée de 2024, loi sur les peines de 2026), le terrorisme (2005, 2017, 2025-2026, niveau « sévère » du 30 avril 2026, enquête de Southport), les menaces d'États et les interdictions (Palestine Action, loi de Martyn).
@@ -15,7 +15,7 @@ META = dict(fichier='la-criminalite-les-prisons-et-le-terrorisme', dossier='roya
         "le terrorisme et les menaces d'États, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=44,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 31', 'Civilisation · United Kingdom · Fiche 31'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 20', 'Civilisation · United Kingdom · Fiche 20'),
   h1=("La criminalité, les prisons et le terrorisme", 'Crime, prisons and terrorism'),
   chapo=("La sécurité des Britanniques repose sur trois piliers : une <strong>police</strong> locale créée pour ne pas ressembler à une armée, des <strong>prisons</strong> presque pleines et une lutte contre le <strong>terrorisme</strong> qui change de nature. En 2026, la criminalité baisse presque partout, sauf pour la fraude ; la population carcérale reste très haute ; et le niveau de menace terroriste est relevé à « sévère » après l'attaque de Golders Green. Le gouvernement veut aussi recentraliser la police.",
          "British security rests on three pillars: a local <strong>police</strong> created so as not to look like an army, almost-full <strong>prisons</strong>, and a fight against <strong>terrorism</strong> that is changing in nature. In 2026 crime is falling almost everywhere, except fraud; the prison population remains very high; and the terrorism threat level is raised to “severe” after the Golders Green attack. The government also wants to recentralise the police."),

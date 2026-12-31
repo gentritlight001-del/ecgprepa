@@ -1,4 +1,4 @@
-"""Cours complet « Le NHS » (fiche 26 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « Le NHS » (fiche 16 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py nhs_uk` (suffixe _uk). Notes de vérification : voir CLAUDE.md.
 Périmètre : la naissance du service national de santé (5 juillet 1948), la gratuité écornée dès 1951-1952, le marché intérieur de 1990 et le PFI, le NHS sacré du Covid (2020), les listes d'attente et les grèves depuis 2022, l'accord des internes de juin 2026 et le plan à dix ans.
@@ -14,7 +14,7 @@ META = dict(fichier='le-nhs', dossier='royaume-uni',
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=84,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 26', 'Civilisation · United Kingdom · Fiche 26'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 16', 'Civilisation · United Kingdom · Fiche 16'),
   h1=("Le NHS", 'The NHS'),
   chapo=("Le <strong>National Health Service</strong> est le service public que les Britanniques aiment le plus et dont ils sont le moins satisfaits. Gratuit au moment des soins et payé par l'impôt depuis 1948, il a été écorné, mis en concurrence, applaudi pendant le Covid, puis bloqué par les listes d'attente et les grèves. Ce cours suit cette histoire, de la promesse de Bevan à l'accord des internes de 2026.",
          "The <strong>National Health Service</strong> is the public service the British love most and are least satisfied with. Free at the point of use and paid for by taxation since 1948, it has been chipped away at, exposed to competition, applauded during Covid, then blocked by waiting lists and strikes. This course follows that history, from Bevan's promise to the resident doctors' deal of 2026."),

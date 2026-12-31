@@ -1,4 +1,4 @@
-"""Cours complet « Les armes à feu » (fiche 30 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « Les armes à feu » (fiche 17 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py armes`. Notes de vérification : voir CLAUDE.md.
 Périmètre : la culture des armes, la NRA devenue lobby, les tueries de masse sans réforme, les suicides et la santé publique, la Cour suprême qui élargit le droit
@@ -15,7 +15,7 @@ META = dict(fichier='les-armes-a-feu',
         "l'opinion et les partis, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=76,
-  kick=('Civilisation anglophone · États-Unis · Fiche 30', 'Civilisation · United States · Fiche 30'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 17', 'Civilisation · United States · Fiche 17'),
   h1=("Les armes à feu", 'Firearms'),
   chapo=("Les États-Unis sont l'un des rares pays où le droit de posséder une arme est inscrit dans la <strong>Constitution</strong>. Des dizaines de millions d'Américains en ont une, pour chasser, pour se défendre ou par tradition, et on en achète aussi bien dans une armurerie que dans une foire aux armes. Chaque tuerie relance le même débat : faut-il mieux <strong>contrôler</strong> les armes pour sauver des vies, ou protéger une <strong>liberté</strong> que beaucoup jugent sacrée ? La question oppose les villes et les campagnes, les deux grands partis, et jusqu'aux juges de la Cour suprême.",
          "The United States is one of the few countries where the right to own a gun is written into the <strong>Constitution</strong>. Tens of millions of Americans own one, for hunting, for self-defense or out of tradition, and guns can be bought in a gun store as easily as at a gun show. Every mass shooting revives the same debate: should guns be more tightly <strong>controlled</strong> to save lives, or should the country protect a <strong>freedom</strong> that many see as sacred? The question divides cities and the countryside, the two main parties, and even the justices of the Supreme Court."),

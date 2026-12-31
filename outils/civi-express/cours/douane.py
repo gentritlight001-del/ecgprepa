@@ -1,4 +1,4 @@
-"""Cours complet « Les droits de douane » (fiche 36 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « Les droits de douane » (fiche 21 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py douane`. Notes de vérification : voir CLAUDE.md.
 Périmètre : le droit de douane dans l'histoire et la politique américaines (recette de l'État et protection de l'industrie, Smoot-Hawley, libre-échange d'après 1945,
@@ -16,7 +16,7 @@ META = dict(fichier='les-droits-de-douane',
         "le « jour de la libération » et les remboursements de 2026, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=68,
-  kick=('Civilisation anglophone · États-Unis · Fiche 36', 'Civilisation · United States · Fiche 36'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 21', 'Civilisation · United States · Fiche 21'),
   h1=("Les droits de douane", 'Tariffs'),
   chapo=("Un <strong>droit de douane</strong> est une taxe payée à la frontière sur un produit importé. Les États-Unis en ont vécu pendant près d'un siècle, puis sont devenus après 1945 les grands défenseurs du <strong>libre-échange</strong>. Depuis 2025, ils font le chemin inverse. Faut-il protéger les usines et l'emploi, ou garder des prix bas et des <strong>partenaires</strong> fidèles ?",
          "A <strong>tariff</strong> is a tax paid at the border on an imported product. The United States lived off tariffs for nearly a century, then became after 1945 the great champion of <strong>free trade</strong>. Since 2025 it has gone the other way. Should it protect factories and jobs, or keep prices low and its <strong>partners</strong> loyal?"),

@@ -1,4 +1,4 @@
-"""Cours complet « Le racisme et le multiculturalisme » (fiche 19 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « Le racisme et le multiculturalisme » (fiche 12 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py racisme_uk`. Notes de vérification : voir CLAUDE.md.
 Périmètre : l'arrivée des Caribéens (Windrush, 1948), les premières violences (Notting Hill, 1958), Powell et les lois contre la discrimination, Brixton et Stephen Lawrence (racisme institutionnel), les émeutes de 2001, le multiculturalisme remis en cause (Cameron, Sewell), le scandale Windrush (2018), les émeutes de 2024, les chiffres de 2026.
@@ -14,7 +14,7 @@ META = dict(fichier='le-racisme-et-le-multiculturalisme', dossier='royaume-uni',
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=54,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 19', 'Civilisation · United Kingdom · Fiche 19'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 12', 'Civilisation · United Kingdom · Fiche 12'),
   h1=("Le racisme et le multiculturalisme", 'Racism and multiculturalism'),
   chapo=("Depuis 1948, le Royaume-Uni est devenu un pays où une personne sur cinq appartient à une minorité ethnique. Cette histoire n'a rien eu de simple : <strong>émeutes</strong>, lois contre la discrimination, enquêtes sur la police, scandales administratifs. Le pays se dit fier de son modèle multiculturel, mais il découvre régulièrement que l'égalité ne se décrète pas. En 2026, le racisme reste un sujet brûlant, et les Britanniques pensent qu'il a augmenté.",
          "Since 1948 the United Kingdom has become a country where one person in five belongs to an ethnic minority. This history has been anything but simple: <strong>riots</strong>, laws against discrimination, inquiries into the police, administrative scandals. The country says it is proud of its multicultural model, but it regularly discovers that equality cannot be decreed. In 2026 racism remains a burning subject, and Britons believe it has increased."),

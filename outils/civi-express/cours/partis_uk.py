@@ -1,4 +1,4 @@
-"""Cours complet « Les partis et les élections » (fiche 08 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « Les partis et les élections » (fiche 06 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py partis_uk`. Notes de vérification : voir CLAUDE.md.
 Périmètre : la naissance du Labour, le scrutin majoritaire à un tour et ses effets, le référendum de 2011, le vote qui ne suit plus la classe (« mur rouge »), la fragmentation de 2026, les réformes en discussion.
@@ -14,7 +14,7 @@ META = dict(fichier='les-partis-et-les-elections', dossier='royaume-uni',
         "le mur rouge, Reform UK et la fragmentation de 2026, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=62,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 08', 'Civilisation · United Kingdom · Fiche 08'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 06', 'Civilisation · United Kingdom · Fiche 06'),
   h1=("Les partis et les élections", 'Parties and elections'),
   chapo=("Depuis un siècle, deux partis dominent la vie politique britannique, les conservateurs et les travaillistes, que protège le <strong>scrutin majoritaire à un tour</strong> : le candidat arrivé en tête dans une circonscription gagne le siège, même sans majorité. Ce système donne des gouvernements stables, mais il déforme les voix : en 2024, un parti à 34 % des suffrages a obtenu presque les deux tiers des sièges. Avec la montée de Reform UK et des Verts, ce bipartisme se fissure.",
          "For a century two parties have dominated British political life, the Conservatives and Labour, protected by the <strong>first-past-the-post</strong> voting system: the candidate who comes first in a constituency wins the seat, even without a majority. This system produces stable governments, but it distorts votes: in 2024 a party on 34% of the vote won almost two thirds of the seats. With the rise of Reform UK and the Greens, this two-party system is cracking."),

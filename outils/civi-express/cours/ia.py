@@ -1,4 +1,4 @@
-"""Cours complet « L'intelligence artificielle » (fiche 42 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « L'intelligence artificielle » (fiche 24 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py ia`. Notes de vérification : voir CLAUDE.md.
 Périmètre : la course à l'IA menée par des entreprises privées, l'absence de loi fédérale et les lois des États, la rivalité avec la Chine sur les puces, l'emploi des jeunes,
@@ -16,7 +16,7 @@ META = dict(fichier='l-intelligence-artificielle',
         "l'emploi des jeunes et le droit d'auteur, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=62,
-  kick=('Civilisation anglophone · États-Unis · Fiche 42', 'Civilisation · United States · Fiche 42'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 24', 'Civilisation · United States · Fiche 24'),
   h1=("L'intelligence artificielle", 'Artificial intelligence'),
   chapo=("En trois ans, l'<strong>intelligence artificielle</strong> est passée du laboratoire au téléphone de millions d'Américains. Les États-Unis la construisent avec l'argent des <strong>entreprises</strong>, plus vite que partout ailleurs, mais sans loi fédérale pour l'encadrer. Face à la Chine, à l'emploi des jeunes et aux créateurs qui se disent pillés, une question domine : qui doit fixer les <strong>règles</strong> d'une technologie qui avance plus vite que le droit ?",
          "In three years, <strong>artificial intelligence</strong> has gone from the laboratory to the phones of millions of Americans. The United States builds it with <strong>corporate</strong> money, faster than anywhere else, but without a federal law to govern it. Facing China, the jobs of the young and creators who say they are being plundered, one question dominates: who should set the <strong>rules</strong> for a technology that moves faster than the law?"),

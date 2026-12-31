@@ -1,4 +1,4 @@
-"""Cours complet « L'immigration et l'asile » (fiche 18 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « L'immigration et l'asile » (fiche 11 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py asile_uk`. Notes de vérification : voir CLAUDE.md.
 Périmètre : l'immigration légale après le Brexit (système à points, pic puis chute du solde migratoire), les traversées de la Manche, le plan Rwanda, l'hébergement des demandeurs d'asile (hôtels, barge, Epping), le durcissement travailliste (livre blanc, réforme Mahmood, « un pour un »), l'enjeu politique (Reform UK, Farage et Bardella).
@@ -14,7 +14,7 @@ META = dict(fichier='l-immigration-et-l-asile', dossier='royaume-uni',
         "le plan Rwanda, l'hébergement et le durcissement de 2025-2026, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=62,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 18', 'Civilisation · United Kingdom · Fiche 18'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 11', 'Civilisation · United Kingdom · Fiche 11'),
   h1=("L'immigration et l'asile", 'Immigration and asylum'),
   chapo=("L'immigration est devenue, depuis le Brexit, l'un des sujets qui divisent le plus le Royaume-Uni. Le pays a connu un record d'<strong>immigration légale</strong>, puis une chute spectaculaire, tandis que les traversées de la Manche en canots alimentent la colère. Les gouvernements successifs ont tout essayé : le plan Rwanda, l'hébergement en hôtels, un accord avec la France, un statut de réfugié plus précaire. En 2026, les traversées baissent, mais le débat reste très vif.",
          "Since Brexit, immigration has become one of the subjects that divide the United Kingdom most. The country has known a record of <strong>legal immigration</strong>, then a spectacular fall, while Channel crossings in small boats feed anger. Successive governments have tried everything: the Rwanda plan, housing in hotels, an agreement with France, a more precarious refugee status. In 2026 crossings fall, but the debate remains very heated."),

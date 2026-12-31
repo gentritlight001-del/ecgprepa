@@ -1,4 +1,4 @@
-"""Cours complet « L'Irlande du Nord et la frontière » (fiche 11 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « L'Irlande du Nord et la frontière » (fiche 08 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py irlande_nord_uk`. Notes de vérification : voir CLAUDE.md.
 Périmètre : la partition de 1921 et l'État unioniste, les Troubles, l'accord du Vendredi saint, le partage du pouvoir de 2007 à 2024, la frontière après le Brexit (protocole, cadre de Windsor, accord sanitaire de 2026), le budget, l'identité et la porte de la réunification.
@@ -14,7 +14,7 @@ META = dict(fichier='l-irlande-du-nord-et-la-frontiere', dossier='royaume-uni',
         "la frontière après le Brexit et l'avenir, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=60,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 11', 'Civilisation · United Kingdom · Fiche 11'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 08', 'Civilisation · United Kingdom · Fiche 08'),
   h1=("L'Irlande du Nord et la frontière", 'Northern Ireland and the border'),
   chapo=("L'Irlande du Nord est née en 1921 d'un compromis : couper l'île en deux pour garder une majorité <strong>protestante</strong> dans une province britannique. Ce choix a nourri trente ans de violences, puis un accord de paix en 1998 qui repose sur le partage du pouvoir. Le Brexit a rouvert la question de la frontière avec la République d'Irlande. Aujourd'hui, la paix tient, mais elle dépend d'équilibres fragiles entre deux identités.",
          "Northern Ireland was born in 1921 of a compromise: cut the island in two to keep a <strong>Protestant</strong> majority in a British province. That choice fed thirty years of violence, then a peace agreement in 1998 built on power-sharing. Brexit reopened the question of the border with the Republic of Ireland. Today the peace holds, but it depends on fragile balances between two identities."),
