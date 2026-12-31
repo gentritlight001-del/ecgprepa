@@ -65,9 +65,7 @@ IMAGES_EN = IMAGES = {
            23: 'royaume-uni/images/pauvrete-jarrow-1936.webp', 24: 'royaume-uni/images/welfare-affiche-beveridge-1944.webp',
            25: 'royaume-uni/images/logement-tentes-camden-2024.webp', 26: 'royaume-uni/images/nhs-affiche-1948.webp',
            27: 'royaume-uni/images/city-gherkin-eglise.webp', 28: 'royaume-uni/images/levelling-ange-du-nord.webp', 29: 'royaume-uni/images/medias-broadcasting-house.webp',
-           30: ACT + 'uk-social-media-ban-under16-2026.webp', 31: ACT + 'uk-burnham-ia-point-de-bascule-cyberattaque-dwp-2026.webp',
-           32: 'royaume-uni/images/pop-beatles-new-york.webp', 33: 'royaume-uni/images/climat-eolien-barrow.webp',
-           34: 'royaume-uni/images/prison-wandsworth-2012.webp', 35: ACT + 'uk-mi6-metreweli-guerre-cognitive-ia-russie-2026.webp'},
+           30: 'royaume-uni/images/climat-eolien-barrow.webp', 31: 'royaume-uni/images/prison-wandsworth-2012.webp'},
     'ca': {1: 'canada/images/federalisme-chambre-des-communes.webp', 2: 'canada/images/quebec-chateau-frontenac.webp',
            3: 'canada/images/autochtones-chandails-orange.webp', 4: 'canada/images/immigration-pier-21.webp',
            5: 'canada/images/etats-unis-pont-ambassador.webp', 6: ACT + 'canada-lng-phase-2-pipeline-2026.webp'},
@@ -78,7 +76,7 @@ IMAGES_EN = IMAGES = {
            4: 'irlande/images/neutralite-soldats.webp', 5: 'irlande/images/celtic-spire.webp', 6: 'irlande/images/eglise-heros.webp'},
 }
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
-CADRAGE_EN = CADRAGE = {('uk', 35): '50% 15%', ('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
+CADRAGE_EN = CADRAGE = {('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
 
 # Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
 # L'intelligence artificielle et les questions de genre avaient été retirées le 6 décembre 2026 ; « L'IA sous pression » (19 décembre 2026)

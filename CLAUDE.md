@@ -2084,14 +2084,16 @@ propriétaire (règle « maquette d'abord », section 1).
     intelligence artificielle ; climat et politique ; énergie. *Le monde* (3) : politique étrangère (OTAN, Ukraine, Moyen-Orient en quelques lignes) ;
     relations avec la Chine ; soft power. Écartés : travail, salaires et syndicats ; dette étudiante seule ; OTAN et Ukraine et Moyen-Orient
     en fiches à part ; histoire fusionnée en une fiche ; liberté d'expression fusionnée dans la guerre culturelle.
-  - **Royaume-Uni (35)** : *Histoire* (4) : Empire britannique ; révolution industrielle ; ère Thatcher ; New Labour et Tony Blair. *Institutions*
-    (4) : système politique (Westminster) ; monarchie ; Chambre des lords ; partis et élections (Labour, conservateurs, Reform UK). *Les quatre
-    nations* (4) : Écosse et indépendance ; pays de Galles ; Irlande du Nord et frontière ; identité anglaise. *Brexit et le monde* (5) : Brexit (une seule
-    fiche) ; « Global Britain » ; Special Relationship ; Commonwealth ; mémoire de l'Empire. *Société* (9) : immigration et asile (« small boats ») ;
-    racisme et multiculturalisme ; inégalités de genre ; droits trans et guerre culturelle ; éducation et système de classes ; pauvreté, inégalités et
-    coût de la vie ; Welfare State et austérité ; logement ; NHS. *Économie, médias, numérique* (6) : City et économie ; « levelling up » ; médias et
-    BBC ; liberté d'expression et sécurité en ligne ; intelligence artificielle ; pop culture. *Environnement et sécurité* (3) : climat et énergie
-    (« net zero ») ; criminalité, police et prisons ; terrorisme et sécurité. Écartés : les deux guerres mondiales ; défense, Ukraine et OTAN.
+  - **Royaume-Uni (31, liste resserrée le 31 décembre 2026, validée par le propriétaire ; elle en comptait 35)** : *Histoire* (4) : Empire britannique ;
+    révolution industrielle ; ère Thatcher ; New Labour et Tony Blair. *Institutions* (4) : système politique (Westminster) ; monarchie ; Chambre des
+    lords ; partis et élections (Labour, conservateurs, Reform UK). *Les quatre nations* (4) : Écosse et indépendance ; pays de Galles ; Irlande du Nord et
+    frontière ; identité anglaise. *Brexit et le monde* (5) : Brexit (une seule fiche) ; « Global Britain » ; Special Relationship ; Commonwealth ; mémoire
+    de l'Empire. *Société* (9) : immigration et asile (« small boats ») ; racisme et multiculturalisme ; inégalités de genre ; droits trans et guerre
+    culturelle ; éducation et système de classes ; pauvreté, inégalités et coût de la vie ; Welfare State et austérité ; logement ; NHS. *Économie, médias,
+    numérique* (3) : City et économie ; « levelling up » ; médias et BBC (29). *Environnement et sécurité* (2) : climat et énergie (30) ; criminalité,
+    prisons et terrorisme (31, une seule fiche). Retirés le 31 décembre 2026 : la liberté d'expression en ligne (recoupe la 29 et la fiche 34 des
+    États-Unis), l'intelligence artificielle (grand sujet « L'IA sous pression » et fiche 42 des États-Unis), la pop culture (détail) ; le terrorisme est
+    fusionné avec la criminalité et les prisons. Écartés : les deux guerres mondiales ; défense, Ukraine et OTAN.
   - **Listes resserrées du Canada, de l'Australie et de l'Irlande (24 décembre 2026, validées par le propriétaire : « que les choses vraiment
     importantes », pas de fiche sur des détails ni sur l'actualité, qui a ses grands sujets ; « l'histoire de… » est jugée inutile)**.
     **Canada (6)**, groupes *Institutions et société* puis *Économie, climat, monde* : le fédéralisme et les institutions (Ottawa, provinces,
@@ -2640,6 +2642,65 @@ propriétaire (règle « maquette d'abord », section 1).
     `l-histoire-de-l-australie` dans `FICHES_CIVI_GRATUITES` de `auth.js`, qui accepte maintenant une entrée « pays/fiche » (un nom seul vise toutes les langues et
     tous les pays : `le-systeme-politique` existe aussi au Royaume-Uni). Après une fusion : vérifier l'équilibre texte / colonne (`uk_fenetre.js`), qu'aucune carte
     ne répète un chiffre du texte voisin (une carte reprise d'un chapitre dont on a changé les sous-parties peut répéter l'un d'eux), puis `images-partage.py --refaire`.
+    **Royaume-Uni, fiches 29 à 31 « cours complet » écrites le 31 décembre 2026** (demande « Valider la liste » : les trois dernières fiches de la liste
+    resserrée, qui n'avaient jamais été écrites ; même méthode : `python3 outils/civi-express/cours/bati.py <module>`, modules **`medias_uk.py`, `climat_uk.py`,
+    `securite_uk.py`** ; pages `les-medias-et-la-bbc`, `le-climat-et-l-energie`, `la-criminalite-les-prisons-et-le-terrorisme` ; **pages nouvelles** : `META['fil']`
+    donne la barre ; accents rouge BBC `#bb1919`, vert `#3a9d23`, bordeaux `#6b1d3a`). 6 chapitres chacune, 10 mots, article du site et 3 sources testées. Photos
+    (Wikimedia Commons, noms trouvés par l'agent de lecture web puis vignettes téléchargées avec `outils/commons.py d`, la recherche de Commons restant saturée) :
+    portraits de Brittin (Web Summit, **CC BY 2.0**), Miliband et Fahnbulleh (portraits officiels de juillet 2026, OGL v3.0), Hinkley Point C en 2017 (Nick Chipchase,
+    **CC BY-SA 2.0**), Drax (Paul Glazzard, **CC BY-SA 2.0**), mémorial du 7 juillet 2005 à Hyde Park (Nick Cooper, **CC BY 3.0**), policiers de la Metropolitan
+    Police (domaine public) : attribution à citer pour les CC BY et CC BY-SA. Photos téléchargées mais non utilisées : Sizewell A et B, Hornsea 2 (trois éoliennes
+    dans le ciel), Russell Square, Manchester Arena, Fahnbulleh. Non retenues : Reith (avis de réclamation de la National Portrait Gallery), Lisa Nandy (licence
+    CC BY-NC-ND), Tim Davie (photo de groupe) ; introuvables : le dernier numéro du *News of the World*, Leveson, une photo de prison hors Wandsworth. Images de
+    partage : `META['photo']` de la fiche 29 est un recadrage (`medias-partage-bbc.webp`) qui dégage le logo BBC du titre. **Équilibre** (1280 px, texte moins colonne,
+    FR puis EN, chapitres 1 à 6) : 29 `[17,33,36,51,42,4]` / `[-12,-25,7,-7,-16,-33]` ; 30 `[-35,-29,8,36,-39,25]` / `[-21,-14,-21,-22,-6,-33]` ;
+    31 `[2,46,-4,54,16,44]` / `[2,-27,-33,38,16,36]`.
+    **29 Les médias et la BBC** : 1922-2017 (BBC, ITV, Channel 4, Ofcom) ; 2003-2012 (Hutton, Savile) ; la presse (Leveson, rachat du *Telegraph*) ; les plateformes (Ofcom 2024 et
+    2026) ; 2025-2026 (*Panorama*, démissions de Davie et Turness, procès de Trump, Brittin) ; la charte de 2027 (livre blanc du 16 décembre 2026). **Vérifié par recherche le
+    31 décembre 2026** : DCMS, fiche et communiqué du 16 et du 17 décembre 2026 (licence médiatique nationale de 150 £ pour tous les foyers, soit 12,50 £ par mois, tarif de
+    base de 100 £, au moins 30 £ d'économie pour 23 millions de payeurs, 94 % des adultes utilisent la BBC chaque mois, 81 % des élèves du secondaire Bitesize, 80 % des
+    foyers paient, 6,7 Md£ pour l'économie, recettes en baisse de plus d'un quart en dix ans, déficit de 600 M£ par an à la fin de 2038, 124 000 réponses, iPlayer ouvert,
+    journalistes locaux doublés, charte actuelle jusqu'au 31 décembre 2027, nouvelle charte en 2028) ; Davie et Turness démissionnent le 9 novembre 2025, Trump dépose sa
+    plainte le 15 décembre 2025 à 10 Md$ (Floride), un juge refuse de la rejeter en novembre 2026 (une demande fondée sur la protection des consommateurs est écartée), procès
+    provisoire le 15 février 2027 pour deux semaines (PBS, ITV, Press Gazette ; l'adresse d'ITV ne répond pas aux robots) ; Matt Brittin nommé le 25 mars 2026, en poste le 18 mai,
+    salaire de 565 000 £, premier directeur général sans passé de journaliste de télévision ; *Telegraph* : le groupe du *Mail* signe en novembre 2025 (environ 500 M£), enquête
+    d'intérêt public en février 2026, Axel Springer autorisé le 14 avril 2026 pour 575 M£ (l'achèvement de la vente n'est pas confirmé) ; Ofcom, enquête du 15 septembre 2026
+    (21 % des adultes utilisent un outil d'IA pour s'informer ; méthode changée), 71 % en ligne contre 70 % à la télévision en 2024 (la page d'Ofcom répond 403 aux robots).
+    **De mémoire, à revérifier** : charte royale de 1927 et société de 1922, Reith, ITV en 1955, Channel 4 en 1982, Ofcom en 2003 et régulateur externe de la BBC depuis 2017,
+    Gilligan, mort de Kelly le 17 juillet 2003, rapport Hutton du 28 janvier 2004 et démissions, Savile et enquête de la juge Smith, abandon de l'enquête de *Newsnight* en
+    décembre 2011, *News of the World* fermé le 10 juillet 2011 après 168 ans, enquête Leveson et création d'IPSO en 2014, penchants politiques des journaux, GB News lancée
+    en 2021 et rappels à l'ordre d'Ofcom, loi sur les médias de 2024, montage de *Panorama* (deux passages du discours du 6 janvier 2021). **Sources qui se contredisent** : offre
+    du groupe du *Mail* (500 M£ selon la plupart, un résultat de recherche donnait le groupe approuvé, à tort : c'est Axel Springer qui l'a été).
+    **30 Le climat et l'énergie** : loi de 2008 et neutralité carbone de 2019 ; émissions de 2025 ; enchère d'éolien en mer de janvier 2026 ; nucléaire (Hinkley, Sizewell, Wylfa) ;
+    plafond d'Ofgem ; mer du Nord ; budget carbone n° 7 et objectif de 2030. **Vérifié par recherche** : émissions de 2025 à 54 % sous 1990 (Carbon Brief, DESNZ : 364 à
+    367 MtCO2e, au plus bas depuis 1872 ; le chiffre de 791 Mt pour 1990 est déduit de la baisse de 424 Mt) ; transport 31 % ; enchère AR7 du 14 janvier 2026 (8,4 GW d'éolien en mer,
+    12 millions de foyers, Miliband « le plus grand volume jamais acheté ») puis de février (6,4 GW de solaire, d'éolien terrestre et de marées, à 65 et 72 £ le MWh) ;
+    Ofgem du 25 novembre 2026 (plafond de 1 723 à 2 166 £, +26 %, conflit au Moyen-Orient, 20 millions de foyers au tarif variable, 10 millions au tarif fixe, 100 £ pour 20 millions
+    de foyers dès janvier, prochaine révision avant le 23 février 2027) ; Fahnbulleh ministre de l'Énergie depuis le 20 juillet 2026, Miliband aux Affaires étrangères ; TVA
+    supprimée sur l'électricité du 1er octobre 2026 au 30 juin 2027 (environ 45 £ par an, 850 M£) ; fiche du projet de loi sur l'indépendance énergétique (fin des permis
+    d'exploration, certificats d'énergie de transition, production de 2025 inférieure de 75 % au pic de 1999 et 2000, interdiction de la fracturation) ; prélèvement exceptionnel
+    de 38 % jusqu'au 1er avril 2030 (budget d'octobre 2026) ; septième budget carbone adopté le 24 juin 2026 par 238 voix contre 94 (535 MtCO2e pour 2038-2042, environ 87 % sous 1990 en
+    2040) ; électricité propre : 68,3 % en 2023 et 73,8 % en 2024 (DESNZ) ; Hinkley Point C (démarrage du premier réacteur en 2030 selon EDF), Sizewell C (environ 38 Md£), Wylfa
+    (contrat d'avril 2026 pour trois réacteurs de Rolls-Royce, 1,4 GW). **De mémoire, à revérifier** : loi de 2008 « parmi les premières au monde » et neutralité carbone de 2019
+    sous Theresa May, système des contrats pour différence, formation du prix de gros par la dernière centrale appelée, décision d'investissement de Sizewell C en 2025, « première
+    centrale nucléaire depuis une génération », Drax « plus grande centrale à charbon du pays », annulation de Rosebank et Jackdaw en 2025 (un résultat de recherche parle d'une
+    autorisation de Jackdaw en octobre 2026 : non repris), position de Reform UK, COP31 close le 22 novembre 2026. **Presse seulement** : 83 % d'électricité propre en 2030 (LCP Delta,
+    résumé de recherche), coût de 1,8 Md£ par an pour les factures (un rapport cité par Carbon Brief), objectif de 2030 qualifié de « stretch target » (titre de S&P Global du
+    décembre 2026, article non lu).
+    **31 La criminalité, les prisons et le terrorisme** : police (1829, 43 forces, livre blanc du 26 janvier 2026) ; ONS ; prisons ; loi de 2026 sur les peines ; terrorisme ; menaces
+    d'États. **Vérifié** : ONS, année jusqu'en juin 2026 (9,7 millions d'incidents, fraude 4,5 millions et +11 %, homicides 512 (-1 %), couteaux 48 615 (-6 %), armes à feu 5 065 (-8 %), vol à
+    l'étalage 519 516 (-2 %)) ; Home Office, taux d'inculpation des infractions au couteau de 13,0 % contre 11,5 % et 7,5 % ; projections du ministère de la Justice du 3 décembre 2026
+    (86 753 détenus au 30 novembre, 94 400 en mars 2031, 91 000 à 97 400) ; 88 943 places utilisables et 86 868 détenus au 7 septembre 2026 (bibliothèque des Lords) ; 38 042 libérations
+    anticipées de septembre 2024 à juin 2025 ; 14 000 places d'ici 2031 ; 12 836 rappels de juillet à septembre 2025 ; loi sur les peines du 22 janvier 2026, présomption de suspension des
+    peines de douze mois ou moins depuis le 23 mars (Prison Reform Trust), libération anticipée le 2 septembre (Nottingham Trent), rapport annuel sur la capacité ; Jarvis le 14 mai 2026
+    (niveau « sévère » le 30 avril, précédent de novembre 2021 à février 2022, 19 complots avancés déjoués depuis 2020, 58 M£ dont 25 M£ immédiats, premières condamnations liées à la
+    Chine en vertu de la loi sur la sécurité nationale, loi de Martyn, loi accélérée sur les organisations d'États) ; Golders Green le 29 avril 2026 (deux hommes de 76 et 34 ans, un homme de 45 ans
+    inculpé de tentative de meurtre) ; rapport de Southport du 13 avril 2026 (trois signalements à Prevent, 67 recommandations) ; livre blanc de la police (PCC supprimés dès mai 2028, 115 M£
+    pour l'IA, 100 M£ d'économies) ; Palestine Action (Haute Cour du 13 février 2026, cour d'appel du 15 juin 2026). **De mémoire, à revérifier** : Peel et le « policing by consent »,
+    élection des commissaires en 2012, 52 morts du 7 juillet 2005 et 22 morts de Manchester en 2017, CONTEST, attaque de la synagogue de Heaton Park en octobre 2025 (deux morts),
+    le régime de libération à 40 % et ses exclusions, loi sur la sécurité nationale de 2023, interdiction de Palestine Action « après une attaque contre des avions militaires », Martyn
+    Hett. **Sources qui se contredisent** : le record de la population carcérale (87 300 ou 88 521 en 2024 selon les sources). L'article du site est celui de RAF Fairford (cinq arrêtés les
+    26 et 27 septembre 2026).
     **Fiche 04 « Le New Deal » en ligne** (6 décembre 2026, Premium, module `fiches/newdeal.py`, images `etats-unis/images/newdeal-*.webp`,
     affiche WPA de Vera Bock en héros) : faite et mise en ligne directement, comme la fiche 03 ; « À la une » (`une={'us': 4}`).
     **Fiche 05 « La guerre froide » en ligne** (6 décembre 2026, Premium, module `fiches/guerrefroide.py`, images
