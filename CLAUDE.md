@@ -3128,13 +3128,18 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
 - **Page du thème** (`theme.html`, `theme.js`) : en-tête avec la **photo de l'article** à droite (champ `image` du thème :
   `{ src (depuis la racine du site), alt, legende, credit }`, photo d'un article du site quand il y en a une, sinon demander au
   propriétaire), puis « Pendant le thème » : choix du nombre de phrases, le texte sur une feuille claire, une carte par phrase
-  (la phrase et ses mots nouveaux à gauche, « Ta traduction » à droite, coche verte quand elle est écrite). **Le corrigé est une
-  copie annotée** : note entourée de rouge, légende des types de faute présents (nombre et points perdus), chaque faute
-  **soulignée en vagues à la couleur de son type** et numérotée, et dans la marge, au même numéro : type, points, la forme de
-  l'élève barrée → la bonne, la règle, « Pourquoi ? » à déplier (pourquoi, exemple), la leçon. Couleurs (refaites le 22 décembre 2026, toutes différentes et de teintes éloignées, variables de `.t2` dans `themes-2.css`) :
+  (la phrase et ses mots nouveaux à gauche, « Ta traduction » à droite, coche verte quand elle est écrite). **Le corrigé, « La copie propre »**
+  (maquette A validée le 31 décembre 2026, toile https://claude.ai/artifact/4W8BsZf7EZ5xj1MyaxeqfZ ; l'ancienne copie était illisible dès que
+  plusieurs passages faux se suivaient) : note entourée de rouge, légende des types de faute (nombre et points perdus) ; dans « Ta copie »,
+  **une seule marque par faute**, un trait droit à la couleur de son type et son numéro, dans l'ordre de lecture ; **refusés** : mots entourés,
+  mots oubliés ajoutés en rouge entre les lignes, vagues, fonds teintés. Passage pas traduit du tout : « […] » et son numéro. Dans la marge, au même
+  numéro : type, français du passage, bonne version, points, et tout le reste sous « Pourquoi ? » (règle, explication, exemple, leçon). Sous la copie,
+  un encadré : « Ta phrase, corrigée » (sa phrase, les passages refaits en vert) **seulement si elle se répare sans risque** (`phraseCorrigee` la
+  repasse au correcteur : 4 / 4 exigé), sinon « La bonne version la plus proche de la tienne » ; puis « D'autres bonnes traductions » à déplier.
+  Le partage des mots de l'élève entre les passages faux est fait par `decouper` (`theme-correcteur.js`) : vocabulaire attendu, virgules, ordre. Couleurs (refaites le 22 décembre 2026, toutes différentes et de teintes éloignées, variables de `.t2` dans `themes-2.css`) :
   passage faux rouge `#ff4f4f`, grammaire orange `#ff9a2e`, ponctuation jaune `#ffe14d`, contresens citron `#c3e34b`, barbarisme cyan `#22d3ee`,
   oubli bleu `#5b8cff`, gallicisme violet `#a78bfa`, faux-sens rose `#ff6ec7`, orthographe gris `#9aa3b2` ; le vert reste aux cartes bien remployées.
-  « La proposition » se déplie sous chaque phrase. **« Et maintenant ? »** : à gauche « Les mots utiles du texte » (aides et
+  **« Et maintenant ? »** : à gauche « Les mots utiles du texte » (aides et
   cartes, « ✓ dans tes cartes » pour celles que l'élève connaît déjà), à droite « Les mots où tu t'es trompé » : **seulement le
   vocabulaire** (faux-sens, contresens, gallicismes, barbarismes, chacun à sa couleur), jamais la grammaire ni la conjugaison
   (choix du propriétaire, décembre 2026 : elles restent expliquées dans la copie) ; l'élève coche ce qu'il garde.
@@ -3190,7 +3195,7 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
   sont justes. Motifs = expressions régulières sur le texte mis en forme : minuscules, sans accents ni ponctuation ni tiret,
   nombres en chiffres (« twenty » = 20, « 25% » = « 25 percent »), formes contractées développées, orthographe américaine
   (`EQUIV`, `-ise` → `-ize`). Une liste commune d'équivalences s'enrichit dans `theme-correcteur.js`.
-  `pourquoi` (obligatoire, contrôlé) : 1 à 3 phrases qui expliquent **pourquoi la traduction attendue est la bonne** (mot clé, temps et sa raison, construction, faux ami évité), affichées sous « Pourquoi cette traduction. » quand le passage de l'élève n'est pas reconnu, après « Mot en trop : … » s'il y en a un (`motEnTrop`). **Plus de liste « Absents de ta traduction »** (retirée à la demande du propriétaire, 21 décembre 2026) : le passage faux est **souligné en rouge dans la copie** à l'endroit où il devrait être (`zonePassage`, entre les passages voisins reconnus ; deux passages faux voisins partagent un soulignement et deux numéros), les mots de l'élève absents de toutes les tournures acceptées y sont **entourés** et le mot en trop entouré et barré, et le **mot oublié** (un ou deux mots dont l'ajout rend le passage juste, `oublis` du correcteur) est écrit en rouge au-dessus de la ligne, avec un signe d'insertion, à l'endroit où il manque (demande du propriétaire, 22 décembre 2026 ; la marge dit « Mot oublié : … ») (`surligner` de `theme.js`, `.entoure` et `.trop` de `themes-2.css`). Ne citer que des tournures acceptées par `ok`. Les identifiants de cartes changent quand `outils/flashcards.py` regroupe un mot de plusieurs jours : `theme-controle.py` le signale (« carte inconnue »), reprendre le nouvel `i` dans le thème et dans `liste.js`.
+  `pourquoi` (obligatoire, contrôlé) : 1 à 3 phrases qui expliquent **pourquoi la traduction attendue est la bonne** (mot clé, temps et sa raison, construction, faux ami évité), affichées sous « Pourquoi ? » quand le passage de l'élève n'est pas reconnu. **Pas de liste « Absents de ta traduction »** (retirée à la demande du propriétaire, 21 décembre 2026) ; quand un seul mot sépare le passage du juste (en trop ou oublié), une phrase le dit sous « Pourquoi ? ». Ne citer que des tournures acceptées par `ok`. Les identifiants de cartes changent quand `outils/flashcards.py` regroupe un mot de plusieurs jours : `theme-controle.py` le signale (« carte inconnue »), reprendre le nouvel `i` dans le thème et dans `liste.js`.
 - **Fautes prévues** (`fautes`, 2 au moins par phrase) : les erreurs typiques d'un francophone sur ce passage (temps, since/for,
   faux amis, calques, articles, prépositions, place des mots), avec `re`, `type` (grammaire, faux-sens, contresens, gallicisme,
   barbarisme, oubli), `pts`, `faux`, `juste`, **`pourquoi` (ce que la phrase de l'élève fait comprendre à un anglophone, pourquoi
