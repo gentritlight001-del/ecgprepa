@@ -3123,7 +3123,7 @@ thème avec ces phrases : … » ; la routine des textes n'en fait pas.
   tilde (Peru, provoco, kilometros) coûte 0,25 (orthographe, note « Accent oublié » dans la marge), sauf les mots qui existent
   avec et sans accent (`HOMOGRAPHES` : el, esta, solo, que…) ; un nom propre écrit des deux façons (San Gabán / San Gaban) doit
   donc figurer sous les deux formes dans la proposition, les `autres` ou les `tests`. **Ponctuation** (`PONCT_ES`) : pas d'espace
-  avant ; : ! ? ni à l'intérieur des « », ¿ et ¡ obligatoires. Motifs `ok` et `re` sans accents ni ñ (n), nombres en chiffres.
+  avant ; : ! ? ni à l'intérieur des « », ¿ et ¡ obligatoires. **Touches sous chaque case** (demande du propriétaire, 31 décembre 2026, comme en allemand) : á é í ó ú ñ ü ¿ ¡ « » et les majuscules (`TOUCHES` de `theme.js`). Motifs `ok` et `re` sans accents ni ñ (n), nombres en chiffres.
   Le PDF du propriétaire (« Thème du jour ») porte le lien de l'article en annotation et la photo (pypdf : `/Annots`, `images`).
 - **Espace « Mes thèmes d'anglais »** (`flashcards/themes.html#anglais`, `themes-espace.js`) : en-tête avec les onglets « Le texte du jour ·
   Mes thèmes · Mes flashcards » ; le thème du jour (sa première phrase, mots de cartes en vert, mots et expressions difficiles en pointillés (une aide, pas des « mots nouveaux » : choix du propriétaire), source,
