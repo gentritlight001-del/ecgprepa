@@ -1762,8 +1762,8 @@ jusqu'à la mise en ligne :
    `python3 outils/quotidien-controle.py premiere_annee/langues/<langue>/quotidien/jour-<date>.html` :
    corriger jusqu'à ce que tout soit ✅.
 6. Mise en ligne complète (commit, PR, merge, branche remise sur `main`).
-7. **Pas de thème du jour dans la routine** (choix du propriétaire, 28 novembre 2026) : le thème d'anglais se fait seulement
-   quand le propriétaire envoie ses phrases (voir « Thème du jour » dans « Espace flashcards »).
+7. **Pas de thème du jour dans la routine des textes** : les thèmes ont leurs propres routines, une conversation par langue
+   (voir « Routines des thèmes » dans « Thème du jour », « Espace flashcards »).
 
 **Ancien format (`modele: 2`), abandonné pour les trois langues le 31 décembre 2026** : ne plus écrire de texte ainsi. Restent valables pour le bristol : les renvois
 qui doivent tomber juste, le vocabulaire (12 à 14 essentiels et 12 à 18 mots du thème, nombres pairs) et l'exigence de vérification. Pour mémoire :
@@ -3092,7 +3092,17 @@ propriétaire, novembre 2026, maquette validée) : `flashcards/theme.html` (`the
 `flashcards/theme-correcteur.js`, données `flashcards/themes/liste.js` (une entrée par thème, **en tête**, avec le même titre,
 les identifiants des cartes employées et le nombre de mots nouveaux) et `flashcards/themes/anglais/<AAAA-MM-JJ>.js` (copier le
 dernier). Plus de carte « Thème du jour » sur l'accueil des flashcards (22 décembre 2026). Demande type : « Fais le
-thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
+thème avec ces phrases : … » ; la routine des textes n'en fait pas.
+- **Routines des thèmes (choix du propriétaire, 31 décembre 2026)** : une conversation par langue, deux thèmes par semaine, les jours sans
+  texte du jour dans la langue, à 3 h 10 (heure de Paris) : **anglais mardi et vendredi, espagnol mercredi et samedi, allemand lundi et
+  jeudi**. **Ses phrases d'abord, sinon Claude** : un PDF de « Mes thèmes » ou des phrases envoyés dans la conversation et pas encore
+  utilisés passent en premier (le plus ancien d'abord, un par passage). Sans rien de lui, Claude prend un article **en français** de la
+  presse sérieuse (Le Monde, franceinfo, Le Figaro, Libération, RFI, France 24, AFP…), de moins de 7 jours, **réellement lu** : 5 phrases
+  recopiées mot pour mot (200 caractères au plus chacune, dans l'ordre de l'article, la première pose le sujet), `source` avec média, titre
+  exact, date et adresse vérifiés. Jamais de phrase inventée ni de source devinée : article illisible, en prendre un autre. Sujet lié à
+  l'aire de la langue quand c'est possible, différent des thèmes précédents et des deux autres langues. Photo : celle d'un article du site
+  sur le même sujet, avec son crédit ; sinon une photo libre (Commons), crédit noté ; sinon pas d'image, jamais celle du journal.
+  Un thème existe déjà à la date du jour dans la langue : ne rien faire. Conflit sur `flashcards/themes/liste.js` : garder les deux entrées.
 - **Nouvelle formule (décembre 2026, maquettes « Mes thèmes · version retenue » et « Thème du jour · version retenue » validées
   par le propriétaire, toile https://claude.ai/artifact/74z6V4LjEws17wTxYZ7aP8)** : feuille `flashcards/themes-2.css` pour les deux
   pages (`theme.css` supprimée). **Tous les anciens thèmes ont été supprimés le
@@ -3168,7 +3178,7 @@ thème avec ces phrases : … » ; la routine de minuit n'en fait plus.
 - **Chaque phrase tient sur 1 à 3 lignes** (200 caractères au plus, contrôlé par `outils/theme-controle.py`) : une phrase plus
   longue est raccourcie ou coupée en deux (phrase 1 d'Albanese, 301 caractères, coupée en deux le 13 décembre 2026, et la plus
   courte retirée pour rester à 5).
-- **Les phrases viennent du propriétaire** (choix du 28 novembre 2026 : plus de thème tiré des articles du site) : il pioche
+- **Les phrases viennent du propriétaire d'abord** (sinon Claude les prend dans la presse, voir « Routines des thèmes » ; jamais des articles du site) : il pioche
   des phrases dans des journaux et les envoie. **Les garder telles qu'il les donne** (sans les réécrire, sauf faute de frappe
   évidente, signalée dans la réponse, ou phrase de plus de 3 lignes, à couper en le disant), dans son ordre ; journal et date de chaque phrase cités en tête du fichier quand il
   les donne. Titre de presse en français, sur 2 lignes, écrit d'après le sujet des phrases. Phrases venant de journaux
