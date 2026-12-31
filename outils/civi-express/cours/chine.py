@@ -1,4 +1,4 @@
-"""Cours complet « Les relations avec la Chine » (fiche 46 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « Les relations avec la Chine » (fiche 27 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py chine`. Notes de vérification : voir CLAUDE.md.
 Périmètre : la relation avec la Chine vue de Washington (rapprochement de 1972, pari de l'engagement, Taïwan et l'ambiguïté stratégique, consensus des deux partis contre Pékin,
@@ -16,7 +16,7 @@ META = dict(fichier='les-relations-avec-la-chine',
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=60,
-  kick=('Civilisation anglophone · États-Unis · Fiche 46', 'Civilisation · United States · Fiche 46'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 27', 'Civilisation · United States · Fiche 27'),
   h1=("Les relations avec la Chine", 'Relations with China'),
   chapo=("Pendant des décennies, Washington a cru pouvoir <strong>transformer</strong> la Chine en l'intégrant au monde. Il y voit aujourd'hui son premier rival. Les deux géants sont pourtant liés par le commerce, les terres rares et la crainte d'un conflit autour de Taïwan : ils multiplient les <strong>sommets</strong> pour éviter le pire, sans régler le fond. Le calme de 2026 est-il durable, ou seulement une pause ?",
          "For decades Washington believed it could <strong>transform</strong> China by integrating it into the world. It now sees its first rival there. The two giants are nonetheless bound by trade, rare earths and the fear of a conflict over Taiwan: they pile up <strong>summits</strong> to avoid the worst, without settling the substance. Is the calm of 2026 lasting, or only a pause?"),

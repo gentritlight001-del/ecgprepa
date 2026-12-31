@@ -1,4 +1,4 @@
-"""Cours complet « L'éducation et le système de classes » (fiche 22 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « L'éducation et le système de classes » (fiche 14 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py classes_uk`. Notes de vérification : voir CLAUDE.md.
 Périmètre : le tri à onze ans (loi Butler, grammar schools), les comprehensive schools et la sélection par le logement, l'université payée à crédit (2010), la classe mesurée par l'argent, les relations et la culture, les public schools et l'élite, la TVA sur le privé et l'écart de réussite en 2026.
@@ -14,7 +14,7 @@ META = dict(fichier='l-education-et-le-systeme-de-classes', dossier='royaume-uni
         "avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=50,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 22', 'Civilisation · United Kingdom · Fiche 22'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 14', 'Civilisation · United Kingdom · Fiche 14'),
   h1=("L'éducation et le système de classes", 'Education and the class system'),
   chapo=("Au Royaume-Uni, l'école est le lieu où la classe sociale se <strong>transmet</strong> autant qu'elle se corrige. Le pays a inventé des écoles privées d'élite qui forment ses dirigeants depuis des siècles, et il a tenté, depuis 1944, de les contrebalancer par une école publique ouverte à tous. Le résultat est un système où l'origine sociale pèse encore lourd sur le diplôme, le métier et le salaire.",
          "In the United Kingdom, school is the place where social class is <strong>passed on</strong> as much as corrected. The country invented elite private schools that have trained its leaders for centuries, and has tried, since 1944, to counterbalance them with a state school open to all. The result is a system where social origin still weighs heavily on qualifications, career and pay."),

@@ -1,4 +1,4 @@
-"""Cours complet « Le Brexit » (fiche 13 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « Le Brexit » (fiche 09 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py brexit_uk`. Notes de vérification : voir CLAUDE.md.
 Périmètre : un Européen à reculons (1973, 1975, rabais, euro, Schengen), le référendum de 2016, les trois ans d'impasse, l'accord de commerce de 2021 et le prix des frictions, le regret et le rapprochement de 2025-2026, les lignes rouges du European Partnership Bill.
@@ -14,7 +14,7 @@ META = dict(fichier='le-brexit', dossier='royaume-uni',
         "le regret et le rapprochement, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=84,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 13', 'Civilisation · United Kingdom · Fiche 13'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 09', 'Civilisation · United Kingdom · Fiche 09'),
   h1=("Le Brexit", 'Brexit'),
   chapo=("Le Brexit est la sortie du Royaume-Uni de l'Union européenne, décidée par référendum en 2016 et effective en 2020. Il vient d'un pays entré tard et sans enthousiasme, qui a toujours gardé ses <strong>distances</strong>. Il laisse une relation de commerce sans droits de douane mais pleine de formalités, et un regret grandissant dans l'opinion. En 2026, le gouvernement d'Andy Burnham négocie un rapprochement, tout en refusant le retour dans le marché unique.",
          "Brexit is the withdrawal of the United Kingdom from the European Union, decided by referendum in 2016 and effective in 2020. It comes from a country that joined late and without enthusiasm, and has always kept its <strong>distance</strong>. It leaves a trade relationship with no tariffs but full of formalities, and a growing regret in public opinion. In 2026 the government of Andy Burnham negotiates a rapprochement, while refusing to return to the single market."),

@@ -3,7 +3,7 @@
 
 Écrit l'index `deuxieme_annee/langues/anglais/index.html` et la page de chaque pays
 (`<pays>/index.html`) à partir de `donnees.json` (titres, descriptions, groupes, drapeaux)
-et de `IMAGES` (photos du site). Une fiche écrite = son nom dans `FAITES` (lien actif) ;
+et de `IMAGES` (photos du site). Une fiche écrite = son fichier existe (lien actif) ;
 les autres cartes mènent à la page 404 tant que la fiche n'existe pas.
 La feuille de style est `deuxieme_annee/langues/commun/civilisation-express.css`.
 Usage : python3 outils/civi-express/pages.py
@@ -23,49 +23,53 @@ CFG = {}  # configuration de la langue en cours (voir LANGUES en bas)
 
 # Photos du site (chemin depuis le dossier `anglais/`), une par fiche quand le site en a une qui convient.
 IMAGES_EN = IMAGES = {
-    'us': {1: 'etats-unis/images/histoire-declaration.webp', 2: 'etats-unis/images/esclavage-fort-sumter.webp', 3: 'etats-unis/images/segregation-fontaine.webp',
-           4: 'etats-unis/images/newdeal-social-security-act.webp', 5: 'etats-unis/images/guerrefroide-mur-berlin.webp',
-           6: 'etats-unis/images/11s-pompiers-ground-zero.webp', 7: 'etats-unis/images/constit-we-the-people-2.webp',
-           8: 'etats-unis/images/fede-capitole-texas-2.webp', 9: 'etats-unis/images/pres-nixon-depart-2.webp',
-           10: 'etats-unis/images/congres-etat-union-2019.webp', 11: 'etats-unis/images/cour-salle-audience.webp',
-           12: 'etats-unis/images/elec-file-brooklyn.webp', 13: 'etats-unis/images/argent-k-street.webp',
-           14: 'etats-unis/images/vote-panneau-madison.webp', 15: 'etats-unis/images/polar-heros.webp', 16: 'etats-unis/images/relig-heros.webp',
-           17: 'etats-unis/images/reve-americain-maison-tourbe.webp', 18: 'etats-unis/images/reve-americain-mere-migrante.webp',
-           19: 'etats-unis/images/immigration-loi-1965.webp', 20: 'etats-unis/images/immigration-mur-tijuana.webp',
-           21: 'etats-unis/images/minorites-torlino.webp', 22: 'etats-unis/images/droits-heros.webp', 23: 'etats-unis/images/blm-fresque.webp', 24: 'etats-unis/images/genre-heros.webp', 25: 'etats-unis/images/lgbt-heros.webp', 26: 'etats-unis/images/logement-heros.webp', 27: 'etats-unis/images/sante-heros.webp', 28: 'etats-unis/images/opio-heros.webp', 29: 'etats-unis/images/avort-heros.webp', 30: 'etats-unis/images/armes-heros.webp', 31: 'etats-unis/images/justice-heros.webp', 32: 'etats-unis/images/educ-heros.webp', 33: 'etats-unis/images/culture-heros.webp', 34: 'etats-unis/images/parole-heros.webp', 35: 'etats-unis/images/wall-heros.webp',
-    36: 'etats-unis/images/douane-heros.webp',
-    37: 'etats-unis/images/dette-heros.webp',
-    38: 'etats-unis/images/gafam-heros.webp',
-    39: 'etats-unis/images/reseaux-heros.webp',
-    40: 'etats-unis/images/fausses-heros.webp',
-    41: 'etats-unis/images/medias-heros.webp',
-    42: 'etats-unis/images/ia-heros.webp',
-    43: 'etats-unis/images/climat-heros.webp',
-    44: 'etats-unis/images/energie-heros.webp',
-    45: 'etats-unis/images/monde-heros.webp',
-    46: 'etats-unis/images/chine-heros.webp',
-    47: 'etats-unis/images/soft-heros.webp',
-           29: ACT + 'abortion-usa-2026.webp',
-           31: ACT + 'us-tennessee-execution-ratee-2026.webp', 32: ACT + 'us-cornell-jane-doe-2026.webp',
-           34: ACT + 'pen-america-censorship.webp', 35: ACT + 'spacex-ipo-bourse-2026.webp',
-           36: ACT + 'trump-tariffs-supreme-court.webp', 38: ACT + 'us-meta-amende-25-milliards-nouveau-mexique-2026.webp',
-           39: ACT + 'tiktok-amende-400-millions-2026.webp', 42: ACT + 'trump-ai-summit-white-house-2026.webp',
-           43: ACT + 'trump-climat-2026.webp', 44: ACT + 'us-vehicle-efficiency-standards-2026.webp',
-           45: ACT + 'us-iraq-withdrawal-complete-2026.webp', 46: ACT + 'trump-xi-jinping-maison-blanche-2026.webp',
-           47: ACT + 'bad-bunny-superbowl-2026.webp'},
-    'uk': {1: 'royaume-uni/images/monarchie-jubile-victoria-1897.webp', 2: 'royaume-uni/images/revind-coalbrookdale-nuit.webp', 3: 'royaume-uni/images/thatcher-portrait-1983.webp', 4: 'royaume-uni/images/newlabour-blair-1997.webp',
-           5: 'royaume-uni/images/systeme-westminster.webp', 6: 'royaume-uni/images/monarchie-buckingham-palace.webp',
-           7: 'royaume-uni/images/systeme-lords.webp', 8: ACT + 'uk-local-elections-2026.webp',
-           9: 'royaume-uni/images/ecosse-royal-mile.webp', 10: 'royaume-uni/images/galles-conwy.webp',
-           11: 'royaume-uni/images/brexit-frontiere-belleek.webp', 12: 'royaume-uni/images/anglaise-kew-road-drapeaux.webp', 13: 'royaume-uni/images/brexit-foule-31-janvier-2020.webp',
-           14: 'royaume-uni/images/global-yokosuka-2021.webp', 15: 'royaume-uni/images/special-windsor-2025.webp',
-           16: 'royaume-uni/images/commonwealth-drapeaux-westminster.webp', 17: 'royaume-uni/images/memoire-rhodes-oriel.webp',
-           18: 'royaume-uni/images/asile-heros.webp', 19: 'royaume-uni/images/racisme-carnaval.webp',
-           20: 'royaume-uni/images/genre-fawcett.webp', 21: 'royaume-uni/images/trans-pride-londres-2023.webp', 22: 'royaume-uni/images/classes-harrow-1927.webp',
-           23: 'royaume-uni/images/pauvrete-jarrow-1936.webp', 24: 'royaume-uni/images/welfare-affiche-beveridge-1944.webp',
-           25: 'royaume-uni/images/logement-tentes-camden-2024.webp', 26: 'royaume-uni/images/nhs-affiche-1948.webp',
-           27: 'royaume-uni/images/city-gherkin-eglise.webp', 28: 'royaume-uni/images/levelling-ange-du-nord.webp', 29: 'royaume-uni/images/medias-broadcasting-house.webp',
-           30: 'royaume-uni/images/climat-eolien-barrow.webp', 31: 'royaume-uni/images/prison-wandsworth-2012.webp'},
+    'us': {1: 'etats-unis/images/constit-we-the-people-2.webp',
+           2: 'etats-unis/images/droits-heros.webp',
+           3: 'etats-unis/images/newdeal-social-security-act.webp',
+           4: 'etats-unis/images/11s-pompiers-ground-zero.webp',
+           5: 'etats-unis/images/fede-capitole-texas-2.webp',
+           6: 'etats-unis/images/congres-etat-union-2019.webp',
+           7: 'etats-unis/images/cour-salle-audience.webp',
+           8: 'etats-unis/images/elec-file-brooklyn.webp',
+           9: 'etats-unis/images/polar-heros.webp',
+           10: 'etats-unis/images/reve-americain-maison-tourbe.webp',
+           11: 'etats-unis/images/immigration-mur-tijuana.webp',
+           12: 'etats-unis/images/minorites-torlino.webp',
+           13: 'etats-unis/images/blm-fresque.webp',
+           14: 'etats-unis/images/genre-heros.webp',
+           15: 'etats-unis/images/sante-heros.webp',
+           16: ACT + 'abortion-usa-2026.webp',
+           17: 'etats-unis/images/armes-heros.webp',
+           18: ACT + 'us-cornell-jane-doe-2026.webp',
+           19: 'etats-unis/images/culture-heros.webp',
+           20: ACT + 'spacex-ipo-bourse-2026.webp',
+           21: ACT + 'trump-tariffs-supreme-court.webp',
+           22: ACT + 'us-meta-amende-25-milliards-nouveau-mexique-2026.webp',
+           23: 'etats-unis/images/medias-heros.webp',
+           24: ACT + 'trump-ai-summit-white-house-2026.webp',
+           25: ACT + 'us-vehicle-efficiency-standards-2026.webp',
+           26: ACT + 'us-iraq-withdrawal-complete-2026.webp',
+           27: ACT + 'trump-xi-jinping-maison-blanche-2026.webp'},
+    'uk': {1: 'royaume-uni/images/monarchie-jubile-victoria-1897.webp',
+           2: 'royaume-uni/images/revind-coalbrookdale-nuit.webp',
+           3: 'royaume-uni/images/thatcher-portrait-1983.webp',
+           4: 'royaume-uni/images/systeme-westminster.webp',
+           5: 'royaume-uni/images/monarchie-buckingham-palace.webp',
+           6: ACT + 'uk-local-elections-2026.webp',
+           7: 'royaume-uni/images/ecosse-royal-mile.webp',
+           8: 'royaume-uni/images/brexit-frontiere-belleek.webp',
+           9: 'royaume-uni/images/brexit-foule-31-janvier-2020.webp',
+           10: 'royaume-uni/images/global-yokosuka-2021.webp',
+           11: 'royaume-uni/images/asile-heros.webp',
+           12: 'royaume-uni/images/racisme-carnaval.webp',
+           13: 'royaume-uni/images/genre-fawcett.webp',
+           14: 'royaume-uni/images/classes-harrow-1927.webp',
+           15: 'royaume-uni/images/welfare-affiche-beveridge-1944.webp',
+           16: 'royaume-uni/images/nhs-affiche-1948.webp',
+           17: 'royaume-uni/images/city-gherkin-eglise.webp',
+           18: 'royaume-uni/images/medias-broadcasting-house.webp',
+           19: 'royaume-uni/images/climat-eolien-barrow.webp',
+           20: 'royaume-uni/images/prison-wandsworth-2012.webp'},
     'ca': {1: 'canada/images/federalisme-chambre-des-communes.webp', 2: 'canada/images/quebec-chateau-frontenac.webp',
            3: 'canada/images/autochtones-chandails-orange.webp', 4: 'canada/images/immigration-pier-21.webp',
            5: 'canada/images/etats-unis-pont-ambassador.webp', 6: ACT + 'canada-lng-phase-2-pipeline-2026.webp'},
@@ -76,7 +80,7 @@ IMAGES_EN = IMAGES = {
            4: 'irlande/images/neutralite-soldats.webp', 5: 'irlande/images/celtic-spire.webp', 6: 'irlande/images/eglise-heros.webp'},
 }
 # Position du cadrage (object-position) quand le sujet n'est pas au centre.
-CADRAGE_EN = CADRAGE = {('us', 7): '50% 0%', ('us', 18): '50% 30%', ('us', 6): '50% 40%', ('us', 5): '50% 22%'}
+CADRAGE_EN = CADRAGE = {('us', 1): '50% 0%'}
 
 # Grands sujets de l'année : fiches d'actualité (gratuites). La Coupe du monde est transversale : index seulement.
 # L'intelligence artificielle et les questions de genre avaient été retirées le 6 décembre 2026 ; « L'IA sous pression » (19 décembre 2026)
@@ -95,17 +99,24 @@ SUJETS_EN = SUJETS = [
     ('la-coupe-du-monde', 'ÉVÉNEMENT', 'La Coupe du monde 2026', 'Billets, villes hôtes, politique : ce que le tournoi dit des pays.', ACT + 'worldcup2026-prices.webp', '#d6b24a'),
 ]
 # Sujet du moment rangé au début de la rangée de son thème (États-Unis).
-SUJ_US = {'Histoire': [5, 6], 'Institutions': [1], 'Société': [8], 'Le monde': [7], 'Économie, numérique, climat': [2]}
+SUJ_US = {'Histoire': [5, 6], 'Institutions': [1], 'Société': [8], 'Le monde': [7], 'Économie, médias, climat': [2]}
 # Autres pays : sujets du moment rangés au début de la rangée de leur thème.
-SUJ_AUTRES = {('uk', 'Les quatre nations'): [0], ('uk', 'Brexit et le monde'): [4], ('uk', 'Économie, médias, numérique'): [2], ('ca', 'Économie, climat, monde'): [3]}
-FAITES = {'le-soft-power', 'les-relations-avec-la-chine', 'la-politique-etrangere', 'l-energie', 'le-welfare-state-et-l-austerite', 'le-climat-et-la-politique', 'l-intelligence-artificielle', 'les-medias-et-la-polarisation', 'les-fausses-informations', 'les-reseaux-sociaux', 'les-geants-du-numerique-gafam', 'la-dette-publique', 'les-droits-de-douane', 'le-capitalisme-et-wall-street', 'la-liberte-d-expression', 'la-guerre-culturelle', 'black-lives-matter-et-les-violences-policieres', 'l-argent-en-politique-et-le-lobbying', 'l-avortement', 'l-ecosse-et-l-independance', 'l-education-et-les-universites', 'l-election-presidentielle-et-le-college-electoral', 'l-empire-britannique', 'l-ere-thatcher', 'l-esclavage-et-la-guerre-de-secession', 'l-identite-anglaise', 'l-immigration', 'l-immigration-et-l-asile', 'l-independance-et-les-peres-fondateurs', 'l-irlande-du-nord-et-la-frontiere', 'la-chambre-des-lords', 'la-constitution', 'la-cour-supreme', 'la-frontiere-avec-le-mexique', 'la-global-britain', 'la-guerre-froide', 'la-justice-penale', 'la-memoire-de-l-empire', 'la-monarchie', 'la-pauvrete-et-les-inegalites', 'la-polarisation-democrates-republicains', 'la-religion-et-la-politique', 'la-revolution-industrielle', 'la-city-et-l-economie', 'le-levelling-up', 'le-nhs', 'le-logement', 'la-pauvrete-et-le-cout-de-la-vie', 'l-education-et-le-systeme-de-classes', 'les-droits-trans-et-la-guerre-culturelle', 'le-racisme-et-le-multiculturalisme', 'la-segregation-jim-crow', 'la-special-relationship', 'le-11-septembre', 'le-brexit', 'le-commonwealth', 'le-congres', 'le-droit-de-vote-et-le-decoupage-des-circonscriptions', 'le-federalisme', 'le-logement-et-les-sans-abri', 'le-new-deal', 'le-pays-de-galles', 'le-reve-americain', 'le-systeme-de-sante', 'le-systeme-politique', 'les-armes-a-feu', 'les-droits-civiques', 'les-droits-lgbtq', 'les-inegalites-de-genre', 'les-minorites', 'les-opioides', 'les-partis-et-les-elections', 'les-pouvoirs-du-president', 'new-labour-et-tony-blair'}
+SUJ_AUTRES = {('uk', 'Les quatre nations'): [0], ('uk', 'Brexit et le monde'): [4], ('uk', 'Économie, médias, sécurité'): [2], ('ca', 'Économie, climat, monde'): [3]}
+FAITES = set()  # une fiche dont le fichier existe est active d'elle-même
 
 
 def nbsp(t):
     return re.sub(r' ([?!:;»%])', ' \\1', t.replace('« ', '« '))
 
 
+# Fiches fusionnées qui gardent l'adresse de la première fiche du pays (gratuite, voir FICHES_CIVI_GRATUITES de auth.js).
+SLUGS = {'Les Pères fondateurs et la Constitution': 'l-independance-et-les-peres-fondateurs',
+         "L'Empire, sa mémoire et le Commonwealth": 'l-empire-britannique'}
+
+
 def slug(t):
+    if t in SLUGS:
+        return SLUGS[t]
     s = unicodedata.normalize('NFD', t.lower().replace('’', "'")).encode('ascii', 'ignore').decode()
     return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s)).strip('-')
 

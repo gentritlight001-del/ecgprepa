@@ -1,4 +1,4 @@
-"""Cours complet « Les médias et la BBC » (fiche 29 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « Les médias et la BBC » (fiche 18 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py medias_uk` (suffixe _uk). Notes de vérification : voir CLAUDE.md.
 Périmètre : la BBC (naissance, impartialité, crise Panorama et procès Trump de 2025-2026, charte de 2027 et livre blanc du 16 décembre 2026), la presse écrite (Leveson, rachat du Telegraph en 2026) et le déplacement de l'information vers les plateformes (enquête d'Ofcom de 2026).
@@ -14,7 +14,7 @@ META = dict(fichier='les-medias-et-la-bbc', dossier='royaume-uni',
         "et la réforme annoncée en décembre 2026, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=62,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 29', 'Civilisation · United Kingdom · Fiche 29'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 18', 'Civilisation · United Kingdom · Fiche 18'),
   h1=("Les médias et la BBC", 'The media and the BBC'),
   chapo=("Les médias britanniques reposent sur un équilibre rare : une <strong>BBC</strong> payée par tous, une <strong>presse</strong> très partisane et des <strong>plateformes</strong> qui captent l'attention. En 2026, les trois sont sous pression : la BBC affronte un procès de Donald Trump et une réforme de son financement, les journaux changent de mains et le public s'informe de plus en plus sur son téléphone. Comprendre ce système, c'est savoir qui informe, qui paie et qui contrôle.",
          "British media rest on a rare balance: a <strong>BBC</strong> paid for by everyone, a very partisan <strong>press</strong> and <strong>platforms</strong> that capture attention. In 2026 all three are under pressure: the BBC faces a lawsuit from Donald Trump and a reform of its funding, newspapers are changing hands and the public increasingly gets its news on a phone. To understand this system is to know who informs, who pays and who controls."),

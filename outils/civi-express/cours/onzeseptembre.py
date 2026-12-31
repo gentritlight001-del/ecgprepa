@@ -1,4 +1,4 @@
-"""Cours complet « Le 11 septembre » (fiche 06 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « Le 11 septembre » (fiche 04 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py onzeseptembre`. Notes de vérification : voir CLAUDE.md.
 Périmètre : l'événement et la riposte. Rien de la fiche d'actualité « 25 ans après le 11-Septembre » (Patriot Act, Guantánamo, JASTA, section 702).
@@ -13,7 +13,7 @@ META = dict(fichier='le-11-septembre',
         "et vingt ans de guerre contre le terrorisme, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=84,
-  kick=('Civilisation anglophone · États-Unis · Fiche 06', 'Civilisation · United States · Fiche 06'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 04', 'Civilisation · United States · Fiche 04'),
   h1=("Le 11 septembre", '9/11'),
   chapo=("Le <strong>11 septembre 2001</strong>, quatre avions détournés par al-Qaïda frappent New York et Washington. Pour la première fois, la première puissance mondiale est attaquée par un <strong>réseau terroriste</strong> et non par un État. Sa riposte, la « <strong>guerre contre le terrorisme</strong> », redessine sa politique étrangère pour vingt ans, de Kaboul à Bagdad.",
          "On <strong>11 September 2001</strong>, four planes hijacked by al-Qaeda strike New York and Washington. For the first time, the world's leading power is attacked by a <strong>terrorist network</strong> rather than by a state. Its response, the “<strong>war on terror</strong>”, reshapes its foreign policy for twenty years, from Kabul to Baghdad."),

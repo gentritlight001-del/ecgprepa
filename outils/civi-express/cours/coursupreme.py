@@ -1,4 +1,4 @@
-"""Cours complet « La Cour suprême » (fiche 11 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « La Cour suprême » (fiche 07 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py coursupreme`. Notes de vérification : voir CLAUDE.md.
 Périmètre : la Cour elle-même (dernier mot, nominations, droits, revirements, légitimité). Rien de l'immunité présidentielle, des droits de douane
@@ -14,7 +14,7 @@ META = dict(fichier='la-cour-supreme',
         "les droits qu'elle a fait avancer, une majorité qui défait des arrêts établis et une crise de légitimité, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=84,
-  kick=('Civilisation anglophone · États-Unis · Fiche 11', 'Civilisation · United States · Fiche 11'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 07', 'Civilisation · United States · Fiche 07'),
   h1=("La Cour suprême", 'The Supreme Court'),
   chapo=("La Cour suprême est le plus haut tribunal des États-Unis. Neuf juges, nommés à vie, y tranchent les <strong>conflits sur le sens de la Constitution</strong> : un État peut-il interdire une arme, un mariage, un avortement ? Leur réponse vaut pour tout le pays. Ce pouvoir, que personne ne leur a donné par écrit, fait d'eux des <strong>acteurs politiques</strong> sans qu'ils soient élus, et chaque siège vacant devient un enjeu national.",
          "The Supreme Court is the highest court in the United States. Nine justices, appointed for life, settle <strong>disputes over what the Constitution means</strong>: may a state ban a gun, a marriage, an abortion? Their answer binds the whole country. Nobody gave them this power in writing, yet it makes them <strong>political actors</strong> without their being elected, and every vacant seat becomes a national stake."),

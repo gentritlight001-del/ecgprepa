@@ -1,4 +1,4 @@
-"""Cours complet « Le New Deal » (fiche 04 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « Le New Deal » (fiche 03 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py newdeal`. Notes de vérification : voir CLAUDE.md.
 """
@@ -12,7 +12,7 @@ META = dict(fichier='le-new-deal',
         "les limites du programme et son héritage disputé, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=84,
-  kick=('Civilisation anglophone · États-Unis · Fiche 04', 'Civilisation · United States · Fiche 04'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 03', 'Civilisation · United States · Fiche 03'),
   h1=("Le New Deal", 'The New Deal'),
   chapo=("Le <strong>New Deal</strong>, la « nouvelle donne », désigne les réformes de Franklin D. Roosevelt de <strong>1933 à 1938</strong> contre la Grande Dépression. Pour la première fois en temps de paix, Washington emploie les chômeurs, encadre la banque et protège les salariés. Il fixe le clivage qui divise encore le pays : <strong>plus ou moins d'État</strong>.",
          "The <strong>New Deal</strong> is the name given to the reforms of Franklin D. Roosevelt from <strong>1933 to 1938</strong> against the Great Depression. For the first time in peacetime, Washington employs the jobless, regulates banking and protects workers. It sets the dividing line that still splits the country: <strong>more or less government</strong>."),

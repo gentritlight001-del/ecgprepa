@@ -15,8 +15,14 @@ def plus(sp, fr, es):
     return (titre, [txt[0] + ' ' + fr, txt[1] + ' ' + es])
 
 
-def change(sp, fr=None, es=None):
-    """La même sous-partie avec une retouche : fr et es sont des couples (ancien, nouveau)."""
+def titre(sp, t):
+    """La même sous-partie avec un autre titre, couple (fr, langue étudiée)."""
+    return (t, sp[1])
+
+
+def change(sp, fr=None, es=None, en=None):
+    """La même sous-partie avec une retouche : fr et es (ou en) sont des couples (ancien, nouveau)."""
+    es = es or en
     titre, txt = sp
     a, b = txt
     if fr:

@@ -1,4 +1,4 @@
-"""Cours complet « La monarchie » (fiche 06 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « La monarchie » (fiche 05 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py monarchie_uk`. Notes de vérification : voir CLAUDE.md.
 Périmètre : un roi qui règne sans gouverner, les trois droits de Bagehot, la monarchie symbole de continuité, l'argent de la Couronne, une légitimité qui dépend de l'opinion, l'avenir de l'institution.
@@ -15,7 +15,7 @@ META = dict(fichier='la-monarchie', dossier='royaume-uni',
         "l'argent de la Couronne, Diana, Andrew et l'opinion, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=66,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 06', 'Civilisation · United Kingdom · Fiche 06'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 05', 'Civilisation · United Kingdom · Fiche 05'),
   h1=("La monarchie", 'The monarchy'),
   chapo=("La monarchie britannique est une <strong>monarchie constitutionnelle</strong> : le roi est chef de l'État, mais il règne sans gouverner, et le pouvoir réel appartient au Premier ministre et au Parlement. Son rôle politique est réduit à un conseil discret, mais elle garde un poids <strong>symbolique</strong> énorme, de la cérémonie du couronnement aux discours des grandes crises. Elle ne tient que par l'opinion, et elle doit donc surveiller de près sa propre image.",
          "The British monarchy is a <strong>constitutional monarchy</strong>: the king is head of state, but he reigns without governing, and real power belongs to the Prime Minister and Parliament. His political role is reduced to quiet advice, yet the Crown keeps an enormous <strong>symbolic</strong> weight, from the coronation ceremony to the speeches of great crises. It survives only through public opinion, and so it must watch its own image closely."),

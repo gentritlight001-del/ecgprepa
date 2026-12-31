@@ -1,4 +1,4 @@
-"""Cours complet « L'éducation et les universités » (fiche 32 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « L'éducation et les universités » (fiche 18 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py education`. Notes de vérification : voir CLAUDE.md.
 Périmètre : le financement local des écoles, les tests et le choix de l'école, l'université à crédit et la dette étudiante, les universités d'élite et l'argent,
@@ -15,7 +15,7 @@ META = dict(fichier='l-education-et-les-universites',
         "et les universités face à Trump, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=62,
-  kick=('Civilisation anglophone · États-Unis · Fiche 32', 'Civilisation · United States · Fiche 32'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 18', 'Civilisation · United States · Fiche 18'),
   h1=("L'éducation et les universités", 'Education and universities'),
   chapo=("La Constitution ne dit rien de l'éducation : l'école relève des <strong>États</strong> et de milliers de <strong>districts scolaires</strong>, qui recrutent les enseignants et votent les budgets. Washington ne paie qu'une petite part. Les universités, publiques ou privées, sont parmi les plus réputées du monde, mais leurs études coûtent cher. L'école doit promettre la <strong>même chance à tous</strong>, et c'est sur cette promesse que le pays se divise.",
          "The Constitution says nothing about education: schools are run by the <strong>states</strong> and by thousands of <strong>school districts</strong>, which hire teachers and vote budgets. Washington pays only a small share. Universities, public or private, are among the most renowned in the world, but studying there is expensive. School is meant to promise the <strong>same chance to all</strong>, and it is over this promise that the country is divided."),

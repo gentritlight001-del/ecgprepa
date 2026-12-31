@@ -1,4 +1,4 @@
-"""Cours complet « Le climat et l'énergie » (fiche 30 du Royaume-Uni), contenu bilingue (fr, en).
+"""Cours complet « Le climat et l'énergie » (fiche 19 du Royaume-Uni), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py climat_uk` (suffixe _uk). Notes de vérification : voir CLAUDE.md.
 Périmètre : la loi de 2008 et la neutralité carbone, les émissions (2025), les enchères d'éolien en mer (janvier 2026), le nucléaire (Hinkley Point C, Sizewell C, Wylfa), le prix de l'énergie (plafond d'Ofgem, novembre 2026), la mer du Nord, le septième budget carbone (juin 2026) et l'objectif d'électricité propre de 2030.
@@ -15,7 +15,7 @@ META = dict(fichier='le-climat-et-l-energie', dossier='royaume-uni',
         "le prix de l'énergie et la mer du Nord, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=60,
-  kick=('Civilisation anglophone · Royaume-Uni · Fiche 30', 'Civilisation · United Kingdom · Fiche 30'),
+  kick=('Civilisation anglophone · Royaume-Uni · Fiche 19', 'Civilisation · United Kingdom · Fiche 19'),
   h1=("Le climat et l'énergie", 'Climate and energy'),
   chapo=("Le Royaume-Uni a voté dès 2008 une loi sur le climat, puis s'est engagé à la <strong>neutralité carbone</strong> en 2050. Ses émissions ont baissé de plus de moitié depuis 1990, grâce à la fin du charbon et à l'éolien en mer. Mais la facture d'énergie reste exposée au prix du gaz, le nucléaire prend du retard et le consensus politique se fissure. En 2026, un nouveau Premier ministre doit concilier prix bas, sécurité d'approvisionnement et climat.",
          "The United Kingdom passed a climate law as early as 2008, then committed to <strong>net zero</strong> by 2050. Its emissions have fallen by more than half since 1990, thanks to the end of coal and to offshore wind. But the energy bill is still exposed to the price of gas, nuclear is running late and the political consensus is fraying. In 2026 a new Prime Minister must reconcile low prices, security of supply and climate."),

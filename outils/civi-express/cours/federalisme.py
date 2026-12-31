@@ -1,4 +1,4 @@
-"""Cours complet « Le fédéralisme » (fiche 08 des États-Unis), contenu bilingue (fr, en).
+"""Cours complet « Le fédéralisme » (fiche 05 des États-Unis), contenu bilingue (fr, en).
 
 Construit par `python3 outils/civi-express/cours/bati.py federalisme`. Notes de vérification : voir CLAUDE.md.
 Périmètre : le partage des pouvoirs entre Washington et les 50 États. Rien de la procédure constitutionnelle (fiche 07) ni des pouvoirs du président (fiche 09).
@@ -13,7 +13,7 @@ META = dict(fichier='le-federalisme',
         "l'argent fédéral, la Cour suprême et la guerre entre États rouges et bleus, avec 10 mots pour ta copie. En français et en anglais."))
 
 HERO = dict(h1size=84,
-  kick=('Civilisation anglophone · États-Unis · Fiche 08', 'Civilisation · United States · Fiche 08'),
+  kick=('Civilisation anglophone · États-Unis · Fiche 05', 'Civilisation · United States · Fiche 05'),
   h1=("Le fédéralisme", 'Federalism'),
   chapo=("Les États-Unis sont une <strong>fédération</strong> : le pouvoir y est partagé entre le gouvernement de Washington et <strong>50 États</strong> qui ont chacun leur constitution, leur gouverneur, leur parlement et leurs tribunaux. Ce partage n'a jamais été fixé une fois pour toutes : depuis 1787, la frontière entre les deux niveaux <strong>se déplace</strong> au gré des crises, des majorités et des arrêts de la Cour suprême.",
          "The United States is a <strong>federation</strong>: power is shared between the government in Washington and <strong>50 states</strong>, each with its own constitution, governor, legislature and courts. This division was never fixed once and for all: since 1787 the border between the two levels has <strong>kept moving</strong> with crises, majorities and Supreme Court rulings."),
