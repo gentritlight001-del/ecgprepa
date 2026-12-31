@@ -12,7 +12,7 @@ UE = ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark
 SP = [
  {'n': 'I.1', 'titre': "Un modèle centralisé et protecteur",
   'idee': "En France, l'État a fait la nation, puis l'économie, puis la protection sociale.",
-  'photo': ('images/paris-tour-eiffel-la-defense.webp', '50% 50%', "Paris : la tour Eiffel et, au fond, les tours de La Défense."),
+  'photo': ('images/paris-la-defense.webp', '50% 50%', "Paris : l'axe historique et, au fond, les tours de La Défense."),
   'points': [
    ("Un État centralisateur", "Pouvoir à Paris, langue unique (Villers-Cotterêts, 1539). L'Île-de-France concentre 18 % des habitants et 31 % du PIB sur 2 % du territoire."),
    ("Un État entrepreneur", "Nationalisations de la Libération, Plan (1946). Un emploi sur cinq est public, soit 5,7 millions d'agents."),
