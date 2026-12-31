@@ -3093,7 +3093,7 @@ propriétaire, novembre 2026, maquette validée) : `flashcards/theme.html` (`the
 les identifiants des cartes employées et le nombre de mots nouveaux) et `flashcards/themes/anglais/<AAAA-MM-JJ>.js` (copier le
 dernier). Plus de carte « Thème du jour » sur l'accueil des flashcards (22 décembre 2026). Demande type : « Fais le
 thème avec ces phrases : … » ; la routine des textes n'en fait pas.
-- **Routines des thèmes (choix du propriétaire, 31 décembre 2026)** : une conversation par langue, deux thèmes par semaine, les jours sans
+- **Routines des thèmes (choix du propriétaire, 31 décembre 2026 ; premier passage le lundi 4 janvier 2027)** : une conversation par langue, deux thèmes par semaine, les jours sans
   texte du jour dans la langue, à 3 h 10 (heure de Paris) : **anglais mardi et vendredi, espagnol mercredi et samedi, allemand lundi et
   jeudi**. **Ses phrases d'abord, sinon Claude** : un PDF de « Mes thèmes » ou des phrases envoyés dans la conversation et pas encore
   utilisés passent en premier (le plus ancien d'abord, un par passage). Sans rien de lui, Claude prend un article **en français** de la
@@ -3106,7 +3106,7 @@ thème avec ces phrases : … » ; la routine des textes n'en fait pas.
 - **Nouvelle formule (décembre 2026, maquettes « Mes thèmes · version retenue » et « Thème du jour · version retenue » validées
   par le propriétaire, toile https://claude.ai/artifact/74z6V4LjEws17wTxYZ7aP8)** : feuille `flashcards/themes-2.css` pour les deux
   pages (`theme.css` supprimée). **Tous les anciens thèmes ont été supprimés le
-  13 décembre 2026** à la demande du propriétaire : seul reste celui d'Albanese (`2026-11-29.js`), raccourci, qui sert de modèle.
+  13 décembre 2026** à la demande du propriétaire : puis **remise à zéro le 31 décembre 2026** : il ne reste qu'un **thème 0** par langue (`2026-12-31.js`), modèle de sa langue.
 - **Espace commun et espaces par langue (13 décembre 2026, planche « ThemesHub » de la toile https://claude.ai/artifact/KoXFVbo3TmnDQMoUSmxhSj)** :
   **chaque langue a ses propres thèmes** (choix du propriétaire : pas un texte commun traduit dans trois langues),
   `flashcards/themes/<langue>/<date>.js` et `ECG_THEMES[<langue>]` dans `liste.js`. `flashcards/themes.html` **sans ancre** = espace
@@ -3115,7 +3115,7 @@ thème avec ces phrases : … » ; la routine des textes n'en fait pas.
   l'espace d'une langue décrit ci-dessous, à sa couleur, avec « ← Mes thèmes de langues ». Lien depuis un espace de langue :
   toujours `themes.html#<langue>`. Les thèmes d'espagnol et d'allemand n'existent pas encore : il faut les phrases du propriétaire,
   et `theme-correcteur.js` (équivalences, nombres en lettres) est fait pour l'anglais : l'adapter au premier thème d'une autre langue.
-- **Espagnol (premier thème le 24 décembre 2026, `flashcards/themes/espagnol/2026-12-24.js`, Le Monde, coulée de boue au Pérou,
+- **Espagnol (`flashcards/themes/espagnol/2026-12-31.js`, thème 0, Feijóo chargé de former un gouvernement,
   modèle des suivants)** : `theme-correcteur.js` lit la langue du thème qui contient la phrase (`langueDe`, champ `langue` de
   `ECG_THEMES_DONNEES`) ; en espagnol, pas d'`EQUIV` ni de formes contractées, nombres en lettres convertis (`nombresEs` :
   « sesenta y uno » = 61, « mil cuatrocientos » = 1400 ; « un / una / uno » seuls restent des articles), « % » = « por ciento ».
@@ -3157,7 +3157,7 @@ thème avec ces phrases : … » ; la routine des textes n'en fait pas.
   `{ note: 1 à 5 }`, affiché sous la source dans l'en-tête de `theme.html` (`blocDifficulte` de `theme.js`, CSS `.t2-diff` de
   `themes-2.css`) : étoiles jaunes et niveau (Facile, Abordable, Moyen, Difficile, Très difficile), **sans phrase d'explication**
   (jugée inutile par le propriétaire). À mettre dans **chaque** nouveau thème.
-- **Allemand (premier thème le 24 décembre 2026, `allemand/2026-12-24.js`, modèle des suivants)** : chaque phrase porte
+- **Allemand (`allemand/2026-12-31.js`, thème 0, modèle des suivants)** : chaque phrase porte
   `"langue": "allemand"`. **Les trémas et le ß font partie du mot** (demande du propriétaire, 24 décembre 2026) : un mot écrit ae, oe,
   ue, ss ou sans tréma (fuer, fur, Massnahmen) coûte 0,25 (orthographe, `tremas` de `theme-correcteur.js`, note « ä, ö, ü et ß font partie
   du mot »), puis il est remis dans sa bonne forme avant la comparaison ; sous chaque case, la page a une rangée de touches ä ö ü ß Ä Ö Ü
@@ -3191,7 +3191,7 @@ thème avec ces phrases : … » ; la routine des textes n'en fait pas.
   « écrites avec les mots de tes flashcards », et affiche sous l'introduction et sous le titre du corrigé « Source : Le Monde,
   « titre de l'article » (lien cliquable, nouvel onglet), date » (`ligneSource` de `theme.js`). Titre : celui
   que donne le propriétaire, raccourci s'il dépasse 2 lignes à 1280 px (le dire). Faits : ceux des phrases, sans rien ajouter.
-  Modèle : `2026-11-29.js` (Le Monde, Francesca Albanese), produit par un script Python qui écrit le fichier.
+  Modèle : `2026-12-31.js`, produit par un script Python qui écrit le fichier.
 - **5 phrases de 4 points** (total 20). On ne réécrit pas les phrases pour y placer des mots : on repère celles des
   cartes du paquet d'anglais qui y figurent déjà (de préférence des 5 derniers jours ; autant qu'il y en a, aucune si aucune) (`flashcards/donnees/anglais.js`, champ `i` = identifiant ;
   `cartes` de la phrase, repérés `((…))` dans `fr`, chacune avec un motif `re` qui la retrouve dans la traduction) ; les fautes
