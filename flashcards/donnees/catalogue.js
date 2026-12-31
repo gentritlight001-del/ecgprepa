@@ -1392,7 +1392,7 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/philosophie/chapitre6.html",
-  "img": "premiere_annee/philosophie/vignettes/chapitre-6.webp",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-6-2.webp",
   "photo": "premiere_annee/philosophie/images/c6-durer.webp",
   "parties": [
    {
@@ -1538,7 +1538,7 @@ window.ECG_FC_CATALOGUE = [
   "recto": "Question",
   "verso": "Réponse",
   "lien": "premiere_annee/philosophie/chapitre9.html",
-  "img": "premiere_annee/philosophie/vignettes/chapitre-9.webp",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-9-2.webp",
   "photo": "premiere_annee/philosophie/images/c9-angelus.webp",
   "parties": [
    {

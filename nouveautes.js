@@ -1,6 +1,33 @@
 /* Généré par outils/nouveautes.py — ne pas modifier à la main. */
 window.ECG_NOUVEAUTES = [
 {
+"t": "monde",
+"rubrique": "Actu Monde",
+"meta": "Soudan",
+"titre": "Soudan et Éthiopie : l'ONU craint l'embrasement",
+"url": "actualites/monde/articles/soudan-ethiopie-combats-frontiere-onu-2026.html",
+"image": "actualites/monde/images/soudan-ethiopie-combats-frontiere-onu-2026.webp",
+"date": "2026-12-31T14:06:16+00:00"
+},
+{
+"t": "fr",
+"rubrique": "Actu Français",
+"meta": "France",
+"titre": "Cyberattaques : la France débranche ses sites",
+"url": "actualites/fr/articles/france-cyberattaques-assemblee-monoprix-vague-2026.html",
+"image": "actualites/fr/images/france-cyberattaques-assemblee-monoprix-vague-2026.webp",
+"date": "2026-12-31T14:06:16+00:00"
+},
+{
+"t": "en",
+"rubrique": "Actu Anglais",
+"meta": "Royaume-Uni",
+"titre": "Manche : les small boats au plus bas depuis six ans",
+"url": "actualites/en/articles/uk-manche-small-boats-plus-bas-six-ans-2026.html",
+"image": "actualites/en/images/uk-manche-small-boats-plus-bas-six-ans-2026.webp",
+"date": "2026-12-31T14:06:16+00:00"
+},
+{
 "t": "es",
 "rubrique": "Actu Espagnol",
 "meta": "Espagne",
@@ -1256,15 +1283,6 @@ window.ECG_NOUVEAUTES = [
 "date": "2026-11-24T05:41:03+00:00"
 },
 {
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "Inde",
-"titre": "Inde et Népal : Modi annonce un campus de l'IIT, un incubateur et un hub d'innovation au Népal",
-"url": "actualites/monde/articles/inde-nepal-shah-modi-iit-campus-2026.html",
-"image": "actualites/monde/images/inde-nepal-shah-modi-iit-campus-2026.webp",
-"date": "2026-11-23T21:15:25+00:00"
-},
-{
 "t": "en",
 "rubrique": "Actu Anglais",
 "meta": "États-Unis",
@@ -1461,15 +1479,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/en/articles/australia-philippines-defence-cooperation-arrangement-2026.html",
 "image": "actualites/en/images/australia-philippines-defence-cooperation-arrangement-2026.webp",
 "date": "2026-11-17T19:18:17+00:00"
-},
-{
-"t": "en",
-"rubrique": "Actu Anglais",
-"meta": "Royaume-Uni",
-"titre": "Royaume-Uni : Burnham juge le Brexit perdant et annonce un plan pour les jeunes NEET",
-"url": "actualites/en/articles/uk-burnham-brexit-neet-plan-jeunes-2026.html",
-"image": "actualites/en/images/uk-burnham-brexit-neet-plan-jeunes-2026.webp",
-"date": "2026-11-17T19:10:16+00:00"
 },
 {
 "t": "de",
