@@ -1381,6 +1381,201 @@ window.ECG_FC_CATALOGUE = [
   "v": "0020ea6466"
  },
  {
+  "id": "philo1-ch6",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 6,
+  "type": "cours",
+  "titre": "Le moi et la question du sujet",
+  "court": "Chapitre 6",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre6.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-6.webp",
+  "photo": "premiere_annee/philosophie/images/c6-durer.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · La Renaissance : le moi devient une question",
+    "n": 10,
+    "img": "premiere_annee/philosophie/images/c6-rembrandt.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · Le sujet fondement, et ce qu'on lui répond",
+    "n": 10
+   },
+   {
+    "id": "III",
+    "nom": "III · La personne : sincère, libre, reconnue",
+    "n": 8,
+    "img": "deuxieme_annee/philosophie/images/conscience-fenetre.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Le soupçon : suis-je maître chez moi ?",
+    "n": 13,
+    "img": "deuxieme_annee/philosophie/images/conscience-narcisse.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · Un sujet retrouvé : la liberté, autrui, le récit",
+    "n": 10,
+    "img": "deuxieme_annee/philosophie/images/liberte-fenetre.webp"
+   }
+  ],
+  "n": 51,
+  "v": "a5e6d3c5d5"
+ },
+ {
+  "id": "philo1-ch7",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 7,
+  "type": "cours",
+  "titre": "Les Lumières et leur destin",
+  "court": "Chapitre 7",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre7.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-7.webp",
+  "photo": "premiere_annee/philosophie/images/c7-salon.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Oser savoir : qu'est-ce que s'éclairer ?",
+    "n": 12,
+    "img": "premiere_annee/philosophie/images/c7-orrery.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · La raison au combat",
+    "n": 9,
+    "img": "premiere_annee/philosophie/images/c7-calas.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Réformer le monde : par qui, pour qui ?",
+    "n": 10,
+    "img": "deuxieme_annee/philosophie/images/etat-serment.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Les Lumières contestées",
+    "n": 8,
+    "img": "deuxieme_annee/philosophie/images/morale-friedrich.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · Le destin des Lumières",
+    "n": 7,
+    "img": "deuxieme_annee/philosophie/images/morale-goya.webp"
+   }
+  ],
+  "n": 46,
+  "v": "8d330cf879"
+ },
+ {
+  "id": "philo1-ch8",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 8,
+  "type": "cours",
+  "titre": "Courants artistiques et esthétiques",
+  "court": "Chapitre 8",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre8.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-8.webp",
+  "photo": "premiere_annee/philosophie/images/c8-art.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · La Renaissance : imiter la nature",
+    "n": 9,
+    "img": "premiere_annee/philosophie/images/c8-cite.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · Classique et baroque",
+    "n": 8,
+    "img": "premiere_annee/philosophie/images/c8-arcadie.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Le goût et le romantisme",
+    "n": 11,
+    "img": "deuxieme_annee/philosophie/images/art-salon.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Du réalisme à Cézanne",
+    "n": 7,
+    "img": "deuxieme_annee/philosophie/images/art-port.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · Avant-gardes et art contemporain",
+    "n": 8,
+    "img": "premiere_annee/philosophie/images/c8-compo.webp"
+   }
+  ],
+  "n": 43,
+  "v": "7955d4dc0d"
+ },
+ {
+  "id": "philo1-ch9",
+  "matiere": "philo",
+  "annee": 1,
+  "num": 9,
+  "type": "cours",
+  "titre": "Les courants de pensée contemporains",
+  "court": "Chapitre 9",
+  "sous": "",
+  "recto": "Question",
+  "verso": "Réponse",
+  "lien": "premiere_annee/philosophie/chapitre9.html",
+  "img": "premiere_annee/philosophie/vignettes/chapitre-9.webp",
+  "photo": "premiere_annee/philosophie/images/c9-angelus.webp",
+  "parties": [
+   {
+    "id": "I",
+    "nom": "I · Décrire, clarifier, éprouver",
+    "n": 7,
+    "img": "deuxieme_annee/philosophie/images/culture-babel.webp"
+   },
+   {
+    "id": "II",
+    "nom": "II · L'existence et l'histoire",
+    "n": 7,
+    "img": "deuxieme_annee/philosophie/images/bonheur-sisyphe.webp"
+   },
+   {
+    "id": "III",
+    "nom": "III · Structures et déconstruction",
+    "n": 8,
+    "img": "deuxieme_annee/philosophie/images/langage-rosette.webp"
+   },
+   {
+    "id": "IV",
+    "nom": "IV · Justice, responsabilité, soin",
+    "n": 9,
+    "img": "deuxieme_annee/philosophie/images/technique-gare.webp"
+   },
+   {
+    "id": "V",
+    "nom": "V · Les défis d'aujourd'hui",
+    "n": 5,
+    "img": "premiere_annee/philosophie/images/c9-bombe.webp"
+   }
+  ],
+  "n": 36,
+  "v": "c11d998e9f"
+ },
+ {
   "id": "philo2-ch6",
   "matiere": "philo",
   "annee": 2,
