@@ -103,7 +103,8 @@ def main():
                             clic('[data-c="l-%d"][data-k="%d"]' % (i, LIENS.index(idee['lien'][0])))
                             largeur_page = max(largeur_page, large())
                             clic('.br-con button:not(:disabled):has(b:text-is("%s"))' % idee['liaison'])
-                        pg.fill('#br-t', (idee['liaison'] + ', ' if idee['liaison'] else '') + idee['garde'])
+                        # le début posé par la page (connecteur, et sa virgule s'il en prend une), puis l'exemple
+                        pg.fill('#br-t', (pg.input_value('#br-t') if idee['liaison'] else '') + idee['garde'])
                         clic('[data-a=verifier]')
                         rates = pg.locator('.br-encre .non').all_inner_texts()
                         if rates:
@@ -168,9 +169,8 @@ def main():
               'Résumé : une idée par paragraphe (rôle de la liste, pourquoi, deux idées clés, exemple)')
         ls = [x.get('liaison') for x in V['idees'][1:]]
         regle(all(ls) and len(set(ls)) == len(ls), 'Résumé : un connecteur à partir du 2e paragraphe, jamais deux fois le même', str(ls))
-        if langue == 'anglais':
-            regle(all((x.get('lien') or [''])[0] in LIENS and len(x['lien']) > 1 and x['lien'][1] for x in V['idees'][1:]),
-                  'Relier : `lien` (' + ', '.join(LIENS) + ') et son explication à partir du 2e paragraphe')
+        regle(all((x.get('lien') or [''])[0] in LIENS and len(x['lien']) > 1 and x['lien'][1] for x in V['idees'][1:]),
+              'Relier : `lien` (' + ', '.join(LIENS) + ') et son explication à partir du 2e paragraphe')
         seg = [x for b in V['modele'] for x in b]
         nm = len(' '.join(x[0] + ' ' + x[1] for x in seg).split())
         regle(215 <= nm <= 255, 'Résumé possible de 220 à 250 mots (2 minutes à l\'oral)', '%d mots' % nm)

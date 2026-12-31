@@ -1635,37 +1635,40 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
 | Allemand | `premiere_annee/langues/allemand/quotidien/` | `actualites/de/` (`tous-de.html`) | `ap-de-section` | `premiere_annee/langues/allemand/lecon<N>.html` (ancres génériques `s1`…`s7`, `formation`, `structures`… : se fier au titre de la section, pas au nom de l'ancre) |
 
 - **Deux textes par semaine et par langue, plus un par jour (choix du propriétaire, 26 décembre 2026)** : anglais lundi et jeudi, espagnol mardi et
-  vendredi, allemand mercredi et samedi (routines à minuit, une par langue ; mises en pause le 26 décembre 2026, à relancer quand le propriétaire le demande). Le site dit
+  vendredi, allemand mercredi et samedi (rien le dimanche ; routines à minuit, heure de Paris, une conversation par langue, relancées le 31 décembre 2026). Le site dit
   « texte » (« Texte 7 », « Le dernier texte · n° 7 », « Tous les textes ») et plus « jour » ; la régularité se compte en semaines où au moins un texte
   a été fait. Les adresses `jour-AAAA-MM-JJ.html`, `QUOTIDIEN_JOURS` et les clés `localStorage` ne changent pas. Le thème du jour n'est pas concerné.
-- **Format « le bristol » (validé le 29 décembre 2026, toile https://claude.ai/artifact/A5xWZq6H26B1NUoTCZdmDU, page « Le bristol, amélioré » ; anglais
-  seulement, l'espagnol et l'allemand gardent `modele: 2` tant que le propriétaire n'a pas dit de les passer)**. Modèle :
-  `anglais/quotidien/jour-2026-12-25.html` (`modele: 3`, `construireColle` de `quotidien-2.js`, feuille `quotidien-3.css` ; `colle: true` dans
-  `QUOTIDIEN_JOURS`). Tout nouveau texte d'anglais prend ce format ; les anciens restent tels quels. Une seule page, une seule colonne, sombre, peu de texte.
+  **Remise à zéro du 31 décembre 2026 (demande du propriétaire)** : tous les anciens textes des trois langues sont supprimés, chaque langue repart d'un **« Texte 0 »**
+  (`jour-2026-12-31.html`, au format bristol, modèle de sa langue) ; le texte suivant est le n° 1. Les mentions de jours plus anciens dans ce fichier ne désignent plus de pages existantes.
+- **Format « le bristol » (validé le 29 décembre 2026, toile https://claude.ai/artifact/A5xWZq6H26B1NUoTCZdmDU, page « Le bristol, amélioré » ; **les trois langues**
+  depuis le 31 décembre 2026)**. Modèle : le « Texte 0 » de la langue,
+  `<langue>/quotidien/jour-2026-12-31.html` (`modele: 3`, `construireColle` de `quotidien-2.js`, feuille `quotidien-3.css` ; `colle: true` dans
+  `QUOTIDIEN_JOURS`). Tout nouveau texte prend ce format. Une seule page, une seule colonne, sombre, peu de texte.
   L'élève avance **paragraphe par paragraphe** (décortiquer, dire ce que fait le paragraphe, le résumer aussitôt) et tout s'écrit sur sa fiche bristol ; puis
   il commente. Champs à écrire (tous contrôlés par `outils/quotidien-controle.py`, qui joue le parcours entier) :
   0. `teinte` : **la couleur du texte, une par texte** (demande du propriétaire, 29 décembre 2026 ; le marron d'origine est abandonné), un nombre de 0 à 360 (teinte
      `oklch` : 60 orange, 90 jaune, 120 citron, 195 turquoise, 255 bleu, 300 violet, 350 rose), à 12 au moins de celles déjà prises (`grep -h 'teinte:' …/quotidien/jour-*.html`) et bien
      différente du texte d'avant ; choisie selon le sujet. **Le fond est noir pour tous les textes** (marron puis bleu abandonnés le même jour) :
-     la teinte ne colore que les boutons, les crochets et les liens (`--teinte`, `quotidien-3.css`) ; éviter le rouge (10 à 35) et le vert (140 à 165), réservés au faux et au juste. Texte 6 : 255.
+     la teinte ne colore que les boutons, les crochets et les liens (`--teinte`, `quotidien-3.css`) ; éviter le rouge (10 à 35) et le vert (140 à 165), réservés au faux et au juste. Textes 0 : anglais 220, espagnol 80, allemand 300.
   1. `decortiquer` : par paragraphe, 2 questions `{ passage, choix: [[forme, nom, pourquoi], …], bon, lecon, ancre }`. **La réponse n'est jamais écrite d'avance dans le
      texte** (demande du propriétaire, 29 décembre 2026) : les formes au choix s'affichent entre crochets à leur place, « Australia [has sent / sent / had sent] a ship », et
      l'élève clique. `passage` (= la bonne forme) est repris **mot pour mot** du paragraphe (première occurrence), sans balise `{…|…}` dedans. Chaque forme doit tenir
      à cette place ; une forme acceptable mais moins bonne reçoit un 4e champ `1` (« Presque »). Pas de question de sens ni de fonction. Pas de `[n|…]` ni de `grammaire`.
   2. `resume.idees` : par paragraphe, `role` (Un fait, Une cause, Des conséquences, Des mesures, Un exemple, Un enjeu, Une thèse), `pourquoi`, `presque`
      (`{ rôle voisin: ce qui le distingue }`), `garde` (l'exemple, 1 ou 2 phrases, jamais 5 mots de suite du texte), `cles` (2 idées `[libellé, motif]`,
-     motif large : tous les synonymes), `liaison` (à partir du 2e : le connecteur de la fiche corrigée, un des mots de `LIENS` suivi d'une virgule,
-     jamais deux fois le même ; `garde` commence alors par une minuscule) et `lien` (à partir du 2e). **Étape « Relier »** (maquette validée le 29 décembre 2026,
+     motif large : tous les synonymes), `liaison` (à partir du 2e : le connecteur de la fiche corrigée, un des mots de `LIENS_LANGUE`, sans virgule : la page l'ajoute s'il en faut une,
+     jamais deux fois le même ; `garde` continue la phrase, sans majuscule sauf un nom : **en allemand, elle commence par le verbe** après Außerdem, Deshalb, Allerdings…, et met le verbe à la fin après « …, dass », Da, Obwohl) et `lien` (à partir du 2e). **Étape « Relier »** (maquette validée le 29 décembre 2026,
      https://claude.ai/artifact/9AY2M2kMSCq8aQELnTVrX4) : `lien: ['oppose', 'pourquoi', { ajoute: 'pourquoi ça marche aussi' }]`, clés `ajoute`, `consequence`, `oppose`, `cause`,
      `exemple`, `insiste` ; l'élève dit ce que le paragraphe fait par rapport au précédent, puis choisit un connecteur avec sa construction (un mot déjà sur la fiche est barré, pour varier),
-     il s'écrit au début de sa ligne et la virgule ou la construction est vérifiée. Connecteurs, exemples et fautes repérées : `LIENS` de `quotidien-2.js` (anglais ; à écrire pour une autre langue). Pas de « boîte à connecteurs » en bas de page (retirée à la demande du propriétaire). `resume.modele` : le compte rendu possible, 220 à 250 mots, qui affirme directement.
+     il s'écrit au début de sa ligne et la virgule ou la construction est vérifiée. Connecteurs, exemples et fautes repérées : `LIENS_LANGUE` de `quotidien-2.js` (une liste par langue ; en allemand, jamais de virgule après le connecteur). Pas de « boîte à connecteurs » en bas de page (retirée à la demande du propriétaire). `resume.modele` : le compte rendu possible, 220 à 250 mots, qui affirme directement.
   3. `commentaire` : `tri` (3 à 5 phrases `[phrase, fait|debat, pourquoi]`), `pistes` (1 ou 2, jamais une deuxième forcée : `phrase` mot pour mot, `note`, `cotes` = 2
      réponses opposées `[libellé, exemple]`, `question`, `pourquoi`), `pieges` (3 mauvaises questions `[nom, question, pourquoi]`), `mots` (motif : mots clés du
      sujet), `ouverte` (motif d'une question ouverte), `debut`. `lieu` = légende manuscrite de la photo.
   Réponses gardées dans `localStorage` (`ecg-<langue>-bristol:<date>`), À la fin : les remarques en rouge sur la fiche de l'élève, puis **« La fiche corrigée »** (faite avec `garde`, `cotes` et `question`). Pas d'impression (bouton retiré le 29 décembre 2026 à la demande du propriétaire, « inutile »). Les vérifications repèrent des mots, elles ne
   comprennent pas la phrase : l'élève peut toujours « Garder quand même ». **Refusés** : version claire, deux colonnes texte / travail, trois onglets Décortiquer /
   Résumer / Commenter, trop de texte, plan du commentaire, « D'autres tournures du texte » (pas de `aussi`). `vocabulaire` reste obligatoire (replié en bas). **Longueur : 450 à 600 mots**, 5 à 6
-  paragraphes ; choisir un article qui a une vraie question. Fil d'Ariane et `<title>` : « Texte N », « Daily English, texte N : … ».
+  paragraphes ; choisir un article qui a une vraie question. Fil d'Ariane et `<title>` : « Texte N », « Daily English, texte N : … », « L'espagnol au quotidien, texte N : … », « L'allemand au quotidien, texte N : … ».
+  L'article peut dater de quelques semaines : vérifier par recherche web ce qui a changé depuis, et écrire la situation du jour. Citations en “ ” (anglais), « » sans espace (espagnol), „ “ (allemand).
 - Code commun : `premiere_annee/langues/commun/quotidien.js` et `quotidien.css` (la langue se lit
   dans l'adresse ; titres des leçons et sens des cartes dans `LANGUES`). Nouvelle langue : l'ajouter à
   `LANGUES` de `quotidien.js` et à `LANGUES` de `outils/flashcards.py`, copier l'index d'une
@@ -1685,7 +1688,7 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   `quotidien-2.css` font le reste (les 6 couleurs des points de grammaire ne changent pas). **Espagnol et allemand repartis de
   zéro le 13 décembre 2026** (choix du propriétaire) : anciens jours supprimés (avec leurs images de partage et leurs cartes) ; le
   dernier, `jour-2026-10-27.html` (Marche fédérale universitaire en Argentine ; ouverture de l'Oktoberfest), refait au format
-  complet (`modele: 2`) et renuméroté **jour 1**, sert de modèle à sa langue. Mêmes règles qu'en anglais pour un nouveau jour
+  complet (`modele: 2`) et renuméroté **jour 1**, sert de modèle à sa langue (supprimé le 31 décembre 2026, format remplacé par le bristol). Règles de cet ancien format
   (`court`, `memo`, schéma, `declic.morceaux`, `passages`, thème différent de la version : `quotidien-controle.py` le vérifie pour
   les trois langues).
 - **Anglais : nouvelle formule (décembre 2026, maquettes « Jour A4 » et « Espace » validées par le propriétaire, toile
@@ -1694,7 +1697,7 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
   l'ajout aux flashcards). **Étendue à l'espagnol et à l'allemand le 13 décembre 2026** (voir « Page commune et trois langues »
   juste après) : les trois langues sont sur `quotidien-2.js`. **Tous les anciens jours d'anglais ont été supprimés le 13 décembre 2026** à la demande du propriétaire (avec leurs
   images de partage et leurs cartes de flashcards) : seul reste Huawei, renuméroté **jour 1** (`jour-2026-11-29.html`), qui sert
-  de **modèle** (`modele: 2` dans les données). Page du jour : héros photo ; 1 « Lire le texte » (repères `[n|…]` surlignés à la
+  de **modèle** (`modele: 2` dans les données ; supprimé à son tour le 31 décembre 2026). Ancienne page du jour : héros photo ; 1 « Lire le texte » (repères `[n|…]` surlignés à la
   couleur du point, mots `{…|…}` traduits au survol, et dans la marge **une note de 2 lignes par point** : `court` (« Keep + V-ing »)
   et `memo` (« « continuer à » + verbe »), un clic ouvre le point ; sur téléphone la note passe sous son paragraphe) ;
   2 « Comprendre la grammaire » : **une rangée de 6 onglets, un seul point affiché** (titre, règle, phrase du texte, **schéma**,
@@ -1743,18 +1746,18 @@ jusqu'à la mise en ligne :
    servi (`grep -ho 'actualites/<code>/articles/[^"]*' premiere_annee/langues/<langue>/quotidien/jour-*.html`).
    S'il n'y a aucun nouvel article, prendre le plus récent qui n'a pas servi, même plus ancien.
 3. Numéro = numéro du dernier jour + 1. Copier la page du dernier jour, réécrire `<title>`, le champ `image` (photo de l’article choisi),
-   description, « Jour N » du fil d'Ariane et tout le bloc de données (règles ci-dessous).
+   description, « Texte N » du fil d'Ariane et tout le bloc de données (format « le bristol » ci-dessus).
    **Supprimer de la copie les balises `og:`, `twitter:` et `canonical`** de la veille : les
    scripts de l'étape 5 les recréent pour la nouvelle page. `<title>` court : son titre doit tenir sur 3 lignes dans l'image de
-   partage (« Daily English, jour N : <sujet en 4 à 6 mots> »).
+   partage (« Daily English, texte N : <sujet en 4 à 6 mots> »).
 4. `index.html` de la langue : la carte `.une` pointe sur le nouveau jour (lien, image de
    l'article `../../../../actualites/<code>/images/<image>` et un `aria-label` qui décrit ce que la
    photo montre vraiment, « Jour N · <Jour> <date> », titre) ; nouvelle carte en tête de
    `jours-grid`. Carte « Le texte du jour » de `premiere_annee/langues/<langue>/index.html` mise à jour (`a.ci-jour` de la section « Au quotidien » : lien,
-   image `../../../actualites/<code>/images/<image>`, « Le dernier texte · n° N », titre, « <Jour> <date> · lire, comprendre, traduire », ou « décortiquer, résumer, commenter » pour l'anglais).
+   image `../../../actualites/<code>/images/<image>`, « Le dernier texte · n° N », titre, « <Jour> <date> · décortiquer, résumer, commenter »).
    **Nouvelle formule (anglais, espagnol, allemand)** : la carte `.une q2-une` (lien, `data-date`, image, `aria-label`, « Le dernier texte · n° N ·
    <Jour> <date> », titre, chapeau) et une entrée **en tête** de `QUOTIDIEN_JOURS` (`date`, `numero`, `titre`, `image`,
-   `lecons` = numéros des leçons des points du jour, dans l'ordre, `mots` = nombre de mots des deux listes, `colle: true` pour un texte de colle) ; pas de `jours-grid`.
+   `lecons` = numéros des leçons des points du jour, dans l'ordre, `mots` = nombre de mots des deux listes, `colle: true` toujours) ; pas de `jours-grid`.
 5. Scripts de la mise en ligne (étape 0, dont `outils/flashcards.py`), puis
    `python3 outils/quotidien-controle.py premiere_annee/langues/<langue>/quotidien/jour-<date>.html` :
    corriger jusqu'à ce que tout soit ✅.
@@ -1762,8 +1765,8 @@ jusqu'à la mise en ligne :
 7. **Pas de thème du jour dans la routine** (choix du propriétaire, 28 novembre 2026) : le thème d'anglais se fait seulement
    quand le propriétaire envoie ses phrases (voir « Thème du jour » dans « Espace flashcards »).
 
-Contenu d'un texte au format `modele: 2` (espagnol, allemand ; pour l'anglais, le format « le bristol » ci-dessus l'emporte, avec les mêmes exigences de vérification ; modèle : le jour 1 d'anglais, `premiere_annee/langues/anglais/quotidien/jour-2026-11-29.html` (Huawei), à relire
-en entier avant d'écrire la grammaire ; pour l'espagnol et l'allemand, le dernier jour de la langue) :
+**Ancien format (`modele: 2`), abandonné pour les trois langues le 31 décembre 2026** : ne plus écrire de texte ainsi. Restent valables pour le bristol : les renvois
+qui doivent tomber juste, le vocabulaire (12 à 14 essentiels et 12 à 18 mots du thème, nombres pairs) et l'exigence de vérification. Pour mémoire :
 - **Texte** : l'article choisi à l'étape 2, dans la langue étudiée (section du tableau). Extrait
   de 250 à 350 mots en 4 à 6 paragraphes, légèrement adapté pour qu'il se lise seul. Balises :
   `[n|…]` = repère du point de grammaire n (dans l'ordre du texte ; un même n peut revenir),
