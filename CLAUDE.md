@@ -685,6 +685,10 @@ page pays ou région :
   chacun** (fiche, phrase, fiche, phrase : refusé) ; un chapitre n'est pas une file de résumés d'auteurs (le premier jet du 5 a
   été jugé mou) : une question qui tient le tout, des auteurs qui s'objectent, des arguments, des exemples à réutiliser en copie,
   des face-à-face (`.compare-box`) et des tensions à la fin.
+- Chapitres 6 (le moi et le sujet, bronze `#6d5912`), 7 (les Lumières, bleu canard `#0b6170`), 8 (courants artistiques, indigo
+  `#3d3a8c`) et 9 (courants contemporains, ardoise `#3b4a5a`), 31 décembre 2026 : les neuf chapitres sont en ligne. Demande du
+  propriétaire avant la mise en ligne : **du lien partout**, chaque carte, liste, schéma ou débat amené par une phrase qui dit
+  pourquoi on y passe, et chaque auteur d'une liste relié au précédent dans son texte.
 - **Mode focus « Les mots, les auteurs, les œuvres »**, même format que les cours d'Humanité : contenu dans
   `outils/focus-philo/<chapitre>.py`, posé par `python3 outils/focus-philo/generer.py <chapitre>`, feuille
   `premiere_annee/philosophie/focus.css` (ne pas modifier la section `#focus` dans la page). Les « œuvres » sont des images du
