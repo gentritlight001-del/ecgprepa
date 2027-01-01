@@ -3,6 +3,15 @@ window.ECG_NOUVEAUTES = [
 {
 "t": "monde",
 "rubrique": "Actu Monde",
+"meta": "États-Unis",
+"titre": "Autos : Trump bannit la Chine et taxe le Canada",
+"url": "actualites/monde/articles/etats-unis-interdiction-voitures-chinoises-droits-douane-canada-2027.html",
+"image": "actualites/monde/images/etats-unis-interdiction-voitures-chinoises-droits-douane-canada-2027.webp",
+"date": "2027-01-01T09:41:24+00:00"
+},
+{
+"t": "monde",
+"rubrique": "Actu Monde",
 "meta": "Soudan",
 "titre": "Soudan et Éthiopie : l'ONU craint l'embrasement",
 "url": "actualites/monde/articles/soudan-ethiopie-combats-frontiere-onu-2026.html",
@@ -1254,15 +1263,6 @@ window.ECG_NOUVEAUTES = [
 "url": "actualites/de/articles/de-otan-assemblee-parlementaire-berlin-merz-2026.html",
 "image": "actualites/de/images/de-otan-assemblee-parlementaire-berlin-merz-2026.webp",
 "date": "2026-11-24T05:42:47+00:00"
-},
-{
-"t": "monde",
-"rubrique": "Actu Monde",
-"meta": "États-Unis",
-"titre": "Nvidia : le conseil réintègre Jensen Huang comme PDG, onze jours après sa démission",
-"url": "actualites/monde/articles/nvidia-jensen-huang-reintegration-pdg-2026.html",
-"image": "actualites/monde/images/nvidia-jensen-huang-reintegration-pdg-2026.webp",
-"date": "2026-11-24T05:41:03+00:00"
 },
 {
 "t": "es",
