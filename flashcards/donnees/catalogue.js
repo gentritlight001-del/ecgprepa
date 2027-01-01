@@ -19,13 +19,13 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "2026-12-31",
     "nom": "Texte 0 · Channel Crossings at a Six-Year Low: Who Can Take the Credit?",
-    "n": 28,
+    "n": 20,
     "date": "2026-12-31",
     "img": "actualites/en/images/uk-manche-small-boats-plus-bas-six-ans-2026.webp"
    }
   ],
-  "n": 28,
-  "v": "e4f6c58118"
+  "n": 20,
+  "v": "6e76e29740"
  },
  {
   "id": "espagnol",
@@ -46,13 +46,13 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "2026-12-31",
     "nom": "Texte 0 · Colombia: el presidente quiere recortar un 40 % el costo de la burocracia",
-    "n": 28,
+    "n": 20,
     "date": "2026-12-31",
     "img": "actualites/es/images/co-de-la-espriella-reforme-etat-40-pourcent-2026.webp"
    }
   ],
-  "n": 28,
-  "v": "fe6903d35d"
+  "n": 20,
+  "v": "26ba45320e"
  },
  {
   "id": "allemand",
@@ -73,13 +73,13 @@ window.ECG_FC_CATALOGUE = [
    {
     "id": "2026-12-31",
     "nom": "Texte 0 · Spritpreisdeckel: Ab Januar gelten an den Tankstellen Höchstpreise",
-    "n": 28,
+    "n": 20,
     "date": "2026-12-31",
     "img": "actualites/de/images/allemagne-spritpreisdeckel-plafond-prix-carburants-2026.webp"
    }
   ],
-  "n": 28,
-  "v": "a4dae3f040"
+  "n": 20,
+  "v": "a0fe86c8dc"
  },
  {
   "id": "hgg1-ch1",

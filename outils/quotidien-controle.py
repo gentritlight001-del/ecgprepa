@@ -239,8 +239,8 @@ def main():
     if J.get('modele') != 3:
         regle(4 <= len(J.get('aussi', [])) <= 8, '4 à 8 points dans « Et aussi »', str(len(J.get('aussi', []))))
     ess, th = J['vocabulaire']['essentiels'], J['vocabulaire']['theme']['mots']
-    regle(12 <= len(ess) <= 14 and len(ess) % 2 == 0, '12 à 14 essentiels, nombre pair', str(len(ess)))
-    regle(12 <= len(th) <= 18 and len(th) % 2 == 0, '12 à 18 mots du thème, nombre pair', str(len(th)))
+    regle(8 <= len(ess) <= 12 and len(ess) % 2 == 0, '8 à 12 essentiels, nombre pair', str(len(ess)))
+    regle(4 <= len(th) <= 8 and len(th) % 2 == 0, '4 à 8 mots du thème, nombre pair', str(len(th)))
     regle(all(m.get('ex') for m in ess + th), 'Chaque mot a un exemple')
     if J.get('modele') != 3:
         regle(len(J['version']) == 3 and len(J['theme']) == 3, 'Version et thème : 3 phrases chacun',
