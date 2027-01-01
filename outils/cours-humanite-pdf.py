@@ -18,7 +18,7 @@ CSS = """
 * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 html, body { background: #fff !important; font-size: 9.6pt !important; }
 body > :not(.ch-hero):not(.fc):not(style) { display: none !important; }
-nav, .toc-bar, .content, .back-to-top, .credit-cours, .hl-fab, .hl-ui, .hl-panel { display: none !important; }
+nav, .toc-bar, .content, .back-to-top, .credit-cours { display: none !important; }
 .ch-hero { display: grid !important; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; grid-template-rows: auto auto auto !important; grid-template-areas: none !important; gap: 4px 24px; align-items: center; padding: 0 0 12px; margin: 0; max-width: none; }
 .ch-hero > * { grid-area: auto !important; grid-column: 1 !important; margin: 0 !important; }
 .ch-hero .ch-hero-media { grid-column: 2 !important; grid-row: 1 / 4 !important; width: 100% !important; }
