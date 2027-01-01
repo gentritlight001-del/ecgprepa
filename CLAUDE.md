@@ -3097,7 +3097,7 @@ du jour). L'ancienne adresse `premiere_annee/langues/flashcards/index.html` renv
   `outils/flashcards.py` : une photo mal choisie s'ajoute à `IMAGES_ECARTEES`). **L'élève ouvre un petit paquet quand il l'a travaillé ; fermé, il ne donne aucune
   carte.** Chapitres : `D.prefs.ouvertes[<paquet>]`, tout est fermé au départ (sans ce réglage, sont ouvertes les parties où l'élève a déjà vu une
   carte) ; langues : `D.prefs.jours`, un nouveau texte n'entre jamais tout seul (paquet ajouté depuis la bibliothèque : seulement le texte le plus
-  récent) ; thèmes : `D.prefs.exclues`. **Séries de 10 cartes** (`SERIE`), puis « Encore 10 cartes » ou « M'arrêter là ». **La carte de la séance et la
+  récent) ; thèmes : `D.prefs.exclues`. **Une séance va d'une traite jusqu'au rythme choisi** (20, 30 ou 40 cartes, `rythme()`) ou jusqu'à la fin du paquet, puis le bilan (les séries de 10 cartes coupaient trop souvent : refusées le 1er janvier 2027). **La carte de la séance et la
   liste des cartes gardent leur format d'avant** (demande du propriétaire). « Écrire une carte » dans un paquet prêt à l'emploi : paquet perso
   `ecrites-<paquet>`, montré, compté et révisé avec lui (`groupe`, `parentDe`).
 - **Langues : un seul paquet par langue.** Les cartes gardées après un thème (paquet perso `theme-<langue>`, rempli par `theme.js`, avec

@@ -1,7 +1,7 @@
 /* Espace flashcards d'ECG Prépa (flashcards/index.html).
 
    - Accueil : le paquet à réviser en premier, puis les autres. Chaque paquet se révise à part
-     (anglais seul, HGG seule…), par séries de 10 cartes : jamais de séance qui mélange plusieurs paquets.
+     (anglais seul, HGG seule…), d'une traite (autant de cartes que le rythme choisi, ou la fin du paquet) : jamais de séance qui mélange plusieurs paquets.
    - Un paquet est fait de petits paquets (partie de chapitre, texte du jour, thème) que l'élève ouvre quand il
      les a travaillés ; fermé, un petit paquet ne donne aucune carte.
    - Ajouter un paquet : paquets prêts à l'emploi lus dans donnees/catalogue.js (généré par
@@ -41,7 +41,6 @@
   var JOUR = 86400000;
   var ACQUISE = 7;          // délai (jours) à partir duquel une carte est « acquise »
   var RETOUR = 4;           // une carte ratée revient après ce nombre de cartes
-  var SERIE = 10;           // une séance = une série de 10 cartes au plus
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -614,13 +613,13 @@
     ids.forEach(function (x) { tot += uniques(cartesDe(x)).length; });
     fil(p.matiere === 'langues' ? p.court : p.titre);
     /* En-tête */
-    var serieN = Math.min(SERIE, n), act = '', dit;
+    var serieN = Math.min(rythme(), n), act = '', dit;
     if (n) {
       act = '<button type="button" class="btn plein gros" data-a="reviser" data-id="' + esc(id) + '">Réviser une série</button><small>' + t(pl(serieN, mot) + ', environ ' + minutes(serieN) + ' min') + '</small>';
       dit = pl(n, mot) + ' à réviser aujourd’hui';
     } else if (!s.total) dit = !tot ? 'Aucune carte pour l’instant' : vocab ? 'Ouvre les textes que tu as travaillés : leurs mots entrent dans tes révisions.' : 'Ouvre les parties que tu as vues en cours : leurs cartes entrent dans tes révisions.';
     else if (s.nouv) {
-      act = '<button type="button" class="btn plein gros" data-a="avance" data-id="' + esc(id) + '">Prendre un peu d’avance</button><small>' + t(pl(Math.min(SERIE, s.nouv), 'nouvelle carte', 'nouvelles cartes')) + '</small>';
+      act = '<button type="button" class="btn plein gros" data-a="avance" data-id="' + esc(id) + '">Prendre un peu d’avance</button><small>' + t(pl(Math.min(rythme(), s.nouv), 'nouvelle carte', 'nouvelles cartes')) + '</small>';
       dit = 'C’est tout pour aujourd’hui';
     } else dit = 'À jour : rien à réviser aujourd’hui';
     var lien = p.lien ? ' <a href="../' + esc(p.lien) + '">' + (p.type === 'cours' ? 'Ouvrir le cours' : 'Ouvrir les textes') + '</a>' : '';
@@ -720,7 +719,7 @@
   function titreCourt(s, n) { s = String(s || ''); n = n || 36; return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:·]+\S*$/, '') + '…' : s; }
 
   /* ─── Séance ─── */
-  /* Une série : 10 cartes au plus. plus : nouvelles cartes en avance ; g : un seul petit paquet. */
+  /* Une série : autant de cartes que le rythme choisi (20, 30 ou 40), ou la fin du paquet. plus : nouvelles cartes en avance ; g : un seul petit paquet. */
   function lancer(ids, mode, plus, g) {
     ids = ids.filter(function (id) { return paquet(id); });
     if (mode === 'srs') ids.forEach(function (id) { if (!estMien(id)) { ajouterPaquet(id); D.mes.unshift(D.mes.pop()); sauver(); } });
@@ -744,7 +743,7 @@
         var ratio = nouv.length ? rev.length / nouv.length : 0, r = 0;
         nouv.forEach(function (x, k) { var cible = Math.floor((k + 1) * ratio); while (r < cible && r < rev.length) file.push(rev[r++]); file.push(x); });
         while (r < rev.length) file.push(rev[r++]);
-        file = file.slice(0, SERIE);
+        file = file.slice(0, rythme());
       }
       if (!file.length) { toast(mode === 'libre' ? 'Aucune carte dans ce paquet.' : 'Rien à revoir pour l’instant.'); return; }
       var p0 = paquet(ids[0]);
@@ -857,9 +856,9 @@
     app.innerHTML = '<div class="seance"><div class="fx-bilan"><div class="fx-bilan-g"><span class="sur">' + t('Série terminée · ' + duree + ' min') + '</span>' +
       '<h1>' + t(pl(S.total, 'carte revue', 'cartes revues') + '. ' + (nP <= S.total / 4 ? 'Bien joué.' : 'C’est en les ratant qu’on les retient.')) + '</h1>' +
       '<p>' + t((ser > 1 ? 'Ta série passe à ' + ser + ' jours. ' : '') + (nP ? 'Les cartes ratées reviendront en premier demain.' : 'Aucune carte ratée : elles reviendront plus tard, de plus en plus espacées.')) + '</p>' +
-      '<div class="fx-bilan-act">' + (reste ? '<button type="button" class="btn plein gros" data-a="refaire">' + t(reste >= SERIE ? 'Encore ' + SERIE + ' cartes' : 'Les ' + (reste > 1 ? reste + ' dernières cartes' : 'dernière carte')) + '</button>' : suivant ? '<button type="button" class="btn plein gros" data-a="suivant" data-id="' + esc(suivant.id) + '">' + t('Paquet suivant : ' + nomCourt(paquet(suivant.id)) + ' · ' + pl(suivant.n, 'carte')) + '</button>' : '') +
+      '<div class="fx-bilan-act">' + (reste ? '<button type="button" class="btn plein gros" data-a="refaire">' + t(reste >= rythme() ? 'Encore ' + rythme() + ' cartes' : 'Les ' + (reste > 1 ? reste + ' dernières cartes' : 'dernière carte')) + '</button>' : suivant ? '<button type="button" class="btn plein gros" data-a="suivant" data-id="' + esc(suivant.id) + '">' + t('Paquet suivant : ' + nomCourt(paquet(suivant.id)) + ' · ' + pl(suivant.n, 'carte')) + '</button>' : '') +
       '<button type="button" class="btn gros' + (reste || suivant ? '' : ' plein') + '" data-a="quitter">' + t(reste || suivant ? 'M’arrêter là' : 'Terminer') + '</button>' +
-      (!reste && nouvelles ? '<button type="button" class="lien" data-a="encore">10 nouvelles cartes de plus</button>' : '') + '</div></div>' +
+      (!reste && nouvelles ? '<button type="button" class="lien" data-a="encore">' + t(pl(Math.min(rythme(), nouvelles), 'nouvelle carte', 'nouvelles cartes') + ' de plus') + '</button>' : '') + '</div></div>' +
       '<div class="fx-bilan-d"><div class="fx-bilan-n"><span><b class="v">' + nS + '</b><small>' + t(nS > 1 ? 'sues du premier coup' : 'sue du premier coup') + '</small></span>' +
       '<span><b class="h">' + nH + '</b><small>' + t('j’ai hésité') + '</small></span><span><b class="r">' + nP + '</b><small>' + t('pas sues du premier coup') + '</small></span></div>' +
       (aRevoir.length ? '<div class="fx-sep"></div><span class="fx-lab">' + t('À retravailler') + '</span><ul class="fx-bilan-l">' + aRevoir.map(function (c) {
@@ -1007,7 +1006,7 @@
         lancer(groupe(id), 'srs'); break;
       case 'reviser-petit':
         q = b.getAttribute('data-g');
-        lancer([id], 'srs', stats(id, selection(id, q)).due + quota([id], 0, q)[id] ? 0 : SERIE, q); break;
+        lancer([id], 'srs', stats(id, selection(id, q)).due + quota([id], 0, q)[id] ? 0 : rythme(), q); break;
       case 'ouvrir': case 'refermer':
         ouvrirPartie(id, b.getAttribute('data-g'), a === 'ouvrir'); sauver(); rendre();
         q = [].filter.call(app.querySelectorAll('.pt-act [data-g]'), function (x) { return x.getAttribute('data-id') === id && x.getAttribute('data-g') === b.getAttribute('data-g'); })[0];
@@ -1020,7 +1019,7 @@
       case 'ecrire':
         ecrire = true; q = document.getElementById('ecrire'); q.hidden = false; q.scrollIntoView({ block: 'center' }); document.getElementById('a-r').focus({ preventScroll: true }); break;
       case 'filtre': filtreListe = b.getAttribute('data-f'); limiteListe = 12; q = vueCourante.split('/'); if (paquet(q.slice(1).join('/'))) dessinerListe(paquet(q.slice(1).join('/'))); break;
-      case 'avance': lancer(groupe(id), 'srs', SERIE); break;
+      case 'avance': lancer(groupe(id), 'srs', rythme()); break;
       case 'libre': lancer(groupe(id), 'libre'); break;
       case 'creer': nommer(null); break;
       case 'renommer': nommer(perso(id)); break;
@@ -1087,7 +1086,7 @@
       case 'precedente': if (S.pos) { S.pos--; suivante(); } break;
       case 'annuler': annuler(); break;
       case 'quitter': quitter(); break;
-      case 'encore': lancer(S.ids, 'srs', SERIE, S.g); break;
+      case 'encore': lancer(S.ids, 'srs', rythme(), S.g); break;
       case 'refaire': lancer(S.ids, S.mode, 0, S.g); break;
     }
   });
