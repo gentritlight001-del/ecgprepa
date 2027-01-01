@@ -1660,7 +1660,10 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
      sujet), `ouverte` (motif d'une question ouverte), `debut`. `lieu` = légende manuscrite de la photo.
   Réponses gardées dans `localStorage` (`ecg-<langue>-bristol:<date>`), À la fin : les remarques en rouge sur la fiche de l'élève, puis **« La fiche corrigée »** (faite avec `garde`, `cotes` et `question`). Pas d'impression (bouton retiré le 29 décembre 2026 à la demande du propriétaire, « inutile »). Les vérifications repèrent des mots, elles ne
   comprennent pas la phrase : l'élève peut toujours « Garder quand même ». **Refusés** : version claire, deux colonnes texte / travail, trois onglets Décortiquer /
-  Résumer / Commenter, trop de texte, plan du commentaire, « D'autres tournures du texte » (pas de `aussi`). `vocabulaire` reste obligatoire (replié en bas). **Longueur : 450 à 600 mots**, 5 à 6
+  Résumer / Commenter, trop de texte, plan du commentaire, « D'autres tournures du texte » (pas de `aussi`). `vocabulaire` reste obligatoire (replié en bas) : **que des mots vraiment utiles,
+  même s'il y en a peu** (demande du propriétaire, 1er janvier 2027 : « un bateau pneumatique, personne n'utilisera ça ») : 8 à 12 essentiels et 4 à 8 mots du thème. Test pour chaque mot : l'élève peut-il
+  le replacer dans une copie ou en colle sur un **autre** article ? Sinon, non : ni objet ou détail propre à l'article, ni nom propre, ni mot transparent (el déficit), ni doublon (recortar / un recorte). Un mot
+  rare mais nécessaire pour comprendre le texte s'explique dans le texte (`{mot|traduction}`), pas dans la liste. **Longueur : 450 à 600 mots**, 5 à 6
   paragraphes ; choisir un article qui a une vraie question. Fil d'Ariane et `<title>` : « Texte N », « Daily English, texte N : … », « L'espagnol au quotidien, texte N : … », « L'allemand au quotidien, texte N : … ».
   L'article peut dater de quelques semaines : vérifier par recherche web ce qui a changé depuis, et écrire la situation du jour. Citations en “ ” (anglais), « » sans espace (espagnol), „ “ (allemand).
 - Code commun : `premiere_annee/langues/commun/quotidien.js` et `quotidien.css` (la langue se lit
@@ -1760,7 +1763,7 @@ jusqu'à la mise en ligne :
    (voir « Routines des thèmes » dans « Thème du jour », « Espace flashcards »).
 
 **Ancien format (`modele: 2`), abandonné pour les trois langues le 31 décembre 2026** : ne plus écrire de texte ainsi. Restent valables pour le bristol : les renvois
-qui doivent tomber juste, le vocabulaire (12 à 14 essentiels et 12 à 18 mots du thème, nombres pairs) et l'exigence de vérification. Pour mémoire :
+qui doivent tomber juste, le vocabulaire (nombres pairs, voir plus haut pour les quantités) et l'exigence de vérification. Pour mémoire :
 - **Texte** : l'article choisi à l'étape 2, dans la langue étudiée (section du tableau). Extrait
   de 250 à 350 mots en 4 à 6 paragraphes, légèrement adapté pour qu'il se lise seul. Balises :
   `[n|…]` = repère du point de grammaire n (dans l'ordre du texte ; un même n peut revenir),
@@ -1813,8 +1816,8 @@ qui doivent tomber juste, le vocabulaire (12 à 14 essentiels et 12 à 18 mots d
 - **Chaque renvoi doit tomber juste** : avant de lier une section, vérifier (grep) qu'elle traite
   vraiment le point annoncé. Si aucune leçon ne le traite, ajouter dans la section où il a sa
   place un court encadré `hl-box` (`tip` ou `info`), dans le style de la leçon, puis y lier.
-- **Vocabulaire** : 12 à 14 « essentiels » réutilisables dans n'importe quelle copie (verbes de
-  presse, connecteurs, tournures), 12 à 18 mots du thème, chacun avec un exemple. **Nombre pair
+- **Vocabulaire** (quantités : voir le format bristol) : « essentiels » réutilisables dans n'importe quelle copie (verbes de
+  presse, connecteurs, tournures), mots du thème, chacun avec un exemple. **Nombre pair
   dans chaque liste** (affichée sur deux colonnes : pas de case vide). Pas
   d'exercice à trous ; les mots sont révisés dans l'espace flashcards (`outils/flashcards.py`).
 - **Traduction** : version de 3 phrases du texte, thème de **3 phrases** construites avec les
