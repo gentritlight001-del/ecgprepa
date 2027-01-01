@@ -1650,6 +1650,11 @@ travailler surtout la grammaire de 1re année. Demandes types : « Fais le texte
      `oklch` : 60 orange, 90 jaune, 120 citron, 195 turquoise, 255 bleu, 300 violet, 350 rose), à 12 au moins de celles déjà prises (`grep -h 'teinte:' …/quotidien/jour-*.html`) et bien
      différente du texte d'avant ; choisie selon le sujet. **Le fond est noir pour tous les textes** (marron puis bleu abandonnés le même jour) :
      la teinte ne colore que les boutons, les crochets et les liens (`--teinte`, `quotidien-3.css`) ; éviter le rouge (10 à 35) et le vert (140 à 165), réservés au faux et au juste. Textes 0 : anglais 220, espagnol 80, allemand 300.
+     **`lecture` : « Lire », avant le paragraphe 1** (version A validée le 1er janvier 2027, toile https://claude.ai/artifact/XNo5YWwfQ1SNpY8y5GwDWg) : l'élève lit le texte
+     à voix haute, un paragraphe à la fois, au chrono ; puis le texte disparaît et, pour chaque paragraphe, il choisit la phrase qui dit ce qu'il a lu ; bilan (temps, mots par minute,
+     retenus). `dire` : 6 mots du texte durs à prononcer, `[mot écrit comme dans le texte, prononciation en API sans barres, sens court en français, avec le piège s'il y en a un]` ;
+     `retenu` : par paragraphe, `[[3 phrases courtes dans la langue étudiée, 75 signes au plus], rang de la bonne dès 0]`. Les deux fausses sont crédibles et contredites par le
+     paragraphe, la bonne n'en recopie pas les mots et change de place. Refusés : micro, mot intrus, mots qui s'allument (version B), toute activité le dimanche.
   1. `decortiquer` : par paragraphe, 2 questions `{ passage, choix: [[forme, nom, pourquoi], …], bon, lecon, ancre }`. **La réponse n'est jamais écrite d'avance dans le
      texte** (demande du propriétaire, 29 décembre 2026) : les formes au choix s'affichent entre crochets à leur place, « Australia [has sent / sent / had sent] a ship », et
      l'élève clique. `passage` (= la bonne forme) est repris **mot pour mot** du paragraphe (première occurrence), sans balise `{…|…}` dedans. Chaque forme doit tenir
