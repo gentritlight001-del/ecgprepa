@@ -59,7 +59,7 @@
 
   /* Durée de chaque étape (minutes) ; le total affiché en tête en est la somme */
   var ETAPES = [['texte', 'Lire le texte', 5], ['grammaire', 'Comprendre la grammaire', 10], ['vocabulaire', 'Le vocabulaire à retenir', 6], ['traduction', 'Traduire', 7], ['bilan', 'Ce que je retiens', 2]];
-  var ETAPES_COLLE = [['paragraphes', 'Lire et résumer', 18], ['commenter', 'Commenter', 7]];
+  var ETAPES_COLLE = [['paragraphes', 'Lire et résumer', 23], ['commenter', 'Commenter', 7]];
   var TOTAL = ETAPES.reduce(function (t, e) { return t + e[2]; }, 0);
   var CLE_FAITS = 'ecg-' + LANGUE + '-quotidien-faits';
   var CLE_ETAPES = 'ecg-' + LANGUE + '-quotidien-etapes';   /* { date: dernière étape atteinte (1 à 5) } */
@@ -374,7 +374,7 @@
   }
 
   /* ═══════════ Texte de colle : le bristol (modele: 3) ═══════════
-     Paragraphe par paragraphe : décortiquer (questions à choix), dire ce qu'il fait, le résumer directement sur la fiche ;
+     D'abord lire le texte à voix haute, au chrono, et dire ce qu'on en a retenu (J.lecture). Puis, paragraphe par paragraphe : décortiquer (questions à choix), dire ce qu'il fait, le résumer directement sur la fiche ;
      puis commenter, jusqu'à la problématique. Réponses gardées dans localStorage (ecg-<langue>-bristol:<date>). */
   var ROLES = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse'];
   /* Connecteurs, par langue : [mot, ce qui suit, exemple, nuance, virgule après le mot, motif d'une faute, ce qu'il faut écrire].
@@ -473,7 +473,8 @@
     var P = J.texte.paragraphes, NP = P.length, D = J.decortiquer, I = J.resume.idees, C = J.commentaire, CLE = 'ecg-' + LANGUE + '-bristol:' + J.date;
     var DE_LANGUE = { anglais: 'en anglais', espagnol: 'en espagnol', allemand: 'en allemand' }[LANGUE];
     var S = lire(CLE, null);
-    function neuf() { return { k: 0, e: 'g0', r: {}, t: {}, co: {}, z: {}, c: {}, pi: C.pistes.length > 1 ? -1 : 0, q: '', zq: false, fin: false }; }
+    var LU = J.lecture, DEPART = LU ? -1 : 0;   /* étape -1 : lire le texte à voix haute, au chrono */
+    function neuf() { return { k: DEPART, e: LU ? 'lire' : 'g0', r: {}, t: {}, co: {}, z: {}, c: {}, pi: C.pistes.length > 1 ? -1 : 0, q: '', zq: false, fin: false }; }
     if (!S || typeof S !== 'object' || !S.r) S = neuf();
     if (!S.co) S.co = {};
     var aide = {};   /* exemples dévoilés (non gardés) */
@@ -492,12 +493,13 @@
     function etapesPar(i) { return D[i].map(function (x, n) { return 'g' + n; }).concat(I[i].lien ? ['o', 'l', 's'] : ['o', 's']); }
     var COMMENTER = ['tri'].concat(C.pistes.length > 1 ? ['piste'] : [], ['cotes', 'choix', 'question']);
     function faite(k, e) {
+      if (k < 0) return !!S.lu;
       if (k < NP) return e === 'l' ? !!S.co[k] : e === 's' ? !!reste(k) : S.r[e + '-' + k] !== undefined;
       return e === 'tri' ? C.tri.every(function (x, n) { return S.r['d' + n] !== undefined; }) : e === 'piste' ? S.pi >= 0 : e === 'cotes' ? !!S.cok : e === 'choix' ? S.r.b !== undefined : !!plein(S.q);
     }
-    function etapes(k) { return k < NP ? etapesPar(k) : COMMENTER; }
+    function etapes(k) { return k < 0 ? ['lire'] : k < NP ? etapesPar(k) : COMMENTER; }
     function premiere(k) { var l = etapes(k); for (var n = 0; n < l.length; n++) if (!faite(k, l[n])) return l[n]; return l[l.length - 1]; }
-    if (!(S.k >= 0 && S.k <= NP) || (S.e !== 'fin' && etapes(S.k).indexOf(S.e) < 0)) { S.k = 0; S.e = premiere(0); }
+    if (!(S.k >= DEPART && S.k <= NP) || (S.e !== 'fin' && etapes(S.k).indexOf(S.e) < 0)) { S.k = DEPART; S.e = premiere(DEPART); }
 
     /* ── Page ── */
     var hero = document.getElementById('hero');
@@ -510,6 +512,70 @@
     onglets.setAttribute('aria-label', 'Les étapes'); onglets.setAttribute('role', 'group');
     carte.setAttribute('aria-label', 'À faire'); fiche.setAttribute('aria-label', 'Ma fiche de colle'); corr.setAttribute('aria-label', 'La fiche corrigée');
     [onglets, carte, fiche, corr, bas].forEach(function (x) { main.appendChild(x); });
+
+    /* ── Lire à voix haute, au chrono, puis dire ce qu'on a retenu (J.lecture ; maquette A validée le 1er janvier 2027) ── */
+    var L = null, horloge = 0;
+    var NBMOTS = P.map(function (p) { return brut(p).split(/\s+/).length; }), TOUT = NBMOTS.reduce(function (a, b) { return a + b; }, 0);
+    var RYTHME = LANGUE === 'allemand' ? [95, 135] : [120, 170];   /* mots par minute : lent en dessous, trop vite au-dessus ; les mots allemands sont plus longs */
+    function mmss(t) { t = Math.round(t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+    function duree(mpm) { var t = Math.round(TOUT / mpm * 4) * 15; return Math.floor(t / 60) + ' min' + (t % 60 ? ' ' + t % 60 : ''); }
+    function somme(l) { return l.reduce(function (a, b) { return a + b; }, 0); }
+    function juste(n, r) { return r[n] === LU.retenu[n][1]; }
+    function neufLecture() { clearInterval(horloge); L = { e: S.lu ? 'apres' : 'avant' }; }
+    function barreLecture(l) { return '<div class="br-pas" aria-hidden="true">' + l.map(function (c) { return '<i class="' + c + '"></i>'; }).join('') + '</div>'; }
+    function carteLire() {
+      var par = function (n) { return '<span>Paragraphe ' + (n + 1) + ' sur ' + NP + '</span>'; };
+      if (L.e === 'pendant') return '<div class="br-chrono"><b role="timer">' + mmss(0) + '</b>' + par(L.k) + '</div>' + barreLecture(P.map(function (p, n) { return n <= L.k ? 'vu' : ''; })) +
+        '<p class="br-texte br-lu" lang="' + CODE + '">' + apos(brut(P[L.k])) + '</p><div class="br-act"><button type="button" class="br-btn" data-lec="suivant">' + (L.k < NP - 1 ? 'Paragraphe suivant' : 'J’ai fini') + '</button></div>';
+      if (L.e === 'retenu') {
+        var q = LU.retenu[L.q], rep = L.r[L.q], on = rep !== undefined, ok = on && juste(L.q, L.r);
+        return '<div class="br-chrono"><h2 tabindex="-1">' + fr('Qu’as-tu retenu ?') + '</h2>' + par(L.q) + '</div>' + barreLecture(P.map(function (p, n) { return L.r[n] === undefined ? (n === L.q ? 'ici' : '') : juste(n, L.r) ? 'bon' : 'faux'; })) +
+          '<p class="br-court" role="status">' + fr(!on ? 'Le texte a disparu. Quelle phrase dit ce que tu viens de lire ?' : ok ? 'Oui, c’est bien ça.' : 'Non. La bonne phrase est en vert.') + '</p><div class="br-choix col">' +
+          q[0].map(function (t, n) { var c = on && n === q[1] ? 'bon' : on && n === rep ? 'faux' : ''; return '<button type="button" class="' + c + '" lang="' + CODE + '" data-lec="r' + n + '"' + (on ? ' disabled' : '') + '>' + (c ? '<i aria-hidden="true">' + (c === 'bon' ? '✓' : '✗') + '</i> ' : '') + apos(t) + '</button>'; }).join('') + '</div>' +
+          (on ? '<div class="br-act"><button type="button" class="br-btn" data-lec="apres-r">' + (L.q < NP - 1 ? 'Paragraphe suivant' : 'Voir mon bilan') + '</button></div>' : '');
+      }
+      if (L.e === 'apres') {
+        var B = S.lu, T = somme(B.tours), mpm = Math.round(TOUT / Math.max(T, 1) * 60), bons = P.filter(function (p, n) { return juste(n, B.r); }).length, max = Math.max.apply(null, B.tours);
+        var vit = B.tours.map(function (t, n) { return NBMOTS[n] / Math.max(t, .1); }), lent = vit.indexOf(Math.min.apply(null, vit)), rate = P.map(function (p, n) { return n; }).filter(function (n) { return !juste(n, B.r); });
+        var ec = B.avant ? Math.round(B.avant) - Math.round(T) : 0;
+        var verdict = bons <= NP / 2 ? (mpm > RYTHME[0] ? 'Tu as lu trop vite pour retenir' : 'Tu n’as pas assez retenu') : mpm > RYTHME[1] ? 'Trop vite : on ne te suit plus' : mpm < RYTHME[0] ? 'Encore un peu lent' : 'Bon rythme, on te suit bien';
+        var conseil = rate.length === 1 ? 'Relis le paragraphe ' + (rate[0] + 1) + ' : tu ne l’as pas bien retenu.' : rate.length ? 'Relis les paragraphes marqués ✗, puis recommence.' : mpm > RYTHME[1] ? 'Ralentis aux virgules et aux points, et articule la fin des mots.' : 'Tu as ralenti au paragraphe ' + (lent + 1) + '. Relis-le une fois tout seul avant de recommencer.';
+        return '<div class="br-total"><b>' + mmss(T) + '</b><span>' + (mpm > 400 ? 'plus de 400' : mpm) + ' mots par minute</span><span>' + bons + ' sur ' + NP + ' retenus</span>' + (ec ? '<span class="' + (ec > 0 ? 'mieux' : '') + '">' + Math.abs(ec) + ' s de ' + (ec > 0 ? 'moins' : 'plus') + ' que la dernière fois</span>' : '') + '</div><h2 tabindex="-1">' + fr(verdict) + '</h2><ul class="br-barres">' +
+          B.tours.map(function (t, n) { var o = juste(n, B.r); return '<li><span><span class="mot">Paragraphe </span>' + (n + 1) + '</span><i aria-hidden="true"><i style="width:' + Math.max(3, Math.round(t / max * 100)) + '%"></i></i><b>' + mmss(t) + '</b><em class="' + (o ? 'oui' : 'non') + '">' + (o ? '✓' : '✗') + '<span class="mot"> ' + (o ? 'retenu' : 'à relire') + '</span></em></li>'; }).join('') + '</ul><p class="br-court">' + fr(conseil) + '</p>' +
+          '<div class="br-act"><button type="button" class="br-btn" data-a="suite">Passer au paragraphe 1</button><button type="button" class="br-pl" data-lec="partir">Relire pour faire mieux</button></div>';
+      }
+      return '<h2 class="haut" tabindex="-1">Lis le texte à voix haute, au chrono</h2><p class="br-court">' + fr(TOUT + ' mots, un paragraphe à la fois. Un bon rythme, c’est entre ' + duree(RYTHME[1]) + ' et ' + duree(RYTHME[0]) + '. Ensuite, le texte disparaît et tu dis ce que tu as retenu.') + '</p>' +
+        '<p class="br-dire-t">' + LU.dire.length + ' mots à savoir dire avant de commencer</p><div class="br-dire">' + LU.dire.map(function (m, n) {
+          return '<button type="button" data-lec="dire' + n + '" aria-label="Écouter ' + esc(m[0]) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span><b lang="' + CODE + '">' + apos(m[0]) + '</b> <i>/' + esc(m[1]) + '/</i><small>' + fr(m[2]) + '</small></span></button>';
+        }).join('') + '</div><div class="br-act"><button type="button" class="br-btn" data-lec="partir">Démarrer le chrono</button><button type="button" class="br-pl" data-a="suite">Passer cette étape</button></div>';
+    }
+    function prononcer(m) {
+      try {
+        var u = new SpeechSynthesisUtterance(m), c = { anglais: 'en-GB', espagnol: 'es-ES', allemand: 'de-DE' }[LANGUE], v = speechSynthesis.getVoices().filter(function (x) { return x.lang.replace('_', '-') === c; })[0];
+        u.lang = c; u.rate = .85; if (v) u.voice = v;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      } catch (e) { /* navigateur sans voix : la prononciation reste écrite */ }
+    }
+    function lecture(x) {
+      if (x.indexOf('dire') === 0) return prononcer(LU.dire[+x.slice(4)][0]);
+      if (x === 'partir') {
+        L = { e: 'pendant', k: 0, tours: [], r: [], q: 0, t0: Date.now(), t1: Date.now() };
+        clearInterval(horloge);
+        horloge = setInterval(function () { var c = carte.querySelector('[role=timer]'); if (c) c.textContent = mmss(Math.floor((Date.now() - L.t0) / 1000)); }, 250);
+      } else if (x === 'suivant') {
+        var t = Date.now(); L.tours.push((t - L.t1) / 1000); L.t1 = t;
+        if (L.k < NP - 1) L.k++; else { clearInterval(horloge); L.e = 'retenu'; }
+      } else if (x === 'apres-r') {
+        if (L.q < NP - 1) L.q++;
+        else { S.lu = { tours: L.tours, r: L.r, avant: S.lu ? somme(S.lu.tours) : 0 }; garder(); neufLecture(); }
+      } else { if (L.r[L.q] !== undefined) return; L.r[L.q] = +x.slice(1); }
+      dessiner();
+      if (L.e === 'pendant') { var c = carte.querySelector('[role=timer]'); c.textContent = mmss(Math.floor((Date.now() - L.t0) / 1000)); }
+      var n = document.querySelector('nav.sn'), y = onglets.getBoundingClientRect().top - (n ? n.offsetHeight : 60) - 20;
+      if (x.charAt(0) !== 'r' && (y < 0 || L.e !== 'apres')) window.scrollTo(0, Math.max(0, window.pageYOffset + y));
+      var f = L.e === 'pendant' || L.r && L.r[L.q] !== undefined ? carte.querySelector('.br-btn') : carte.querySelector('h2');
+      if (f) f.focus({ preventScroll: true });
+    }
 
     /* ── Questions à choix ── */
     function choix(id, noms, bon, opts) {
@@ -670,14 +736,17 @@
 
     function dessiner() {
       main.classList.toggle('prete', fin());
-      onglets.innerHTML = P.map(function (p, i) { var ok = !!reste(i); return '<button type="button" data-k-par="' + i + '"' + (S.k === i ? ' aria-current="step"' : '') + ' aria-label="Paragraphe ' + (i + 1) + (ok ? ', fait' : '') + '">' + (ok && S.k !== i ? '✓ ' : '') + (i + 1) + '</button>'; }).join('') +
+      main.classList.toggle('lire', S.k < 0);
+      document.body.classList.toggle('q3-lit', S.k < 0 && (L.e === 'pendant' || L.e === 'retenu'));
+      onglets.innerHTML = (LU ? '<button type="button" data-k-par="-1"' + (S.k < 0 ? ' aria-current="step"' : '') + ' class="' + (S.lu ? 'fait' : '') + '">' + (S.lu && S.k >= 0 ? '<i aria-hidden="true">✓ </i>' : '') + 'Lire</button>' : '') + P.map(function (p, i) { var ok = !!reste(i); return '<button type="button" data-k-par="' + i + '"' + (S.k === i ? ' aria-current="step"' : '') + ' aria-label="Paragraphe ' + (i + 1) + (ok ? ', fait' : '') + '" class="' + (ok ? 'fait' : '') + '">' + (ok && S.k !== i ? '<i aria-hidden="true">✓ </i>' : '') + (i + 1) + '</button>'; }).join('') +
         '<button type="button" data-k-par="' + NP + '"' + (S.k === NP ? ' aria-current="step"' : '') + '>Commenter</button>';
-      carte.innerHTML = fin() ? carteFin() : S.k < NP ? carteParagraphe(S.k) : carteCommenter();
+      carte.innerHTML = fin() ? carteFin() : S.k < 0 ? carteLire() : S.k < NP ? carteParagraphe(S.k) : carteCommenter();
       if (fin()) carte.querySelector('.br-act').insertAdjacentElement('afterend', ajoutFlashcards(J));
       fiche.innerHTML = '<header><h2>Ma fiche de colle</h2><span>' + dateLongue(J.date).replace(/^\S+ /, '') + '</span></header><ul>' + P.map(function (p, i) { return rangParagraphe(i); }).join('') + rangsCommentaire() + '</ul>';
       corr.hidden = !fin(); corr.innerHTML = fin() ? ficheCorrigee() : '';
     }
     function aller(k, e) {
+      if (LU) neufLecture();
       S.k = k; S.e = e || premiere(k); garder();
       noterEtape(J.date, k < NP ? 1 : 2);
       if (S.e === 'fin') { var l = lireFaits(); if (l.indexOf(J.date) === -1) { l.push(J.date); ecrire(CLE_FAITS, l); } }
@@ -698,6 +767,7 @@
 
     main.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
+      if (b.getAttribute('data-lec')) return lecture(b.getAttribute('data-lec'));
       var c = b.getAttribute('data-c'), a = b.getAttribute('data-a'), k = b.getAttribute('data-k-par'), p = b.getAttribute('data-piste');
       if (c) {
         if (S.r[c] !== undefined && S.r[c] === +b.getAttribute('data-k')) return;
@@ -717,7 +787,7 @@
       else if (a === 'verifier') { if (!reste(S.k)) return fiche.querySelector('textarea').focus(); if (S.z[S.k]) return suite(); S.z[S.k] = true; garder(); relire(); }
       else if (a === 'cotes') { S.cok = true; suite(); }
       else if (a === 'question') { if (!plein(S.q)) return fiche.querySelector('textarea').focus(); if (S.zq) return suite(); S.zq = true; garder(); relire(); }
-      else if (a === 'recommencer' && window.confirm('Effacer ta fiche et recommencer ce texte ?')) { S = neuf(); aide = {}; aller(0); }
+      else if (a === 'recommencer' && window.confirm('Effacer ta fiche et recommencer ce texte ?')) { S = neuf(); aide = {}; aller(DEPART); }
     });
     /* La correction suit la frappe, sans redessiner la zone de texte */
     function relire() {
@@ -738,6 +808,7 @@
     dm.appendChild(lv); dm.appendChild(ajoutFlashcards(J)); bas.appendChild(dm);
     bas.appendChild(el('p', 'br-pied', (J.texte.article ? '<span>Texte adapté de notre article <a href="' + J.texte.url + '">« ' + fr(J.texte.article) + ' »</a></span>' : '') + '<a href="index.html">← Tous les textes</a>'));
 
+    if (LU) neufLecture();
     noterEtape(J.date, 1);
     dessiner();
   }

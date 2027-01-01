@@ -86,6 +86,23 @@ def main():
                 def large():
                     return pg.evaluate('document.documentElement.scrollWidth')
                 try:
+                    # Lire à voix haute, au chrono, puis ce qu'on a retenu
+                    if J.get('lecture'):
+                        largeur_page = max(largeur_page, large())
+                        clic('[data-lec=partir]')
+                        for _ in J['texte']['paragraphes']:
+                            largeur_page = max(largeur_page, large())
+                            clic('[data-lec=suivant]')
+                        for x in J['lecture']['retenu']:
+                            clic('[data-lec=r%d]' % x[1])
+                            largeur_page = max(largeur_page, large())
+                            if pg.locator('.br-choix .faux').count():
+                                soucis.append('« retenu » : la bonne phrase est refusée')
+                            clic('[data-lec=apres-r]')
+                        if pg.locator('.br-barres .oui').count() != len(J['texte']['paragraphes']):
+                            soucis.append('le bilan de la lecture ne s\'affiche pas')
+                        largeur_page = max(largeur_page, large())
+                        clic('[data-a=suite]')
                     for i, qs in enumerate(J['decortiquer']):
                         for q in qs:
                             if pg.locator('.br-cro button').count() != len(q['choix']):
@@ -238,6 +255,16 @@ def main():
     if J.get('modele') == 3:
         # Texte de colle : 450 à 600 mots (le premier, du 25 décembre 2026, en a gardé 314)
         regle((450 if date > '2026-12-25' else 300) <= mots <= 620, 'Texte de 450 à 600 mots', '%d mots' % mots)
+        # Lire à voix haute : les mots à savoir dire et les phrases à reconnaître
+        le = J.get('lecture') or {}
+        brut = re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', ' '.join(J['texte']['paragraphes']))
+        dire, ret = le.get('dire', []), le.get('retenu', [])
+        perdus = [m[0] for m in dire if not re.search(r'(?<!\w)%s(?!\w)' % re.escape(m[0]), brut)]
+        regle(len(dire) == 6 and all(len(m) == 3 and all(m) for m in dire) and not perdus,
+              'lecture.dire : 6 mots [mot, prononciation, sens], écrits comme dans le texte', ', '.join(perdus) or '%d mots' % len(dire))
+        regle(len(ret) == len(J['texte']['paragraphes']) and all(len(x[0]) == 3 and x[1] in (0, 1, 2) and max(map(len, x[0])) <= 75 for x in ret),
+              'lecture.retenu : par paragraphe, 3 phrases de 75 signes au plus et le rang de la bonne')
+        regle(len({x[1] for x in ret}) == 3, 'lecture.retenu : la bonne phrase change de place')
     else:
         regle(230 <= mots <= 370, 'Texte de 250 à 350 mots environ', '%d mots' % mots)
 
