@@ -260,8 +260,8 @@ def main():
         brut = re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', ' '.join(J['texte']['paragraphes']))
         dire, ret = le.get('dire', []), le.get('retenu', [])
         perdus = [m[0] for m in dire if not re.search(r'(?<!\w)%s(?!\w)' % re.escape(m[0]), brut)]
-        regle(len(dire) == 6 and all(len(m) == 3 and all(m) for m in dire) and not perdus,
-              'lecture.dire : 6 mots [mot, prononciation, sens], écrits comme dans le texte', ', '.join(perdus) or '%d mots' % len(dire))
+        regle(len(dire) == 6 and all(len(m) == 2 and all(m) for m in dire) and not perdus,
+              'lecture.dire : 6 mots [mot, sens], écrits comme dans le texte', ', '.join(perdus) or '%d mots' % len(dire))
         regle(len(ret) == len(J['texte']['paragraphes']) and all(len(x[0]) == 3 and x[1] in (0, 1, 2) and max(map(len, x[0])) <= 75 for x in ret),
               'lecture.retenu : par paragraphe, 3 phrases de 75 signes au plus et le rang de la bonne')
         regle(len({x[1] for x in ret}) == 3, 'lecture.retenu : la bonne phrase change de place')

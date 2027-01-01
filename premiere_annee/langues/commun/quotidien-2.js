@@ -546,7 +546,7 @@
       }
       return '<h2 class="haut" tabindex="-1">Lis le texte à voix haute, au chrono</h2><p class="br-court">' + fr(TOUT + ' mots, un paragraphe à la fois. Un bon rythme, c’est entre ' + duree(RYTHME[1]) + ' et ' + duree(RYTHME[0]) + '. Ensuite, le texte disparaît et tu dis ce que tu as retenu.') + '</p>' +
         '<p class="br-dire-t">' + LU.dire.length + ' mots à savoir dire avant de commencer</p><div class="br-dire">' + LU.dire.map(function (m, n) {
-          return '<button type="button" data-lec="dire' + n + '" aria-label="Écouter ' + esc(m[0]) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span><b lang="' + CODE + '">' + apos(m[0]) + '</b> <i>/' + esc(m[1]) + '/</i><small>' + fr(m[2]) + '</small></span></button>';
+          return '<button type="button" data-lec="dire' + n + '" aria-label="Écouter ' + esc(m[0]) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span><b lang="' + CODE + '">' + apos(m[0]) + '</b><small>' + fr(m[1]) + '</small></span></button>';
         }).join('') + '</div><div class="br-act"><button type="button" class="br-btn" data-lec="partir">Démarrer le chrono</button><button type="button" class="br-pl" data-a="suite">Passer cette étape</button></div>';
     }
     function prononcer(m) {
