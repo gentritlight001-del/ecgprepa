@@ -90,10 +90,9 @@ def main():
                     if J.get('lecture'):
                         largeur_page = max(largeur_page, large())
                         clic('[data-lec=partir]')
-                        for _ in J['texte']['paragraphes']:
+                        for x in J['lecture']['retenu']:
                             largeur_page = max(largeur_page, large())
                             clic('[data-lec=suivant]')
-                        for x in J['lecture']['retenu']:
                             clic('[data-lec=r%d]' % x[1])
                             largeur_page = max(largeur_page, large())
                             if pg.locator('.br-choix .faux').count():
@@ -110,13 +109,14 @@ def main():
                             clic('.br-cro button[data-k="%d"]' % q['bon'])
                             largeur_page = max(largeur_page, large())
                             clic('[data-a=suite]')
-                        clic('.br-choix button:has-text("%s")' % J['resume']['idees'][i]['role'])
-                        if pg.locator('.br-corrige .non, .br-corrige .presque').count():
-                            soucis.append('rôle du §%d' % (i + 1))
-                        clic('[data-a=suite]')
                         idee = J['resume']['idees'][i]
-                        if idee.get('lien'):
-                            # Relier : le lien attendu, puis le connecteur de la fiche corrigée
+                        if not idee.get('lien'):
+                            clic('.br-choix button:has-text("%s")' % idee['role'])
+                            if pg.locator('.br-corrige .non, .br-corrige .presque').count():
+                                soucis.append('rôle du §%d' % (i + 1))
+                            clic('[data-a=suite]')
+                        else:
+                            # Une seule question : le lien attendu, puis le connecteur de la fiche corrigée
                             clic('[data-c="l-%d"][data-k="%d"]' % (i, LIENS.index(idee['lien'][0])))
                             largeur_page = max(largeur_page, large())
                             clic('.br-con button:not(:disabled):has(b:text-is("%s"))' % idee['liaison'])
@@ -181,9 +181,10 @@ def main():
                       and q['choix'][q.get('bon', 0)][0] == q.get('passage') and len({x[0] for x in q['choix']}) == len(q['choix']) and 0 <= q.get('bon', -1) < len(q['choix']) and q.get('lecon'))]
         regle(not incomplets, 'Chaque question a 2 à 4 formes au choix [forme, nom, pourquoi], la bonne étant celle du texte, et sa leçon', ', '.join(incomplets))
         regle([x['par'] for x in V['idees']] == list(range(1, nbp + 1))
-              and all(x.get('role') in roles and x.get('pourquoi') and x.get('garde') and len(x.get('cles') or []) == 2 for x in V['idees'])
-              and all(k in roles and k != x['role'] for x in V['idees'] for k in x.get('presque') or {}),
-              'Résumé : une idée par paragraphe (rôle de la liste, pourquoi, deux idées clés, exemple)')
+              and all(x.get('garde') and len(x.get('cles') or []) == 2 for x in V['idees'])
+              and V['idees'][0].get('role') in roles and V['idees'][0].get('pourquoi')
+              and all(k in roles and k != V['idees'][0]['role'] for k in V['idees'][0].get('presque') or {}),
+              'Résumé : une idée par paragraphe (deux idées clés, exemple), et le rôle du 1er avec son pourquoi')
         ls = [x.get('liaison') for x in V['idees'][1:]]
         regle(all(ls) and len(set(ls)) == len(ls), 'Résumé : un connecteur à partir du 2e paragraphe, jamais deux fois le même', str(ls))
         regle(all((x.get('lien') or [''])[0] in LIENS and len(x['lien']) > 1 and x['lien'][1] for x in V['idees'][1:]),

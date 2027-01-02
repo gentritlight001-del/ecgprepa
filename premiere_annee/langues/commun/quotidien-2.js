@@ -374,7 +374,7 @@
   }
 
   /* ═══════════ Texte de colle : le bristol (modele: 3) ═══════════
-     D'abord lire le texte à voix haute, au chrono, et dire ce qu'on en a retenu (J.lecture). Puis, paragraphe par paragraphe : décortiquer (questions à choix), dire ce qu'il fait, le résumer directement sur la fiche ;
+     D'abord lire chaque paragraphe à voix haute, au chrono, et dire aussitôt ce qu'on en a retenu (J.lecture). Puis, paragraphe par paragraphe : décortiquer (questions à choix), dire ce qu'il fait (par rapport au précédent à partir du 2e), le résumer directement sur la fiche ;
      puis commenter, jusqu'à la problématique. Réponses gardées dans localStorage (ecg-<langue>-bristol:<date>). */
   var ROLES = ['Un fait', 'Une cause', 'Des conséquences', 'Des mesures', 'Un exemple', 'Un enjeu', 'Une thèse'];
   /* Connecteurs, par langue : [mot, ce qui suit, exemple, nuance, virgule après le mot, motif d'une faute, ce qu'il faut écrire].
@@ -467,6 +467,8 @@
     return mot + (c && !c[4] ? '' : ',');
   }
   var CLES_LIENS = Object.keys(LIENS);
+  /* le même lien, en deux mots, dans la marge de la fiche */
+  var MARGE = { ajoute: 'Une idée de plus', consequence: 'Une conséquence', oppose: 'Une opposition', cause: 'Une cause', exemple: 'Un exemple', insiste: 'L\'essentiel' };
   function construireColle(J) {
     document.body.classList.add('q2', 'q3', 'l-' + LANGUE);
     if (J.teinte != null) document.body.style.setProperty('--teinte', J.teinte);
@@ -485,12 +487,15 @@
     function debut(i) { var c = con(i); return c ? c[0] + (c[4] ? ', ' : ' ') : ''; }
     function commence(i) { var c = con(i); return !!c && plein(S.t[i]).toLowerCase().indexOf(c[0].toLowerCase()) === 0; }
     function reste(i) { var v = plein(S.t[i]); return commence(i) ? v.slice(con(i)[0].length).replace(/^[\s,]+/, '') : v; }
+    /* Ce que fait le paragraphe : son rôle pour le premier, son lien avec le précédent pour les autres */
+    function fonction(i) { return I[i].lien ? MARGE[S.co[i] ? S.co[i][0] : I[i].lien[0]] : I[i].role; }
+    function dite(i) { return S.r[(I[i].lien ? 'l-' : 'o-') + i] !== undefined; }
     function possible(i) { return (I[i].liaison ? avecVirgule(I[i].liaison) + ' ' : '') + I[i].garde; }
     function brut(p) { return p.replace(/\{([^|}]+)\|[^}]+\}/g, '$1'); }
     function txt(s) { return esc(String(s == null ? '' : s)); }
 
     /* ── Étapes ── */
-    function etapesPar(i) { return D[i].map(function (x, n) { return 'g' + n; }).concat(I[i].lien ? ['o', 'l', 's'] : ['o', 's']); }
+    function etapesPar(i) { return D[i].map(function (x, n) { return 'g' + n; }).concat([I[i].lien ? 'l' : 'o', 's']); }
     var COMMENTER = ['tri'].concat(C.pistes.length > 1 ? ['piste'] : [], ['cotes', 'choix', 'question']);
     function faite(k, e) {
       if (k < 0) return !!S.lu;
@@ -499,7 +504,8 @@
     }
     function etapes(k) { return k < 0 ? ['lire'] : k < NP ? etapesPar(k) : COMMENTER; }
     function premiere(k) { var l = etapes(k); for (var n = 0; n < l.length; n++) if (!faite(k, l[n])) return l[n]; return l[l.length - 1]; }
-    if (!(S.k >= DEPART && S.k <= NP) || (S.e !== 'fin' && etapes(S.k).indexOf(S.e) < 0)) { S.k = DEPART; S.e = premiere(DEPART); }
+    if (!(S.k >= DEPART && S.k <= NP)) S.k = DEPART;
+    if (S.e !== 'fin' && etapes(S.k).indexOf(S.e) < 0) S.e = premiere(S.k);
 
     /* ── Page ── */
     var hero = document.getElementById('hero');
@@ -525,14 +531,15 @@
     function barreLecture(l) { return '<div class="br-pas" aria-hidden="true">' + l.map(function (c) { return '<i class="' + c + '"></i>'; }).join('') + '</div>'; }
     function carteLire() {
       var par = function (n) { return '<span>Paragraphe ' + (n + 1) + ' sur ' + NP + '</span>'; };
-      if (L.e === 'pendant') return '<div class="br-chrono"><b role="timer">' + mmss(0) + '</b>' + par(L.k) + '</div>' + barreLecture(P.map(function (p, n) { return n <= L.k ? 'vu' : ''; })) +
-        '<p class="br-texte br-lu" lang="' + CODE + '">' + apos(brut(P[L.k])) + '</p><div class="br-act"><button type="button" class="br-btn" data-lec="suivant">' + (L.k < NP - 1 ? 'Paragraphe suivant' : 'J’ai fini') + '</button></div>';
+      var pas = function () { return barreLecture(P.map(function (p, n) { return L.r[n] === undefined ? (n === L.k ? 'ici' : '') : juste(n, L.r) ? 'bon' : 'faux'; })); };
+      if (L.e === 'pendant') return '<div class="br-chrono"><b role="timer">' + mmss(somme(L.tours)) + '</b>' + par(L.k) + '</div>' + pas() +
+        '<p class="br-texte br-lu" lang="' + CODE + '">' + apos(brut(P[L.k])) + '</p><div class="br-act"><button type="button" class="br-btn" data-lec="suivant">J’ai fini ce paragraphe</button></div>';
       if (L.e === 'retenu') {
-        var q = LU.retenu[L.q], rep = L.r[L.q], on = rep !== undefined, ok = on && juste(L.q, L.r);
-        return '<div class="br-chrono"><h2 tabindex="-1">' + fr('Qu’as-tu retenu ?') + '</h2>' + par(L.q) + '</div>' + barreLecture(P.map(function (p, n) { return L.r[n] === undefined ? (n === L.q ? 'ici' : '') : juste(n, L.r) ? 'bon' : 'faux'; })) +
-          '<p class="br-court" role="status">' + fr(!on ? 'Le texte a disparu. Quelle phrase dit ce que tu viens de lire ?' : ok ? 'Oui, c’est bien ça.' : 'Non. La bonne phrase est en vert.') + '</p><div class="br-choix col">' +
+        var q = LU.retenu[L.k], rep = L.r[L.k], on = rep !== undefined, ok = on && juste(L.k, L.r);
+        return '<div class="br-chrono"><h2 tabindex="-1">' + fr('Qu’as-tu retenu ?') + '</h2>' + par(L.k) + '</div>' + pas() +
+          '<p class="br-court" role="status">' + fr(!on ? 'Le chrono est en pause. Quelle phrase dit ce que tu viens de lire ?' : ok ? 'Oui, c’est bien ça.' : 'Non. La bonne phrase est en vert.') + '</p><div class="br-choix col">' +
           q[0].map(function (t, n) { var c = on && n === q[1] ? 'bon' : on && n === rep ? 'faux' : ''; return '<button type="button" class="' + c + '" lang="' + CODE + '" data-lec="r' + n + '"' + (on ? ' disabled' : '') + '>' + (c ? '<i aria-hidden="true">' + (c === 'bon' ? '✓' : '✗') + '</i> ' : '') + apos(t) + '</button>'; }).join('') + '</div>' +
-          (on ? '<div class="br-act"><button type="button" class="br-btn" data-lec="apres-r">' + (L.q < NP - 1 ? 'Paragraphe suivant' : 'Voir mon bilan') + '</button></div>' : '');
+          (on ? '<div class="br-act"><button type="button" class="br-btn" data-lec="apres-r">' + (L.k < NP - 1 ? 'Lire le paragraphe ' + (L.k + 2) : 'Voir mon bilan') + '</button></div>' : '');
       }
       if (L.e === 'apres') {
         var B = S.lu, T = somme(B.tours), mpm = Math.round(TOUT / Math.max(T, 1) * 60), bons = P.filter(function (p, n) { return juste(n, B.r); }).length, max = Math.max.apply(null, B.tours);
@@ -544,7 +551,7 @@
           B.tours.map(function (t, n) { var o = juste(n, B.r); return '<li><span><span class="mot">Paragraphe </span>' + (n + 1) + '</span><i aria-hidden="true"><i style="width:' + Math.max(3, Math.round(t / max * 100)) + '%"></i></i><b>' + mmss(t) + '</b><em class="' + (o ? 'oui' : 'non') + '">' + (o ? '✓' : '✗') + '<span class="mot"> ' + (o ? 'retenu' : 'à relire') + '</span></em></li>'; }).join('') + '</ul><p class="br-court">' + fr(conseil) + '</p>' +
           '<div class="br-act"><button type="button" class="br-btn" data-a="suite">Passer au paragraphe 1</button><button type="button" class="br-pl" data-lec="partir">Relire pour faire mieux</button></div>';
       }
-      return '<h2 class="haut" tabindex="-1">Lis le texte à voix haute, au chrono</h2><p class="br-court">' + fr(TOUT + ' mots, un paragraphe à la fois. Un bon rythme, c’est entre ' + duree(RYTHME[1]) + ' et ' + duree(RYTHME[0]) + '. Ensuite, le texte disparaît et tu dis ce que tu as retenu.') + '</p>' +
+      return '<h2 class="haut" tabindex="-1">Lis le texte à voix haute, au chrono</h2><p class="br-court">' + fr(TOUT + ' mots, un paragraphe à la fois. Un bon rythme, c’est entre ' + duree(RYTHME[1]) + ' et ' + duree(RYTHME[0]) + '. Après chaque paragraphe, le texte disparaît, le chrono s’arrête et tu dis ce que tu as retenu.') + '</p>' +
         '<p class="br-dire-t">' + LU.dire.length + ' mots à savoir dire avant de commencer</p><div class="br-dire">' + LU.dire.map(function (m, n) {
           return '<button type="button" data-lec="dire' + n + '" aria-label="Écouter ' + esc(m[0]) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><span><b lang="' + CODE + '">' + apos(m[0]) + '</b><small>' + fr(m[1]) + '</small></span></button>';
         }).join('') + '</div><div class="br-act"><button type="button" class="br-btn" data-lec="partir">Démarrer le chrono</button><button type="button" class="br-pl" data-a="suite">Passer cette étape</button></div>';
@@ -556,24 +563,23 @@
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       } catch (e) { /* navigateur sans voix : la prononciation reste écrite */ }
     }
+    /* le temps de lecture seul : le chrono s'arrête pendant les questions */
+    function afficherChrono() { var c = carte.querySelector('[role=timer]'); if (c) c.textContent = mmss(Math.floor(somme(L.tours) + (Date.now() - L.t) / 1000)); }
     function lecture(x) {
       if (x.indexOf('dire') === 0) return prononcer(LU.dire[+x.slice(4)][0]);
       if (x === 'partir') {
-        L = { e: 'pendant', k: 0, tours: [], r: [], q: 0, t0: Date.now(), t1: Date.now() };
-        clearInterval(horloge);
-        horloge = setInterval(function () { var c = carte.querySelector('[role=timer]'); if (c) c.textContent = mmss(Math.floor((Date.now() - L.t0) / 1000)); }, 250);
+        L = { e: 'pendant', k: 0, tours: [], r: [], t: Date.now() };
+        clearInterval(horloge); horloge = setInterval(afficherChrono, 250);
       } else if (x === 'suivant') {
-        var t = Date.now(); L.tours.push((t - L.t1) / 1000); L.t1 = t;
-        if (L.k < NP - 1) L.k++; else { clearInterval(horloge); L.e = 'retenu'; }
+        L.tours.push((Date.now() - L.t) / 1000); L.e = 'retenu';
       } else if (x === 'apres-r') {
-        if (L.q < NP - 1) L.q++;
+        if (L.k < NP - 1) { L.k++; L.e = 'pendant'; L.t = Date.now(); }
         else { S.lu = { tours: L.tours, r: L.r, avant: S.lu ? somme(S.lu.tours) : 0 }; garder(); neufLecture(); }
-      } else { if (L.r[L.q] !== undefined) return; L.r[L.q] = +x.slice(1); }
+      } else { if (L.r[L.k] !== undefined) return; L.r[L.k] = +x.slice(1); }
       dessiner();
-      if (L.e === 'pendant') { var c = carte.querySelector('[role=timer]'); c.textContent = mmss(Math.floor((Date.now() - L.t0) / 1000)); }
       var n = document.querySelector('nav.sn'), y = onglets.getBoundingClientRect().top - (n ? n.offsetHeight : 60) - 20;
       if (x.charAt(0) !== 'r' && (y < 0 || L.e !== 'apres')) window.scrollTo(0, Math.max(0, window.pageYOffset + y));
-      var f = L.e === 'pendant' || L.r && L.r[L.q] !== undefined ? carte.querySelector('.br-btn') : carte.querySelector('h2');
+      var f = L.e === 'pendant' || L.r && L.r[L.k] !== undefined ? carte.querySelector('.br-btn') : carte.querySelector('h2');
       if (f) f.focus({ preventScroll: true });
     }
 
@@ -610,18 +616,18 @@
       if (x) D[i].forEach(function (y, k) { if (k >= n) t = t.replace(apos(y.passage), '\u0001' + k + '\u0002'); });
       t = t.replace(/\{([^|}]+)\|([^}]+)\}/g, '<span class="br-w">$1</span>').replace(/\u0001(\d)\u0002/g, function (m, k) { return crochets(D[i][k], 'g' + k + '-' + i, +k === n); });
       var mots = []; P[i].replace(/\{([^|}]+)\|([^}]+)\}/g, function (m, w, tr) { mots.push('<span><b lang="' + CODE + '">' + apos(w) + '</b> ' + fr(tr) + '</span>'); });
-      var noms = ['Décortiquer', 'Dire ce qu\'il fait'].concat(I[i].lien ? ['Relier'] : [], ['Résumer']), ou = n >= 0 ? 0 : e === 'o' ? 1 : e === 'l' ? 2 : noms.length - 1;
+      var noms = ['Décortiquer', I[i].lien ? 'Relier' : 'Dire ce qu\'il fait', 'Résumer'], ou = n >= 0 ? 0 : e === 's' ? 2 : 1;
       h = '<ol class="br-ou">' + noms.map(function (y, k) { return '<li class="' + (k === ou ? 'ici' : k < ou ? 'fait' : '') + '"' + (k === ou ? ' aria-current="step"' : '') + '>' + (k < ou ? '✓ ' : '') + fr(y) + '</li>'; }).join('') + '</ol>';
-      if (e === 'l') return h + carteLien(i);
       h += (x ? '<h2 class="haut" tabindex="-1">' + fr(x.question || 'Choisis la bonne forme entre les crochets') + '</h2>' : '') + '<p class="br-texte" lang="' + CODE + '">' + t + '</p>' + (mots.length ? '<p class="br-gloses">' + mots.join('') + '</p>' : '');
       var faits = D[i].map(function (y, k) { return (n >= 0 ? k < n : true) ? '<li><b aria-hidden="true">✓</b> <span lang="' + CODE + '">' + apos(y.passage) + '</span> <small>' + fr(y.choix[y.bon][1]) + '</small></li>' : ''; }).join('') +
-        (e === 's' && S.r['o-' + i] !== undefined ? '<li><b aria-hidden="true">✓</b> Ce paragraphe donne <small>' + fr(I[i].role.toLowerCase()) + '</small></li>' : '');
+        (e === 's' && dite(i) ? '<li><b aria-hidden="true">✓</b> Ce paragraphe donne <small>' + fr(fonction(i).toLowerCase()) + '</small></li>' : '');
       if (faits) h += '<ul class="br-faits">' + faits + '</ul>';
       if (x) {
         var nom = function (k) { return '« ' + x.choix[k][0] + ' », ' + x.choix[k][1].charAt(0).toLowerCase() + x.choix[k][1].slice(1); };
         if (r !== undefined) h += corrige(r !== x.bon && nom(r), r !== x.bon && x.choix[r][2], nom(x.bon), x.choix[x.bon][2], !!x.choix[r][3]) +
           '<div class="br-act">' + SUITE + (x.lecon ? '<a class="br-lien" href="../lecon' + x.lecon + '.html' + (x.ancre ? '#' + x.ancre : '') + '">' + fr('Leçon ' + x.lecon + ' : ' + (LECONS[x.lecon] || '')) + '</a>' : '') + '</div>';
-      } else if (e === 'o') {
+      } else if (e === 'l') h += carteLien(i);
+      else if (e === 'o') {
         var b = ROLES.indexOf(I[i].role), pr = r !== undefined && r !== b && (I[i].presque || {})[ROLES[r]];
         h += '<h2 tabindex="-1">' + fr('Que fait ce paragraphe ? Il donne…') + '</h2>' + choix(id, ROLES, b);
         if (r !== undefined) h += corrige(r !== b && ROLES[r], pr || 'Ce n\'est pas ce qu\'il fait surtout.', ROLES[b], I[i].pourquoi, !!pr) + '<div class="br-act">' + SUITE + '</div>';
@@ -629,20 +635,19 @@
       return h;
     }
 
-    /* Relier : quel lien avec le paragraphe d'avant, puis quel mot (un mot déjà sur la fiche ne se reprend pas) */
+    /* Une seule question par paragraphe à partir du 2e : ce qu'il fait par rapport au précédent, puis quel mot (un mot déjà sur la fiche ne se reprend pas) */
     function carteLien(i) {
       var id = 'l-' + i, r = S.r[id], bon = CLES_LIENS.indexOf(I[i].lien[0]), autres = I[i].lien[2] || {}, pr = r !== undefined && r !== bon && autres[CLES_LIENS[r]];
-      var h = '<div class="br-avant"><p><small>' + fr('Paragraphe ' + i + ' : ' + I[i - 1].role.toLowerCase()) + '</small><span class="br-main" lang="' + CODE + '">' + txt(apos(plein(S.t[i - 1]) || possible(i - 1))) + '</span></p><p><small>' + fr('Paragraphe ' + (i + 1) + ' : ' + I[i].role.toLowerCase()) + '</small><span class="br-main trou" lang="' + CODE + '">' + (con(i) ? con(i)[0] + '…' : '[ … ]') + '</span></p></div>' +
-        '<h2 tabindex="-1">' + fr('Que fait-il par rapport au précédent ?') + '</h2>' + choix(id, CLES_LIENS.map(function (c) { return LIENS[c][0]; }), pr ? r : bon);
-      if (r === undefined) return h + relireP(i);
+      var h = '<div class="br-avant"><p><small>' + fr('Paragraphe ' + i + ', sur ta fiche') + '</small><span class="br-main" lang="' + CODE + '">' + txt(apos(plein(S.t[i - 1]) || possible(i - 1))) + '</span></p></div>' +
+        '<h2 tabindex="-1">' + fr('Que fait ce paragraphe par rapport au précédent ?') + '</h2>' + choix(id, CLES_LIENS.map(function (c) { return LIENS[c][0]; }), pr ? r : bon);
+      if (r === undefined) return h;
       h += pr ? '<p class="br-court" role="status"><b class="oui">Ça marche aussi.</b> ' + fr(pr) + '</p>' : court(r === bon, I[i].lien[1]);
       var fam = CLES_LIENS[pr ? r : bon];
       return h + '<h2 tabindex="-1">Choisis ton connecteur</h2><div class="br-con">' + LIENS[fam][1].map(function (c, k) {
         var pris = Object.keys(S.co).filter(function (j) { return +j !== i && con(j)[0] === c[0]; })[0], ici = S.co[i] && S.co[i][0] === fam && S.co[i][1] === k;
         return '<button type="button" data-con="' + fam + '-' + k + '"' + (pris !== undefined ? ' disabled' : '') + ' aria-pressed="' + !!ici + '"><b lang="' + CODE + '">' + c[0] + '</b><span class="c">' + fr(c[1]) + '</span><i lang="' + CODE + '">' + apos(c[2]) + '</i><small>' + fr(pris !== undefined ? 'Déjà au paragraphe ' + (+pris + 1) + ' : varie' : c[3]) + '</small></button>';
-      }).join('') + '</div>' + relireP(i);
+      }).join('') + '</div>';
     }
-    function relireP(i) { return '<details class="br-det"><summary>Relire le paragraphe ' + (i + 1) + '</summary><p lang="' + CODE + '">' + apos(brut(P[i])) + '</p></details>'; }
 
     function carteCommenter() {
       var e = S.e, pi = C.pistes[Math.max(0, S.pi)];
@@ -705,7 +710,7 @@
       } else if (v) h = '<p class="br-main" lang="' + CODE + '">' + (commence(i) ? '<em>' + txt(apos(plein(S.t[i]).slice(0, con(i)[0].length))) + '</em>' + txt(apos(plein(S.t[i]).slice(con(i)[0].length))) : (fin() && I[i].liaison && !con(i) ? '<em>' + apos(I[i].liaison) + '…</em> ' : '') + txt(apos(v))) + '</p>' + (fin() ? stylo(verifier(i), 'L\'idée y est.') : '');
       else if (S.k === i) h = '<p class="br-vide">Tu écriras ici ton résumé</p>';
       else if (i < S.k) h = '<button type="button" class="br-pl petit" data-k-par="' + i + '">Résumer ce paragraphe</button>';
-      return '<li' + (ecrit ? ' class="actif"' : '') + '><div><b><span class="br-cache">Paragraphe </span>' + (i + 1) + '</b>' + (S.r['o-' + i] !== undefined ? '<small>' + fr(I[i].role) + '</small>' : '') + '</div><div>' + h + '</div></li>';
+      return '<li' + (ecrit ? ' class="actif"' : '') + '><div><b><span class="br-cache">Paragraphe </span>' + (i + 1) + '</b>' + (dite(i) ? '<small>' + fr(fonction(i)) + '</small>' : '') + '</div><div>' + h + '</div></li>';
     }
     function rangsCommentaire() {
       var ec = S.k === NP && S.e === 'cotes' && !fin(), eq = S.k === NP && S.e === 'question' && !fin(), h = '';
@@ -729,7 +734,7 @@
       var pi = C.pistes[Math.max(0, S.pi)];
       function rang(g, t, l, c) { return '<li' + (c ? ' class="' + c + '"' : '') + '><div>' + g + '</div><div><p class="br-main" lang="' + CODE + '">' + (l ? '<em>' + apos(l) + '</em>' + avecVirgule(l).slice(l.length) + ' ' : '') + apos(t) + '</p></div></li>'; }
       return '<header><h2>La fiche corrigée</h2><span>' + fr('Une réponse possible') + '</span></header><ul>' + I.map(function (x, i) {
-        return rang('<b><span class="br-cache">Paragraphe </span>' + (i + 1) + '</b><small>' + fr(x.role) + '</small>', x.garde, x.liaison);
+        return rang('<b><span class="br-cache">Paragraphe </span>' + (i + 1) + '</b><small>' + fr(x.lien ? MARGE[x.lien[0]] : x.role) + '</small>', x.garde, x.liaison);
       }).join('') + pi.cotes.map(function (x) { return rang('<small class="enc">' + fr(x[0]) + '</small>', x[1]); }).join('') + rang('<small class="enc">La question</small>', pi.question, '', 'maq') + '</ul>';
     }
     function fin() { return S.e === 'fin'; }
